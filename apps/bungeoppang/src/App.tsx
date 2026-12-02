@@ -1,4 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPlayer, loadSettings, saveSettings, type Settings } from './feedback.ts';
+import { cuesFor } from './game/cues.ts';
+import { makeSound } from './sounds.ts';
 import { MoneyBadge } from './Money.tsx';
 import { RecordsScreen, StoreScreen } from './Screens.tsx';
 import { Shop } from './Shop.tsx';
@@ -64,6 +67,36 @@ export function App() {
     return () => clearInterval(id);
   }, [update]);
 
+  // Sounds and vibration for what just happened. Audio unlocks on the first touch.
+  const [settings, setSettings] = useState<Settings>(loadSettings);
+  const settingsRef = useRef(settings);
+  settingsRef.current = settings;
+  const player = useMemo(
+    () =>
+      createPlayer({
+        makeSound,
+        vibrate: (pattern) => {
+          if ('vibrate' in navigator) navigator.vibrate(pattern);
+        },
+      }),
+    [],
+  );
+  useEffect(() => {
+    const unlock = () => player.unlock();
+    window.addEventListener('pointerdown', unlock, { once: true });
+    return () => window.removeEventListener('pointerdown', unlock);
+  }, [player]);
+  const prevGame = useRef(game);
+  useEffect(() => {
+    const cues = cuesFor(prevGame.current, game);
+    prevGame.current = game;
+    for (const cue of cues) player.play(cue, settingsRef.current);
+  }, [game, player]);
+  const changeSettings = useCallback((next: Settings) => {
+    setSettings(next);
+    saveSettings(next);
+  }, []);
+
   const onLid = useCallback(
     (closed: boolean) => {
       setLid(closed);
@@ -94,7 +127,9 @@ export function App() {
           </>
         )}
         {tab === 'store' && <StoreScreen game={game} update={update} />}
-        {tab === 'records' && <RecordsScreen game={game} />}
+        {tab === 'records' && (
+          <RecordsScreen game={game} settings={settings} onSettings={changeSettings} />
+        )}
       </main>
 
       <nav className="tabbar" aria-label="메인 탭">
