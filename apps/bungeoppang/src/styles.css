@@ -350,6 +350,21 @@ button.cell:focus-visible {
   font-weight: 900;
   white-space: nowrap;
 }
+/* A wish for a filling that is not open yet: points to the store. */
+.ticket--wish {
+  background: repeating-linear-gradient(-45deg, #fbf6ea 0 8px, #f3ead6 8px 16px);
+}
+.ticket__lock {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 900;
+  color: #fff;
+  background: #e8862e;
+}
 .patience {
   grid-column: 1 / -1;
   height: 5px;

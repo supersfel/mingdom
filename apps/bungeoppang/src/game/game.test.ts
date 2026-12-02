@@ -160,7 +160,7 @@ describe('customers', () => {
   };
 
   it('arrive wanting an unlocked filling, one to three breads', () => {
-    const g = spawnCustomer(newGame(), 5000, rng([0.99, 0.99, 0.5]));
+    const g = spawnCustomer(newGame(), 5000, rng([0.99, 0.99, 0.5, 0.1]));
     expect(g.customers).toHaveLength(1);
     expect(g.customers[0]).toMatchObject({ filling: 'custard', count: 3, arrivedAt: 5000 });
   });

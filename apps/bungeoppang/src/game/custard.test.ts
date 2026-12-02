@@ -10,7 +10,16 @@ describe('custard from the start', () => {
       stage: 'filled',
       filling: 'custard',
     });
-    expect(spawnCustomer(g, 0, () => 0.9).customers[0]?.filling).toBe('custard');
+    expect(
+      spawnCustomer(
+        g,
+        0,
+        (
+          (v) => () =>
+            v.shift() ?? 0
+        )([0.9, 0.9, 0.9, 0.1]),
+      ).customers[0]?.filling,
+    ).toBe('custard');
   });
 
   it('opens for older saves that never bought it', () => {
