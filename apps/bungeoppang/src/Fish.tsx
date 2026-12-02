@@ -1,7 +1,9 @@
 /** A cute fish-shaped bungeoppang. Colours follow how well it is baked. */
-export type Doneness = 'batter' | 'raw' | 'perfect' | 'overdone' | 'burnt';
+import type { Doneness } from './game/types.ts';
 
-const COLORS: Record<Doneness, { body: string; edge: string; mark: string }> = {
+export type FishLook = Doneness | 'batter';
+
+const COLORS: Record<FishLook, { body: string; edge: string; mark: string }> = {
   batter: { body: '#fbeccd', edge: '#ecd3a4', mark: '#e3c48e' },
   raw: { body: '#f7e2b5', edge: '#e2c286', mark: '#d6b071' },
   perfect: { body: '#e9a646', edge: '#c47a25', mark: '#b26a1c' },
@@ -14,7 +16,7 @@ export function Fish({
   size = 120,
   label,
 }: {
-  doneness?: Doneness;
+  doneness?: FishLook;
   size?: number;
   label?: string;
 }) {

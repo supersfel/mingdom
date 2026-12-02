@@ -1,0 +1,204 @@
+import { judge } from './bake.ts';
+import { payFor } from './economy.ts';
+import type { BakeSummary, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
+
+const MAX_CUSTOMERS = 3;
+/** Breads waiting to be sold; older ones are thrown away so saves stay small. */
+export const TRAY_MAX = 60;
+const SLOT_COUNTS = [3, 5, 7];
+const MOLD_BONUS_MS = 5_000;
+
+export interface Upgrade {
+  name: string;
+  description: string;
+  maxLevel: number;
+  /** Price of the next level, given the current level. */
+  cost: (level: number) => number;
+}
+
+export const UPGRADES: Record<UpgradeId, Upgrade> = {
+  slots: {
+    name: '더 큰 틀',
+    description: '한 번에 굽는 붕어빵 칸이 늘어나요 (3 → 5 → 7칸)',
+    maxLevel: 2,
+    cost: (level) => [1_500, 4_000][level] ?? Infinity,
+  },
+  custard: {
+    name: '슈크림',
+    description: '달콤한 슈크림 붕어빵을 팔 수 있어요',
+    maxLevel: 1,
+    cost: () => 2_000,
+  },
+  pizza: {
+    name: '피자 소',
+    description: '고소한 피자 붕어빵을 팔 수 있어요',
+    maxLevel: 1,
+    cost: () => 8_000,
+  },
+  goodMold: {
+    name: '좋은 무쇠 틀',
+    description: '딱 좋게 구워지는 시간이 5초 늘어나요',
+    maxLevel: 3,
+    cost: (level) => 3_000 * (level + 1),
+  },
+  sign: {
+    name: '예쁜 간판',
+    description: '손님이 더 자주 찾아와요',
+    maxLevel: 3,
+    cost: (level) => 2_500 * (level + 1),
+  },
+};
+
+const UNLOCKS: Partial<Record<UpgradeId, Filling>> = { custard: 'custard', pizza: 'pizza' };
+
+const emptySlots = (n: number): Slot[] => Array.from({ length: n }, () => ({ stage: 'empty' }));
+
+export function newGame(): GameState {
+  return {
+    version: 1,
+    money: 0,
+    unlocked: ['redBean'],
+    levels: { slots: 0, custard: 0, pizza: 0, goodMold: 0, sign: 0 },
+    mold: { slots: emptySlots(SLOT_COUNTS[0] ?? 3), closedAt: null },
+    tray: [],
+    customers: [],
+    lastBake: null,
+    stats: { baked: 0, perfect: 0, sold: 0, missed: 0, earnedToday: 0, bestDay: 0, day: '' },
+    nextId: 1,
+  };
+}
+
+/** Extra perfect-band time from the mold upgrade. */
+export const perfectBonusMs = (g: GameState) => g.levels.goodMold * MOLD_BONUS_MS;
+
+/** How often a new customer shows up. */
+export const customerEveryMs = (g: GameState) => 15_000 - g.levels.sign * 3_000;
+
+function updateSlot(g: GameState, i: number, from: Slot['stage'], next: (s: Slot) => Slot | null) {
+  const slot = g.mold.slots[i];
+  if (g.mold.closedAt !== null || !slot || slot.stage !== from) return g;
+  const replaced = next(slot);
+  if (!replaced) return g;
+  const slots = g.mold.slots.slice();
+  slots[i] = replaced;
+  return { ...g, mold: { ...g.mold, slots } };
+}
+
+export const pour = (g: GameState, i: number) =>
+  updateSlot(g, i, 'empty', () => ({ stage: 'batter' }));
+
+export const addFilling = (g: GameState, i: number, filling: Filling) =>
+  updateSlot(g, i, 'batter', () =>
+    g.unlocked.includes(filling) ? { stage: 'filled', filling } : null,
+  );
+
+export const top = (g: GameState, i: number) =>
+  updateSlot(g, i, 'filled', (s) =>
+    s.stage === 'filled' ? { stage: 'topped', filling: s.filling } : null,
+  );
+
+export function closeLid(g: GameState, now: number): GameState {
+  if (g.mold.closedAt !== null || g.mold.slots.every((s) => s.stage === 'empty')) return g;
+  return { ...g, mold: { ...g.mold, closedAt: now }, lastBake: null };
+}
+
+export function openLid(g: GameState, now: number): GameState {
+  const { closedAt } = g.mold;
+  if (closedAt === null) return g;
+  const summary: BakeSummary = { perfect: 0, raw: 0, overdone: 0, burnt: 0, wasted: 0 };
+  const tray = g.tray.slice();
+  let nextId = g.nextId;
+  for (const slot of g.mold.slots) {
+    if (slot.stage === 'empty') continue;
+    if (slot.stage !== 'topped') {
+      summary.wasted++;
+      continue;
+    }
+    const doneness = judge(now - closedAt, perfectBonusMs(g));
+    summary[doneness]++;
+    tray.push({ id: nextId++, filling: slot.filling, doneness });
+  }
+  const baked = summary.perfect + summary.raw + summary.overdone + summary.burnt;
+  return {
+    ...g,
+    mold: { slots: emptySlots(g.mold.slots.length), closedAt: null },
+    tray: tray.length > TRAY_MAX ? tray.slice(-TRAY_MAX) : tray,
+    nextId,
+    lastBake: summary,
+    stats: { ...g.stats, baked: g.stats.baked + baked, perfect: g.stats.perfect + summary.perfect },
+  };
+}
+
+/** Adds a customer if the queue has room. `random` returns [0, 1). */
+export function spawnCustomer(g: GameState, now: number, random: () => number): GameState {
+  if (g.customers.length >= MAX_CUSTOMERS) return g;
+  const filling = g.unlocked[Math.floor(random() * g.unlocked.length)] ?? 'redBean';
+  const count = 1 + Math.min(2, Math.floor(random() * 3));
+  const face = Math.floor(random() * 4);
+  const order: Order = {
+    id: g.nextId,
+    filling,
+    count,
+    arrivedAt: now,
+    patienceMs: 50_000 + count * 10_000,
+    face,
+  };
+  return { ...g, customers: [...g.customers, order], nextId: g.nextId + 1 };
+}
+
+export function dropImpatient(g: GameState, now: number): GameState {
+  const staying = g.customers.filter((c) => now - c.arrivedAt <= c.patienceMs);
+  if (staying.length === g.customers.length) return g;
+  const missed = g.customers.length - staying.length;
+  return { ...g, customers: staying, stats: { ...g.stats, missed: g.stats.missed + missed } };
+}
+
+export function serve(g: GameState, orderId: number, breadIds: number[]): GameState {
+  const order = g.customers.find((c) => c.id === orderId);
+  const ids = new Set(breadIds);
+  const breads = g.tray.filter((b) => ids.has(b.id));
+  if (!order || breads.length !== ids.size) return g;
+  const { ok, pay, tip } = payFor(order, breads);
+  if (!ok) return g;
+  const earned = pay + tip;
+  const earnedToday = g.stats.earnedToday + earned;
+  return {
+    ...g,
+    money: g.money + earned,
+    tray: g.tray.filter((b) => !ids.has(b.id)),
+    customers: g.customers.filter((c) => c.id !== orderId),
+    stats: {
+      ...g.stats,
+      sold: g.stats.sold + breads.length,
+      earnedToday,
+      bestDay: Math.max(g.stats.bestDay, earnedToday),
+    },
+  };
+}
+
+export function buy(g: GameState, id: UpgradeId): GameState {
+  const upgrade = UPGRADES[id];
+  const level = g.levels[id];
+  const price = upgrade.cost(level);
+  if (level >= upgrade.maxLevel || g.money < price) return g;
+  const levels = { ...g.levels, [id]: level + 1 };
+  const filling = UNLOCKS[id];
+  let mold = g.mold;
+  if (id === 'slots') {
+    const count = SLOT_COUNTS[level + 1] ?? g.mold.slots.length;
+    mold = { ...g.mold, slots: [...g.mold.slots, ...emptySlots(count - g.mold.slots.length)] };
+  }
+  return {
+    ...g,
+    money: g.money - price,
+    levels,
+    mold,
+    unlocked: filling && !g.unlocked.includes(filling) ? [...g.unlocked, filling] : g.unlocked,
+  };
+}
+
+/** Starts a new day's earnings when the local date changes. */
+export function rollDay(g: GameState, day: string): GameState {
+  if (g.stats.day === day) return g;
+  return { ...g, stats: { ...g.stats, day, earnedToday: 0 } };
+}
