@@ -85,5 +85,8 @@ export function createApp({
     }
   });
 
+  // Must stay last among API routes: stops unknown /api paths from reaching the SPA fallback.
+  app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404));
+
   return app;
 }

@@ -99,6 +99,14 @@ describe('GET /api/overview', () => {
     expect(res.headers.get('cache-control')).toContain('no-store');
   });
 
+  it('answers unknown API paths with a JSON 404 instead of falling through to the SPA', async () => {
+    const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, now });
+    app.get('*', (c) => c.html('<html>spa</html>')); // what node.ts adds after the API
+    const res = await app.request('/api/nope');
+    expect(res.status).toBe(404);
+    expect(res.headers.get('content-type')).toContain('application/json');
+  });
+
   it('sends a strict content security policy on every route', async () => {
     const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, now });
     const csp = (await app.request('/anything')).headers.get('content-security-policy') ?? '';
