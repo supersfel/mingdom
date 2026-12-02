@@ -22,6 +22,7 @@ describe('parseProjectCard', () => {
       name: '관리 대시보드',
       status: '개발',
       url: 'https://hq.example.dev',
+      icon: '관',
       summary: 'mingdom 진행 상황을 한눈에 보는 대시보드.',
     });
   });
@@ -32,6 +33,7 @@ describe('parseProjectCard', () => {
       name: 'web',
       status: '기획',
       url: null,
+      icon: 'w',
       summary: '',
     });
   });
@@ -52,5 +54,19 @@ describe('parseProjectCard', () => {
     const card = parseProjectCard('a', '---\r\nname: A\r\n---\r\n# A\r\n\r\nhello\r\n');
     expect(card.name).toBe('A');
     expect(card.summary).toBe('hello');
+  });
+
+  it('reads an app icon, or uses the first letter of the name', () => {
+    const card = (front: string) => parseProjectCard('b', `---\n${front}\n---\n`);
+    expect(card('name: 붕어빵 가게\nicon: 🐟').icon).toBe('🐟');
+    expect(card('name: 붕어빵 가게').icon).toBe('붕');
+  });
+
+  it('keeps the icon to one short symbol', () => {
+    const card = (front: string) => parseProjectCard('b', `---\n${front}\n---\n`);
+    expect(card('name: A\nicon: <script>alert(1)</script>').icon).toBe('<');
+    expect(card('name: A\nicon: 👩‍💻 extra').icon).toBe('👩‍💻');
+    // The template leaves only a comment: fall back to the name.
+    expect(card('name: A\nicon: # 이모지 하나').icon).toBe('A');
   });
 });

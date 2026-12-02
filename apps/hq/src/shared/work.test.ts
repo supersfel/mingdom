@@ -108,7 +108,14 @@ const issue = (overrides: Partial<Issue>): Issue => ({
 
 describe('groupCategories', () => {
   const projects: ProjectCard[] = [
-    { slug: 'hq', name: '관리 대시보드', status: '운영', url: null, summary: '폰에서 보는 현황판' },
+    {
+      slug: 'hq',
+      name: '관리 대시보드',
+      status: '운영',
+      url: null,
+      icon: '관',
+      summary: '폰에서 보는 현황판',
+    },
   ];
 
   it('counts work per category and names it from the project card', () => {

@@ -47,6 +47,8 @@ export interface ProjectCard {
   name: string;
   status: string;
   url: string | null;
+  /** One symbol (emoji or letter) for the app shortcut. */
+  icon: string;
   summary: string;
 }
 

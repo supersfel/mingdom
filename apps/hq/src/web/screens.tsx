@@ -1,5 +1,6 @@
 import { AnimatePresence, LayoutGroup, m } from 'motion/react';
 import { useMemo, useState } from 'react';
+import { launcherApps } from '../shared/apps.ts';
 import { displayLabels } from '../shared/labels.ts';
 import { relativeTimeKo } from '../shared/time.ts';
 import type { Category, Issue, IssueStatus, Overview, PullRequest } from '../shared/types.ts';
@@ -13,6 +14,7 @@ import {
   listVariants,
   spring,
 } from './ui.tsx';
+import { useInstall } from './install.ts';
 
 export interface ScreenProps {
   data: Overview;
@@ -69,6 +71,8 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
         onRefresh={refresh}
       />
       <m.div className="stack" variants={listVariants} initial="hidden" animate="show">
+        <MyApps projects={data.projects} />
+
         <div className="overview">
           <Card
             className="hero"
@@ -454,6 +458,58 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
         </m.div>
       )}
     </>
+  );
+}
+
+/* ───────────── My apps (the super-app launcher) ───────────── */
+
+function MyApps({ projects }: { projects: Overview['projects'] }) {
+  const apps = useMemo(() => launcherApps(projects), [projects]);
+  const install = useInstall();
+  return (
+    <m.section variants={itemVariants} className="section launcher" aria-labelledby="apps-title">
+      <div className="section__head">
+        <h2 id="apps-title">내 앱</h2>
+        {install && (
+          <m.button
+            type="button"
+            className="pill-button"
+            whileTap={{ scale: 0.94 }}
+            onClick={() => void install()}
+          >
+            앱으로 설치
+          </m.button>
+        )}
+      </div>
+      {apps.length === 0 ? (
+        <div className="list">
+          <Empty
+            emoji="📱"
+            title="아직 열 수 있는 앱이 없어요"
+            body="앱을 배포하면 여기에 생겨요."
+          />
+        </div>
+      ) : (
+        <div className="launcher__grid">
+          {apps.map((app) => (
+            <m.a
+              key={app.slug}
+              className="launcher__app"
+              href={app.url ?? undefined}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${app.name} 열기`}
+              whileTap={{ scale: 0.92 }}
+            >
+              <span className="launcher__icon" aria-hidden>
+                {app.icon}
+              </span>
+              <span className="launcher__name">{app.name}</span>
+            </m.a>
+          ))}
+        </div>
+      )}
+    </m.section>
   );
 }
 
