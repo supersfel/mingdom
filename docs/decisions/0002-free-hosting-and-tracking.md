@@ -11,7 +11,7 @@
 
 - 할 일: **GitHub Issues + Projects 보드**. PR과 자동 연결되고 폰 GitHub 앱으로 볼 수 있으며 무료. Jira는 1인 사용에 과하고, Notion은 코드와 상태가 어긋나기 쉬워 쓰지 않는다.
 - 앱 정보: 레포 안 `apps/<name>/PROJECT.md`. 코드와 함께 PR로 갱신된다.
-- 대시보드(`apps/hq`, 추후): GitHub API와 `PROJECT.md`를 읽어 보여준다. 별도 DB 없음. 이 데스크탑에서 실행하고 Tailscale(무료)로 폰에서만 접속한다.
+- 대시보드(`apps/hq`, 추후): GitHub API와 `PROJECT.md`를 읽어 보여준다. 별도 DB 없음. (ADR 0004에서 변경: Cloudflare 배포 + GitHub 로그인 보호)
 - 공개 서비스가 생기면 Cloudflare Pages/Workers + D1 무료 플랜을 기본으로 한다 (휴면 정지 없음, 카드 등록 불필요).
 
 ## 결과

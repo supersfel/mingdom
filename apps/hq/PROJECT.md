@@ -11,7 +11,7 @@ mingdom의 할 일, PR, 프로젝트 현황을 폰에서 한눈에 보는 대시
 ## 현황
 
 - 상태: 개발 (로컬 실행)
-- 배포: 없음. 후속 이슈에서 Cloudflare Pages + Access(로그인 보호)로 무료 배포 예정
+- 배포: 없음. Cloudflare Pages + Workers, GitHub 로그인 보호로 무료 배포 예정 (ADR 0004, #8)
 - 스택: Vite + React + Motion(애니메이션), API는 Hono (Node 로컬 실행, 이후 Cloudflare Workers)
 - 데이터 저장소: 없음. GitHub GraphQL API와 `apps/*/PROJECT.md`를 그대로 읽음 (서버에서 30초 캐시)
 - 무료 한도 메모: GitHub API 5,000 요청/시간. 30초 캐시로 시간당 최대 120 요청
@@ -41,5 +41,7 @@ GitHub 토큰은 `GITHUB_TOKEN` 환경 변수, 없으면 `gh auth token`을 서�
 
 ## 다음 할 일
 
-- 무료 배포 (Cloudflare Pages + Access)
+- 무료 배포 + GitHub 로그인 (#8)
+- 칸반 드래그 앤 드롭, 할 일 바로 추가 (#11)
+- 설치형 웹앱(PWA)과 완료 알림 (#12)
 - 진행 상태를 GitHub Projects 보드와 연동
