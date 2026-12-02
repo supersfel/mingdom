@@ -54,6 +54,14 @@ describe('GET /api/overview', () => {
     expect(body.projects).toEqual([
       { slug: 'hq', name: 'HQ', status: '개발', url: null, summary: '소개' },
     ]);
+    expect(body.categories).toEqual([
+      {
+        key: 'etc',
+        name: '기타',
+        description: '아직 분류하지 않은 작업',
+        counts: { todo: 0, inProgress: 1, done: 0 },
+      },
+    ]);
   });
 
   it('caches the GitHub snapshot so rapid reloads do not hit the API', async () => {

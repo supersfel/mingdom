@@ -30,6 +30,16 @@ const QUERY = /* GraphQL */ `
           createdAt
           updatedAt
           closedAt
+          body
+          projectItems(first: 3) {
+            nodes {
+              fieldValueByName(name: "Status") {
+                ... on ProjectV2ItemFieldSingleSelectValue {
+                  name
+                }
+              }
+            }
+          }
           labels(first: 10) {
             nodes {
               name

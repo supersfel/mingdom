@@ -45,6 +45,15 @@ describe('fetchRepoSnapshot', () => {
     expect(snapshot.projectFiles).toEqual([{ slug: 'hq', text: '# hq' }]);
   });
 
+  it('asks for issue descriptions and the board Status column', async () => {
+    const fetchImpl = mockFetch(graphqlResponse);
+    await fetchRepoSnapshot({ fetchImpl, token: 't', repo: 'o/r' });
+    const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    const query = JSON.parse(init.body as string).query as string;
+    expect(query).toMatch(/\bbody\b/);
+    expect(query).toContain('fieldValueByName(name: "Status")');
+  });
+
   it('returns no project files when apps/ does not exist yet', async () => {
     const body = structuredClone(graphqlResponse);
     (body.data.repository as { apps: unknown }).apps = null;

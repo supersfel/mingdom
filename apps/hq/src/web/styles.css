@@ -336,44 +336,196 @@ h2 {
   color: var(--red);
 }
 
-/* Segmented control */
-.segmented {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 4px;
-  margin-bottom: 14px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--sub) 12%, transparent);
+/* Category chips (task board filter) */
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -20px 16px;
+  padding: 2px 20px;
 }
-.segmented__item {
+.chips::-webkit-scrollbar {
+  display: none;
+}
+.chips__item {
   position: relative;
+  flex: none;
   height: 40px;
-  border-radius: 12px;
+  padding: 0 16px;
+  border-radius: 99px;
   font-size: 15px;
   font-weight: 600;
   color: var(--sub);
+  background: var(--card);
+  box-shadow: var(--shadow);
   transition: color 0.2s;
 }
-.segmented__item.is-active {
-  color: var(--text);
+.chips__item.is-active {
+  color: #fff;
 }
-.segmented__pill {
+.chips__pill {
   position: absolute;
   inset: 0;
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow: 0 1px 4px rgb(16 24 40 / 0.08);
+  border-radius: 99px;
+  background: var(--text);
 }
-.segmented__text {
+.chips__text {
   position: relative;
 }
-.segmented__count {
+
+/* Work cards */
+.work-grid {
+  display: grid;
+  gap: 12px;
+}
+.work {
+  display: block;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  border-left: 4px solid transparent;
+}
+.work--in_progress {
+  border-left-color: var(--primary);
+}
+.work--done {
+  opacity: 0.75;
+}
+.work__title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.work__summary {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sub);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.work__meta {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
   color: var(--faint);
+}
+
+/* Categories */
+.cat-grid {
+  display: grid;
+  gap: 12px;
+}
+.cat__name {
+  font-size: 17px;
+  font-weight: 700;
+}
+.cat__desc {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.cat__bar {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  margin-top: 14px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: var(--press);
+}
+.cat__seg {
+  flex-basis: 0;
+  min-width: 0;
+}
+.cat__seg--done {
+  background: var(--green);
+}
+.cat__seg--doing {
+  background: var(--primary);
+}
+.cat__seg--todo {
+  background: var(--faint);
+}
+.cat__counts {
+  margin-top: 10px;
+  display: flex;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
   font-variant-numeric: tabular-nums;
 }
-.is-active .segmented__count {
+.cat__counts .is-doing {
   color: var(--primary);
+}
+.cat__counts .is-done {
+  color: var(--green);
+}
+
+/* Task board: columns swipe sideways on narrow screens, sit side by side on wide ones */
+.board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  align-items: start;
+  margin: 0 -20px;
+  padding: 0 20px 4px;
+}
+.board::-webkit-scrollbar {
+  display: none;
+}
+.column {
+  scroll-snap-align: start;
+  min-width: 0;
+  padding: 14px 12px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--sub) 8%, transparent);
+}
+.column__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px 12px;
+}
+.column__title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.column__count {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+.column__list {
+  display: grid;
+  gap: 10px;
+}
+.column__empty,
+.column__more {
+  padding: 18px 6px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--faint);
+}
+.column__more {
+  padding: 6px;
 }
 
 /* Projects */
@@ -615,8 +767,22 @@ h2 {
   .row {
     padding: 16px 24px;
   }
-  .segmented {
-    max-width: 480px;
+  .chips {
+    margin: 0 0 18px;
+    padding: 2px 0;
+  }
+  .work-grid,
+  .cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .board {
+    grid-auto-flow: initial;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    align-items: start;
   }
   .stack--cards {
     display: grid;
@@ -629,6 +795,9 @@ h2 {
 }
 
 @media (min-width: 1000px) {
+  .cat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
   .stack--cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
