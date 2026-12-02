@@ -139,7 +139,8 @@ pnpm --filter @mingdom/<name> test   # 특정 패키지만
 - 유료가 필요해 보이면 멈추고 사용자에게 묻는다 (무료 대안과 비교해서). 상업화 단계에서 사용자가 결정한다.
 - 무료 한도(요청 수, 저장 용량, 휴면 정지 등)를 `PROJECT.md`와 결정 기록에 적어둔다.
 - 기본 선택:
-  - 개인용 도구(대시보드 등): **이 데스크탑에서 실행 + Tailscale**로 폰에서 접속 (외부 공개 안 함)
+  - 개인용 도구(대시보드 등): **Cloudflare Pages + Workers**로 배포하고 **GitHub 로그인(사용자 계정만 허용)**으로 보호. 폰, 노트북 어디서든 접속 (ADR 0004)
+  - 폰에서는 **설치형 웹앱(PWA)**으로 쓴다. 별도 네이티브 앱은 꼭 필요할 때만
   - 공개 웹: **Cloudflare Pages / Workers** (무료, 휴면 없음)
   - DB: **Cloudflare D1**(SQLite) 우선, Postgres가 꼭 필요하면 Neon 무료 플랜
   - 데이터가 GitHub에 이미 있으면(이슈, PR, 파일) DB를 만들지 않고 GitHub API를 쓴다
