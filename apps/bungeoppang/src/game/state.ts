@@ -1,6 +1,6 @@
 import { judge } from './bake.ts';
 import { payFor } from './economy.ts';
-import type { BakeSummary, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
+import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
 
 const MAX_CUSTOMERS = 3;
 /** Breads waiting to be sold; older ones are thrown away so saves stay small. */
@@ -59,7 +59,7 @@ export function newGame(): GameState {
     money: 0,
     unlocked: ['redBean'],
     levels: { slots: 0, custard: 0, pizza: 0, goodMold: 0, sign: 0 },
-    mold: { slots: emptySlots(SLOT_COUNTS[0] ?? 3), closedAt: null },
+    mold: { slots: emptySlots(SLOT_COUNTS[0] ?? 3), closedAt: null, fresh: [] },
     tray: [],
     customers: [],
     lastBake: null,
@@ -81,11 +81,28 @@ function updateSlot(g: GameState, i: number, from: Slot['stage'], next: (s: Slot
   if (!replaced) return g;
   const slots = g.mold.slots.slice();
   slots[i] = replaced;
-  return { ...g, mold: { ...g.mold, slots } };
+  const fresh = g.mold.fresh.slice();
+  if (fresh[i] != null) fresh[i] = null;
+  return { ...g, mold: { ...g.mold, slots, fresh } };
+}
+
+/** The just-baked bread still sitting in cavity i (null once taken out or sold). */
+export function freshIn(g: GameState, i: number): Bread | null {
+  const id = g.mold.fresh[i];
+  if (id == null) return null;
+  return g.tray.find((b) => b.id === id) ?? null;
+}
+
+/** Lifts the baked bread out of cavity i onto the rack. */
+export function takeOut(g: GameState, i: number): GameState {
+  if (g.mold.fresh[i] == null) return g;
+  const fresh = g.mold.fresh.slice();
+  fresh[i] = null;
+  return { ...g, mold: { ...g.mold, fresh } };
 }
 
 export const pour = (g: GameState, i: number) =>
-  updateSlot(g, i, 'empty', () => ({ stage: 'batter' }));
+  freshIn(g, i) ? g : updateSlot(g, i, 'empty', () => ({ stage: 'batter' }));
 
 export const addFilling = (g: GameState, i: number, filling: Filling) =>
   updateSlot(g, i, 'batter', () =>
@@ -99,7 +116,7 @@ export const top = (g: GameState, i: number) =>
 
 export function closeLid(g: GameState, now: number): GameState {
   if (g.mold.closedAt !== null || g.mold.slots.every((s) => s.stage === 'empty')) return g;
-  return { ...g, mold: { ...g.mold, closedAt: now }, lastBake: null };
+  return { ...g, mold: { ...g.mold, closedAt: now, fresh: [] }, lastBake: null };
 }
 
 export function openLid(g: GameState, now: number): GameState {
@@ -108,7 +125,9 @@ export function openLid(g: GameState, now: number): GameState {
   const summary: BakeSummary = { perfect: 0, raw: 0, overdone: 0, burnt: 0, wasted: 0 };
   const tray = g.tray.slice();
   let nextId = g.nextId;
+  const fresh: (number | null)[] = [];
   for (const slot of g.mold.slots) {
+    fresh.push(null);
     if (slot.stage === 'empty') continue;
     if (slot.stage !== 'topped') {
       summary.wasted++;
@@ -116,12 +135,13 @@ export function openLid(g: GameState, now: number): GameState {
     }
     const doneness = judge(now - closedAt, perfectBonusMs(g));
     summary[doneness]++;
+    fresh[fresh.length - 1] = nextId;
     tray.push({ id: nextId++, filling: slot.filling, doneness });
   }
   const baked = summary.perfect + summary.raw + summary.overdone + summary.burnt;
   return {
     ...g,
-    mold: { slots: emptySlots(g.mold.slots.length), closedAt: null },
+    mold: { slots: emptySlots(g.mold.slots.length), closedAt: null, fresh },
     tray: tray.length > TRAY_MAX ? tray.slice(-TRAY_MAX) : tray,
     nextId,
     lastBake: summary,

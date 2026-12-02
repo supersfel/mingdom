@@ -57,9 +57,15 @@ export function load(text: string | null): GameState {
     isObj(data.mold) &&
     listOf(data.mold.slots, isSlot, 7) &&
     (data.mold.closedAt === null || isNum(data.mold.closedAt)) &&
+    (data.mold.fresh === undefined || listOf(data.mold.fresh, (x) => x === null || isNum(x), 7)) &&
     listOf(data.tray, isBread, 500) &&
     listOf(data.customers, isOrder, 3) &&
     isObj(data.stats);
-  if (!ok || !isObj(data.stats)) return fresh;
-  return { ...fresh, ...data, stats: { ...fresh.stats, ...data.stats } } as GameState;
+  if (!ok || !isObj(data.stats) || !isObj(data.mold)) return fresh;
+  return {
+    ...fresh,
+    ...data,
+    mold: { ...fresh.mold, ...data.mold },
+    stats: { ...fresh.stats, ...data.stats },
+  } as GameState;
 }

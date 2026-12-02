@@ -29,7 +29,7 @@ beforeEach(() => {
   vi.spyOn(Date, 'now').mockImplementation(() => now);
   vi.spyOn(Math, 'random').mockReturnValue(0.1);
   localStorage.clear();
-  Object.defineProperty(window, 'innerWidth', { configurable: true, value: 884 });
+  Object.defineProperty(window, 'innerWidth', { configurable: true, value: 940 });
 });
 
 afterEach(() => {
@@ -47,7 +47,7 @@ describe('customers', () => {
 
     now += 16_000;
     act(() => vi.advanceTimersByTime(1_000));
-    expect(within(line).getByText('팥 1개 주세요')).toBeInTheDocument();
+    expect(within(line).getByText('팥 1개')).toBeInTheDocument();
   });
 
   it('pay for the best matching breads when served', async () => {

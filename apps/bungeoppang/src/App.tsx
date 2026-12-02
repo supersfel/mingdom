@@ -2,26 +2,19 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPlayer, loadSettings, saveSettings, type Settings } from './feedback.ts';
 import { cuesFor } from './game/cues.ts';
 import { makeSound } from './sounds.ts';
-import { MoneyBadge } from './Money.tsx';
+import { ArtDefs } from './art/ArtDefs.tsx';
 import { RecordsScreen, StoreScreen } from './Screens.tsx';
+import { Sheet } from './Sheet.tsx';
 import { Shop } from './Shop.tsx';
 import { closeLid, customerEveryMs, dropImpatient, openLid, spawnCustomer } from './game/state.ts';
 import { useFold } from './useFold.ts';
 import { useGame } from './useGame.ts';
 
-const TABS = [
-  { id: 'shop', label: '가게', icon: 'M4 10h16l-1.5-5h-13zM5 10v9h14v-9M9 19v-5h6v5' },
-  { id: 'store', label: '상점', icon: 'M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0' },
-  { id: 'records', label: '기록', icon: 'M5 19V11M12 19V5M19 19v-6' },
-] as const;
-
-type TabId = (typeof TABS)[number]['id'];
-
 export function App() {
-  const [tab, setTab] = useState<TabId>('shop');
+  const [sheet, setSheet] = useState<'store' | 'records' | null>(null);
+  const closeSheet = useCallback(() => setSheet(null), []);
   const [game, update] = useGame();
   const [fold, foldDispatch] = useFold();
-  const money = game.money;
 
   const setLid = useCallback(
     (closed: boolean) => update((g) => (closed ? closeLid(g, Date.now()) : openLid(g, Date.now()))),
@@ -115,57 +108,25 @@ export function App() {
 
   return (
     <div className="app">
-      <main className="screen" key={tab}>
-        {tab === 'shop' && (
-          <>
-            <header className="header">
-              <div>
-                <p className="eyebrow">오늘도 따끈하게</p>
-                <h1>붕어빵 가게</h1>
-              </div>
-              <MoneyBadge money={money} />
-            </header>
-            <Shop
-              game={game}
-              update={update}
-              wide={fold.wide}
-              canDetect={fold.canDetect}
-              onLid={onLid}
-            />
-          </>
-        )}
-        {tab === 'store' && <StoreScreen game={game} update={update} />}
-        {tab === 'records' && (
+      <ArtDefs />
+      <Shop
+        game={game}
+        update={update}
+        wide={fold.wide}
+        canDetect={fold.canDetect}
+        onLid={onLid}
+        onMenu={setSheet}
+      />
+      {sheet === 'store' && (
+        <Sheet label="상점" onClose={closeSheet}>
+          <StoreScreen game={game} update={update} />
+        </Sheet>
+      )}
+      {sheet === 'records' && (
+        <Sheet label="기록" onClose={closeSheet}>
           <RecordsScreen game={game} settings={settings} onSettings={changeSettings} />
-        )}
-      </main>
-
-      <nav className="tabbar" aria-label="메인 탭">
-        <div className="tabbar__inner" role="tablist">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={tab === t.id}
-              className={`tab ${tab === t.id ? 'is-active' : ''}`}
-              onClick={() => setTab(t.id)}
-            >
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
-                <path
-                  d={t.icon}
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span>{t.label}</span>
-            </button>
-          ))}
-        </div>
-      </nav>
+        </Sheet>
+      )}
     </div>
   );
 }
