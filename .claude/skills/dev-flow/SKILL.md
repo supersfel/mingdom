@@ -11,6 +11,13 @@ description: mingdom 레포의 기본 작업 흐름. 기능 추가, 버그 수�
 
 - 요청을 한 문장 목표로 정리하고, 완료 기준(어떤 테스트가 통과하면 끝인지)을 정한다.
 - 크면 PR 단위로 쪼갠다. 한 PR = 한 목적.
+- 이슈를 만든다 (이미 있으면 그것을 쓴다). 레이블과 보드 상태는 CLAUDE.md "이슈·프로젝트 보드"를 따른다.
+
+```powershell
+gh issue create --title "<요약>" --body-file <파일> --label "type:feat,priority:normal,area:repo"
+gh project item-add <보드번호> --owner supersfel --url <이슈 URL>
+# 보드 Status를 In Progress로: gh project item-edit (필드/옵션 ID는 gh project field-list 로 확인)
+```
 
 ## 1. 브랜치
 
@@ -49,6 +56,8 @@ gh pr create --base main --title "<type>(<scope>): <요약>" --body-file <본문
 ```
 
 - 본문은 `.github/pull_request_template.md` 형식을 채운다 (임시 파일에 써서 `--body-file`로).
+- 본문에 `Closes #<이슈번호>`를 넣어 머지 때 이슈가 자동으로 닫히게 한다.
+- 앱에 영향이 있으면 `apps/<name>/PROJECT.md`를 같은 PR에서 갱신한다.
 - 커밋 메시지 끝에 Co-Authored-By 줄, PR 본문 끝에 Claude Code 생성 표기를 붙인다.
 
 ## 6. 셀프리뷰
