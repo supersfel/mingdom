@@ -19,7 +19,7 @@ const rng = (values: number[]) => {
   return () => values[i++ % values.length] ?? 0;
 };
 // filling, count, face, wish roll, which locked filling
-const WISH = [0.1, 0.1, 0.1, 0.9, 0.0];
+const WISH = [0.1, 0.1, 0.1, 0.99, 0.0];
 const NO_WISH = [0.1, 0.1, 0.1, 0.5];
 
 describe('customers who want a filling you have not opened yet', () => {
@@ -29,6 +29,12 @@ describe('customers who want a filling you have not opened yet', () => {
     expect(order?.filling).toBe('sweetPotato');
     expect(isWish(g, order!)).toBe(true);
     expect(order?.patienceMs).toBe(25_000);
+  });
+
+  it('are rare: about one customer in twelve', () => {
+    // The wish roll must clear 1 - 1/12, so a 0.9 roll is an ordinary customer.
+    const g = spawnCustomer(newGame(), 0, rng([0.1, 0.1, 0.1, 0.9]));
+    expect(isWish(g, g.customers[0]!)).toBe(false);
   });
 
   it('mostly ask for what you can bake', () => {

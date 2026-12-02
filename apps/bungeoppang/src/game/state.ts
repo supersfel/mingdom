@@ -5,7 +5,7 @@ import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } f
 
 const MAX_CUSTOMERS = 3;
 /** Share of customers asking for a filling that is still locked (while any is). */
-const WISH_CHANCE = 0.25;
+const WISH_CHANCE = 1 / 12;
 const WISH_PATIENCE_MS = 25_000;
 /** Breads waiting to be sold; older ones are thrown away so saves stay small. */
 export const TRAY_MAX = 60;
