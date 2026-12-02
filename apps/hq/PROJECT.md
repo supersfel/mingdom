@@ -11,10 +11,11 @@ mingdom의 할 일, PR, 프로젝트 현황을 폰에서 한눈에 보는 대시
 ## 현황
 
 - 상태: 개발 (로컬 실행)
-- 배포: 없음. Cloudflare Pages + Workers, GitHub 로그인 보호로 무료 배포 예정 (ADR 0004, #8)
-- 스택: Vite + React + Motion(애니메이션), API는 Hono (Node 로컬 실행, 이후 Cloudflare Workers)
+- 배포: Cloudflare Workers(정적 자산 포함) 준비 완료, 첫 배포 대기 (사용자 wrangler login 필요, #8)
+- 스택: Vite + React + Motion, API는 Hono (로컬은 Node, 배포는 Cloudflare Workers)
+- 로그인: GitHub OAuth, supersfel 계정만 허용. 로그인 사용자의 토큰을 암호화 쿠키에 보관 (서버에 장기 토큰 없음)
 - 데이터 저장소: 없음. GitHub GraphQL API와 `apps/*/PROJECT.md`를 그대로 읽음 (서버에서 30초 캐시)
-- 무료 한도 메모: GitHub API 5,000 요청/시간. 30초 캐시로 시간당 최대 120 요청
+- 무료 한도 메모: GitHub API 5,000 요청/시간(30초 캐시로 시간당 최대 120), Workers 무료 하루 10만 요청
 
 ## 화면
 
@@ -31,6 +32,8 @@ mingdom의 할 일, PR, 프로젝트 현황을 폰에서 한눈에 보는 대시
 pnpm --filter hq build
 pnpm --filter hq start   # http://127.0.0.1:8787
 pnpm --filter hq dev     # 개발 모드 (http://127.0.0.1:5173)
+pnpm --filter hq dev:worker   # Workers 환경으로 로컬 확인
+pnpm --filter hq deploy  # Cloudflare 배포 (.claude/skills/deploy)
 ```
 
 GitHub 토큰은 `GITHUB_TOKEN` 환경 변수, 없으면 `gh auth token`을 서버에서만 사용한다.

@@ -29,7 +29,9 @@ function getToken(): Promise<string> {
 
 const app = createApp({
   repo: REPO,
-  loadSnapshot: async () => fetchRepoSnapshot({ token: await getToken(), repo: REPO }),
+  // Local-only server: always acts as the `gh` user logged in on this PC.
+  getToken,
+  loadSnapshot: (token) => fetchRepoSnapshot({ token, repo: REPO }),
 });
 
 if (existsSync(DIST)) {

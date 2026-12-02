@@ -640,3 +640,25 @@ h2 {
     animation: none;
   }
 }
+
+/* Login */
+.login__mark {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--primary);
+}
+.button--github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: var(--text);
+  color: var(--bg);
+}

@@ -6,6 +6,8 @@ const AUTO_REFRESH_MS = 60_000;
 export interface OverviewState {
   data: Overview | null;
   error: boolean;
+  /** The deployed dashboard needs a GitHub login first. */
+  needsLogin: boolean;
   loading: boolean;
   refresh: () => void;
 }
@@ -13,6 +15,7 @@ export interface OverviewState {
 export function useOverview(): OverviewState {
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState(false);
+  const [needsLogin, setNeedsLogin] = useState(false);
   const [loading, setLoading] = useState(true);
   const controller = useRef<AbortController | null>(null);
 
@@ -24,8 +27,14 @@ export function useOverview(): OverviewState {
 
     fetch('/api/overview', { signal: ctrl.signal })
       .then(async (res) => {
+        if (res.status === 401) {
+          setNeedsLogin(true);
+          setData(null);
+          return;
+        }
         if (!res.ok) throw new Error(String(res.status));
         setData((await res.json()) as Overview);
+        setNeedsLogin(false);
         setError(false);
       })
       .catch((e: unknown) => {
@@ -54,5 +63,5 @@ export function useOverview(): OverviewState {
     };
   }, [refresh]);
 
-  return { data, error, loading, refresh };
+  return { data, error, needsLogin, loading, refresh };
 }

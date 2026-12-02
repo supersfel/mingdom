@@ -48,11 +48,16 @@
   - 우선순위 1개: `priority:high` `priority:normal` `priority:low` (모르면 normal)
   - 영역: `area:repo` 또는 `app:<앱이름>` (새 앱을 만들 때 `app:` 레이블도 만든다)
 - 이슈 본문은 `.github/ISSUE_TEMPLATE/task.md` 형식 (목표, 완료 기준, 메모).
+- 보드: https://github.com/users/supersfel/projects/2 (번호 `2`, project id `PVT_kwHOBODxms4BuPN9`)
+  - Status 필드 id `PVTSSF_lAHOBODxms4BuPN9zhsUqDI`, 옵션 id: Todo `f75ad846` · In Progress `47fc9ee4` · Done `98236657`
+  - 이슈가 닫히거나 PR이 머지되면 GitHub 기본 워크플로가 `Done`으로 옮긴다.
 - 명령 예시:
 
-```powershell
+```bash
 gh issue create --title "<요약>" --body-file <파일> --label "type:feat,priority:normal,app:web"
-gh project item-add <보드번호> --owner supersfel --url <이슈 URL>
+item=$(gh project item-add 2 --owner supersfel --url <이슈 URL> --format json --jq .id)
+gh project item-edit --id "$item" --project-id PVT_kwHOBODxms4BuPN9 \
+  --field-id PVTSSF_lAHOBODxms4BuPN9zhsUqDI --single-select-option-id 47fc9ee4   # In Progress
 ```
 
 ## 1-2. 프로젝트 카드 (앱별 정보)
@@ -139,7 +144,7 @@ pnpm --filter @mingdom/<name> test   # 특정 패키지만
 - 유료가 필요해 보이면 멈추고 사용자에게 묻는다 (무료 대안과 비교해서). 상업화 단계에서 사용자가 결정한다.
 - 무료 한도(요청 수, 저장 용량, 휴면 정지 등)를 `PROJECT.md`와 결정 기록에 적어둔다.
 - 기본 선택:
-  - 개인용 도구(대시보드 등): **Cloudflare Pages + Workers**로 배포하고 **GitHub 로그인(사용자 계정만 허용)**으로 보호. 폰, 노트북 어디서든 접속 (ADR 0004)
+  - 개인용 도구(대시보드 등): **Cloudflare Workers(정적 자산 포함)**로 배포하고 **GitHub 로그인(사용자 계정만 허용)**으로 보호. 폰, 노트북 어디서든 접속 (ADR 0004)
   - 폰에서는 **설치형 웹앱(PWA)**으로 쓴다. 별도 네이티브 앱은 꼭 필요할 때만
   - 공개 웹: **Cloudflare Pages / Workers** (무료, 휴면 없음)
   - DB: **Cloudflare D1**(SQLite) 우선, Postgres가 꼭 필요하면 Neon 무료 플랜

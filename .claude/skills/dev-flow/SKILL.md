@@ -13,10 +13,12 @@ description: mingdom 레포의 기본 작업 흐름. 기능 추가, 버그 수�
 - 크면 PR 단위로 쪼갠다. 한 PR = 한 목적.
 - 이슈를 만든다 (이미 있으면 그것을 쓴다). 레이블과 보드 상태는 CLAUDE.md "이슈·프로젝트 보드"를 따른다.
 
-```powershell
+```bash
 gh issue create --title "<요약>" --body-file <파일> --label "type:feat,priority:normal,area:repo"
-gh project item-add <보드번호> --owner supersfel --url <이슈 URL>
-# 보드 Status를 In Progress로: gh project item-edit (필드/옵션 ID는 gh project field-list 로 확인)
+item=$(gh project item-add 2 --owner supersfel --url <이슈 URL> --format json --jq .id)
+# 작업을 시작하면 In Progress로 (ID는 CLAUDE.md "이슈·프로젝트 보드" 참고)
+gh project item-edit --id "$item" --project-id PVT_kwHOBODxms4BuPN9 \
+  --field-id PVTSSF_lAHOBODxms4BuPN9zhsUqDI --single-select-option-id 47fc9ee4
 ```
 
 ## 1. 브랜치

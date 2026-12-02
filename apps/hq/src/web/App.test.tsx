@@ -119,6 +119,17 @@ describe('App', () => {
     await waitFor(() => expect(screen.queryByText('관리 대시보드 만들기')).not.toBeInTheDocument());
   });
 
+  it('asks to sign in with GitHub when the session is missing', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('{}', { status: 401 })),
+    );
+    render(<App />);
+    const login = await screen.findByRole('link', { name: 'GitHub로 로그인' });
+    expect(login).toHaveAttribute('href', '/auth/login');
+    expect(screen.queryByRole('button', { name: '다시 시도' })).not.toBeInTheDocument();
+  });
+
   it('shows a friendly error with retry when the API fails', async () => {
     vi.stubGlobal(
       'fetch',

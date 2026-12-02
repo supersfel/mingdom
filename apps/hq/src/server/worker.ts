@@ -1,0 +1,58 @@
+// Cloudflare Workers entry: serves the built SPA (static assets) plus the API,
+// protected by GitHub login. Local development keeps using node.ts.
+import type { Hono } from 'hono';
+import { createApp } from './app.ts';
+import { createAuthRoutes, sessionFromCookieHeader } from './auth.ts';
+import { fetchRepoSnapshot } from './github.ts';
+
+export interface Env {
+  ASSETS: { fetch(request: Request): Promise<Response> };
+  GITHUB_CLIENT_ID: string;
+  GITHUB_CLIENT_SECRET: string;
+  SESSION_SECRET: string;
+  ALLOWED_LOGIN: string;
+  HQ_REPO: string;
+}
+
+const MIN_SECRET_LENGTH = 32;
+
+export function createWorkerApp(env: Env, fetchImpl: typeof fetch = fetch): Hono {
+  if (!env.SESSION_SECRET || env.SESSION_SECRET.length < MIN_SECRET_LENGTH) {
+    throw new Error('SESSION_SECRET is missing or too short');
+  }
+
+  const app = createApp({
+    repo: env.HQ_REPO,
+    getToken: async (c) =>
+      (await sessionFromCookieHeader(c.req.header('cookie'), env.SESSION_SECRET))?.token ?? null,
+    loadSnapshot: (token) => fetchRepoSnapshot({ token, repo: env.HQ_REPO, fetchImpl }),
+  });
+
+  app.route(
+    '/auth',
+    createAuthRoutes({
+      clientId: env.GITHUB_CLIENT_ID,
+      clientSecret: env.GITHUB_CLIENT_SECRET,
+      sessionSecret: env.SESSION_SECRET,
+      allowedLogin: env.ALLOWED_LOGIN,
+      fetchImpl,
+    }),
+  );
+
+  // Everything else is the SPA. Re-wrap so security headers can be added to the asset response.
+  app.get('*', async (c) => {
+    const asset = await env.ASSETS.fetch(c.req.raw);
+    return new Response(asset.body, asset);
+  });
+
+  return app;
+}
+
+let app: Hono | null = null;
+
+export default {
+  fetch(request: Request, env: Env): Response | Promise<Response> {
+    app ??= createWorkerApp(env);
+    return app.fetch(request, env);
+  },
+};
