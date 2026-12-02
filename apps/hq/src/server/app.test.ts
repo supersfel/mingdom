@@ -23,6 +23,24 @@ const snapshot: RepoSnapshot = {
 
 const now = () => new Date('2026-12-02T12:00:00Z');
 
+describe('authentication', () => {
+  it('returns 401 and never loads GitHub data without a token', async () => {
+    const loadSnapshot = vi.fn(async () => snapshot);
+    const app = createApp({ repo: 'o/r', loadSnapshot, getToken: async () => null, now });
+    const res = await app.request('/api/overview');
+
+    expect(res.status).toBe(401);
+    expect(loadSnapshot).not.toHaveBeenCalled();
+  });
+
+  it('passes the request token to the loader', async () => {
+    const loadSnapshot = vi.fn(async (_token: string) => snapshot);
+    const app = createApp({ repo: 'o/r', loadSnapshot, getToken: async () => 'tok', now });
+    await app.request('/api/overview');
+    expect(loadSnapshot).toHaveBeenCalledWith('tok');
+  });
+});
+
 describe('GET /api/overview', () => {
   it('returns issues, stats and project cards', async () => {
     const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, now });

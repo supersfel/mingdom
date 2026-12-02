@@ -191,3 +191,18 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
     </div>
   );
 }
+
+export function LoginState() {
+  return (
+    <div className="error-state login">
+      <div className="login__mark" aria-hidden>
+        m
+      </div>
+      <p className="empty__title">mingdom HQ</p>
+      <p className="empty__body">주인 계정으로 로그인하면 진행 상황을 볼 수 있어요.</p>
+      <m.a className="button button--github" href="/auth/login" whileTap={{ scale: 0.96 }}>
+        GitHub로 로그인
+      </m.a>
+    </div>
+  );
+}

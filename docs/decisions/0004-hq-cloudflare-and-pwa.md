@@ -9,7 +9,7 @@
 
 ## 결정
 
-- 배포: **Cloudflare Pages(화면) + Workers(API)**. PC가 꺼져 있어도 열린다. 무료.
+- 배포: **Cloudflare Workers 하나**(정적 자산 기능으로 화면까지 함께 서빙). PC가 꺼져 있어도 열린다. 무료.
 - 보호: **GitHub 로그인**(OAuth App)으로 하고, 허용 계정은 `supersfel` 하나.
   - Cloudflare Access(Zero Trust)는 무료 플랜 가입 시 결제 수단 요구 여부가 불확실해서 기본값으로 쓰지 않는다.
   - 로그인한 사용자의 GitHub 토큰으로 API를 호출하므로, 별도의 장기 개인 토큰(PAT)을 서버에 둘 필요가 없다.

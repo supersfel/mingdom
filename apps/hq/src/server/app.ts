@@ -1,4 +1,4 @@
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { secureHeaders } from 'hono/secure-headers';
 import { summarize, toIssue, toPullRequest } from '../shared/issues.ts';
 import { parseProjectCard } from '../shared/project-card.ts';
@@ -7,7 +7,12 @@ import type { RepoSnapshot } from './github.ts';
 
 export interface AppOptions {
   repo: string;
-  loadSnapshot: () => Promise<RepoSnapshot>;
+  loadSnapshot: (token: string) => Promise<RepoSnapshot>;
+  /**
+   * Resolves the GitHub token for a request, or null when the visitor is not signed in.
+   * Defaults to "no auth" (empty token) for tests and the local-only server, which supplies its own.
+   */
+  getToken?: (c: Context) => Promise<string | null>;
   now?: () => Date;
   /** How long a GitHub snapshot is reused. Keeps us far below API rate limits. */
   cacheMs?: number;
@@ -17,6 +22,7 @@ export interface AppOptions {
 export function createApp({
   repo,
   loadSnapshot,
+  getToken = async () => '',
   now = () => new Date(),
   cacheMs = 30_000,
   logError = (error) => console.error('[hq] failed to load GitHub data:', error),
@@ -24,8 +30,8 @@ export function createApp({
   let cached: { at: number; overview: Overview } | null = null;
   let inFlight: Promise<Overview> | null = null;
 
-  async function build(): Promise<Overview> {
-    const snapshot = await loadSnapshot();
+  async function build(token: string): Promise<Overview> {
+    const snapshot = await loadSnapshot(token);
     const current = now();
     const issues = snapshot.issues.map(toIssue);
     const pullRequests = snapshot.pullRequests.map(toPullRequest);
@@ -39,10 +45,10 @@ export function createApp({
     };
   }
 
-  async function getOverview(): Promise<Overview> {
+  async function getOverview(token: string): Promise<Overview> {
     if (cached && now().getTime() - cached.at < cacheMs) return cached.overview;
     // Concurrent requests share one GitHub call instead of stampeding the API.
-    inFlight ??= build()
+    inFlight ??= build(token)
       .then((overview) => {
         cached = { at: now().getTime(), overview };
         return overview;
@@ -77,8 +83,10 @@ export function createApp({
   });
 
   app.get('/api/overview', async (c) => {
+    const token = await getToken(c);
+    if (token === null) return c.json({ error: '로그인이 필요해요.' }, 401);
     try {
-      return c.json(await getOverview());
+      return c.json(await getOverview(token));
     } catch (error) {
       logError(error);
       return c.json({ error: 'GitHub 데이터를 불러오지 못했어요.' }, 502);

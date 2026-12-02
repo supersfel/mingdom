@@ -33,3 +33,8 @@ Thumbs.db
 
 # claude local settings
 .claude/settings.local.json
+
+# cloudflare local secrets
+.dev.vars
+.dev.vars.*
+.wrangler/
