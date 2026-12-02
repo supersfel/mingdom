@@ -65,7 +65,18 @@ describe('a bigger mold', () => {
   });
 
   it('grows an older, smaller mold to its level when loading', () => {
-    const old = { ...newGame(), mold: { slots: [{ stage: 'batter' as const }, { stage: 'empty' as const }, { stage: 'empty' as const }], closedAt: null, fresh: [] } };
+    const old = {
+      ...newGame(),
+      mold: {
+        slots: [
+          { stage: 'batter' as const },
+          { stage: 'empty' as const },
+          { stage: 'empty' as const },
+        ],
+        closedAt: null,
+        fresh: [],
+      },
+    };
     const g = load(save(old));
     expect(g.mold.slots).toHaveLength(4);
     expect(g.mold.slots[0]?.stage).toBe('batter');

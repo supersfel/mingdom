@@ -72,7 +72,10 @@ export function newGame(): GameState {
 export function fitSlots(g: GameState): GameState {
   const want = SLOT_COUNTS[g.levels.slots] ?? g.mold.slots.length;
   if (g.mold.slots.length >= want) return g;
-  return { ...g, mold: { ...g.mold, slots: [...g.mold.slots, ...emptySlots(want - g.mold.slots.length)] } };
+  return {
+    ...g,
+    mold: { ...g.mold, slots: [...g.mold.slots, ...emptySlots(want - g.mold.slots.length)] },
+  };
 }
 
 /** Extra perfect-band time from the mold upgrade. */

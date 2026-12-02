@@ -63,6 +63,7 @@ describe('baking', () => {
 
     await user.click(screen.getByRole('button', { name: '뚜껑 닫기' }));
     expect(screen.getByRole('status')).toHaveTextContent('굽는 중');
+    expect(screen.getByRole('timer', { name: '굽기 타이머' })).toHaveTextContent('0초');
 
     now += 9_000;
     await user.click(screen.getByRole('button', { name: '뚜껑 열기' }));

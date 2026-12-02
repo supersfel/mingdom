@@ -117,6 +117,9 @@ pnpm check       # format:check + typecheck + test + build. PR 올리기 전, �
 pnpm --filter @mingdom/<name> test   # 특정 패키지만
 ```
 
+- Windows 애플리케이션 제어가 `turbo.exe`를 막으면(`spawn UNKNOWN`) 보안 설정은 건드리지 말고 같은 검사를 직접 돌린다:
+  `pnpm format:check` 후 `pnpm -r --workspace-concurrency=1 run typecheck`, `test`, `build`. PR 본문에 그렇게 검사했다고 적는다.
+
 ## 7. 비밀값
 
 - 토큰, API 키, 비밀번호를 **코드·커밋·PR·로그·채팅에 절대 남기지 않는다.**
