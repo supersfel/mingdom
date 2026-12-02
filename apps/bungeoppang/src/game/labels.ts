@@ -1,0 +1,34 @@
+import type { Doneness, Filling, Slot } from './types.ts';
+
+export const FILLING_NAME: Record<Filling, string> = {
+  redBean: '팥',
+  custard: '슈크림',
+  pizza: '피자',
+};
+export const DONENESS_NAME: Record<Doneness, string> = {
+  raw: '덜 익음',
+  perfect: '딱 좋음',
+  overdone: '조금 탐',
+  burnt: '탐',
+};
+
+export function slotLabel(slot: Slot): string {
+  switch (slot.stage) {
+    case 'empty':
+      return '비어 있음';
+    case 'batter':
+      return '반죽';
+    case 'filled':
+      return `${FILLING_NAME[slot.filling]} 소`;
+    case 'topped':
+      return `덮음 (${FILLING_NAME[slot.filling]})`;
+  }
+}
+
+/** What the baker sees while the lid is closed, by elapsed time. */
+export function bakingHint(elapsedMs: number, bonusMs = 0): string {
+  if (elapsedMs < 20_000) return '아직 하얘요';
+  if (elapsedMs < 40_000 + bonusMs) return '노릇노릇! 지금 열면 딱 좋아요';
+  if (elapsedMs < 60_000 + bonusMs) return '고소한 냄새… 조금 탔을지도';
+  return '탄 냄새가 나요! 얼른 열어요';
+}
