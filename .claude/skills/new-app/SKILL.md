@@ -33,7 +33,7 @@ description: mingdom 모노레포에 새 결과물(웹, 모바일 앱, 영상, A
 | 공유 코드 | `packages/<name>` | 순수 TypeScript, `@mingdom/<name>`                                                                       |
 
 다른 걸 고르면 `docs/decisions/NNNN-<제목>.md`에 이유를 남긴다.
-공식 생성기(`pnpm create next-app` 등)가 있으면 그것을 쓰고, 최신 공식 문서를 확인한다.
+공식 생성기(`pnpm create vite` 등)가 있으면 그것을 쓰고, 최신 공식 문서를 확인한다.
 
 ## 모든 새 프로젝트가 갖출 것
 
