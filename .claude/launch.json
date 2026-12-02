@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "hq",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--dir", "apps/hq", "start"],
+      "port": 8787
+    }
+  ]
+}
