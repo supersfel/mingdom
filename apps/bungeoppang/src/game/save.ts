@@ -1,0 +1,65 @@
+import { newGame } from './state.ts';
+import type { GameState } from './types.ts';
+
+export const SAVE_KEY = 'bungeoppang:v1';
+const MAX_SAVE_BYTES = 200_000;
+
+export const save = (g: GameState) => JSON.stringify(g);
+
+const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
+
+const FILLINGS = new Set(['redBean', 'custard', 'pizza']);
+const DONENESS = new Set(['raw', 'perfect', 'overdone', 'burnt']);
+const STAGES = new Set(['empty', 'batter', 'filled', 'topped']);
+
+const isFilling = (v: unknown) => typeof v === 'string' && FILLINGS.has(v);
+const isSlot = (v: unknown) =>
+  isObj(v) &&
+  typeof v.stage === 'string' &&
+  STAGES.has(v.stage) &&
+  (v.stage === 'empty' || v.stage === 'batter' || isFilling(v.filling));
+const isBread = (v: unknown) =>
+  isObj(v) &&
+  isNum(v.id) &&
+  isFilling(v.filling) &&
+  typeof v.doneness === 'string' &&
+  DONENESS.has(v.doneness);
+const isOrder = (v: unknown) =>
+  isObj(v) &&
+  isNum(v.id) &&
+  isFilling(v.filling) &&
+  isNum(v.count) &&
+  isNum(v.arrivedAt) &&
+  isNum(v.patienceMs) &&
+  isNum(v.face);
+const listOf = (v: unknown, check: (x: unknown) => boolean, max: number) =>
+  Array.isArray(v) && v.length <= max && v.every(check);
+
+/** Loads a saved game; anything missing, broken or from another version starts fresh. */
+export function load(text: string | null): GameState {
+  if (!text || text.length > MAX_SAVE_BYTES) return newGame();
+  let data: unknown;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return newGame();
+  }
+  if (!isObj(data) || data.version !== 1) return newGame();
+  const fresh = newGame();
+  const ok =
+    isNum(data.money) &&
+    data.money >= 0 &&
+    isNum(data.nextId) &&
+    listOf(data.unlocked, isFilling, 3) &&
+    isObj(data.levels) &&
+    Object.keys(fresh.levels).every((k) => isNum((data.levels as Record<string, unknown>)[k])) &&
+    isObj(data.mold) &&
+    listOf(data.mold.slots, isSlot, 7) &&
+    (data.mold.closedAt === null || isNum(data.mold.closedAt)) &&
+    listOf(data.tray, isBread, 500) &&
+    listOf(data.customers, isOrder, 3) &&
+    isObj(data.stats);
+  if (!ok || !isObj(data.stats)) return fresh;
+  return { ...fresh, ...data, stats: { ...fresh.stats, ...data.stats } } as GameState;
+}
