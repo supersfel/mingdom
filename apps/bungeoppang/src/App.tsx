@@ -17,7 +17,8 @@ export function App() {
   const [fold, foldDispatch] = useFold();
 
   const setLid = useCallback(
-    (closed: boolean) => update((g) => (closed ? closeLid(g, Date.now()) : openLid(g, Date.now()))),
+    (closed: boolean, at = Date.now()) =>
+      update((g) => (closed ? closeLid(g, at) : openLid(g, at))),
     [update],
   );
 
@@ -36,8 +37,9 @@ export function App() {
   useEffect(() => {
     if (fold.closed === lastClosed.current) return;
     lastClosed.current = fold.closed;
-    setLid(fold.closed);
-  }, [fold.closed, setLid]);
+    // Judge the bake at the moment of unfolding, not after the screen settled.
+    setLid(fold.closed, fold.closed ? Date.now() : (fold.openedAt ?? Date.now()));
+  }, [fold.closed, fold.openedAt, setLid]);
 
   // While there is batter in the mold, going to the background counts as folding.
   const armed = game.mold.slots.some((s) => s.stage !== 'empty') || game.mold.closedAt !== null;

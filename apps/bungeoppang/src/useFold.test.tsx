@@ -123,3 +123,26 @@ describe('useFold on a real foldable (events arrive in odd orders)', () => {
     expect(result.current[0].closed).toBe(false);
   });
 });
+
+describe('useFold timing', () => {
+  it('remembers when the phone was really unfolded, not when the lid finally opened', async () => {
+    setWidth(884);
+    const { result } = renderHook(() => useFold());
+    await act(async () => {
+      setWidth(412);
+      window.dispatchEvent(new Event('resize'));
+      await new Promise((r) => requestAnimationFrame(r));
+    });
+    const before = Date.now();
+    await act(async () => {
+      setWidth(884);
+      window.dispatchEvent(new Event('resize'));
+      await new Promise((r) => requestAnimationFrame(r));
+    });
+    const unfolded = Date.now();
+    await act(() => new Promise((r) => setTimeout(r, 600)));
+    expect(result.current[0].closed).toBe(false);
+    expect(result.current[0].openedAt).toBeGreaterThanOrEqual(before);
+    expect(result.current[0].openedAt).toBeLessThanOrEqual(unfolded + 50);
+  });
+});

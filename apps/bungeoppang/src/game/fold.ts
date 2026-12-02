@@ -15,6 +15,8 @@ export interface FoldState {
   hidden: boolean;
   /** Baking: going to the background then counts as closing the lid. */
   armed: boolean;
+  /** When the phone was really unfolded (the lid opens a moment later, once the screen settles). */
+  openedAt?: number;
 }
 
 export type FoldEvent =
