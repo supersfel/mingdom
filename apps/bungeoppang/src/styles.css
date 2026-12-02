@@ -521,6 +521,10 @@ button.cell:focus-visible {
     0 3px 6px rgb(0 0 0 / 0.5);
   transition: transform 0.12s;
 }
+.menu__btn--icon {
+  display: grid;
+  place-items: center;
+}
 .menu__btn:active {
   transform: scale(0.92);
 }

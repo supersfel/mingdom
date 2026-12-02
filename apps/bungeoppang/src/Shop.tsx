@@ -4,6 +4,7 @@ import { BakeTimer } from './BakeTimer.tsx';
 import { Cavity } from './art/Cavity.tsx';
 import { CustomerLine } from './Customers.tsx';
 import { LidButton } from './LidButton.tsx';
+import { FullscreenButton } from './FullscreenButton.tsx';
 import { MoneyBadge } from './Money.tsx';
 import { payFor } from './game/economy.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
@@ -289,6 +290,7 @@ export function Shop({
         <button type="button" className="menu__btn" onClick={() => onMenu('records')}>
           기록
         </button>
+        <FullscreenButton />
       </div>
     </div>
   );
