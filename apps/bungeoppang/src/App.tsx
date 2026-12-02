@@ -1,5 +1,8 @@
-import { useState } from 'react';
-import { Fish } from './Fish.tsx';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Shop } from './Shop.tsx';
+import { closeLid, openLid } from './game/state.ts';
+import { useFold } from './useFold.ts';
+import { useGame } from './useGame.ts';
 
 const TABS = [
   { id: 'shop', label: '가게', icon: 'M4 10h16l-1.5-5h-13zM5 10v9h14v-9M9 19v-5h6v5' },
@@ -13,12 +16,66 @@ const won = (n: number) => `${n.toLocaleString('ko-KR')}원`;
 
 export function App() {
   const [tab, setTab] = useState<TabId>('shop');
-  const money = 0;
+  const [game, update] = useGame();
+  const [fold, foldDispatch] = useFold();
+  const money = game.money;
+
+  const setLid = useCallback(
+    (closed: boolean) => update((g) => (closed ? closeLid(g, Date.now()) : openLid(g, Date.now()))),
+    [update],
+  );
+
+  // A save from earlier may still have the lid closed: open it if the fold is open, else sync.
+  const synced = useRef(false);
+  useEffect(() => {
+    if (synced.current) return;
+    synced.current = true;
+    if (game.mold.closedAt === null) return;
+    if (fold.canDetect && fold.wide) setLid(false);
+    else foldDispatch({ type: 'manual', closed: true });
+  }, [game.mold.closedAt, fold.canDetect, fold.wide, foldDispatch, setLid]);
+
+  // Folding / unfolding (or the lid button) opens and closes the mold.
+  const lastClosed = useRef(fold.closed);
+  useEffect(() => {
+    if (fold.closed === lastClosed.current) return;
+    lastClosed.current = fold.closed;
+    setLid(fold.closed);
+  }, [fold.closed, setLid]);
+
+  // While there is batter in the mold, going to the background counts as folding.
+  const armed = game.mold.slots.some((s) => s.stage !== 'empty') || game.mold.closedAt !== null;
+  useEffect(() => foldDispatch({ type: 'arm', armed }), [armed, foldDispatch]);
+
+  const onLid = useCallback(
+    (closed: boolean) => {
+      setLid(closed);
+      foldDispatch({ type: 'manual', closed });
+    },
+    [setLid, foldDispatch],
+  );
 
   return (
     <div className="app">
       <main className="screen" key={tab}>
-        {tab === 'shop' && <ShopScreen money={money} />}
+        {tab === 'shop' && (
+          <>
+            <header className="header">
+              <div>
+                <p className="eyebrow">오늘도 따끈하게</p>
+                <h1>붕어빵 가게</h1>
+              </div>
+              <MoneyBadge money={money} />
+            </header>
+            <Shop
+              game={game}
+              update={update}
+              wide={fold.wide}
+              canDetect={fold.canDetect}
+              onLid={onLid}
+            />
+          </>
+        )}
         {tab === 'store' && <StoreScreen money={money} />}
         {tab === 'records' && <RecordsScreen />}
       </main>
@@ -61,27 +118,6 @@ function MoneyBadge({ money }: { money: number }) {
       </span>
       {won(money)}
     </p>
-  );
-}
-
-function ShopScreen({ money }: { money: number }) {
-  return (
-    <>
-      <header className="header">
-        <div>
-          <p className="eyebrow">오늘도 따끈하게</p>
-          <h1>붕어빵 가게</h1>
-        </div>
-        <MoneyBadge money={money} />
-      </header>
-      <section className="welcome">
-        <div className="welcome__fish">
-          <Fish doneness="perfect" size={180} label="노릇노릇 붕어빵" />
-        </div>
-        <p className="welcome__title">곧 문을 열어요</p>
-        <p className="welcome__body">폰을 펼치면 붕어빵 틀이, 접으면 뚜껑이 닫혀요.</p>
-      </section>
-    </>
   );
 }
 

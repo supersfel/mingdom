@@ -15,10 +15,13 @@ export function Fish({
   doneness = 'perfect',
   size = 120,
   label,
+  face: showFace = true,
 }: {
   doneness?: FishLook;
   size?: number;
-  label?: string;
+  label?: string | undefined;
+  /** Raw batter in the mold has no face yet. */
+  face?: boolean;
 }) {
   const c = COLORS[doneness];
   const face = doneness === 'burnt' ? 'dizzy' : doneness === 'perfect' ? 'happy' : 'calm';
@@ -78,29 +81,33 @@ export function Fish({
         strokeLinecap="round"
       />
       {/* face */}
-      {face === 'dizzy' ? (
+      {!showFace ? null : face === 'dizzy' ? (
         <g stroke="#f4e7dc" strokeWidth="2.6" strokeLinecap="round">
           <path d="M23 38 l8 8 M31 38 l-8 8" />
         </g>
       ) : (
         <circle cx="27" cy="42" r={face === 'happy' ? 4.5 : 4} fill="#2b1d16" />
       )}
-      {face === 'happy' && <circle cx="28.6" cy="40.4" r="1.4" fill="#fff" />}
-      <ellipse
-        cx="30"
-        cy="57"
-        rx="7"
-        ry="4"
-        fill="#ff8c7a"
-        opacity={doneness === 'burnt' ? 0 : 0.45}
-      />
-      <path
-        d={face === 'happy' ? 'M16 52 q5 5 10 0' : 'M17 54 h8'}
-        fill="none"
-        stroke={doneness === 'burnt' ? '#f4e7dc' : '#2b1d16'}
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
+      {showFace && (
+        <>
+          {face === 'happy' && <circle cx="28.6" cy="40.4" r="1.4" fill="#fff" />}
+          <ellipse
+            cx="30"
+            cy="57"
+            rx="7"
+            ry="4"
+            fill="#ff8c7a"
+            opacity={doneness === 'burnt' ? 0 : 0.45}
+          />
+          <path
+            d={face === 'happy' ? 'M16 52 q5 5 10 0' : 'M17 54 h8'}
+            fill="none"
+            stroke={doneness === 'burnt' ? '#f4e7dc' : '#2b1d16'}
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+        </>
+      )}
     </svg>
   );
 }
