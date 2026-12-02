@@ -1,3 +1,4 @@
+import type { Settings } from './feedback.ts';
 import { MoneyBadge, won } from './Money.tsx';
 import { buy, perfectRate, UPGRADES } from './game/state.ts';
 import type { GameState, UpgradeId } from './game/types.ts';
@@ -73,7 +74,40 @@ export function StoreScreen({ game, update }: { game: GameState; update: Update 
   );
 }
 
-export function RecordsScreen({ game }: { game: GameState }) {
+function Toggle({
+  label,
+  on,
+  onChange,
+}: {
+  label: string;
+  on: boolean;
+  onChange: (on: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      className="toggle"
+      onClick={() => onChange(!on)}
+    >
+      <span>{label}</span>
+      <span className="toggle__track" aria-hidden>
+        <span className="toggle__thumb" />
+      </span>
+    </button>
+  );
+}
+
+export function RecordsScreen({
+  game,
+  settings,
+  onSettings,
+}: {
+  game: GameState;
+  settings: Settings;
+  onSettings: (s: Settings) => void;
+}) {
   const s = game.stats;
   const rate = perfectRate(s);
   return (
@@ -124,6 +158,19 @@ export function RecordsScreen({ game }: { game: GameState }) {
       <p className="records__note">
         {`구운 붕어빵 ${s.baked}개 · 판 붕어빵 ${s.sold}개 · 놓친 손님 ${s.missed}명`}
       </p>
+      <section className="settings" aria-label="설정">
+        <h2>설정</h2>
+        <Toggle
+          label="효과음"
+          on={settings.sound}
+          onChange={(sound) => onSettings({ ...settings, sound })}
+        />
+        <Toggle
+          label="진동"
+          on={settings.vibrate}
+          onChange={(vibrate) => onSettings({ ...settings, vibrate })}
+        />
+      </section>
     </>
   );
 }

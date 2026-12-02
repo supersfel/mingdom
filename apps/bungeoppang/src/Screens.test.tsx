@@ -95,3 +95,19 @@ describe('Records', () => {
     expect(screen.getByLabelText('딱 좋음 비율 아직 없어요')).toBeInTheDocument();
   });
 });
+
+describe('Settings', () => {
+  it('turns sound and vibration off and remembers it', async () => {
+    const user = await openTab('기록');
+    const sound = screen.getByRole('switch', { name: '효과음' });
+    const buzz = screen.getByRole('switch', { name: '진동' });
+    expect(sound).toBeChecked();
+    await user.click(sound);
+    expect(sound).not.toBeChecked();
+    expect(buzz).toBeChecked();
+    expect(JSON.parse(localStorage.getItem('bungeoppang:settings') ?? '{}')).toEqual({
+      sound: false,
+      vibrate: true,
+    });
+  });
+});

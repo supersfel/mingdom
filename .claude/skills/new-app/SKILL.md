@@ -45,6 +45,7 @@ description: mingdom 모노레포에 새 결과물(웹, 모바일 앱, 영상, A
 - 테스트: Vitest (프레임워크가 요구하면 예외). 처음부터 테스트 1개 이상
 - `README.md`: 무엇인지, 실행 방법, 확인 방법
 - 비밀값이 필요하면 `.env.example`에 키 이름만
+- PWA라면: `public/manifest.webmanifest`, `icon.svg`, 직접 쓴 `public/sw.js`(테스트는 `apps/bungeoppang/src/sw.test.ts` 방식). PNG 아이콘(192, 512)은 SVG를 ego 브라우저로 그 크기에 맞춰 스크린샷해 만든다 (이미지 도구 설치 불필요)
 
 ## 확인
 
