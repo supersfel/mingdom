@@ -1,7 +1,7 @@
 ---
 name: 붕어빵 가게
-status: 기획 # 기획 | 개발 | 운영 | 중단
-url:
+status: 개발 # 기획 | 개발 | 운영 | 중단
+url: https://bungeoppang.supersfel.workers.dev
 ---
 
 # 붕어빵 가게
@@ -10,8 +10,8 @@ url:
 
 ## 현황
 
-- 상태: 기획 (스펙: [SPEC.md](SPEC.md), 마일스톤 "붕어빵 v1")
-- 배포: 없음 (예정: Cloudflare Workers 정적 자산, 공개, 무료)
+- 상태: 개발 (스펙: [SPEC.md](SPEC.md), 마일스톤 "붕어빵 v1")
+- 배포: https://bungeoppang.supersfel.workers.dev (Cloudflare Workers 정적 자산, 공개, 무료)
 - 스택: 웹앱(PWA), Vite + React + Motion
 - 데이터 저장소: 기기 안 `localStorage`만 (서버 없음)
 - 무료 한도 메모: Workers 정적 자산 요청은 무료·무제한 (Worker 코드를 거치지 않을 때). Worker를 쓰면 하루 10만 요청

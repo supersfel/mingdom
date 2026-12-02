@@ -1,0 +1,223 @@
+:root {
+  --bg: #fff6e9;
+  --card: #ffffff;
+  --text: #3a2a20;
+  --sub: #8a7464;
+  --faint: #c7b5a4;
+  --line: #f1e4d3;
+  --accent: #e98a2f;
+  --accent-soft: #ffe8cc;
+  --iron: #3b3735;
+  --iron-light: #57514d;
+  --red-bean: #8c3b2a;
+  --radius: 24px;
+  --shadow: 0 2px 4px rgb(120 72 30 / 0.06), 0 8px 24px rgb(120 72 30 / 0.08);
+  --tabbar-h: 68px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1714;
+    --card: #2a221d;
+    --text: #f6ebe1;
+    --sub: #bba796;
+    --faint: #6f5f52;
+    --line: #3a2f28;
+    --accent-soft: #4a3220;
+    --shadow: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    'Pretendard Variable',
+    Pretendard,
+    -apple-system,
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  min-height: 100dvh;
+}
+
+.screen {
+  padding: calc(env(safe-area-inset-top) + 20px) 20px
+    calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px);
+  animation: screen-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 8px 4px 24px;
+}
+.eyebrow {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.money {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.money__coin {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  color: #7a4a10;
+  background: radial-gradient(circle at 35% 30%, #ffe29a, #f2b33d);
+}
+
+.welcome {
+  text-align: center;
+  padding: 40px 20px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.welcome__fish {
+  display: inline-block;
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+}
+.welcome__title {
+  margin-top: 18px;
+  font-size: 22px;
+  font-weight: 800;
+}
+.welcome__body {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--sub);
+}
+
+.placeholder {
+  padding: 48px 20px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--sub);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+/* Bottom tab bar */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 12px calc(env(safe-area-inset-bottom) + 10px);
+  pointer-events: none;
+}
+.tabbar__inner {
+  pointer-events: auto;
+  max-width: 420px;
+  margin: 0 auto;
+  height: var(--tabbar-h);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 6px;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow);
+}
+.tab {
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  border-radius: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--faint);
+  transition:
+    color 0.2s,
+    background 0.2s,
+    transform 0.15s;
+}
+.tab:active {
+  transform: scale(0.94);
+}
+.tab.is-active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+@media (min-width: 600px) {
+  .screen {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .header h1 {
+    font-size: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .welcome__fish {
+    animation: none;
+  }
+}
