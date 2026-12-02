@@ -6,6 +6,7 @@ const API_PORT = Number(process.env.HQ_API_PORT ?? 8787);
 export default defineConfig({
   plugins: [react()],
   root: 'src/web',
+  publicDir: '../../public',
   build: {
     outDir: '../../dist',
     emptyOutDir: true,

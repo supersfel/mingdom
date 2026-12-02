@@ -2,6 +2,7 @@
 name: 붕어빵 가게
 status: 개발 # 기획 | 개발 | 운영 | 중단
 url: https://bungeoppang.supersfel.workers.dev
+icon: 🐟
 ---
 
 # 붕어빵 가게

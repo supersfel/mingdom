@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App.tsx';
 import type { Overview } from '../shared/types.ts';
@@ -72,7 +72,22 @@ const overview: Overview = {
     },
   ],
   projects: [
-    { slug: 'hq', name: '관리 대시보드', status: '개발', url: null, summary: '한눈에 보기' },
+    {
+      slug: 'hq',
+      name: '관리 대시보드',
+      status: '개발',
+      url: 'https://hq.example.dev',
+      icon: '관',
+      summary: '한눈에 보기',
+    },
+    {
+      slug: 'bungeoppang',
+      name: '붕어빵 가게',
+      status: '개발',
+      url: 'https://bungeoppang.example.dev',
+      icon: '🐟',
+      summary: '붕어빵 게임',
+    },
   ],
 };
 
@@ -102,6 +117,36 @@ describe('App', () => {
     expect(screen.getByLabelText('할 일 2개')).toBeInTheDocument();
     // 3 done out of 6 (3 done + 1 in progress + 2 todo)
     expect(screen.getByLabelText('이번 주 진행률 50%')).toBeInTheDocument();
+  });
+
+  it('opens my apps straight from the home tab', async () => {
+    render(<App />);
+    const apps = await screen.findByRole('region', { name: '내 앱' });
+    const link = within(apps).getByRole('link', { name: '붕어빵 가게 열기' });
+    expect(link).toHaveAttribute('href', 'https://bungeoppang.example.dev');
+    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
+    expect(within(apps).queryByRole('link', { name: /관리 대시보드/ })).toBeNull();
+  });
+
+  it('offers to install itself when the browser allows it', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByRole('region', { name: '내 앱' });
+    expect(screen.queryByRole('button', { name: '앱으로 설치' })).toBeNull();
+
+    const prompt = vi.fn(async () => {});
+    const event = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
+      prompt,
+      userChoice: Promise.resolve({ outcome: 'accepted' }),
+    });
+    act(() => {
+      window.dispatchEvent(event);
+    });
+    expect(event.defaultPrevented).toBe(true);
+
+    await user.click(await screen.findByRole('button', { name: '앱으로 설치' }));
+    expect(prompt).toHaveBeenCalledOnce();
+    await waitFor(() => expect(screen.queryByRole('button', { name: '앱으로 설치' })).toBeNull());
   });
 
   it('switches tabs from the bottom bar', async () => {

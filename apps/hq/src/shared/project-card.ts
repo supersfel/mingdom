@@ -11,7 +11,7 @@ function parseFrontmatter(lines: string[]): { fields: Map<string, string>; bodyS
     if (line.trim() === '---') return { fields, bodyStart: i + 1 };
     const match = /^([A-Za-z_][\w-]*)\s*:\s*(.*)$/.exec(line);
     if (!match) continue;
-    const value = (match[2] ?? '').replace(/\s+#.*$/, '').trim();
+    const value = (match[2] ?? '').replace(/(^|\s+)#.*$/, '').trim();
     fields.set(match[1] ?? '', value);
   }
   // Unterminated frontmatter: treat the whole file as body.
@@ -39,16 +39,26 @@ function safeUrl(value: string | undefined): string | null {
   }
 }
 
+const graphemes = new Intl.Segmenter('ko', { granularity: 'grapheme' });
+
+/** The first user-perceived character (keeps emoji like 👩‍💻 whole). */
+function firstSymbol(value: string): string {
+  const segments = graphemes.segment(value.trim());
+  return segments[Symbol.iterator]().next().value?.segment ?? '';
+}
+
 /** Parses an `apps/<slug>/PROJECT.md` file into a dashboard card. */
 export function parseProjectCard(slug: string, text: string): ProjectCard {
   const lines = text.split(/\r?\n/);
   const { fields, bodyStart } = parseFrontmatter(lines);
 
+  const name = fields.get('name') || slug;
   return {
     slug,
-    name: fields.get('name') || slug,
+    name,
     status: fields.get('status') || DEFAULT_STATUS,
     url: safeUrl(fields.get('url')),
+    icon: firstSymbol(fields.get('icon') ?? '') || firstSymbol(name),
     summary: firstParagraph(lines.slice(bodyStart)),
   };
 }
