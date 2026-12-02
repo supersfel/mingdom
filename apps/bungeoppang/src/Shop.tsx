@@ -12,6 +12,7 @@ import {
   addFilling,
   discard,
   freshIn,
+  bakeUnitMs,
   perfectBonusMs,
   pickFor,
   pour,
@@ -199,7 +200,7 @@ export function Shop({
 
   let message: string;
   if (closed) {
-    message = `굽는 중 · ${bakingHint(now - (game.mold.closedAt ?? now), perfectBonusMs(game))}`;
+    message = `굽는 중 · ${bakingHint(now - (game.mold.closedAt ?? now), perfectBonusMs(game), bakeUnitMs(game))}`;
   } else if (game.lastBake && anyFresh) {
     message = `${bakeMessage(game.lastBake)} · 눌러서 꺼내요`;
   } else if (game.lastBake && !hasAny) {
@@ -383,7 +384,11 @@ export function Shop({
       {closed && <Steam />}
       {closed && (
         <div className="baking">
-          <BakeTimer elapsedMs={now - (game.mold.closedAt ?? now)} bonusMs={perfectBonusMs(game)} />
+          <BakeTimer
+            elapsedMs={now - (game.mold.closedAt ?? now)}
+            bonusMs={perfectBonusMs(game)}
+            unitMs={bakeUnitMs(game)}
+          />
           {/* On the cover screen this is the only status; on the wide screen it repeats the one under the lid. */}
           <p
             className="status status--cover"

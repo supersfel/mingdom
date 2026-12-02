@@ -7,6 +7,8 @@ const MAX_CUSTOMERS = 3;
 export const TRAY_MAX = 60;
 const SLOT_COUNTS = [4, 6, 8];
 const MOLD_BONUS_MS = 2_000;
+/** When the perfect window opens, by fire level (센 불). */
+const FIRE_UNIT_MS = [6_000, 4_000, 2_000];
 
 export interface Upgrade {
   name: string;
@@ -28,6 +30,12 @@ export const UPGRADES: Record<UpgradeId, Upgrade> = {
     description: '달콤한 슈크림 붕어빵을 팔 수 있어요',
     maxLevel: 1,
     cost: () => 2_000,
+  },
+  fire: {
+    name: '센 불',
+    description: '더 빨리 구워져요 (6 → 4 → 2초). 대신 딱 좋음 구간도 짧아져요',
+    maxLevel: 2,
+    cost: (level) => [4_000, 10_000][level] ?? Infinity,
   },
   sweetPotato: {
     name: '고구마 소',
@@ -84,6 +92,7 @@ export function newGame(): GameState {
     unlocked: ['redBean', 'custard'],
     levels: {
       slots: 0,
+      fire: 0,
       custard: 1,
       sweetPotato: 0,
       choco: 0,
@@ -121,6 +130,10 @@ export function fitSlots(g: GameState): GameState {
 
 /** Extra perfect-band time from the mold upgrade. */
 export const perfectBonusMs = (g: GameState) => g.levels.goodMold * MOLD_BONUS_MS;
+
+/** Time until a bread is perfectly baked with the current fire. */
+export const bakeUnitMs = (g: GameState) =>
+  FIRE_UNIT_MS[g.levels.fire] ?? FIRE_UNIT_MS.at(-1) ?? 2_000;
 
 /** How often a new customer shows up. */
 export const customerEveryMs = (g: GameState) => 15_000 - g.levels.sign * 3_000;
@@ -184,7 +197,7 @@ export function openLid(g: GameState, now: number): GameState {
       summary.wasted++;
       continue;
     }
-    const doneness = judge(now - closedAt, perfectBonusMs(g));
+    const doneness = judge(now - closedAt, perfectBonusMs(g), bakeUnitMs(g));
     summary[doneness]++;
     fresh[fresh.length - 1] = nextId;
     tray.push({ id: nextId++, filling: slot.filling, doneness });

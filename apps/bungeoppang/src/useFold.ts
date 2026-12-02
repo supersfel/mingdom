@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import {
   foldReducer,
   initialFold,
@@ -23,7 +23,10 @@ export function useFold(): [FoldState, (event: FoldEvent) => void] {
   const [state, dispatchRaw] = useReducer(foldReducer, undefined, () =>
     initialFold(typeof window === 'undefined' ? 0 : window.innerWidth),
   );
-  const [closed, setClosed] = useState(state.closed);
+  const [shown, setShown] = useState<{ closed: boolean; openedAt?: number }>({
+    closed: state.closed,
+  });
+  const closed = shown.closed;
   // The lid button means it: open right away instead of waiting for the screen to settle.
   const openNow = useRef(false);
   const dispatch = useCallback((event: FoldEvent) => {
@@ -57,22 +60,34 @@ export function useFold(): [FoldState, (event: FoldEvent) => void] {
   useEffect(() => {
     if (state.closed) {
       openNow.current = false;
-      setClosed(true);
+      setShown({ closed: true });
       return;
     }
     if (openNow.current) {
       openNow.current = false;
-      setClosed(false);
+      setShown({ closed: false, openedAt: Date.now() });
       return;
     }
+    const openedAt = Date.now();
     const id = setTimeout(() => {
       // The cover screen may already be showing even though no resize has arrived yet.
       const width = window.innerWidth;
       if (state.canDetect && width < WIDE_MIN_PX) dispatchRaw({ type: 'size', width });
-      else if (!document.hidden) setClosed(false);
+      else if (!document.hidden) setShown({ closed: false, openedAt });
     }, OPEN_SETTLE_MS);
     return () => clearTimeout(id);
   }, [state.closed, state.canDetect, state.hidden]);
 
-  return [state.closed === closed ? state : { ...state, closed }, dispatch];
+  const out = useMemo(
+    () =>
+      state.closed === closed && shown.openedAt === undefined
+        ? state
+        : {
+            ...state,
+            closed,
+            ...(shown.openedAt === undefined ? {} : { openedAt: shown.openedAt }),
+          },
+    [state, closed, shown.openedAt],
+  );
+  return [out, dispatch];
 }

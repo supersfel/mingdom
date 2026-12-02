@@ -7,6 +7,7 @@ type Update = (change: (g: GameState) => GameState) => void;
 
 const ICON: Record<UpgradeId, { mark: string; color: string }> = {
   slots: { mark: '칸', color: '#57514d' },
+  fire: { mark: '불', color: '#e4572e' },
   custard: { mark: '슈', color: '#f2c14e' },
   sweetPotato: { mark: '고', color: '#e8a33c' },
   choco: { mark: '초', color: '#6b3b25' },
@@ -17,7 +18,16 @@ const ICON: Record<UpgradeId, { mark: string; color: string }> = {
 };
 
 // Custard is open from the start, so it is not sold here.
-const ORDER: UpgradeId[] = ['slots', 'goodMold', 'sign', 'sweetPotato', 'choco', 'pizza', 'cheese'];
+const ORDER: UpgradeId[] = [
+  'slots',
+  'fire',
+  'goodMold',
+  'sign',
+  'sweetPotato',
+  'choco',
+  'pizza',
+  'cheese',
+];
 
 export function StoreScreen({ game, update }: { game: GameState; update: Update }) {
   return (
