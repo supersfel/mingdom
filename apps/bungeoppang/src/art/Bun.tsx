@@ -59,7 +59,10 @@ const LOOK: Record<BunLook, { fill: string; wing: string; edge: string; hi: stri
 const FILLING_ART: Record<Filling, { base: string; bits: string; shine: string }> = {
   redBean: { base: '#6e2a1e', bits: '#8c3b2a', shine: '#fff' },
   custard: { base: '#f3c24f', bits: '#ffe08a', shine: '#fff' },
+  sweetPotato: { base: '#e8a33c', bits: '#8e4a6e', shine: '#fff' },
+  choco: { base: '#3f2216', bits: '#6b3b25', shine: '#fff' },
   pizza: { base: '#d9542f', bits: '#f7d36b', shine: '#fff' },
+  cheese: { base: '#f8dc72', bits: '#fff6c9', shine: '#fff' },
 };
 
 const baked = (look: BunLook) =>

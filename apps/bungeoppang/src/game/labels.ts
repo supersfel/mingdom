@@ -4,8 +4,20 @@ import type { Doneness, Filling, Slot } from './types.ts';
 export const FILLING_NAME: Record<Filling, string> = {
   redBean: '팥',
   custard: '슈크림',
+  sweetPotato: '고구마',
+  choco: '초코',
   pizza: '피자',
+  cheese: '치즈',
 };
+/** Every filling, in the order they open (cheapest first). */
+export const FILLINGS: readonly Filling[] = [
+  'redBean',
+  'custard',
+  'sweetPotato',
+  'choco',
+  'pizza',
+  'cheese',
+];
 export const DONENESS_NAME: Record<Doneness, string> = {
   raw: '덜 익음',
   perfect: '딱 좋음',

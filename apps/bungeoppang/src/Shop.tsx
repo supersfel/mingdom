@@ -6,7 +6,7 @@ import { CustomerLine } from './Customers.tsx';
 import { LidButton } from './LidButton.tsx';
 import { MoneyBadge } from './Money.tsx';
 import { payFor } from './game/economy.ts';
-import { DONENESS_NAME, FILLING_NAME, bakingHint, slotLabel } from './game/labels.ts';
+import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
 import {
   addFilling,
   discard,
@@ -23,8 +23,17 @@ import type { BakeSummary, Bread, Filling, GameState, Order, Slot } from './game
 const FILLING_COLOR: Record<Filling, string> = {
   redBean: '#7e3324',
   custard: '#f2c14e',
+  sweetPotato: '#e8a33c',
+  choco: '#4a2a1a',
   pizza: '#e8705a',
+  cheese: '#f8dc72',
 };
+
+/** The fillings already open, plus the next one to buy as a locked teaser. */
+export function visibleBowls(unlocked: readonly Filling[]): Filling[] {
+  const next = FILLINGS.find((f) => !unlocked.includes(f));
+  return FILLINGS.filter((f) => unlocked.includes(f) || f === next);
+}
 
 /** One step forward for a cavity: take out a baked bread, or batter → filling → top. */
 export function stepSlot(g: GameState, i: number, filling: Filling): GameState {
@@ -233,7 +242,7 @@ export function Shop({
       </p>
       <div className="bench">
         <div className="bowls" role="radiogroup" aria-label="소 고르기">
-          {(['redBean', 'custard', 'pizza'] as const).map((f) => {
+          {visibleBowls(game.unlocked).map((f) => {
             const locked = !game.unlocked.includes(f);
             return (
               <button
