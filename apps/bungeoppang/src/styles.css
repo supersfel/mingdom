@@ -221,3 +221,39 @@ button {
     animation: none;
   }
 }
+
+/* Lid control */
+.lid {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.lid__button {
+  min-width: 200px;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: 99px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--iron);
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.15s,
+    background 0.2s,
+    opacity 0.2s;
+}
+.lid__button:active {
+  transform: scale(0.96);
+}
+.lid__button.is-closed {
+  background: var(--accent);
+}
+.lid__button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.lid__hint {
+  font-size: 13px;
+  color: var(--sub);
+}
