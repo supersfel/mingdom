@@ -3,7 +3,8 @@ import { load, save, SAVE_KEY } from './game/save.ts';
 import { rollDay } from './game/state.ts';
 import type { GameState } from './game/types.ts';
 
-const today = () => {
+/** Local calendar day, e.g. 2026-12-02. */
+export const today = () => {
   const d = new Date(Date.now());
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };

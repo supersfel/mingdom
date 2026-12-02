@@ -1,0 +1,97 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { App } from './App.tsx';
+import { perfectRate } from './game/state.ts';
+import { save, SAVE_KEY } from './game/save.ts';
+import { newGame } from './game/state.ts';
+import type { GameState } from './game/types.ts';
+import { today } from './useGame.ts';
+
+const seed = (patch: Partial<GameState>) =>
+  localStorage.setItem(SAVE_KEY, save({ ...newGame(), ...patch }));
+
+beforeEach(() => {
+  localStorage.clear();
+  Object.defineProperty(window, 'innerWidth', { configurable: true, value: 884 });
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+async function openTab(name: string) {
+  const user = userEvent.setup();
+  render(<App />);
+  const nav = screen.getByRole('navigation', { name: '메인 탭' });
+  await user.click(within(nav).getByRole('tab', { name }));
+  return user;
+}
+
+describe('perfectRate', () => {
+  it('is the share of perfect breads, or null before baking', () => {
+    expect(perfectRate({ ...newGame().stats, baked: 0 })).toBeNull();
+    expect(perfectRate({ ...newGame().stats, baked: 3, perfect: 2 })).toBe(67);
+  });
+});
+
+describe('Store', () => {
+  it('lists every upgrade with its price', async () => {
+    seed({ money: 3_000 });
+    await openTab('상점');
+    const list = screen.getByRole('list', { name: '업그레이드' });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(5);
+    expect(within(list).getByRole('button', { name: '더 큰 틀 1,500원에 사기' })).toBeEnabled();
+    expect(within(list).getByRole('button', { name: '피자 소 8,000원에 사기' })).toBeDisabled();
+    expect(within(list).getByText('5,000원 더 필요해요')).toBeInTheDocument();
+  });
+
+  it('buys an upgrade, takes the money and shows the next level', async () => {
+    seed({ money: 3_000 });
+    const user = await openTab('상점');
+    await user.click(screen.getByRole('button', { name: '더 큰 틀 1,500원에 사기' }));
+    expect(screen.getByLabelText('가진 돈 1,500원')).toBeInTheDocument();
+    const card = screen.getByRole('listitem', { name: '더 큰 틀' });
+    expect(within(card).getByText('1단계 / 2')).toBeInTheDocument();
+    expect(within(card).getByRole('button', { name: '더 큰 틀 4,000원에 사기' })).toBeDisabled();
+  });
+
+  it('says when an upgrade is maxed out', async () => {
+    seed({
+      money: 9_000,
+      levels: { ...newGame().levels, custard: 1 },
+      unlocked: ['redBean', 'custard'],
+    });
+    await openTab('상점');
+    const card = screen.getByRole('listitem', { name: '슈크림' });
+    expect(within(card).getByText('다 샀어요')).toBeInTheDocument();
+    expect(within(card).queryByRole('button')).toBeNull();
+  });
+});
+
+describe('Records', () => {
+  it('shows today, best day and the perfect rate', async () => {
+    seed({
+      stats: {
+        baked: 4,
+        perfect: 3,
+        sold: 2,
+        missed: 1,
+        earnedToday: 1_400,
+        bestDay: 5_000,
+        day: today(),
+      },
+    });
+    await openTab('기록');
+    expect(screen.getByLabelText('오늘 번 돈 1,400원')).toBeInTheDocument();
+    expect(screen.getByLabelText('최고 기록 5,000원')).toBeInTheDocument();
+    expect(screen.getByLabelText('딱 좋음 비율 75%')).toBeInTheDocument();
+    expect(screen.getByText('구운 붕어빵 4개 · 판 붕어빵 2개 · 놓친 손님 1명')).toBeInTheDocument();
+  });
+
+  it('invites a first bake when nothing is baked yet', async () => {
+    await openTab('기록');
+    expect(screen.getByLabelText('딱 좋음 비율 아직 없어요')).toBeInTheDocument();
+  });
+});

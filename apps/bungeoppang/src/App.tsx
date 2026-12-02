@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { MoneyBadge } from './Money.tsx';
+import { RecordsScreen, StoreScreen } from './Screens.tsx';
 import { Shop } from './Shop.tsx';
 import { closeLid, customerEveryMs, dropImpatient, openLid, spawnCustomer } from './game/state.ts';
 import { useFold } from './useFold.ts';
-import { useCountUp } from './useCountUp.ts';
 import { useGame } from './useGame.ts';
 
 const TABS = [
@@ -12,8 +13,6 @@ const TABS = [
 ] as const;
 
 type TabId = (typeof TABS)[number]['id'];
-
-const won = (n: number) => `${n.toLocaleString('ko-KR')}원`;
 
 export function App() {
   const [tab, setTab] = useState<TabId>('shop');
@@ -94,8 +93,8 @@ export function App() {
             />
           </>
         )}
-        {tab === 'store' && <StoreScreen money={money} />}
-        {tab === 'records' && <RecordsScreen />}
+        {tab === 'store' && <StoreScreen game={game} update={update} />}
+        {tab === 'records' && <RecordsScreen game={game} />}
       </main>
 
       <nav className="tabbar" aria-label="메인 탭">
@@ -125,40 +124,5 @@ export function App() {
         </div>
       </nav>
     </div>
-  );
-}
-
-function MoneyBadge({ money }: { money: number }) {
-  const shown = useCountUp(money);
-  return (
-    <p className="money" aria-label={`가진 돈 ${won(money)}`}>
-      <span className="money__coin" aria-hidden>
-        ₩
-      </span>
-      {won(shown)}
-    </p>
-  );
-}
-
-function StoreScreen({ money }: { money: number }) {
-  return (
-    <>
-      <header className="header">
-        <h1>상점</h1>
-        <MoneyBadge money={money} />
-      </header>
-      <p className="placeholder">붕어빵을 팔아 모은 돈으로 틀과 소를 살 수 있어요.</p>
-    </>
-  );
-}
-
-function RecordsScreen() {
-  return (
-    <>
-      <header className="header">
-        <h1>기록</h1>
-      </header>
-      <p className="placeholder">아직 구운 붕어빵이 없어요.</p>
-    </>
   );
 }

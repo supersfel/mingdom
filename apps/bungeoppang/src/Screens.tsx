@@ -1,0 +1,129 @@
+import { MoneyBadge, won } from './Money.tsx';
+import { buy, perfectRate, UPGRADES } from './game/state.ts';
+import type { GameState, UpgradeId } from './game/types.ts';
+
+type Update = (change: (g: GameState) => GameState) => void;
+
+const ICON: Record<UpgradeId, { mark: string; color: string }> = {
+  slots: { mark: '칸', color: '#57514d' },
+  custard: { mark: '슈', color: '#f2c14e' },
+  pizza: { mark: '피', color: '#e8705a' },
+  goodMold: { mark: '틀', color: '#8a6a4a' },
+  sign: { mark: '간', color: '#5a8fff' },
+};
+
+const ORDER: UpgradeId[] = ['slots', 'custard', 'goodMold', 'sign', 'pizza'];
+
+export function StoreScreen({ game, update }: { game: GameState; update: Update }) {
+  return (
+    <>
+      <header className="header">
+        <div>
+          <p className="eyebrow">번 돈으로 가게를 키워요</p>
+          <h1>상점</h1>
+        </div>
+        <MoneyBadge money={game.money} />
+      </header>
+      <ul className="store" aria-label="업그레이드">
+        {ORDER.map((id, i) => {
+          const u = UPGRADES[id];
+          const level = game.levels[id];
+          const maxed = level >= u.maxLevel;
+          const price = u.cost(level);
+          const short = price - game.money;
+          return (
+            <li
+              key={id}
+              className={`upgrade ${maxed ? 'is-maxed' : ''}`}
+              aria-label={u.name}
+              style={{ animationDelay: `${i * 60}ms` }}
+            >
+              <span className="upgrade__icon" style={{ background: ICON[id].color }} aria-hidden>
+                {ICON[id].mark}
+              </span>
+              <div className="upgrade__body">
+                <h2>{u.name}</h2>
+                <p>{u.description}</p>
+                {u.maxLevel > 1 && level > 0 && (
+                  <span className="upgrade__level">
+                    {level}단계 / {u.maxLevel}
+                  </span>
+                )}
+              </div>
+              {maxed ? (
+                <span className="upgrade__done">다 샀어요</span>
+              ) : (
+                <div className="upgrade__buy">
+                  <button
+                    type="button"
+                    aria-label={`${u.name} ${won(price)}에 사기`}
+                    disabled={short > 0}
+                    onClick={() => update((g) => buy(g, id))}
+                  >
+                    {won(price)}
+                  </button>
+                  {short > 0 && <span className="upgrade__short">{won(short)} 더 필요해요</span>}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
+export function RecordsScreen({ game }: { game: GameState }) {
+  const s = game.stats;
+  const rate = perfectRate(s);
+  return (
+    <>
+      <header className="header">
+        <div>
+          <p className="eyebrow">오늘의 가게</p>
+          <h1>기록</h1>
+        </div>
+      </header>
+      <div className="records">
+        <div className="stat stat--main" aria-label={`오늘 번 돈 ${won(s.earnedToday)}`}>
+          <span className="stat__label" aria-hidden>
+            오늘 번 돈
+          </span>
+          <strong aria-hidden>{won(s.earnedToday)}</strong>
+        </div>
+        <div className="stat" aria-label={`최고 기록 ${won(s.bestDay)}`}>
+          <span className="stat__label" aria-hidden>
+            최고 기록
+          </span>
+          <strong aria-hidden>{won(s.bestDay)}</strong>
+        </div>
+        <div
+          className="stat stat--rate"
+          aria-label={`딱 좋음 비율 ${rate === null ? '아직 없어요' : `${rate}%`}`}
+        >
+          <svg viewBox="0 0 36 36" width="64" height="64" aria-hidden>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--line)" strokeWidth="4" />
+            <circle
+              cx="18"
+              cy="18"
+              r="15.9"
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeDasharray={`${rate ?? 0} 100`}
+              transform="rotate(-90 18 18)"
+            />
+          </svg>
+          <div aria-hidden>
+            <span className="stat__label">딱 좋음 비율</span>
+            <strong>{rate === null ? '아직 없어요' : `${rate}%`}</strong>
+          </div>
+        </div>
+      </div>
+      <p className="records__note">
+        {`구운 붕어빵 ${s.baked}개 · 판 붕어빵 ${s.sold}개 · 놓친 손님 ${s.missed}명`}
+      </p>
+    </>
+  );
+}
