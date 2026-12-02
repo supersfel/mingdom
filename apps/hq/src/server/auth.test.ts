@@ -151,6 +151,37 @@ describe('GET /auth/callback', () => {
     });
     expect(res.status).toBe(502);
   });
+
+  it("logs GitHub's error code without leaking secrets", async () => {
+    const logError = vi.fn();
+    const fetchImpl = vi.fn<typeof fetch>(
+      async () =>
+        new Response(JSON.stringify({ error: 'incorrect_client_credentials' }), { status: 200 }),
+    );
+    const app = new Hono();
+    app.route(
+      '/auth',
+      createAuthRoutes({
+        clientId: 'cid',
+        clientSecret: 'csecret',
+        sessionSecret: SECRET,
+        allowedLogin: 'supersfel',
+        fetchImpl,
+        now: () => NOW,
+        logError,
+      }),
+    );
+    const { state, stateCookie } = await startLogin(app);
+    const res = await app.request(`https://hq.test/auth/callback?code=c0de&state=${state}`, {
+      headers: { cookie: stateCookie ?? '' },
+    });
+
+    expect(res.status).toBe(502);
+    const logged = logError.mock.calls.flat().map(String).join(' ');
+    expect(logged).toContain('incorrect_client_credentials');
+    expect(logged).not.toContain('csecret');
+    expect(logged).not.toContain('c0de');
+  });
 });
 
 describe('POST /auth/logout', () => {

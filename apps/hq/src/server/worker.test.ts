@@ -63,6 +63,20 @@ describe('worker', () => {
     expect(res.headers.get('location')).toContain('github.com/login/oauth/authorize');
   });
 
+  it('ignores whitespace pasted around the OAuth client secret', async () => {
+    const fetchImpl = vi.fn<typeof fetch>(async () => new Response('{}'));
+    const app = createWorkerApp({ ...env, GITHUB_CLIENT_SECRET: '  csecret\n' }, fetchImpl);
+    const login = await app.request('https://hq.test/auth/login');
+    const state = new URL(login.headers.get('location') ?? '').searchParams.get('state');
+    await app.request(`https://hq.test/auth/callback?code=c&state=${state}`, {
+      headers: { cookie: `hq_oauth_state=${state}` },
+    });
+    const body = JSON.parse(String(fetchImpl.mock.calls[0]?.[1]?.body)) as {
+      client_secret: string;
+    };
+    expect(body.client_secret).toBe('csecret');
+  });
+
   it('refuses to start without a strong session secret', () => {
     expect(() => createWorkerApp({ ...env, SESSION_SECRET: 'short' })).toThrow();
   });

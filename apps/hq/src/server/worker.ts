@@ -31,8 +31,9 @@ export function createWorkerApp(env: Env, fetchImpl: typeof fetch = fetch): Hono
   app.route(
     '/auth',
     createAuthRoutes({
-      clientId: env.GITHUB_CLIENT_ID,
-      clientSecret: env.GITHUB_CLIENT_SECRET,
+      // Values pasted into the dashboard often carry stray whitespace.
+      clientId: env.GITHUB_CLIENT_ID.trim(),
+      clientSecret: (env.GITHUB_CLIENT_SECRET ?? '').trim(),
       sessionSecret: env.SESSION_SECRET,
       allowedLogin: env.ALLOWED_LOGIN,
       fetchImpl,
