@@ -27,24 +27,31 @@ pnpm --filter hq deploy     # vite build && wrangler deploy
 
 사용자가 직접 해야 하는 단계는 **굵게** 표시. 비밀값은 Claude가 보거나 채팅으로 받지 않는다.
 
-1. **Cloudflare 로그인 연결**: 사용자가 PC 앞에 있을 때 `pnpm --filter hq exec wrangler login` 실행 → **브라우저에서 허용 클릭**.
-   - 확인: `pnpm --filter hq exec wrangler whoami`
-2. 첫 배포로 주소 확인: `pnpm --filter hq deploy` → `https://mingdom-hq.<서브도메인>.workers.dev`
-   - 처음 배포 시 workers.dev 서브도메인 등록을 물으면 계정 이름 기반으로 정한다.
-3. **GitHub OAuth App 생성** (폰에서도 가능): https://github.com/settings/applications/new
-   - Application name: `mingdom HQ`
-   - Homepage URL: `https://mingdom-hq.<서브도메인>.workers.dev`
-   - Authorization callback URL: `https://mingdom-hq.<서브도메인>.workers.dev/auth/callback`
-   - 생성 후 **Client ID**(공개값)를 사용자에게 받아 `wrangler.jsonc`의 `GITHUB_CLIENT_ID`에 PR로 넣는다.
-   - **Generate a new client secret**은 사용자가 누르고, 값은 다음 단계에서 직접 입력한다.
-4. 비밀값 등록
-   - `SESSION_SECRET`: Claude가 생성해서 화면에 출력하지 않고 바로 넣는다.
-     ```bash
-     node -e "process.stdout.write(require('crypto').randomBytes(32).toString('base64url'))" \
-       | pnpm --filter hq exec wrangler secret put SESSION_SECRET
-     ```
-   - **`GITHUB_CLIENT_SECRET`**: Terminal 탭에서 `pnpm --filter hq exec wrangler secret put GITHUB_CLIENT_SECRET`를 띄우고, 사용자가 프롬프트에 직접 붙여넣는다.
-5. 다시 배포하고 폰과 노트북에서 로그인 확인.
+hq는 2026-12-02에 세팅을 끝냈다: `https://mingdom-hq.supersfel.workers.dev`, OAuth App `github.com/settings/applications/4074843`.
+새 앱을 세팅할 때는 아래 순서를 따르고, 브라우저 단계는 ego-browser(ego lite)로 한다. 사용자가 ego lite에서 GitHub와 Cloudflare에 로그인돼 있어야 한다.
+
+1. **Cloudflare 로그인 연결**: `pnpm exec wrangler login --browser=false`를 백그라운드로 띄우고, 출력된 URL을 ego lite로 연다.
+   - 승인 화면의 **Authorize**는 사용자가 채팅으로 허락했을 때만 누른다.
+   - 확인: `pnpm exec wrangler whoami`
+   - 이 로그인은 Claude의 Bash 환경에만 저장된다. 사용자 Terminal 탭의 wrangler는 다시 로그인을 요구하니, Terminal 탭으로 비밀값을 받는 방법은 쓰지 않는다.
+2. 첫 배포로 주소 확인: `CI=1 pnpm run deploy` (apps/<앱> 안에서) → `https://<이름>.supersfel.workers.dev`
+3. `SESSION_SECRET`: Claude가 생성해서 화면에 출력하지 않고 바로 넣는다. 넣은 직후 1~2분은 500이 날 수 있다.
+   ```bash
+   node -e "process.stdout.write(require('crypto').randomBytes(48).toString('base64url'))" \
+     | pnpm exec wrangler secret put SESSION_SECRET
+   ```
+4. **GitHub OAuth App 생성**: ego lite에서 https://github.com/settings/applications/new 에 폼을 채워 등록한다 (사용자 허락 후).
+   - Homepage URL: 배포 주소, callback URL: `<배포 주소>/auth/callback`
+   - Client ID(공개값)는 페이지에서 읽어 `wrangler.jsonc`의 `GITHUB_CLIENT_ID`에 PR로 넣고 다시 배포한다.
+5. **`GITHUB_CLIENT_SECRET`은 사용자가 직접 넣는다** (Claude는 값을 보지 않는다).
+   - ego lite에 GitHub 앱 페이지와 Cloudflare Worker 설정 페이지(`dash.cloudflare.com/<계정>/workers/services/view/<이름>/production/settings`)를 열고 `handOff()`.
+   - 안내 문구에 꼭 넣을 것: **Generate 후 복사 아이콘으로 복사**, **Type이 Secret이고 이름이 `GITHUB_CLIENT_SECRET`인 줄**에 넣기, `GITHUB_CLIENT_ID` 줄은 건드리지 않기.
+     실제로 한 번은 값이 잘못 복사됐고, 한 번은 Client ID 칸에 들어가 secret이 노출돼 새로 발급했다.
+   - 확인: `wrangler secret list`로 이름만 보고, ego lite로 `/auth/login` → 대시보드가 뜨는지 본다.
+   - 실패하면 `wrangler tail`을 켜고 다시 시도한다. 콜백은 `auth callback failed: ...`로 원인(예: `incorrect_client_credentials`)을 남긴다.
+6. `PROJECT.md`의 `url`, 상태를 갱신하고 이슈를 닫는다.
+
+주의: 대시보드에서 `vars`를 고쳐도 다음 `wrangler deploy`가 `wrangler.jsonc` 값으로 되돌린다. 공개값은 항상 `wrangler.jsonc`에서 관리한다.
 
 ## 로컬에서 Workers 환경으로 확인
 
