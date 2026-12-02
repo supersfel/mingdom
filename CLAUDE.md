@@ -10,22 +10,46 @@
 - 계획, 포맷, 폴더 구조, 라이브러리 선택도 스스로 정한다. 중요한 선택은 `docs/decisions/`에 짧게 남긴다.
 - 사용자에게 묻는 것은 다음 경우뿐이다:
   - 요구사항 자체가 모호해서 결과물이 크게 달라질 때
-  - 돈이 드는 것 (유료 서비스, 결제, 도메인 구매)
+  - 돈이 드는 것 (유료 서비스, 결제, 도메인 구매). **기본 원칙은 전부 무료** (아래 9번)
   - 비밀값(토큰, API 키)이 필요할 때 → 값을 채팅으로 받지 말고 아래 "비밀값" 규칙대로 안내
   - 되돌릴 수 없는 외부 작업 (배포 삭제, 데이터 삭제, 레포 설정 변경)
 - 작업이 끝나면 **폰에서 읽기 좋게** 짧게 보고한다: 무엇을 했는지, PR 링크, 확인 방법(미리보기 링크, 스크린샷).
 
 ## 1. 작업 흐름 (항상 지킨다) → 상세: `.claude/skills/dev-flow`
 
+0. **이슈를 만들거나 고른다** (아래 "이슈·프로젝트 보드"). 보드 상태를 `In Progress`로 옮긴다.
 1. `main`을 최신으로 당기고 작업 브랜치를 만든다. `main`에 직접 커밋하지 않는다.
 2. **TDD로 구현**한다 (아래 2번).
 3. **성능·보안 리팩터링 단계**를 반드시 거친다 (아래 3번).
 4. `pnpm check`가 통과해야 한다. 통과 못 하면 PR을 올리지 않는다.
-5. PR을 올린다 (`.github/pull_request_template.md` 형식).
+5. 앱에 영향이 있으면 그 앱의 `PROJECT.md`를 갱신하고, PR을 올린다 (`.github/pull_request_template.md` 형식). 본문에 `Closes #<이슈번호>`를 넣는다.
 6. **셀프리뷰**: diff 전체를 리뷰어 입장에서 다시 읽고, 찾은 문제는 고쳐서 커밋한다. 리뷰 결과를 PR 코멘트로 남긴다.
-7. squash merge 후 브랜치를 삭제하고 `main`으로 돌아온다.
+7. squash merge 후 브랜치를 삭제하고 `main`으로 돌아온다. 이슈는 자동으로 닫히고 보드에서 `Done`이 된다.
 
 한 PR은 한 가지 목적만 담는다. 큰 작업은 여러 PR로 쪼갠다.
+
+## 1-1. 이슈·프로젝트 보드 (할 일 관리)
+
+- 할 일은 **GitHub Issues**, 진행 상태는 **GitHub Projects 보드 "mingdom"**의 Status로 관리한다.
+  - `Todo` → `In Progress` → `Done`. 막히면 `blocked` 레이블을 달고 이유를 이슈 코멘트로 남긴다.
+- 사용자 요청 하나 = 이슈 하나 (크면 여러 개로 쪼개고 서로 링크). 이슈를 만들면 보드에 추가한다.
+- 이슈 레이블:
+  - 종류 1개 필수: `type:feat` `type:fix` `type:refactor` `type:perf` `type:chore` `type:docs`
+  - 우선순위 1개: `priority:high` `priority:normal` `priority:low` (모르면 normal)
+  - 영역: `area:repo` 또는 `app:<앱이름>` (새 앱을 만들 때 `app:` 레이블도 만든다)
+- 이슈 본문은 `.github/ISSUE_TEMPLATE/task.md` 형식 (목표, 완료 기준, 메모).
+- 명령 예시:
+
+```powershell
+gh issue create --title "<요약>" --body-file <파일> --label "type:feat,priority:normal,app:web"
+gh project item-add <보드번호> --owner supersfel --url <이슈 URL>
+```
+
+## 1-2. 프로젝트 카드 (앱별 정보)
+
+- `apps/<name>/PROJECT.md`에 그 앱의 **현재 상태**를 적는다 (템플릿: `docs/templates/PROJECT.md`).
+  - 한 줄 소개, 상태(기획/개발/운영/중단), 배포 URL, 사용 스택, 데이터 저장소, 주요 결정, 다음 할 일 이슈 링크
+- 앱에 영향이 있는 PR은 같은 PR에서 이 파일을 갱신한다. 이후 대시보드(`apps/hq`)가 이 파일들을 모아 보여준다.
 
 ## 2. TDD (필수) → 상세: `.claude/skills/tdd`
 
@@ -87,3 +111,14 @@ pnpm --filter @mingdom/<name> test   # 특정 패키지만
 - Windows 11 데스크탑, 24시간 켜져 있다. 셸은 PowerShell.
 - Node 26, pnpm 12, Git, GitHub CLI(`gh`) 설치됨.
 - 원격 레포: https://github.com/supersfel/mingdom
+
+## 9. 비용: 기본은 전부 무료
+
+- 호스팅, DB, 외부 API 모두 **무료 플랜만** 쓴다. 신용카드 등록이 필요한 서비스는 쓰지 않는다.
+- 유료가 필요해 보이면 멈추고 사용자에게 묻는다 (무료 대안과 비교해서). 상업화 단계에서 사용자가 결정한다.
+- 무료 한도(요청 수, 저장 용량, 휴면 정지 등)를 `PROJECT.md`와 결정 기록에 적어둔다.
+- 기본 선택:
+  - 개인용 도구(대시보드 등): **이 데스크탑에서 실행 + Tailscale**로 폰에서 접속 (외부 공개 안 함)
+  - 공개 웹: **Cloudflare Pages / Workers** (무료, 휴면 없음)
+  - DB: **Cloudflare D1**(SQLite) 우선, Postgres가 꼭 필요하면 Neon 무료 플랜
+  - 데이터가 GitHub에 이미 있으면(이슈, PR, 파일) DB를 만들지 않고 GitHub API를 쓴다
