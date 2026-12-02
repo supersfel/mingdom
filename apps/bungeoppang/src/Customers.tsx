@@ -1,5 +1,5 @@
 import { FILLING_NAME } from './game/labels.ts';
-import type { Order } from './game/types.ts';
+import type { Filling, Order } from './game/types.ts';
 
 const SKIN = ['#ffd9b8', '#f6c7a0', '#e9b48f', '#ffe3c9'];
 const HAIR = ['#3b2a20', '#7a4a2a', '#2c2c3a', '#c47a3a'];
@@ -30,11 +30,16 @@ function Face({ variant, mood }: { variant: number; mood: Mood }) {
 export function CustomerLine({
   customers,
   now,
+  unlocked,
   onServe,
+  onWish,
 }: {
   customers: Order[];
   now: number;
+  /** Fillings that are open; anything else is a wish that needs the store. */
+  unlocked: readonly Filling[];
   onServe: (order: Order) => void;
+  onWish: (order: Order) => void;
 }) {
   return (
     <section className="tickets" aria-label="손님">
@@ -45,18 +50,24 @@ export function CustomerLine({
           const left = Math.max(0, 1 - (now - c.arrivedAt) / c.patienceMs);
           const mood: Mood = left > 0.5 ? 'happy' : left > 0.2 ? 'okay' : 'upset';
           const want = `${FILLING_NAME[c.filling]} ${c.count}개`;
+          const wish = !unlocked.includes(c.filling);
           return (
             <button
               key={c.id}
               type="button"
-              className={`ticket ticket--${mood}`}
+              className={`ticket ticket--${mood} ${wish ? 'ticket--wish' : ''}`}
               style={{ rotate: `${(i % 2 ? 3 : -3) + (i === 2 ? 1 : 0)}deg` }}
-              aria-label={`${want} 건네기`}
-              onClick={() => onServe(c)}
+              aria-label={wish ? `${want} · 상점에서 열면 팔 수 있어요` : `${want} 건네기`}
+              onClick={() => (wish ? onWish(c) : onServe(c))}
             >
               <span className="ticket__clip" aria-hidden />
               <Face variant={c.face} mood={mood} />
               <span className="ticket__want">{want}</span>
+              {wish && (
+                <span className="ticket__lock" aria-hidden>
+                  잠김
+                </span>
+              )}
               <span className="patience" aria-hidden>
                 <span style={{ transform: `scaleX(${left})` }} />
               </span>

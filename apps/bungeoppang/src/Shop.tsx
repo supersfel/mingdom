@@ -217,7 +217,13 @@ export function Shop({
 
   const bottom = (
     <section className="plate plate--bottom" aria-label="붕어빵 틀">
-      <CustomerLine customers={game.customers} now={now} onServe={onServe} />
+      <CustomerLine
+        customers={game.customers}
+        now={now}
+        unlocked={game.unlocked}
+        onServe={onServe}
+        onWish={() => onMenu('store')}
+      />
       <Cavities count={slots.length}>
         {slots.map((slot, i) => {
           const baked = fresh[i];

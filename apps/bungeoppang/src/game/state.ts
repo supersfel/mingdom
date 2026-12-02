@@ -1,8 +1,12 @@
 import { judge } from './bake.ts';
 import { payFor } from './economy.ts';
+import { FILLINGS } from './labels.ts';
 import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
 
 const MAX_CUSTOMERS = 3;
+/** Share of customers asking for a filling that is still locked (while any is). */
+const WISH_CHANCE = 0.25;
+const WISH_PATIENCE_MS = 25_000;
 /** Breads waiting to be sold; older ones are thrown away so saves stay small. */
 export const TRAY_MAX = 60;
 const SLOT_COUNTS = [4, 6, 8];
@@ -216,24 +220,32 @@ export function openLid(g: GameState, now: number): GameState {
 /** Adds a customer if the queue has room. `random` returns [0, 1). */
 export function spawnCustomer(g: GameState, now: number, random: () => number): GameState {
   if (g.customers.length >= MAX_CUSTOMERS) return g;
-  const filling = g.unlocked[Math.floor(random() * g.unlocked.length)] ?? 'redBean';
+  let filling = g.unlocked[Math.floor(random() * g.unlocked.length)] ?? 'redBean';
   const count = 1 + Math.min(2, Math.floor(random() * 3));
   const face = Math.floor(random() * 4);
+  // Now and then someone asks for a filling you have not opened yet: a nudge toward the store.
+  const locked = FILLINGS.filter((f) => !g.unlocked.includes(f));
+  const wish = locked.length > 0 && random() >= 1 - WISH_CHANCE;
+  if (wish) filling = locked[Math.floor(random() * locked.length)] ?? filling;
   const order: Order = {
     id: g.nextId,
     filling,
     count,
     arrivedAt: now,
-    patienceMs: 50_000 + count * 10_000,
+    patienceMs: wish ? WISH_PATIENCE_MS : 50_000 + count * 10_000,
     face,
   };
   return { ...g, customers: [...g.customers, order], nextId: g.nextId + 1 };
 }
 
+/** The customer wants a filling that is not open yet, so they cannot be served for now. */
+export const isWish = (g: GameState, order: Order) => !g.unlocked.includes(order.filling);
+
 export function dropImpatient(g: GameState, now: number): GameState {
   const staying = g.customers.filter((c) => now - c.arrivedAt <= c.patienceMs);
   if (staying.length === g.customers.length) return g;
-  const missed = g.customers.length - staying.length;
+  // Someone who wanted a filling you could not bake yet is not a customer you let down.
+  const missed = g.customers.filter((c) => !staying.includes(c) && !isWish(g, c)).length;
   return { ...g, customers: staying, stats: { ...g.stats, missed: g.stats.missed + missed } };
 }
 
