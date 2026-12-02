@@ -1,7 +1,7 @@
 ---
 name: 관리 대시보드
-status: 개발 # 기획 | 개발 | 운영 | 중단
-url:
+status: 운영 # 기획 | 개발 | 운영 | 중단
+url: https://mingdom-hq.supersfel.workers.dev
 ---
 
 # hq
@@ -10,8 +10,8 @@ mingdom의 할 일, PR, 프로젝트 현황을 폰에서 한눈에 보는 대시
 
 ## 현황
 
-- 상태: 개발 (로컬 실행)
-- 배포: Cloudflare Workers(정적 자산 포함) 준비 완료, 첫 배포 대기 (사용자 wrangler login 필요, #8)
+- 상태: 운영 (Cloudflare Workers)
+- 배포: https://mingdom-hq.supersfel.workers.dev (Cloudflare Workers 무료, 정적 자산 포함). OAuth App: github.com/settings/applications/4074843
 - 스택: Vite + React + Motion, API는 Hono (로컬은 Node, 배포는 Cloudflare Workers)
 - 로그인: GitHub OAuth, supersfel 계정만 허용. 로그인 사용자의 토큰을 암호화 쿠키에 보관 (서버에 장기 토큰 없음)
 - 데이터 저장소: 없음. GitHub GraphQL API와 `apps/*/PROJECT.md`를 그대로 읽음 (서버에서 30초 캐시)
@@ -44,7 +44,6 @@ GitHub 토큰은 `GITHUB_TOKEN` 환경 변수, 없으면 `gh auth token`을 서�
 
 ## 다음 할 일
 
-- 무료 배포 + GitHub 로그인 (#8)
 - 칸반 드래그 앤 드롭, 할 일 바로 추가 (#11)
 - 설치형 웹앱(PWA)과 완료 알림 (#12)
 - 진행 상태를 GitHub Projects 보드와 연동
