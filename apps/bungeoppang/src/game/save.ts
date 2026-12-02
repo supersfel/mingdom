@@ -1,3 +1,4 @@
+import { FILLINGS as FILLING_LIST } from './labels.ts';
 import { newGame, upgradeSave } from './state.ts';
 import type { GameState } from './types.ts';
 
@@ -9,7 +10,7 @@ export const save = (g: GameState) => JSON.stringify(g);
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
 
-const FILLINGS = new Set(['redBean', 'custard', 'pizza']);
+const FILLINGS = new Set<string>(FILLING_LIST);
 const DONENESS = new Set(['raw', 'perfect', 'overdone', 'burnt']);
 const STAGES = new Set(['empty', 'batter', 'filled', 'topped']);
 
@@ -51,9 +52,13 @@ export function load(text: string | null): GameState {
     isNum(data.money) &&
     data.money >= 0 &&
     isNum(data.nextId) &&
-    listOf(data.unlocked, isFilling, 3) &&
+    listOf(data.unlocked, isFilling, FILLINGS.size) &&
     isObj(data.levels) &&
-    Object.keys(fresh.levels).every((k) => isNum((data.levels as Record<string, unknown>)[k])) &&
+    // Levels added in later versions may be missing from older saves; they start at 0.
+    Object.keys(fresh.levels).every((k) => {
+      const v = (data.levels as Record<string, unknown>)[k];
+      return v === undefined || isNum(v);
+    }) &&
     isObj(data.mold) &&
     listOf(data.mold.slots, isSlot, 8) &&
     (data.mold.closedAt === null || isNum(data.mold.closedAt)) &&
@@ -61,10 +66,11 @@ export function load(text: string | null): GameState {
     listOf(data.tray, isBread, 500) &&
     listOf(data.customers, isOrder, 3) &&
     isObj(data.stats);
-  if (!ok || !isObj(data.stats) || !isObj(data.mold)) return fresh;
+  if (!ok || !isObj(data.stats) || !isObj(data.mold) || !isObj(data.levels)) return fresh;
   return upgradeSave({
     ...fresh,
     ...data,
+    levels: { ...fresh.levels, ...data.levels },
     mold: { ...fresh.mold, ...data.mold },
     stats: { ...fresh.stats, ...data.stats },
   } as GameState);

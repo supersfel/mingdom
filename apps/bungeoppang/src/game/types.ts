@@ -1,4 +1,4 @@
-export type Filling = 'redBean' | 'custard' | 'pizza';
+export type Filling = 'redBean' | 'custard' | 'sweetPotato' | 'choco' | 'pizza' | 'cheese';
 export type Doneness = 'raw' | 'perfect' | 'overdone' | 'burnt';
 
 export interface Bread {
@@ -31,7 +31,8 @@ export interface Order {
   face: number;
 }
 
-export type UpgradeId = 'slots' | 'custard' | 'pizza' | 'goodMold' | 'sign';
+export type UpgradeId =
+  'slots' | 'custard' | 'sweetPotato' | 'choco' | 'pizza' | 'cheese' | 'goodMold' | 'sign';
 
 export interface BakeSummary {
   perfect: number;

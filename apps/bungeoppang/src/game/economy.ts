@@ -1,6 +1,13 @@
 import type { Bread, Doneness, Filling, Order } from './types.ts';
 
-export const BASE_PRICE: Record<Filling, number> = { redBean: 500, custard: 700, pizza: 1000 };
+export const BASE_PRICE: Record<Filling, number> = {
+  redBean: 500,
+  custard: 700,
+  sweetPotato: 800,
+  choco: 900,
+  pizza: 1000,
+  cheese: 1200,
+};
 const MULTIPLIER: Record<Doneness, number> = { perfect: 1.2, raw: 0.5, overdone: 0.5, burnt: 0 };
 const TIP_PER_PERFECT = 100;
 

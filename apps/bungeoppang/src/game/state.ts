@@ -29,11 +29,29 @@ export const UPGRADES: Record<UpgradeId, Upgrade> = {
     maxLevel: 1,
     cost: () => 2_000,
   },
+  sweetPotato: {
+    name: '고구마 소',
+    description: '포근한 고구마 붕어빵을 팔 수 있어요',
+    maxLevel: 1,
+    cost: () => 3_000,
+  },
+  choco: {
+    name: '초코 소',
+    description: '진한 초코 붕어빵을 팔 수 있어요',
+    maxLevel: 1,
+    cost: () => 5_000,
+  },
   pizza: {
     name: '피자 소',
     description: '고소한 피자 붕어빵을 팔 수 있어요',
     maxLevel: 1,
     cost: () => 8_000,
+  },
+  cheese: {
+    name: '치즈 소',
+    description: '쭉 늘어나는 치즈 붕어빵을 팔 수 있어요',
+    maxLevel: 1,
+    cost: () => 12_000,
   },
   goodMold: {
     name: '좋은 무쇠 틀',
@@ -49,7 +67,13 @@ export const UPGRADES: Record<UpgradeId, Upgrade> = {
   },
 };
 
-const UNLOCKS: Partial<Record<UpgradeId, Filling>> = { custard: 'custard', pizza: 'pizza' };
+const UNLOCKS: Partial<Record<UpgradeId, Filling>> = {
+  custard: 'custard',
+  sweetPotato: 'sweetPotato',
+  choco: 'choco',
+  pizza: 'pizza',
+  cheese: 'cheese',
+};
 
 const emptySlots = (n: number): Slot[] => Array.from({ length: n }, () => ({ stage: 'empty' }));
 
@@ -58,7 +82,16 @@ export function newGame(): GameState {
     version: 1,
     money: 0,
     unlocked: ['redBean', 'custard'],
-    levels: { slots: 0, custard: 1, pizza: 0, goodMold: 0, sign: 0 },
+    levels: {
+      slots: 0,
+      custard: 1,
+      sweetPotato: 0,
+      choco: 0,
+      pizza: 0,
+      cheese: 0,
+      goodMold: 0,
+      sign: 0,
+    },
     mold: { slots: emptySlots(SLOT_COUNTS[0] ?? 4), closedAt: null, fresh: [] },
     tray: [],
     customers: [],
