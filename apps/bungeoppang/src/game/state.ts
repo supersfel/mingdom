@@ -197,6 +197,10 @@ export function buy(g: GameState, id: UpgradeId): GameState {
   };
 }
 
+/** Share of breads baked just right, in whole percent; null before the first bake. */
+export const perfectRate = (s: GameState['stats']): number | null =>
+  s.baked === 0 ? null : Math.round((s.perfect / s.baked) * 100);
+
 /** Starts a new day's earnings when the local date changes. */
 export function rollDay(g: GameState, day: string): GameState {
   if (g.stats.day === day) return g;
