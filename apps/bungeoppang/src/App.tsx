@@ -10,7 +10,6 @@ import { closeLid, customerEveryMs, dropImpatient, openLid, spawnCustomer } from
 import { useFold } from './useFold.ts';
 import { useGame } from './useGame.ts';
 
-
 export function App() {
   const [sheet, setSheet] = useState<'store' | 'records' | null>(null);
   const closeSheet = useCallback(() => setSheet(null), []);

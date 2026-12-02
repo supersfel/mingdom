@@ -39,7 +39,7 @@ export function CustomerLine({
   return (
     <section className="tickets" aria-label="손님">
       {customers.length === 0 ? (
-        <p className="tickets__empty engraved">손님을 기다리는 중이에요</p>
+        <p className="tickets__empty">손님을 기다리는 중이에요</p>
       ) : (
         customers.map((c, i) => {
           const left = Math.max(0, 1 - (now - c.arrivedAt) / c.patienceMs);

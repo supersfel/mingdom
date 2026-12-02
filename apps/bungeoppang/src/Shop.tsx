@@ -73,7 +73,10 @@ function Cavities({ count, children }: { count: number; children?: ReactNode }) 
   return (
     <div
       className="cavities"
-      style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${Math.ceil(count / cols)}, 1fr)` }}
+      style={{
+        gridTemplateColumns: `repeat(${cols}, 1fr)`,
+        gridTemplateRows: `repeat(${Math.ceil(count / cols)}, 1fr)`,
+      }}
     >
       {children ??
         Array.from({ length: count }, (_, i) => (
@@ -224,7 +227,7 @@ export function Shop({
           );
         })}
       </Cavities>
-      <p className={`status engraved ${closed ? 'is-baking' : ''}`} role="status">
+      <p className={`status ${closed ? 'is-baking' : ''}`} role="status">
         {message}
       </p>
       <div className="bench">
@@ -282,7 +285,7 @@ export function Shop({
 
   const tray = (
     <section className="rack" aria-label="진열대">
-      <h2 className="rack__title engraved">
+      <h2 className="rack__title">
         진열대 <span>{rack.length}</span>
       </h2>
       {rack.length === 0 ? (
@@ -363,8 +366,13 @@ export function Shop({
         </>
       )}
       {closed && <Steam />}
-      {closed && !wide && (
-        <p className="status status--cover engraved" role="status">
+      {closed && (
+        // On the cover screen this is the only status; on the wide screen it repeats the one under the lid.
+        <p
+          className="status status--cover"
+          role={wide ? undefined : 'status'}
+          aria-hidden={wide || undefined}
+        >
           {message}
         </p>
       )}

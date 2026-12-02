@@ -3,15 +3,58 @@ import { BODY, FINS, GILL, RAYS, SCALES, TAIL, VIEWBOX, WING } from './shapes.ts
 
 export type BunLook = 'batter' | 'filled' | 'topped' | Doneness;
 
-const LOOK: Record<BunLook, { fill: string; wing: string; edge: string; hi: string; lo: string }> = {
-  batter: { fill: 'url(#bp-batter)', wing: 'url(#bp-wing-batter)', edge: '#e2c48a', hi: '#fffaf0', lo: '#dcbf86' },
-  filled: { fill: 'url(#bp-batter)', wing: 'url(#bp-wing-batter)', edge: '#e2c48a', hi: '#fffaf0', lo: '#dcbf86' },
-  topped: { fill: 'url(#bp-batter)', wing: 'url(#bp-wing-batter)', edge: '#e2c48a', hi: '#fffaf0', lo: '#dcbf86' },
-  raw: { fill: 'url(#bp-raw)', wing: 'url(#bp-wing-batter)', edge: '#c99a52', hi: '#fff3d4', lo: '#c99a52' },
-  perfect: { fill: 'url(#bp-perfect)', wing: 'url(#bp-wing-baked)', edge: '#8f4d15', hi: '#ffd88f', lo: '#9a5418' },
-  overdone: { fill: 'url(#bp-overdone)', wing: 'url(#bp-wing-dark)', edge: '#4a2409', hi: '#d9995a', lo: '#4a2409' },
-  burnt: { fill: 'url(#bp-burnt)', wing: 'url(#bp-wing-dark)', edge: '#0d0806', hi: '#5c4436', lo: '#0d0806' },
-};
+const LOOK: Record<BunLook, { fill: string; wing: string; edge: string; hi: string; lo: string }> =
+  {
+    batter: {
+      fill: 'url(#bp-batter)',
+      wing: 'url(#bp-wing-batter)',
+      edge: '#e2c48a',
+      hi: '#fffaf0',
+      lo: '#dcbf86',
+    },
+    filled: {
+      fill: 'url(#bp-batter)',
+      wing: 'url(#bp-wing-batter)',
+      edge: '#e2c48a',
+      hi: '#fffaf0',
+      lo: '#dcbf86',
+    },
+    topped: {
+      fill: 'url(#bp-batter)',
+      wing: 'url(#bp-wing-batter)',
+      edge: '#e2c48a',
+      hi: '#fffaf0',
+      lo: '#dcbf86',
+    },
+    raw: {
+      fill: 'url(#bp-raw)',
+      wing: 'url(#bp-wing-batter)',
+      edge: '#c99a52',
+      hi: '#fff3d4',
+      lo: '#c99a52',
+    },
+    perfect: {
+      fill: 'url(#bp-perfect)',
+      wing: 'url(#bp-wing-baked)',
+      edge: '#8f4d15',
+      hi: '#ffd88f',
+      lo: '#9a5418',
+    },
+    overdone: {
+      fill: 'url(#bp-overdone)',
+      wing: 'url(#bp-wing-dark)',
+      edge: '#4a2409',
+      hi: '#d9995a',
+      lo: '#4a2409',
+    },
+    burnt: {
+      fill: 'url(#bp-burnt)',
+      wing: 'url(#bp-wing-dark)',
+      edge: '#0d0806',
+      hi: '#5c4436',
+      lo: '#0d0806',
+    },
+  };
 
 const FILLING_ART: Record<Filling, { base: string; bits: string; shine: string }> = {
   redBean: { base: '#6e2a1e', bits: '#8c3b2a', shine: '#fff' },
@@ -19,7 +62,8 @@ const FILLING_ART: Record<Filling, { base: string; bits: string; shine: string }
   pizza: { base: '#d9542f', bits: '#f7d36b', shine: '#fff' },
 };
 
-const baked = (look: BunLook) => look === 'raw' || look === 'perfect' || look === 'overdone' || look === 'burnt';
+const baked = (look: BunLook) =>
+  look === 'raw' || look === 'perfect' || look === 'overdone' || look === 'burnt';
 
 /**
  * A realistic bungeoppang with just a touch of cuteness (small eyes, blush) once it is baked.
@@ -88,7 +132,9 @@ export function Bun({
         </g>
       )}
       {look === 'topped' && <ellipse cx="80" cy="50" rx="28" ry="15" fill={f.base} opacity=".18" />}
-      {look === 'perfect' && <ellipse cx="62" cy="26" rx="34" ry="8" fill="#fff2c8" opacity=".35" />}
+      {look === 'perfect' && (
+        <ellipse cx="62" cy="26" rx="34" ry="8" fill="#fff2c8" opacity=".35" />
+      )}
       <Face look={look} />
     </svg>
   );
@@ -109,7 +155,14 @@ function Face({ look }: { look: BunLook }) {
     <g>
       <circle cx="24" cy="44" r="4.6" fill={ink} />
       <circle cx="25.6" cy="42.4" r="1.6" fill="#fff" />
-      <ellipse cx="25" cy="58" rx="6" ry="3.4" fill="#ff7a5a" opacity={look === 'perfect' ? 0.38 : 0.2} />
+      <ellipse
+        cx="25"
+        cy="58"
+        rx="6"
+        ry="3.4"
+        fill="#ff7a5a"
+        opacity={look === 'perfect' ? 0.38 : 0.2}
+      />
       <path
         d={look === 'perfect' ? 'M14 55 q4 3.5 8 0' : 'M14 56 h8'}
         fill="none"
