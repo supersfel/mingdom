@@ -128,6 +128,7 @@ export function Shop({
         <p
           className={`notice notice--${notice.kind}`}
           role={notice.kind === 'warn' ? 'alert' : undefined}
+          aria-live={notice.kind === 'sale' ? 'polite' : undefined}
         >
           {notice.text}
         </p>
