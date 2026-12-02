@@ -82,9 +82,17 @@ export function App() {
     [],
   );
   useEffect(() => {
-    const unlock = () => player.unlock();
-    window.addEventListener('pointerdown', unlock, { once: true });
-    return () => window.removeEventListener('pointerdown', unlock);
+    const unlock = () => {
+      player.unlock();
+      stop();
+    };
+    const stop = () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
+    return stop;
   }, [player]);
   const prevGame = useRef(game);
   useEffect(() => {
