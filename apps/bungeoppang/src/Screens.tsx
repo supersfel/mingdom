@@ -13,7 +13,8 @@ const ICON: Record<UpgradeId, { mark: string; color: string }> = {
   sign: { mark: '간', color: '#5a8fff' },
 };
 
-const ORDER: UpgradeId[] = ['slots', 'custard', 'goodMold', 'sign', 'pizza'];
+// Custard is open from the start, so it is not sold here.
+const ORDER: UpgradeId[] = ['slots', 'goodMold', 'sign', 'pizza'];
 
 export function StoreScreen({ game, update }: { game: GameState; update: Update }) {
   return (

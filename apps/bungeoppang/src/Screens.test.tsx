@@ -41,7 +41,8 @@ describe('Store', () => {
     seed({ money: 3_000 });
     await openTab('상점');
     const list = screen.getByRole('list', { name: '업그레이드' });
-    expect(within(list).getAllByRole('listitem')).toHaveLength(5);
+    expect(within(list).getAllByRole('listitem')).toHaveLength(4);
+    expect(within(list).queryByRole('listitem', { name: '슈크림' })).toBeNull();
     expect(within(list).getByRole('button', { name: '더 큰 틀 1,500원에 사기' })).toBeEnabled();
     expect(within(list).getByRole('button', { name: '피자 소 8,000원에 사기' })).toBeDisabled();
     expect(within(list).getByText('5,000원 더 필요해요')).toBeInTheDocument();
@@ -61,11 +62,11 @@ describe('Store', () => {
   it('says when an upgrade is maxed out', async () => {
     seed({
       money: 9_000,
-      levels: { ...newGame().levels, custard: 1 },
-      unlocked: ['redBean', 'custard'],
+      levels: { ...newGame().levels, pizza: 1 },
+      unlocked: ['redBean', 'custard', 'pizza'],
     });
     await openTab('상점');
-    const card = screen.getByRole('listitem', { name: '슈크림' });
+    const card = screen.getByRole('listitem', { name: '피자 소' });
     expect(within(card).getByText('다 샀어요')).toBeInTheDocument();
     expect(within(card).queryByRole('button')).toBeNull();
   });

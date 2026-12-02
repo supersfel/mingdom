@@ -93,7 +93,7 @@ describe('the mold', () => {
     expect(g.mold.slots.every((s) => s.stage === 'empty')).toBe(true);
     expect(g.mold.closedAt).toBeNull();
     expect(g.money).toBe(0);
-    expect(g.unlocked).toEqual(['redBean']);
+    expect(g.unlocked).toEqual(['redBean', 'custard']);
   });
 
   it('goes batter → filling → topped, in order only', () => {
@@ -101,7 +101,7 @@ describe('the mold', () => {
     expect(addFilling(g, 0, 'redBean')).toBe(g); // no batter yet: ignored
     g = pour(g, 0);
     expect(g.mold.slots[0]).toEqual({ stage: 'batter' });
-    expect(addFilling(g, 0, 'custard')).toBe(g); // custard is locked
+    expect(addFilling(g, 0, 'pizza')).toBe(g); // pizza is locked
     g = addFilling(g, 0, 'redBean');
     expect(g.mold.slots[0]).toEqual({ stage: 'filled', filling: 'redBean' });
     g = top(g, 0);
@@ -162,7 +162,7 @@ describe('customers', () => {
   it('arrive wanting an unlocked filling, one to three breads', () => {
     const g = spawnCustomer(newGame(), 5000, rng([0.99, 0.99, 0.5]));
     expect(g.customers).toHaveLength(1);
-    expect(g.customers[0]).toMatchObject({ filling: 'redBean', count: 3, arrivedAt: 5000 });
+    expect(g.customers[0]).toMatchObject({ filling: 'custard', count: 3, arrivedAt: 5000 });
   });
 
   it('queue up to three at a time', () => {
@@ -215,12 +215,12 @@ describe('customers', () => {
 describe('the store', () => {
   it('sells upgrades only when there is enough money', () => {
     const poor = newGame();
-    expect(buy(poor, 'custard')).toBe(poor);
+    expect(buy(poor, 'pizza')).toBe(poor);
 
     const rich = { ...newGame(), money: 10_000 };
-    const g = buy(rich, 'custard');
-    expect(g.unlocked).toContain('custard');
-    expect(g.money).toBe(10_000 - UPGRADES.custard.cost(g.levels.custard - 1));
+    const g = buy(rich, 'pizza');
+    expect(g.unlocked).toContain('pizza');
+    expect(g.money).toBe(10_000 - UPGRADES.pizza.cost(g.levels.pizza - 1));
   });
 
   it('adds mold slots when bought, up to eight', () => {

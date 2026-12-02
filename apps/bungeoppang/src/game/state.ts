@@ -57,8 +57,8 @@ export function newGame(): GameState {
   return {
     version: 1,
     money: 0,
-    unlocked: ['redBean'],
-    levels: { slots: 0, custard: 0, pizza: 0, goodMold: 0, sign: 0 },
+    unlocked: ['redBean', 'custard'],
+    levels: { slots: 0, custard: 1, pizza: 0, goodMold: 0, sign: 0 },
     mold: { slots: emptySlots(SLOT_COUNTS[0] ?? 4), closedAt: null, fresh: [] },
     tray: [],
     customers: [],
@@ -66,6 +66,14 @@ export function newGame(): GameState {
     stats: { baked: 0, perfect: 0, sold: 0, missed: 0, earnedToday: 0, bestDay: 0, day: '' },
     nextId: 1,
   };
+}
+
+/** Brings an older save up to today's rules: custard is open from the start, and the mold has its full cavities. */
+export function upgradeSave(g: GameState): GameState {
+  const withCustard = g.unlocked.includes('custard')
+    ? g
+    : { ...g, unlocked: [...g.unlocked, 'custard' as const], levels: { ...g.levels, custard: 1 } };
+  return fitSlots(withCustard);
 }
 
 /** Grows a mold saved with fewer cavities (older versions) to what its level allows. */
