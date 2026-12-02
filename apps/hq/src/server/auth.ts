@@ -98,7 +98,13 @@ export interface AuthOptions {
   allowedLogin: string;
   fetchImpl?: typeof fetch;
   now?: () => Date;
+  /** Receives a short failure reason (never tokens or secrets). */
+  logError?: (message: string) => void;
 }
+
+/** GitHub error codes are short snake_case words; anything else is dropped. */
+const safeCode = (value: unknown) =>
+  typeof value === 'string' && /^[a-z_]{1,64}$/.test(value) ? value : 'no_token';
 
 const page = (title: string, body: string) =>
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><body style="font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;text-align:center;color:#1b1f27"><div><h1 style="font-size:22px">${title}</h1><p style="color:#6e7787">${body}</p><p><a href="/" style="color:#3d7bff">처음으로</a></p></div>`;
@@ -110,6 +116,7 @@ export function createAuthRoutes({
   allowedLogin,
   fetchImpl = fetch,
   now = () => new Date(),
+  logError = (message) => console.error(message),
 }: AuthOptions) {
   const auth = new Hono();
   const cookieBase = { httpOnly: true, secure: true, sameSite: 'Lax' } as const;
@@ -140,8 +147,13 @@ export function createAuthRoutes({
         headers: { accept: 'application/json', 'content-type': 'application/json' },
         body: JSON.stringify({ client_id: clientId, client_secret: clientSecret, code }),
       });
-      const tokenJson = (await tokenRes.json().catch(() => ({}))) as { access_token?: string };
-      if (!tokenRes.ok || !tokenJson.access_token) throw new Error(`token ${tokenRes.status}`);
+      const tokenJson = (await tokenRes.json().catch(() => ({}))) as {
+        access_token?: string;
+        error?: string;
+      };
+      if (!tokenRes.ok || !tokenJson.access_token) {
+        throw new Error(`token exchange ${tokenRes.status} ${safeCode(tokenJson.error)}`);
+      }
       const token = tokenJson.access_token;
 
       const userRes = await fetchImpl('https://api.github.com/user', {
@@ -167,7 +179,8 @@ export function createAuthRoutes({
         maxAge: SESSION_TTL_MS / 1000,
       });
       return c.redirect('/', 302);
-    } catch {
+    } catch (err) {
+      logError(`auth callback failed: ${err instanceof Error ? err.message : 'unknown'}`);
       return c.html(page('GitHub 로그인에 실패했어요', '잠시 후 다시 시도해 주세요.'), 502);
     }
   });
