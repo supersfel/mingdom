@@ -1,6 +1,7 @@
 import { Hono, type Context } from 'hono';
 import { secureHeaders } from 'hono/secure-headers';
 import { summarize, toIssue, toPullRequest } from '../shared/issues.ts';
+import { groupCategories } from '../shared/work.ts';
 import { parseProjectCard } from '../shared/project-card.ts';
 import type { Overview } from '../shared/types.ts';
 import type { RepoSnapshot } from './github.ts';
@@ -35,13 +36,15 @@ export function createApp({
     const current = now();
     const issues = snapshot.issues.map(toIssue);
     const pullRequests = snapshot.pullRequests.map(toPullRequest);
+    const projects = snapshot.projectFiles.map((file) => parseProjectCard(file.slug, file.text));
     return {
       repo,
       fetchedAt: current.toISOString(),
       stats: summarize(issues, pullRequests, current),
       issues,
+      categories: groupCategories(issues, projects),
       pullRequests,
-      projects: snapshot.projectFiles.map((file) => parseProjectCard(file.slug, file.text)),
+      projects,
     };
   }
 

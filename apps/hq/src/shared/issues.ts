@@ -1,10 +1,21 @@
 import type { Issue, IssueStatus, PullRequest, RawIssue, RawPullRequest, Stats } from './types.ts';
+import { categoryOf, issueSummary } from './work.ts';
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const BLOCKED_LABEL = 'blocked';
 
+const BOARD_STATUS: Record<string, IssueStatus> = {
+  Todo: 'todo',
+  'In Progress': 'in_progress',
+  Done: 'done',
+};
+
 function statusOf(raw: RawIssue): IssueStatus {
   if (raw.state === 'CLOSED') return 'done';
+  for (const item of raw.projectItems?.nodes ?? []) {
+    const status = BOARD_STATUS[item.fieldValueByName?.name ?? ''];
+    if (status) return status;
+  }
   const hasOpenPr = raw.closedByPullRequestsReferences.nodes.some((pr) => pr.state === 'OPEN');
   return hasOpenPr ? 'in_progress' : 'todo';
 }
@@ -21,6 +32,8 @@ export function toIssue(raw: RawIssue): Issue {
     createdAt: raw.createdAt,
     updatedAt: raw.updatedAt,
     closedAt: raw.closedAt,
+    summary: issueSummary(raw.body),
+    category: categoryOf(labels.map((label) => label.name)),
   };
 }
 

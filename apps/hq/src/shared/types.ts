@@ -15,6 +15,17 @@ export interface Issue {
   createdAt: string;
   updatedAt: string;
   closedAt: string | null;
+  /** One-line description from the issue's "목표" section. */
+  summary: string;
+  /** Big bucket: "app:<name>", "area:<name>" or "etc". */
+  category: string;
+}
+
+export interface Category {
+  key: string;
+  name: string;
+  description: string;
+  counts: { todo: number; inProgress: number; done: number };
 }
 
 export type PullRequestState = 'open' | 'merged' | 'closed';
@@ -53,6 +64,7 @@ export interface Overview {
   fetchedAt: string;
   stats: Stats;
   issues: Issue[];
+  categories: Category[];
   pullRequests: PullRequest[];
   projects: ProjectCard[];
 }
@@ -68,6 +80,9 @@ export interface RawIssue {
   closedAt: string | null;
   labels: { nodes: Label[] };
   closedByPullRequestsReferences: { nodes: { state: 'OPEN' | 'CLOSED' | 'MERGED' }[] };
+  body?: string;
+  /** Status column on the GitHub Projects board, when the issue is on one. */
+  projectItems?: { nodes: { fieldValueByName: { name?: string } | null }[] };
 }
 
 export interface RawPullRequest {

@@ -2,7 +2,7 @@ import { AnimatePresence, LayoutGroup, m } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { displayLabels } from '../shared/labels.ts';
 import { relativeTimeKo } from '../shared/time.ts';
-import type { Issue, IssueStatus, Overview, PullRequest } from '../shared/types.ts';
+import type { Category, Issue, IssueStatus, Overview, PullRequest } from '../shared/types.ts';
 import {
   Card,
   CountUp,
@@ -18,15 +18,21 @@ export interface ScreenProps {
   data: Overview;
   loading: boolean;
   refresh: () => void;
-  navigate: (tab: string, options?: { taskFilter?: IssueStatus }) => void;
-  taskFilter?: IssueStatus | undefined;
+  navigate: (tab: string, options?: { category?: string }) => void;
+  taskCategory?: string | undefined;
 }
+
+const STATUS_LABEL: Record<IssueStatus, string> = {
+  in_progress: '진행 중',
+  todo: '할 일',
+  done: '완료',
+};
 
 /* ───────────── Home ───────────── */
 
 function headline({ stats }: Overview): string {
   if (stats.blocked > 0) return `막힌 작업이 ${stats.blocked}개 있어요`;
-  if (stats.inProgress > 0) return `지금 ${stats.inProgress}개 작업이\n진행 중이에요`;
+  if (stats.inProgress > 0) return `지금 ${stats.inProgress}개 작업을\n하고 있어요`;
   if (stats.todo > 0) return `할 일 ${stats.todo}개가\n기다리고 있어요`;
   return '모든 일을 끝냈어요\n새 작업을 맡겨주세요';
 }
@@ -36,6 +42,8 @@ type Activity =
 
 export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
   const { stats } = data;
+  const names = useCategoryNames(data.categories);
+  const doing = useMemo(() => data.issues.filter((i) => i.status === 'in_progress'), [data.issues]);
   const activity = useMemo<Activity[]>(
     () =>
       [
@@ -43,7 +51,7 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
         ...data.pullRequests.map((item) => ({ kind: 'pr' as const, at: item.updatedAt, item })),
       ]
         .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
-        .slice(0, 6),
+        .slice(0, 5),
     [data],
   );
   const remaining = stats.inProgress + stats.todo;
@@ -65,7 +73,7 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
           <Card
             className="hero"
             label={`이번 주 진행률 ${percent}%`}
-            onClick={() => navigate('tasks', { taskFilter: 'done' })}
+            onClick={() => navigate('tasks')}
           >
             <p className="hero__label">이번 주 진행률</p>
             <p className="hero__value">
@@ -90,13 +98,13 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
               label="진행 중"
               value={stats.inProgress}
               tone="blue"
-              onClick={() => navigate('tasks', { taskFilter: 'in_progress' })}
+              onClick={() => navigate('tasks')}
             />
             <Stat
               label="할 일"
               value={stats.todo}
               tone="neutral"
-              onClick={() => navigate('tasks', { taskFilter: 'todo' })}
+              onClick={() => navigate('tasks')}
             />
             <Stat
               label="열린 PR"
@@ -113,8 +121,40 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
           </div>
         </div>
 
-        <m.section variants={itemVariants} className="section">
-          <h2>최근 활동</h2>
+        <m.section variants={itemVariants} className="section" aria-labelledby="now-title">
+          <h2 id="now-title">지금 하는 일</h2>
+          {doing.length === 0 ? (
+            <div className="list">
+              <Empty
+                emoji="☕️"
+                title="지금 하는 작업은 없어요"
+                body="새 일을 맡기면 여기에 바로 보여요."
+              />
+            </div>
+          ) : (
+            <div className="work-grid">
+              {doing.map((issue) => (
+                <WorkCard key={issue.number} issue={issue} categoryName={names(issue.category)} />
+              ))}
+            </div>
+          )}
+        </m.section>
+
+        <m.section variants={itemVariants} className="section" aria-labelledby="cat-title">
+          <h2 id="cat-title">분류별 현황</h2>
+          <div className="cat-grid">
+            {data.categories.map((cat) => (
+              <CategoryCard
+                key={cat.key}
+                category={cat}
+                onClick={() => navigate('tasks', { category: cat.key })}
+              />
+            ))}
+          </div>
+        </m.section>
+
+        <m.section variants={itemVariants} className="section" aria-labelledby="activity-title">
+          <h2 id="activity-title">최근 활동</h2>
           {activity.length === 0 ? (
             <Empty emoji="🌱" title="아직 활동이 없어요" />
           ) : (
@@ -168,25 +208,90 @@ function Stat({
   );
 }
 
-/* ───────────── Tasks ───────────── */
-
-const FILTERS: { id: IssueStatus; label: string }[] = [
-  { id: 'in_progress', label: '진행 중' },
-  { id: 'todo', label: '할 일' },
-  { id: 'done', label: '완료' },
-];
-
-export function TasksScreen({ data, loading, refresh, taskFilter }: ScreenProps) {
-  const counts = useMemo(() => {
-    const c: Record<IssueStatus, number> = { todo: 0, in_progress: 0, done: 0 };
-    for (const issue of data.issues) c[issue.status]++;
-    return c;
-  }, [data.issues]);
-
-  const [filter, setFilter] = useState<IssueStatus>(
-    taskFilter ?? (counts.in_progress > 0 ? 'in_progress' : 'todo'),
+function CategoryCard({ category, onClick }: { category: Category; onClick: () => void }) {
+  const { todo, inProgress, done } = category.counts;
+  const total = todo + inProgress + done || 1;
+  return (
+    <Card
+      className="cat"
+      label={`${category.name}: 진행 중 ${inProgress}, 할 일 ${todo}, 완료 ${done}`}
+      onClick={onClick}
+    >
+      <p className="cat__name">{category.name}</p>
+      {category.description && <p className="cat__desc">{category.description}</p>}
+      <div className="cat__bar" aria-hidden>
+        {done > 0 && (
+          <span className="cat__seg cat__seg--done" style={{ flexGrow: done / total }} />
+        )}
+        {inProgress > 0 && (
+          <span className="cat__seg cat__seg--doing" style={{ flexGrow: inProgress / total }} />
+        )}
+        {todo > 0 && (
+          <span className="cat__seg cat__seg--todo" style={{ flexGrow: todo / total }} />
+        )}
+      </div>
+      <p className="cat__counts" aria-hidden>
+        <span className="is-doing">진행 {inProgress}</span>
+        <span>할 일 {todo}</span>
+        <span className="is-done">완료 {done}</span>
+      </p>
+    </Card>
   );
-  const visible = data.issues.filter((issue) => issue.status === filter);
+}
+
+function WorkCard({ issue, categoryName }: { issue: Issue; categoryName: string }) {
+  return (
+    <m.a
+      variants={itemVariants}
+      layout="position"
+      className={`work work--${issue.status}`}
+      href={issue.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      whileTap={{ scale: 0.97 }}
+      transition={spring}
+    >
+      <p className="work__title">{issue.title}</p>
+      {issue.summary && <p className="work__summary">{issue.summary}</p>}
+      <p className="work__meta">
+        {issue.blocked && issue.status !== 'done' && (
+          <span className="badge badge--blocked">막힘</span>
+        )}
+        <span className="chip">{categoryName}</span>
+        <span>
+          #{issue.number} · {relativeTimeKo(issue.closedAt ?? issue.updatedAt)}
+        </span>
+      </p>
+    </m.a>
+  );
+}
+
+function useCategoryNames(categories: Category[]) {
+  return useMemo(() => {
+    const map = new Map(categories.map((c) => [c.key, c.name]));
+    return (key: string) => map.get(key) ?? key;
+  }, [categories]);
+}
+
+/* ───────────── Tasks (board) ───────────── */
+
+const COLUMNS: IssueStatus[] = ['in_progress', 'todo', 'done'];
+const DONE_LIMIT = 12;
+const ALL = 'all';
+
+export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProps) {
+  const names = useCategoryNames(data.categories);
+  const [category, setCategory] = useState<string>(taskCategory ?? ALL);
+
+  const columns = useMemo(() => {
+    const out: Record<IssueStatus, Issue[]> = { in_progress: [], todo: [], done: [] };
+    for (const issue of data.issues) {
+      if (category === ALL || issue.category === category) out[issue.status].push(issue);
+    }
+    return out;
+  }, [data.issues, category]);
+
+  const options = [{ key: ALL, name: '전체' }, ...data.categories];
 
   return (
     <>
@@ -196,64 +301,74 @@ export function TasksScreen({ data, loading, refresh, taskFilter }: ScreenProps)
         loading={loading}
         onRefresh={refresh}
       />
-      <LayoutGroup id="task-filter">
-        <div className="segmented" role="radiogroup" aria-label="상태">
-          {FILTERS.map((f) => (
+      <LayoutGroup id="task-category">
+        <div className="chips" role="radiogroup" aria-label="분류">
+          {options.map((o) => (
             <button
-              key={f.id}
+              key={o.key}
               type="button"
               role="radio"
-              aria-checked={filter === f.id}
-              className={`segmented__item ${filter === f.id ? 'is-active' : ''}`}
-              onClick={() => setFilter(f.id)}
+              aria-checked={category === o.key}
+              className={`chips__item ${category === o.key ? 'is-active' : ''}`}
+              onClick={() => setCategory(o.key)}
             >
-              {filter === f.id && (
-                <m.span layoutId="segment-pill" className="segmented__pill" transition={spring} />
+              {category === o.key && (
+                <m.span layoutId="chip-pill" className="chips__pill" transition={spring} />
               )}
-              <span className="segmented__text">
-                {f.label} <span className="segmented__count">{counts[f.id]}</span>
-              </span>
+              <span className="chips__text">{o.name}</span>
             </button>
           ))}
         </div>
       </LayoutGroup>
 
-      <AnimatePresence mode="popLayout" initial={false}>
-        {visible.length === 0 ? (
-          <Empty
-            key={`empty-${filter}`}
-            emoji={filter === 'done' ? '🏁' : '☕️'}
-            title={
-              filter === 'in_progress'
-                ? '진행 중인 작업이 없어요'
-                : filter === 'todo'
-                  ? '할 일이 없어요'
-                  : '아직 완료한 작업이 없어요'
-            }
-          />
-        ) : (
-          <m.div
-            key={filter}
-            className="list"
-            variants={listVariants}
-            initial="hidden"
-            animate="show"
-            exit={{ opacity: 0 }}
-          >
-            {visible.map((issue) => (
-              <LinkRow key={issue.number} href={issue.url}>
-                <StatusDot status={issue.status} />
-                <RowText
-                  title={issue.title}
-                  meta={`#${issue.number} · ${relativeTimeKo(issue.closedAt ?? issue.updatedAt)}`}
-                  labels={issue.labels.map((l) => l.name)}
-                  blocked={issue.blocked}
-                />
-              </LinkRow>
-            ))}
-          </m.div>
-        )}
-      </AnimatePresence>
+      <div className="board">
+        {COLUMNS.map((status) => {
+          const items = columns[status];
+          const shown = status === 'done' ? items.slice(0, DONE_LIMIT) : items;
+          return (
+            <section
+              key={status}
+              className={`column column--${status}`}
+              aria-label={`${STATUS_LABEL[status]} ${items.length}개`}
+            >
+              <header className="column__head" aria-hidden>
+                <StatusDot status={status} />
+                <span className="column__title">{STATUS_LABEL[status]}</span>
+                <span className="column__count">{items.length}</span>
+              </header>
+              <m.div
+                key={category}
+                className="column__list"
+                variants={listVariants}
+                initial="hidden"
+                animate="show"
+              >
+                <AnimatePresence initial={false}>
+                  {shown.map((issue) => (
+                    <WorkCard
+                      key={issue.number}
+                      issue={issue}
+                      categoryName={names(issue.category)}
+                    />
+                  ))}
+                </AnimatePresence>
+                {items.length === 0 && (
+                  <p className="column__empty">
+                    {status === 'in_progress'
+                      ? '진행 중인 작업이 없어요'
+                      : status === 'todo'
+                        ? '할 일이 없어요'
+                        : '아직 완료한 작업이 없어요'}
+                  </p>
+                )}
+                {items.length > shown.length && (
+                  <p className="column__more">최근 {shown.length}개만 보여요</p>
+                )}
+              </m.div>
+            </section>
+          );
+        })}
+      </div>
     </>
   );
 }

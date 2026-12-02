@@ -1,6 +1,5 @@
 import { AnimatePresence, LayoutGroup, LazyMotion, MotionConfig, m } from 'motion/react';
 import { useCallback, useState } from 'react';
-import type { IssueStatus } from '../shared/types.ts';
 import { TABS } from './tabs.tsx';
 import { ErrorState, LoginState, Skeleton, ease, spring } from './ui.tsx';
 import { useOverview } from './useOverview.ts';
@@ -9,11 +8,11 @@ const loadMotionFeatures = () => import('./motion-features.ts').then((mod) => mo
 
 export function App() {
   const [tabId, setTabId] = useState(TABS[0]?.id ?? 'home');
-  const [taskFilter, setTaskFilter] = useState<IssueStatus | undefined>();
+  const [taskCategory, setTaskCategory] = useState<string | undefined>();
   const { data, error, needsLogin, loading, refresh } = useOverview();
 
-  const navigate = useCallback((next: string, options?: { taskFilter?: IssueStatus }) => {
-    setTaskFilter(options?.taskFilter);
+  const navigate = useCallback((next: string, options?: { category?: string }) => {
+    setTaskCategory(options?.category);
     setTabId(next);
     window.scrollTo({ top: 0 });
   }, []);
@@ -32,7 +31,7 @@ export function App() {
         loading={loading}
         refresh={refresh}
         navigate={navigate}
-        taskFilter={taskFilter}
+        taskCategory={taskCategory}
       />
     );
   } else if (error) {
