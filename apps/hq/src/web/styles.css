@@ -555,6 +555,85 @@ h2 {
   font-weight: 700;
 }
 
+/* Layout for the home overview (hero + stats) */
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/*
+ * Wide, near-square screens: an unfolded foldable (Galaxy Z Fold inner display ≈ 880–900px wide),
+ * tablets and desktops. The folded cover screen keeps the single-column phone layout above.
+ */
+@media (min-width: 600px) {
+  :root {
+    --radius: 26px;
+  }
+  .app {
+    max-width: 1040px;
+  }
+  .screen {
+    padding: calc(env(safe-area-inset-top) + 28px) 32px
+      calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 36px);
+  }
+  .screen-header {
+    margin: 12px 4px 28px;
+  }
+  .screen-header h1 {
+    font-size: 32px;
+  }
+  .stack {
+    gap: 16px;
+  }
+  .overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .overview .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px;
+  }
+  .hero__value {
+    font-size: 64px;
+  }
+  .grid {
+    gap: 16px;
+  }
+  .stat {
+    padding: 22px;
+  }
+  .stat__value {
+    font-size: 36px;
+  }
+  .section {
+    margin-top: 20px;
+  }
+  .row {
+    padding: 16px 24px;
+  }
+  .segmented {
+    max-width: 480px;
+  }
+  .stack--cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .tabbar__inner {
+    max-width: 520px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .stack--cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .skeleton > *,
   .skeleton__grid > * {

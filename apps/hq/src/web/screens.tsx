@@ -61,54 +61,56 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
         onRefresh={refresh}
       />
       <m.div className="stack" variants={listVariants} initial="hidden" animate="show">
-        <Card
-          className="hero"
-          label={`이번 주 진행률 ${percent}%`}
-          onClick={() => navigate('tasks', { taskFilter: 'done' })}
-        >
-          <p className="hero__label">이번 주 진행률</p>
-          <p className="hero__value">
-            <CountUp value={percent} />
-            <span className="unit">%</span>
-          </p>
-          <div className="progress" aria-hidden>
-            <m.div
-              className="progress__bar"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: progress }}
-              transition={{ ...spring, delay: 0.15 }}
+        <div className="overview">
+          <Card
+            className="hero"
+            label={`이번 주 진행률 ${percent}%`}
+            onClick={() => navigate('tasks', { taskFilter: 'done' })}
+          >
+            <p className="hero__label">이번 주 진행률</p>
+            <p className="hero__value">
+              <CountUp value={percent} />
+              <span className="unit">%</span>
+            </p>
+            <div className="progress" aria-hidden>
+              <m.div
+                className="progress__bar"
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: progress }}
+                transition={{ ...spring, delay: 0.15 }}
+              />
+            </div>
+            <p className="hero__caption">
+              {stats.doneThisWeek}개 완료 · 남은 일 {remaining}개
+            </p>
+          </Card>
+
+          <div className="grid">
+            <Stat
+              label="진행 중"
+              value={stats.inProgress}
+              tone="blue"
+              onClick={() => navigate('tasks', { taskFilter: 'in_progress' })}
+            />
+            <Stat
+              label="할 일"
+              value={stats.todo}
+              tone="neutral"
+              onClick={() => navigate('tasks', { taskFilter: 'todo' })}
+            />
+            <Stat
+              label="열린 PR"
+              value={stats.openPullRequests}
+              tone="green"
+              onClick={() => navigate('pulls')}
+            />
+            <Stat
+              label="이번 주 머지"
+              value={stats.mergedThisWeek}
+              tone="purple"
+              onClick={() => navigate('pulls')}
             />
           </div>
-          <p className="hero__caption">
-            {stats.doneThisWeek}개 완료 · 남은 일 {remaining}개
-          </p>
-        </Card>
-
-        <div className="grid">
-          <Stat
-            label="진행 중"
-            value={stats.inProgress}
-            tone="blue"
-            onClick={() => navigate('tasks', { taskFilter: 'in_progress' })}
-          />
-          <Stat
-            label="할 일"
-            value={stats.todo}
-            tone="neutral"
-            onClick={() => navigate('tasks', { taskFilter: 'todo' })}
-          />
-          <Stat
-            label="열린 PR"
-            value={stats.openPullRequests}
-            tone="green"
-            onClick={() => navigate('pulls')}
-          />
-          <Stat
-            label="이번 주 머지"
-            value={stats.mergedThisWeek}
-            tone="purple"
-            onClick={() => navigate('pulls')}
-          />
         </div>
 
         <m.section variants={itemVariants} className="section">
@@ -124,6 +126,7 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
                     <RowText
                       title={a.item.title}
                       meta={`이슈 #${a.item.number} · ${relativeTimeKo(a.at)}`}
+                      blocked={a.item.blocked && a.item.status !== 'done'}
                     />
                   </LinkRow>
                 ) : (
@@ -307,7 +310,12 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
           body="apps/<이름>/PROJECT.md 를 추가하면 여기에 보여요."
         />
       ) : (
-        <m.div className="stack" variants={listVariants} initial="hidden" animate="show">
+        <m.div
+          className="stack stack--cards"
+          variants={listVariants}
+          initial="hidden"
+          animate="show"
+        >
           {data.projects.map((p) => (
             <Card key={p.slug} className="project">
               <div className="project__head">
