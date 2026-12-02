@@ -26,6 +26,12 @@ describe('slugify', () => {
     expect(slugify('a'.repeat(500)).length).toBe(80);
   });
 
+  it('never cuts a character outside the BMP in half', () => {
+    const slug = slugify('𠀀'.repeat(100));
+    expect(slug.isWellFormed()).toBe(true);
+    expect(Array.from(slug)).toHaveLength(80);
+  });
+
   it('handles huge input quickly', () => {
     const huge = '가 '.repeat(1_000_000);
     const start = performance.now();

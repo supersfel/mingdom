@@ -8,12 +8,12 @@ const MAX_INPUT_LENGTH = MAX_SLUG_LENGTH * 8;
  * replaces everything else with single hyphens and caps the length.
  */
 export function slugify(input: string): string {
-  return input
+  const slug = input
     .slice(0, MAX_INPUT_LENGTH)
     .normalize('NFC')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, MAX_SLUG_LENGTH)
-    .replace(/-+$/, '');
+    .replace(/^-+|-+$/g, '');
+  // Cap by code points, not UTF-16 units, so astral characters are never split.
+  return Array.from(slug).slice(0, MAX_SLUG_LENGTH).join('').replace(/-+$/, '');
 }
