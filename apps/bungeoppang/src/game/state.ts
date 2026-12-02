@@ -202,3 +202,19 @@ export function rollDay(g: GameState, day: string): GameState {
   if (g.stats.day === day) return g;
   return { ...g, stats: { ...g.stats, day, earnedToday: 0 } };
 }
+
+const PICK_ORDER: Record<string, number> = { perfect: 0, raw: 1, overdone: 2 };
+
+/** Best breads for an order: right filling, perfect first, never burnt. Null if not enough. */
+export function pickFor(order: Order, tray: GameState['tray']): number[] | null {
+  const usable = tray
+    .filter((b) => b.filling === order.filling && b.doneness !== 'burnt')
+    .sort((a, b) => (PICK_ORDER[a.doneness] ?? 9) - (PICK_ORDER[b.doneness] ?? 9));
+  return usable.length < order.count ? null : usable.slice(0, order.count).map((b) => b.id);
+}
+
+export function discard(g: GameState, breadIds: number[]): GameState {
+  const ids = new Set(breadIds);
+  const tray = g.tray.filter((b) => !ids.has(b.id));
+  return tray.length === g.tray.length ? g : { ...g, tray };
+}

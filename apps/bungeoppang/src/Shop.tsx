@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
+import { CustomerLine } from './Customers.tsx';
 import { Fish } from './Fish.tsx';
+import { payFor } from './game/economy.ts';
 import { LidButton } from './LidButton.tsx';
 import { DONENESS_NAME, FILLING_NAME, bakingHint, slotLabel } from './game/labels.ts';
-import { addFilling, perfectBonusMs, pour, top } from './game/state.ts';
-import type { BakeSummary, Filling, GameState, Slot } from './game/types.ts';
+import { addFilling, discard, perfectBonusMs, pickFor, pour, serve, top } from './game/state.ts';
+import type { BakeSummary, Filling, GameState, Order, Slot } from './game/types.ts';
 
 const FILLING_COLOR: Record<Filling, string> = {
   redBean: 'var(--red-bean)',
@@ -21,14 +23,15 @@ export function stepSlot(g: GameState, i: number, filling: Filling): GameState {
   return g;
 }
 
-function useNow(active: boolean) {
+/** A clock that only ticks while something on screen depends on it. */
+function useNow(everyMs: number | null) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    if (!active) return;
+    if (everyMs === null) return;
     setNow(Date.now());
-    const id = setInterval(() => setNow(Date.now()), 500);
+    const id = setInterval(() => setNow(Date.now()), everyMs);
     return () => clearInterval(id);
-  }, [active]);
+  }, [everyMs]);
   return now;
 }
 
@@ -58,7 +61,49 @@ export function Shop({
 }) {
   const [filling, setFilling] = useState<Filling>('redBean');
   const closed = game.mold.closedAt !== null;
-  const now = useNow(closed);
+  // Baking hints need a quick clock; patience bars only need one tick a second.
+  const now = useNow(closed ? 500 : game.customers.length > 0 ? 1000 : null);
+  const [selected, setSelected] = useState<number[]>([]);
+  const [notice, setNotice] = useState<{ text: string; kind: 'sale' | 'warn' } | null>(null);
+
+  useEffect(() => {
+    if (!notice) return;
+    const id = setTimeout(() => setNotice(null), 2400);
+    return () => clearTimeout(id);
+  }, [notice]);
+
+  const toggle = (id: number) =>
+    setSelected((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
+
+  const onServe = (order: Order) => {
+    const chosen = selected.filter((id) => game.tray.some((b) => b.id === id));
+    const ids = chosen.length > 0 ? chosen : pickFor(order, game.tray);
+    const name = FILLING_NAME[order.filling];
+    if (!ids) {
+      const have = game.tray.filter(
+        (b) => b.filling === order.filling && b.doneness !== 'burnt',
+      ).length;
+      setNotice({ text: `${name} 붕어빵이 ${order.count - have}개 더 필요해요`, kind: 'warn' });
+      return;
+    }
+    const idSet = new Set(ids);
+    const { ok, pay, tip } = payFor(
+      order,
+      game.tray.filter((b) => idSet.has(b.id)),
+    );
+    if (!ok) {
+      setNotice({ text: `주문과 달라요 · ${name} ${order.count}개를 골라 주세요`, kind: 'warn' });
+      return;
+    }
+    update((g) => serve(g, order.id, ids));
+    setSelected([]);
+    setNotice({
+      text: tip
+        ? `+${(pay + tip).toLocaleString('ko-KR')}원 (팁 ${tip}원)`
+        : `+${pay.toLocaleString('ko-KR')}원`,
+      kind: 'sale',
+    });
+  };
   const slots = game.mold.slots;
   const hasAny = slots.some((s) => s.stage !== 'empty');
   const allTopped = hasAny && slots.every((s) => s.stage === 'empty' || s.stage === 'topped');
@@ -78,6 +123,15 @@ export function Shop({
 
   return (
     <div className="shop">
+      <CustomerLine customers={game.customers} now={now} onServe={onServe} />
+      {notice && (
+        <p
+          className={`notice notice--${notice.kind}`}
+          role={notice.kind === 'warn' ? 'alert' : undefined}
+        >
+          {notice.text}
+        </p>
+      )}
       <p className={`status ${closed ? 'is-baking' : ''}`} role="status">
         {message}
       </p>
@@ -163,17 +217,40 @@ export function Shop({
         {game.tray.length === 0 ? (
           <p className="tray__empty">아직 구운 붕어빵이 없어요</p>
         ) : (
-          <div className="tray__list">
-            {game.tray.map((b) => (
-              <span key={b.id} className="tray__item">
-                <Fish
-                  doneness={b.doneness}
-                  size={72}
-                  label={`${DONENESS_NAME[b.doneness]} ${FILLING_NAME[b.filling]} 붕어빵`}
-                />
-              </span>
-            ))}
-          </div>
+          <>
+            <div className="tray__list">
+              {game.tray.map((b) => (
+                <button
+                  key={b.id}
+                  type="button"
+                  className="tray__item"
+                  aria-pressed={selected.includes(b.id)}
+                  onClick={() => toggle(b.id)}
+                >
+                  <Fish
+                    doneness={b.doneness}
+                    size={72}
+                    label={`${DONENESS_NAME[b.doneness]} ${FILLING_NAME[b.filling]} 붕어빵`}
+                  />
+                </button>
+              ))}
+            </div>
+            {selected.length > 0 && (
+              <div className="tray__actions">
+                <span>{selected.length}개 골랐어요 · 손님의 건네기를 눌러요</span>
+                <button
+                  type="button"
+                  className="tray__discard"
+                  onClick={() => {
+                    update((g) => discard(g, selected));
+                    setSelected([]);
+                  }}
+                >
+                  고른 {selected.length}개 버리기
+                </button>
+              </div>
+            )}
+          </>
         )}
       </section>
     </div>

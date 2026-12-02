@@ -1,0 +1,86 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { App } from './App.tsx';
+import { save, SAVE_KEY } from './game/save.ts';
+import { newGame } from './game/state.ts';
+import type { Bread, GameState } from './game/types.ts';
+
+let now = 1_000_000;
+
+const seed = (patch: Partial<GameState>) =>
+  localStorage.setItem(SAVE_KEY, save({ ...newGame(), ...patch }));
+const bread = (id: number, doneness: Bread['doneness']): Bread => ({
+  id,
+  filling: 'redBean',
+  doneness,
+});
+const customer = (count: number) => ({
+  id: 50,
+  filling: 'redBean' as const,
+  count,
+  arrivedAt: now,
+  patienceMs: 60_000,
+  face: 1,
+});
+
+beforeEach(() => {
+  now = 1_000_000;
+  vi.spyOn(Date, 'now').mockImplementation(() => now);
+  vi.spyOn(Math, 'random').mockReturnValue(0.1);
+  localStorage.clear();
+  Object.defineProperty(window, 'innerWidth', { configurable: true, value: 884 });
+});
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
+
+describe('customers', () => {
+  it('show up over time with what they want', () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    render(<App />);
+    const line = screen.getByRole('region', { name: '손님' });
+    expect(within(line).getByText('손님을 기다리는 중이에요')).toBeInTheDocument();
+
+    now += 16_000;
+    act(() => vi.advanceTimersByTime(1_000));
+    expect(within(line).getByText('팥 1개 주세요')).toBeInTheDocument();
+  });
+
+  it('pay for the best matching breads when served', async () => {
+    seed({ tray: [bread(1, 'raw'), bread(2, 'perfect')], customers: [customer(1)] });
+    render(<App />);
+    await userEvent.click(screen.getByRole('button', { name: '팥 1개 건네기' }));
+    expect(screen.getByLabelText('가진 돈 700원')).toBeInTheDocument();
+    const tray = screen.getByRole('region', { name: '진열대' });
+    expect(within(tray).getByRole('img', { name: '덜 익음 팥 붕어빵' })).toBeInTheDocument();
+    expect(within(tray).queryByRole('img', { name: '딱 좋음 팥 붕어빵' })).not.toBeInTheDocument();
+  });
+
+  it('say how many more breads are needed', async () => {
+    seed({ tray: [bread(1, 'perfect')], customers: [customer(2)] });
+    render(<App />);
+    await userEvent.click(screen.getByRole('button', { name: '팥 2개 건네기' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('팥 붕어빵이 1개 더 필요해요');
+    expect(screen.getByLabelText('가진 돈 0원')).toBeInTheDocument();
+  });
+});
+
+describe('the tray', () => {
+  it('lets you pick burnt bread and throw it away', async () => {
+    const user = userEvent.setup();
+    seed({ tray: [bread(1, 'burnt'), bread(2, 'perfect')] });
+    render(<App />);
+    const tray = screen.getByRole('region', { name: '진열대' });
+    await user.click(within(tray).getByRole('button', { name: '탐 팥 붕어빵' }));
+    expect(within(tray).getByRole('button', { name: '탐 팥 붕어빵' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    await user.click(within(tray).getByRole('button', { name: '고른 1개 버리기' }));
+    expect(within(tray).queryByRole('button', { name: '탐 팥 붕어빵' })).not.toBeInTheDocument();
+  });
+});

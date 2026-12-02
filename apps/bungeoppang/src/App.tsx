@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Shop } from './Shop.tsx';
-import { closeLid, openLid } from './game/state.ts';
+import { closeLid, customerEveryMs, dropImpatient, openLid, spawnCustomer } from './game/state.ts';
 import { useFold } from './useFold.ts';
+import { useCountUp } from './useCountUp.ts';
 import { useGame } from './useGame.ts';
 
 const TABS = [
@@ -46,6 +47,23 @@ export function App() {
   // While there is batter in the mold, going to the background counts as folding.
   const armed = game.mold.slots.some((s) => s.stage !== 'empty') || game.mold.closedAt !== null;
   useEffect(() => foldDispatch({ type: 'arm', armed }), [armed, foldDispatch]);
+
+  // Customers come and go on a one-second clock.
+  const gameRef = useRef(game);
+  gameRef.current = game;
+  const lastSpawn = useRef(Date.now());
+  useEffect(() => {
+    const id = setInterval(() => {
+      const t = Date.now();
+      const spawn = t - lastSpawn.current >= customerEveryMs(gameRef.current);
+      if (spawn) lastSpawn.current = t;
+      update((g) => {
+        const stayed = dropImpatient(g, t);
+        return spawn ? spawnCustomer(stayed, t, Math.random) : stayed;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [update]);
 
   const onLid = useCallback(
     (closed: boolean) => {
@@ -111,12 +129,13 @@ export function App() {
 }
 
 function MoneyBadge({ money }: { money: number }) {
+  const shown = useCountUp(money);
   return (
     <p className="money" aria-label={`가진 돈 ${won(money)}`}>
       <span className="money__coin" aria-hidden>
         ₩
       </span>
-      {won(money)}
+      {won(shown)}
     </p>
   );
 }

@@ -16,6 +16,11 @@ url: https://bungeoppang.supersfel.workers.dev
 - 데이터 저장소: 기기 안 `localStorage`만 (서버 없음)
 - 무료 한도 메모: Workers 정적 자산 요청은 무료·무제한 (Worker 코드를 거치지 않을 때). Worker를 쓰면 하루 10만 요청
 
+## 지금 되는 것
+
+- 반죽·소·덮기, 뚜껑(버튼 또는 폴드 접기), 굽기 판정, 진열대
+- 손님: 맛·개수 주문, 기다림 막대와 표정, 건네기(자동으로 좋은 빵부터 고름 또는 직접 고르기), 팁, 탄 빵 버리기
+
 ## 주요 결정
 
 - 2026-12-02: 네이티브 앱 대신 웹앱(PWA). 무료, 바로 확인, 접힘은 화면 크기 변화로 감지 ([ADR 0005](../../docs/decisions/0005-bungeoppang-platform.md))
