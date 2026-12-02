@@ -1,0 +1,117 @@
+import { describe, expect, it, vi } from 'vitest';
+import { createApp } from './app.ts';
+import type { RepoSnapshot } from './github.ts';
+import type { Overview } from '../shared/types.ts';
+
+const snapshot: RepoSnapshot = {
+  issues: [
+    {
+      number: 6,
+      title: '대시보드',
+      url: 'https://github.com/o/r/issues/6',
+      state: 'OPEN',
+      createdAt: '2026-12-01T00:00:00Z',
+      updatedAt: '2026-12-02T00:00:00Z',
+      closedAt: null,
+      labels: { nodes: [] },
+      closedByPullRequestsReferences: { nodes: [{ state: 'OPEN' }] },
+    },
+  ],
+  pullRequests: [],
+  projectFiles: [{ slug: 'hq', text: '---\nname: HQ\nstatus: 개발\n---\n# HQ\n\n소개' }],
+};
+
+const now = () => new Date('2026-12-02T12:00:00Z');
+
+describe('GET /api/overview', () => {
+  it('returns issues, stats and project cards', async () => {
+    const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, now });
+    const res = await app.request('/api/overview');
+
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as Overview;
+    expect(body.repo).toBe('o/r');
+    expect(body.issues[0]?.status).toBe('in_progress');
+    expect(body.stats.inProgress).toBe(1);
+    expect(body.projects).toEqual([
+      { slug: 'hq', name: 'HQ', status: '개발', url: null, summary: '소개' },
+    ]);
+  });
+
+  it('caches the GitHub snapshot so rapid reloads do not hit the API', async () => {
+    const loadSnapshot = vi.fn(async () => snapshot);
+    const app = createApp({ repo: 'o/r', loadSnapshot, now, cacheMs: 30_000 });
+
+    await app.request('/api/overview');
+    await app.request('/api/overview');
+    expect(loadSnapshot).toHaveBeenCalledTimes(1);
+  });
+
+  it('shares one in-flight request between concurrent callers', async () => {
+    const loadSnapshot = vi.fn(async () => snapshot);
+    const app = createApp({ repo: 'o/r', loadSnapshot, now });
+
+    await Promise.all([app.request('/api/overview'), app.request('/api/overview')]);
+    expect(loadSnapshot).toHaveBeenCalledTimes(1);
+  });
+
+  it('refetches once the cache expires', async () => {
+    let t = now().getTime();
+    const loadSnapshot = vi.fn(async () => snapshot);
+    const app = createApp({ repo: 'o/r', loadSnapshot, now: () => new Date(t), cacheMs: 1000 });
+
+    await app.request('/api/overview');
+    t += 1001;
+    await app.request('/api/overview');
+    expect(loadSnapshot).toHaveBeenCalledTimes(2);
+  });
+
+  it('hides upstream error details from the client', async () => {
+    const app = createApp({
+      repo: 'o/r',
+      loadSnapshot: async () => {
+        throw new Error('secret token ghp_xxx rejected');
+      },
+      now,
+      logError: () => {},
+    });
+    const res = await app.request('/api/overview');
+
+    expect(res.status).toBe(502);
+    expect(await res.text()).not.toContain('ghp_');
+  });
+
+  it('does not cache failures', async () => {
+    const loadSnapshot = vi
+      .fn<() => Promise<RepoSnapshot>>()
+      .mockRejectedValueOnce(new Error('boom'))
+      .mockResolvedValueOnce(snapshot);
+    const app = createApp({ repo: 'o/r', loadSnapshot, now, logError: () => {} });
+
+    expect((await app.request('/api/overview')).status).toBe(502);
+    expect((await app.request('/api/overview')).status).toBe(200);
+  });
+
+  it('sets basic security headers', async () => {
+    const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, now });
+    const res = await app.request('/api/overview');
+    expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(res.headers.get('cache-control')).toContain('no-store');
+  });
+
+  it('answers unknown API paths with a JSON 404 instead of falling through to the SPA', async () => {
+    const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, now });
+    app.get('*', (c) => c.html('<html>spa</html>')); // what node.ts adds after the API
+    const res = await app.request('/api/nope');
+    expect(res.status).toBe(404);
+    expect(res.headers.get('content-type')).toContain('application/json');
+  });
+
+  it('sends a strict content security policy on every route', async () => {
+    const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, now });
+    const csp = (await app.request('/anything')).headers.get('content-security-policy') ?? '';
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("script-src 'self'");
+    expect(csp).toContain("frame-ancestors 'none'");
+  });
+});

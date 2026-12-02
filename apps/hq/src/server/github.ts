@@ -1,0 +1,138 @@
+import type { RawIssue, RawPullRequest } from '../shared/types.ts';
+
+export interface RepoSnapshot {
+  issues: RawIssue[];
+  pullRequests: RawPullRequest[];
+  projectFiles: { slug: string; text: string }[];
+}
+
+export interface FetchSnapshotOptions {
+  token: string;
+  /** "owner/name" */
+  repo: string;
+  fetchImpl?: typeof fetch;
+}
+
+const ENDPOINT = 'https://api.github.com/graphql';
+const REPO_PATTERN = /^([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+)$/;
+const TIMEOUT_MS = 10_000;
+
+// One round trip for everything the dashboard needs.
+const QUERY = /* GraphQL */ `
+  query Dashboard($owner: String!, $name: String!) {
+    repository(owner: $owner, name: $name) {
+      issues(first: 100, orderBy: { field: UPDATED_AT, direction: DESC }) {
+        nodes {
+          number
+          title
+          url
+          state
+          createdAt
+          updatedAt
+          closedAt
+          labels(first: 10) {
+            nodes {
+              name
+              color
+            }
+          }
+          closedByPullRequestsReferences(first: 5, includeClosedPrs: true) {
+            nodes {
+              state
+            }
+          }
+        }
+      }
+      pullRequests(first: 30, orderBy: { field: UPDATED_AT, direction: DESC }) {
+        nodes {
+          number
+          title
+          url
+          state
+          createdAt
+          updatedAt
+          mergedAt
+          additions
+          deletions
+        }
+      }
+      apps: object(expression: "HEAD:apps") {
+        ... on Tree {
+          entries {
+            name
+            type
+            object {
+              ... on Tree {
+                entries {
+                  name
+                  object {
+                    ... on Blob {
+                      text
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+interface TreeEntry {
+  name: string;
+  type: string;
+  object: { entries?: { name: string; object: { text?: string | null } | null }[] } | null;
+}
+
+interface QueryResult {
+  data?: {
+    repository: {
+      issues: { nodes: RawIssue[] };
+      pullRequests: { nodes: RawPullRequest[] };
+      apps: { entries: TreeEntry[] } | null;
+    } | null;
+  };
+  errors?: { message: string }[];
+}
+
+export async function fetchRepoSnapshot({
+  token,
+  repo,
+  fetchImpl = fetch,
+}: FetchSnapshotOptions): Promise<RepoSnapshot> {
+  const match = REPO_PATTERN.exec(repo);
+  if (!match) throw new Error(`Invalid repo "${repo}", expected owner/name`);
+  const [, owner, name] = match;
+
+  const res = await fetchImpl(ENDPOINT, {
+    method: 'POST',
+    headers: {
+      authorization: `Bearer ${token}`,
+      'content-type': 'application/json',
+      'user-agent': 'mingdom-hq',
+    },
+    body: JSON.stringify({ query: QUERY, variables: { owner, name } }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+
+  const json = (await res.json()) as QueryResult;
+  if (json.errors?.length) throw new Error(json.errors.map((e) => e.message).join('; '));
+  const repository = json.data?.repository;
+  if (!repository) throw new Error('Repository not found');
+
+  const projectFiles = (repository.apps?.entries ?? []).flatMap((entry) => {
+    if (entry.type !== 'tree') return [];
+    const card = entry.object?.entries?.find((file) => file.name === 'PROJECT.md');
+    const text = card?.object?.text;
+    return typeof text === 'string' ? [{ slug: entry.name, text }] : [];
+  });
+
+  return {
+    issues: repository.issues.nodes,
+    pullRequests: repository.pullRequests.nodes,
+    projectFiles,
+  };
+}

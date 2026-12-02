@@ -1,0 +1,67 @@
+import type { Issue, IssueStatus, PullRequest, RawIssue, RawPullRequest, Stats } from './types.ts';
+
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+const BLOCKED_LABEL = 'blocked';
+
+function statusOf(raw: RawIssue): IssueStatus {
+  if (raw.state === 'CLOSED') return 'done';
+  const hasOpenPr = raw.closedByPullRequestsReferences.nodes.some((pr) => pr.state === 'OPEN');
+  return hasOpenPr ? 'in_progress' : 'todo';
+}
+
+export function toIssue(raw: RawIssue): Issue {
+  const labels = raw.labels.nodes;
+  return {
+    number: raw.number,
+    title: raw.title,
+    url: raw.url,
+    status: statusOf(raw),
+    blocked: labels.some((label) => label.name === BLOCKED_LABEL),
+    labels,
+    createdAt: raw.createdAt,
+    updatedAt: raw.updatedAt,
+    closedAt: raw.closedAt,
+  };
+}
+
+export function toPullRequest(raw: RawPullRequest): PullRequest {
+  return {
+    number: raw.number,
+    title: raw.title,
+    url: raw.url,
+    state: raw.state.toLowerCase() as PullRequest['state'],
+    createdAt: raw.createdAt,
+    updatedAt: raw.updatedAt,
+    mergedAt: raw.mergedAt,
+    additions: raw.additions,
+    deletions: raw.deletions,
+  };
+}
+
+export function summarize(issues: Issue[], pullRequests: PullRequest[], now: Date): Stats {
+  const weekAgo = now.getTime() - WEEK_MS;
+  const withinWeek = (iso: string | null) => iso !== null && Date.parse(iso) >= weekAgo;
+
+  const stats: Stats = {
+    todo: 0,
+    inProgress: 0,
+    blocked: 0,
+    doneThisWeek: 0,
+    openPullRequests: 0,
+    mergedThisWeek: 0,
+  };
+
+  for (const issue of issues) {
+    if (issue.status === 'todo') stats.todo++;
+    else if (issue.status === 'in_progress') stats.inProgress++;
+    else if (withinWeek(issue.closedAt)) stats.doneThisWeek++;
+    if (issue.blocked && issue.status !== 'done') stats.blocked++;
+  }
+
+  for (const pr of pullRequests) {
+    if (pr.state === 'open') stats.openPullRequests++;
+    else if (pr.state === 'merged' && withinWeek(pr.mergedAt)) stats.mergedThisWeek++;
+  }
+
+  return stats;
+}
