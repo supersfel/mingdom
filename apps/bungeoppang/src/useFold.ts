@@ -1,26 +1,46 @@
-import { useEffect, useReducer } from 'react';
-import { foldReducer, initialFold, type FoldEvent, type FoldState } from './game/fold.ts';
+import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import {
+  foldReducer,
+  initialFold,
+  WIDE_MIN_PX,
+  type FoldEvent,
+  type FoldState,
+} from './game/fold.ts';
 
 interface PostureLike extends EventTarget {
   type: string;
 }
 
+/**
+ * How long the screen must look open before the lid opens. A real fold sends its signals in
+ * odd orders (book posture → "continuous" → the cover-screen resize a moment later, or the
+ * screen waking up before its size is known); opening is what ends the bake, so it waits.
+ */
+export const OPEN_SETTLE_MS = 400;
+
 /** Wires window size, page visibility and (when available) device posture into the fold state. */
 export function useFold(): [FoldState, (event: FoldEvent) => void] {
-  const [state, dispatch] = useReducer(foldReducer, undefined, () =>
+  const [state, dispatchRaw] = useReducer(foldReducer, undefined, () =>
     initialFold(typeof window === 'undefined' ? 0 : window.innerWidth),
   );
+  const [closed, setClosed] = useState(state.closed);
+  // The lid button means it: open right away instead of waiting for the screen to settle.
+  const openNow = useRef(false);
+  const dispatch = useCallback((event: FoldEvent) => {
+    if (event.type === 'manual' && !event.closed) openNow.current = true;
+    dispatchRaw(event);
+  }, []);
 
   useEffect(() => {
     let frame = 0;
     const onResize = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => dispatch({ type: 'size', width: window.innerWidth }));
+      frame = requestAnimationFrame(() => dispatchRaw({ type: 'size', width: window.innerWidth }));
     };
-    const onVisibility = () => dispatch({ type: 'visibility', hidden: document.hidden });
+    const onVisibility = () => dispatchRaw({ type: 'visibility', hidden: document.hidden });
     const posture = (navigator as Navigator & { devicePosture?: PostureLike }).devicePosture;
     const onPosture = () =>
-      posture && dispatch({ type: 'posture', folded: posture.type === 'folded' });
+      posture && dispatchRaw({ type: 'posture', folded: posture.type === 'folded' });
 
     window.addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', onVisibility);
@@ -33,5 +53,26 @@ export function useFold(): [FoldState, (event: FoldEvent) => void] {
     };
   }, []);
 
-  return [state, dispatch];
+  // Closing shows at once; opening only after the open screen has held still for a moment.
+  useEffect(() => {
+    if (state.closed) {
+      openNow.current = false;
+      setClosed(true);
+      return;
+    }
+    if (openNow.current) {
+      openNow.current = false;
+      setClosed(false);
+      return;
+    }
+    const id = setTimeout(() => {
+      // The cover screen may already be showing even though no resize has arrived yet.
+      const width = window.innerWidth;
+      if (state.canDetect && width < WIDE_MIN_PX) dispatchRaw({ type: 'size', width });
+      else if (!document.hidden) setClosed(false);
+    }, OPEN_SETTLE_MS);
+    return () => clearTimeout(id);
+  }, [state.closed, state.canDetect, state.hidden]);
+
+  return [state.closed === closed ? state : { ...state, closed }, dispatch];
 }

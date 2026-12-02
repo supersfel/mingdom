@@ -92,7 +92,21 @@ describe('baking', () => {
     expect(screen.getByRole('status')).toHaveTextContent('굽는 중');
     now += 20_000;
     await resize(940);
+    // The lid opens once the unfolded screen has settled.
+    await act(() => new Promise((r) => setTimeout(r, 500)));
     expect(slot(1)).toHaveAccessibleName('1번 칸: 탐 팥 붕어빵 꺼내기');
+  });
+
+  it('folded with nothing to bake, the cover screen still shows the shut lid', async () => {
+    render(<App />);
+    await act(async () => {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });
+      window.dispatchEvent(new Event('resize'));
+      await new Promise((r) => requestAnimationFrame(r));
+    });
+    expect(screen.queryByRole('region', { name: '진열대' })).toBeNull();
+    expect(screen.queryByRole('region', { name: '붕어빵 틀' })).toBeNull();
+    expect(screen.getByRole('status')).toHaveTextContent('틀이 비어 있어요');
   });
 
   it('fills every slot one step with one button', async () => {

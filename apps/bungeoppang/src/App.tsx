@@ -113,6 +113,7 @@ export function App() {
         game={game}
         update={update}
         wide={fold.wide}
+        folded={fold.canDetect && fold.closed}
         canDetect={fold.canDetect}
         onLid={onLid}
         onMenu={setSheet}
