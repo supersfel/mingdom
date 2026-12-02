@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Bun } from './art/Bun.tsx';
+import { BakeTimer } from './BakeTimer.tsx';
 import { Cavity } from './art/Cavity.tsx';
 import { CustomerLine } from './Customers.tsx';
 import { LidButton } from './LidButton.tsx';
@@ -367,14 +368,17 @@ export function Shop({
       )}
       {closed && <Steam />}
       {closed && (
-        // On the cover screen this is the only status; on the wide screen it repeats the one under the lid.
-        <p
-          className="status status--cover"
-          role={wide ? undefined : 'status'}
-          aria-hidden={wide || undefined}
-        >
-          {message}
-        </p>
+        <div className="baking">
+          <BakeTimer elapsedMs={now - (game.mold.closedAt ?? now)} bonusMs={perfectBonusMs(game)} />
+          {/* On the cover screen this is the only status; on the wide screen it repeats the one under the lid. */}
+          <p
+            className="status status--cover"
+            role={wide ? undefined : 'status'}
+            aria-hidden={wide || undefined}
+          >
+            {message}
+          </p>
+        </div>
       )}
       {lid}
       {perfectNow && <div className="sparkle" aria-hidden />}

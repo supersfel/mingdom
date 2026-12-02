@@ -5,8 +5,8 @@ import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } f
 const MAX_CUSTOMERS = 3;
 /** Breads waiting to be sold; older ones are thrown away so saves stay small. */
 export const TRAY_MAX = 60;
-const SLOT_COUNTS = [3, 5, 7];
-const MOLD_BONUS_MS = 5_000;
+const SLOT_COUNTS = [4, 6, 8];
+const MOLD_BONUS_MS = 2_000;
 
 export interface Upgrade {
   name: string;
@@ -19,7 +19,7 @@ export interface Upgrade {
 export const UPGRADES: Record<UpgradeId, Upgrade> = {
   slots: {
     name: '더 큰 틀',
-    description: '한 번에 굽는 붕어빵 칸이 늘어나요 (3 → 5 → 7칸)',
+    description: '한 번에 굽는 붕어빵 칸이 늘어나요 (4 → 6 → 8칸)',
     maxLevel: 2,
     cost: (level) => [1_500, 4_000][level] ?? Infinity,
   },
@@ -37,7 +37,7 @@ export const UPGRADES: Record<UpgradeId, Upgrade> = {
   },
   goodMold: {
     name: '좋은 무쇠 틀',
-    description: '딱 좋게 구워지는 시간이 5초 늘어나요',
+    description: '딱 좋게 구워지는 시간이 2초 늘어나요',
     maxLevel: 3,
     cost: (level) => 3_000 * (level + 1),
   },
@@ -59,12 +59,22 @@ export function newGame(): GameState {
     money: 0,
     unlocked: ['redBean'],
     levels: { slots: 0, custard: 0, pizza: 0, goodMold: 0, sign: 0 },
-    mold: { slots: emptySlots(SLOT_COUNTS[0] ?? 3), closedAt: null, fresh: [] },
+    mold: { slots: emptySlots(SLOT_COUNTS[0] ?? 4), closedAt: null, fresh: [] },
     tray: [],
     customers: [],
     lastBake: null,
     stats: { baked: 0, perfect: 0, sold: 0, missed: 0, earnedToday: 0, bestDay: 0, day: '' },
     nextId: 1,
+  };
+}
+
+/** Grows a mold saved with fewer cavities (older versions) to what its level allows. */
+export function fitSlots(g: GameState): GameState {
+  const want = SLOT_COUNTS[g.levels.slots] ?? g.mold.slots.length;
+  if (g.mold.slots.length >= want) return g;
+  return {
+    ...g,
+    mold: { ...g.mold, slots: [...g.mold.slots, ...emptySlots(want - g.mold.slots.length)] },
   };
 }
 
