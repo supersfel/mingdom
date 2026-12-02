@@ -128,6 +128,7 @@ export function Shop({
   game,
   update,
   wide,
+  folded = false,
   canDetect,
   onLid,
   onMenu,
@@ -135,6 +136,8 @@ export function Shop({
   game: GameState;
   update: (change: (g: GameState) => GameState) => void;
   wide: boolean;
+  /** The phone is shut (cover screen), even if there was nothing to bake. */
+  folded?: boolean;
   canDetect: boolean;
   onLid: (closed: boolean) => void;
   onMenu: (sheet: 'store' | 'records') => void;
@@ -368,7 +371,7 @@ export function Shop({
             </div>
           </div>
         </>
-      ) : closed ? (
+      ) : closed || folded ? (
         <LidBack count={slots.length} />
       ) : (
         <>
@@ -391,7 +394,14 @@ export function Shop({
           </p>
         </div>
       )}
-      {lid}
+      {closed || !folded ? lid : null}
+      {folded && !closed && (
+        <div className="baking">
+          <p className="status status--cover" role="status">
+            틀이 비어 있어요 · 폰을 펴서 반죽을 부어요
+          </p>
+        </div>
+      )}
       {perfectNow && <div className="sparkle" aria-hidden />}
       {notice && (
         <p
