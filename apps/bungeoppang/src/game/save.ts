@@ -1,4 +1,4 @@
-import { fitSlots, newGame } from './state.ts';
+import { newGame, upgradeSave } from './state.ts';
 import type { GameState } from './types.ts';
 
 export const SAVE_KEY = 'bungeoppang:v1';
@@ -62,7 +62,7 @@ export function load(text: string | null): GameState {
     listOf(data.customers, isOrder, 3) &&
     isObj(data.stats);
   if (!ok || !isObj(data.stats) || !isObj(data.mold)) return fresh;
-  return fitSlots({
+  return upgradeSave({
     ...fresh,
     ...data,
     mold: { ...fresh.mold, ...data.mold },
