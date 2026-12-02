@@ -13,7 +13,7 @@ const seed = (patch: Partial<GameState>) =>
 
 beforeEach(() => {
   localStorage.clear();
-  Object.defineProperty(window, 'innerWidth', { configurable: true, value: 884 });
+  Object.defineProperty(window, 'innerWidth', { configurable: true, value: 940 });
 });
 
 afterEach(() => {
@@ -24,8 +24,8 @@ afterEach(() => {
 async function openTab(name: string) {
   const user = userEvent.setup();
   render(<App />);
-  const nav = screen.getByRole('navigation', { name: '메인 탭' });
-  await user.click(within(nav).getByRole('tab', { name }));
+  await user.click(screen.getByRole('button', { name }));
+  expect(screen.getByRole('dialog', { name })).toBeInTheDocument();
   return user;
 }
 
@@ -51,7 +51,8 @@ describe('Store', () => {
     seed({ money: 3_000 });
     const user = await openTab('상점');
     await user.click(screen.getByRole('button', { name: '더 큰 틀 1,500원에 사기' }));
-    expect(screen.getByLabelText('가진 돈 1,500원')).toBeInTheDocument();
+    const sheet = screen.getByRole('dialog', { name: '상점' });
+    expect(within(sheet).getByLabelText('가진 돈 1,500원')).toBeInTheDocument();
     const card = screen.getByRole('listitem', { name: '더 큰 틀' });
     expect(within(card).getByText('1단계 / 2')).toBeInTheDocument();
     expect(within(card).getByRole('button', { name: '더 큰 틀 4,000원에 사기' })).toBeDisabled();

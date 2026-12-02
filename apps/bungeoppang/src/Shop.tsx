@@ -1,22 +1,35 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { Bun } from './art/Bun.tsx';
+import { Cavity } from './art/Cavity.tsx';
 import { CustomerLine } from './Customers.tsx';
-import { Fish } from './Fish.tsx';
-import { payFor } from './game/economy.ts';
 import { LidButton } from './LidButton.tsx';
+import { MoneyBadge } from './Money.tsx';
+import { payFor } from './game/economy.ts';
 import { DONENESS_NAME, FILLING_NAME, bakingHint, slotLabel } from './game/labels.ts';
-import { addFilling, discard, perfectBonusMs, pickFor, pour, serve, top } from './game/state.ts';
-import type { BakeSummary, Filling, GameState, Order, Slot } from './game/types.ts';
+import {
+  addFilling,
+  discard,
+  freshIn,
+  perfectBonusMs,
+  pickFor,
+  pour,
+  serve,
+  takeOut,
+  top,
+} from './game/state.ts';
+import type { BakeSummary, Bread, Filling, GameState, Order, Slot } from './game/types.ts';
 
 const FILLING_COLOR: Record<Filling, string> = {
-  redBean: 'var(--red-bean)',
-  custard: '#f5c84c',
-  pizza: '#e0553a',
+  redBean: '#7e3324',
+  custard: '#f2c14e',
+  pizza: '#e8705a',
 };
 
-/** One step forward for a slot: batter → filling → top. */
+/** One step forward for a cavity: take out a baked bread, or batter → filling → top. */
 export function stepSlot(g: GameState, i: number, filling: Filling): GameState {
   const slot = g.mold.slots[i];
   if (!slot) return g;
+  if (freshIn(g, i)) return takeOut(g, i);
   if (slot.stage === 'empty') return pour(g, i);
   if (slot.stage === 'batter') return addFilling(g, i, filling);
   if (slot.stage === 'filled') return top(g, i);
@@ -46,18 +59,71 @@ function bakeMessage(b: BakeSummary): string {
   return [head, ...extras].join(' · ');
 }
 
+const breadName = (b: Bread) => `${DONENESS_NAME[b.doneness]} ${FILLING_NAME[b.filling]} 붕어빵`;
+
+function slotLook(slot: Slot) {
+  if (slot.stage === 'empty') return null;
+  if (slot.stage === 'batter') return <Bun look="batter" />;
+  return <Bun look={slot.stage} filling={slot.filling} />;
+}
+
+/** The plate's cavities in a grid that is mirrored on the lid, so they meet when folded. */
+function Cavities({ count, children }: { count: number; children?: ReactNode }) {
+  const cols = count <= 3 ? 1 : 2;
+  return (
+    <div
+      className="cavities"
+      style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gridTemplateRows: `repeat(${Math.ceil(count / cols)}, 1fr)` }}
+    >
+      {children ??
+        Array.from({ length: count }, (_, i) => (
+          <span key={i} className="cell">
+            <Cavity />
+          </span>
+        ))}
+    </div>
+  );
+}
+
+function Steam() {
+  return (
+    <div className="steam" aria-hidden>
+      <span />
+      <span />
+      <span />
+    </div>
+  );
+}
+
+/** The outside of the lid: what you see while it is closed (and on the folded cover screen). */
+function LidBack({ count }: { count: number }) {
+  return (
+    <div className="plate plate--back" aria-hidden>
+      <Cavities count={count}>
+        {Array.from({ length: count }, (_, i) => (
+          <span key={i} className="cell cell--emboss">
+            <Cavity />
+          </span>
+        ))}
+      </Cavities>
+    </div>
+  );
+}
+
 export function Shop({
   game,
   update,
   wide,
   canDetect,
   onLid,
+  onMenu,
 }: {
   game: GameState;
   update: (change: (g: GameState) => GameState) => void;
   wide: boolean;
   canDetect: boolean;
   onLid: (closed: boolean) => void;
+  onMenu: (sheet: 'store' | 'records') => void;
 }) {
   const [filling, setFilling] = useState<Filling>('redBean');
   const closed = game.mold.closedAt !== null;
@@ -71,6 +137,11 @@ export function Shop({
     const id = setTimeout(() => setNotice(null), 2400);
     return () => clearTimeout(id);
   }, [notice]);
+
+  const slots = game.mold.slots;
+  const fresh = slots.map((_, i) => freshIn(game, i));
+  const freshIds = new Set(fresh.flatMap((b) => (b ? [b.id] : [])));
+  const rack = game.tray.filter((b) => !freshIds.has(b.id));
 
   const toggle = (id: number) =>
     setSelected((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
@@ -104,13 +175,16 @@ export function Shop({
       kind: 'sale',
     });
   };
-  const slots = game.mold.slots;
+
   const hasAny = slots.some((s) => s.stage !== 'empty');
   const allTopped = hasAny && slots.every((s) => s.stage === 'empty' || s.stage === 'topped');
+  const anyFresh = fresh.some(Boolean);
 
   let message: string;
   if (closed) {
     message = `굽는 중 · ${bakingHint(now - (game.mold.closedAt ?? now), perfectBonusMs(game))}`;
+  } else if (game.lastBake && anyFresh) {
+    message = `${bakeMessage(game.lastBake)} · 눌러서 꺼내요`;
   } else if (game.lastBake && !hasAny) {
     message = bakeMessage(game.lastBake);
   } else if (!hasAny) {
@@ -121,9 +195,181 @@ export function Shop({
     message = '한 번 더 누르면 소를, 또 누르면 반죽을 덮어요';
   }
 
-  return (
-    <div className="shop">
+  const perfectNow = game.lastBake !== null && game.lastBake.perfect > 0 && anyFresh;
+
+  const bottom = (
+    <section className="plate plate--bottom" aria-label="붕어빵 틀">
       <CustomerLine customers={game.customers} now={now} onServe={onServe} />
+      <Cavities count={slots.length}>
+        {slots.map((slot, i) => {
+          const baked = fresh[i];
+          return (
+            <button
+              key={i}
+              type="button"
+              className={`cell ${baked ? 'cell--fresh' : ''}`}
+              disabled={closed}
+              aria-label={`${i + 1}번 칸: ${baked ? `${breadName(baked)} 꺼내기` : slotLabel(slot)}`}
+              onClick={() => update((g) => stepSlot(g, i, filling))}
+            >
+              <Cavity />
+              {baked ? (
+                <span className="cell__bun cell__bun--baked">
+                  <Bun look={baked.doneness} filling={baked.filling} />
+                </span>
+              ) : (
+                slotLook(slot) && <span className="cell__bun">{slotLook(slot)}</span>
+              )}
+            </button>
+          );
+        })}
+      </Cavities>
+      <p className={`status engraved ${closed ? 'is-baking' : ''}`} role="status">
+        {message}
+      </p>
+      <div className="bench">
+        <div className="bowls" role="radiogroup" aria-label="소 고르기">
+          {(['redBean', 'custard', 'pizza'] as const).map((f) => {
+            const locked = !game.unlocked.includes(f);
+            return (
+              <button
+                key={f}
+                type="button"
+                role="radio"
+                aria-checked={filling === f}
+                aria-label={locked ? `${FILLING_NAME[f]} (상점에서 열어요)` : FILLING_NAME[f]}
+                disabled={locked || closed}
+                className={`bowl ${filling === f ? 'is-active' : ''}`}
+                onClick={() => setFilling(f)}
+              >
+                <span className="bowl__dish" aria-hidden>
+                  <span style={{ background: FILLING_COLOR[f] }} />
+                </span>
+                <span className="bowl__name" aria-hidden>
+                  {FILLING_NAME[f]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <button
+          type="button"
+          className="fill-all"
+          disabled={closed || (hasAny && allTopped && !anyFresh)}
+          onClick={() =>
+            update((g) => g.mold.slots.reduce((acc, _, i) => stepSlot(acc, i, filling), g))
+          }
+        >
+          한 번에 채우기
+        </button>
+      </div>
+    </section>
+  );
+
+  const counter = (
+    <div className="counter">
+      <MoneyBadge money={game.money} />
+      <div className="menu">
+        <button type="button" className="menu__btn" onClick={() => onMenu('store')}>
+          상점
+        </button>
+        <button type="button" className="menu__btn" onClick={() => onMenu('records')}>
+          기록
+        </button>
+      </div>
+    </div>
+  );
+
+  const tray = (
+    <section className="rack" aria-label="진열대">
+      <h2 className="rack__title engraved">
+        진열대 <span>{rack.length}</span>
+      </h2>
+      {rack.length === 0 ? (
+        <p className="rack__empty">아직 구운 붕어빵이 없어요</p>
+      ) : (
+        <div className="rack__list">
+          {rack.map((b) => (
+            <button
+              key={b.id}
+              type="button"
+              className="rack__item"
+              aria-pressed={selected.includes(b.id)}
+              onClick={() => toggle(b.id)}
+            >
+              <Bun look={b.doneness} filling={b.filling} label={breadName(b)} />
+            </button>
+          ))}
+        </div>
+      )}
+      {selected.length > 0 && (
+        <div className="rack__actions">
+          <span>{selected.length}개 골랐어요 · 쪽지를 눌러 건네요</span>
+          <button
+            type="button"
+            className="rack__discard"
+            onClick={() => {
+              update((g) => discard(g, selected));
+              setSelected([]);
+            }}
+          >
+            고른 {selected.length}개 버리기
+          </button>
+        </div>
+      )}
+    </section>
+  );
+
+  const lid = (
+    <LidButton
+      closed={closed}
+      canDetect={canDetect}
+      disabled={!closed && !hasAny}
+      onToggle={onLid}
+    />
+  );
+
+  return (
+    <div className={`stall ${wide ? 'stall--wide' : 'stall--narrow'} ${closed ? 'is-closed' : ''}`}>
+      <h1 className="sr-only">붕어빵 가게</h1>
+      {wide ? (
+        <>
+          {bottom}
+          <div className="hinge" aria-hidden>
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="lid-wrap">
+            <div className="lid-flip">
+              <div className="plate plate--top">
+                <div className="mirror" aria-hidden>
+                  <Cavities count={slots.length} />
+                </div>
+                {counter}
+                {tray}
+              </div>
+              <LidBack count={slots.length} />
+            </div>
+          </div>
+        </>
+      ) : closed ? (
+        <LidBack count={slots.length} />
+      ) : (
+        <>
+          {bottom}
+          {counter}
+          {tray}
+        </>
+      )}
+      {closed && <Steam />}
+      {closed && !wide && (
+        <p className="status status--cover engraved" role="status">
+          {message}
+        </p>
+      )}
+      {lid}
+      {perfectNow && <div className="sparkle" aria-hidden />}
       {notice && (
         <p
           className={`notice notice--${notice.kind}`}
@@ -133,158 +379,6 @@ export function Shop({
           {notice.text}
         </p>
       )}
-      <p className={`status ${closed ? 'is-baking' : ''}`} role="status">
-        {message}
-      </p>
-
-      <div className={`mold ${wide ? 'mold--wide' : ''} ${closed ? 'is-closed' : ''}`}>
-        <div className="plate plate--bottom">
-          {slots.map((slot, i) => (
-            <SlotButton
-              key={i}
-              index={i}
-              slot={slot}
-              disabled={closed}
-              onTap={() => update((g) => stepSlot(g, i, filling))}
-            />
-          ))}
-        </div>
-        {wide && (
-          <div className="plate plate--lid" aria-hidden>
-            {slots.map((_, i) => (
-              <span key={i} className="cavity cavity--lid" />
-            ))}
-            <span className="handle" />
-          </div>
-        )}
-        {closed && (
-          <div className="steam" aria-hidden>
-            <span />
-            <span />
-            <span />
-            <p className="sizzle">지글지글</p>
-          </div>
-        )}
-      </div>
-
-      <div className="tools">
-        <div className="fillings" role="radiogroup" aria-label="소 고르기">
-          {(['redBean', 'custard', 'pizza'] as const).map((f) => {
-            const locked = !game.unlocked.includes(f);
-            return (
-              <button
-                key={f}
-                type="button"
-                role="radio"
-                aria-checked={filling === f}
-                disabled={locked || closed}
-                className={`filling ${filling === f ? 'is-active' : ''}`}
-                onClick={() => setFilling(f)}
-              >
-                <span
-                  className="filling__dot"
-                  style={{ background: FILLING_COLOR[f] }}
-                  aria-hidden
-                />
-                {FILLING_NAME[f]}
-                {locked && <span className="filling__lock"> · 상점</span>}
-              </button>
-            );
-          })}
-        </div>
-        <button
-          type="button"
-          className="fill-all"
-          disabled={closed || (hasAny && allTopped)}
-          onClick={() =>
-            update((g) => g.mold.slots.reduce((acc, _, i) => stepSlot(acc, i, filling), g))
-          }
-        >
-          한 번에 채우기
-        </button>
-      </div>
-
-      <LidButton
-        closed={closed}
-        canDetect={canDetect}
-        disabled={!closed && !hasAny}
-        onToggle={onLid}
-      />
-
-      <section className="tray" aria-label="진열대">
-        <h2>
-          진열대 <span className="tray__count">{game.tray.length}개</span>
-        </h2>
-        {game.tray.length === 0 ? (
-          <p className="tray__empty">아직 구운 붕어빵이 없어요</p>
-        ) : (
-          <>
-            <div className="tray__list">
-              {game.tray.map((b) => (
-                <button
-                  key={b.id}
-                  type="button"
-                  className="tray__item"
-                  aria-pressed={selected.includes(b.id)}
-                  onClick={() => toggle(b.id)}
-                >
-                  <Fish
-                    doneness={b.doneness}
-                    size={72}
-                    label={`${DONENESS_NAME[b.doneness]} ${FILLING_NAME[b.filling]} 붕어빵`}
-                  />
-                </button>
-              ))}
-            </div>
-            {selected.length > 0 && (
-              <div className="tray__actions">
-                <span>{selected.length}개 골랐어요 · 손님의 건네기를 눌러요</span>
-                <button
-                  type="button"
-                  className="tray__discard"
-                  onClick={() => {
-                    update((g) => discard(g, selected));
-                    setSelected([]);
-                  }}
-                >
-                  고른 {selected.length}개 버리기
-                </button>
-              </div>
-            )}
-          </>
-        )}
-      </section>
     </div>
-  );
-}
-
-function SlotButton({
-  index,
-  slot,
-  disabled,
-  onTap,
-}: {
-  index: number;
-  slot: Slot;
-  disabled: boolean;
-  onTap: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      className={`cavity cavity--${slot.stage}`}
-      aria-label={`${index + 1}번 칸: ${slotLabel(slot)}`}
-      disabled={disabled}
-      onClick={onTap}
-    >
-      {slot.stage !== 'empty' && (
-        <span className="cavity__batter" key={slot.stage === 'topped' ? 'top' : 'base'}>
-          <Fish doneness="batter" size={120} face={false} />
-        </span>
-      )}
-      {slot.stage === 'filled' && (
-        <span className="cavity__filling" style={{ background: FILLING_COLOR[slot.filling] }} />
-      )}
-    </button>
   );
 }

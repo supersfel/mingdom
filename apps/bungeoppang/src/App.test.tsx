@@ -10,7 +10,7 @@ beforeEach(() => {
   now = 1_000_000;
   vi.spyOn(Date, 'now').mockImplementation(() => now);
   localStorage.clear();
-  Object.defineProperty(window, 'innerWidth', { configurable: true, value: 884 });
+  Object.defineProperty(window, 'innerWidth', { configurable: true, value: 940 });
 });
 
 afterEach(() => {
@@ -27,17 +27,19 @@ describe('App', () => {
     expect(screen.getByLabelText('가진 돈 0원')).toBeInTheDocument();
   });
 
-  it('switches between the three tabs', async () => {
+  it('opens the store and records as sheets over the mold', async () => {
     const user = userEvent.setup();
     render(<App />);
-    const nav = screen.getByRole('navigation', { name: '메인 탭' });
+    await user.click(screen.getByRole('button', { name: '상점' }));
+    const store = screen.getByRole('dialog', { name: '상점' });
+    expect(within(store).getByRole('heading', { name: '상점' })).toBeInTheDocument();
+    await user.click(within(store).getByRole('button', { name: '닫기' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    await user.click(within(nav).getByRole('tab', { name: '상점' }));
-    expect(within(nav).getByRole('tab', { name: '상점' })).toHaveAttribute('aria-selected', 'true');
-    expect(await screen.findByRole('heading', { name: '상점' })).toBeInTheDocument();
-
-    await user.click(within(nav).getByRole('tab', { name: '기록' }));
-    expect(await screen.findByRole('heading', { name: '기록' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '기록' }));
+    expect(screen.getByRole('dialog', { name: '기록' })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
 
@@ -65,6 +67,10 @@ describe('baking', () => {
     now += 30_000;
     await user.click(screen.getByRole('button', { name: '뚜껑 열기' }));
     expect(screen.getByRole('status')).toHaveTextContent('딱 좋게');
+    // The bread waits in its cavity until you lift it onto the rack.
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 딱 좋음 팥 붕어빵 꺼내기');
+    await user.click(slot(1));
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 비어 있음');
     const tray = screen.getByRole('region', { name: '진열대' });
     expect(within(tray).getByRole('img', { name: '딱 좋음 팥 붕어빵' })).toBeInTheDocument();
   });
@@ -84,9 +90,8 @@ describe('baking', () => {
     await resize(412);
     expect(screen.getByRole('status')).toHaveTextContent('굽는 중');
     now += 70_000;
-    await resize(884);
-    const tray = screen.getByRole('region', { name: '진열대' });
-    expect(within(tray).getByRole('img', { name: '탐 팥 붕어빵' })).toBeInTheDocument();
+    await resize(940);
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 탐 팥 붕어빵 꺼내기');
   });
 
   it('fills every slot one step with one button', async () => {
