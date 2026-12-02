@@ -127,6 +127,14 @@ pnpm --filter @mingdom/<name> test   # 특정 패키지만
 - Node 26, pnpm 12, Git, GitHub CLI(`gh`) 설치됨.
 - 원격 레포: https://github.com/supersfel/mingdom
 
+## 8-0. 브라우저 (ego lite 우선)
+
+- 웹을 열고 조작하는 일(로그인된 사이트 사용, 배포 확인, UI 스크린샷, 폼 입력)은 **ego-browser 스킬(ego lite)**을 기본으로 쓴다. 내장 브라우저는 ego가 안 될 때만.
+  - 이유: 사용자의 로그인 상태를 그대로 쓸 수 있다.
+- CLI: `ego-browser` (PowerShell에서 안 잡히면 PATH를 다시 읽는다). 스크립트는 scratchpad에 UTF-8 `.mjs`로 쓰고 `ego-browser nodejs -e "await import('file:///C:/.../round-01.mjs')"`로 실행한다.
+- 사이트 로그인이 필요하면 `task.handOff()` 후 사용자에게 로그인을 부탁한다. 비밀번호·토큰은 Claude가 입력하지 않는다.
+- 권한 부여(OAuth "Authorize", 약관 동의), 결제, 삭제 같은 클릭은 사용자가 채팅으로 허락한 경우에만 한다.
+
 ## 8-1. UI 기본 원칙 (사용자 선호)
 
 - 톤: 차분하고 깔끔한 **모바일 금융앱 감성**. 큰 숫자와 짧은 문장, 넉넉한 여백, 둥근 카드, 하단 탭바.
