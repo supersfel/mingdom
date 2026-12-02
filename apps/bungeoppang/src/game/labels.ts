@@ -1,3 +1,4 @@
+import { BURNT_AT_MS, PERFECT_FROM_MS, PERFECT_TO_MS } from './bake.ts';
 import type { Doneness, Filling, Slot } from './types.ts';
 
 export const FILLING_NAME: Record<Filling, string> = {
@@ -27,8 +28,8 @@ export function slotLabel(slot: Slot): string {
 
 /** What the baker sees while the lid is closed, by elapsed time. */
 export function bakingHint(elapsedMs: number, bonusMs = 0): string {
-  if (elapsedMs < 20_000) return '아직 하얘요';
-  if (elapsedMs < 40_000 + bonusMs) return '노릇노릇! 지금 열면 딱 좋아요';
-  if (elapsedMs < 60_000 + bonusMs) return '고소한 냄새… 조금 탔을지도';
+  if (elapsedMs < PERFECT_FROM_MS) return '아직 하얘요';
+  if (elapsedMs < PERFECT_TO_MS + bonusMs) return '노릇노릇! 지금 열면 딱 좋아요';
+  if (elapsedMs < BURNT_AT_MS + bonusMs) return '고소한 냄새… 조금 탔을지도';
   return '탄 냄새가 나요! 얼른 열어요';
 }

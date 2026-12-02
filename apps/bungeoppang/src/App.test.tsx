@@ -64,7 +64,7 @@ describe('baking', () => {
     await user.click(screen.getByRole('button', { name: '뚜껑 닫기' }));
     expect(screen.getByRole('status')).toHaveTextContent('굽는 중');
 
-    now += 30_000;
+    now += 9_000;
     await user.click(screen.getByRole('button', { name: '뚜껑 열기' }));
     expect(screen.getByRole('status')).toHaveTextContent('딱 좋게');
     // The bread waits in its cavity until you lift it onto the rack.
@@ -89,7 +89,7 @@ describe('baking', () => {
     };
     await resize(412);
     expect(screen.getByRole('status')).toHaveTextContent('굽는 중');
-    now += 70_000;
+    now += 20_000;
     await resize(940);
     expect(slot(1)).toHaveAccessibleName('1번 칸: 탐 팥 붕어빵 꺼내기');
   });

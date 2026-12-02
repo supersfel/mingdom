@@ -9,7 +9,7 @@ const topped = (g: GameState, i: number) => top(addFilling(pour(g, i), i, 'redBe
 describe('fresh breads in the mold', () => {
   it('stay in their cavity after opening, while also counting as stock', () => {
     let g = topped(topped(newGame(), 0), 2);
-    g = openLid(closeLid(g, 0), 30 * S);
+    g = openLid(closeLid(g, 0), 9 * S);
     expect(g.tray).toHaveLength(2);
     expect(freshIn(g, 0)?.doneness).toBe('perfect');
     expect(freshIn(g, 1)).toBeNull();
@@ -17,7 +17,7 @@ describe('fresh breads in the mold', () => {
   });
 
   it('leave the mold when taken out, and pouring is blocked until then', () => {
-    let g = openLid(closeLid(topped(newGame(), 0), 0), 30 * S);
+    let g = openLid(closeLid(topped(newGame(), 0), 0), 9 * S);
     expect(pour(g, 0)).toBe(g);
     g = takeOut(g, 0);
     expect(freshIn(g, 0)).toBeNull();
@@ -26,19 +26,19 @@ describe('fresh breads in the mold', () => {
   });
 
   it('disappear from the cavity once sold', () => {
-    const g = openLid(closeLid(topped(newGame(), 0), 0), 30 * S);
+    const g = openLid(closeLid(topped(newGame(), 0), 0), 9 * S);
     expect(freshIn({ ...g, tray: [] }, 0)).toBeNull();
   });
 
   it('are taken out automatically when the lid closes again', () => {
-    let g = openLid(closeLid(topped(newGame(), 0), 0), 30 * S);
+    let g = openLid(closeLid(topped(newGame(), 0), 0), 9 * S);
     g = topped(g, 1);
-    g = closeLid(g, 40 * S);
+    g = closeLid(g, 13 * S);
     expect(freshIn(g, 0)).toBeNull();
   });
 
   it('survive a save and old saves without them still load', () => {
-    const g = openLid(closeLid(topped(newGame(), 0), 0), 30 * S);
+    const g = openLid(closeLid(topped(newGame(), 0), 0), 9 * S);
     expect(freshIn(load(save(g)), 0)?.doneness).toBe('perfect');
     const old = JSON.parse(save(newGame()));
     delete old.mold.fresh;

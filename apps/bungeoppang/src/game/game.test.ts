@@ -87,9 +87,9 @@ describe('prices', () => {
 });
 
 describe('the mold', () => {
-  it('starts with three empty slots, an open lid and no money', () => {
+  it('starts with four empty slots, an open lid and no money', () => {
     const g = newGame();
-    expect(g.mold.slots).toHaveLength(3);
+    expect(g.mold.slots).toHaveLength(4);
     expect(g.mold.slots.every((s) => s.stage === 'empty')).toBe(true);
     expect(g.mold.closedAt).toBeNull();
     expect(g.money).toBe(0);
@@ -114,7 +114,7 @@ describe('the mold', () => {
     expect(g.mold.closedAt).toBe(1000);
     expect(pour(g, 2)).toBe(g); // cannot pour while closed
 
-    g = openLid(g, 1000 + 30 * S);
+    g = openLid(g, 1000 + 9 * S);
     expect(g.mold.closedAt).toBeNull();
     expect(g.mold.slots.every((s) => s.stage === 'empty')).toBe(true);
     expect(g.tray.map((b) => b.doneness)).toEqual(['perfect', 'perfect']);
@@ -125,7 +125,7 @@ describe('the mold', () => {
 
   it('throws away slots that were never topped', () => {
     let g = pour(prepare(newGame(), 0), 1);
-    g = openLid(closeLid(g, 0), 25 * S);
+    g = openLid(closeLid(g, 0), 8 * S);
     expect(g.tray).toHaveLength(1);
     expect(g.lastBake?.wasted).toBe(1);
   });
@@ -140,7 +140,7 @@ describe('the mold', () => {
       })),
       nextId: TRAY_MAX,
     };
-    g = openLid(closeLid(prepare(g, 0), 0), 25 * S);
+    g = openLid(closeLid(prepare(g, 0), 0), 8 * S);
     expect(g.tray).toHaveLength(TRAY_MAX);
     expect(g.tray[0]?.id).toBe(1);
     expect(g.tray.at(-1)?.doneness).toBe('perfect');
@@ -182,7 +182,7 @@ describe('customers', () => {
 
   it('pay when served correctly, and the breads leave the tray', () => {
     let g = prepare(newGame(), 0);
-    g = openLid(closeLid(g, 0), 30 * S);
+    g = openLid(closeLid(g, 0), 9 * S);
     g = spawnCustomer(g, 0, rng([0.1, 0.1]));
     const order = g.customers[0];
     const bread = g.tray[0];
@@ -223,18 +223,18 @@ describe('the store', () => {
     expect(g.money).toBe(10_000 - UPGRADES.custard.cost(g.levels.custard - 1));
   });
 
-  it('adds mold slots when bought, up to seven', () => {
+  it('adds mold slots when bought, up to eight', () => {
     let g = { ...newGame(), money: 100_000 };
     g = buy(g, 'slots');
-    expect(g.mold.slots).toHaveLength(5);
+    expect(g.mold.slots).toHaveLength(6);
     g = buy(g, 'slots');
-    expect(g.mold.slots).toHaveLength(7);
+    expect(g.mold.slots).toHaveLength(8);
     expect(buy(g, 'slots')).toBe(g);
   });
 
   it('a better mold widens the perfect band when baking', () => {
     let g = buy({ ...newGame(), money: 100_000 }, 'goodMold');
-    g = openLid(closeLid(prepare(g, 0), 0), PERFECT_TO_MS + 3 * S);
+    g = openLid(closeLid(prepare(g, 0), 0), PERFECT_TO_MS + 1 * S);
     expect(g.tray[0]?.doneness).toBe('perfect');
   });
 });

@@ -1,4 +1,4 @@
-import { newGame } from './state.ts';
+import { fitSlots, newGame } from './state.ts';
 import type { GameState } from './types.ts';
 
 export const SAVE_KEY = 'bungeoppang:v1';
@@ -55,17 +55,17 @@ export function load(text: string | null): GameState {
     isObj(data.levels) &&
     Object.keys(fresh.levels).every((k) => isNum((data.levels as Record<string, unknown>)[k])) &&
     isObj(data.mold) &&
-    listOf(data.mold.slots, isSlot, 7) &&
+    listOf(data.mold.slots, isSlot, 8) &&
     (data.mold.closedAt === null || isNum(data.mold.closedAt)) &&
-    (data.mold.fresh === undefined || listOf(data.mold.fresh, (x) => x === null || isNum(x), 7)) &&
+    (data.mold.fresh === undefined || listOf(data.mold.fresh, (x) => x === null || isNum(x), 8)) &&
     listOf(data.tray, isBread, 500) &&
     listOf(data.customers, isOrder, 3) &&
     isObj(data.stats);
   if (!ok || !isObj(data.stats) || !isObj(data.mold)) return fresh;
-  return {
+  return fitSlots({
     ...fresh,
     ...data,
     mold: { ...fresh.mold, ...data.mold },
     stats: { ...fresh.stats, ...data.stats },
-  } as GameState;
+  } as GameState);
 }
