@@ -1,0 +1,11 @@
+// Public game: static assets only (no Worker code runs, so requests stay free and unlimited).
+// Deploy: pnpm --filter bungeoppang deploy (see .claude/skills/deploy).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "bungeoppang",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+  },
+}
