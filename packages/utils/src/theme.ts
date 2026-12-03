@@ -10,12 +10,18 @@ function tokensIn(block: string): Tokens {
   return out;
 }
 
-/** Reads `:root` custom properties, and the dark theme as light + `prefers-color-scheme: dark`. */
+/**
+ * Reads `:root` custom properties, and the dark theme as light + its overrides, written either as
+ * `:root[data-theme='dark'] { … }` (a theme the user picks) or `@media (prefers-color-scheme: dark)`.
+ */
 export function readThemeTokens(css: string): { light: Tokens; dark: Tokens } {
+  const picked = /:root\[data-theme=['"]?dark['"]?\]\s*\{([^}]*)\}/.exec(css);
   const darkAt = css.search(/@media\s*\(prefers-color-scheme:\s*dark\)/);
   const lightPart = darkAt === -1 ? css : css.slice(0, darkAt);
   const lightRoot = /:root\s*\{([^}]*)\}/.exec(lightPart)?.[1] ?? '';
-  const darkRoot = darkAt === -1 ? '' : (/:root\s*\{([^}]*)\}/.exec(css.slice(darkAt))?.[1] ?? '');
+  const darkRoot =
+    picked?.[1] ??
+    (darkAt === -1 ? '' : (/:root\s*\{([^}]*)\}/.exec(css.slice(darkAt))?.[1] ?? ''));
   const light = tokensIn(lightRoot);
   return { light, dark: { ...light, ...tokensIn(darkRoot) } };
 }

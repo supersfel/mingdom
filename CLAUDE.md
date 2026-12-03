@@ -160,7 +160,7 @@ pnpm --filter @mingdom/<name> test   # 특정 패키지만
 - 색은 **토큰으로만** 쓰고, 글자용과 채움용을 나눈다.
   - 글자: `--text`, `--sub`, `--<색>-text`. 진한 채움 위 글자: `--on-<채움>` (예: `--on-accent`, `--on-text`)
   - 채움(배경·막대·아이콘): `--primary`, `--accent`, `--green` 등. **채움 색과 `--faint`는 `color:`에 쓰지 않는다.**
-- 다크 모드는 토큰을 `@media (prefers-color-scheme: dark)`에서 바꿔서 한다. 테마 따라 뒤집히는 배경(`var(--text)` 등) 위 글자도 같이 뒤집히는 토큰을 쓴다. `color: #fff` 같은 고정색은 배경도 고정색일 때만 쓴다.
+- 다크 모드는 토큰만 바꿔서 한다. 사용자가 **자동·라이트·다크를 고를 수 있게** 하는 게 기본이다 (사용자 지시 2026-12-03): 다크 토큰은 `:root[data-theme='dark']`에 두고, `<head>`의 작은 부트 스크립트가 저장된 선택(없으면 폰 설정)을 첫 화면 전에 적용한다. 참고: hq의 `public/theme-boot.js`, `src/web/theme.ts`, 헤더 `ThemeButton`. 선택 UI가 아직 없는 앱은 `@media (prefers-color-scheme: dark)`도 된다. 테마 따라 뒤집히는 배경(`var(--text)` 등) 위 글자도 같이 뒤집히는 토큰을 쓴다. `color: #fff` 같은 고정색은 배경도 고정색일 때만 쓴다.
 - `button`, `input` 등 폼 요소는 리셋에서 `color: inherit`를 준다 (브라우저 기본 글자색이 다크에서 흰색이 되는 것 방지).
 - `index.html`에 `<meta name="color-scheme" content="light dark" />`를 넣는다 (브라우저 강제 다크가 색을 망치지 않게).
 - 그라디언트·무늬 위 글자는 단단한 받침(pill 배경)을 깐다. `text-shadow`로 때우지 않는다.

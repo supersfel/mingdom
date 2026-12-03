@@ -261,4 +261,23 @@ describe('App', () => {
     expect(await screen.findByText(/불러오지 못했어요/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '다시 시도' })).toBeInTheDocument();
   });
+
+  it('lets me pick light, dark, or follow the phone, and remembers it', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByLabelText('진행 중 1개');
+    await user.click(screen.getByRole('button', { name: '화면 테마' }));
+    const menu = screen.getByRole('radiogroup', { name: '화면 테마' });
+    expect(within(menu).getByRole('radio', { name: /자동/ })).toBeChecked();
+
+    await user.click(within(menu).getByRole('radio', { name: /다크/ }));
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(localStorage.getItem('hq-theme')).toBe('dark');
+    await waitFor(() => expect(screen.queryByRole('radiogroup', { name: '화면 테마' })).toBeNull());
+
+    await user.click(screen.getByRole('button', { name: '화면 테마' }));
+    await user.click(screen.getByRole('radio', { name: /라이트/ }));
+    expect(document.documentElement.dataset.theme).toBe('light');
+    localStorage.clear();
+  });
 });

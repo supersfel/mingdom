@@ -2,7 +2,14 @@
 // Sign-in (/auth) and GitHub data (/api) always go straight to the network and are never cached,
 // so nothing private is stored on the phone.
 const CACHE = 'mingdom-hq-v1';
-const SHELL = ['/', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png'];
+const SHELL = [
+  '/',
+  '/theme-boot.js',
+  '/manifest.webmanifest',
+  '/icon.svg',
+  '/icon-192.png',
+  '/icon-512.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

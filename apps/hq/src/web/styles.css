@@ -30,27 +30,26 @@
   color-scheme: light dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #101217;
-    --card: #1b1e25;
-    --text: #f1f3f6;
-    --sub: #9aa3b2;
-    --faint: #5f6775;
-    --line: #262a33;
-    --press: #242833;
-    --primary: #5a8fff;
-    --primary-soft: #1c2840;
-    --green-soft: #15302a;
-    --purple-soft: #261f43;
-    --red-soft: #3a1c22;
-    --primary-text: #6a9bff;
-    --green-text: #2fd187;
-    --red-text: #ff7a8a;
-    --purple-text: #a08bff;
-    --on-text: #101217;
-    --shadow: none;
-  }
+/* Dark theme: set by public/theme-boot.js and the header theme menu (follows the phone by default). */
+:root[data-theme='dark'] {
+  --bg: #101217;
+  --card: #1b1e25;
+  --text: #f1f3f6;
+  --sub: #9aa3b2;
+  --faint: #5f6775;
+  --line: #262a33;
+  --press: #242833;
+  --primary: #5a8fff;
+  --primary-soft: #1c2840;
+  --green-soft: #15302a;
+  --purple-soft: #261f43;
+  --red-soft: #3a1c22;
+  --primary-text: #6a9bff;
+  --green-text: #2fd187;
+  --red-text: #ff7a8a;
+  --purple-text: #a08bff;
+  --on-text: #101217;
+  --shadow: none;
 }
 
 * {
@@ -125,6 +124,10 @@ h2 {
   letter-spacing: -0.03em;
   white-space: pre-line;
 }
+.screen-header__actions {
+  display: flex;
+  gap: 8px;
+}
 .refresh {
   flex: none;
   width: 40px;
@@ -135,6 +138,72 @@ h2 {
   color: var(--sub);
   background: var(--card);
   box-shadow: var(--shadow);
+}
+
+/* Theme menu */
+.theme {
+  position: relative;
+}
+.theme__icon {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text);
+}
+.theme__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  width: 220px;
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgb(16 24 40 / 0.16);
+  transform-origin: top right;
+}
+.theme__option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: transparent;
+  text-align: left;
+  transition: background-color 0.15s;
+}
+.theme__option:active,
+.theme__option.is-active {
+  background: var(--press);
+}
+.theme__option-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  background: var(--bg);
+  color: var(--text);
+}
+.theme__option-text {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.theme__option-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+.theme__option-hint {
+  font-size: 12px;
+  color: var(--sub);
+}
+.theme__check {
+  font-weight: 700;
+  color: var(--primary-text);
 }
 
 /* Layout */

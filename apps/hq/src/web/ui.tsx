@@ -1,5 +1,13 @@
-import { animate, m, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
-import { useEffect, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  AnimatePresence,
+  animate,
+  m,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from 'motion/react';
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useTheme, type ThemeChoice } from './theme.ts';
 import { relativeTimeKo } from '../shared/time.ts';
 
 export const spring = { type: 'spring', stiffness: 420, damping: 34, mass: 0.8 } as const;
@@ -51,35 +59,124 @@ export function ScreenHeader({
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
       </div>
+      <div className="screen-header__actions">
+        <ThemeButton />
+        <m.button
+          type="button"
+          className="refresh"
+          onClick={onRefresh}
+          whileTap={{ scale: 0.9 }}
+          aria-label="새로고침"
+          title={fetchedAt ? `${relativeTimeKo(fetchedAt)} 업데이트` : undefined}
+        >
+          <m.svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            animate={{ rotate: loading ? 360 : 0 }}
+            transition={
+              loading ? { repeat: Infinity, duration: 0.9, ease: 'linear' } : { duration: 0 }
+            }
+            aria-hidden
+          >
+            <path
+              d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </m.svg>
+        </m.button>
+      </div>
+    </header>
+  );
+}
+
+const THEME_OPTIONS: { value: ThemeChoice; label: string; hint: string; icon: string }[] = [
+  { value: 'system', label: '자동', hint: '폰 설정을 따라가요', icon: '◐' },
+  { value: 'light', label: '라이트', hint: '밝은 화면', icon: '☀' },
+  { value: 'dark', label: '다크', hint: '어두운 화면', icon: '☾' },
+];
+
+/** Header button that opens a small menu: follow the phone, light, or dark. */
+export function ThemeButton() {
+  const [choice, pick] = useTheme();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: Event) => {
+      const outside = e.type === 'pointerdown' && !box.current?.contains(e.target as Node);
+      if (outside || (e as globalThis.KeyboardEvent).key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [open]);
+
+  const current = THEME_OPTIONS.find((o) => o.value === choice) ?? THEME_OPTIONS[0];
+  return (
+    <div className="theme" ref={box}>
       <m.button
         type="button"
-        className="refresh"
-        onClick={onRefresh}
+        className="refresh theme__button"
+        aria-label="화면 테마"
+        aria-haspopup="true"
+        aria-expanded={open}
         whileTap={{ scale: 0.9 }}
-        aria-label="새로고침"
-        title={fetchedAt ? `${relativeTimeKo(fetchedAt)} 업데이트` : undefined}
+        onClick={() => setOpen((v) => !v)}
       >
-        <m.svg
-          viewBox="0 0 24 24"
-          width="20"
-          height="20"
-          animate={{ rotate: loading ? 360 : 0 }}
-          transition={
-            loading ? { repeat: Infinity, duration: 0.9, ease: 'linear' } : { duration: 0 }
-          }
-          aria-hidden
-        >
-          <path
-            d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </m.svg>
+        <span aria-hidden className="theme__icon">
+          {current?.icon}
+        </span>
       </m.button>
-    </header>
+      <AnimatePresence>
+        {open && (
+          <m.div
+            className="theme__menu"
+            role="radiogroup"
+            aria-label="화면 테마"
+            initial={{ opacity: 0, scale: 0.92, y: -6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -4, transition: { duration: 0.12 } }}
+            transition={spring}
+          >
+            {THEME_OPTIONS.map((o) => (
+              <button
+                key={o.value}
+                type="button"
+                role="radio"
+                aria-checked={choice === o.value}
+                className={`theme__option ${choice === o.value ? 'is-active' : ''}`}
+                onClick={() => {
+                  pick(o.value);
+                  setOpen(false);
+                }}
+              >
+                <span aria-hidden className="theme__option-icon">
+                  {o.icon}
+                </span>
+                <span className="theme__option-text">
+                  <span className="theme__option-label">{o.label}</span>
+                  <span className="theme__option-hint">{o.hint}</span>
+                </span>
+                {choice === o.value && (
+                  <span aria-hidden className="theme__check">
+                    ✓
+                  </span>
+                )}
+              </button>
+            ))}
+          </m.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }
 
