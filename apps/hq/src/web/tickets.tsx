@@ -1,9 +1,9 @@
 import { AnimatePresence, m, type PanInfo } from 'motion/react';
-import { useEffect, useId, useRef, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { relativeTimeKo } from '../shared/time.ts';
 import type { Issue, IssueStatus } from '../shared/types.ts';
-import { ticketIcon, ticketTitle, ticketTone, type TicketTone } from '../shared/ticket.ts';
+import { askText, ticketIcon, ticketTitle, ticketTone, type TicketTone } from '../shared/ticket.ts';
 import { itemVariants, spring } from './ui.tsx';
 
 export const STATUS_LABEL: Record<IssueStatus, string> = {
@@ -148,11 +148,15 @@ export function NowCard({ ticket, onOpen }: { ticket: TicketView; onOpen: () => 
 
 /* ───────────── Detail ───────────── */
 
+/** Opens the Claude app on a phone that has it (claude.ai links open the app), else the web. */
+const CLAUDE_URL = 'https://claude.ai/code';
+
 const dateKo = (iso: string) =>
   new Date(iso).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' });
 
 export function TicketDetail({ ticket, titleId }: { ticket: TicketView; titleId?: string }) {
   const { issue } = ticket;
+  const [copied, setCopied] = useState(false);
   const blocked = issue.blocked && issue.status !== 'done';
   return (
     <div className="detail">
@@ -184,16 +188,40 @@ export function TicketDetail({ ticket, titleId }: { ticket: TicketView; titleId?
           <dd>{dateKo(issue.createdAt)}</dd>
         </div>
       </dl>
-      <m.a
-        className="detail__cta"
-        href={issue.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        whileTap={{ scale: 0.97 }}
-        transition={spring}
-      >
-        GitHub에서 자세히 보기
-      </m.a>
+      <div className="detail__actions">
+        <m.a
+          className="detail__cta"
+          href={CLAUDE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => {
+            // Started inside the tap, so the browser allows it; the link opens Claude meanwhile.
+            void navigator.clipboard
+              ?.writeText(askText(issue))
+              .then(() => setCopied(true))
+              .catch(() => {});
+          }}
+          whileTap={{ scale: 0.97 }}
+          transition={spring}
+        >
+          Claude에게 물어보기
+        </m.a>
+        <m.a
+          className="detail__cta detail__cta--quiet"
+          href={issue.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          whileTap={{ scale: 0.97 }}
+          transition={spring}
+        >
+          GitHub에서 자세히 보기
+        </m.a>
+      </div>
+      {copied && (
+        <p className="detail__copied" role="status">
+          "{askText(issue).trim()}" 복사했어요. Claude에 붙여넣고 물어보세요
+        </p>
+      )}
     </div>
   );
 }
