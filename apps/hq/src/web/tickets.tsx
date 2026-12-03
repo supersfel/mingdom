@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNod
 import { createPortal } from 'react-dom';
 import { relativeTimeKo } from '../shared/time.ts';
 import type { Issue, IssueStatus } from '../shared/types.ts';
+import { CLAUDE_HOME, claudeSessionUrl, readClaudeLink, saveClaudeLink } from './claude-link.ts';
 import { askText, ticketIcon, ticketTitle, ticketTone, type TicketTone } from '../shared/ticket.ts';
 import { itemVariants, spring } from './ui.tsx';
 
@@ -148,15 +149,13 @@ export function NowCard({ ticket, onOpen }: { ticket: TicketView; onOpen: () => 
 
 /* ───────────── Detail ───────────── */
 
-/** Opens the Claude app on a phone that has it (claude.ai links open the app), else the web. */
-const CLAUDE_URL = 'https://claude.ai/code';
-
 const dateKo = (iso: string) =>
   new Date(iso).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' });
 
 export function TicketDetail({ ticket, titleId }: { ticket: TicketView; titleId?: string }) {
   const { issue } = ticket;
   const [copied, setCopied] = useState(false);
+  const [link, setLink] = useState(() => readClaudeLink(localStorage));
   const blocked = issue.blocked && issue.status !== 'done';
   return (
     <div className="detail">
@@ -191,7 +190,7 @@ export function TicketDetail({ ticket, titleId }: { ticket: TicketView; titleId?
       <div className="detail__actions">
         <m.a
           className="detail__cta"
-          href={CLAUDE_URL}
+          href={link}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => {
@@ -222,7 +221,89 @@ export function TicketDetail({ ticket, titleId }: { ticket: TicketView; titleId?
           "{askText(issue).trim()}" 복사했어요. Claude에 붙여넣고 물어보세요
         </p>
       )}
+      <SessionLinkForm
+        saved={link === CLAUDE_HOME ? null : link}
+        onSave={(next) => {
+          saveClaudeLink(localStorage, next);
+          setLink(next ?? CLAUDE_HOME);
+        }}
+      />
     </div>
+  );
+}
+
+/** Saves the link of the Claude session on the PC, so questions go there instead of a new chat. */
+function SessionLinkForm({
+  saved,
+  onSave,
+}: {
+  saved: string | null;
+  onSave: (url: string | null) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState(saved ?? '');
+  const [error, setError] = useState(false);
+  if (!open) {
+    return (
+      <button type="button" className="session-link__toggle" onClick={() => setOpen(true)}>
+        {saved
+          ? 'PC 세션 주소 바꾸기 · 지금은 내 PC 세션으로 열려요'
+          : 'PC 세션 주소 넣기 · 지금은 새 채팅으로 열려요'}
+      </button>
+    );
+  }
+  return (
+    <form
+      className="session-link"
+      noValidate
+      onSubmit={(e) => {
+        e.preventDefault();
+        const url = claudeSessionUrl(text);
+        if (!url) {
+          setError(true);
+          return;
+        }
+        onSave(url);
+        setError(false);
+        setOpen(false);
+      }}
+    >
+      <label className="session-link__label" htmlFor="session-link">
+        Claude 앱에서 PC 세션을 열고 링크를 복사해 붙여넣어요
+      </label>
+      <input
+        id="session-link"
+        type="url"
+        inputMode="url"
+        aria-label="Claude 세션 주소"
+        placeholder="https://claude.ai/code/…"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      {error && (
+        <p className="session-link__error" role="alert">
+          claude.ai 주소만 넣을 수 있어요
+        </p>
+      )}
+      <div className="session-link__buttons">
+        <button type="submit" className="button">
+          저장
+        </button>
+        {saved && (
+          <button
+            type="button"
+            className="button button--quiet"
+            onClick={() => {
+              onSave(null);
+              setText('');
+              setOpen(false);
+            }}
+          >
+            지우기
+          </button>
+        )}
+      </div>
+    </form>
   );
 }
 
