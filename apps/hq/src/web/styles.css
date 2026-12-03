@@ -1798,3 +1798,136 @@ h2 {
     padding: 2px;
   }
 }
+
+/* 여행 · 일정/후보 전환과 후보 카드 */
+.trip-views {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--seg-track);
+}
+.trip-view {
+  flex: 1;
+  min-height: 40px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.trip-view.is-active {
+  background: var(--seg-pill);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.trip-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.trip-chip {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.trip-chip.is-active {
+  background: var(--text);
+  color: var(--on-text);
+}
+.places {
+  display: grid;
+  gap: 12px;
+}
+.places__count {
+  font-size: 13px;
+  color: var(--sub);
+}
+.places__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.place {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  align-content: start;
+}
+.place--closed {
+  outline: 2px solid var(--red-text);
+}
+.place__head {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.place__head h3 {
+  font-size: 17px;
+  font-weight: 800;
+}
+.place__badge {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.place__badge--closed {
+  background: var(--red-soft);
+  color: var(--red-text);
+}
+.place__badge--check {
+  background: var(--purple-soft);
+  color: var(--purple-text);
+}
+.place__blurb {
+  font-size: 14px;
+}
+.place__why {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red-text);
+}
+.place__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  font-size: 13px;
+}
+.place__facts dt {
+  color: var(--sub);
+}
+.place__facts dd {
+  margin: 0;
+}
+.place__note,
+.place__checked {
+  font-size: 12px;
+  color: var(--sub);
+}
+.place__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.place__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-text);
+}

@@ -154,4 +154,47 @@ describe('trips tab', () => {
     await openTrip(user);
     expect(screen.getByText('둘째 날')).toBeInTheDocument();
   });
+  describe('candidates', () => {
+    const openCandidates = async (user: ReturnType<typeof userEvent.setup>) => {
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+    };
+    const card = (name: RegExp) => screen.getByRole('article', { name });
+
+    it('shows each place with hours, sources, and a review search link', async () => {
+      const user = userEvent.setup();
+      await openCandidates(user);
+      const knot = card(/볼더링하우스 노트/);
+      expect(knot).toHaveTextContent('14:00–24:00');
+      expect(within(knot).getByRole('link', { name: /후기 보기/ })).toHaveAttribute(
+        'href',
+        expect.stringContaining('search.naver.com'),
+      );
+      expect(within(knot).getByRole('link', { name: /구글맵/ })).toHaveAttribute(
+        'target',
+        '_blank',
+      );
+      expect(within(knot).getByRole('link', { name: '공식' })).toBeInTheDocument();
+      expect(knot).toHaveTextContent('2026-12-03 확인');
+    });
+
+    it('flags places closed on the selected day, and updates when the day changes', async () => {
+      const user = userEvent.setup();
+      await openCandidates(user);
+      expect(card(/리니어·철도관/)).toHaveTextContent('이날 휴관');
+      expect(card(/아쓰타 호라이켄/)).not.toHaveTextContent('이날 휴관');
+      await user.click(screen.getByRole('tab', { name: /^2일/ }));
+      expect(card(/아쓰타 호라이켄/)).toHaveTextContent('이날 휴관');
+      expect(card(/리니어·철도관/)).not.toHaveTextContent('이날 휴관');
+    });
+
+    it('filters by area', async () => {
+      const user = userEvent.setup();
+      await openCandidates(user);
+      await user.click(screen.getByRole('button', { name: '게로' }));
+      expect(screen.queryByRole('article', { name: /나고야성/ })).not.toBeInTheDocument();
+      expect(card(/게로발 온천 박물관/)).toBeInTheDocument();
+    });
+  });
 });
