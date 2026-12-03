@@ -131,7 +131,6 @@ export function Shop({
   game,
   update,
   wide,
-  folded = false,
   canDetect,
   onLid,
   onMenu,
@@ -139,15 +138,13 @@ export function Shop({
   game: GameState;
   update: (change: (g: GameState) => GameState) => void;
   wide: boolean;
-  /** The phone is shut (cover screen), even if there was nothing to bake. */
-  folded?: boolean;
   canDetect: boolean;
   onLid: (closed: boolean) => void;
   onMenu: (sheet: 'store' | 'records') => void;
 }) {
   const [filling, setFilling] = useState<Filling>('redBean');
-  // Really folded onto the cover screen (not just the lid button on a wide screen).
-  const shut = folded && !wide;
+  // Folding can close the lid only from the unfolded screen; on the cover screen it is the button.
+  const foldable = canDetect && wide;
   const closed = game.mold.closedAt !== null;
   // Baking hints need a quick clock; patience bars only need one tick a second.
   const now = useNow(closed ? 500 : game.customers.length > 0 ? 1000 : null);
@@ -218,7 +215,7 @@ export function Shop({
   } else if (!hasAny) {
     message = '칸을 눌러 반죽을 부어요';
   } else if (allTopped) {
-    message = canDetect ? '다 덮었어요! 폰을 접어서 구워요' : '다 덮었어요! 뚜껑을 닫아 구워요';
+    message = foldable ? '다 덮었어요! 폰을 접어서 구워요' : '다 덮었어요! 뚜껑을 닫아 구워요';
   } else {
     message = '한 번 더 누르면 소를, 또 누르면 반죽을 덮어요';
   }
@@ -380,7 +377,7 @@ export function Shop({
   const lid = (
     <LidButton
       closed={closed}
-      canDetect={canDetect}
+      canDetect={foldable}
       disabled={!closed && !hasAny}
       onToggle={onLid}
     />
@@ -410,7 +407,7 @@ export function Shop({
             </div>
           </div>
         </>
-      ) : closed || folded ? (
+      ) : closed ? (
         <LidBack count={slots.length} />
       ) : (
         <>
@@ -420,7 +417,7 @@ export function Shop({
         </>
       )}
       {closed && <Steam />}
-      {closed && !shut && (
+      {closed && (
         <div className="baking">
           <BakeTimer
             elapsedMs={now - (game.mold.closedAt ?? now)}
@@ -437,14 +434,7 @@ export function Shop({
           </p>
         </div>
       )}
-      {/* Folded shut, the cover screen is only the closed mold: no timer, no buttons. */}
-      {shut ? (
-        <p className="sr-only" role="status">
-          {closed ? message : '틀이 비어 있어요 · 폰을 펴서 반죽을 부어요'}
-        </p>
-      ) : (
-        lid
-      )}
+      {lid}
       {perfectNow && <div className="sparkle" aria-hidden />}
       {notice && (
         <p

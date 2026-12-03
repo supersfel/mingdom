@@ -19,6 +19,14 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const fold = async (width: number) => {
+  await act(async () => {
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: width });
+    window.dispatchEvent(new Event('resize'));
+    await new Promise((r) => requestAnimationFrame(r));
+  });
+};
+
 const slot = (n: number) => screen.getByRole('button', { name: new RegExp(`^${n}번 칸`) });
 
 describe('App', () => {
@@ -103,18 +111,16 @@ describe('baking', () => {
     expect(slot(1)).toHaveAccessibleName('1번 칸: 비어 있음');
   });
 
-  it('folded, the cover screen is just the shut mold: no timer, no buttons', async () => {
+  it('folded, the cover screen shows the timer and a button to open the lid', async () => {
     const user = userEvent.setup();
     render(<App />);
     for (let i = 0; i < 3; i++) await user.click(slot(1));
-    await act(async () => {
-      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });
-      window.dispatchEvent(new Event('resize'));
-      await new Promise((r) => requestAnimationFrame(r));
-    });
-    expect(screen.queryByRole('timer')).toBeNull();
-    expect(screen.queryByRole('button')).toBeNull();
-    expect(screen.queryByText(/굽는 중/, { selector: ':not(.sr-only)' })).toBeNull();
+    await fold(412);
+    expect(screen.getByRole('timer', { name: '굽기 타이머' })).toHaveTextContent('0초');
+    expect(screen.getByRole('status')).toHaveTextContent('굽는 중');
+    now += 9_000;
+    await user.click(screen.getByRole('button', { name: '뚜껑 열기' }));
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 딱 좋음 팥 붕어빵 꺼내기');
   });
 
   it('charges for batter and filling', async () => {
@@ -125,16 +131,18 @@ describe('baking', () => {
     expect(screen.getByLabelText('가진 돈 2,800원')).toBeInTheDocument();
   });
 
-  it('folded with nothing to bake, the cover screen still shows the shut lid', async () => {
+  it('started on the cover screen, the whole game works with buttons', async () => {
+    const user = userEvent.setup();
     render(<App />);
-    await act(async () => {
-      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });
-      window.dispatchEvent(new Event('resize'));
-      await new Promise((r) => requestAnimationFrame(r));
-    });
-    expect(screen.queryByRole('region', { name: '진열대' })).toBeNull();
-    expect(screen.queryByRole('region', { name: '붕어빵 틀' })).toBeNull();
-    expect(screen.getByRole('status')).toHaveTextContent('틀이 비어 있어요');
+    await fold(412);
+    expect(screen.getByRole('region', { name: '진열대' })).toBeInTheDocument();
+    for (let i = 0; i < 3; i++) await user.click(slot(1));
+    expect(screen.queryByText('폰을 접으면 뚜껑이 닫혀요')).toBeNull();
+    await user.click(screen.getByRole('button', { name: '뚜껑 닫기' }));
+    expect(screen.getByRole('timer', { name: '굽기 타이머' })).toBeInTheDocument();
+    now += 9_000;
+    await user.click(screen.getByRole('button', { name: '뚜껑 열기' }));
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 딱 좋음 팥 붕어빵 꺼내기');
   });
 
   it('fills every slot one step with one button', async () => {
