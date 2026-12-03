@@ -3,17 +3,20 @@ import type { Cue } from './game/cues.ts';
 export interface Settings {
   sound: boolean;
   vibrate: boolean;
+  /** Fold mode: folding the phone shuts the lid. Off = button mode, the fold is ignored. */
+  foldToBake: boolean;
 }
 
 export const SETTINGS_KEY = 'bungeoppang:settings';
-const DEFAULTS: Settings = { sound: true, vibrate: true };
+const DEFAULTS: Settings = { sound: true, vibrate: true, foldToBake: true };
 
 export function loadSettings(): Settings {
   try {
     const data: unknown = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? 'null');
     if (typeof data !== 'object' || data === null) return { ...DEFAULTS };
-    const { sound, vibrate } = data as Record<string, unknown>;
+    const { sound, vibrate, foldToBake } = data as Record<string, unknown>;
     return {
+      foldToBake: typeof foldToBake === 'boolean' ? foldToBake : DEFAULTS.foldToBake,
       sound: typeof sound === 'boolean' ? sound : DEFAULTS.sound,
       vibrate: typeof vibrate === 'boolean' ? vibrate : DEFAULTS.vibrate,
     };

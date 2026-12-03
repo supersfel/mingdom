@@ -123,6 +123,29 @@ describe('baking', () => {
     expect(slot(1)).toHaveAccessibleName('1번 칸: 딱 좋음 팥 붕어빵 꺼내기');
   });
 
+  it('button mode: folding never touches the lid, only the buttons do', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: '기록' }));
+    const mode = screen.getByRole('switch', { name: '폰을 접어서 굽기' });
+    expect(mode).toBeChecked();
+    await user.click(mode);
+    await user.keyboard('{Escape}');
+    for (let i = 0; i < 3; i++) await user.click(slot(1));
+    expect(screen.queryByText('폰을 접으면 뚜껑이 닫혀요')).toBeNull();
+    await fold(412);
+    expect(screen.queryByRole('timer')).toBeNull();
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 덮음 (팥)');
+    await user.click(screen.getByRole('button', { name: '뚜껑 닫기' }));
+    now += 9_000;
+    await fold(940);
+    await act(() => new Promise((r) => setTimeout(r, 500)));
+    // Unfolding does not open it either.
+    expect(screen.getByRole('timer', { name: '굽기 타이머' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '뚜껑 열기' }));
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 딱 좋음 팥 붕어빵 꺼내기');
+  });
+
   it('charges for batter and filling', async () => {
     const user = userEvent.setup();
     render(<App />);
