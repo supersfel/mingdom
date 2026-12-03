@@ -170,6 +170,15 @@ describe('baking', () => {
     ).toBeVisible();
   });
 
+  it('a foldable phone started folded shows the shut lid, not a plain phone', () => {
+    localStorage.setItem('bungeoppang:foldable', '1');
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });
+    render(<App />);
+    expect(screen.queryByRole('button', { name: /뚜껑/ })).toBeNull();
+    expect(screen.queryByRole('region', { name: '진열대' })).toBeNull();
+    expect(screen.getByRole('status')).toHaveTextContent('폰을 펴서 반죽을 부어요');
+  });
+
   it('fills every slot one step with one button', async () => {
     const user = userEvent.setup();
     render(<App />);

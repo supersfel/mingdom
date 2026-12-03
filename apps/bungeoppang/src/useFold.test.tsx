@@ -6,7 +6,10 @@ const setWidth = (w: number) => {
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: w });
 };
 
-afterEach(() => setWidth(1024));
+afterEach(() => {
+  setWidth(1024);
+  localStorage.clear();
+});
 
 describe('useFold', () => {
   it('closes when the window shrinks to the cover screen and opens when it grows back', async () => {
@@ -28,6 +31,14 @@ describe('useFold', () => {
     });
     await act(() => new Promise((r) => setTimeout(r, 600)));
     expect(result.current[0].closed).toBe(false);
+  });
+
+  it('remembers a foldable phone, so starting folded is already the shut lid', () => {
+    setWidth(884);
+    renderHook(() => useFold()).unmount();
+    setWidth(412);
+    const { result } = renderHook(() => useFold());
+    expect(result.current[0]).toMatchObject({ canDetect: true, wide: false, closed: true });
   });
 
   it('lets the lid button close and open', () => {

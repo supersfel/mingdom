@@ -26,9 +26,14 @@ export type FoldEvent =
   | { type: 'manual'; closed: boolean }
   | { type: 'arm'; armed: boolean };
 
-export function initialFold(width: number): FoldState {
+/**
+ * `knownFoldable`: this phone has shown the wide (unfolded) screen before, so a narrow start
+ * means it is folded shut right now, not a plain phone.
+ */
+export function initialFold(width: number, knownFoldable = false): FoldState {
   const wide = width >= WIDE_MIN_PX;
-  return { closed: false, canDetect: wide, wide, hidden: false, armed: false };
+  const canDetect = wide || knownFoldable;
+  return { closed: canDetect && !wide, canDetect, wide, hidden: false, armed: false };
 }
 
 function patch(s: FoldState, next: Partial<FoldState>): FoldState {
