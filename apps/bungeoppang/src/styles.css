@@ -2,11 +2,15 @@
   --bg: #fff6e9;
   --card: #ffffff;
   --text: #3a2a20;
-  --sub: #8a7464;
+  --sub: #6b5545;
   --faint: #c7b5a4;
   --line: #f1e4d3;
   --accent: #e98a2f;
   --accent-soft: #ffe8cc;
+  /* Text colors. --accent and --faint are fills, never text: see CLAUDE.md 8-1. */
+  --accent-text: #9a4a0a;
+  /* Text on an --accent fill (buttons, badges), dark in both themes. */
+  --on-accent: #2b1d16;
   --iron: #3b3735;
   --iron-light: #57514d;
   --red-bean: #8c3b2a;
@@ -24,6 +28,7 @@
     --faint: #6f5f52;
     --line: #3a2f28;
     --accent-soft: #4a3220;
+    --accent-text: #f0a050;
     --shadow: none;
   }
 }
@@ -362,7 +367,7 @@ button.cell:focus-visible {
   border-radius: 99px;
   font-size: 10px;
   font-weight: 900;
-  color: #fff;
+  color: var(--on-accent);
   background: #e8862e;
 }
 .patience {
@@ -516,7 +521,7 @@ button.cell:focus-visible {
   display: grid;
   place-items: center;
   font-size: 13px;
-  color: #7a4a10;
+  color: #5a3408;
   background: radial-gradient(circle at 35% 30%, #ffe29a, #f2b33d);
 }
 .menu {
@@ -567,18 +572,24 @@ button.cell:focus-visible {
   height: 96px;
 }
 .rack__title {
+  width: fit-content;
+  padding: 2px 10px;
+  border-radius: 99px;
   font-size: 13px;
   color: #e8d9ca;
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+  /* A solid backing so the label never sits on the shelf lines. */
+  background: rgb(24 19 16 / 0.92);
 }
 .rack__title span {
   color: #ffcf6b;
-  text-shadow: none;
 }
 .rack__empty {
   align-self: center;
+  padding: 2px 10px;
+  border-radius: 99px;
   font-size: 13px;
-  color: #a99a8c;
+  color: #cbbcae;
+  background: rgb(24 19 16 / 0.92);
 }
 .rack__list {
   display: flex;
@@ -644,7 +655,7 @@ button.cell:focus-visible {
   font-weight: 900;
   color: #fff6e9;
   border-radius: 16px;
-  background: linear-gradient(90deg, #7a4726, #b47744 50%, #7a4726);
+  background: linear-gradient(90deg, #7a4726, #946035 50%, #7a4726);
   box-shadow:
     inset 0 0 0 2px rgb(0 0 0 / 0.25),
     0 4px 10px rgb(0 0 0 / 0.55);
@@ -679,7 +690,7 @@ button.cell:focus-visible {
   width: 150px;
   height: 44px;
   translate: -50% 0;
-  background: linear-gradient(#b47744, #7a4726);
+  background: linear-gradient(#946035, #7a4726);
 }
 .stall--narrow:not(.is-closed) > .rack {
   margin-bottom: 52px;
@@ -943,7 +954,7 @@ button.cell:focus-visible {
 .eyebrow {
   font-size: 14px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 4px;
 }
 .header h1 {
@@ -981,7 +992,6 @@ button.cell:focus-visible {
   display: grid;
   place-items: center;
   font-weight: 800;
-  color: #fff;
 }
 .upgrade__body {
   flex: 1;
@@ -1005,7 +1015,7 @@ button.cell:focus-visible {
   border-radius: 99px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--accent-soft);
 }
 .upgrade__buy {
@@ -1022,7 +1032,7 @@ button.cell:focus-visible {
   font: inherit;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: #fff;
+  color: var(--on-accent);
   background: var(--accent);
   cursor: pointer;
   transition: transform 0.12s;
@@ -1079,7 +1089,7 @@ button.cell:focus-visible {
 }
 .stat--main strong {
   font-size: 36px;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .stat--rate {
   grid-template-columns: auto 1fr;
