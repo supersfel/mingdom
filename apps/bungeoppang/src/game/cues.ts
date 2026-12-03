@@ -15,7 +15,9 @@ export type Cue =
   /** A spoon of filling drops in. */
   | 'plop'
   /** A baked bread lifted out of its cavity. */
-  | 'pop';
+  | 'pop'
+  /** Today's goal reached. */
+  | 'goal';
 
 /** What just happened between two game states, as feedback cues. */
 export function cuesFor(prev: GameState, next: GameState): Cue[] {
@@ -38,6 +40,7 @@ export function cuesFor(prev: GameState, next: GameState): Cue[] {
   );
   if (lifted && prev.mold.closedAt === null) cues.push('pop');
   if (next.stats.sold > prev.stats.sold) cues.push('sale');
+  if (!prev.stats.goalHit && next.stats.goalHit) cues.push('goal');
   if (next.customers.some((c) => !prev.customers.some((p) => p.id === c.id))) cues.push('customer');
   return cues;
 }
