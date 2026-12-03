@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import { BATTER_COST, FILLING_COST } from './game/economy.ts';
+import { BATTER_COST, canAfford, DEBT_LIMIT, FILLING_COST } from './game/economy.ts';
 import { FILLING_NAME } from './game/labels.ts';
 import { addFilling, ashIn, freshIn, pourInto } from './game/state.ts';
 import type { Filling, GameState } from './game/types.ts';
@@ -85,8 +85,9 @@ export function usePourDrag({
       if (over === null) return;
       const g = gameRef.current;
       if (!canPour(g, over)) return;
-      if (g.mold.slots[over]?.stage === 'empty' && g.money < BATTER_COST) {
-        if (warned.current !== over) warn(`반죽값 ${BATTER_COST}원이 모자라요`);
+      if (g.mold.slots[over]?.stage === 'empty' && !canAfford(g, BATTER_COST)) {
+        if (warned.current !== over)
+          warn(`빚 한도 ${DEBT_LIMIT.toLocaleString('ko-KR')}원이 차서 반죽을 못 사요`);
         warned.current = over;
         return;
       }
@@ -108,8 +109,10 @@ export function usePourDrag({
     if (!slot || !canPour(g, i)) return;
     if (slot.stage === 'empty') return warn('먼저 주전자로 반죽을 부어요');
     if (slot.stage !== 'batter') return warn('소는 반죽 위에 한 번만 넣어요');
-    if (g.money < FILLING_COST[filling])
-      return warn(`${FILLING_NAME[filling]} 값 ${FILLING_COST[filling]}원이 모자라요`);
+    if (!canAfford(g, FILLING_COST[filling]))
+      return warn(
+        `${FILLING_NAME[filling]} · 빚 한도 ${DEBT_LIMIT.toLocaleString('ko-KR')}원이 차서 못 사요`,
+      );
     update((s) => addFilling(s, i, filling));
   };
 

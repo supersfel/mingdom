@@ -1,3 +1,4 @@
+import { DEBT_LIMIT } from './economy.ts';
 import { FILLINGS as FILLING_LIST } from './labels.ts';
 import { LEVEL_MAX } from './pour.ts';
 import { dailyGoal, newGame, upgradeSave } from './state.ts';
@@ -59,7 +60,8 @@ export function load(text: string | null): GameState {
   const fresh = newGame();
   const ok =
     isNum(data.money) &&
-    data.money >= 0 &&
+    // Debt is allowed (DEBT_LIMIT, plus interest a little past it); anything wilder is a broken save.
+    data.money >= -10 * DEBT_LIMIT &&
     isNum(data.nextId) &&
     listOf(data.unlocked, isFilling, FILLINGS.size) &&
     isObj(data.levels) &&
@@ -81,7 +83,12 @@ export function load(text: string | null): GameState {
     ...fresh,
     ...data,
     levels: { ...fresh.levels, ...data.levels },
-    mold: { ...fresh.mold, ...data.mold },
+    mold: {
+      ...fresh.mold,
+      ...data.mold,
+      interest:
+        isNum(data.mold.interest) && data.mold.interest >= 0 ? data.mold.interest : undefined,
+    },
     stats: {
       ...fresh.stats,
       ...data.stats,

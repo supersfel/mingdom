@@ -2,6 +2,8 @@ import { judge } from './bake.ts';
 import { POUR_FULL_MS, SPILL_FROM, levelAfter, slotLevel, slotZone, topLevel } from './pour.ts';
 import {
   BATTER_COST,
+  canAfford,
+  interestOn,
   FILLING_COST,
   fits,
   isFlawed,
@@ -241,7 +243,7 @@ export function takeOut(g: GameState, i: number): GameState {
 
 /** Pays for ingredients; unchanged when the step did not happen or there is not enough money. */
 function charge(before: GameState, after: GameState, cost: number): GameState {
-  if (after === before || before.money < cost) return before;
+  if (after === before || !canAfford(before, cost)) return before;
   return { ...after, money: after.money - cost };
 }
 
@@ -258,7 +260,7 @@ export function pourInto(g: GameState, i: number, ms: number): GameState {
   };
   if (peak(g) > SPILL_FROM || peak(poured) <= SPILL_FROM) return poured;
   // Batter runs over the edge: that extra batter costs a little; without the money it stops at the brim.
-  if (poured.money >= SPILL_COST) return { ...poured, money: poured.money - SPILL_COST };
+  if (canAfford(poured, SPILL_COST)) return { ...poured, money: poured.money - SPILL_COST };
   const slots = poured.mold.slots.slice();
   const s = slots[i];
   if (s && s.stage !== 'empty') {
@@ -317,7 +319,7 @@ export const RESCUE_MONEY = 1_000;
 /** Out of money with nothing in the mold and nothing sellable: the game would be stuck. */
 export function needsRescue(g: GameState): boolean {
   return (
-    g.money < BATTER_COST + FILLING_COST.redBean &&
+    !canAfford(g, BATTER_COST + FILLING_COST.redBean) &&
     g.mold.closedAt === null &&
     g.mold.slots.every((s) => s.stage === 'empty') &&
     !g.tray.some((b) => !isFlawed(b))
@@ -326,7 +328,7 @@ export function needsRescue(g: GameState): boolean {
 
 /** A neighbour lends enough to start again, only when stuck. */
 export const rescue = (g: GameState): GameState =>
-  needsRescue(g) ? { ...g, money: Math.max(g.money, RESCUE_MONEY) } : g;
+  needsRescue(g) ? { ...g, money: g.money + RESCUE_MONEY } : g;
 
 /** Customers do not wait while the mold is shut: push their arrival forward by `ms`. */
 export function pauseCustomers(g: GameState, ms: number): GameState {
@@ -340,7 +342,14 @@ export const top = (g: GameState, i: number) =>
 
 export function closeLid(g: GameState, now: number): GameState {
   if (g.mold.closedAt !== null || g.mold.slots.every((s) => s.stage === 'empty')) return g;
-  return { ...g, mold: { ...g.mold, closedAt: now, fresh: [] }, lastBake: null };
+  // In debt: this bake's interest is paid as the lid closes.
+  const interest = interestOn(g.money);
+  return {
+    ...g,
+    money: g.money - interest,
+    mold: { ...g.mold, closedAt: now, fresh: [], interest },
+    lastBake: null,
+  };
 }
 
 export function openLid(g: GameState, now: number): GameState {
@@ -387,7 +396,12 @@ export function openLid(g: GameState, now: number): GameState {
   return {
     ...g,
     money: g.money + bonus,
-    mold: { slots: emptySlots(g.mold.slots.length), closedAt: null, fresh },
+    mold: {
+      slots: emptySlots(g.mold.slots.length),
+      closedAt: null,
+      fresh,
+      interest: g.mold.interest,
+    },
     tray: tray.length > TRAY_MAX ? tray.slice(-TRAY_MAX) : tray,
     nextId,
     lastBake: summary,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BATTER_COST, SPILL_COST, priceOf } from './economy.ts';
+import { BATTER_COST, DEBT_LIMIT, SPILL_COST, priceOf } from './economy.ts';
 import { POUR_FULL_MS, SPILL_FROM, slotLevel } from './pour.ts';
 import { load, save } from './save.ts';
 import {
@@ -44,9 +44,9 @@ describe('spilling costs a little more batter', () => {
   });
 
   it('without money for the extra batter, it stops at the brim', () => {
-    const g = { ...newGame(), money: BATTER_COST };
+    const g = { ...newGame(), money: -DEBT_LIMIT + BATTER_COST };
     const poured = pourInto(g, 0, ms(1.5));
-    expect(poured.money).toBe(0);
+    expect(poured.money).toBe(-DEBT_LIMIT);
     expect(slotLevel(poured.mold.slots[0])).toBeLessThanOrEqual(SPILL_FROM);
   });
 });

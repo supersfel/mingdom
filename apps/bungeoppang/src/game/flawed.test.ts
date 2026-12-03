@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isFlawed, payFor } from './economy.ts';
+import { DEBT_LIMIT, isFlawed, payFor } from './economy.ts';
 import { POUR_FULL_MS } from './pour.ts';
 import {
   addFilling,
@@ -74,7 +74,7 @@ describe('flawed breads (mistakes)', () => {
   });
 
   it('do not count as something left to sell', () => {
-    const broke = { ...newGame(), money: 0, tray: [bread(1, { doneness: 'raw' })] };
+    const broke = { ...newGame(), money: -DEBT_LIMIT, tray: [bread(1, { doneness: 'raw' })] };
     expect(needsRescue(broke)).toBe(true);
   });
 });

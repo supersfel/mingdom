@@ -7,7 +7,15 @@ import { CustomerLine } from './Customers.tsx';
 import { LidButton } from './LidButton.tsx';
 import { FullscreenButton } from './FullscreenButton.tsx';
 import { GoalBar, MoneyBadge } from './Money.tsx';
-import { BATTER_COST, FILLING_COST, fits, isFlawed, payFor, PREF_TIP } from './game/economy.ts';
+import {
+  BATTER_COST,
+  canAfford,
+  FILLING_COST,
+  fits,
+  isFlawed,
+  payFor,
+  PREF_TIP,
+} from './game/economy.ts';
 import { useTrashDrag } from './useTrashDrag.ts';
 import { rackSummary } from './game/rack.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
@@ -277,16 +285,20 @@ export function Shop({
   const ash = slots.map((_, i) => ashIn(game, i));
   const anyAsh = ash.some(Boolean);
   const anyFresh = fresh.some(Boolean) || anyAsh;
-  const short = (cost: number) => game.money < cost;
+  const short = (cost: number) => !canAfford(game, cost);
+  // Interest paid when this bake started (in debt), told while baking and with the result.
+  const interestNote = game.mold.interest
+    ? ` · 빚 이자 ${game.mold.interest.toLocaleString('ko-KR')}원`
+    : '';
 
   let message: string;
   if (closed) {
-    message = `굽는 중 · ${bakingHint(now - (game.mold.closedAt ?? now), perfectBonusMs(game), bakeUnitMs(game))}`;
+    message = `굽는 중 · ${bakingHint(now - (game.mold.closedAt ?? now), perfectBonusMs(game), bakeUnitMs(game))}${interestNote}`;
   } else if (game.lastBake && anyFresh) {
     const take = fresh.some(Boolean) ? '눌러서 꺼내요' : '눌러서 재를 치워요';
-    message = `${bakeMessage(game.lastBake, game.stats.streak)} · ${take}`;
+    message = `${bakeMessage(game.lastBake, game.stats.streak)}${interestNote} · ${take}`;
   } else if (!hasAny && short(BATTER_COST + FILLING_COST.redBean)) {
-    message = '재료 살 돈이 모자라요 · 진열대 붕어빵을 팔아요';
+    message = '빚이 한도에 찼어요 · 진열대 붕어빵을 팔아요';
   } else if (game.lastBake && !hasAny) {
     message = bakeMessage(game.lastBake, game.stats.streak);
   } else if (!hasAny) {
