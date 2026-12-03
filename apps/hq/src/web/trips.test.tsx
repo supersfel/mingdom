@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LazyMotion, domAnimation } from 'motion/react';
@@ -195,6 +195,71 @@ describe('trips tab', () => {
       await user.click(screen.getByRole('button', { name: '게로' }));
       expect(screen.queryByRole('article', { name: /나고야성/ })).not.toBeInTheDocument();
       expect(card(/게로발 온천 박물관/)).toBeInTheDocument();
+    });
+  });
+  describe('course builder', () => {
+    beforeEach(() => localStorage.clear());
+    const openCourse = async (user: ReturnType<typeof userEvent.setup>) => {
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+    };
+    const add = (user: ReturnType<typeof userEvent.setup>, name: string) =>
+      user.click(screen.getByRole('button', { name: `${name} 코스에 담기` }));
+    const goCourse = (user: ReturnType<typeof userEvent.setup>) =>
+      user.click(screen.getByRole('tab', { name: '코스' }));
+
+    it('adds candidates to the selected day and shows them in order', async () => {
+      const user = userEvent.setup();
+      await openCourse(user);
+      await add(user, '나고야성');
+      await add(user, '오스 상점가');
+      expect(screen.getByRole('button', { name: '나고야성 코스에서 빼기' })).toBeInTheDocument();
+      await goCourse(user);
+      const items = within(screen.getByRole('list', { name: '코스' })).getAllByRole('listitem');
+      expect(items[0]).toHaveTextContent('나고야성');
+      expect(items[1]).toHaveTextContent('오스 상점가');
+    });
+
+    it('reorders and removes', async () => {
+      const user = userEvent.setup();
+      await openCourse(user);
+      await add(user, '나고야성');
+      await add(user, '오스 상점가');
+      await goCourse(user);
+      await user.click(screen.getByRole('button', { name: '오스 상점가 위로' }));
+      const names = () =>
+        within(screen.getByRole('list', { name: '코스' }))
+          .getAllByRole('listitem')
+          .map((li) => li.textContent);
+      expect(names()[0]).toContain('오스 상점가');
+      await user.click(screen.getByRole('button', { name: '오스 상점가 빼기' }));
+      expect(names()).toHaveLength(1);
+    });
+
+    it('warns when a chosen place is closed that day', async () => {
+      const user = userEvent.setup();
+      await openCourse(user);
+      await add(user, '리니어·철도관'); // closed Tue 1/12
+      await goCourse(user);
+      expect(screen.getByRole('alert')).toHaveTextContent('리니어·철도관');
+      expect(screen.getByRole('alert')).toHaveTextContent('휴무');
+    });
+
+    it('keeps the course on the phone across visits', async () => {
+      const user = userEvent.setup();
+      await openCourse(user);
+      await add(user, '나고야성');
+      cleanup();
+      await openCourse(user);
+      expect(screen.getByRole('button', { name: '나고야성 코스에서 빼기' })).toBeInTheDocument();
+    });
+
+    it('says so when the day has no course yet', async () => {
+      const user = userEvent.setup();
+      await openCourse(user);
+      await goCourse(user);
+      expect(screen.getByText(/아직 담은 곳이 없어요/)).toBeInTheDocument();
     });
   });
 });
