@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import { FOLDABLE_KEY } from './useDevice.ts';
 import {
   foldReducer,
   initialFold,
@@ -17,9 +18,6 @@ interface PostureLike extends EventTarget {
  * screen waking up before its size is known); opening is what ends the bake, so it waits.
  */
 export const OPEN_SETTLE_MS = 400;
-
-/** Set once this phone has shown the unfolded screen, so a later folded start is recognised. */
-export const FOLDABLE_KEY = 'bungeoppang:foldable';
 
 function knownFoldable(): boolean {
   try {
@@ -66,15 +64,6 @@ export function useFold(): [FoldState, (event: FoldEvent) => void] {
       posture?.removeEventListener('change', onPosture);
     };
   }, []);
-
-  useEffect(() => {
-    if (!state.wide) return;
-    try {
-      localStorage.setItem(FOLDABLE_KEY, '1');
-    } catch {
-      // storage blocked: a folded start looks like a plain phone
-    }
-  }, [state.wide]);
 
   // Closing shows at once; opening only after the open screen has held still for a moment.
   useEffect(() => {

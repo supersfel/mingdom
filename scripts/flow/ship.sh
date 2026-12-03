@@ -34,7 +34,10 @@ bash scripts/check-local.sh
 
 echo "== 2/6 PR"
 git push -q -u origin HEAD
-if ! url=$(gh pr view --json url --jq .url 2>/dev/null); then
+# Reuse only an OPEN pull request: a branch name used before (merged long ago) must not
+# make this ship "merge" that old PR and drop the new commits (2026-12-03, #126 vs #106).
+url=$(gh pr view --json url,state --jq 'select(.state == "OPEN") | .url' 2>/dev/null || true)
+if [ -z "$url" ]; then
   url=$(gh pr create --base main --title "$title" --body-file "$body" | tail -1)
 fi
 echo "$url"

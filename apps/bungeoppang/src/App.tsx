@@ -24,6 +24,8 @@ import {
   rescue,
   spawnCustomer,
 } from './game/state.ts';
+import { ModeChoice } from './ModeChoice.tsx';
+import { useDevice } from './useDevice.ts';
 import { useFold } from './useFold.ts';
 import { useGame } from './useGame.ts';
 
@@ -36,7 +38,13 @@ export function App() {
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
-  // Fold mode only works where folding can be seen (the screen has been wide).
+  // Can this phone fold? Read from its model or the unfolded screen, else asked once.
+  const device = useDevice(fold.wide);
+  const isFoldable = device.kind === 'foldable';
+  useEffect(() => {
+    if (isFoldable) foldDispatch({ type: 'foldable' });
+  }, [isFoldable, foldDispatch]);
+  // Fold mode only works where folding can be seen.
   const foldMode = settings.foldToBake && fold.canDetect;
 
   const setLid = useCallback(
@@ -159,6 +167,21 @@ export function App() {
     saveSettings(next);
   }, []);
 
+  const setFoldMode = useCallback(
+    (on: boolean) => {
+      if (on) device.set('foldable');
+      changeSettings({ ...settingsRef.current, foldToBake: on });
+    },
+    [device, changeSettings],
+  );
+  const chooseMode = useCallback(
+    (fold: boolean) => {
+      device.set(fold ? 'foldable' : 'plain');
+      changeSettings({ ...settingsRef.current, foldToBake: fold });
+    },
+    [device, changeSettings],
+  );
+
   const onLid = useCallback(
     (closed: boolean) => {
       setLid(closed);
@@ -181,6 +204,7 @@ export function App() {
         onLid={onLid}
         onMenu={setSheet}
       />
+      {device.kind === 'unknown' && <ModeChoice onChoose={chooseMode} />}
       {sheet === 'store' && (
         <Sheet label="상점" onClose={closeSheet}>
           <StoreScreen game={game} update={update} />
@@ -192,7 +216,9 @@ export function App() {
             game={game}
             settings={settings}
             onSettings={changeSettings}
-            foldable={fold.canDetect}
+            foldable={isFoldable || !device.surelyPlain}
+            foldOn={foldMode}
+            onFoldMode={setFoldMode}
             canVibrate={typeof navigator.vibrate === 'function'}
           />
         </Sheet>
