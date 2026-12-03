@@ -34,7 +34,8 @@ const isBread = (v: unknown) =>
   DONENESS.has(v.doneness) &&
   isFlag(v.wings) &&
   isFlag(v.thin) &&
-  isFlag(v.open);
+  isFlag(v.open) &&
+  isFlag(v.hollow);
 const isOrder = (v: unknown) =>
   isObj(v) &&
   isNum(v.id) &&

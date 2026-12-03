@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { judge, PERFECT_FROM_MS, PERFECT_TO_MS, BURNT_AT_MS } from './bake.ts';
-import { BATTER_COST, FILLING_COST, priceOf, payFor, START_MONEY } from './economy.ts';
+import { BATTER_COST, FILLING_COST, isFlawed, priceOf, payFor, START_MONEY } from './economy.ts';
 import {
   addFilling,
   buy,
@@ -123,11 +123,23 @@ describe('the mold', () => {
     expect(g.stats.perfect).toBe(2);
   });
 
-  it('throws away slots that were never topped', () => {
+  it('puts batter baked without filling on the rack as a mistake, never throws it away', () => {
     let g = pour(prepare(newGame(), 0), 1);
     g = openLid(closeLid(g, 0), 8 * S);
-    expect(g.tray).toHaveLength(1);
+    expect(g.tray).toHaveLength(2);
+    expect(g.tray[1]).toMatchObject({ hollow: true, doneness: 'perfect' });
+    expect(isFlawed(g.tray[1]!)).toBe(true);
     expect(g.lastBake?.wasted).toBe(1);
+    // It looks like any bread from outside: whoever gets it bites into nothing and gets angry.
+    const order = {
+      id: 1,
+      filling: 'custard' as const,
+      count: 1,
+      arrivedAt: 0,
+      patienceMs: 1,
+      face: 0,
+    };
+    expect(payFor(order, [g.tray[1]!]).angry).toBe(true);
   });
 
   it('keeps at most TRAY_MAX breads, dropping the oldest', () => {

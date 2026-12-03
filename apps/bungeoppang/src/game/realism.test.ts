@@ -85,21 +85,24 @@ describe('running out of money', () => {
   });
 });
 
-describe('burnt breads turn to ash', () => {
+describe('burnt breads', () => {
   const burnt = () => openLid(closeLid(topped(topped(newGame(), 0), 1), 0), 60 * S);
+  /** A save from before #156, when burnt breads stayed in the cavity as ash. */
+  const oldAsh = (): GameState => {
+    const g = newGame();
+    return { ...g, mold: { ...g.mold, fresh: ['ash', null] } };
+  };
 
-  it('stay in the cavity as ash instead of going to the rack', () => {
+  it('come out to the rack like any other mistake, to be thrown away by hand', () => {
     const g = burnt();
-    expect(g.tray).toHaveLength(0);
-    expect(ashIn(g, 0)).toBe(true);
-    expect(ashIn(g, 1)).toBe(true);
-    expect(ashIn(g, 2)).toBe(false);
-    expect(freshIn(g, 0)).toBeNull();
+    expect(g.tray.map((b) => b.doneness)).toEqual(['burnt', 'burnt']);
+    expect(ashIn(g, 0)).toBe(false);
+    expect(freshIn(g, 0)?.doneness).toBe('burnt');
     expect(g.lastBake?.burnt).toBe(2);
   });
 
-  it('must be swept out before pouring again', () => {
-    let g = burnt();
+  it('ash from an old save must be swept out before pouring again', () => {
+    let g = oldAsh();
     expect(pour(g, 0)).toBe(g);
     g = takeOut(g, 0);
     expect(ashIn(g, 0)).toBe(false);
@@ -107,7 +110,7 @@ describe('burnt breads turn to ash', () => {
   });
 
   it('survive a save', () => {
-    expect(ashIn(load(save(burnt())), 0)).toBe(true);
+    expect(ashIn(load(save(oldAsh())), 0)).toBe(true);
   });
 });
 

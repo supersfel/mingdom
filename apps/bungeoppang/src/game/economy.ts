@@ -27,11 +27,13 @@ export function priceOf(bread: Bread): number {
 export const PREF_TIP = 100;
 
 /** A mistake: not baked just right, or no batter on top. Throw it away; never sell it. */
-export const isFlawed = (b: Bread) => b.doneness !== 'perfect' || b.open === true;
+export const isFlawed = (b: Bread) =>
+  b.doneness !== 'perfect' || b.open === true || b.hollow === true;
 
 /** Right filling and the edge they asked for, good or not. */
 function matches(order: Order, b: Bread): boolean {
-  if (b.filling !== order.filling) return false;
+  // A hollow bread looks like any filling from outside.
+  if (!b.hollow && b.filling !== order.filling) return false;
   if (order.edge === 'with') return b.wings === true;
   if (order.edge === 'without') return !b.wings;
   return true;

@@ -156,12 +156,12 @@ describe('baking', () => {
     await resize(940);
     // The lid opens once the unfolded screen has settled.
     await act(() => new Promise((r) => setTimeout(r, 500)));
-    // Burnt to cinders: black ash stays in the cavity until swept out, never on the rack.
-    expect(slot(1)).toHaveAccessibleName('1번 칸: 타서 재가 됐어요 · 치우기');
-    const tray = screen.getByRole('region', { name: '진열대' });
-    expect(within(tray).queryByRole('img')).toBeNull();
+    // Burnt black, but it still comes out to the rack: only the baker throws it away (#156).
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 새까맣게 탄 팥 붕어빵 꺼내기');
     await user.click(slot(1));
     expect(slot(1)).toHaveAccessibleName('1번 칸: 비어 있음');
+    const tray = screen.getByRole('region', { name: '진열대' });
+    expect(within(tray).getByRole('button', { name: '새까맣게 탄 팥 붕어빵' })).toBeInTheDocument();
   });
 
   it('fold mode: no lid buttons at all; the cover screen shows the timer', async () => {
