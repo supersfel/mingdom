@@ -81,9 +81,15 @@ export function load(text: string | null): GameState {
     listOf(data.customers, isOrder, MAX_CUSTOMERS) &&
     isObj(data.stats);
   if (!ok || !isObj(data.stats) || !isObj(data.mold) || !isObj(data.levels)) return fresh;
+  // Old saves may hold an order for a filling that is not open (the removed "wish" customers).
+  const open = Array.isArray(data.unlocked) ? (data.unlocked as unknown[]) : [];
+  const customers = (data.customers as { filling: string }[]).filter((c) =>
+    open.includes(c.filling),
+  );
   return upgradeSave({
     ...fresh,
     ...data,
+    customers,
     levels: { ...fresh.levels, ...data.levels },
     mold: {
       ...fresh.mold,

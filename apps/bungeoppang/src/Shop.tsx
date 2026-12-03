@@ -419,10 +419,8 @@ export function Shop({
       <CustomerLine
         customers={game.customers}
         now={now}
-        unlocked={game.unlocked}
         onServe={openBag}
         activeId={bag?.orderId}
-        onWish={() => onMenu('store')}
       />
       <Cavities count={slots.length}>
         {slots.map((stored, i) => {
