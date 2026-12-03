@@ -2082,3 +2082,72 @@ button.cell:focus-visible {
     0 0 0 3px #ffcf6b,
     0 4px 14px rgb(0 0 0 / 0.55);
 }
+
+/* Achievements (#183) */
+.achievements {
+  margin-top: 20px;
+  padding: 8px 18px 14px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.achievements h2 {
+  display: flex;
+  justify-content: space-between;
+  margin: 12px 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--sub);
+}
+.achievements ul {
+  display: grid;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 600px) {
+  .achievements ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.achievements li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+}
+.achievements__mark {
+  font-size: 22px;
+  line-height: 1;
+  color: var(--sub);
+}
+.achievements li.is-done .achievements__mark {
+  color: var(--accent-text);
+}
+.achievements__text {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+}
+.achievements__text strong {
+  font-size: 15px;
+  color: var(--text);
+}
+.achievements__text small {
+  font-size: 13px;
+  color: var(--sub);
+}
+.achievements__bar {
+  height: 6px;
+  margin-top: 4px;
+  border-radius: 99px;
+  background: var(--line);
+  overflow: hidden;
+}
+.achievements__bar span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+}

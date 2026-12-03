@@ -149,3 +149,18 @@ describe('home screen app', () => {
     expect(html).toContain('name="apple-mobile-web-app-title" content="붕어빵"');
   });
 });
+
+describe('Achievements', () => {
+  it('lists them on the records sheet with how far along each one is', async () => {
+    seed({ stats: { ...newGame().stats, sold: 250, bestDay: 5_000 } });
+    await openTab('기록');
+    const list = screen.getByRole('region', { name: '업적' });
+    expect(within(list).getByText('3 / 14')).toBeInTheDocument();
+    expect(
+      within(list).getByRole('listitem', { name: '단골이 생겼어요: 붕어빵 100개 팔기, 달성' }),
+    ).toBeInTheDocument();
+    expect(
+      within(list).getByRole('listitem', { name: '줄 서는 가게: 붕어빵 500개 팔기, 250 / 500' }),
+    ).toBeInTheDocument();
+  });
+});
