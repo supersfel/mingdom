@@ -1,4 +1,5 @@
 import type { Place } from './places.ts';
+import { PLACE_PHOTOS } from './places-photos.ts';
 
 const CHECKED = '2026-12-03';
 const wiki = (title: string) => `https://ja.wikipedia.org/wiki/${encodeURIComponent(title)}`;
@@ -13,7 +14,7 @@ const TBD = '시간·요금 아직 확인 못 함 — 출처 사이트에서 확
  * Facts come from the cited pages on `checked`; coordinates only from Wikipedia articles.
  * Where sources disagree or 2027 info is not out yet, `note` / `checkDates` say so.
  */
-export const PLACES: Place[] = [
+const BASE: Place[] = [
   // ── 나고야 · 낮 ──
   {
     id: 'nagoya-castle',
@@ -589,3 +590,8 @@ export const PLACES: Place[] = [
     checked: CHECKED,
   },
 ];
+
+export const PLACES: Place[] = BASE.map((p) => {
+  const photo = PLACE_PHOTOS[p.id];
+  return photo ? { ...p, photo } : p;
+});

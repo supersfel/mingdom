@@ -148,6 +148,10 @@ describe('GET /api/overview', () => {
     expect(csp).toContain("frame-ancestors 'none'");
     // Only our own apps may be shown inside (the "내 앱" viewer).
     expect(csp).toContain('frame-src https://*.supersfel.workers.dev');
+    // Place photos come only from Wikimedia.
+    const img = csp.split(';').find((d) => d.trim().startsWith('img-src')) ?? '';
+    expect(img).toContain('https://thumb.wikimedia.org');
+    expect(img).not.toContain('*');
   });
 
   it('lets only our own apps and Google Maps (the trip map) load inside a frame', async () => {

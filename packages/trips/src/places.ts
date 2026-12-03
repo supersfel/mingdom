@@ -37,6 +37,16 @@ export interface Place {
   map: string;
   /** Only filled from a cited source, never guessed. */
   coord?: { lat: number; lng: number; source: string };
+  /** Free-licensed photo (Wikimedia Commons) with the credit its license requires. */
+  photo?: {
+    src: string;
+    w: number;
+    h: number;
+    credit: string;
+    license: string;
+    licenseUrl: string;
+    page: string;
+  };
   sources: Source[];
   /** YYYY-MM-DD the facts were last checked. */
   checked: string;

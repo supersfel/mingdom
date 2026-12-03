@@ -2266,3 +2266,25 @@ h2 {
   background: var(--primary-soft);
   color: var(--primary-text);
 }
+
+.place__photo {
+  margin: 0;
+}
+.place__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: var(--line);
+}
+.place__photo figcaption {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.place__photo figcaption a {
+  color: inherit;
+  text-decoration: underline;
+}

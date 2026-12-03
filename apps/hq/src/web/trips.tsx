@@ -594,6 +594,32 @@ function PlaceCard({
           {review.body ? ` · ${review.body}` : ''}
         </p>
       )}
+      {place.photo && (
+        <figure className="place__photo">
+          <img
+            src={place.photo.src}
+            width={place.photo.w}
+            height={place.photo.h}
+            alt={`${place.name} 사진`}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+          />
+          <figcaption>
+            <a href={place.photo.page} target="_blank" rel="noreferrer">
+              사진: {place.photo.credit}
+            </a>
+            {' · '}
+            {place.photo.licenseUrl ? (
+              <a href={place.photo.licenseUrl} target="_blank" rel="noreferrer">
+                {place.photo.license}
+              </a>
+            ) : (
+              place.photo.license
+            )}
+          </figcaption>
+        </figure>
+      )}
       <p className="place__blurb">{place.blurb}</p>
       {status.kind !== 'open' && <p className="place__why">{status.why}</p>}
       <dl className="place__facts">
