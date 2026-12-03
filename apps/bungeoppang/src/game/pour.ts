@@ -5,9 +5,9 @@ import type { Slot } from './types.ts';
  * Level 1 is a cavity filled to the brim; past SPILL_FROM it runs over the edge into crispy
  * "wings" (날개), like at a real street stall. Each layer (under and over the filling) counts.
  */
-export const POUR_FULL_MS = 1_200;
-export const GOOD_FROM = 0.75;
-export const SPILL_FROM = 1.15;
+export const POUR_FULL_MS = 700;
+export const GOOD_FROM = 0.7;
+export const SPILL_FROM = 1.25;
 export const LEVEL_MAX = 1.6;
 
 export type LevelZone = 'thin' | 'good' | 'wings';
