@@ -74,7 +74,7 @@ jobs:
         run: |
           for app in $(echo "$APPS" | node -e "process.stdin.on('data', d => console.log(JSON.parse(d).join(' ')))"); do
             echo "::group::deploy $app"
-            pnpm --filter "$app" run deploy
+            pnpm --filter "./apps/$app" run deploy
             echo "::endgroup::"
             echo "- $app deployed" >> "$GITHUB_STEP_SUMMARY"
           done
