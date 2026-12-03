@@ -118,8 +118,8 @@ pnpm check       # format:check + typecheck + test + build. PR 올리기 전, �
 pnpm --filter @mingdom/<name> test   # 특정 패키지만
 ```
 
-- Windows 애플리케이션 제어가 `turbo.exe`를 막으면(`spawn UNKNOWN`) 보안 설정은 건드리지 말고 같은 검사를 직접 돌린다:
-  `pnpm format:check` 후 `pnpm -r --workspace-concurrency=1 run typecheck`, `test`, `build`. PR 본문에 그렇게 검사했다고 적는다.
+- Windows 애플리케이션 제어가 `turbo.exe`를 막으면(`spawn UNKNOWN`) 보안 설정은 건드리지 말고 **`bash scripts/check-local.sh`**로 같은 검사를 돌린다 (format:check → typecheck → test → build, 하나라도 실패하면 멈춤). PR 본문에 그렇게 검사했다고 적는다.
+- 검사·커밋·PR·머지를 한 명령으로 이어 붙일 때는 **검사가 실패하면 뒤가 절대 실행되지 않게** 한다 (`bash scripts/check-local.sh && git commit ...`). 2026-12-03에 typecheck 실패를 못 보고 머지한 적이 있다(#95 → #96).
 
 ## 7. 비밀값
 

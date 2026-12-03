@@ -11,7 +11,7 @@ afterEach(() => {
 describe('useOverview', () => {
   it('checks GitHub again every 20 seconds while on screen, so new work shows up fast', async () => {
     vi.useFakeTimers();
-    const fetchMock = vi.fn(async () => new Response('{}', { status: 200 }));
+    const fetchMock = vi.fn(async (_url: string) => new Response('{}', { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
     renderHook(() => useOverview());
     const overviewCalls = () =>
