@@ -31,8 +31,10 @@ export function createApp({
   logError = (error) => console.error('[hq] failed to load GitHub data:', error),
   onTokenRejected = () => {},
 }: AppOptions) {
+  // Only finished results are shared between requests. Never share a pending promise: on Workers a
+  // promise started by one request can never settle in another once the first one ends (client
+  // went away, app reloaded), which used to leave every later request on that instance stuck (#83).
   let cached: { at: number; overview: Overview } | null = null;
-  let inFlight: Promise<Overview> | null = null;
 
   async function build(token: string): Promise<Overview> {
     const snapshot = await loadSnapshot(token);
@@ -53,16 +55,9 @@ export function createApp({
 
   async function getOverview(token: string): Promise<Overview> {
     if (cached && now().getTime() - cached.at < cacheMs) return cached.overview;
-    // Concurrent requests share one GitHub call instead of stampeding the API.
-    inFlight ??= build(token)
-      .then((overview) => {
-        cached = { at: now().getTime(), overview };
-        return overview;
-      })
-      .finally(() => {
-        inFlight = null;
-      });
-    return inFlight;
+    const overview = await build(token);
+    cached = { at: now().getTime(), overview };
+    return overview;
   }
 
   const app = new Hono();

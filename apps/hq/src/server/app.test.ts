@@ -73,12 +73,19 @@ describe('GET /api/overview', () => {
     expect(loadSnapshot).toHaveBeenCalledTimes(1);
   });
 
-  it('shares one in-flight request between concurrent callers', async () => {
-    const loadSnapshot = vi.fn(async () => snapshot);
+  it('never lets a stuck request block later ones (Workers: a promise from an ended request never settles)', async () => {
+    let call = 0;
+    const loadSnapshot = vi.fn(async () => {
+      call += 1;
+      if (call === 1) return new Promise<never>(() => {}); // the first caller went away mid-request
+      return snapshot;
+    });
     const app = createApp({ repo: 'o/r', loadSnapshot, now });
 
-    await Promise.all([app.request('/api/overview'), app.request('/api/overview')]);
-    expect(loadSnapshot).toHaveBeenCalledTimes(1);
+    void app.request('/api/overview');
+    const res = await app.request('/api/overview');
+    expect(res.status).toBe(200);
+    expect(loadSnapshot).toHaveBeenCalledTimes(2);
   });
 
   it('refetches once the cache expires', async () => {
