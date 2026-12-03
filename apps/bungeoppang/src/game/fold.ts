@@ -24,7 +24,9 @@ export type FoldEvent =
   | { type: 'visibility'; hidden: boolean }
   | { type: 'posture'; folded: boolean }
   | { type: 'manual'; closed: boolean }
-  | { type: 'arm'; armed: boolean };
+  | { type: 'arm'; armed: boolean }
+  /** Learned that this phone folds (its model, or the player said so). */
+  | { type: 'foldable' };
 
 /**
  * `knownFoldable`: this phone has shown the wide (unfolded) screen before, so a narrow start
@@ -64,5 +66,9 @@ export function foldReducer(s: FoldState, e: FoldEvent): FoldState {
       return patch(s, { closed: e.closed });
     case 'arm':
       return patch(s, { armed: e.armed });
+    case 'foldable':
+      // Narrow and in front: it was started on the cover screen, i.e. folded shut.
+      if (s.canDetect) return s;
+      return patch(s, { canDetect: true, closed: !s.wide && !s.hidden ? true : s.closed });
   }
 }

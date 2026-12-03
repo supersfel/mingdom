@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { act, renderHook } from '@testing-library/react';
+import { FOLDABLE_KEY } from './useDevice.ts';
 import { useFold } from './useFold.ts';
 
 const setWidth = (w: number) => {
@@ -34,8 +35,7 @@ describe('useFold', () => {
   });
 
   it('remembers a foldable phone, so starting folded is already the shut lid', () => {
-    setWidth(884);
-    renderHook(() => useFold()).unmount();
+    localStorage.setItem(FOLDABLE_KEY, '1');
     setWidth(412);
     const { result } = renderHook(() => useFold());
     expect(result.current[0]).toMatchObject({ canDetect: true, wide: false, closed: true });

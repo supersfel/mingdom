@@ -127,12 +127,17 @@ export function RecordsScreen({
   onSettings,
   foldable = true,
   canVibrate = true,
+  foldOn = settings.foldToBake,
+  onFoldMode = (foldToBake: boolean) => onSettings({ ...settings, foldToBake }),
 }: {
   game: GameState;
   settings: Settings;
   onSettings: (s: Settings) => void;
-  /** The phone has shown its unfolded screen, so folding can be the lid. */
+  /** The phone might fold (not an iPhone or a computer): the fold switch is offered. */
   foldable?: boolean;
+  /** Fold mode is on. */
+  foldOn?: boolean;
+  onFoldMode?: (on: boolean) => void;
   /** iPhone Safari has no Vibration API. */
   canVibrate?: boolean;
 }) {
@@ -210,13 +215,9 @@ export function RecordsScreen({
         )}
         {foldable && (
           <>
-            <Toggle
-              label="폰을 접어서 굽기"
-              on={settings.foldToBake}
-              onChange={(foldToBake) => onSettings({ ...settings, foldToBake })}
-            />
+            <Toggle label="폰을 접어서 굽기" on={foldOn} onChange={onFoldMode} />
             <p className="settings__note">
-              {settings.foldToBake
+              {foldOn
                 ? '폴드 모드: 폰을 접으면 뚜껑이 닫히고, 펴면 열려요'
                 : '버튼 모드: 접어도 그대로예요. 뚜껑은 버튼으로 닫고 열어요'}
             </p>
