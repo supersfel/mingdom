@@ -3,13 +3,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export interface Entry {
   id: string;
-  kind: 'note' | 'link' | 'place';
+  kind: 'note' | 'link' | 'place' | 'review';
   /** 'trip', a date (YYYY-MM-DD), or a place id. */
   scope: string;
   title: string;
   body: string;
   url: string;
   time: string;
+  /** 1–5, only on reviews. */
+  rating?: number;
 }
 
 export type NewEntry = Partial<Omit<Entry, 'id'>> & Pick<Entry, 'scope'>;
@@ -25,7 +27,7 @@ export interface TripStore {
   add: (input: NewEntry) => Promise<string | null>;
   update: (
     id: string,
-    patch: Partial<Pick<Entry, 'title' | 'body' | 'url' | 'time'>>,
+    patch: Partial<Pick<Entry, 'title' | 'body' | 'url' | 'time' | 'rating'>>,
   ) => Promise<string | null>;
   remove: (id: string) => Promise<string | null>;
 }
@@ -146,7 +148,10 @@ export function useTripStore(tripId: string): TripStore {
   );
 
   const update = useCallback(
-    async (id: string, patch: Partial<Pick<Entry, 'title' | 'body' | 'url' | 'time'>>) => {
+    async (
+      id: string,
+      patch: Partial<Pick<Entry, 'title' | 'body' | 'url' | 'time' | 'rating'>>,
+    ) => {
       const res = await call(tripId, `/entries/${id}`, {
         method: 'PATCH',
         body: JSON.stringify(patch),

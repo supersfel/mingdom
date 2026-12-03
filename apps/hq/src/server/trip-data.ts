@@ -22,6 +22,7 @@ const SCHEMA = [
     body TEXT NOT NULL DEFAULT '',
     url TEXT NOT NULL DEFAULT '',
     time TEXT NOT NULL DEFAULT '',
+    rating INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL
   )`,
   'CREATE INDEX IF NOT EXISTS trip_entries_trip ON trip_entries (trip_id)',
@@ -44,7 +45,7 @@ const LIMITS = {
 const TRIP_ID = /^[a-z0-9-]{1,40}$/;
 const SCOPE = /^(trip|\d{4}-\d{2}-\d{2}|[a-z0-9:_-]{1,80})$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
-const KINDS = ['note', 'link', 'place'] as const;
+const KINDS = ['note', 'link', 'place', 'review'] as const;
 type Kind = (typeof KINDS)[number];
 
 interface Row {
@@ -55,6 +56,7 @@ interface Row {
   body: string;
   url: string;
   time: string;
+  rating: number;
   created_at: string;
 }
 
@@ -106,10 +108,18 @@ function parseEntry(input: unknown, partial: boolean): Parsed<Partial<Row>> {
     if (v === null || (v && !TIME.test(v))) return bad('시간은 HH:MM 형식이에요.');
     out.time = v;
   }
+  if (i.rating !== undefined || (!partial && i.kind === 'review')) {
+    const r = i.rating;
+    if (typeof r !== 'number' || !Number.isInteger(r) || r < 1 || r > 5)
+      return bad('별점은 1~5 정수예요.');
+    out.rating = r;
+  }
   if (!partial) {
     const kind = i.kind === undefined ? (out.url ? 'link' : 'note') : i.kind;
     if (!KINDS.includes(kind as Kind)) return bad('종류가 올바르지 않아요.');
     out.kind = kind as Kind;
+    if (out.rating !== undefined && kind !== 'review') return bad('별점은 후기에만 쓸 수 있어요.');
+    if (kind === 'review') return { ok: true, value: out };
     if (kind === 'place' ? !out.title : !out.body && !out.title && !out.url)
       return bad(kind === 'place' ? '장소 이름이 필요해요.' : '저장할 내용이 없어요.');
   }
@@ -176,7 +186,7 @@ export function createTripRoutes({ db, getToken, now }: TripRoutesOptions) {
     const trip = c.req.param('tripId');
     const entries = await db!
       .prepare(
-        'SELECT id, kind, scope, title, body, url, time, created_at FROM trip_entries WHERE trip_id = ? ORDER BY rowid',
+        'SELECT id, kind, scope, title, body, url, time, rating, created_at FROM trip_entries WHERE trip_id = ? ORDER BY rowid',
       )
       .bind(trip)
       .all<Row>();
@@ -209,11 +219,12 @@ export function createTripRoutes({ db, getToken, now }: TripRoutesOptions) {
       body: v.body ?? '',
       url: v.url ?? '',
       time: v.time ?? '',
+      rating: v.rating ?? 0,
       created_at: now().toISOString(),
     };
     await db!
       .prepare(
-        'INSERT INTO trip_entries (id, trip_id, kind, scope, title, body, url, time, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        'INSERT INTO trip_entries (id, trip_id, kind, scope, title, body, url, time, rating, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       )
       .bind(
         row.id,
@@ -224,6 +235,7 @@ export function createTripRoutes({ db, getToken, now }: TripRoutesOptions) {
         row.body,
         row.url,
         row.time,
+        row.rating,
         row.created_at,
       )
       .run();

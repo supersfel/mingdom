@@ -2244,3 +2244,25 @@ h2 {
   font-size: 13px;
   color: var(--sub);
 }
+
+.place__review {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+.stars {
+  display: flex;
+  gap: 4px;
+}
+.star {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--press);
+  color: var(--sub);
+  font-size: 22px;
+}
+.star.is-on {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}

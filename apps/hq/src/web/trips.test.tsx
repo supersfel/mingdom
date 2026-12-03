@@ -19,6 +19,7 @@ interface Entry {
   body: string;
   url: string;
   time: string;
+  rating?: number;
 }
 
 /** An in-memory stand-in for /api/trips/:id so the notes UI is tested end to end. */
@@ -559,6 +560,40 @@ describe('trips tab', () => {
       expect(overview).toHaveTextContent('오스 상점가');
       const route = screen.getByRole('link', { name: /하루 경로/ });
       expect(route).toHaveAttribute('href', expect.stringContaining('google.com/maps'));
+    });
+  });
+  describe('my own rating and one-line review', () => {
+    beforeEach(() => localStorage.clear());
+    it('saves stars and a line, and shows them on the card without opening details', async () => {
+      const api = stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      const card = screen.getByRole('article', { name: /나고야성/ });
+      await details(user, '나고야성');
+      await user.click(within(card).getByRole('button', { name: '별 4개' }));
+      await user.type(within(card).getByLabelText('한 줄 후기'), '아침에 가면 한산');
+      await user.click(within(card).getByRole('button', { name: '후기 저장' }));
+      expect(await within(card).findByText(/내 별점 ★4/)).toBeInTheDocument();
+      expect(card).toHaveTextContent('아침에 가면 한산');
+      expect(api.db.entries[0]).toMatchObject({
+        kind: 'review',
+        scope: 'nagoya-castle',
+        rating: 4,
+      });
+    });
+
+    it('needs a star before saving', async () => {
+      stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      await details(user, '나고야성');
+      const card = screen.getByRole('article', { name: /나고야성/ });
+      await user.click(within(card).getByRole('button', { name: '후기 저장' }));
+      expect(await within(card).findByRole('alert')).toHaveTextContent('별점');
     });
   });
 });

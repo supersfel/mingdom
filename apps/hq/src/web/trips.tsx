@@ -45,7 +45,7 @@ import {
 import type { ScreenProps } from './screens.tsx';
 import { useWide } from './tickets.tsx';
 import { useTripStore, type TripStore } from './trip-store.ts';
-import { AddPlaceForm, NotesPanel } from './trips-notes.tsx';
+import { AddPlaceForm, NotesPanel, ReviewForm } from './trips-notes.tsx';
 import { Card, ScreenHeader, itemVariants, listVariants } from './ui.tsx';
 
 const KIND_ICON: Record<NonNullable<PlanItem['kind']>, string> = {
@@ -549,7 +549,10 @@ function PlaceCard({
   const mine = place.id.startsWith('u:');
   const [more, setMore] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
-  const noteCount = store.entries.filter((e) => e.scope === place.id && e.kind !== 'place').length;
+  const noteCount = store.entries.filter(
+    (e) => e.scope === place.id && (e.kind === 'note' || e.kind === 'link'),
+  ).length;
+  const review = store.entries.find((e) => e.kind === 'review' && e.scope === place.id);
   const status = placeStatus(place, date);
   return (
     <article className={`place place--${status.kind}`} aria-label={place.name}>
@@ -583,6 +586,12 @@ function PlaceCard({
       {pickNote && (
         <p className={`place__pick-note ${placedOn ? '' : 'is-warn'}`} role="status">
           {pickNote}
+        </p>
+      )}
+      {review && (
+        <p className="place__review">
+          내 별점 ★{review.rating}
+          {review.body ? ` · ${review.body}` : ''}
         </p>
       )}
       <p className="place__blurb">{place.blurb}</p>
@@ -627,6 +636,7 @@ function PlaceCard({
             </div>
           )}
           {place.checked && <p className="place__checked">{place.checked} 확인</p>}
+          <ReviewForm store={store} scope={place.id} />
           <button
             type="button"
             className={`place__add ${chosen ? 'is-chosen' : ''}`}

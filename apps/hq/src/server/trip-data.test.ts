@@ -112,7 +112,37 @@ describe('trip data API', () => {
     );
   });
 
+  it('saves a review with a 1-5 rating and a short comment', async () => {
+    const res = await t.call('POST', '/entries', {
+      kind: 'review',
+      scope: 'nagoya-castle',
+      rating: 4,
+      body: '아침에 가면 한산',
+    });
+    expect(res.status).toBe(201);
+    const { entries } = (await (await t.call('GET', '')).json()) as {
+      entries: Record<string, unknown>[];
+    };
+    expect(entries[0]).toMatchObject({ kind: 'review', rating: 4, body: '아침에 가면 한산' });
+    const id = entries[0]!.id as string;
+    expect((await t.call('PATCH', `/entries/${id}`, { rating: 5 })).status).toBe(200);
+    expect(
+      ((await (await t.call('GET', '')).json()) as { entries: { rating: number }[] }).entries[0]!
+        .rating,
+    ).toBe(5);
+  });
+
   describe('validation', () => {
+    it.each([
+      ['review without rating', { kind: 'review', scope: 'x', body: 'a' }],
+      ['rating 0', { kind: 'review', scope: 'x', rating: 0 }],
+      ['rating 6', { kind: 'review', scope: 'x', rating: 6 }],
+      ['rating 3.5', { kind: 'review', scope: 'x', rating: 3.5 }],
+      ['rating on a note', { kind: 'note', scope: 'x', body: 'a', rating: 3 }],
+    ])('rejects %s', async (_n, body) => {
+      expect((await t.call('POST', '/entries', body)).status).toBe(400);
+    });
+
     it.each([
       ['nothing to save', { scope: 'trip' }],
       ['bad scope', { scope: 'x'.repeat(100), body: 'a' }],
