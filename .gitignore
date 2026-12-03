@@ -38,3 +38,4 @@ Thumbs.db
 .dev.vars
 .dev.vars.*
 .wrangler/
+.wrangler-no-d1.jsonc
