@@ -17,6 +17,8 @@ describe('theme colors are readable in light and dark (WCAG AA 4.5:1)', () => {
           '--green-soft',
           '--purple-soft',
           '--red-soft',
+          '--seg-track',
+          '--seg-pill',
         ],
       }),
     ).toEqual([]);

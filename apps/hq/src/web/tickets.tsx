@@ -1,0 +1,274 @@
+import { AnimatePresence, m, type PanInfo } from 'motion/react';
+import { useEffect, useId, useRef, useSyncExternalStore, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { relativeTimeKo } from '../shared/time.ts';
+import type { Issue, IssueStatus } from '../shared/types.ts';
+import { ticketIcon, ticketTitle, ticketTone, type TicketTone } from '../shared/ticket.ts';
+import { itemVariants, spring } from './ui.tsx';
+
+export const STATUS_LABEL: Record<IssueStatus, string> = {
+  in_progress: '진행 중',
+  todo: '할 일',
+  done: '완료',
+};
+
+/* ───────────── Wide screen (unfolded) ───────────── */
+
+const WIDE = '(min-width: 600px)';
+const subscribeWide = (onChange: () => void) => {
+  const query = window.matchMedia?.(WIDE);
+  query?.addEventListener?.('change', onChange);
+  return () => query?.removeEventListener?.('change', onChange);
+};
+const isWide = () => window.matchMedia?.(WIDE).matches ?? false;
+
+/** True on the unfolded screen (two panes), false on the folded cover screen. */
+export function useWide(): boolean {
+  return useSyncExternalStore(subscribeWide, isWide, () => false);
+}
+
+/* ───────────── Row ───────────── */
+
+export interface TicketView {
+  issue: Issue;
+  icon: string;
+  tone: TicketTone;
+  categoryName: string;
+}
+
+export function toTicketView(
+  issue: Issue,
+  projects: readonly { slug: string; icon: string }[],
+  categoryName: string,
+): TicketView {
+  return {
+    issue,
+    icon: ticketIcon(issue.category, projects),
+    tone: ticketTone(issue.category),
+    categoryName,
+  };
+}
+
+export function TicketIcon({
+  icon,
+  tone,
+  size = 'md',
+}: {
+  icon: string;
+  tone: TicketTone;
+  size?: 'md' | 'lg';
+}) {
+  return (
+    <span className={`ticket-icon ticket-icon--${tone} ticket-icon--${size}`} aria-hidden>
+      {icon}
+    </span>
+  );
+}
+
+export function TicketRow({
+  ticket,
+  selected,
+  onOpen,
+}: {
+  ticket: TicketView;
+  selected: boolean;
+  onOpen: () => void;
+}) {
+  const { issue } = ticket;
+  const blocked = issue.blocked && issue.status !== 'done';
+  return (
+    <m.li variants={itemVariants} layout="position" className="ticket-list__item">
+      <m.button
+        type="button"
+        className={`ticket ${selected ? 'is-selected' : ''}`}
+        aria-current={selected || undefined}
+        onClick={onOpen}
+        whileTap={{ scale: 0.98 }}
+        transition={spring}
+      >
+        <TicketIcon icon={ticket.icon} tone={ticket.tone} />
+        <span className="ticket__body">
+          <span className="ticket__title">{ticketTitle(issue.title)}</span>
+          <span className="ticket__meta">
+            {ticket.categoryName} · {relativeTimeKo(issue.closedAt ?? issue.updatedAt)}
+          </span>
+        </span>
+        {blocked && <span className="badge badge--blocked">막힘</span>}
+        <svg className="ticket__chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+          <path
+            d="M9 6l6 6-6 6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </m.button>
+    </m.li>
+  );
+}
+
+/** Home: the work in progress, a little bigger, with its one-line goal. */
+export function NowCard({ ticket, onOpen }: { ticket: TicketView; onOpen: () => void }) {
+  const { issue } = ticket;
+  return (
+    <m.button
+      type="button"
+      variants={itemVariants}
+      className="now"
+      onClick={onOpen}
+      whileTap={{ scale: 0.98 }}
+      transition={spring}
+    >
+      <span className="now__head">
+        <TicketIcon icon={ticket.icon} tone={ticket.tone} />
+        <span className="ticket__body">
+          <span className="ticket__title">{ticketTitle(issue.title)}</span>
+          <span className="ticket__meta">
+            <span className="now__live" aria-hidden />
+            {ticket.categoryName} · {relativeTimeKo(issue.updatedAt)}
+          </span>
+        </span>
+        <svg className="ticket__chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+          <path
+            d="M9 6l6 6-6 6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
+      {issue.summary && <span className="now__summary">{issue.summary}</span>}
+    </m.button>
+  );
+}
+
+/* ───────────── Detail ───────────── */
+
+const dateKo = (iso: string) =>
+  new Date(iso).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' });
+
+export function TicketDetail({ ticket, titleId }: { ticket: TicketView; titleId?: string }) {
+  const { issue } = ticket;
+  const blocked = issue.blocked && issue.status !== 'done';
+  return (
+    <div className="detail">
+      <TicketIcon icon={ticket.icon} tone={ticket.tone} size="lg" />
+      <h2 className="detail__title" id={titleId}>
+        {ticketTitle(issue.title)}
+      </h2>
+      <p className="detail__tags">
+        <span className={`tag tag--${issue.status}`}>{STATUS_LABEL[issue.status]}</span>
+        {blocked && <span className="tag tag--blocked">막힘</span>}
+        <span className="tag">{ticket.categoryName}</span>
+      </p>
+      {issue.summary ? (
+        <p className="detail__summary">{issue.summary}</p>
+      ) : (
+        <p className="detail__summary detail__summary--empty">아직 설명이 없어요</p>
+      )}
+      <dl className="detail__facts">
+        <div>
+          <dt>번호</dt>
+          <dd>#{issue.number}</dd>
+        </div>
+        <div>
+          <dt>{issue.closedAt ? '끝낸 때' : '마지막 변경'}</dt>
+          <dd>{relativeTimeKo(issue.closedAt ?? issue.updatedAt)}</dd>
+        </div>
+        <div>
+          <dt>만든 날</dt>
+          <dd>{dateKo(issue.createdAt)}</dd>
+        </div>
+      </dl>
+      <m.a
+        className="detail__cta"
+        href={issue.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        whileTap={{ scale: 0.97 }}
+        transition={spring}
+      >
+        GitHub에서 자세히 보기
+      </m.a>
+    </div>
+  );
+}
+
+/* ───────────── Bottom sheet (folded screen) ───────────── */
+
+const sheetSpring = { type: 'spring', stiffness: 380, damping: 36, mass: 0.9 } as const;
+
+/** Slides up from the bottom. Closes on the backdrop, Esc, or a swipe down. */
+export function BottomSheet({
+  open,
+  onClose,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  children: (titleId: string) => ReactNode;
+}) {
+  const titleId = useId();
+  const sheet = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const back = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    sheet.current?.focus();
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = overflow;
+      back?.focus?.();
+    };
+  }, [open, onClose]);
+
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    if (info.offset.y > 120 || info.velocity.y > 600) onClose();
+  };
+
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <>
+          <m.div
+            key="backdrop"
+            className="sheet-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+          />
+          <m.div
+            key="sheet"
+            ref={sheet}
+            className="sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            tabIndex={-1}
+            initial={{ y: '100%' }}
+            animate={{ y: 0 }}
+            exit={{ y: '100%' }}
+            transition={sheetSpring}
+            drag="y"
+            dragConstraints={{ top: 0, bottom: 0 }}
+            dragElastic={{ top: 0, bottom: 0.7 }}
+            onDragEnd={onDragEnd}
+          >
+            <div className="sheet__handle" aria-hidden />
+            {children(titleId)}
+          </m.div>
+        </>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+}
