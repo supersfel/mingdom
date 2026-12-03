@@ -9,6 +9,7 @@ import { FullscreenButton } from './FullscreenButton.tsx';
 import { GoalBar, MoneyBadge } from './Money.tsx';
 import { BATTER_COST, FILLING_COST, fits, isFlawed, payFor, PREF_TIP } from './game/economy.ts';
 import { useTrashDrag } from './useTrashDrag.ts';
+import { rackSummary } from './game/rack.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
 import { pourCue, slotLevel, topLevel } from './game/pour.ts';
 import type { Cue } from './game/cues.ts';
@@ -434,12 +435,35 @@ export function Shop({
     </div>
   );
 
+  const summary = rackSummary(rack);
   const tray = (
     <section className="rack" aria-label="진열대">
       <div className="rack__head">
         <h2 className="rack__title">
           진열대 <span>{rack.length}</span>
         </h2>
+        {rack.length > 0 && (
+          <ul className="rack__kinds" aria-label="진열대에 있는 것">
+            {summary.kinds.map((k) => (
+              <li
+                key={k.filling}
+                aria-label={`${FILLING_NAME[k.filling]} ${k.count}개${k.edge ? `, 테두리 바삭 ${k.edge}개` : ''}`}
+              >
+                <span aria-hidden>
+                  {FILLING_NAME[k.filling]} <b>{k.count}</b>
+                  {k.edge > 0 && <small>테두리 {k.edge}</small>}
+                </span>
+              </li>
+            ))}
+            {summary.mistakes > 0 && (
+              <li className="rack__kind--flaw" aria-label={`버릴 실수 빵 ${summary.mistakes}개`}>
+                <span aria-hidden>
+                  실수 <b>{summary.mistakes}</b>
+                </span>
+              </li>
+            )}
+          </ul>
+        )}
         <button
           type="button"
           data-trash

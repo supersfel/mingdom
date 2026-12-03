@@ -1659,3 +1659,44 @@ button.cell:focus-visible {
 .stall--narrow .rack__actions {
   bottom: calc(var(--bottom) + 40px);
 }
+
+/* What is on the rack, at a glance: one pill per filling (on the iron: fixed colors). */
+.rack__head .rack__title {
+  flex: none;
+}
+.rack__kinds {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rack__kinds li {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #e8d9ca;
+  background: rgb(24 19 16 / 0.92);
+}
+.rack__kinds b {
+  color: #ffcf6b;
+}
+.rack__kinds small {
+  margin-left: 4px;
+  font-size: 11px;
+  color: #f2c98a;
+}
+.rack__kinds .rack__kind--flaw {
+  color: #fff;
+  background: #b3261e;
+}
+.rack__kinds .rack__kind--flaw b {
+  color: #fff;
+}
