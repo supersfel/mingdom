@@ -1846,3 +1846,245 @@ button.cell:focus-visible {
   margin-right: 8px;
   margin-top: 6px;
 }
+
+/* ---- The paper bag (#158) ---- */
+.has-bag .plate--bottom .cavities,
+.has-bag .plate--bottom .cell {
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+.bag {
+  --kraft: linear-gradient(90deg, #c99a62, #e2b983 50%, #c08c52);
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: calc(var(--top) + 78px);
+  bottom: calc(var(--bottom) + 52px);
+  width: min(88%, 330px);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 34px 14px 12px;
+  border-radius: 6px 6px 18px 18px;
+  color: #3a2410;
+  background: var(--kraft);
+  box-shadow:
+    0 10px 28px rgb(0 0 0 / 0.55),
+    inset 0 0 0 2px #9a6b38;
+  transform-origin: 50% 100%;
+  animation: bag-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards;
+  transition:
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+/* A wide screen: the bag opens on the right plate, above the rack. */
+.stall--wide .bag {
+  left: 74%;
+  top: 92px;
+  bottom: calc(var(--bottom) + 56px);
+  width: min(42%, 340px);
+}
+.bag.is-over {
+  box-shadow:
+    0 10px 28px rgb(0 0 0 / 0.55),
+    inset 0 0 0 3px #ffcf6b,
+    0 0 22px 4px rgb(255 207 107 / 0.55);
+}
+.bag--bulk {
+  box-shadow:
+    0 10px 28px rgb(0 0 0 / 0.55),
+    inset 0 0 0 2px #9a6b38,
+    inset 0 0 0 6px #e2b983,
+    inset 0 0 0 7px #d89a2b;
+}
+/* Two alternating names, so every turned-away bread replays the shake. */
+.bag.is-shaking-0 {
+  animation: bag-shake-a 0.38s ease-in-out;
+}
+.bag.is-shaking-1 {
+  animation: bag-shake-b 0.38s ease-in-out;
+}
+/* The top flap: folds down over the bread when the bag is full and right. */
+.bag__flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 30px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(#b98550, #a7743f);
+  box-shadow: inset 0 -2px 0 #8a5f30;
+  transform-origin: 50% 0;
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.3, 1);
+}
+.bag.is-sealing .bag__flap {
+  height: 100%;
+  transform: scaleY(1);
+  border-radius: 6px 6px 18px 18px;
+  animation: bag-fold 0.5s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+.bag.is-sealing {
+  animation: bag-away 0.52s ease-in forwards;
+}
+.bag__want {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+}
+.bag__places {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  padding: 10px;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 10px;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: rgb(60 30 5 / 0.22);
+  box-shadow: inset 0 2px 6px rgb(60 30 5 / 0.35);
+}
+.bag__places li {
+  display: grid;
+  flex: 0 0 min(46%, 130px);
+  height: clamp(44px, 14vh, 70px);
+}
+.bag__place,
+.bag__bread {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 40px;
+  border-radius: 10px;
+}
+.bag__place {
+  border: 2px dashed rgb(255 243 214 / 0.8);
+  opacity: 0.8;
+}
+.bag__place .bun {
+  width: 78%;
+  max-height: 100%;
+  opacity: 0.28;
+  filter: grayscale(0.4);
+}
+.bag__bread {
+  padding: 0;
+  animation: bag-drop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards;
+}
+.bag__bread .bun {
+  width: 90%;
+  max-height: 100%;
+}
+.bag__bread:active {
+  transform: scale(0.94);
+}
+.bag__count {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+.bag__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+}
+.bag__btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  color: #fff3d6;
+  background: #5a3a1c;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+}
+.bag__btn:active {
+  transform: scale(0.95);
+}
+.bag__btn--warn {
+  color: #ffffff;
+  background: #b3261e;
+}
+.bag__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px -8px 0 0;
+  border-radius: 50%;
+  color: #fff3d6;
+}
+@keyframes bag-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+}
+@keyframes bag-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.7);
+  }
+}
+@keyframes bag-shake-a {
+  20%,
+  60% {
+    transform: translateX(-7px) rotate(-1.5deg);
+  }
+  40%,
+  80% {
+    transform: translateX(7px) rotate(1.5deg);
+  }
+}
+@keyframes bag-shake-b {
+  20%,
+  60% {
+    transform: translateX(-7px) rotate(-1.5deg);
+  }
+  40%,
+  80% {
+    transform: translateX(7px) rotate(1.5deg);
+  }
+}
+@keyframes bag-fold {
+  from {
+    transform: scaleY(0.12);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes bag-away {
+  60% {
+    transform: translateY(0) scale(0.96);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-30px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* The ticket whose bag is open stands out among the others. */
+.ticket--open {
+  scale: 1.06;
+  box-shadow:
+    0 0 0 3px #ffcf6b,
+    0 4px 14px rgb(0 0 0 / 0.55);
+}

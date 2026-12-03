@@ -549,7 +549,7 @@ export function rollDay(g: GameState, day: string): GameState {
   };
 }
 
-const PICK_ORDER: Record<string, number> = { perfect: 0, raw: 1, overdone: 2 };
+export const PICK_ORDER: Record<string, number> = { perfect: 0, raw: 1, overdone: 2 };
 
 /** Best breads for an order: right filling, perfect first, never burnt. Null if not enough. */
 export function pickFor(order: Order, tray: GameState['tray']): number[] | null {

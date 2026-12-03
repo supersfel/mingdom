@@ -40,6 +40,7 @@ export function CustomerLine({
   unlocked,
   onServe,
   onWish,
+  activeId,
 }: {
   customers: Order[];
   now: number;
@@ -47,6 +48,8 @@ export function CustomerLine({
   unlocked: readonly Filling[];
   onServe: (order: Order) => void;
   onWish: (order: Order) => void;
+  /** The customer whose bag is open. */
+  activeId?: number | undefined;
 }) {
   const line = useRef<HTMLDivElement>(null);
   const more = customers.length - SHOWN;
@@ -74,7 +77,7 @@ export function CustomerLine({
               <button
                 key={c.id}
                 type="button"
-                className={`ticket ticket--${mood} ${wish ? 'ticket--wish' : ''} ${c.bulk ? 'ticket--bulk' : ''}`}
+                className={`ticket ticket--${mood} ${wish ? 'ticket--wish' : ''} ${c.bulk ? 'ticket--bulk' : ''} ${c.id === activeId ? 'ticket--open' : ''}`}
                 style={{ rotate: `${(i % 2 ? 3 : -3) + (i === 2 ? 1 : 0)}deg` }}
                 aria-label={wish ? `${asked} · 상점에서 열면 팔 수 있어요` : `${asked} 건네기`}
                 onClick={() => (wish ? onWish(c) : onServe(c))}

@@ -6,6 +6,7 @@ import { save, SAVE_KEY } from './game/save.ts';
 import { newGame } from './game/state.ts';
 import { POUR_FULL_MS } from './game/pour.ts';
 import type { GameState } from './game/types.ts';
+import { serveWithBag } from './test-bag.ts';
 import { dragTo, stubPointing } from './test-drag.ts';
 
 let now = 1_000_000;
@@ -65,7 +66,7 @@ describe("today's goal", () => {
       { earnedToday: 1_500, goal: 2_000 },
     );
     render(<App />);
-    await userEvent.click(screen.getByRole('button', { name: '팥 1개 건네기' }));
+    await serveWithBag(userEvent.setup(), '팥 1개 건네기');
     expect(screen.getByText(/오늘 목표 달성/)).toBeInTheDocument();
     expect(screen.getByLabelText(/^오늘 목표 달성 [\d,]+원$/)).toBeInTheDocument();
   });

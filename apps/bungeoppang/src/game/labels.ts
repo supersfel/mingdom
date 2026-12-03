@@ -49,3 +49,14 @@ export function bakingHint(elapsedMs: number, bonusMs = 0, unitMs = PERFECT_FROM
   if (elapsedMs < b.burnt) return '고소한 냄새… 조금 탔을지도';
   return '탄 냄새가 나요! 얼른 열어요';
 }
+
+/** A bread by its looks, for screen readers: "위가 빈 테두리 바삭 딱 좋음 팥 붕어빵". */
+export const breadName = (b: {
+  filling: Filling;
+  doneness: Doneness;
+  open?: boolean;
+  wings?: boolean;
+  thin?: boolean;
+  hollow?: boolean;
+}) =>
+  `${b.open ? '위가 빈 ' : ''}${b.wings ? '테두리 바삭 ' : b.thin ? '얇은 ' : ''}${DONENESS_NAME[b.doneness]} ${b.hollow ? '소 없는' : FILLING_NAME[b.filling]} 붕어빵`;
