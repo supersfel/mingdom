@@ -149,4 +149,14 @@ describe('GET /api/overview', () => {
     // Only our own apps may be shown inside (the "내 앱" viewer).
     expect(csp).toContain('frame-src https://*.supersfel.workers.dev');
   });
+
+  it('lets only Google Maps load inside a frame (the trip map)', async () => {
+    const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, now });
+    const csp = (await app.request('/anything')).headers.get('content-security-policy') ?? '';
+    const frameSrc = csp.split(';').find((d) => d.trim().startsWith('frame-src')) ?? '';
+    expect(frameSrc.trim().split(/\s+/).slice(1).sort()).toEqual([
+      'https://maps.google.com',
+      'https://www.google.com',
+    ]);
+  });
 });
