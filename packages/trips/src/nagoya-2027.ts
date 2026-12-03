@@ -8,7 +8,7 @@ import type { Trip } from './plan.ts';
 export const NAGOYA_2027: Trip = {
   id: 'nagoya-2027',
   emoji: '♨️',
-  title: '엄마랑 나고야',
+  title: '나고야',
   subtitle: '나고야 · 게로 온천 4박 5일',
   days: [
     {
@@ -58,7 +58,7 @@ export const NAGOYA_2027: Trip = {
               title: '도쿠가와엔 & 도쿠가와 미술관',
               pick: '조용한 일본 정원과 국보 전시',
               detail:
-                '조용한 일본식 정원을 산책하고, 오와리 도쿠가와 가문의 유물·도검 전시를 볼 수 있어요. 엄마랑 차분하게 둘러보기 좋아요.',
+                '조용한 일본식 정원을 산책하고, 오와리 도쿠가와 가문의 유물·도검 전시를 볼 수 있어요. 차분하게 둘러보기 좋아요.',
               access: '나고야성에서 택시·버스로 10분',
               map: 'Tokugawa Art Museum',
               tags: ['walk', 'indoor'],
@@ -243,7 +243,7 @@ export const NAGOYA_2027: Trip = {
               id: 'd4-noritake',
               label: 'A',
               title: '노리타케의 숲 & 이온몰 노리타케 가든',
-              pick: '엄마 만족도 최고, 그릇 구경과 쇼핑',
+              pick: '그릇 구경과 쇼핑, 만족도 높아요',
               detail:
                 '일본 도자기 브랜드 노리타케의 복합 문화 공간이에요. 붉은 벽돌 건물과 식기 아웃렛 구경, 바로 옆 이온몰(츠타야 서점 포토존)까지 쇼핑과 휴식을 한 번에 해요.',
               access: '나고야역에서 걸어서 12~15분',

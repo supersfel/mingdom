@@ -1,5 +1,5 @@
 import { AnimatePresence, LayoutGroup, m } from 'motion/react';
-import { useCallback, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AppViewer, type ViewedApp } from './AppViewer.tsx';
 import { launcherApps } from '../shared/apps.ts';
@@ -28,6 +28,9 @@ import {
   useWide,
   type TicketView,
 } from './tickets.tsx';
+
+// The trips project (and its trip data) loads only when opened, so home stays light.
+const TripsScreen = lazy(() => import('./trips.tsx').then((mod) => ({ default: mod.TripsScreen })));
 
 export interface ScreenProps {
   data: Overview;
@@ -518,6 +521,18 @@ export function PullsScreen({ data, loading, refresh }: ScreenProps) {
 /* ───────────── Projects ───────────── */
 
 export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
+  const [travelOpen, setTravelOpen] = useState(false);
+  if (travelOpen)
+    return (
+      <Suspense fallback={<p className="trip-empty">불러오는 중…</p>}>
+        <TripsScreen
+          data={data}
+          loading={loading}
+          refresh={refresh}
+          onExit={() => setTravelOpen(false)}
+        />
+      </Suspense>
+    );
   return (
     <>
       <ScreenHeader
@@ -526,41 +541,43 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
         loading={loading}
         onRefresh={refresh}
       />
-      {data.projects.length === 0 ? (
-        <Empty
-          emoji="🧱"
-          title="아직 프로젝트 카드가 없어요"
-          body="apps/<이름>/PROJECT.md 를 추가하면 여기에 보여요."
-        />
-      ) : (
-        <m.div
-          className="stack stack--cards"
-          variants={listVariants}
-          initial="hidden"
-          animate="show"
-        >
-          {data.projects.map((p) => (
-            <Card key={p.slug} className="project">
-              <div className="project__head">
-                <span className="project__avatar" aria-hidden>
-                  {p.name.slice(0, 1)}
-                </span>
-                <div>
-                  <p className="project__name">{p.name}</p>
-                  <p className="project__slug">apps/{p.slug}</p>
-                </div>
-                <span className="chip">{p.status}</span>
+      <m.div className="stack stack--cards" variants={listVariants} initial="hidden" animate="show">
+        <Card className="project" label="여행 열기" onClick={() => setTravelOpen(true)}>
+          <div className="project__head">
+            <span className="project__avatar" aria-hidden>
+              ✈️
+            </span>
+            <div>
+              <p className="project__name">여행</p>
+              <p className="project__slug">일정 · 후보 · 코스 · 메모</p>
+            </div>
+            <span className="chip">내 계획</span>
+          </div>
+          <p className="project__summary">
+            여행 계획을 한곳에서. 안에서 여행(나고야 등)을 골라 열어요.
+          </p>
+        </Card>
+        {data.projects.map((p) => (
+          <Card key={p.slug} className="project">
+            <div className="project__head">
+              <span className="project__avatar" aria-hidden>
+                {p.name.slice(0, 1)}
+              </span>
+              <div>
+                <p className="project__name">{p.name}</p>
+                <p className="project__slug">apps/{p.slug}</p>
               </div>
-              {p.summary && <p className="project__summary">{p.summary}</p>}
-              {p.url && (
-                <a className="project__link" href={p.url} target="_blank" rel="noopener noreferrer">
-                  열어보기 →
-                </a>
-              )}
-            </Card>
-          ))}
-        </m.div>
-      )}
+              <span className="chip">{p.status}</span>
+            </div>
+            {p.summary && <p className="project__summary">{p.summary}</p>}
+            {p.url && (
+              <a className="project__link" href={p.url} target="_blank" rel="noopener noreferrer">
+                열어보기 →
+              </a>
+            )}
+          </Card>
+        ))}
+      </m.div>
     </>
   );
 }

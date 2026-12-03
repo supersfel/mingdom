@@ -50,20 +50,39 @@ function statusText(status: Status): string {
   return '다녀왔어요';
 }
 
-/** The "여행" tab. Trips live in @mingdom/trips (code, not GitHub), so they show even mid-refresh. */
-export function TripsScreen({ data, loading, refresh }: ScreenProps) {
+/**
+ * The "여행" project, opened from the projects tab. The trips inside it are its sub-projects.
+ * Trips live in @mingdom/trips (code, not GitHub), so they show even mid-refresh.
+ */
+export function TripsScreen({
+  data,
+  loading,
+  refresh,
+  onExit,
+}: Pick<ScreenProps, 'data' | 'loading' | 'refresh'> & { onExit: () => void }) {
   return (
     <TripsView
       trips={TRIPS}
       today={toLocalDate(new Date())}
       header={
-        <ScreenHeader
-          eyebrow="일정 & 여행"
-          title="여행"
-          fetchedAt={data.fetchedAt}
-          loading={loading}
-          onRefresh={refresh}
-        />
+        <>
+          <m.button
+            type="button"
+            className="pill-button"
+            aria-label="프로젝트로 돌아가기"
+            whileTap={{ scale: 0.94 }}
+            onClick={onExit}
+          >
+            ← 프로젝트
+          </m.button>
+          <ScreenHeader
+            eyebrow="일정 & 여행"
+            title="여행"
+            fetchedAt={data.fetchedAt}
+            loading={loading}
+            onRefresh={refresh}
+          />
+        </>
       }
     />
   );
