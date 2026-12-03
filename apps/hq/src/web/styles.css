@@ -488,23 +488,51 @@ h2 {
 }
 
 /* Task board: columns swipe sideways on narrow screens, sit side by side on wide ones */
-.board {
+/* Folded phone: a switch on top, one full-width column at a time. */
+.segments {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 86%;
-  gap: 12px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  align-items: start;
-  margin: 0 -20px;
-  padding: 0 20px 4px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
 }
-.board::-webkit-scrollbar {
+.segments__item {
+  position: relative;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.segments__item.is-active {
+  color: var(--primary-text);
+}
+.segments__pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: var(--primary-soft);
+}
+.segments__text {
+  position: relative;
+}
+.segments__count {
+  font-variant-numeric: tabular-nums;
+}
+.board {
+  display: block;
+}
+/* The switch above already names the column. */
+.board .column__head {
+  display: none;
+}
+.column:not(.is-current) {
   display: none;
 }
 .column {
-  scroll-snap-align: start;
   min-width: 0;
   padding: 14px 12px;
   border-radius: var(--radius);
@@ -857,13 +885,20 @@ h2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
+  .segments {
+    display: none;
+  }
   .board {
-    grid-auto-flow: initial;
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow: visible;
-    margin: 0;
-    padding: 0;
+    gap: 16px;
     align-items: start;
+  }
+  .column:not(.is-current) {
+    display: block;
+  }
+  .board .column__head {
+    display: flex;
   }
   .stack--cards {
     display: grid;
