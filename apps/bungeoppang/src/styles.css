@@ -507,19 +507,156 @@ button.cell:focus-visible {
   font-weight: 800;
   color: #d9c9ba;
 }
-.fill-all {
-  min-height: 44px;
-  padding: 0 14px;
-  border-radius: 99px;
-  font-size: 13px;
-  font-weight: 800;
-  color: #f6ebe1;
-  background: rgb(0 0 0 / 0.35);
-  box-shadow: inset 0 0 0 1.5px #6e6762;
+.bowl,
+.kettle-home {
+  touch-action: none;
+  cursor: grab;
 }
-.fill-all:disabled {
+.bowl.is-active .bowl__dish {
+  transform: translateY(2px);
+}
+
+/* The batter kettle waits on the bench; it lifts off while you drag it. */
+.kettle-home {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 56px;
+  min-height: 48px;
+  transition:
+    opacity 0.15s,
+    transform 0.12s;
+}
+.kettle-home .kettle {
+  width: 50px;
+  height: 41px;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.5));
+}
+.kettle-home.is-away .kettle {
+  opacity: 0.25;
+}
+.kettle-home:disabled {
   opacity: 0.35;
   cursor: default;
+}
+.bench__name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #d9c9ba;
+}
+
+/* The tool under your finger: the kettle's spout sits just above the fingertip. */
+.ghost {
+  position: fixed;
+  z-index: 50;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.ghost .kettle {
+  position: absolute;
+  left: -104px;
+  top: -96px;
+  width: 112px;
+  height: 92px;
+  transform-origin: 104px 20px;
+  transition: transform 0.18s ease-out;
+  filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.55));
+}
+.ghost .kettle.is-pouring {
+  transform: rotate(24deg);
+}
+.ghost--kettle.is-pouring::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: -76px;
+  width: 6px;
+  height: 76px;
+  border-radius: 3px;
+  background: linear-gradient(#fbe8c0, #f3d9a4);
+  animation: stream 0.25s linear infinite;
+}
+@keyframes stream {
+  50% {
+    width: 5px;
+    left: -2.5px;
+  }
+}
+.ghost .spoon {
+  position: absolute;
+  left: -22px;
+  top: -40px;
+  width: 80px;
+  height: 48px;
+  filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.5));
+}
+.cell.is-target::after {
+  content: '';
+  position: absolute;
+  inset: 8% 4%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgb(255 207 77 / 0.75);
+  pointer-events: none;
+}
+.cell__bun.is-pouring {
+  animation: none;
+}
+
+/* Fill gauge beside the cavity while pouring */
+.gauge {
+  position: absolute;
+  z-index: 2;
+  right: 2%;
+  top: 6%;
+  bottom: 6%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+.gauge__bar {
+  position: relative;
+  width: 10px;
+  border-radius: 5px;
+  background: #14100e;
+  box-shadow: inset 0 0 0 1.5px #6e6762;
+  overflow: hidden;
+}
+.gauge__good {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: rgb(255 207 77 / 0.35);
+  box-shadow:
+    inset 0 1.5px 0 #ffcf4d,
+    inset 0 -1.5px 0 #ffcf4d;
+}
+.gauge__fill {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border-radius: 3px;
+  background: #f3d9a4;
+}
+.gauge--wings .gauge__fill {
+  background: #e8a33c;
+}
+.gauge__say {
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #ffd9a8;
+  background: #14100e;
+  box-shadow: inset 0 0 0 1.5px #6e6762;
+}
+.gauge--good .gauge__say {
+  color: #ffe08a;
+  box-shadow: inset 0 0 0 1.5px #ffcf4d;
 }
 
 /* Money and menu engraved on the lid */

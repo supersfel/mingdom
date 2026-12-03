@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { App } from './App.tsx';
 import { save, SAVE_KEY } from './game/save.ts';
 import { newGame } from './game/state.ts';
+import { dragTo, stubPointing } from './test-drag.ts';
 
 let now = 1_000_000;
 
@@ -12,6 +13,7 @@ beforeEach(() => {
   vi.spyOn(Date, 'now').mockImplementation(() => now);
   localStorage.clear();
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: 940 });
+  stubPointing();
 });
 
 afterEach(() => {
@@ -25,6 +27,21 @@ const fold = async (width: number) => {
     window.dispatchEvent(new Event('resize'));
     await new Promise((r) => requestAnimationFrame(r));
   });
+};
+
+const wait = (ms: number) => {
+  now += ms;
+};
+const kettle = () => screen.getByRole('button', { name: /반죽 주전자/ });
+const bowl = (name: string) => screen.getByRole('button', { name: new RegExp(`^${name} \\(`) });
+/** Holds the kettle over cavity n (1.2 s fills one layer just right). */
+const pourIn = (n: number, ms = 1_200) => dragTo(kettle(), slot(n), ms, wait);
+const fillIn = (n: number, name = '팥') => dragTo(bowl(name), slot(n));
+/** Batter, red bean, batter on top: ready to bake. */
+const prepare = async (n: number) => {
+  await pourIn(n);
+  await fillIn(n);
+  await pourIn(n);
 };
 
 const slot = (n: number) => screen.getByRole('button', { name: new RegExp(`^${n}번 칸`) });
@@ -53,23 +70,48 @@ describe('App', () => {
 });
 
 describe('baking', () => {
-  it('tapping a slot pours batter, adds filling, then tops it', async () => {
-    const user = userEvent.setup();
+  it('drag the kettle to pour, a spoon of filling, then the kettle again to cover', async () => {
     render(<App />);
     expect(slot(1)).toHaveAccessibleName('1번 칸: 비어 있음');
-    await user.click(slot(1));
+    await pourIn(1);
     expect(slot(1)).toHaveAccessibleName('1번 칸: 반죽');
-    await user.click(slot(1));
+    await fillIn(1);
     expect(slot(1)).toHaveAccessibleName('1번 칸: 팥 소');
-    await user.click(slot(1));
+    await pourIn(1);
     expect(slot(1)).toHaveAccessibleName('1번 칸: 덮음 (팥)');
+  });
+
+  it('pouring too long spills over and the bread comes out with wings', async () => {
+    const user = userEvent.setup();
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });
+    render(<App />);
+    await pourIn(1, 400);
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 반죽 (조금)');
+    await pourIn(1, 1_300);
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 반죽 (넘침)');
+    await fillIn(1);
+    await pourIn(1);
+    await user.click(screen.getByRole('button', { name: '뚜껑 닫기' }));
+    now += 9_000;
+    await user.click(screen.getByRole('button', { name: '뚜껑 열기' }));
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 날개 달린 딱 좋음 팥 붕어빵 꺼내기');
+  });
+
+  it('a spoon of filling needs batter first, and tapping a cavity says how to fill it', async () => {
+    render(<App />);
+    await fillIn(1);
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 비어 있음');
+    expect(screen.getByRole('alert')).toHaveTextContent('먼저 주전자로 반죽을 부어요');
+    await userEvent.setup().click(slot(2));
+    expect(screen.getByRole('alert')).toHaveTextContent('주전자를 끌어와서 부어요');
+    expect(screen.queryByRole('button', { name: '한 번에 채우기' })).toBeNull();
   });
 
   it('on a phone that cannot fold, the lid button bakes: 30 seconds is perfect', async () => {
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });
     const user = userEvent.setup();
     render(<App />);
-    for (let i = 0; i < 3; i++) await user.click(slot(1));
+    await prepare(1);
 
     await user.click(screen.getByRole('button', { name: '뚜껑 닫기' }));
     expect(screen.getByRole('status')).toHaveTextContent('굽는 중');
@@ -89,7 +131,7 @@ describe('baking', () => {
   it('folding the phone closes the lid and unfolding opens it', async () => {
     const user = userEvent.setup();
     render(<App />);
-    for (let i = 0; i < 3; i++) await user.click(slot(1));
+    await prepare(1);
 
     const resize = async (w: number) => {
       await act(async () => {
@@ -115,7 +157,7 @@ describe('baking', () => {
   it('fold mode: no lid buttons at all; the cover screen shows the timer', async () => {
     const user = userEvent.setup();
     render(<App />);
-    for (let i = 0; i < 3; i++) await user.click(slot(1));
+    await prepare(1);
     expect(screen.queryByRole('button', { name: /뚜껑/ })).toBeNull();
     expect(screen.getByText('폰을 접으면 뚜껑이 닫혀요')).toBeInTheDocument();
     await fold(412);
@@ -136,7 +178,7 @@ describe('baking', () => {
     expect(mode).toBeChecked();
     await user.click(mode);
     await user.keyboard('{Escape}');
-    for (let i = 0; i < 3; i++) await user.click(slot(1));
+    await prepare(1);
     expect(screen.queryByText('폰을 접으면 뚜껑이 닫혀요')).toBeNull();
     await fold(412);
     expect(screen.queryByRole('timer')).toBeNull();
@@ -152,10 +194,9 @@ describe('baking', () => {
   });
 
   it('charges for batter and filling', async () => {
-    const user = userEvent.setup();
     render(<App />);
-    await user.click(slot(1));
-    await user.click(slot(1));
+    await pourIn(1);
+    await fillIn(1);
     expect(screen.getByLabelText('가진 돈 2,800원')).toBeInTheDocument();
   });
 
@@ -179,17 +220,9 @@ describe('baking', () => {
     expect(screen.getByRole('status')).toHaveTextContent('폰을 펴서 반죽을 부어요');
   });
 
-  it('fills every slot one step with one button', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await user.click(screen.getByRole('button', { name: '한 번에 채우기' }));
-    expect(slot(3)).toHaveAccessibleName('3번 칸: 반죽');
-  });
-
   it('remembers the game after a reload', async () => {
-    const user = userEvent.setup();
     const { unmount } = render(<App />);
-    await user.click(slot(2));
+    await pourIn(2);
     act(() => {
       document.dispatchEvent(new Event('visibilitychange'));
     });
