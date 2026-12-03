@@ -34,6 +34,8 @@ export interface Order {
   patienceMs: number;
   /** Which customer face to draw. */
   face: number;
+  /** Some customers care about the crispy edge: only with it, or only without. */
+  edge?: 'with' | 'without';
 }
 
 export type UpgradeId =

@@ -7,7 +7,7 @@ import { CustomerLine } from './Customers.tsx';
 import { LidButton } from './LidButton.tsx';
 import { FullscreenButton } from './FullscreenButton.tsx';
 import { GoalBar, MoneyBadge } from './Money.tsx';
-import { BATTER_COST, FILLING_COST, payFor } from './game/economy.ts';
+import { BATTER_COST, FILLING_COST, fits, payFor, PREF_TIP } from './game/economy.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
 import { pourCue, slotLevel, topLevel } from './game/pour.ts';
 import type { Cue } from './game/cues.ts';
@@ -221,11 +221,14 @@ export function Shop({
     const chosen = selected.filter((id) => game.tray.some((b) => b.id === id));
     const ids = chosen.length > 0 ? chosen : pickFor(order, game.tray);
     const name = FILLING_NAME[order.filling];
+    const kind =
+      order.edge === 'with' ? '테두리 바삭 ' : order.edge === 'without' ? '테두리 없는 ' : '';
     if (!ids) {
-      const have = game.tray.filter(
-        (b) => b.filling === order.filling && b.doneness !== 'burnt',
-      ).length;
-      setNotice({ text: `${name} 붕어빵이 ${order.count - have}개 더 필요해요`, kind: 'warn' });
+      const have = game.tray.filter((b) => fits(order, b)).length;
+      setNotice({
+        text: `${kind}${name} 붕어빵이 ${order.count - have}개 더 필요해요`,
+        kind: 'warn',
+      });
       return;
     }
     const idSet = new Set(ids);
@@ -238,8 +241,10 @@ export function Shop({
     }
     update((g) => serve(g, order.id, ids));
     setSelected([]);
+    const prefTip = order.edge ? PREF_TIP * order.count : 0;
     const extras = [
-      tip && `팁 ${tip}원`,
+      tip - prefTip && `팁 ${tip - prefTip}원`,
+      prefTip && `취향 팁 ${prefTip}원`,
       wings && `바삭 테두리 · 평판 +${wings * REP_PER_EDGE}`,
     ].filter(Boolean);
     setNotice({
