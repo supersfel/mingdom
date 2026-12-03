@@ -467,4 +467,26 @@ describe('App', () => {
     expect(writeText).toHaveBeenCalledWith('#6 관리 대시보드 만들기 ');
     expect(await within(sheet).findByText(/복사했어요/)).toBeInTheDocument();
   });
+
+  it('asks in my PC session once its address is saved', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const now = await screen.findByRole('region', { name: '지금 하는 일' });
+    await user.click(within(now).getByRole('button', { name: /관리 대시보드 만들기/ }));
+    const sheet = await screen.findByRole('dialog');
+    await user.click(within(sheet).getByRole('button', { name: /PC 세션 주소/ }));
+    const field = within(sheet).getByRole('textbox', { name: 'Claude 세션 주소' });
+    await user.type(field, 'https://evil.example/x');
+    await user.click(within(sheet).getByRole('button', { name: '저장' }));
+    expect(within(sheet).getByRole('alert')).toHaveTextContent('claude.ai');
+    await user.clear(field);
+    await user.type(field, 'https://claude.ai/code/session_abc');
+    await user.click(within(sheet).getByRole('button', { name: '저장' }));
+    expect(within(sheet).getByRole('link', { name: 'Claude에게 물어보기' })).toHaveAttribute(
+      'href',
+      'https://claude.ai/code/session_abc',
+    );
+    expect(localStorage.getItem('hq-claude-session')).toBe('https://claude.ai/code/session_abc');
+    localStorage.clear();
+  });
 });

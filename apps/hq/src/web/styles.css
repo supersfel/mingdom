@@ -802,6 +802,51 @@ h2 {
   background: var(--press);
   color: var(--text);
 }
+.session-link__toggle {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 4px;
+  font-size: 13px;
+  color: var(--sub);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.session-link {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+.session-link__label {
+  font-size: 13px;
+  color: var(--sub);
+}
+.session-link input {
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+.session-link__error {
+  font-size: 13px;
+  color: var(--red-text);
+}
+.session-link__buttons {
+  display: flex;
+  gap: 8px;
+}
+.session-link__buttons .button {
+  margin-top: 0;
+  height: 44px;
+  padding: 0 20px;
+  font-size: 15px;
+}
 
 /* Bottom sheet */
 .sheet-backdrop {
