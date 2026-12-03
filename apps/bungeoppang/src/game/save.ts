@@ -80,6 +80,13 @@ export function load(text: string | null): GameState {
     ...data,
     levels: { ...fresh.levels, ...data.levels },
     mold: { ...fresh.mold, ...data.mold },
-    stats: { ...fresh.stats, ...data.stats },
+    stats: {
+      ...fresh.stats,
+      ...data.stats,
+      reputation:
+        isNum(data.stats.reputation) && data.stats.reputation >= 0 && data.stats.reputation <= 100
+          ? data.stats.reputation
+          : 0,
+    },
   } as GameState);
 }

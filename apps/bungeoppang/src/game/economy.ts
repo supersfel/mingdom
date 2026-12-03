@@ -13,14 +13,13 @@ const TIP_PER_PERFECT = 100;
 
 const round10 = (n: number) => Math.round(n / 10) * 10;
 
-/** Crispy wings are a treat customers pay a little extra for; a thin bread sells for less. */
-export const WINGS_BONUS = 100;
+/** A thin bread sells for less. (A crispy edge sells at the normal price but builds reputation.) */
 const THIN_MULTIPLIER = 0.7;
 
 export function priceOf(bread: Bread): number {
   if (bread.doneness === 'burnt') return 0;
   const base = BASE_PRICE[bread.filling] * MULTIPLIER[bread.doneness];
-  return round10(bread.thin ? base * THIN_MULTIPLIER : base) + (bread.wings ? WINGS_BONUS : 0);
+  return round10(bread.thin ? base * THIN_MULTIPLIER : base);
 }
 
 /** What a customer pays for these breads; `ok` is false when the order is not met. */
@@ -38,6 +37,8 @@ export function payFor(order: Order, breads: Bread[]): { ok: boolean; pay: numbe
 export const START_MONEY = 3_000;
 /** Batter for one cavity, including the top layer poured over the filling. */
 export const BATTER_COST = 100;
+/** The extra batter that runs over the edge of a cavity (paid once, as it spills). */
+export const SPILL_COST = 50;
 /** Filling for one cavity: about a fifth of what the bread sells for. */
 export const FILLING_COST: Record<Filling, number> = {
   redBean: 100,

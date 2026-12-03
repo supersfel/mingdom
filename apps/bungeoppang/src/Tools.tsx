@@ -71,7 +71,7 @@ export function Spoon({ color }: { color: string }) {
 }
 
 const pct = (level: number) => `${(Math.min(level, LEVEL_MAX) / LEVEL_MAX) * 100}%`;
-const SAY = { thin: '조금 더', good: '딱 좋아요', wings: '넘쳐요! 날개' } as const;
+const SAY = { thin: '조금 더', good: '딱 좋아요', wings: '넘쳐요! 테두리' } as const;
 
 /** How full the cavity is while pouring, with the "just right" band marked. */
 export function PourGauge({ level }: { level: number }) {

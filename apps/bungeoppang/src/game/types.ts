@@ -5,7 +5,7 @@ export interface Bread {
   id: number;
   filling: Filling;
   doneness: Doneness;
-  /** Batter ran over the edge: crispy wings (날개). */
+  /** Batter ran over the edge and baked into a crispy square edge in the shape of the mold (테두리). */
   wings?: boolean;
   /** Too little batter: a thin, flat bread. */
   thin?: boolean;
@@ -53,6 +53,8 @@ export interface Stats {
   sold: number;
   missed: number;
   earnedToday: number;
+  /** How well known the shop is (0–100): crispy-edged breads raise it, lost customers lower it. */
+  reputation: number;
   bestDay: number;
   /** Local date (YYYY-MM-DD) that earnedToday belongs to. */
   day: string;

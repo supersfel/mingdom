@@ -64,11 +64,11 @@ describe('what the pour does to the bread', () => {
     expect(bread.thin).toBeFalsy();
   });
 
-  it('overflowing grows crispy wings, which customers pay a little extra for', () => {
+  it('overflowing bakes a crispy square edge, sold at the normal price', () => {
     const bread = bakeOne(make(1, 1.4));
     expect(bread.wings).toBe(true);
     const plain = { ...bread, wings: false };
-    expect(priceOf(bread)).toBeGreaterThan(priceOf(plain));
+    expect(priceOf(bread)).toBe(priceOf(plain));
   });
 
   it('too little batter makes a thin bread that sells for less', () => {

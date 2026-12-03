@@ -1,6 +1,6 @@
 import { judge } from './bake.ts';
-import { POUR_FULL_MS, levelAfter, slotLevel, slotZone, topLevel } from './pour.ts';
-import { BATTER_COST, FILLING_COST, payFor, START_MONEY } from './economy.ts';
+import { POUR_FULL_MS, SPILL_FROM, levelAfter, slotLevel, slotZone, topLevel } from './pour.ts';
+import { BATTER_COST, FILLING_COST, payFor, START_MONEY, SPILL_COST } from './economy.ts';
 import { FILLINGS } from './labels.ts';
 import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
 
@@ -110,7 +110,16 @@ export function newGame(): GameState {
     tray: [],
     customers: [],
     lastBake: null,
-    stats: { baked: 0, perfect: 0, sold: 0, missed: 0, earnedToday: 0, bestDay: 0, day: '' },
+    stats: {
+      baked: 0,
+      perfect: 0,
+      sold: 0,
+      missed: 0,
+      earnedToday: 0,
+      bestDay: 0,
+      day: '',
+      reputation: 0,
+    },
     nextId: 1,
   };
 }
@@ -140,8 +149,20 @@ export const perfectBonusMs = (g: GameState) => g.levels.goodMold * MOLD_BONUS_M
 export const bakeUnitMs = (g: GameState) =>
   FIRE_UNIT_MS[g.levels.fire] ?? FIRE_UNIT_MS.at(-1) ?? 2_000;
 
-/** How often a new customer shows up. */
-export const customerEveryMs = (g: GameState) => 15_000 - g.levels.sign * 3_000;
+/** Reputation points: a crispy-edged bread sold, a customer who gave up waiting. */
+export const REP_PER_EDGE = 3;
+export const REP_PER_MISS = 2;
+export const REP_MAX = 100;
+const rep = (g: GameState) => Math.min(REP_MAX, Math.max(0, g.stats.reputation ?? 0)) / REP_MAX;
+const withRep = (g: GameState, change: number) =>
+  Math.min(REP_MAX, Math.max(0, (g.stats.reputation ?? 0) + change));
+
+/** How often a new customer shows up: the sign and a good name bring them sooner. */
+export const customerEveryMs = (g: GameState) =>
+  Math.round((15_000 - g.levels.sign * 3_000) * (1 - 0.3 * rep(g)));
+
+/** Customers of a well-known shop wait longer (×1 to ×1.25). */
+export const patienceBonus = (g: GameState) => 1 + 0.25 * rep(g);
 
 function updateSlot(g: GameState, i: number, from: Slot['stage'], next: (s: Slot) => Slot | null) {
   const slot = g.mold.slots[i];
@@ -184,6 +205,27 @@ function charge(before: GameState, after: GameState, cost: number): GameState {
  * batter, then the level rises; over the filling it pours the top layer.
  */
 export function pourInto(g: GameState, i: number, ms: number): GameState {
+  const poured = pourLayer(g, i, ms);
+  if (poured === g) return g;
+  const peak = (x: GameState) => {
+    const s = x.mold.slots[i];
+    return Math.max(slotLevel(s), topLevel(s));
+  };
+  if (peak(g) > SPILL_FROM || peak(poured) <= SPILL_FROM) return poured;
+  // Batter runs over the edge: that extra batter costs a little; without the money it stops at the brim.
+  if (poured.money >= SPILL_COST) return { ...poured, money: poured.money - SPILL_COST };
+  const slots = poured.mold.slots.slice();
+  const s = slots[i];
+  if (s && s.stage !== 'empty') {
+    slots[i] =
+      s.stage === 'topped' && topLevel(s) > SPILL_FROM
+        ? { ...s, top: SPILL_FROM }
+        : { ...s, level: Math.min(slotLevel(s), SPILL_FROM) };
+  }
+  return { ...poured, mold: { ...poured.mold, slots } };
+}
+
+function pourLayer(g: GameState, i: number, ms: number): GameState {
   const slot = g.mold.slots[i];
   if (!slot || !(ms > 0) || freshIn(g, i) || ashIn(g, i)) return g;
   switch (slot.stage) {
@@ -312,7 +354,7 @@ export function spawnCustomer(g: GameState, now: number, random: () => number): 
     filling,
     count,
     arrivedAt: now,
-    patienceMs: wish ? WISH_PATIENCE_MS : 50_000 + count * 10_000,
+    patienceMs: wish ? WISH_PATIENCE_MS : Math.round((50_000 + count * 10_000) * patienceBonus(g)),
     face,
   };
   return { ...g, customers: [...g.customers, order], nextId: g.nextId + 1 };
@@ -326,7 +368,15 @@ export function dropImpatient(g: GameState, now: number): GameState {
   if (staying.length === g.customers.length) return g;
   // Someone who wanted a filling you could not bake yet is not a customer you let down.
   const missed = g.customers.filter((c) => !staying.includes(c) && !isWish(g, c)).length;
-  return { ...g, customers: staying, stats: { ...g.stats, missed: g.stats.missed + missed } };
+  return {
+    ...g,
+    customers: staying,
+    stats: {
+      ...g.stats,
+      missed: g.stats.missed + missed,
+      reputation: withRep(g, -missed * REP_PER_MISS),
+    },
+  };
 }
 
 export function serve(g: GameState, orderId: number, breadIds: number[]): GameState {
@@ -346,6 +396,7 @@ export function serve(g: GameState, orderId: number, breadIds: number[]): GameSt
     stats: {
       ...g.stats,
       sold: g.stats.sold + breads.length,
+      reputation: withRep(g, breads.filter((b) => b.wings).length * REP_PER_EDGE),
       earnedToday,
       bestDay: Math.max(g.stats.bestDay, earnedToday),
     },

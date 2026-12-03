@@ -153,6 +153,12 @@ export function RecordsScreen({
           </span>
           <strong aria-hidden>{won(s.earnedToday)}</strong>
         </div>
+        <div className="stat" aria-label={`가게 평판 ${s.reputation ?? 0}점`}>
+          <span className="stat__label" aria-hidden>
+            가게 평판
+          </span>
+          <strong aria-hidden>{`${s.reputation ?? 0}점`}</strong>
+        </div>
         <div className="stat" aria-label={`최고 기록 ${won(s.bestDay)}`}>
           <span className="stat__label" aria-hidden>
             최고 기록

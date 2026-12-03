@@ -87,15 +87,15 @@ export function Bun({
   look: BunLook;
   filling?: Filling;
   label?: string | undefined;
-  /** Batter level while pouring (1 = to the brim, past SPILL_FROM it spills into wings). */
+  /** Batter level while pouring (1 = to the brim, past SPILL_FROM it spills over into the square edge). */
   fill?: number;
-  /** Baked with crispy wings (batter ran over the edge). */
+  /** Baked with a crispy square edge (batter ran over the cavity). */
   wings?: boolean;
   /** Baked from too little batter: smaller and flatter. */
   thin?: boolean;
 }) {
   const c = LOOK[look];
-  // Raw batter grows with its level; a spill shows as a wing around the fish.
+  // Raw batter grows with its level; a spill spreads into a square sheet around the fish.
   const grow = baked(look) ? (thin ? 0.86 : 1) : 0.45 + 0.55 * Math.min(1, fill);
   const wing = baked(look) ? (wings ? 1 : 0) : Math.min(1, Math.max(0, (fill - SPILL_FROM) / 0.3));
   const f = FILLING_ART[filling];
@@ -110,7 +110,7 @@ export function Bun({
       focusable="false"
     >
       {wing > 0 && (
-        <g className="bun__wing" opacity={wing} transform={around(0.8 + 0.2 * wing)}>
+        <g className="bun__wing" opacity={wing} transform={around(0.7 + 0.3 * wing)}>
           <path d={WING} fill={c.wing} opacity={baked(look) ? 0.95 : 0.88} />
           {crusty && <path d={WING} fill="#000" filter="url(#bp-crust)" />}
         </g>
