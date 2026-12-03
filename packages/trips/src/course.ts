@@ -37,7 +37,11 @@ export function daysUsing(course: Course, id: string): string[] {
 }
 
 /** Reads a saved course; anything malformed or unknown is dropped instead of crashing. */
-export function parseCourse(raw: string | null, knownIds: ReadonlySet<string>): Course {
+export function parseCourse(
+  raw: string | null,
+  known: ReadonlySet<string> | ((id: string) => boolean),
+): Course {
+  const isKnown = typeof known === 'function' ? known : (id: string) => known.has(id);
   if (!raw) return {};
   let data: unknown;
   try {
@@ -49,7 +53,7 @@ export function parseCourse(raw: string | null, knownIds: ReadonlySet<string>): 
   const course: Course = {};
   for (const [date, ids] of Object.entries(data)) {
     if (!Array.isArray(ids)) continue;
-    const kept = ids.filter((id): id is string => typeof id === 'string' && knownIds.has(id));
+    const kept = ids.filter((id): id is string => typeof id === 'string' && isKnown(id));
     if (kept.length) course[date] = [...new Set(kept)];
   }
   return course;

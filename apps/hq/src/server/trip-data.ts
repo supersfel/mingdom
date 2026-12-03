@@ -1,0 +1,269 @@
+import { Hono, type Context, type MiddlewareHandler } from 'hono';
+
+/** The small slice of Cloudflare D1 we use (so tests can plug in node:sqlite). */
+export interface D1Stmt {
+  bind(...values: unknown[]): D1Stmt;
+  all<T>(): Promise<{ results: T[] }>;
+  first<T>(): Promise<T | null>;
+  run(): Promise<unknown>;
+}
+export interface D1Like {
+  prepare(sql: string): D1Stmt;
+  batch(statements: D1Stmt[]): Promise<unknown>;
+}
+
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS trip_entries (
+    id TEXT PRIMARY KEY,
+    trip_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    scope TEXT NOT NULL,
+    title TEXT NOT NULL DEFAULT '',
+    body TEXT NOT NULL DEFAULT '',
+    url TEXT NOT NULL DEFAULT '',
+    time TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+  )`,
+  'CREATE INDEX IF NOT EXISTS trip_entries_trip ON trip_entries (trip_id)',
+  `CREATE TABLE IF NOT EXISTS trip_course (
+    trip_id TEXT PRIMARY KEY,
+    data TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  )`,
+];
+
+const LIMITS = {
+  title: 120,
+  body: 4000,
+  url: 500,
+  entriesPerTrip: 500,
+  perDay: 50,
+  days: 31,
+  idLen: 80,
+};
+const TRIP_ID = /^[a-z0-9-]{1,40}$/;
+const SCOPE = /^(trip|\d{4}-\d{2}-\d{2}|[a-z0-9:_-]{1,80})$/;
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+const KINDS = ['note', 'link', 'place'] as const;
+type Kind = (typeof KINDS)[number];
+
+interface Row {
+  id: string;
+  kind: Kind;
+  scope: string;
+  title: string;
+  body: string;
+  url: string;
+  time: string;
+  created_at: string;
+}
+
+type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
+const bad = (error: string): { ok: false; error: string } => ({ ok: false, error });
+
+const text = (v: unknown, max: number) =>
+  typeof v === 'string' && v.length <= max ? v.trim() : v === undefined ? '' : null;
+
+function cleanUrl(v: unknown): string | null {
+  const raw = text(v, LIMITS.url);
+  if (raw === null) return null;
+  if (!raw) return '';
+  try {
+    const u = new URL(raw);
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
+function parseEntry(input: unknown, partial: boolean): Parsed<Partial<Row>> {
+  if (!input || typeof input !== 'object' || Array.isArray(input))
+    return bad('내용이 올바르지 않아요.');
+  const i = input as Record<string, unknown>;
+  const out: Partial<Row> = {};
+  if (!partial || i.scope !== undefined) {
+    if (typeof i.scope !== 'string' || !SCOPE.test(i.scope))
+      return bad('위치(scope)가 올바르지 않아요.');
+    out.scope = i.scope;
+  }
+  for (const [key, max] of [
+    ['title', LIMITS.title],
+    ['body', LIMITS.body],
+  ] as const) {
+    if (!partial || i[key] !== undefined) {
+      const v = text(i[key], max);
+      if (v === null) return bad(`${key === 'title' ? '제목' : '메모'}가 너무 길어요.`);
+      out[key] = v;
+    }
+  }
+  if (!partial || i.url !== undefined) {
+    const v = cleanUrl(i.url);
+    if (v === null) return bad('링크는 http(s) 주소여야 해요.');
+    out.url = v;
+  }
+  if (!partial || i.time !== undefined) {
+    const v = text(i.time, 5);
+    if (v === null || (v && !TIME.test(v))) return bad('시간은 HH:MM 형식이에요.');
+    out.time = v;
+  }
+  if (!partial) {
+    const kind = i.kind === undefined ? (out.url ? 'link' : 'note') : i.kind;
+    if (!KINDS.includes(kind as Kind)) return bad('종류가 올바르지 않아요.');
+    out.kind = kind as Kind;
+    if (kind === 'place' ? !out.title : !out.body && !out.title && !out.url)
+      return bad(kind === 'place' ? '장소 이름이 필요해요.' : '저장할 내용이 없어요.');
+  }
+  return { ok: true, value: out };
+}
+
+function parseCourse(input: unknown): Parsed<Record<string, string[]>> {
+  if (!input || typeof input !== 'object' || Array.isArray(input))
+    return bad('코스가 올바르지 않아요.');
+  const entries = Object.entries(input);
+  if (entries.length > LIMITS.days) return bad('코스 날짜가 너무 많아요.');
+  const course: Record<string, string[]> = {};
+  for (const [date, ids] of entries) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) && date !== 'trip')
+      return bad('코스 날짜가 올바르지 않아요.');
+    if (
+      !Array.isArray(ids) ||
+      ids.length > LIMITS.perDay ||
+      !ids.every((id) => typeof id === 'string' && id.length > 0 && id.length <= LIMITS.idLen)
+    )
+      return bad('코스 장소가 올바르지 않아요.');
+    if (ids.length) course[date] = ids as string[];
+  }
+  return { ok: true, value: course };
+}
+
+export interface TripRoutesOptions {
+  db: D1Like | undefined;
+  getToken: (c: Context) => Promise<string | null>;
+  now: () => Date;
+}
+
+/** Notes, links, user-added places and the chosen course of each trip (Cloudflare D1). */
+export function createTripRoutes({ db, getToken, now }: TripRoutesOptions) {
+  const routes = new Hono();
+  let ready: Promise<void> | null = null;
+  // Tables are created on first use; a failed attempt is retried, never cached.
+  const ensure = (d: D1Like) =>
+    (ready ??= d
+      .batch(SCHEMA.map((sql) => d.prepare(sql)))
+      .then(() => undefined)
+      .catch((error: unknown) => {
+        ready = null;
+        throw error;
+      }));
+
+  const guard: MiddlewareHandler = async (c, next) => {
+    if ((await getToken(c)) === null) return c.json({ error: '로그인이 필요해요.' }, 401);
+    if (!db) return c.json({ error: '저장소가 아직 연결되지 않았어요.' }, 503);
+    if (!TRIP_ID.test(c.req.param('tripId') ?? ''))
+      return c.json({ error: '여행 주소가 올바르지 않아요.' }, 400);
+    if (c.req.method !== 'GET' && !c.req.header('content-type')?.startsWith('application/json'))
+      return c.json({ error: 'JSON만 받을 수 있어요.' }, 415);
+    await ensure(db);
+    await next();
+  };
+  routes.use('/:tripId', guard);
+  routes.use('/:tripId/*', guard);
+
+  const readBody = async (c: Context): Promise<unknown> => c.req.json().catch(() => null);
+
+  routes.get('/:tripId', async (c) => {
+    const trip = c.req.param('tripId');
+    const entries = await db!
+      .prepare(
+        'SELECT id, kind, scope, title, body, url, time, created_at FROM trip_entries WHERE trip_id = ? ORDER BY rowid',
+      )
+      .bind(trip)
+      .all<Row>();
+    const saved = await db!
+      .prepare('SELECT data FROM trip_course WHERE trip_id = ?')
+      .bind(trip)
+      .first<{ data: string }>();
+    return c.json({
+      entries: entries.results,
+      course: saved ? (JSON.parse(saved.data) as unknown) : {},
+    });
+  });
+
+  routes.post('/:tripId/entries', async (c) => {
+    const trip = c.req.param('tripId');
+    const parsed = parseEntry(await readBody(c), false);
+    if (!parsed.ok) return c.json({ error: parsed.error }, 400);
+    const count = await db!
+      .prepare('SELECT COUNT(*) AS n FROM trip_entries WHERE trip_id = ?')
+      .bind(trip)
+      .first<{ n: number }>();
+    if ((count?.n ?? 0) >= LIMITS.entriesPerTrip)
+      return c.json({ error: '이 여행에 더는 저장할 수 없어요.' }, 409);
+    const v = parsed.value;
+    const row: Row = {
+      id: crypto.randomUUID(),
+      kind: v.kind!,
+      scope: v.scope!,
+      title: v.title ?? '',
+      body: v.body ?? '',
+      url: v.url ?? '',
+      time: v.time ?? '',
+      created_at: now().toISOString(),
+    };
+    await db!
+      .prepare(
+        'INSERT INTO trip_entries (id, trip_id, kind, scope, title, body, url, time, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      )
+      .bind(
+        row.id,
+        trip,
+        row.kind,
+        row.scope,
+        row.title,
+        row.body,
+        row.url,
+        row.time,
+        row.created_at,
+      )
+      .run();
+    return c.json(row, 201);
+  });
+
+  routes.patch('/:tripId/entries/:id', async (c) => {
+    const parsed = parseEntry(await readBody(c), true);
+    if (!parsed.ok) return c.json({ error: parsed.error }, 400);
+    const fields = Object.entries(parsed.value).filter(([k]) => k !== 'kind' && k !== 'id');
+    if (!fields.length) return c.json({ error: '고칠 내용이 없어요.' }, 400);
+    // Column names come from our own fixed key set above, never from the request.
+    const set = fields.map(([k]) => `${k} = ?`).join(', ');
+    const result = (await db!
+      .prepare(`UPDATE trip_entries SET ${set} WHERE id = ? AND trip_id = ? RETURNING id`)
+      .bind(...fields.map(([, v]) => v), c.req.param('id'), c.req.param('tripId'))
+      .first<{ id: string }>()) as { id: string } | null;
+    return result ? c.json({ ok: true }) : c.json({ error: '찾을 수 없어요.' }, 404);
+  });
+
+  routes.delete('/:tripId/entries/:id', async (c) => {
+    const result = await db!
+      .prepare('DELETE FROM trip_entries WHERE id = ? AND trip_id = ? RETURNING id')
+      .bind(c.req.param('id'), c.req.param('tripId'))
+      .first<{ id: string }>();
+    return result ? c.json({ ok: true }) : c.json({ error: '찾을 수 없어요.' }, 404);
+  });
+
+  routes.put('/:tripId/course', async (c) => {
+    const body = (await readBody(c)) as { course?: unknown } | null;
+    const parsed = parseCourse(body?.course);
+    if (!parsed.ok) return c.json({ error: parsed.error }, 400);
+    await db!
+      .prepare(
+        `INSERT INTO trip_course (trip_id, data, updated_at) VALUES (?, ?, ?)
+         ON CONFLICT(trip_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at`,
+      )
+      .bind(c.req.param('tripId'), JSON.stringify(parsed.value), now().toISOString())
+      .run();
+    return c.json({ ok: true });
+  });
+
+  return routes;
+}

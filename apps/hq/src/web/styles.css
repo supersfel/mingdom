@@ -2022,3 +2022,118 @@ h2 {
 .course-item__btns button:disabled {
   opacity: 0.35;
 }
+
+/* 여행 · 메모·링크·내 장소 */
+.notes-view {
+  display: grid;
+  gap: 14px;
+}
+.notes {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.place .notes {
+  padding: 10px 0 0;
+  box-shadow: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.notes__title {
+  font-size: 17px;
+  font-weight: 800;
+}
+.notes__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.note {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--press);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.note a {
+  color: var(--primary-text);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.note__url {
+  font-size: 12px;
+  color: var(--sub);
+}
+.note__btns {
+  display: flex;
+  gap: 8px;
+}
+.note__btns button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.notes__form {
+  display: grid;
+  gap: 10px;
+}
+.notes__form label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 700;
+}
+.notes__form textarea,
+.notes__form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--faint);
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+}
+.notes__save {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--text);
+  color: var(--on-text);
+  font-size: 15px;
+  font-weight: 800;
+}
+.notes__error {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red-text);
+}
+.places__add,
+.place__notes-toggle {
+  min-height: 44px;
+  border-radius: 14px;
+  background: var(--press);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+}
+.place__delete {
+  min-height: 40px;
+  border-radius: 12px;
+  background: var(--red-soft);
+  color: var(--red-text);
+  font-size: 13px;
+  font-weight: 800;
+}

@@ -1,0 +1,191 @@
+import { PLACES, parseCourse, type Course, type Place } from '@mingdom/trips';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+export interface Entry {
+  id: string;
+  kind: 'note' | 'link' | 'place';
+  /** 'trip', a date (YYYY-MM-DD), or a place id. */
+  scope: string;
+  title: string;
+  body: string;
+  url: string;
+  time: string;
+}
+
+export type NewEntry = Partial<Omit<Entry, 'id'>> & Pick<Entry, 'scope'>;
+
+export interface TripStore {
+  /** loading → ready (server saves) or offline (server unreachable: course stays on this phone). */
+  status: 'loading' | 'ready' | 'offline';
+  entries: Entry[];
+  course: Course;
+  places: Place[];
+  setCourse: (next: Course) => void;
+  /** Resolves to an error message, or null when saved. */
+  add: (input: NewEntry) => Promise<string | null>;
+  update: (
+    id: string,
+    patch: Partial<Pick<Entry, 'title' | 'body' | 'url' | 'time'>>,
+  ) => Promise<string | null>;
+  remove: (id: string) => Promise<string | null>;
+}
+
+const OFFLINE = '저장소에 연결하지 못해 저장할 수 없어요. 잠시 뒤 다시 시도해 주세요.';
+const customId = (entry: Entry) => `u:${entry.id}`;
+const localKey = (tripId: string) => `mingdom.trips.course.${tripId}`;
+const isKnownId = (id: string) => id.startsWith('u:') || PLACES.some((p) => p.id === id);
+
+/** A place the user added by hand, shaped like a candidate so cards and courses can reuse it. */
+export function entryToPlace(entry: Entry): Place {
+  return {
+    id: customId(entry),
+    name: entry.title,
+    ja: entry.title,
+    area: 'nagoya',
+    category: 'sight',
+    blurb: entry.body,
+    ...(entry.time ? { hours: entry.time } : {}),
+    map: entry.title,
+    sources: entry.url ? [{ label: '내 링크', url: entry.url }] : [],
+    checked: '',
+  };
+}
+
+function readLocal(tripId: string): Course {
+  try {
+    return parseCourse(localStorage.getItem(localKey(tripId)), isKnownId);
+  } catch {
+    return {};
+  }
+}
+
+async function call(
+  tripId: string,
+  path: string,
+  init?: RequestInit,
+): Promise<{ ok: boolean; data: unknown; error?: string }> {
+  try {
+    const res = await fetch(`/api/trips/${tripId}${path}`, {
+      credentials: 'same-origin',
+      ...init,
+      headers: { 'content-type': 'application/json', ...init?.headers },
+    });
+    const data: unknown = await res.json().catch(() => ({}));
+    if (res.ok) return { ok: true, data };
+    const message = (data as { error?: string }).error;
+    return {
+      ok: false,
+      data,
+      error: res.status === 401 ? '다시 로그인해 주세요.' : (message ?? OFFLINE),
+    };
+  } catch {
+    return { ok: false, data: null, error: OFFLINE };
+  }
+}
+
+/** Notes, links, my places (server, D1) and the chosen course (server, with a copy on this phone). */
+export function useTripStore(tripId: string): TripStore {
+  const [status, setStatus] = useState<TripStore['status']>('loading');
+  const [entries, setEntries] = useState<Entry[]>([]);
+  const [course, setCourseState] = useState<Course>(() => readLocal(tripId));
+  const live = useRef(status);
+  live.current = status;
+
+  const saveLocal = (next: Course) => {
+    try {
+      localStorage.setItem(localKey(tripId), JSON.stringify(next));
+    } catch {
+      // Private mode or full storage: the course still works until the tab closes.
+    }
+  };
+
+  useEffect(() => {
+    let stale = false;
+    void call(tripId, '').then((res) => {
+      if (stale) return;
+      if (!res.ok) return setStatus('offline');
+      const body = res.data as { entries?: Entry[]; course?: Course };
+      setEntries(body.entries ?? []);
+      const remote = body.course ?? {};
+      if (Object.keys(remote).length) {
+        setCourseState(remote);
+        saveLocal(remote);
+      } else {
+        // First visit after the server arrived: move the course kept on this phone up.
+        const local = readLocal(tripId);
+        if (Object.keys(local).length)
+          void call(tripId, '/course', { method: 'PUT', body: JSON.stringify({ course: local }) });
+      }
+      setStatus('ready');
+    });
+    return () => {
+      stale = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tripId]);
+
+  const setCourse = useCallback(
+    (next: Course) => {
+      setCourseState(next);
+      saveLocal(next);
+      if (live.current !== 'offline')
+        void call(tripId, '/course', { method: 'PUT', body: JSON.stringify({ course: next }) });
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [tripId],
+  );
+
+  const add = useCallback(
+    async (input: NewEntry) => {
+      const res = await call(tripId, '/entries', { method: 'POST', body: JSON.stringify(input) });
+      if (!res.ok) return res.error ?? OFFLINE;
+      setEntries((list) => [...list, res.data as Entry]);
+      return null;
+    },
+    [tripId],
+  );
+
+  const update = useCallback(
+    async (id: string, patch: Partial<Pick<Entry, 'title' | 'body' | 'url' | 'time'>>) => {
+      const res = await call(tripId, `/entries/${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify(patch),
+      });
+      if (!res.ok) return res.error ?? OFFLINE;
+      setEntries((list) => list.map((e) => (e.id === id ? { ...e, ...patch } : e)));
+      return null;
+    },
+    [tripId],
+  );
+
+  const remove = useCallback(
+    async (id: string) => {
+      const res = await call(tripId, `/entries/${id}`, { method: 'DELETE' });
+      if (!res.ok) return res.error ?? OFFLINE;
+      setEntries((list) => list.filter((e) => e.id !== id));
+      // A deleted place of mine must also leave the course.
+      setCourseState((c) => {
+        const gone = `u:${id}`;
+        if (!Object.values(c).some((ids) => ids.includes(gone))) return c;
+        const next = Object.fromEntries(
+          Object.entries(c)
+            .map(([d, ids]) => [d, ids.filter((x) => x !== gone)] as const)
+            .filter(([, ids]) => ids.length),
+        );
+        saveLocal(next);
+        void call(tripId, '/course', { method: 'PUT', body: JSON.stringify({ course: next }) });
+        return next;
+      });
+      return null;
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [tripId],
+  );
+
+  const places = useMemo(
+    () => [...PLACES, ...entries.filter((e) => e.kind === 'place').map(entryToPlace)],
+    [entries],
+  );
+
+  return { status, entries, course, places, setCourse, add, update, remove };
+}
