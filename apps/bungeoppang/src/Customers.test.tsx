@@ -85,13 +85,15 @@ describe('the tray', () => {
     seed({ tray: [bread(1, 'burnt'), bread(2, 'perfect')] });
     render(<App />);
     const tray = screen.getByRole('region', { name: '진열대' });
-    await user.click(within(tray).getByRole('button', { name: '탐 팥 붕어빵' }));
-    expect(within(tray).getByRole('button', { name: '탐 팥 붕어빵' })).toHaveAttribute(
+    await user.click(within(tray).getByRole('button', { name: '새까맣게 탄 팥 붕어빵' }));
+    expect(within(tray).getByRole('button', { name: '새까맣게 탄 팥 붕어빵' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
     await user.click(within(tray).getByRole('button', { name: '고른 1개 쓰레기통에 버리기' }));
-    expect(within(tray).queryByRole('button', { name: '탐 팥 붕어빵' })).not.toBeInTheDocument();
+    expect(
+      within(tray).queryByRole('button', { name: '새까맣게 탄 팥 붕어빵' }),
+    ).not.toBeInTheDocument();
   });
 });
 

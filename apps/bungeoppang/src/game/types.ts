@@ -11,6 +11,8 @@ export interface Bread {
   thin?: boolean;
   /** Never covered with batter on top: the filling shows. A mistake, not for sale. */
   open?: boolean;
+  /** Batter baked with no filling inside. `filling` is only a placeholder. A mistake, not for sale. */
+  hollow?: boolean;
 }
 
 /** `level`: how full the bottom layer is (1 = to the brim); `top`: the layer over the filling. */

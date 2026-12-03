@@ -374,27 +374,21 @@ export function openLid(g: GameState, now: number): GameState {
   for (const slot of g.mold.slots) {
     fresh.push(null);
     if (slot.stage === 'empty') continue;
-    // Batter alone (no filling) is nothing: thrown away.
-    if (slot.stage === 'batter') {
-      summary.wasted++;
-      continue;
-    }
+    // Every bake comes out, mistakes included: the baker throws those away by hand (#156).
+    const hollow = slot.stage === 'batter';
     const open = slot.stage === 'filled';
     const doneness = judge(now - closedAt, perfectBonusMs(g), bakeUnitMs(g));
-    if (open && doneness !== 'burnt') summary.open = (summary.open ?? 0) + 1;
+    if (hollow) summary.wasted++;
+    else if (open && doneness !== 'burnt') summary.open = (summary.open ?? 0) + 1;
     else summary[doneness]++;
-    // Burnt to cinders: it stays in the cavity as black ash and never reaches the rack.
-    if (doneness === 'burnt') {
-      fresh[fresh.length - 1] = 'ash';
-      continue;
-    }
     fresh[fresh.length - 1] = nextId;
     const zone = slotZone(slot);
     tray.push({
       id: nextId++,
-      filling: slot.filling,
+      filling: hollow ? 'redBean' : slot.filling,
       doneness,
       ...(open ? { open: true } : {}),
+      ...(hollow ? { hollow: true } : {}),
       ...(zone === 'wings' ? { wings: true } : zone === 'thin' ? { thin: true } : {}),
     });
   }

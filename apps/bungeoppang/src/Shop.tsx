@@ -73,11 +73,11 @@ function bakeMessage(b: BakeSummary, streak: number): string {
   const extras = [
     b.raw && `덜 익음 ${b.raw}개`,
     b.overdone && `조금 탐 ${b.overdone}개`,
-    b.burnt && `타서 재가 됨 ${b.burnt}개`,
+    b.burnt && `새까맣게 탐 ${b.burnt}개`,
     b.open && `위 반죽 없음 ${b.open}개`,
-    b.wasted && `소 없이 버림 ${b.wasted}개`,
+    b.wasted && `소 없음 ${b.wasted}개`,
   ].filter(Boolean);
-  const mistakes = b.raw + b.overdone + (b.open ?? 0);
+  const mistakes = b.raw + b.overdone + b.burnt + b.wasted + (b.open ?? 0);
   if (mistakes > 0) extras.push('실수 빵은 쓰레기통으로');
   const head = b.perfect ? `딱 좋게 ${b.perfect}개 구웠어요!` : '이번엔 아쉬워요';
   const combo = b.bonus ? [`연속 ${streak}번 딱 좋음! +${b.bonus.toLocaleString('ko-KR')}원`] : [];
@@ -85,7 +85,7 @@ function bakeMessage(b: BakeSummary, streak: number): string {
 }
 
 const breadName = (b: Bread) =>
-  `${b.open ? '위가 빈 ' : ''}${b.wings ? '테두리 바삭 ' : b.thin ? '얇은 ' : ''}${DONENESS_NAME[b.doneness]} ${FILLING_NAME[b.filling]} 붕어빵`;
+  `${b.open ? '위가 빈 ' : ''}${b.wings ? '테두리 바삭 ' : b.thin ? '얇은 ' : ''}${DONENESS_NAME[b.doneness]} ${b.hollow ? '소 없는' : FILLING_NAME[b.filling]} 붕어빵`;
 
 /** The batter in a cavity: it rises with the bottom layer, and the top layer can spill over into a crispy edge. */
 function slotLook(slot: Slot) {

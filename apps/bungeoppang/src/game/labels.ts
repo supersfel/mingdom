@@ -23,7 +23,7 @@ export const DONENESS_NAME: Record<Doneness, string> = {
   raw: '덜 익음',
   perfect: '딱 좋음',
   overdone: '조금 탐',
-  burnt: '탐',
+  burnt: '새까맣게 탄',
 };
 
 export function slotLabel(slot: Slot): string {
