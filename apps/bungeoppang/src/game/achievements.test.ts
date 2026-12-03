@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ACHIEVEMENTS, achievementsOf, doneCount } from './achievements.ts';
+import { FILLINGS } from './labels.ts';
 import { newGame } from './state.ts';
 import type { GameState } from './types.ts';
 
@@ -34,12 +35,7 @@ describe('achievements', () => {
     const g = newGame();
     const done = (x: GameState, id: string) => achievementsOf(x).find((a) => a.id === id)!.done;
     expect(done(g, 'allFillings')).toBe(false);
-    expect(
-      done(
-        { ...g, unlocked: ['redBean', 'custard', 'sweetPotato', 'choco', 'pizza', 'cheese'] },
-        'allFillings',
-      ),
-    ).toBe(true);
+    expect(done({ ...g, unlocked: [...FILLINGS] }, 'allFillings')).toBe(true);
     expect(done({ ...g, levels: { ...g.levels, recipe: 5 } }, 'sauce')).toBe(true);
   });
 });

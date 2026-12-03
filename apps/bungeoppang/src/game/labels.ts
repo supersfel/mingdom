@@ -9,6 +9,8 @@ export const FILLING_NAME: Record<Filling, string> = {
   choco: '초코',
   pizza: '피자',
   cheese: '치즈',
+  pumpkin: '단호박',
+  greenTea: '녹차',
 };
 /** Every filling, in the order they open (cheapest first). */
 export const FILLINGS: readonly Filling[] = [
@@ -18,6 +20,8 @@ export const FILLINGS: readonly Filling[] = [
   'choco',
   'pizza',
   'cheese',
+  'pumpkin',
+  'greenTea',
 ];
 export const DONENESS_NAME: Record<Doneness, string> = {
   raw: '덜 익음',
