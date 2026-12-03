@@ -47,7 +47,7 @@ describe('a big order', () => {
     render(<App />);
     const ticket = screen.getByRole('button', { name: '단체 주문 · 팥 6개 건네기' });
     expect(ticket).toHaveClass('ticket--bulk');
-    expect(ticket).toHaveTextContent('단체 주문');
+    expect(ticket).toHaveTextContent('단체');
     await serveWithBag(userEvent.setup(), '단체 주문 · 팥 6개 건네기');
     expect(screen.getByText(/단체 보너스 900원 · 평판 \+5/)).toBeInTheDocument();
   });

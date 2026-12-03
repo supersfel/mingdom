@@ -343,8 +343,8 @@ button.cell:focus-visible {
   align-items: flex-start;
   gap: 10px;
   /* A long line scrolls sideways; the padding keeps the clips and shadows inside the scroller. */
-  margin: -26px -8px 0 -4px;
-  padding: 8px 20px 12px 4px;
+  margin: -8px -8px 0 -4px;
+  padding: 10px 20px 12px 4px;
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
@@ -363,7 +363,9 @@ button.cell:focus-visible {
   z-index: 2;
   min-width: 52px;
   min-height: 36px;
-  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
   border: 0;
   border-radius: 99px;
   font: inherit;
@@ -376,6 +378,20 @@ button.cell:focus-visible {
 }
 .tickets__more:active {
   transform: scale(0.92);
+}
+.tickets__more span {
+  display: flex;
+  gap: 4px;
+}
+.tickets__more i {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 13px;
+  background: #fff8ec;
 }
 .tickets__empty {
   align-self: center;
@@ -392,7 +408,7 @@ button.cell:focus-visible {
   grid-template-columns: auto 1fr;
   align-items: center;
   gap: 2px 6px;
-  width: 132px;
+  width: 134px;
   padding: 16px 10px 8px;
   border-radius: 4px;
   color: #3a2a20;
@@ -421,8 +437,24 @@ button.cell:focus-visible {
 .ticket--upset .ticket__face {
   animation: wobble 0.6s ease-in-out infinite;
 }
+.ticket__art {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.ticket__art .bun {
+  width: 44px;
+  height: 27px;
+}
+.ticket__art b {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+}
 .ticket__want {
-  font-size: 16px;
+  grid-column: 1 / -1;
+  justify-self: center;
+  font-size: 15px;
   font-weight: 900;
   white-space: nowrap;
 }
@@ -1610,9 +1642,10 @@ button.cell:focus-visible {
   }
 }
 .ticket__bulk {
-  grid-column: 1 / -1;
-  justify-self: center;
-  padding: 2px 8px;
+  position: absolute;
+  left: 5px;
+  top: 14px;
+  padding: 1px 6px;
   border-radius: 99px;
   font-size: 11px;
   font-weight: 900;
@@ -1621,11 +1654,12 @@ button.cell:focus-visible {
   background: #b3261e;
 }
 .ticket__edge {
-  grid-column: 1 / -1;
-  justify-self: center;
-  padding: 2px 8px;
+  position: absolute;
+  right: 5px;
+  top: 14px;
+  padding: 1px 6px;
   border-radius: 99px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
   white-space: nowrap;
 }
@@ -1641,7 +1675,7 @@ button.cell:focus-visible {
 }
 /* On the narrow screen the tickets hang right under the money: keep the goal bar clear. */
 .stall--narrow .tickets {
-  margin-top: -14px;
+  margin-top: -2px;
 }
 
 /* Rack header: title on the left, the trash can on the right (on the iron: fixed colors). */
@@ -1914,7 +1948,7 @@ button.cell:focus-visible {
   left: 50%;
   top: 46%;
   z-index: 4;
-  width: 68%;
+  width: 78%;
   translate: -50% 0;
   rotate: -2deg;
   padding: 7px 8px 6px;
@@ -2235,4 +2269,74 @@ button.cell:focus-visible {
   .bowls .bowl svg {
     width: 36px;
   }
+}
+
+/* ---- Picking breads for a bag: the rack opens up big, each pile named, bag above it ---- */
+.rack__cap {
+  display: none;
+}
+.has-bag .rack__list {
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px 8px;
+  margin-top: 0;
+  padding: 10px 6px 6px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.has-bag .rack__item {
+  width: 92px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 2px 3px;
+}
+.has-bag .rack__top,
+.has-bag .rack__under {
+  height: 56px;
+}
+.has-bag .rack__under {
+  inset: 4px 2px auto;
+}
+.has-bag .rack__cap {
+  display: grid;
+  justify-items: center;
+  line-height: 1.15;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgb(24 19 16 / 0.92);
+}
+.has-bag .rack__cap b {
+  font-size: 13px;
+  color: #fff3d6;
+}
+.has-bag .rack__cap small {
+  font-size: 11px;
+  color: #e8d9ca;
+}
+.has-bag .rack__count {
+  left: 2px;
+  top: 0;
+  font-size: 13px;
+  line-height: 22px;
+  padding: 0 8px;
+}
+.has-bag .rack__kinds {
+  display: none;
+}
+.stall--wide.has-bag .plate--top {
+  grid-template-rows: var(--top) minmax(0, 1fr) 34%;
+}
+.stall--wide.has-bag .bag {
+  top: calc(var(--top) - 6px);
+  bottom: calc(34% + 14px);
+}
+.stall--narrow.has-bag > .rack {
+  height: 206px;
+}
+.stall--narrow.has-bag .bag {
+  top: calc(var(--top) + 84px);
+  bottom: 276px;
 }

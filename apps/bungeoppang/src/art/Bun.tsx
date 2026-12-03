@@ -169,6 +169,16 @@ export function Bun({
         {look === 'perfect' && (
           <ellipse cx="62" cy="26" rx="34" ry="8" fill="#fff2c8" opacity=".35" />
         )}
+        {baked(look) && !open && !hollow && (
+          // A dab of the filling's color on the back, so kinds tell apart without opening them.
+          <g className="bun__tag" transform="translate(84 48)">
+            <ellipse rx="17" ry="9.5" fill="#fff8ec" opacity=".85" />
+            <ellipse rx="14" ry="7.2" fill={f.base} />
+            <circle cx="-5" cy="-1.5" r="2.2" fill={f.bits} />
+            <circle cx="4" cy="1.5" r="2.4" fill={f.bits} />
+            <circle cx="-6" cy="-2.6" r="1" fill={f.shine} opacity=".6" />
+          </g>
+        )}
         {baked(look) && <Mistake look={look} hollow={hollow} />}
         <Face look={look} />
       </g>

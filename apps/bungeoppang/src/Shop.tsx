@@ -24,7 +24,14 @@ import {
 } from './game/economy.ts';
 import { useTrashDrag } from './useTrashDrag.ts';
 import { rackSummary, stackRack } from './game/rack.ts';
-import { FILLING_NAME, FILLINGS, bakingHint, breadName, slotLabel } from './game/labels.ts';
+import {
+  DONENESS_NAME,
+  FILLING_NAME,
+  FILLINGS,
+  bakingHint,
+  breadName,
+  slotLabel,
+} from './game/labels.ts';
 import { pourCue, slotLevel, topLevel } from './game/pour.ts';
 import type { Cue } from './game/cues.ts';
 import type { HumKind } from './feedback.ts';
@@ -676,6 +683,13 @@ export function Shop({
                 {n > 2 && <span className="rack__under rack__under--2">{art()}</span>}
                 {n > 1 && <span className="rack__under rack__under--1">{art()}</span>}
                 <span className="rack__top">{art(n > 1 ? undefined : name)}</span>
+                <span className="rack__cap" aria-hidden>
+                  <b>{b.hollow ? '소 없음' : FILLING_NAME[b.filling]}</b>
+                  <small>
+                    {DONENESS_NAME[b.doneness]}
+                    {b.wings ? ' · 바삭' : ''}
+                  </small>
+                </span>
                 {n > 1 && (
                   <span className="rack__count" aria-hidden>
                     {picked > 0 ? `${picked}/${n}` : `×${n}`}
