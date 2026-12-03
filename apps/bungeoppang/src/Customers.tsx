@@ -7,6 +7,9 @@ const HATS = [null, '#e0553a', null, '#5a8fff'];
 
 type Mood = 'happy' | 'okay' | 'upset';
 
+/** What a picky customer says about the crispy edge. */
+export const EDGE_WISH = { with: '테두리 바삭', without: '테두리 없이' } as const;
+
 function Face({ variant, mood }: { variant: number; mood: Mood }) {
   const v = Math.abs(variant) % SKIN.length;
   const hat = HATS[v];
@@ -51,18 +54,25 @@ export function CustomerLine({
           const mood: Mood = left > 0.5 ? 'happy' : left > 0.2 ? 'okay' : 'upset';
           const want = `${FILLING_NAME[c.filling]} ${c.count}개`;
           const wish = !unlocked.includes(c.filling);
+          const edge = c.edge ? EDGE_WISH[c.edge] : null;
+          const asked = edge ? `${want} · ${edge}` : want;
           return (
             <button
               key={c.id}
               type="button"
               className={`ticket ticket--${mood} ${wish ? 'ticket--wish' : ''}`}
               style={{ rotate: `${(i % 2 ? 3 : -3) + (i === 2 ? 1 : 0)}deg` }}
-              aria-label={wish ? `${want} · 상점에서 열면 팔 수 있어요` : `${want} 건네기`}
+              aria-label={wish ? `${asked} · 상점에서 열면 팔 수 있어요` : `${asked} 건네기`}
               onClick={() => (wish ? onWish(c) : onServe(c))}
             >
               <span className="ticket__clip" aria-hidden />
               <Face variant={c.face} mood={mood} />
               <span className="ticket__want">{want}</span>
+              {edge && (
+                <span className={`ticket__edge ticket__edge--${c.edge}`} aria-hidden>
+                  {edge}
+                </span>
+              )}
               {wish && (
                 <span className="ticket__lock" aria-hidden>
                   잠김

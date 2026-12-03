@@ -1,6 +1,6 @@
 import { judge } from './bake.ts';
 import { POUR_FULL_MS, SPILL_FROM, levelAfter, slotLevel, slotZone, topLevel } from './pour.ts';
-import { BATTER_COST, FILLING_COST, payFor, START_MONEY, SPILL_COST } from './economy.ts';
+import { BATTER_COST, FILLING_COST, fits, payFor, START_MONEY, SPILL_COST } from './economy.ts';
 import { FILLINGS } from './labels.ts';
 import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
 
@@ -182,6 +182,9 @@ const withRep = (g: GameState, change: number) =>
 /** How often a new customer shows up: the sign and a good name bring them sooner. */
 export const customerEveryMs = (g: GameState) =>
   Math.round((15_000 - g.levels.sign * 3_000) * (1 - 0.3 * rep(g)));
+
+/** Share of customers who ask for the edge, or for none: 10%, up to 25% at a famous shop. */
+export const edgeChance = (g: GameState) => 0.1 + 0.15 * rep(g);
 
 /** Customers of a well-known shop wait longer (×1 to ×1.25). */
 export const patienceBonus = (g: GameState) => 1 + 0.25 * rep(g);
@@ -381,6 +384,8 @@ export function spawnCustomer(g: GameState, now: number, random: () => number): 
   const locked = FILLINGS.filter((f) => !g.unlocked.includes(f));
   const wish = locked.length > 0 && random() >= 1 - WISH_CHANCE;
   if (wish) filling = locked[Math.floor(random() * locked.length)] ?? filling;
+  const picky = !wish && random() >= 1 - edgeChance(g);
+  const edge: Order['edge'] = picky ? (random() < 0.5 ? 'with' : 'without') : undefined;
   const order: Order = {
     id: g.nextId,
     filling,
@@ -388,6 +393,7 @@ export function spawnCustomer(g: GameState, now: number, random: () => number): 
     arrivedAt: now,
     patienceMs: wish ? WISH_PATIENCE_MS : Math.round((50_000 + count * 10_000) * patienceBonus(g)),
     face,
+    ...(edge ? { edge } : {}),
   };
   return { ...g, customers: [...g.customers, order], nextId: g.nextId + 1 };
 }
@@ -480,7 +486,7 @@ const PICK_ORDER: Record<string, number> = { perfect: 0, raw: 1, overdone: 2 };
 /** Best breads for an order: right filling, perfect first, never burnt. Null if not enough. */
 export function pickFor(order: Order, tray: GameState['tray']): number[] | null {
   const usable = tray
-    .filter((b) => b.filling === order.filling && b.doneness !== 'burnt')
+    .filter((b) => fits(order, b))
     .sort((a, b) => (PICK_ORDER[a.doneness] ?? 9) - (PICK_ORDER[b.doneness] ?? 9));
   return usable.length < order.count ? null : usable.slice(0, order.count).map((b) => b.id);
 }

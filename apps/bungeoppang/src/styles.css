@@ -1548,3 +1548,28 @@ button.cell:focus-visible {
     animation: none;
   }
 }
+
+/* A customer who wants the crispy edge, or none (tickets are always paper-colored). */
+.ticket__edge {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.ticket__edge--with {
+  color: #5a2f08;
+  background: repeating-linear-gradient(-45deg, #f7cf8a 0 4px, #f2bd6a 4px 8px);
+  box-shadow: inset 0 0 0 1.5px #c98a35;
+}
+.ticket__edge--without {
+  color: #3a2a20;
+  background: #ece6dd;
+  box-shadow: inset 0 0 0 1.5px #b9ab9c;
+}
+/* On the narrow screen the tickets hang right under the money: keep the goal bar clear. */
+.stall--narrow .tickets {
+  margin-top: -6px;
+}

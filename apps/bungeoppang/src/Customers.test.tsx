@@ -137,3 +137,27 @@ describe('a customer wishing for a locked filling', () => {
     expect(screen.getByRole('button', { name: '팥 1개 건네기' })).toBeInTheDocument();
   });
 });
+
+describe('a customer who cares about the edge', () => {
+  it('says so on the ticket and turns down the other kind', async () => {
+    seed({ money: 0, tray: [bread(1, 'perfect')], customers: [{ ...customer(1), edge: 'with' }] });
+    render(<App />);
+    const ticket = screen.getByRole('button', { name: '팥 1개 · 테두리 바삭 건네기' });
+    expect(within(ticket).getByText('테두리 바삭')).toBeInTheDocument();
+    await userEvent.click(ticket);
+    expect(screen.getByRole('alert')).toHaveTextContent('테두리 바삭 팥 붕어빵이 1개 더 필요해요');
+  });
+
+  it('happily takes one without the edge when that is what they want', async () => {
+    seed({
+      money: 0,
+      tray: [{ ...bread(1, 'perfect'), wings: true }, bread(2, 'perfect')],
+      customers: [{ ...customer(1), edge: 'without' }],
+    });
+    render(<App />);
+    await userEvent.click(screen.getByRole('button', { name: '팥 1개 · 테두리 없이 건네기' }));
+    expect(screen.getByText(/취향 팁/)).toBeInTheDocument();
+    const tray = screen.getByRole('region', { name: '진열대' });
+    expect(within(tray).getByRole('img', { name: /테두리 바삭/ })).toBeInTheDocument();
+  });
+});

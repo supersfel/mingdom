@@ -23,13 +23,24 @@ export function priceOf(bread: Bread): number {
 }
 
 /** What a customer pays for these breads; `ok` is false when the order is not met. */
+/** Extra tip from a customer who got the edge (or no edge) they asked for. */
+export const PREF_TIP = 100;
+
+/** The bread is one this customer will take. */
+export function fits(order: Order, b: Bread): boolean {
+  if (b.filling !== order.filling || b.doneness === 'burnt') return false;
+  if (order.edge === 'with') return b.wings === true;
+  if (order.edge === 'without') return !b.wings;
+  return true;
+}
+
 export function payFor(order: Order, breads: Bread[]): { ok: boolean; pay: number; tip: number } {
-  const ok =
-    breads.length === order.count &&
-    breads.every((b) => b.filling === order.filling && b.doneness !== 'burnt');
+  const ok = breads.length === order.count && breads.every((b) => fits(order, b));
   if (!ok) return { ok: false, pay: 0, tip: 0 };
   const pay = breads.reduce((sum, b) => sum + priceOf(b), 0);
-  const tip = breads.every((b) => b.doneness === 'perfect') ? TIP_PER_PERFECT * breads.length : 0;
+  const tip =
+    (breads.every((b) => b.doneness === 'perfect') ? TIP_PER_PERFECT * breads.length : 0) +
+    (order.edge ? PREF_TIP * breads.length : 0);
   return { ok, pay, tip };
 }
 
