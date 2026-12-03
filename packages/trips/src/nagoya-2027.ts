@@ -1,10 +1,12 @@
-import type { Day, Tag } from './plan.ts';
+import type { Trip } from './plan.ts';
 
 /**
  * The Nagoya trip with mom. This repo is public: never put booking numbers, names or
  * contact details here. Only booked things are `fixed`; the rest are course candidates still being decided.
  */
-export const TRIP: { title: string; subtitle: string; days: Day[] } = {
+export const NAGOYA_2027: Trip = {
+  id: 'nagoya-2027',
+  emoji: '♨️',
   title: '엄마랑 나고야',
   subtitle: '나고야 · 게로 온천 4박 5일',
   days: [
@@ -256,12 +258,3 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
     },
   ],
 };
-
-/** Filter chips, in the order of the "실전 선택 요약". */
-export const SITUATIONS: { tag: Tag; label: string; hint: string }[] = [
-  { tag: 'indoor', label: '추워서 실내로', hint: '추위를 피해 따뜻한 곳' },
-  { tag: 'walk', label: '걷기 편한 곳', hint: '엄마랑 천천히 걷기 좋은 곳' },
-  { tag: 'view', label: '야경·전망', hint: '뷰를 하나 더 챙기고 싶을 때' },
-  { tag: 'food', label: '먹고 쉬기', hint: '간식·식사와 묶기 좋은 곳' },
-  { tag: 'shop', label: '쇼핑', hint: '백화점·그릇·기념품' },
-];

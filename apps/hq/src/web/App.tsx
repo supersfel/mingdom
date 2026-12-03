@@ -1,5 +1,5 @@
 import { AnimatePresence, LayoutGroup, LazyMotion, MotionConfig, m } from 'motion/react';
-import { useCallback, useState } from 'react';
+import { Suspense, useCallback, useState } from 'react';
 import { TABS } from './tabs.tsx';
 import { ErrorState, LoginState, Skeleton, ease, spring } from './ui.tsx';
 import { useOverview } from './useOverview.ts';
@@ -35,13 +35,15 @@ export function App() {
     content = <LoginState />;
   } else if (data) {
     content = (
-      <Screen
-        data={data}
-        loading={loading}
-        refresh={refresh}
-        navigate={navigate}
-        taskCategory={taskCategory}
-      />
+      <Suspense fallback={<Skeleton />}>
+        <Screen
+          data={data}
+          loading={loading}
+          refresh={refresh}
+          navigate={navigate}
+          taskCategory={taskCategory}
+        />
+      </Suspense>
     );
   } else if (error) {
     content = <ErrorState onRetry={refresh} reason={errorReason} />;

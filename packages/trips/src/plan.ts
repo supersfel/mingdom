@@ -35,6 +35,14 @@ export interface Day {
   options: SwapOption[];
 }
 
+export interface Trip {
+  id: string;
+  emoji: string;
+  title: string;
+  subtitle: string;
+  days: Day[];
+}
+
 export type Status =
   { kind: 'before'; daysLeft: number } | { kind: 'during'; dayIndex: number } | { kind: 'after' };
 
@@ -71,4 +79,43 @@ export function optionsFor(day: Day, tag: Tag | null): SwapOption[] {
 /** A Google Maps search link: opens the Maps app on phones, no API key needed. */
 export function mapUrl(query: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+}
+
+/** Filter chips, in the order of the "실전 선택 요약". */
+export const SITUATIONS: { tag: Tag; label: string; hint: string }[] = [
+  { tag: 'indoor', label: '추워서 실내로', hint: '추위를 피해 따뜻한 곳' },
+  { tag: 'walk', label: '걷기 편한 곳', hint: '엄마랑 천천히 걷기 좋은 곳' },
+  { tag: 'view', label: '야경·전망', hint: '뷰를 하나 더 챙기고 싶을 때' },
+  { tag: 'food', label: '먹고 쉬기', hint: '간식·식사와 묶기 좋은 곳' },
+  { tag: 'shop', label: '쇼핑', hint: '백화점·그릇·기념품' },
+];
+
+export const TAG_LABEL: Record<Tag, string> = {
+  indoor: '실내',
+  walk: '걷기 편함',
+  view: '전망',
+  food: '먹거리',
+  shop: '쇼핑',
+};
+
+/** "1월 12일 (화) ~ 1월 16일 (토)" */
+export function tripRange(days: readonly Pick<Day, 'date'>[]): string {
+  const first = days[0]?.date;
+  const last = days.at(-1)?.date;
+  if (!first || !last) return '';
+  return first === last ? formatDay(first) : `${formatDay(first)} ~ ${formatDay(last)}`;
+}
+
+/** Under way first, then upcoming (nearest first), then past (latest first). */
+export function sortTrips<T extends Pick<Trip, 'days'>>(trips: readonly T[], today: string): T[] {
+  const rank = (t: T) => {
+    const s = tripStatus(today, t.days);
+    return s.kind === 'during' ? 0 : s.kind === 'before' ? 1 : 2;
+  };
+  const first = (t: T) => t.days[0]?.date ?? '';
+  return [...trips].sort((a, b) => {
+    const r = rank(a) - rank(b);
+    if (r !== 0) return r;
+    return rank(a) === 2 ? first(b).localeCompare(first(a)) : first(a).localeCompare(first(b));
+  });
 }

@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { formatDay, mapUrl, optionsFor, toLocalDate, tripStatus, type Day } from './plan.ts';
+import {
+  formatDay,
+  mapUrl,
+  optionsFor,
+  sortTrips,
+  toLocalDate,
+  tripRange,
+  tripStatus,
+  type Day,
+  type Trip,
+} from './plan.ts';
 
 const days = [{ date: '2027-01-12' }, { date: '2027-01-13' }, { date: '2027-01-14' }] as Day[];
 
@@ -64,5 +74,29 @@ describe('mapUrl', () => {
     expect(mapUrl('Noritake Garden & AEON')).toBe(
       'https://www.google.com/maps/search/?api=1&query=Noritake%20Garden%20%26%20AEON',
     );
+  });
+});
+
+describe('tripRange', () => {
+  it('writes the first and last day', () => {
+    expect(tripRange(days)).toBe('1월 12일 (화) ~ 1월 14일 (목)');
+  });
+});
+
+describe('sortTrips', () => {
+  const trip = (id: string, first: string, last: string) =>
+    ({ id, days: [{ date: first }, { date: last }] }) as unknown as Trip;
+  const past = trip('past', '2026-05-01', '2026-05-03');
+  const soon = trip('soon', '2027-01-12', '2027-01-16');
+  const later = trip('later', '2027-08-01', '2027-08-05');
+  const now = trip('now', '2026-12-01', '2026-12-05');
+
+  it('puts the trip under way first, then upcoming ones nearest first, then past ones', () => {
+    expect(sortTrips([past, later, soon, now], '2026-12-03').map((t) => t.id)).toEqual([
+      'now',
+      'soon',
+      'later',
+      'past',
+    ]);
   });
 });
