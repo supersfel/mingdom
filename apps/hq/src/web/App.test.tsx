@@ -450,4 +450,21 @@ describe('App', () => {
     });
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
+
+  it('asks Claude about a ticket: copies "#number title" and opens the Claude app', async () => {
+    const user = userEvent.setup(); // installs its own clipboard, so spy on it after
+    const writeText = vi.spyOn(navigator.clipboard, 'writeText');
+    render(<App />);
+    const now = await screen.findByRole('region', { name: '지금 하는 일' });
+    await user.click(within(now).getByRole('button', { name: /관리 대시보드 만들기/ }));
+    const sheet = await screen.findByRole('dialog');
+
+    const ask = within(sheet).getByRole('link', { name: 'Claude에게 물어보기' });
+    expect(ask).toHaveAttribute('href', 'https://claude.ai/code');
+    expect(ask).toHaveAttribute('rel', expect.stringContaining('noopener'));
+    ask.addEventListener('click', (e) => e.preventDefault()); // jsdom cannot navigate
+    await user.click(ask);
+    expect(writeText).toHaveBeenCalledWith('#6 관리 대시보드 만들기 ');
+    expect(await within(sheet).findByText(/복사했어요/)).toBeInTheDocument();
+  });
 });

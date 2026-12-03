@@ -44,3 +44,8 @@ export function doneRecently<T extends { status: string; closedAt: string | null
     .sort((a, b) => Date.parse(b.closedAt ?? '') - Date.parse(a.closedAt ?? ''))
     .slice(0, limit);
 }
+
+/** What "Claude에게 물어보기" copies: "#58 게임 시작 광고 " — ready to paste and type a question after. */
+export function askText(issue: { number: number; title: string }): string {
+  return `#${issue.number} ${ticketTitle(issue.title)} `;
+}

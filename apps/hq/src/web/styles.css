@@ -775,9 +775,19 @@ h2 {
   font-weight: 600;
   color: var(--text);
 }
-.detail__cta {
+.detail__actions {
   width: 100%;
   margin-top: 20px;
+  display: grid;
+  gap: 8px;
+}
+.detail__copied {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.detail__cta {
+  width: 100%;
   display: grid;
   place-items: center;
   min-height: 54px;
@@ -787,6 +797,10 @@ h2 {
   text-decoration: none;
   background: var(--accent-strong);
   color: var(--on-accent);
+}
+.detail__cta--quiet {
+  background: var(--press);
+  color: var(--text);
 }
 
 /* Bottom sheet */
