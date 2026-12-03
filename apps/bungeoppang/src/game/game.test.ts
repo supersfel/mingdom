@@ -165,10 +165,10 @@ describe('customers', () => {
     expect(g.customers[0]).toMatchObject({ filling: 'custard', count: 3, arrivedAt: 5000 });
   });
 
-  it('queue up to three at a time', () => {
+  it('queue up to four at a time to start', () => {
     let g = newGame();
-    for (let i = 0; i < 5; i++) g = spawnCustomer(g, i, rng([0.1]));
-    expect(g.customers).toHaveLength(3);
+    for (let i = 0; i < 6; i++) g = spawnCustomer(g, i, rng([0.1]));
+    expect(g.customers).toHaveLength(4);
   });
 
   it('leave when they run out of patience', () => {

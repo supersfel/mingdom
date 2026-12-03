@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { FILLING_NAME } from './game/labels.ts';
 import type { Filling, Order } from './game/types.ts';
 
@@ -29,6 +30,9 @@ function Face({ variant, mood }: { variant: number; mood: Mood }) {
   );
 }
 
+/** Tickets that fit side by side on the mold; the rest wait off to the right. */
+const SHOWN = 3;
+
 /** Customers' orders, clipped to the top of the mold like paper tickets. Tap one to hand over breads. */
 export function CustomerLine({
   customers,
@@ -44,46 +48,67 @@ export function CustomerLine({
   onServe: (order: Order) => void;
   onWish: (order: Order) => void;
 }) {
+  const line = useRef<HTMLDivElement>(null);
+  const more = customers.length - SHOWN;
+  // Next tickets slide in; past the end, back to the first.
+  const seeMore = () => {
+    const el = line.current;
+    if (!el) return;
+    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+    el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + el.clientWidth * 0.75, behavior: 'smooth' });
+  };
   return (
-    <section className="tickets" aria-label="손님">
-      {customers.length === 0 ? (
-        <p className="tickets__empty">손님을 기다리는 중이에요</p>
-      ) : (
-        customers.map((c, i) => {
-          const left = Math.max(0, 1 - (now - c.arrivedAt) / c.patienceMs);
-          const mood: Mood = left > 0.5 ? 'happy' : left > 0.2 ? 'okay' : 'upset';
-          const want = `${FILLING_NAME[c.filling]} ${c.count}개`;
-          const wish = !unlocked.includes(c.filling);
-          const edge = c.edge ? EDGE_WISH[c.edge] : null;
-          const asked = edge ? `${want} · ${edge}` : want;
-          return (
-            <button
-              key={c.id}
-              type="button"
-              className={`ticket ticket--${mood} ${wish ? 'ticket--wish' : ''}`}
-              style={{ rotate: `${(i % 2 ? 3 : -3) + (i === 2 ? 1 : 0)}deg` }}
-              aria-label={wish ? `${asked} · 상점에서 열면 팔 수 있어요` : `${asked} 건네기`}
-              onClick={() => (wish ? onWish(c) : onServe(c))}
-            >
-              <span className="ticket__clip" aria-hidden />
-              <Face variant={c.face} mood={mood} />
-              <span className="ticket__want">{want}</span>
-              {edge && (
-                <span className={`ticket__edge ticket__edge--${c.edge}`} aria-hidden>
-                  {edge}
+    <section className="line" aria-label="손님">
+      <div className="tickets" ref={line}>
+        {customers.length === 0 ? (
+          <p className="tickets__empty">손님을 기다리는 중이에요</p>
+        ) : (
+          customers.map((c, i) => {
+            const left = Math.max(0, 1 - (now - c.arrivedAt) / c.patienceMs);
+            const mood: Mood = left > 0.5 ? 'happy' : left > 0.2 ? 'okay' : 'upset';
+            const want = `${FILLING_NAME[c.filling]} ${c.count}개`;
+            const wish = !unlocked.includes(c.filling);
+            const edge = c.edge ? EDGE_WISH[c.edge] : null;
+            const asked = edge ? `${want} · ${edge}` : want;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                className={`ticket ticket--${mood} ${wish ? 'ticket--wish' : ''}`}
+                style={{ rotate: `${(i % 2 ? 3 : -3) + (i === 2 ? 1 : 0)}deg` }}
+                aria-label={wish ? `${asked} · 상점에서 열면 팔 수 있어요` : `${asked} 건네기`}
+                onClick={() => (wish ? onWish(c) : onServe(c))}
+              >
+                <span className="ticket__clip" aria-hidden />
+                <Face variant={c.face} mood={mood} />
+                <span className="ticket__want">{want}</span>
+                {edge && (
+                  <span className={`ticket__edge ticket__edge--${c.edge}`} aria-hidden>
+                    {edge}
+                  </span>
+                )}
+                {wish && (
+                  <span className="ticket__lock" aria-hidden>
+                    잠김
+                  </span>
+                )}
+                <span className="patience" aria-hidden>
+                  <span style={{ transform: `scaleX(${left})` }} />
                 </span>
-              )}
-              {wish && (
-                <span className="ticket__lock" aria-hidden>
-                  잠김
-                </span>
-              )}
-              <span className="patience" aria-hidden>
-                <span style={{ transform: `scaleX(${left})` }} />
-              </span>
-            </button>
-          );
-        })
+              </button>
+            );
+          })
+        )}
+      </div>
+      {more > 0 && (
+        <button
+          type="button"
+          className="tickets__more"
+          aria-label={`줄 선 손님 ${more}명 더 보기`}
+          onClick={seeMore}
+        >
+          +{more}명
+        </button>
       )}
     </section>
   );
