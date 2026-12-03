@@ -1,0 +1,80 @@
+# Deploys to Cloudflare Workers after every merge to main: only the apps that changed
+# (every app when shared code or dependencies change). Free: public repo + Workers free plan.
+# Needs the repository secret CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" template).
+# Without it the job is skipped with a notice instead of failing. See .claude/skills/deploy.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # manual run from the Actions tab deploys every app
+
+permissions:
+  contents: read
+
+# One deploy at a time, in order; never cancel a deploy half way.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Not a secret (Cloudflare account ids are public identifiers).
+      CLOUDFLARE_ACCOUNT_ID: 03a1b538f8268e25e144280a63edb4d2
+    steps:
+      - name: Check the Cloudflare token
+        id: token
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::CLOUDFLARE_API_TOKEN is not set yet, so nothing was deployed."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ready == 'true'
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        if: steps.token.outputs.ready == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.ready == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Pick the apps to deploy
+        id: pick
+        if: steps.token.outputs.ready == 'true'
+        env:
+          BASE: ${{ github.event_name == 'workflow_dispatch' && 'all' || github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: |
+          apps=$(node scripts/deploy-targets.mjs "$BASE" "$HEAD")
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+          echo "Deploying: $apps"
+
+      - run: pnpm install --frozen-lockfile
+        if: steps.pick.outputs.apps != '' && steps.pick.outputs.apps != '[]'
+
+      # Same gate as before every merge: never ship something that fails the checks.
+      - run: pnpm check
+        if: steps.pick.outputs.apps != '' && steps.pick.outputs.apps != '[]'
+
+      - name: Deploy
+        if: steps.pick.outputs.apps != '' && steps.pick.outputs.apps != '[]'
+        env:
+          APPS: ${{ steps.pick.outputs.apps }}
+        run: |
+          for app in $(echo "$APPS" | node -e "process.stdin.on('data', d => console.log(JSON.parse(d).join(' ')))"); do
+            echo "::group::deploy $app"
+            pnpm --filter "$app" run deploy
+            echo "::endgroup::"
+            echo "- $app deployed" >> "$GITHUB_STEP_SUMMARY"
+          done
