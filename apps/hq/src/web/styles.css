@@ -2158,3 +2158,46 @@ h2 {
 .place__pick-note.is-warn {
   color: var(--red-text);
 }
+
+.place__title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+  min-width: 0;
+}
+.place__pick {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 18px;
+}
+.place__pick span {
+  font-size: 13px;
+}
+.place__more {
+  margin-left: auto;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.place__details {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.course-item__time {
+  color: var(--text);
+  font-weight: 800;
+  font-size: 14px;
+}
+.course-item__warn {
+  color: var(--red-text);
+  font-weight: 700;
+}

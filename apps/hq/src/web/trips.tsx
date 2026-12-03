@@ -9,7 +9,9 @@ import {
   dayBudgets,
   picksOf,
   pickPlace,
+  scheduleDay,
   setTheme,
+  timeText,
   themeOf,
   unpickPlace,
   unplaced,
@@ -215,7 +217,12 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       ) : view === 'places' ? (
         <Candidates date={day.date} store={store} budgets={budgets} />
       ) : view === 'course' ? (
-        <CourseView date={day.date} store={store} budgets={budgets} />
+        <CourseView
+          date={day.date}
+          store={store}
+          budgets={budgets}
+          dayStart={day.start ?? '09:30'}
+        />
       ) : (
         <TripNotes store={store} date={day.date} />
       )}
@@ -538,20 +545,44 @@ function PlaceCard({
       ? `${formatDay(placedOn)} 코스에 넣었어요`
       : (unplaced(course, budgets, store.places).find((u) => u.id === place.id)?.why ?? null);
   const mine = place.id.startsWith('u:');
+  const [more, setMore] = useState(false);
   const [notesOpen, setNotesOpen] = useState(false);
   const noteCount = store.entries.filter((e) => e.scope === place.id && e.kind !== 'place').length;
   const status = placeStatus(place, date);
   return (
     <article className={`place place--${status.kind}`} aria-label={place.name}>
       <header className="place__head">
-        <h3>{place.name}</h3>
-        {status.kind === 'closed' && (
-          <span className="place__badge place__badge--closed">이날 휴관</span>
-        )}
-        {status.kind === 'check' && (
-          <span className="place__badge place__badge--check">확인 필요</span>
-        )}
+        <div className="place__title">
+          <h3>{place.name}</h3>
+          {status.kind === 'closed' && (
+            <span className="place__badge place__badge--closed">이날 휴관</span>
+          )}
+          {status.kind === 'check' && (
+            <span className="place__badge place__badge--check">확인 필요</span>
+          )}
+        </div>
+        <button
+          type="button"
+          className={`place__pick ${picked ? 'is-picked' : ''}`}
+          aria-pressed={picked}
+          aria-label={`${place.name} ${picked ? '고르기 취소' : '고르기'}`}
+          onClick={() =>
+            onChange(
+              picked
+                ? unpickPlace(course, place.id)
+                : pickPlace(course, place, budgets, store.places).course,
+            )
+          }
+        >
+          {picked ? '♥' : '♡'}
+          <span>{picked ? '골랐어요' : '고르기'}</span>
+        </button>
       </header>
+      {pickNote && (
+        <p className={`place__pick-note ${placedOn ? '' : 'is-warn'}`} role="status">
+          {pickNote}
+        </p>
+      )}
       <p className="place__blurb">{place.blurb}</p>
       {status.kind !== 'open' && <p className="place__why">{status.why}</p>}
       <dl className="place__facts">
@@ -564,7 +595,6 @@ function PlaceCard({
           </>
         )}
       </dl>
-      {place.note && <p className="place__note">{place.note}</p>}
       <div className="place__links">
         <a href={mapUrl(place.map)} target="_blank" rel="noreferrer">
           📍 구글맵
@@ -572,65 +602,65 @@ function PlaceCard({
         <a href={reviewUrl(place)} target="_blank" rel="noreferrer">
           후기 보기
         </a>
-        {place.sources.map((s) => (
-          <a key={s.url} href={s.url} target="_blank" rel="noreferrer">
-            {s.label}
-          </a>
-        ))}
-      </div>
-      {place.checked && <p className="place__checked">{place.checked} 확인</p>}
-      <button
-        type="button"
-        className="place__notes-toggle"
-        aria-expanded={notesOpen}
-        aria-label={`${place.name} 메모`}
-        onClick={() => setNotesOpen(!notesOpen)}
-      >
-        📝 메모{noteCount > 0 ? ` ${noteCount}` : ''}
-      </button>
-      {notesOpen && <NotesPanel store={store} scope={place.id} name={`${place.name} 메모 목록`} />}
-      {mine && (
         <button
           type="button"
-          className="place__delete"
-          aria-label={`${place.name} 삭제`}
-          onClick={() => void store.remove(place.id.slice(2))}
+          className="place__more"
+          aria-expanded={more}
+          aria-label={`${place.name} 자세히`}
+          onClick={() => setMore(!more)}
         >
-          내 장소 삭제
+          {more ? '접기 ▴' : '자세히 ▾'}
         </button>
+      </div>
+      {more && (
+        <div className="place__details">
+          {place.note && <p className="place__note">{place.note}</p>}
+          {place.sources.length > 0 && (
+            <div className="place__links">
+              {place.sources.map((s) => (
+                <a key={s.url} href={s.url} target="_blank" rel="noreferrer">
+                  {s.label}
+                </a>
+              ))}
+            </div>
+          )}
+          {place.checked && <p className="place__checked">{place.checked} 확인</p>}
+          <button
+            type="button"
+            className={`place__add ${chosen ? 'is-chosen' : ''}`}
+            aria-label={`${place.name} ${chosen ? '코스에서 빼기' : '코스에 담기'}`}
+            onClick={() =>
+              onChange(
+                chosen ? removeFromDay(course, date, place.id) : addToDay(course, date, place.id),
+              )
+            }
+          >
+            {chosen ? '✓ 이 날 코스에 담음' : '+ 이 날(날짜 직접 지정) 코스에 담기'}
+          </button>
+          <button
+            type="button"
+            className="place__notes-toggle"
+            aria-expanded={notesOpen}
+            aria-label={`${place.name} 메모`}
+            onClick={() => setNotesOpen(!notesOpen)}
+          >
+            📝 메모{noteCount > 0 ? ` ${noteCount}` : ''}
+          </button>
+          {notesOpen && (
+            <NotesPanel store={store} scope={place.id} name={`${place.name} 메모 목록`} />
+          )}
+          {mine && (
+            <button
+              type="button"
+              className="place__delete"
+              aria-label={`${place.name} 삭제`}
+              onClick={() => void store.remove(place.id.slice(2))}
+            >
+              내 장소 삭제
+            </button>
+          )}
+        </div>
       )}
-      <button
-        type="button"
-        className={`place__pick ${picked ? 'is-picked' : ''}`}
-        aria-pressed={picked}
-        aria-label={`${place.name} ${picked ? '고르기 취소' : '고르기'}`}
-        onClick={() =>
-          onChange(
-            picked
-              ? unpickPlace(course, place.id)
-              : pickPlace(course, place, budgets, store.places).course,
-          )
-        }
-      >
-        {picked ? '♥ 골랐어요' : '♡ 고르기'}
-      </button>
-      {pickNote && (
-        <p className={`place__pick-note ${placedOn ? '' : 'is-warn'}`} role="status">
-          {pickNote}
-        </p>
-      )}
-      <button
-        type="button"
-        className={`place__add ${chosen ? 'is-chosen' : ''}`}
-        aria-label={`${place.name} ${chosen ? '코스에서 빼기' : '코스에 담기'}`}
-        onClick={() =>
-          onChange(
-            chosen ? removeFromDay(course, date, place.id) : addToDay(course, date, place.id),
-          )
-        }
-      >
-        {chosen ? '✓ 코스에 담음' : '+ 이 날 코스에 담기'}
-      </button>
     </article>
   );
 }
@@ -642,16 +672,19 @@ function CourseView({
   date,
   store,
   budgets,
+  dayStart,
 }: {
   date: string;
   store: TripStore;
   budgets: DayBudget[];
+  dayStart: string;
 }) {
   const { course, setCourse: onChange } = store;
   const byId = useMemo(() => new Map(store.places.map((p) => [p.id, p])), [store.places]);
   const ids = course[date] ?? [];
   const warnings = courseWarnings(course, store.places, date);
   const left = unplaced(course, budgets, store.places);
+  const rows = scheduleDay(ids, store.places, date, dayStart);
   const theme = themeOf(course, date);
   const tools = (
     <>
@@ -712,7 +745,7 @@ function CourseView({
     <section className="places" aria-label="내 코스">
       {tools}
       <p className="places__count">
-        {formatDay(date)} · {ids.length}곳 · 예상{' '}
+        {formatDay(date)} · {ids.length}곳 · 예상 시각 기준 · 합계{' '}
         {Math.round(ids.reduce((sum, id) => sum + (byId.get(id)?.stay ?? 90), 0) / 6) / 10}시간
       </p>
       {warnings.length > 0 && (
@@ -731,6 +764,7 @@ function CourseView({
       <ol className="course-list" aria-label="코스">
         {ids.map((id, i) => {
           const place = byId.get(id);
+          const row = rows.find((r) => r.id === id);
           if (!place) return null;
           return (
             <li key={id} className="course-item">
@@ -739,7 +773,13 @@ function CourseView({
               </span>
               <div className="course-item__body">
                 <strong>{place.name}</strong>
-                <span>{place.hours ?? '시간 아직 확인 못 함'}</span>
+                {row && (
+                  <span className="course-item__time">
+                    {timeText(row.start)}–{timeText(row.end)}
+                  </span>
+                )}
+                {row?.warn && <span className="course-item__warn">{row.warn}</span>}
+                <span>{place.hours ?? '영업시간 아직 확인 못 함'}</span>
                 <a href={mapUrl(place.map)} target="_blank" rel="noreferrer">
                   📍 구글맵
                 </a>
