@@ -2340,3 +2340,16 @@ button.cell:focus-visible {
   top: calc(var(--top) + 84px);
   bottom: 276px;
 }
+
+/* A long rack scrolls inside its own box; it must never widen the plate (the oven got cut off). */
+.rack {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.rack__head,
+.rack__list {
+  min-width: 0;
+}
+.plate > * {
+  min-width: 0;
+}
