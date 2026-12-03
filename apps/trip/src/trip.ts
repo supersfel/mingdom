@@ -1,0 +1,244 @@
+import type { Day, Tag } from './plan.ts';
+
+/**
+ * The Nagoya trip with mom. This repo is public: never put booking numbers, names or
+ * contact details here. `draft: true` marks guesses to confirm (train times, meeting points).
+ */
+export const TRIP: { title: string; subtitle: string; days: Day[] } = {
+  title: '엄마랑 나고야',
+  subtitle: '나고야 · 게로 온천 4박 5일',
+  days: [
+    {
+      date: '2027-01-12',
+      title: '나고야 도착 · 나고야성 · 사카에',
+      plan: [
+        { time: '08:00', title: '인천 → 나고야(주부 국제공항)', kind: 'flight' },
+        {
+          time: '10:00',
+          title: '도착, 메이테츠 μSKY로 나고야역',
+          note: '공항에서 나고야역까지 약 30분',
+          kind: 'train',
+          draft: true,
+        },
+        { time: '12:00', title: '숙소에 짐 맡기고 점심', kind: 'food', draft: true },
+        { time: '13:30', title: '나고야성', kind: 'sight', draft: true },
+        { time: '16:00', title: '사카에 · 오아시스 21', kind: 'sight', draft: true },
+        {
+          time: '17:00',
+          title: '미라이 타워에서 해 질 녘 야경',
+          note: '1월 해 지는 시간은 오후 5시쯤',
+          kind: 'sight',
+          draft: true,
+        },
+      ],
+      optionsWhen:
+        '나고야성이 1시간 안팎으로 일찍 끝나면, 사카에로 바로 넘어가거나 성 근처에 들렀다 가요.',
+      options: [
+        {
+          id: 'd1-kinshachi',
+          label: 'A',
+          title: '킨샤치 요코초 (金シャチ横丁)',
+          pick: '성 바로 옆에서 간식 먹고 쉬기',
+          detail:
+            '나고야성 정문·동문 앞 먹거리·기념품 거리예요. 성 관람 직후 걷기 부담 없이 나고야 명물 간식이나 말차 디저트를 먹으며 쉬어 가기 좋아요.',
+          access: '나고야성 정문·동문 바로 앞',
+          tags: ['food', 'walk'],
+        },
+        {
+          id: 'd1-tokugawa',
+          label: 'B',
+          title: '도쿠가와엔 & 도쿠가와 미술관',
+          pick: '조용한 일본 정원과 국보 전시',
+          detail:
+            '조용한 일본식 정원을 산책하고, 오와리 도쿠가와 가문의 유물·도검 전시를 볼 수 있어요. 엄마랑 차분하게 둘러보기 좋아요.',
+          access: '나고야성에서 택시·버스로 10분',
+          tags: ['walk', 'indoor'],
+        },
+        {
+          id: 'd1-hisaya',
+          label: 'C',
+          title: '히사야오도리 파크 & 미츠코시·마쓰자카야 백화점',
+          pick: '사카에에 일찍 가서 따뜻하게 쉬기',
+          detail:
+            '오아시스 21 바로 옆 공원형 쇼핑몰이에요. 칼바람이 불면 백화점 지하 식품관이나 카페에서 따뜻하게 쉬다가, 해 질 시간에 맞춰 타워에 올라가요.',
+          access: '오아시스 21 바로 옆',
+          tags: ['indoor', 'shop', 'food'],
+        },
+      ],
+    },
+    {
+      date: '2027-01-13',
+      title: '시라카와고 버스투어',
+      plan: [
+        {
+          time: '08:00',
+          title: '나고야역에서 버스투어 출발',
+          note: '집합 시간·장소는 투어 예약에서 확인',
+          kind: 'bus',
+          draft: true,
+        },
+        { time: '', title: '시라카와고 눈 덮인 갓쇼즈쿠리 마을 산책', kind: 'sight' },
+        {
+          time: '18:00',
+          title: '나고야역 도착',
+          note: '도로 사정에 따라 오후 6시 전후',
+          kind: 'bus',
+        },
+      ],
+      optionsWhen: '버스가 오후 6시 전후로 일찍 나고야역에 도착하면 골라요.',
+      options: [
+        {
+          id: 'd2-midland',
+          label: 'A',
+          title: '미들랜드 스퀘어 스카이 프롬나드',
+          pick: '나고야역 바로 앞 360도 야경',
+          detail:
+            '나고야역 바로 앞 최고층(44~46층) 전망대예요. 1일 차에 미라이 타워를 안 갔다면 저녁 먹기 전후로 여기서 야경을 편하게 봐요.',
+          access: '나고야역 바로 앞',
+          tags: ['view', 'indoor'],
+        },
+        {
+          id: 'd2-esca',
+          label: 'B',
+          title: '루센트 애비뉴 & 에스카(ESCA) 지하상가',
+          pick: '밖에 안 나가고 밥·기념품·드럭스토어',
+          detail:
+            '나고야역 지하로 이어진 상점가예요. 추운 밤에 밖으로 나가지 않고도 명물 식당, 기념품 가게, 드럭스토어를 한 번에 해결해요.',
+          access: '나고야역 지하 연결',
+          tags: ['indoor', 'shop', 'food'],
+        },
+        {
+          id: 'd2-shikemichi',
+          label: 'C',
+          title: '시케미치(四間道) 거리',
+          pick: '조명 은은한 옛 창고 거리 밤 산책',
+          detail:
+            '에도 시대 창고가 남아 있는 거리예요. 밤에는 조명이 은은하고 조용해서 저녁 먹고 가볍게 걷기 좋아요.',
+          access: '나고야역에서 걸어서 10~15분',
+          tags: ['walk'],
+        },
+      ],
+    },
+    {
+      date: '2027-01-14',
+      title: '게로 온천 1박',
+      plan: [
+        {
+          time: '09:40',
+          title: '특급 히다로 나고야 → 게로',
+          note: '약 1시간 40분. 열차 시간은 예매할 때 확인',
+          kind: 'train',
+          draft: true,
+        },
+        { time: '11:30', title: '게로역 도착', kind: 'train' },
+        { time: '15:00', title: '료칸 체크인', kind: 'stay' },
+        { time: '18:00', title: '료칸 저녁 식사와 온천', kind: 'food', draft: true },
+      ],
+      optionsWhen: '게로역 도착(11:30)부터 체크인(15:00)까지 3시간 반이 비어요. 날씨 보고 골라요.',
+      options: [
+        {
+          id: 'd3-gassho',
+          label: 'A',
+          title: '게로 온천 갓쇼무라 (合掌村)',
+          pick: '맑을 때, 전통 가옥 마을 산책',
+          detail:
+            '시라카와고의 전통 가옥을 옮겨 놓은 민속촌이에요. 2일 차에 못다 본 마을 산책과 도자기·화지 체험을 여유 있게 할 수 있어요.',
+          access: '게로역에서 순환버스로 약 6분',
+          tags: ['walk'],
+        },
+        {
+          id: 'd3-onsenji',
+          label: 'B',
+          title: '온센지 (温泉寺)',
+          pick: '마을이 한눈에 보이는 절 + 족욕',
+          detail:
+            '온천 마을 위쪽 계단을 오르면 나오는 절이에요. 게로 마을이 한눈에 내려다보이고, 경내에 작은 족욕탕도 있어요. 계단이 있으니 천천히 올라가요.',
+          access: '온천 마을 위쪽, 계단으로',
+          tags: ['view', 'walk'],
+        },
+        {
+          id: 'd3-cafe',
+          label: 'C',
+          title: '료칸 송영버스 일찍 타기 & 온천가 카페',
+          pick: '너무 추울 때, 몸 녹이고 일찍 료칸으로',
+          detail:
+            '게로 료칸은 대부분 오후 1~2시쯤 역 픽업 버스가 있고, 체크인 전에도 라운지나 짐 보관을 쓸 수 있어요. 역 앞 카페에서 온천 푸딩·말차 라테로 몸을 녹이다 일찍 들어가요.',
+          access: '게로역 앞',
+          tags: ['indoor', 'food'],
+        },
+      ],
+    },
+    {
+      date: '2027-01-15',
+      title: '나고야 복귀 · 오스 상점가',
+      plan: [
+        { time: '10:00', title: '특급 히다로 게로 → 나고야', kind: 'train', draft: true },
+        { time: '12:00', title: '나고야 도착, 점심', kind: 'food', draft: true },
+        {
+          time: '13:30',
+          title: '오스 상점가',
+          note: '취향 따라 1시간에도, 3시간에도 끝나요',
+          kind: 'sight',
+        },
+      ],
+      optionsWhen: '오스 상점가가 일찍 끝나면 골라요.',
+      options: [
+        {
+          id: 'd4-noritake',
+          label: 'A',
+          title: '노리타케의 숲 & 이온몰 노리타케 가든',
+          pick: '엄마 만족도 최고, 그릇 구경과 쇼핑',
+          detail:
+            '일본 도자기 브랜드 노리타케의 복합 문화 공간이에요. 붉은 벽돌 건물과 식기 아웃렛 구경, 바로 옆 이온몰(츠타야 서점 포토존)까지 쇼핑과 휴식을 한 번에 해요.',
+          access: '나고야역에서 걸어서 12~15분',
+          tags: ['indoor', 'shop'],
+        },
+        {
+          id: 'd4-atsuta',
+          label: 'B',
+          title: '아쓰타 신궁 (熱田神宮)',
+          pick: '평평한 숲길 산책 + 장어덮밥·키시멘',
+          detail:
+            '울창한 삼나무 숲길이 평지라 걷기 편해요. 바로 앞에 장어덮밥 본점(아츠타 호라이켄)과 키시멘 맛집(미야 키시멘)이 있어 식사와 묶기 좋아요.',
+          access: '오스 상점가에서 지하철 메이조선 10분',
+          tags: ['walk', 'food'],
+        },
+        {
+          id: 'd4-toyota',
+          label: 'C',
+          title: '도요타 산업기술 기념관',
+          pick: '추울 때, 기계가 움직이는 실내 박물관',
+          detail:
+            '기계가 실제로 움직이는 시연이 많아 지루하지 않아요. 추위를 피해서 1시간 30분 정도 알차게 보내기 좋아요.',
+          access: '노리타케의 숲 근처',
+          tags: ['indoor'],
+        },
+      ],
+    },
+    {
+      date: '2027-01-16',
+      title: '집으로',
+      plan: [
+        {
+          time: '07:50',
+          title: '메이테츠 나고야역 → 공항 (μSKY)',
+          note: '공항까지 약 30분',
+          kind: 'train',
+          draft: true,
+        },
+        { time: '08:55', title: '공항 도착 (출발 2시간 전)', kind: 'flight', draft: true },
+        { time: '10:55', title: '나고야 → 인천', kind: 'flight' },
+      ],
+      options: [],
+    },
+  ],
+};
+
+/** Filter chips, in the order of the "실전 선택 요약". */
+export const SITUATIONS: { tag: Tag; label: string; hint: string }[] = [
+  { tag: 'indoor', label: '추워서 실내로', hint: '추위를 피해 따뜻한 곳' },
+  { tag: 'walk', label: '걷기 편한 곳', hint: '엄마랑 천천히 걷기 좋은 곳' },
+  { tag: 'view', label: '야경·전망', hint: '뷰를 하나 더 챙기고 싶을 때' },
+  { tag: 'food', label: '먹고 쉬기', hint: '간식·식사와 묶기 좋은 곳' },
+  { tag: 'shop', label: '쇼핑', hint: '백화점·그릇·기념품' },
+];

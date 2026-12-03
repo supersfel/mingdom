@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest';
+import { formatDay, optionsFor, toLocalDate, tripStatus, type Day } from './plan.ts';
+
+const days = [{ date: '2027-01-12' }, { date: '2027-01-13' }, { date: '2027-01-14' }] as Day[];
+
+describe('tripStatus', () => {
+  it('counts the days left before the trip', () => {
+    expect(tripStatus('2026-12-03', days)).toEqual({ kind: 'before', daysLeft: 40 });
+    expect(tripStatus('2027-01-11', days)).toEqual({ kind: 'before', daysLeft: 1 });
+  });
+
+  it('knows which day of the trip it is', () => {
+    expect(tripStatus('2027-01-12', days)).toEqual({ kind: 'during', dayIndex: 0 });
+    expect(tripStatus('2027-01-14', days)).toEqual({ kind: 'during', dayIndex: 2 });
+  });
+
+  it('says the trip is over afterwards', () => {
+    expect(tripStatus('2027-01-15', days)).toEqual({ kind: 'after' });
+  });
+});
+
+describe('toLocalDate', () => {
+  it('uses the phone calendar day, not UTC', () => {
+    expect(toLocalDate(new Date(2027, 0, 12, 0, 30))).toBe('2027-01-12');
+    expect(toLocalDate(new Date(2027, 0, 5, 23, 59))).toBe('2027-01-05');
+  });
+});
+
+describe('formatDay', () => {
+  it('writes the date in Korean with the weekday', () => {
+    expect(formatDay('2027-01-12')).toBe('1월 12일 (화)');
+    expect(formatDay('2027-01-16')).toBe('1월 16일 (토)');
+  });
+});
+
+describe('optionsFor', () => {
+  const day = {
+    date: '2027-01-12',
+    options: [
+      { id: 'a', tags: ['indoor'] },
+      { id: 'b', tags: ['walk', 'view'] },
+      { id: 'c', tags: ['indoor', 'view'] },
+    ],
+  } as unknown as Day;
+
+  it('shows every option without a filter', () => {
+    expect(optionsFor(day, null).map((o) => o.id)).toEqual(['a', 'b', 'c']);
+  });
+
+  it('keeps only the options that fit the situation', () => {
+    expect(optionsFor(day, 'indoor').map((o) => o.id)).toEqual(['a', 'c']);
+    expect(optionsFor(day, 'view').map((o) => o.id)).toEqual(['b', 'c']);
+  });
+});

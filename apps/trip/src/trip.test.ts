@@ -1,0 +1,34 @@
+import { describe, expect, it } from 'vitest';
+import { TRIP } from './trip.ts';
+
+describe('the Nagoya trip', () => {
+  it('runs five days in a row from Jan 12 to Jan 16, 2027', () => {
+    const dates = TRIP.days.map((d) => d.date);
+    expect(dates).toEqual(['2027-01-12', '2027-01-13', '2027-01-14', '2027-01-15', '2027-01-16']);
+  });
+
+  it('has the booked flights on the first and last day', () => {
+    expect(TRIP.days[0]!.plan[0]).toMatchObject({ time: '08:00', kind: 'flight' });
+    expect(TRIP.days[4]!.plan.some((p) => p.time === '10:55' && p.kind === 'flight')).toBe(true);
+  });
+
+  it('gives 2 to 3 swap options for days 1 to 4, each tagged', () => {
+    for (const day of TRIP.days.slice(0, 4)) {
+      expect(day.options.length, day.date).toBeGreaterThanOrEqual(2);
+      expect(day.options.length, day.date).toBeLessThanOrEqual(3);
+      for (const option of day.options) expect(option.tags.length, option.title).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps plan times in order within each day', () => {
+    for (const day of TRIP.days) {
+      const times = day.plan.map((p) => p.time).filter(Boolean);
+      expect([...times].sort(), day.date).toEqual(times);
+    }
+  });
+
+  it('has unique option ids', () => {
+    const ids = TRIP.days.flatMap((d) => d.options.map((o) => o.id));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
