@@ -274,7 +274,7 @@ export function Skeleton() {
   );
 }
 
-export function ErrorState({ onRetry }: { onRetry: () => void }) {
+export function ErrorState({ onRetry, reason }: { onRetry: () => void; reason?: string }) {
   return (
     <div className="error-state">
       <div className="empty__emoji" aria-hidden>
@@ -286,6 +286,7 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
         <br />
         계속 안 되면 다시 로그인해 보세요.
       </p>
+      {reason && <p className="error-state__reason">{reason}</p>}
       <div className="error-state__actions">
         <m.button type="button" className="button" whileTap={{ scale: 0.96 }} onClick={onRetry}>
           다시 시도

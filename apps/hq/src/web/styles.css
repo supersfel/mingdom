@@ -911,6 +911,12 @@ h2 {
   color: var(--on-accent);
   background: var(--accent-strong);
 }
+.error-state__reason {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
 .error-state__actions {
   display: flex;
   flex-wrap: wrap;

@@ -9,6 +9,8 @@ const RETRY_MS = [3_000, 10_000, 30_000];
 export interface OverviewState {
   data: Overview | null;
   error: boolean;
+  /** Short reason for the last failure, shown small on the error screen (e.g. "서버 응답 502"). */
+  errorReason: string;
   /** The deployed dashboard needs a GitHub login first. */
   needsLogin: boolean;
   loading: boolean;
@@ -18,6 +20,7 @@ export interface OverviewState {
 export function useOverview(): OverviewState {
   const [data, setData] = useState<Overview | null>(null);
   const [error, setError] = useState(false);
+  const [errorReason, setErrorReason] = useState('');
   const [needsLogin, setNeedsLogin] = useState(false);
   const [loading, setLoading] = useState(true);
   const controller = useRef<AbortController | null>(null);
@@ -39,7 +42,11 @@ export function useOverview(): OverviewState {
           setData(null);
           return;
         }
-        if (!res.ok) throw new Error(String(res.status));
+        if (!res.ok) {
+          const body = (await res.json().catch(() => null)) as { error?: unknown } | null;
+          const detail = typeof body?.error === 'string' ? ` · ${body.error.slice(0, 80)}` : '';
+          throw new Error(`서버 응답 ${res.status}${detail}`);
+        }
         setData((await res.json()) as Overview);
         setNeedsLogin(false);
         setError(false);
@@ -48,6 +55,11 @@ export function useOverview(): OverviewState {
       .catch((e: unknown) => {
         if (e instanceof DOMException && e.name === 'AbortError') return;
         setError(true);
+        setErrorReason(
+          e instanceof Error && e.message.startsWith('서버 응답')
+            ? e.message
+            : `연결 실패 (${e instanceof Error ? e.name : 'unknown'})`,
+        );
         const wait = RETRY_MS[retry.current.count];
         if (wait !== undefined) {
           retry.current.count += 1;
@@ -85,5 +97,5 @@ export function useOverview(): OverviewState {
     };
   }, [refresh]);
 
-  return { data, error, needsLogin, loading, refresh };
+  return { data, error, errorReason, needsLogin, loading, refresh };
 }
