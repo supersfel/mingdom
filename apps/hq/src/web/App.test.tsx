@@ -380,4 +380,44 @@ describe('App', () => {
         .map((r) => r.textContent),
     ).toEqual(['할 일 1', '진행 중 1', '완료 0']);
   });
+
+  it('shows what was finished today on home, so recent work is easy to see', async () => {
+    const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+    const daysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
+    const base = overview.issues[1]!;
+    const withDone: Overview = {
+      ...overview,
+      issues: [
+        ...overview.issues,
+        {
+          ...base,
+          number: 20,
+          title: '알림 끄기',
+          status: 'done',
+          closedAt: hourAgo,
+          updatedAt: hourAgo,
+        },
+        {
+          ...base,
+          number: 21,
+          title: '오래된 일',
+          status: 'done',
+          closedAt: daysAgo,
+          updatedAt: daysAgo,
+        },
+      ],
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify(withDone), { status: 200 })),
+    );
+    const user = userEvent.setup();
+    render(<App />);
+    const today = await screen.findByRole('region', { name: '오늘 끝낸 일' });
+    expect(within(today).getByRole('button', { name: /알림 끄기/ })).toBeInTheDocument();
+    expect(within(today).queryByText('오래된 일')).toBeNull();
+
+    await user.click(within(today).getByRole('button', { name: /알림 끄기/ }));
+    expect(await screen.findByRole('dialog', { name: '알림 끄기' })).toBeInTheDocument();
+  });
 });

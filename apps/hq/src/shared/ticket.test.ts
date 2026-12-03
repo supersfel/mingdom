@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ticketIcon, ticketTitle, ticketTone } from './ticket.ts';
+import { doneRecently, ticketIcon, ticketTitle, ticketTone } from './ticket.ts';
 
 describe('ticketTitle', () => {
   it('drops a short "area:" prefix, since the icon already says where it belongs', () => {
@@ -30,5 +30,24 @@ describe('ticketTone', () => {
   it('gives each category a stable soft color', () => {
     expect(ticketTone('app:hq')).toBe(ticketTone('app:hq'));
     expect(['blue', 'purple', 'green']).toContain(ticketTone('app:bungeoppang'));
+  });
+});
+
+describe('doneRecently', () => {
+  const now = new Date('2026-12-03T12:00:00Z');
+  const issue = (number: number, status: 'done' | 'todo', closedAt: string | null) => ({
+    number,
+    status,
+    closedAt,
+  });
+  it('lists work finished in the last day, newest first, at most five', () => {
+    const issues = [
+      issue(1, 'done', '2026-12-03T11:00:00Z'),
+      issue(2, 'done', '2026-12-01T11:00:00Z'), // two days ago
+      issue(3, 'todo', null),
+      issue(4, 'done', '2026-12-03T11:30:00Z'),
+      ...[5, 6, 7, 8, 9].map((n) => issue(n, 'done', `2026-12-03T0${n - 4}:00:00Z`)),
+    ];
+    expect(doneRecently(issues, now).map((i) => i.number)).toEqual([4, 1, 9, 8, 7]);
   });
 });
