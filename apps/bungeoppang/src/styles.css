@@ -603,6 +603,63 @@ button.cell:focus-visible {
   animation: none;
 }
 
+/* Little bubbles rise and pop in raw batter on the hot iron. */
+.bubbles {
+  position: absolute;
+  inset: 30% 30% 30% 24%;
+  pointer-events: none;
+}
+.bubbles span {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgb(201 160 96 / 0.75);
+  background: rgb(255 250 235 / 0.5);
+  opacity: 0;
+  animation: bubble 2.4s ease-in infinite;
+}
+.bubbles span:nth-child(1) {
+  left: 18%;
+  top: 30%;
+}
+.bubbles span:nth-child(2) {
+  left: 52%;
+  top: 60%;
+  animation-delay: 0.7s;
+}
+.bubbles span:nth-child(3) {
+  left: 74%;
+  top: 24%;
+  width: 5px;
+  height: 5px;
+  animation-delay: 1.3s;
+}
+.bubbles span:nth-child(4) {
+  left: 36%;
+  top: 70%;
+  width: 5px;
+  height: 5px;
+  animation-delay: 1.8s;
+}
+@keyframes bubble {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  30%,
+  85% {
+    opacity: 1;
+  }
+  85% {
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
 /* Fill gauge beside the cavity while pouring */
 .gauge {
   position: absolute;

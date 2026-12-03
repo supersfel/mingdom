@@ -312,6 +312,13 @@ export function Shop({
                 slotLook(slot) && (
                   <span className={`cell__bun ${pouring ? 'is-pouring' : ''}`}>
                     {slotLook(slot)}
+                    {/* Raw batter on hot iron bubbles. */}
+                    <span className="bubbles" aria-hidden>
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                    </span>
                   </span>
                 )
               )}
