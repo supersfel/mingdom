@@ -3,13 +3,7 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNod
 import { createPortal } from 'react-dom';
 import { relativeTimeKo } from '../shared/time.ts';
 import type { Issue, IssueStatus } from '../shared/types.ts';
-import {
-  askText,
-  ticketIcon,
-  ticketTitle,
-  ticketTone,
-  type TicketTone,
-} from '../shared/ticket.ts';
+import { askText, ticketIcon, ticketTitle, ticketTone, type TicketTone } from '../shared/ticket.ts';
 import { itemVariants, spring } from './ui.tsx';
 
 export const STATUS_LABEL: Record<IssueStatus, string> = {
