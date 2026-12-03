@@ -64,6 +64,15 @@ export function AppViewer({ app, onClose }: { app: ViewedApp; onClose: () => voi
     };
   }, []);
 
+  // The dashboard behind must not scroll (or show its scrollbar) while an app is open.
+  useEffect(() => {
+    const before = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = before;
+    };
+  }, []);
+
   useEffect(() => {
     const allowed = [originOf(app.url)];
     const onMessage = (e: MessageEvent) =>
