@@ -1488,3 +1488,63 @@ button.cell:focus-visible {
     transition: none;
   }
 }
+
+/* Money with today's goal under it (on the iron plate, so fixed light-on-dark colors). */
+.purse {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+.stall--narrow .purse {
+  justify-items: start;
+}
+.goal {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  min-width: 128px;
+  margin: 0;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #e9ddd2;
+}
+.goal__bar {
+  height: 5px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.14);
+}
+.goal__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f2b33d, #ffd36b);
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.goal--hit .goal__text {
+  color: #ffd36b;
+}
+.goal--hit .goal__bar > span {
+  animation: goal-glow 1.6s ease-in-out 2;
+}
+@keyframes goal-glow {
+  50% {
+    filter: brightness(1.4);
+  }
+}
+.stat__rank {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .goal__bar > span {
+    transition: none;
+    animation: none;
+  }
+}

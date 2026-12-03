@@ -6,7 +6,7 @@ import { Cavity } from './art/Cavity.tsx';
 import { CustomerLine } from './Customers.tsx';
 import { LidButton } from './LidButton.tsx';
 import { FullscreenButton } from './FullscreenButton.tsx';
-import { MoneyBadge } from './Money.tsx';
+import { GoalBar, MoneyBadge } from './Money.tsx';
 import { BATTER_COST, FILLING_COST, payFor } from './game/economy.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
 import { pourCue, slotLevel, topLevel } from './game/pour.ts';
@@ -23,6 +23,7 @@ import {
   serve,
   takeOut,
   REP_PER_EDGE,
+  GOAL_REP,
 } from './game/state.ts';
 import { PourGauge, Spoon, Kettle } from './Tools.tsx';
 import { usePourDrag } from './usePourDrag.ts';
@@ -55,7 +56,7 @@ function useNow(everyMs: number | null) {
   return now;
 }
 
-function bakeMessage(b: BakeSummary): string {
+function bakeMessage(b: BakeSummary, streak: number): string {
   const extras = [
     b.raw && `덜 익음 ${b.raw}개`,
     b.overdone && `조금 탐 ${b.overdone}개`,
@@ -63,7 +64,8 @@ function bakeMessage(b: BakeSummary): string {
     b.wasted && `덜 덮어서 버림 ${b.wasted}개`,
   ].filter(Boolean);
   const head = b.perfect ? `딱 좋게 ${b.perfect}개 구웠어요!` : '이번엔 아쉬워요';
-  return [head, ...extras].join(' · ');
+  const combo = b.bonus ? [`연속 ${streak}번 딱 좋음! +${b.bonus.toLocaleString('ko-KR')}원`] : [];
+  return [head, ...combo, ...extras].join(' · ');
 }
 
 const breadName = (b: Bread) =>
@@ -168,6 +170,19 @@ export function Shop({
   const gameRef = useRef(game);
   gameRef.current = game;
   const warn = useCallback((text: string) => setNotice({ text, kind: 'warn' }), []);
+  // Today's goal reached: added to the sale notice that came with it.
+  const goalHit = game.stats.goalHit;
+  const wasHit = useRef(goalHit);
+  useEffect(() => {
+    if (goalHit && !wasHit.current) {
+      const cheer = `오늘 목표 달성! 평판 +${GOAL_REP}`;
+      setNotice((n) => ({
+        text: n?.kind === 'sale' ? `${n.text} · ${cheer}` : cheer,
+        kind: 'sale',
+      }));
+    }
+    wasHit.current = goalHit;
+  }, [goalHit]);
   const { drag, pour, start } = usePourDrag({ game, update, warn });
 
   // A tick as the batter reaches just right, a double tick as it spills.
@@ -245,11 +260,11 @@ export function Shop({
     message = `굽는 중 · ${bakingHint(now - (game.mold.closedAt ?? now), perfectBonusMs(game), bakeUnitMs(game))}`;
   } else if (game.lastBake && anyFresh) {
     const take = fresh.some(Boolean) ? '눌러서 꺼내요' : '눌러서 재를 치워요';
-    message = `${bakeMessage(game.lastBake)} · ${take}`;
+    message = `${bakeMessage(game.lastBake, game.stats.streak)} · ${take}`;
   } else if (!hasAny && short(BATTER_COST + FILLING_COST.redBean)) {
     message = '재료 살 돈이 모자라요 · 진열대 붕어빵을 팔아요';
   } else if (game.lastBake && !hasAny) {
-    message = bakeMessage(game.lastBake);
+    message = bakeMessage(game.lastBake, game.stats.streak);
   } else if (!hasAny) {
     message = '주전자를 칸으로 끌어와 꾹 눌러 부어요';
   } else if (allTopped) {
@@ -379,7 +394,10 @@ export function Shop({
 
   const counter = (
     <div className="counter">
-      <MoneyBadge money={game.money} />
+      <div className="purse">
+        <MoneyBadge money={game.money} />
+        <GoalBar earned={game.stats.earnedToday} goal={game.stats.goal} hit={game.stats.goalHit} />
+      </div>
       <div className="menu">
         <button type="button" className="menu__btn" onClick={() => onMenu('store')}>
           상점

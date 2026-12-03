@@ -131,6 +131,12 @@ export function makeSound(): (cue: Cue) => void {
     sear: () => sizzle(0.55, 5200),
     plop: () => drop(220, 90, 0.12),
     pop: () => drop(700, 1100, 0.07),
+    goal: () => {
+      tone(784, 0, 0.14);
+      tone(988, 0.12, 0.14);
+      tone(1175, 0.24, 0.14);
+      tone(1568, 0.36, 0.5);
+    },
   };
 
   return (cue) => {

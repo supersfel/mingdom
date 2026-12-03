@@ -119,6 +119,9 @@ export function newGame(): GameState {
       bestDay: 0,
       day: '',
       reputation: 0,
+      streak: 0,
+      goal: dailyGoal(0),
+      goalHit: false,
     },
     nextId: 1,
   };
@@ -152,6 +155,25 @@ export const bakeUnitMs = (g: GameState) =>
 /** Reputation points: a crispy-edged bread sold, a customer who gave up waiting. */
 export const REP_PER_EDGE = 3;
 export const REP_PER_MISS = 2;
+/** Every just-right bread sold, and reaching today's goal. */
+export const REP_PER_PERFECT = 1;
+export const GOAL_REP = 5;
+/** Extra money for each bake in a row that came out all just right (from the second, up to ×4). */
+export const STREAK_BONUS = 100;
+const STREAK_STEPS = 4;
+
+/** Today's goal: at least 2,000원, else close to the best day (rounded up to 500원). */
+export function dailyGoal(bestDay: number): number {
+  return Math.max(2_000, Math.ceil((bestDay * 0.9) / 500) * 500);
+}
+
+/** What the neighbourhood calls the shop. */
+export function repRank(reputation: number): string {
+  if (reputation >= 80) return '줄 서는 맛집';
+  if (reputation >= 50) return '소문난 가게';
+  if (reputation >= 20) return '동네 단골집';
+  return '새로 연 가게';
+}
 export const REP_MAX = 100;
 const rep = (g: GameState) => Math.min(REP_MAX, Math.max(0, g.stats.reputation ?? 0)) / REP_MAX;
 const withRep = (g: GameState, change: number) =>
@@ -329,13 +351,23 @@ export function openLid(g: GameState, now: number): GameState {
     });
   }
   const baked = summary.perfect + summary.raw + summary.overdone + summary.burnt;
+  const allPerfect = summary.perfect > 0 && summary.perfect === baked && summary.wasted === 0;
+  const streak = allPerfect ? (g.stats.streak ?? 0) + 1 : 0;
+  const bonus = streak >= 2 ? STREAK_BONUS * Math.min(streak - 1, STREAK_STEPS) : 0;
+  if (bonus) summary.bonus = bonus;
   return {
     ...g,
+    money: g.money + bonus,
     mold: { slots: emptySlots(g.mold.slots.length), closedAt: null, fresh },
     tray: tray.length > TRAY_MAX ? tray.slice(-TRAY_MAX) : tray,
     nextId,
     lastBake: summary,
-    stats: { ...g.stats, baked: g.stats.baked + baked, perfect: g.stats.perfect + summary.perfect },
+    stats: {
+      ...g.stats,
+      baked: g.stats.baked + baked,
+      perfect: g.stats.perfect + summary.perfect,
+      streak,
+    },
   };
 }
 
@@ -388,6 +420,11 @@ export function serve(g: GameState, orderId: number, breadIds: number[]): GameSt
   if (!ok) return g;
   const earned = pay + tip;
   const earnedToday = g.stats.earnedToday + earned;
+  const goalHit = g.stats.goalHit || earnedToday >= g.stats.goal;
+  const repGain =
+    breads.filter((b) => b.wings).length * REP_PER_EDGE +
+    breads.filter((b) => b.doneness === 'perfect').length * REP_PER_PERFECT +
+    (goalHit && !g.stats.goalHit ? GOAL_REP : 0);
   return {
     ...g,
     money: g.money + earned,
@@ -396,8 +433,9 @@ export function serve(g: GameState, orderId: number, breadIds: number[]): GameSt
     stats: {
       ...g.stats,
       sold: g.stats.sold + breads.length,
-      reputation: withRep(g, breads.filter((b) => b.wings).length * REP_PER_EDGE),
+      reputation: withRep(g, repGain),
       earnedToday,
+      goalHit,
       bestDay: Math.max(g.stats.bestDay, earnedToday),
     },
   };
@@ -431,7 +469,10 @@ export const perfectRate = (s: GameState['stats']): number | null =>
 /** Starts a new day's earnings when the local date changes. */
 export function rollDay(g: GameState, day: string): GameState {
   if (g.stats.day === day) return g;
-  return { ...g, stats: { ...g.stats, day, earnedToday: 0 } };
+  return {
+    ...g,
+    stats: { ...g.stats, day, earnedToday: 0, goal: dailyGoal(g.stats.bestDay), goalHit: false },
+  };
 }
 
 const PICK_ORDER: Record<string, number> = { perfect: 0, raw: 1, overdone: 2 };

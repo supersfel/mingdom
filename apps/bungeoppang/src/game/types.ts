@@ -45,6 +45,8 @@ export interface BakeSummary {
   overdone: number;
   burnt: number;
   wasted: number;
+  /** Paid on the spot for a streak of all-perfect bakes. */
+  bonus?: number;
 }
 
 export interface Stats {
@@ -53,11 +55,16 @@ export interface Stats {
   sold: number;
   missed: number;
   earnedToday: number;
-  /** How well known the shop is (0–100): crispy-edged breads raise it, lost customers lower it. */
+  /** How well known the shop is (0–100): good breads, crispy edges and goals raise it; lost customers lower it. */
   reputation: number;
   bestDay: number;
   /** Local date (YYYY-MM-DD) that earnedToday belongs to. */
   day: string;
+  /** Bakes in a row where every bread came out just right. */
+  streak: number;
+  /** Today's earnings goal (set at the start of each day) and whether it was reached. */
+  goal: number;
+  goalHit: boolean;
 }
 
 export interface GameState {

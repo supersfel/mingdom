@@ -1,6 +1,6 @@
 import type { Settings } from './feedback.ts';
 import { MoneyBadge, won } from './Money.tsx';
-import { buy, perfectRate, UPGRADES } from './game/state.ts';
+import { buy, perfectRate, repRank, UPGRADES } from './game/state.ts';
 import type { GameState, UpgradeId } from './game/types.ts';
 
 type Update = (change: (g: GameState) => GameState) => void;
@@ -163,6 +163,7 @@ export function RecordsScreen({
             가게 평판
           </span>
           <strong aria-hidden>{`${s.reputation ?? 0}점`}</strong>
+          <span className="stat__rank">{repRank(s.reputation ?? 0)}</span>
         </div>
         <div className="stat" aria-label={`최고 기록 ${won(s.bestDay)}`}>
           <span className="stat__label" aria-hidden>
@@ -196,6 +197,7 @@ export function RecordsScreen({
       </div>
       <p className="records__note">
         {`구운 붕어빵 ${s.baked}개 · 판 붕어빵 ${s.sold}개 · 놓친 손님 ${s.missed}명`}
+        {s.streak >= 2 && ` · 연속 딱 좋음 ${s.streak}번째`}
       </p>
       <section className="settings" aria-label="설정">
         <h2>설정</h2>

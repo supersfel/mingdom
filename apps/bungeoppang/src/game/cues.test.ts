@@ -52,3 +52,14 @@ describe('sounds of the mold', () => {
     expect(sizzleLevel(5)).toBeLessThanOrEqual(1);
   });
 });
+
+describe('goal cue', () => {
+  it('plays once when today’s goal is reached', async () => {
+    const { newGame } = await import('./state.ts');
+    const { cuesFor } = await import('./cues.ts');
+    const g = newGame();
+    const hit = { ...g, stats: { ...g.stats, goalHit: true } };
+    expect(cuesFor(g, hit)).toContain('goal');
+    expect(cuesFor(hit, { ...hit, money: 1 })).not.toContain('goal');
+  });
+});

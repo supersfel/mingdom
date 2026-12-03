@@ -14,6 +14,7 @@ import {
   serve,
   REP_PER_EDGE,
   REP_PER_MISS,
+  REP_PER_PERFECT,
 } from './state.ts';
 import type { Bread, GameState, Order } from './types.ts';
 
@@ -55,7 +56,8 @@ describe('reputation', () => {
     expect(priceOf(edgeBread(1))).toBe(priceOf({ ...edgeBread(1), wings: false }));
     const g: GameState = { ...newGame(), tray: [edgeBread(1)], customers: [order()] };
     const sold = serve(g, 99, [1]);
-    expect(sold.stats.reputation).toBe(REP_PER_EDGE);
+    // +1 more because it is also just right.
+    expect(sold.stats.reputation).toBe(REP_PER_EDGE + REP_PER_PERFECT);
   });
 
   it('drops a little when a customer gives up waiting, never below zero', () => {

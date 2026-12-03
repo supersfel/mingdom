@@ -87,6 +87,9 @@ describe('Records', () => {
         bestDay: 5_000,
         day: today(),
         reputation: 42,
+        streak: 0,
+        goal: 2_000,
+        goalHit: false,
       },
     });
     await openTab('기록');

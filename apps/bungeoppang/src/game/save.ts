@@ -1,6 +1,6 @@
 import { FILLINGS as FILLING_LIST } from './labels.ts';
 import { LEVEL_MAX } from './pour.ts';
-import { newGame, upgradeSave } from './state.ts';
+import { dailyGoal, newGame, upgradeSave } from './state.ts';
 import type { GameState } from './types.ts';
 
 export const SAVE_KEY = 'bungeoppang:v1';
@@ -87,6 +87,13 @@ export function load(text: string | null): GameState {
         isNum(data.stats.reputation) && data.stats.reputation >= 0 && data.stats.reputation <= 100
           ? data.stats.reputation
           : 0,
+      streak:
+        isNum(data.stats.streak) && data.stats.streak >= 0 ? Math.floor(data.stats.streak) : 0,
+      goal:
+        isNum(data.stats.goal) && data.stats.goal > 0
+          ? data.stats.goal
+          : dailyGoal(isNum(data.stats.bestDay) ? data.stats.bestDay : 0),
+      goalHit: data.stats.goalHit === true,
     },
   } as GameState);
 }
