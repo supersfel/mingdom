@@ -1,12 +1,72 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LazyMotion, domAnimation } from 'motion/react';
 import type { Trip } from '@mingdom/trips';
 import { TripsView } from './trips.tsx';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+interface Entry {
+  id: string;
+  kind: string;
+  scope: string;
+  title: string;
+  body: string;
+  url: string;
+  time: string;
+}
+
+/** An in-memory stand-in for /api/trips/:id so the notes UI is tested end to end. */
+function stubApi(initial: { entries?: Entry[]; course?: Record<string, string[]> } = {}) {
+  const db = { entries: [...(initial.entries ?? [])], course: initial.course ?? {} };
+  let n = 0;
+  const fetchStub = vi.fn(async (url: string, init?: RequestInit) => {
+    const method = init?.method ?? 'GET';
+    const body = init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : {};
+    const ok = (data: unknown, status = 200) =>
+      new Response(JSON.stringify(data), {
+        status,
+        headers: { 'content-type': 'application/json' },
+      });
+    const entry = /\/entries\/([^/]+)$/.exec(url)?.[1];
+    if (url.endsWith('/course')) {
+      db.course = body.course as Record<string, string[]>;
+      return ok({ ok: true });
+    }
+    if (method === 'POST') {
+      const row = {
+        id: `e${++n}`,
+        kind: body.url ? 'link' : 'note',
+        title: '',
+        body: '',
+        url: '',
+        time: '',
+        ...body,
+      } as Entry;
+      db.entries.push(row);
+      return ok(row, 201);
+    }
+    if (method === 'PATCH') {
+      Object.assign(
+        db.entries.find((e) => e.id === entry)!,
+        body,
+      );
+      return ok({ ok: true });
+    }
+    if (method === 'DELETE') {
+      db.entries = db.entries.filter((e) => e.id !== entry);
+      return ok({ ok: true });
+    }
+    return ok({ entries: db.entries, course: db.course });
+  });
+  vi.stubGlobal('fetch', fetchStub);
+  return { db, fetchStub };
+}
 
 const trip: Trip = {
   id: 'test-trip',
@@ -260,6 +320,120 @@ describe('trips tab', () => {
       await openCourse(user);
       await goCourse(user);
       expect(screen.getByText(/아직 담은 곳이 없어요/)).toBeInTheDocument();
+    });
+  });
+  describe('notes, links and my own places (saved on the server)', () => {
+    beforeEach(() => localStorage.clear());
+    const open = async (user: ReturnType<typeof userEvent.setup>, tab: string) => {
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: tab }));
+    };
+
+    it('writes a trip note and a link, and they show up', async () => {
+      const api = stubApi();
+      const user = userEvent.setup();
+      await open(user, '메모');
+      const panel = await screen.findByRole('region', { name: '여행 전체 메모' });
+      await user.type(within(panel).getByLabelText('메모'), '여권 챙기기');
+      await user.click(within(panel).getByRole('button', { name: '저장' }));
+      expect(await within(panel).findByText('여권 챙기기')).toBeInTheDocument();
+
+      await user.type(within(panel).getByLabelText('메모'), '버스 시간표');
+      await user.type(within(panel).getByLabelText('링크 (선택)'), 'https://example.com/bus');
+      await user.click(within(panel).getByRole('button', { name: '저장' }));
+      const link = await within(panel).findByRole('link', { name: /버스 시간표/ });
+      expect(link).toHaveAttribute('href', 'https://example.com/bus');
+      expect(api.db.entries.map((e) => e.scope)).toEqual(['trip', 'trip']);
+    });
+
+    it('edits and deletes a note', async () => {
+      stubApi({
+        entries: [
+          { id: 'a', kind: 'note', scope: 'trip', title: '', body: '처음 메모', url: '', time: '' },
+        ],
+      });
+      const user = userEvent.setup();
+      await open(user, '메모');
+      const panel = await screen.findByRole('region', { name: '여행 전체 메모' });
+      await user.click(await within(panel).findByRole('button', { name: '처음 메모 수정' }));
+      const box = within(panel).getByLabelText('메모 수정');
+      await user.clear(box);
+      await user.type(box, '고친 메모');
+      await user.click(within(panel).getByRole('button', { name: '수정 저장' }));
+      expect(await within(panel).findByText('고친 메모')).toBeInTheDocument();
+      await user.click(within(panel).getByRole('button', { name: '고친 메모 삭제' }));
+      expect(within(panel).queryByText('고친 메모')).not.toBeInTheDocument();
+    });
+
+    it('keeps a note on one candidate place', async () => {
+      const api = stubApi();
+      const user = userEvent.setup();
+      await open(user, '후보');
+      const card = screen.getByRole('article', { name: /나고야성/ });
+      await user.click(within(card).getByRole('button', { name: '나고야성 메모' }));
+      await user.type(within(card).getByLabelText('메모'), '아침 일찍 가기');
+      await user.click(within(card).getByRole('button', { name: '저장' }));
+      expect(await within(card).findByText('아침 일찍 가기')).toBeInTheDocument();
+      expect(api.db.entries[0]).toMatchObject({ scope: 'nagoya-castle', body: '아침 일찍 가기' });
+    });
+
+    it('adds my own place to a day and puts it in the course', async () => {
+      const api = stubApi();
+      const user = userEvent.setup();
+      await open(user, '후보');
+      await user.click(screen.getByRole('button', { name: '+ 내 장소 추가' }));
+      const form = screen.getByRole('form', { name: '내 장소 추가' });
+      await user.type(within(form).getByLabelText('이름'), '오스 라멘집');
+      await user.type(within(form).getByLabelText('시간 (선택)'), '12:30');
+      await user.type(within(form).getByLabelText('메모'), '줄 길면 포기');
+      await user.click(within(form).getByRole('button', { name: '장소 저장' }));
+      const card = await screen.findByRole('article', { name: /오스 라멘집/ });
+      expect(card).toHaveTextContent('12:30');
+      expect(api.db.entries[0]).toMatchObject({
+        kind: 'place',
+        scope: '2027-01-12',
+        title: '오스 라멘집',
+      });
+
+      await user.click(within(card).getByRole('button', { name: '오스 라멘집 코스에 담기' }));
+      await user.click(screen.getByRole('tab', { name: '코스' }));
+      expect(
+        within(screen.getByRole('list', { name: '코스' })).getByText('오스 라멘집'),
+      ).toBeInTheDocument();
+    });
+
+    it('loads the course saved on the server and saves changes back', async () => {
+      const api = stubApi({ course: { '2027-01-12': ['nagoya-castle'] } });
+      const user = userEvent.setup();
+      await open(user, '코스');
+      expect(
+        await within(await screen.findByRole('list', { name: '코스' })).findByText('나고야성'),
+      ).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: '나고야성 빼기' }));
+      await vi.waitFor(() => expect(api.db.course).toEqual({}));
+    });
+
+    it('moves a course saved only on this phone up to the server', async () => {
+      localStorage.setItem(
+        'mingdom.trips.course.test-trip',
+        JSON.stringify({ '2027-01-12': ['osu'] }),
+      );
+      const api = stubApi();
+      const user = userEvent.setup();
+      await open(user, '코스');
+      await screen.findByRole('list', { name: '코스' });
+      await vi.waitFor(() => expect(api.db.course).toEqual({ '2027-01-12': ['osu'] }));
+    });
+
+    it('still works offline: shows why notes cannot be saved', async () => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => new Response('{}', { status: 503 })),
+      );
+      const user = userEvent.setup();
+      await open(user, '메모');
+      expect(await screen.findByText(/저장소에 연결하지 못해/)).toBeInTheDocument();
     });
   });
 });

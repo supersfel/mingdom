@@ -1,11 +1,10 @@
 import { m } from 'motion/react';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   SITUATIONS,
   addToDay,
   courseWarnings,
   moveInDay,
-  parseCourse,
   removeFromDay,
   TAG_LABEL,
   TRIPS,
@@ -14,7 +13,6 @@ import {
   mapEmbedUrl,
   mapUrl,
   optionsFor,
-  PLACES,
   placeStatus,
   reviewUrl,
   sortTrips,
@@ -33,6 +31,8 @@ import {
 } from '@mingdom/trips';
 import type { ScreenProps } from './screens.tsx';
 import { useWide } from './tickets.tsx';
+import { useTripStore, type TripStore } from './trip-store.ts';
+import { AddPlaceForm, NotesPanel } from './trips-notes.tsx';
 import { Card, ScreenHeader, itemVariants, listVariants } from './ui.tsx';
 
 const KIND_ICON: Record<NonNullable<PlanItem['kind']>, string> = {
@@ -138,8 +138,8 @@ export function TripsView({
 function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack: () => void }) {
   const status = tripStatus(today, trip.days);
   const [dayIndex, setDayIndex] = useState(status.kind === 'during' ? status.dayIndex : 0);
-  const [view, setView] = useState<'plan' | 'places' | 'course'>('plan');
-  const [course, setCourse] = useCourse(trip.id);
+  const [view, setView] = useState<'plan' | 'places' | 'course' | 'notes'>('plan');
+  const store = useTripStore(trip.id);
   const day = trip.days[dayIndex] ?? trip.days[0];
   if (!day) return null;
 
@@ -161,7 +161,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       </header>
 
       <div className="trip-views" role="tablist" aria-label="보기">
-        {(['plan', 'places', 'course'] as const).map((v) => (
+        {(['plan', 'places', 'course', 'notes'] as const).map((v) => (
           <button
             key={v}
             type="button"
@@ -202,9 +202,11 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
         /* Keyed by date: a new day starts on its own first time slot with options. */
         <DayView key={day.date} day={day} index={dayIndex} />
       ) : view === 'places' ? (
-        <Candidates date={day.date} course={course} onChange={setCourse} />
+        <Candidates date={day.date} store={store} />
+      ) : view === 'course' ? (
+        <CourseView date={day.date} store={store} />
       ) : (
-        <CourseView date={day.date} course={course} onChange={setCourse} />
+        <TripNotes store={store} date={day.date} />
       )}
 
       <p className="trip__foot">
@@ -212,7 +214,9 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           ? '시간을 누르면 그 시간에 갈아탈 옵션과 지도가 나와요. "확정"은 예약한 것, 나머지는 후보예요.'
           : view === 'places'
             ? '시간·휴관일은 출처 페이지 기준이에요. 연말연시·겨울엔 바뀔 수 있어 가기 전 한 번 더 확인하세요.'
-            : '고른 코스는 이 폰에만 저장돼요.'}
+            : view === 'course'
+              ? '고른 코스와 메모는 서버에 저장돼 폰·노트북 어디서든 같아요.'
+              : '메모와 링크는 서버에 저장돼요. 나만 볼 수 있어요.'}
       </p>
     </div>
   );
@@ -459,17 +463,9 @@ const AREAS: { id: PlaceArea | null; label: string }[] = [
 ];
 
 /** Course candidates with hours and whether each is open on the chosen day. */
-function Candidates({
-  date,
-  course,
-  onChange,
-}: {
-  date: string;
-  course: Course;
-  onChange: (next: Course) => void;
-}) {
+function Candidates({ date, store }: { date: string; store: TripStore }) {
   const [area, setArea] = useState<PlaceArea | null>(null);
-  const places = PLACES.filter((p) => !area || p.area === area);
+  const places = store.places.filter((p) => !area || p.area === area || p.id.startsWith('u:'));
   return (
     <section className="places" aria-label="후보 장소">
       <div className="trip-chips" role="group" aria-label="지역">
@@ -485,19 +481,14 @@ function Candidates({
           </button>
         ))}
       </div>
+      <AddPlaceForm store={store} date={date} />
       <p className="places__count">
         {places.length}곳 · {formatDay(date)} 기준
       </p>
       <ul className="places__list">
         {places.map((p) => (
           <li key={p.id}>
-            <PlaceCard
-              place={p}
-              date={date}
-              chosen={course[date]?.includes(p.id) ?? false}
-              onChange={onChange}
-              course={course}
-            />
+            <PlaceCard place={p} date={date} store={store} />
           </li>
         ))}
       </ul>
@@ -505,19 +496,12 @@ function Candidates({
   );
 }
 
-function PlaceCard({
-  place,
-  date,
-  chosen,
-  course,
-  onChange,
-}: {
-  place: Place;
-  date: string;
-  chosen: boolean;
-  course: Course;
-  onChange: (next: Course) => void;
-}) {
+function PlaceCard({ place, date, store }: { place: Place; date: string; store: TripStore }) {
+  const { course, setCourse: onChange } = store;
+  const chosen = course[date]?.includes(place.id) ?? false;
+  const mine = place.id.startsWith('u:');
+  const [notesOpen, setNotesOpen] = useState(false);
+  const noteCount = store.entries.filter((e) => e.scope === place.id && e.kind !== 'place').length;
   const status = placeStatus(place, date);
   return (
     <article className={`place place--${status.kind}`} aria-label={place.name}>
@@ -556,7 +540,27 @@ function PlaceCard({
           </a>
         ))}
       </div>
-      <p className="place__checked">{place.checked} 확인</p>
+      {place.checked && <p className="place__checked">{place.checked} 확인</p>}
+      <button
+        type="button"
+        className="place__notes-toggle"
+        aria-expanded={notesOpen}
+        aria-label={`${place.name} 메모`}
+        onClick={() => setNotesOpen(!notesOpen)}
+      >
+        📝 메모{noteCount > 0 ? ` ${noteCount}` : ''}
+      </button>
+      {notesOpen && <NotesPanel store={store} scope={place.id} name={`${place.name} 메모 목록`} />}
+      {mine && (
+        <button
+          type="button"
+          className="place__delete"
+          aria-label={`${place.name} 삭제`}
+          onClick={() => void store.remove(place.id.slice(2))}
+        >
+          내 장소 삭제
+        </button>
+      )}
       <button
         type="button"
         className={`place__add ${chosen ? 'is-chosen' : ''}`}
@@ -573,43 +577,14 @@ function PlaceCard({
   );
 }
 
-const VIEW_LABEL = { plan: '일정', places: '후보', course: '코스' } as const;
-
-const courseKey = (tripId: string) => `mingdom.trips.course.${tripId}`;
-
-/** The chosen course, kept in this phone's localStorage (no account, no server). */
-function useCourse(tripId: string): [Course, (next: Course) => void] {
-  const known = useMemo(() => new Set(PLACES.map((p) => p.id)), []);
-  const [course, setCourse] = useState<Course>(() => {
-    try {
-      return parseCourse(localStorage.getItem(courseKey(tripId)), known);
-    } catch {
-      return {};
-    }
-  });
-  useEffect(() => {
-    try {
-      localStorage.setItem(courseKey(tripId), JSON.stringify(course));
-    } catch {
-      // Private mode or full storage: the course still works until the tab closes.
-    }
-  }, [course, tripId]);
-  return [course, setCourse];
-}
+const VIEW_LABEL = { plan: '일정', places: '후보', course: '코스', notes: '메모' } as const;
 
 /** One day's chosen course, in visiting order, with warnings for closed places. */
-function CourseView({
-  date,
-  course,
-  onChange,
-}: {
-  date: string;
-  course: Course;
-  onChange: (next: Course) => void;
-}) {
-  const byId = useMemo(() => new Map(PLACES.map((p) => [p.id, p])), []);
+function CourseView({ date, store }: { date: string; store: TripStore }) {
+  const { course, setCourse: onChange } = store;
+  const byId = useMemo(() => new Map(store.places.map((p) => [p.id, p])), [store.places]);
   const ids = course[date] ?? [];
-  const warnings = courseWarnings(course, PLACES, date);
+  const warnings = courseWarnings(course, store.places, date);
   if (!ids.length)
     return (
       <section className="places" aria-label="내 코스">
@@ -682,5 +657,25 @@ function CourseView({
         })}
       </ol>
     </section>
+  );
+}
+
+/** Free notes and links: for the whole trip and for the picked day. */
+function TripNotes({ store, date }: { store: TripStore; date: string }) {
+  return (
+    <div className="notes-view">
+      {store.status === 'offline' && (
+        <p className="trip-empty" role="status">
+          저장소에 연결하지 못해 메모를 저장할 수 없어요. 새로고침하거나 잠시 뒤 다시 열어 보세요.
+        </p>
+      )}
+      <NotesPanel store={store} scope="trip" name="여행 전체 메모" heading="여행 전체" />
+      <NotesPanel
+        store={store}
+        scope={date}
+        name={`${formatDay(date)} 메모`}
+        heading={formatDay(date)}
+      />
+    </div>
   );
 }

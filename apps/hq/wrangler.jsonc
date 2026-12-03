@@ -18,6 +18,9 @@
     // Public OAuth App client id (not a secret). App: github.com/settings/applications/4074843
     "GITHUB_CLIENT_ID": "Ov23liFpCm6BuAAEFElY",
   },
+  // Free D1 database for trip notes/links/course. No database_id on purpose: `wrangler deploy`
+  // creates it on first deploy (needs the token to allow D1 edit). Tables are created on first use.
+  "d1_databases": [{ "binding": "DB", "database_name": "mingdom-hq" }],
   // Secrets (set with `wrangler secret put`, never committed):
   //   GITHUB_CLIENT_SECRET, SESSION_SECRET
   "observability": { "enabled": true },

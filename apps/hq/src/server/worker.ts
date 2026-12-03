@@ -4,6 +4,7 @@ import type { Hono } from 'hono';
 import { createApp } from './app.ts';
 import { clearSession, createAuthRoutes, sessionFromCookieHeader } from './auth.ts';
 import { fetchRepoSnapshot } from './github.ts';
+import type { D1Like } from './trip-data.ts';
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -12,6 +13,8 @@ export interface Env {
   SESSION_SECRET: string;
   ALLOWED_LOGIN: string;
   HQ_REPO: string;
+  /** Cloudflare D1 (trip notes, links, course). Created on first deploy; see wrangler.jsonc. */
+  DB?: D1Like;
 }
 
 const MIN_SECRET_LENGTH = 32;
@@ -27,6 +30,7 @@ export function createWorkerApp(env: Env, fetchImpl: typeof fetch = fetch): Hono
       (await sessionFromCookieHeader(c.req.header('cookie'), env.SESSION_SECRET))?.token ?? null,
     loadSnapshot: (token) => fetchRepoSnapshot({ token, repo: env.HQ_REPO, fetchImpl }),
     onTokenRejected: clearSession,
+    ...(env.DB ? { db: env.DB } : {}),
   });
 
   app.route(

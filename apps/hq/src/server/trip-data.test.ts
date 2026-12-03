@@ -1,0 +1,145 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { createApp } from './app.ts';
+import { fakeD1 } from './test-d1.ts';
+
+const base = {
+  repo: 'o/r',
+  loadSnapshot: async () => ({ issues: [], pullRequests: [], projectFiles: [] }),
+};
+const json = { 'content-type': 'application/json' };
+
+function setup(signedIn = true) {
+  const app = createApp({ ...base, getToken: async () => (signedIn ? 'tok' : null), db: fakeD1() });
+  const call = (
+    method: string,
+    path: string,
+    body?: unknown,
+    headers: Record<string, string> = json,
+  ) =>
+    app.request(`/api/trips/nagoya-2027${path}`, {
+      method,
+      headers,
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    });
+  return { app, call };
+}
+
+describe('trip data API', () => {
+  let t: ReturnType<typeof setup>;
+  beforeEach(() => {
+    t = setup();
+  });
+
+  it('starts empty', async () => {
+    const res = await t.call('GET', '');
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ entries: [], course: {} });
+  });
+
+  it('adds a note and a link, newest last, and reads them back', async () => {
+    const note = await t.call('POST', '/entries', { scope: 'trip', body: '여권 챙기기' });
+    expect(note.status).toBe(201);
+    const link = await t.call('POST', '/entries', {
+      scope: '2027-01-12',
+      title: '버스 시간표',
+      url: 'https://example.com/bus',
+    });
+    expect(link.status).toBe(201);
+    const { entries } = (await (await t.call('GET', '')).json()) as {
+      entries: Record<string, string>[];
+    };
+    expect(entries.map((e) => e.body || e.title)).toEqual(['여권 챙기기', '버스 시간표']);
+    expect(entries[1]).toMatchObject({
+      scope: '2027-01-12',
+      url: 'https://example.com/bus',
+      kind: 'link',
+    });
+    expect(entries[0]).toMatchObject({ kind: 'note' });
+  });
+
+  it('edits and deletes an entry', async () => {
+    const { id } = (await (
+      await t.call('POST', '/entries', { scope: 'trip', body: 'a' })
+    ).json()) as { id: string };
+    const edit = await t.call('PATCH', `/entries/${id}`, { body: 'b' });
+    expect(edit.status).toBe(200);
+    expect(
+      ((await (await t.call('GET', '')).json()) as { entries: { body: string }[] }).entries[0]!
+        .body,
+    ).toBe('b');
+    expect((await t.call('DELETE', `/entries/${id}`)).status).toBe(200);
+    expect(((await (await t.call('GET', '')).json()) as { entries: unknown[] }).entries).toEqual(
+      [],
+    );
+    expect((await t.call('DELETE', `/entries/${id}`)).status).toBe(404);
+  });
+
+  it('saves a user-added place with its time and memo', async () => {
+    const res = await t.call('POST', '/entries', {
+      kind: 'place',
+      scope: '2027-01-13',
+      title: '오스 라멘집',
+      time: '12:30',
+      body: '줄 길면 포기',
+      url: 'https://maps.example.com/x',
+    });
+    expect(res.status).toBe(201);
+    const { entries } = (await (await t.call('GET', '')).json()) as {
+      entries: Record<string, string>[];
+    };
+    expect(entries[0]).toMatchObject({ kind: 'place', time: '12:30', title: '오스 라멘집' });
+  });
+
+  it('keeps trips separate', async () => {
+    await t.call('POST', '/entries', { scope: 'trip', body: 'x' });
+    const other = await t.app.request('/api/trips/other', { headers: json });
+    expect(await other.json()).toEqual({ entries: [], course: {} });
+  });
+
+  it('saves and returns the course', async () => {
+    const put = await t.call('PUT', '/course', { course: { '2027-01-12': ['nagoya-castle'] } });
+    expect(put.status).toBe(200);
+    expect(((await (await t.call('GET', '')).json()) as { course: unknown }).course).toEqual({
+      '2027-01-12': ['nagoya-castle'],
+    });
+  });
+
+  describe('validation', () => {
+    it.each([
+      ['nothing to save', { scope: 'trip' }],
+      ['bad scope', { scope: 'x'.repeat(100), body: 'a' }],
+      ['javascript: link', { scope: 'trip', url: 'javascript:alert(1)' }],
+      ['too long body', { scope: 'trip', body: 'a'.repeat(4001) }],
+      ['bad kind', { scope: 'trip', body: 'a', kind: 'evil' }],
+      ['bad time', { scope: 'trip', kind: 'place', title: 'p', time: '25:99' }],
+      ['place without a name', { scope: 'trip', kind: 'place', body: 'x' }],
+    ])('rejects %s', async (_name, body) => {
+      expect((await t.call('POST', '/entries', body)).status).toBe(400);
+    });
+
+    it('rejects a bad trip id and a course with junk', async () => {
+      expect((await t.app.request('/api/trips/Bad%20Id', { headers: json })).status).toBe(400);
+      expect((await t.call('PUT', '/course', { course: { d: 'x' } })).status).toBe(400);
+    });
+
+    it('refuses writes that are not JSON (cross-site form posts)', async () => {
+      const res = await t.call('POST', '/entries', undefined, { 'content-type': 'text/plain' });
+      expect(res.status).toBe(415);
+    });
+
+    it('caps how many entries one trip can hold', async () => {
+      for (let i = 0; i < 500; i++)
+        await t.call('POST', '/entries', { scope: 'trip', body: `n${i}` });
+      expect((await t.call('POST', '/entries', { scope: 'trip', body: 'one more' })).status).toBe(
+        409,
+      );
+    }, 30_000);
+  });
+
+  it('needs sign-in, and says so when no database is connected', async () => {
+    const out = setup(false);
+    expect((await out.call('GET', '')).status).toBe(401);
+    const nodb = createApp({ ...base, getToken: async () => 'tok' });
+    expect((await nodb.request('/api/trips/nagoya-2027')).status).toBe(503);
+  });
+});

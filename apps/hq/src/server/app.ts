@@ -5,6 +5,7 @@ import { groupCategories } from '../shared/work.ts';
 import { parseProjectCard } from '../shared/project-card.ts';
 import type { Overview } from '../shared/types.ts';
 import { GitHubAuthError, type RepoSnapshot } from './github.ts';
+import { createTripRoutes, type D1Like } from './trip-data.ts';
 
 export interface AppOptions {
   repo: string;
@@ -20,6 +21,8 @@ export interface AppOptions {
   logError?: (error: unknown) => void;
   /** Called when GitHub rejects the token, e.g. to drop the session cookie. */
   onTokenRejected?: (c: Context) => void;
+  /** Cloudflare D1 for trip notes, links and the chosen course. Missing = the API answers 503. */
+  db?: D1Like;
 }
 
 export function createApp({
@@ -30,6 +33,7 @@ export function createApp({
   cacheMs = 10_000,
   logError = (error) => console.error('[hq] failed to load GitHub data:', error),
   onTokenRejected = () => {},
+  db,
 }: AppOptions) {
   // Only finished results are shared between requests. Never share a pending promise: on Workers a
   // promise started by one request can never settle in another once the first one ends (client
@@ -105,6 +109,8 @@ export function createApp({
       return c.json({ error: 'GitHub 데이터를 불러오지 못했어요.' }, 502);
     }
   });
+
+  app.route('/api/trips', createTripRoutes({ db, getToken, now }));
 
   // Must stay last among API routes: stops unknown /api paths from reaching the SPA fallback.
   app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404));
