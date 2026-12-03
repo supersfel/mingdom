@@ -64,11 +64,11 @@ export function App() {
   );
 
   // Customers come and go on a one-second clock. While the mold is shut (or the app is out of
-  // sight) the shop is paused: nobody new arrives and those waiting lose no patience.
+  // sight, or folded shut in fold mode) the shop is paused: nobody new arrives and those waiting lose no patience.
   const gameRef = useRef(game);
   gameRef.current = game;
   const foldedRef = useRef(false);
-  foldedRef.current = fold.hidden;
+  foldedRef.current = fold.hidden || (foldMode && fold.closed);
   const lastSpawn = useRef(Date.now());
   const lastTick = useRef(Date.now());
   useEffect(() => {
@@ -140,6 +140,7 @@ export function App() {
         game={game}
         update={update}
         wide={fold.wide}
+        folded={foldMode && fold.closed}
         canDetect={foldMode}
         onLid={onLid}
         onMenu={setSheet}
