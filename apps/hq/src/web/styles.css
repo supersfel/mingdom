@@ -823,6 +823,15 @@ h2 {
   gap: 12px;
 }
 
+/* Home panes: one column on a folded phone, side by side when unfolded (see below). */
+.home__main,
+.home__side {
+  min-width: 0;
+}
+.home__side {
+  margin-top: 12px;
+}
+
 /*
  * Wide, near-square screens: an unfolded foldable (Galaxy Z Fold inner display ≈ 880–900px wide),
  * tablets and desktops. The folded cover screen keeps the single-column phone layout above.
@@ -899,6 +908,87 @@ h2 {
   }
   .board .column__head {
     display: flex;
+  }
+
+  /*
+   * Unfolded Fold: the screen folds down the middle. Two panes with the gap on the fold line
+   * (the app is centered and symmetric, so the gap's middle is the screen's middle).
+   */
+  .home {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+    align-items: start;
+  }
+  .home__main {
+    position: sticky;
+    top: 0;
+    max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - 40px);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .home__main::-webkit-scrollbar {
+    display: none;
+  }
+  .home__side {
+    margin-top: 0;
+  }
+  .home__side > .section:first-child {
+    margin-top: 12px;
+  }
+  .home .overview {
+    display: flex;
+    flex-direction: column;
+  }
+  /* Keep the whole summary on screen next to the fold (705px tall). */
+  .home .hero {
+    padding: 22px 24px;
+  }
+  .home .hero__value {
+    font-size: 48px;
+    margin: 4px 0 12px;
+  }
+  .home .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .home .stat {
+    padding: 14px 12px;
+  }
+  .home .stat__label {
+    font-size: 12px;
+  }
+  .home .stat__value {
+    margin-top: 6px;
+    font-size: 26px;
+  }
+  .home .launcher__grid {
+    padding: 10px;
+  }
+  .home .work-grid,
+  .home .cat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Pull requests: two columns of cards, split at the fold. */
+  .list--pulls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 48px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .list--pulls .row + .row {
+    border-top: 0;
+  }
+  .list--pulls .row {
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  .stack--cards {
+    column-gap: 48px;
   }
   .stack--cards {
     display: grid;
