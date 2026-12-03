@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { judge, PERFECT_FROM_MS, PERFECT_TO_MS, BURNT_AT_MS } from './bake.ts';
-import { priceOf, payFor } from './economy.ts';
+import { BATTER_COST, FILLING_COST, priceOf, payFor, START_MONEY } from './economy.ts';
 import {
   addFilling,
   buy,
@@ -87,12 +87,12 @@ describe('prices', () => {
 });
 
 describe('the mold', () => {
-  it('starts with four empty slots, an open lid and no money', () => {
+  it('starts with four empty slots, an open lid and money for ingredients', () => {
     const g = newGame();
     expect(g.mold.slots).toHaveLength(4);
     expect(g.mold.slots.every((s) => s.stage === 'empty')).toBe(true);
     expect(g.mold.closedAt).toBeNull();
-    expect(g.money).toBe(0);
+    expect(g.money).toBe(START_MONEY);
     expect(g.unlocked).toEqual(['redBean', 'custard']);
   });
 
@@ -189,7 +189,7 @@ describe('customers', () => {
     if (!order || !bread) throw new Error('setup');
 
     g = serve(g, order.id, [bread.id]);
-    expect(g.money).toBe(600 + 100);
+    expect(g.money).toBe(START_MONEY - BATTER_COST - FILLING_COST.redBean + 600 + 100);
     expect(g.tray).toHaveLength(0);
     expect(g.customers).toHaveLength(0);
     expect(g.stats).toMatchObject({ sold: 1, earnedToday: 700, bestDay: 700 });

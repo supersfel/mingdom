@@ -56,7 +56,7 @@ describe('customers who want a filling you have not opened yet', () => {
   });
 
   it('can be served once you buy that filling', () => {
-    let g = spawnCustomer({ ...newGame(), money: 3_000 }, 0, rng(WISH));
+    let g = spawnCustomer({ ...newGame(), money: 5_000 }, 0, rng(WISH));
     const order = g.customers[0]!;
     g = buy(g, 'sweetPotato');
     for (let i = 0; i < order.count; i++) g = top(addFilling(pour(g, i), i, 'sweetPotato'), i);

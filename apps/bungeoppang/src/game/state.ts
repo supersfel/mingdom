@@ -1,5 +1,5 @@
 import { judge } from './bake.ts';
-import { payFor } from './economy.ts';
+import { BATTER_COST, FILLING_COST, payFor, START_MONEY } from './economy.ts';
 import { FILLINGS } from './labels.ts';
 import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
 
@@ -92,7 +92,7 @@ const emptySlots = (n: number): Slot[] => Array.from({ length: n }, () => ({ sta
 export function newGame(): GameState {
   return {
     version: 1,
-    money: 0,
+    money: START_MONEY,
     unlocked: ['redBean', 'custard'],
     levels: {
       slots: 0,
@@ -157,11 +157,14 @@ function updateSlot(g: GameState, i: number, from: Slot['stage'], next: (s: Slot
 /** The just-baked bread still sitting in cavity i (null once taken out or sold). */
 export function freshIn(g: GameState, i: number): Bread | null {
   const id = g.mold.fresh[i];
-  if (id == null) return null;
+  if (id == null || id === 'ash') return null;
   return g.tray.find((b) => b.id === id) ?? null;
 }
 
-/** Lifts the baked bread out of cavity i onto the rack. */
+/** A bread in cavity i burnt to black ash and is waiting to be swept out. */
+export const ashIn = (g: GameState, i: number) => g.mold.fresh[i] === 'ash';
+
+/** Lifts the baked bread out of cavity i onto the rack (ash is simply swept away). */
 export function takeOut(g: GameState, i: number): GameState {
   if (g.mold.fresh[i] == null) return g;
   const fresh = g.mold.fresh.slice();
@@ -169,13 +172,48 @@ export function takeOut(g: GameState, i: number): GameState {
   return { ...g, mold: { ...g.mold, fresh } };
 }
 
+/** Pays for ingredients; unchanged when the step did not happen or there is not enough money. */
+function charge(before: GameState, after: GameState, cost: number): GameState {
+  if (after === before || before.money < cost) return before;
+  return { ...after, money: after.money - cost };
+}
+
 export const pour = (g: GameState, i: number) =>
-  freshIn(g, i) ? g : updateSlot(g, i, 'empty', () => ({ stage: 'batter' }));
+  freshIn(g, i) || ashIn(g, i)
+    ? g
+    : charge(g, updateSlot(g, i, 'empty', () => ({ stage: 'batter' })), BATTER_COST);
 
 export const addFilling = (g: GameState, i: number, filling: Filling) =>
-  updateSlot(g, i, 'batter', () =>
-    g.unlocked.includes(filling) ? { stage: 'filled', filling } : null,
+  charge(
+    g,
+    updateSlot(g, i, 'batter', () =>
+      g.unlocked.includes(filling) ? { stage: 'filled', filling } : null,
+    ),
+    FILLING_COST[filling],
   );
+
+/** Lent when the till is empty and there is nothing left to bake or sell. */
+export const RESCUE_MONEY = 1_000;
+
+/** Out of money with nothing in the mold and nothing sellable: the game would be stuck. */
+export function needsRescue(g: GameState): boolean {
+  return (
+    g.money < BATTER_COST + FILLING_COST.redBean &&
+    g.mold.closedAt === null &&
+    g.mold.slots.every((s) => s.stage === 'empty') &&
+    !g.tray.some((b) => b.doneness !== 'burnt')
+  );
+}
+
+/** A neighbour lends enough to start again, only when stuck. */
+export const rescue = (g: GameState): GameState =>
+  needsRescue(g) ? { ...g, money: Math.max(g.money, RESCUE_MONEY) } : g;
+
+/** Customers do not wait while the mold is shut: push their arrival forward by `ms`. */
+export function pauseCustomers(g: GameState, ms: number): GameState {
+  if (g.customers.length === 0 || !(ms > 0)) return g;
+  return { ...g, customers: g.customers.map((c) => ({ ...c, arrivedAt: c.arrivedAt + ms })) };
+}
 
 export const top = (g: GameState, i: number) =>
   updateSlot(g, i, 'filled', (s) =>
@@ -193,7 +231,7 @@ export function openLid(g: GameState, now: number): GameState {
   const summary: BakeSummary = { perfect: 0, raw: 0, overdone: 0, burnt: 0, wasted: 0 };
   const tray = g.tray.slice();
   let nextId = g.nextId;
-  const fresh: (number | null)[] = [];
+  const fresh: GameState['mold']['fresh'] = [];
   for (const slot of g.mold.slots) {
     fresh.push(null);
     if (slot.stage === 'empty') continue;
@@ -203,6 +241,11 @@ export function openLid(g: GameState, now: number): GameState {
     }
     const doneness = judge(now - closedAt, perfectBonusMs(g), bakeUnitMs(g));
     summary[doneness]++;
+    // Burnt to cinders: it stays in the cavity as black ash and never reaches the rack.
+    if (doneness === 'burnt') {
+      fresh[fresh.length - 1] = 'ash';
+      continue;
+    }
     fresh[fresh.length - 1] = nextId;
     tray.push({ id: nextId++, filling: slot.filling, doneness });
   }
