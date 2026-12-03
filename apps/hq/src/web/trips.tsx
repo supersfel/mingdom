@@ -27,6 +27,7 @@ import {
   optionsFor,
   placeStatus,
   reviewUrl,
+  routeUrl,
   sortTrips,
   toLocalDate,
   tripRange,
@@ -222,6 +223,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           store={store}
           budgets={budgets}
           dayStart={day.start ?? '09:30'}
+          days={trip.days}
         />
       ) : (
         <TripNotes store={store} date={day.date} />
@@ -673,11 +675,13 @@ function CourseView({
   store,
   budgets,
   dayStart,
+  days,
 }: {
   date: string;
   store: TripStore;
   budgets: DayBudget[];
   dayStart: string;
+  days: Day[];
 }) {
   const { course, setCourse: onChange } = store;
   const byId = useMemo(() => new Map(store.places.map((p) => [p.id, p])), [store.places]);
@@ -732,6 +736,37 @@ function CourseView({
       )}
     </>
   );
+  const overview = (
+    <section className="course-overview" aria-label="전체 일정">
+      <h2 className="notes__title">전체 일정</h2>
+      <ol className="course-overview__days">
+        {days.map((d) => {
+          const list = course[d.date] ?? [];
+          const times = scheduleDay(list, store.places, d.date, d.start ?? '09:30');
+          return (
+            <li key={d.date}>
+              <p className="course-overview__day">
+                <strong>{formatDay(d.date)}</strong> · {areaLabel(themeOf(course, d.date))}
+              </p>
+              {list.length === 0 ? (
+                <p className="course-overview__empty">
+                  {(d.minutes ?? 600) === 0 ? '이동하는 날' : '아직 비어 있어요'}
+                </p>
+              ) : (
+                <ul>
+                  {times.map((r) => (
+                    <li key={r.id}>
+                      <span>{timeText(r.start)}</span> {byId.get(r.id)?.name}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
   if (!ids.length)
     return (
       <section className="places" aria-label="내 코스">
@@ -739,6 +774,7 @@ function CourseView({
         <p className="trip-empty">
           {formatDay(date)}에 아직 담은 곳이 없어요. "후보"에서 ♡ 고르기를 누르면 알아서 들어가요.
         </p>
+        {overview}
       </section>
     );
   return (
@@ -761,6 +797,14 @@ function CourseView({
           </ul>
         </div>
       )}
+      <a
+        className="course-route"
+        href={routeUrl(ids.map((id) => byId.get(id)).filter((p): p is Place => !!p))}
+        target="_blank"
+        rel="noreferrer"
+      >
+        🗺️ 하루 경로 구글맵으로 보기
+      </a>
       <ol className="course-list" aria-label="코스">
         {ids.map((id, i) => {
           const place = byId.get(id);
@@ -813,6 +857,7 @@ function CourseView({
           );
         })}
       </ol>
+      {overview}
     </section>
   );
 }

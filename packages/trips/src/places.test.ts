@@ -95,3 +95,21 @@ describe('PLACES data', () => {
     ).toBe('closed');
   });
 });
+
+describe('routeUrl', () => {
+  it('opens a Google Maps route through the places in order', async () => {
+    const { routeUrl } = await import('./places.ts');
+    const url = new URL(routeUrl([{ map: 'A' }, { map: 'B' }, { map: 'C' }, { map: 'D' }]));
+    expect(url.hostname).toBe('www.google.com');
+    expect(url.pathname).toBe('/maps/dir/');
+    expect(url.searchParams.get('origin')).toBe('A');
+    expect(url.searchParams.get('destination')).toBe('D');
+    expect(url.searchParams.get('waypoints')).toBe('B|C');
+    expect(url.searchParams.get('api')).toBe('1');
+  });
+  it('is a plain place link for one stop and empty for none', async () => {
+    const { routeUrl, placeMapUrl } = await import('./places.ts');
+    expect(routeUrl([{ map: 'A' }])).toBe(placeMapUrl({ map: 'A' }));
+    expect(routeUrl([])).toBe('');
+  });
+});
