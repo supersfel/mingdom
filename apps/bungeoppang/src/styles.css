@@ -332,13 +332,50 @@ button.cell:focus-visible {
 }
 
 /* Order tickets clipped to the top edge */
-.tickets {
+/* The customer line: the scrolling tickets, and the "+N명" chip under their right end. */
+.line {
   grid-row: 1;
+  position: relative;
+  min-width: 0;
+}
+.tickets {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin-top: -18px;
+  /* A long line scrolls sideways; the padding keeps the clips and shadows inside the scroller. */
+  margin: -26px -8px 0 -4px;
+  padding: 8px 20px 12px 4px;
   min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.tickets::-webkit-scrollbar {
+  display: none;
+}
+/* How many more wait off to the right: stays at the right edge while the line scrolls. */
+.tickets__more {
+  position: absolute;
+  right: 14px;
+  bottom: -34px;
+  z-index: 2;
+  min-width: 52px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 99px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 900;
+  color: #2b1d16;
+  background: #f6c453;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.45);
+  transition: transform 0.12s;
+}
+.tickets__more:active {
+  transform: scale(0.92);
 }
 .tickets__empty {
   align-self: center;
@@ -349,6 +386,8 @@ button.cell:focus-visible {
 }
 .ticket {
   position: relative;
+  flex: none;
+  scroll-snap-align: start;
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
@@ -1582,7 +1621,7 @@ button.cell:focus-visible {
 }
 /* On the narrow screen the tickets hang right under the money: keep the goal bar clear. */
 .stall--narrow .tickets {
-  margin-top: -6px;
+  margin-top: -14px;
 }
 
 /* Rack header: title on the left, the trash can on the right (on the iron: fixed colors). */

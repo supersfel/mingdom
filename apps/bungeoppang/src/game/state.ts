@@ -14,7 +14,12 @@ import {
 import { FILLINGS } from './labels.ts';
 import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
 
-const MAX_CUSTOMERS = 3;
+/** Longest line the stall ever has (the biggest sign); saves with more are broken. */
+export const MAX_CUSTOMERS = 7;
+
+/** How many orders can wait at once: four to start, one more for every two sign levels. */
+export const maxCustomers = (g: Pick<GameState, 'levels'>) =>
+  Math.min(MAX_CUSTOMERS, 4 + Math.floor(g.levels.sign / 2));
 /** Time between customers at each sign level: big steps first, smaller ones later. */
 const SIGN_EVERY_MS = [15_000, 12_000, 9_000, 6_000, 5_000, 4_200, 3_600];
 const MIN_CUSTOMER_EVERY_MS = 2_500;
@@ -87,7 +92,7 @@ export const UPGRADES: Record<UpgradeId, Upgrade> = {
   },
   sign: {
     name: '예쁜 간판',
-    description: '손님이 더 자주 찾아와요',
+    description: '손님이 더 자주 찾아오고, 2단계마다 한 명 더 줄 서요',
     maxLevel: SIGN_EVERY_MS.length - 1,
     // 2,500 · 5,000 · 7,500, then 12,000 · 16,000 · 20,000원
     cost: (level) => (level < 3 ? 2_500 * (level + 1) : 4_000 * level),
@@ -416,7 +421,7 @@ export function openLid(g: GameState, now: number): GameState {
 
 /** Adds a customer if the queue has room. `random` returns [0, 1). */
 export function spawnCustomer(g: GameState, now: number, random: () => number): GameState {
-  if (g.customers.length >= MAX_CUSTOMERS) return g;
+  if (g.customers.length >= maxCustomers(g)) return g;
   let filling = g.unlocked[Math.floor(random() * g.unlocked.length)] ?? 'redBean';
   const count = 1 + Math.min(2, Math.floor(random() * 3));
   const face = Math.floor(random() * 4);

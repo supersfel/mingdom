@@ -1,7 +1,7 @@
 import { DEBT_LIMIT } from './economy.ts';
 import { FILLINGS as FILLING_LIST } from './labels.ts';
 import { LEVEL_MAX } from './pour.ts';
-import { dailyGoal, newGame, upgradeSave } from './state.ts';
+import { dailyGoal, MAX_CUSTOMERS, newGame, upgradeSave } from './state.ts';
 import type { GameState } from './types.ts';
 
 export const SAVE_KEY = 'bungeoppang:v1';
@@ -76,7 +76,7 @@ export function load(text: string | null): GameState {
     (data.mold.fresh === undefined ||
       listOf(data.mold.fresh, (x) => x === null || x === 'ash' || isNum(x), 8)) &&
     listOf(data.tray, isBread, 500) &&
-    listOf(data.customers, isOrder, 3) &&
+    listOf(data.customers, isOrder, MAX_CUSTOMERS) &&
     isObj(data.stats);
   if (!ok || !isObj(data.stats) || !isObj(data.mold) || !isObj(data.levels)) return fresh;
   return upgradeSave({
