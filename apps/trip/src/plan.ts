@@ -4,8 +4,10 @@ export interface PlanItem {
   title: string;
   note?: string;
   kind?: 'flight' | 'train' | 'bus' | 'stay' | 'food' | 'sight';
-  /** A guess Claude filled in; the user should confirm it. */
-  draft?: boolean;
+  /** Booked and settled. Everything else is still a course candidate. */
+  fixed?: boolean;
+  /** Google Maps search text (English or Japanese names find the right place). */
+  map?: string;
 }
 
 /** Situations to filter swap options by. */
@@ -19,6 +21,8 @@ export interface SwapOption {
   pick: string;
   detail: string;
   access?: string;
+  /** Google Maps search text. */
+  map: string;
   tags: Tag[];
 }
 
@@ -62,4 +66,9 @@ export function formatDay(date: string): string {
 
 export function optionsFor(day: Day, tag: Tag | null): SwapOption[] {
   return tag ? day.options.filter((o) => o.tags.includes(tag)) : day.options;
+}
+
+/** A Google Maps search link: opens the Maps app on phones, no API key needed. */
+export function mapUrl(query: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }

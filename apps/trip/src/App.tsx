@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   formatDay,
+  mapUrl,
   optionsFor,
   toLocalDate,
   tripStatus,
@@ -105,13 +106,29 @@ function Hero({ status }: { status: Status }) {
   );
 }
 
+function MapLink({ query, place }: { query: string; place: string }) {
+  return (
+    <a
+      className="map"
+      href={mapUrl(query)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${place} 지도 열기`}
+    >
+      <span aria-hidden="true">📍</span> 지도
+    </a>
+  );
+}
+
 function DayPlan({ day, index }: { day: Day; index: number }) {
+  const undecided = day.plan.some((p) => !p.fixed);
   return (
     <section className="card plan rise" aria-label="일정">
       <p className="eyebrow">
         {index + 1}일 차 · {formatDay(day.date)}
       </p>
       <h2>{day.title}</h2>
+      {undecided && <p className="candidate-note">코스 후보 · 아직 정하는 중</p>}
       <ol className="timeline">
         {day.plan.map((item, i) => (
           <li key={i} className="stop" style={{ animationDelay: `${i * 50}ms` }}>
@@ -122,7 +139,12 @@ function DayPlan({ day, index }: { day: Day; index: number }) {
             <span className="what">
               <span className="what-title">{item.title}</span>
               {item.note && <span className="what-note">{item.note}</span>}
-              {item.draft && <span className="chip draft">확인 필요</span>}
+              {(item.fixed || item.map) && (
+                <span className="what-actions">
+                  {item.fixed && <span className="chip fixed">확정</span>}
+                  {item.map && <MapLink query={item.map} place={item.title} />}
+                </span>
+              )}
             </span>
           </li>
         ))}
@@ -178,6 +200,7 @@ function Options({ day }: { day: Day }) {
             <p className="detail">{o.detail}</p>
             <div className="option-foot">
               {o.access && <span className="access">🚶 {o.access}</span>}
+              <MapLink query={o.map} place={o.title} />
               <span className="tags">
                 {o.tags.map((t) => (
                   <span key={t} className="chip tag">

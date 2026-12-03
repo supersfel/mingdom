@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDay, optionsFor, toLocalDate, tripStatus, type Day } from './plan.ts';
+import { formatDay, mapUrl, optionsFor, toLocalDate, tripStatus, type Day } from './plan.ts';
 
 const days = [{ date: '2027-01-12' }, { date: '2027-01-13' }, { date: '2027-01-14' }] as Day[];
 
@@ -50,5 +50,19 @@ describe('optionsFor', () => {
   it('keeps only the options that fit the situation', () => {
     expect(optionsFor(day, 'indoor').map((o) => o.id)).toEqual(['a', 'c']);
     expect(optionsFor(day, 'view').map((o) => o.id)).toEqual(['b', 'c']);
+  });
+});
+
+describe('mapUrl', () => {
+  it('opens a Google Maps search for the place', () => {
+    expect(mapUrl('나고야성')).toBe(
+      'https://www.google.com/maps/search/?api=1&query=%EB%82%98%EA%B3%A0%EC%95%BC%EC%84%B1',
+    );
+  });
+
+  it('encodes spaces and symbols safely', () => {
+    expect(mapUrl('Noritake Garden & AEON')).toBe(
+      'https://www.google.com/maps/search/?api=1&query=Noritake%20Garden%20%26%20AEON',
+    );
   });
 });

@@ -46,9 +46,20 @@ describe('trip app', () => {
     expect(screen.getByText(/이날은 맞는 옵션이 없어요/)).toBeInTheDocument();
   });
 
-  it('marks guessed plan items to confirm', () => {
+  it('tells fixed plans from course candidates', () => {
     render(<App today="2026-12-03" />);
-    expect(screen.getAllByText('확인 필요').length).toBeGreaterThan(0);
+    expect(screen.getByText('확정')).toBeInTheDocument();
+    expect(screen.getByText(/코스 후보 · 아직 정하는 중/)).toBeInTheDocument();
+  });
+
+  it('opens places on Google Maps in a new tab', () => {
+    render(<App today="2026-12-03" />);
+    const link = screen.getByRole('link', { name: /킨샤치 요코초.*지도/ });
+    expect(link.getAttribute('href')).toMatch(
+      /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=/,
+    );
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('remembers the theme choice', () => {

@@ -27,6 +27,19 @@ describe('the Nagoya trip', () => {
     }
   });
 
+  it('marks only the booked flights as fixed for now', () => {
+    const fixed = TRIP.days.flatMap((d) => d.plan.filter((p) => p.fixed));
+    expect(fixed.map((p) => p.time)).toEqual(['08:00', '10:55']);
+    expect(fixed.every((p) => p.kind === 'flight')).toBe(true);
+  });
+
+  it('can open every place and option on Google Maps', () => {
+    for (const day of TRIP.days) {
+      for (const p of day.plan) if (p.kind === 'sight') expect(p.map, p.title).toBeTruthy();
+      for (const o of day.options) expect(o.map, o.title).toBeTruthy();
+    }
+  });
+
   it('has unique option ids', () => {
     const ids = TRIP.days.flatMap((d) => d.options.map((o) => o.id));
     expect(new Set(ids).size).toBe(ids.length);

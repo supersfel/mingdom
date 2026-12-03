@@ -2,7 +2,7 @@ import type { Day, Tag } from './plan.ts';
 
 /**
  * The Nagoya trip with mom. This repo is public: never put booking numbers, names or
- * contact details here. `draft: true` marks guesses to confirm (train times, meeting points).
+ * contact details here. Only booked things are `fixed`; the rest are course candidates still being decided.
  */
 export const TRIP: { title: string; subtitle: string; days: Day[] } = {
   title: '엄마랑 나고야',
@@ -12,23 +12,23 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
       date: '2027-01-12',
       title: '나고야 도착 · 나고야성 · 사카에',
       plan: [
-        { time: '08:00', title: '인천 → 나고야(주부 국제공항)', kind: 'flight' },
+        { time: '08:00', title: '인천 → 나고야(주부 국제공항)', kind: 'flight', fixed: true },
         {
           time: '10:00',
           title: '도착, 메이테츠 μSKY로 나고야역',
           note: '공항에서 나고야역까지 약 30분',
           kind: 'train',
-          draft: true,
+          map: 'Chubu Centrair International Airport',
         },
-        { time: '12:00', title: '숙소에 짐 맡기고 점심', kind: 'food', draft: true },
-        { time: '13:30', title: '나고야성', kind: 'sight', draft: true },
-        { time: '16:00', title: '사카에 · 오아시스 21', kind: 'sight', draft: true },
+        { time: '12:00', title: '숙소에 짐 맡기고 점심', kind: 'food' },
+        { time: '13:30', title: '나고야성', kind: 'sight', map: 'Nagoya Castle' },
+        { time: '16:00', title: '사카에 · 오아시스 21', kind: 'sight', map: 'Oasis 21 Nagoya' },
         {
           time: '17:00',
           title: '미라이 타워에서 해 질 녘 야경',
           note: '1월 해 지는 시간은 오후 5시쯤',
           kind: 'sight',
-          draft: true,
+          map: 'Chubu Electric Power MIRAI TOWER',
         },
       ],
       optionsWhen:
@@ -42,6 +42,7 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '나고야성 정문·동문 앞 먹거리·기념품 거리예요. 성 관람 직후 걷기 부담 없이 나고야 명물 간식이나 말차 디저트를 먹으며 쉬어 가기 좋아요.',
           access: '나고야성 정문·동문 바로 앞',
+          map: 'Kinshachi Yokocho Nagoya',
           tags: ['food', 'walk'],
         },
         {
@@ -52,6 +53,7 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '조용한 일본식 정원을 산책하고, 오와리 도쿠가와 가문의 유물·도검 전시를 볼 수 있어요. 엄마랑 차분하게 둘러보기 좋아요.',
           access: '나고야성에서 택시·버스로 10분',
+          map: 'Tokugawa Art Museum',
           tags: ['walk', 'indoor'],
         },
         {
@@ -62,6 +64,7 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '오아시스 21 바로 옆 공원형 쇼핑몰이에요. 칼바람이 불면 백화점 지하 식품관이나 카페에서 따뜻하게 쉬다가, 해 질 시간에 맞춰 타워에 올라가요.',
           access: '오아시스 21 바로 옆',
+          map: 'Hisaya-odori Park',
           tags: ['indoor', 'shop', 'food'],
         },
       ],
@@ -75,9 +78,14 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           title: '나고야역에서 버스투어 출발',
           note: '집합 시간·장소는 투어 예약에서 확인',
           kind: 'bus',
-          draft: true,
+          map: 'Nagoya Station',
         },
-        { time: '', title: '시라카와고 눈 덮인 갓쇼즈쿠리 마을 산책', kind: 'sight' },
+        {
+          time: '',
+          title: '시라카와고 눈 덮인 갓쇼즈쿠리 마을 산책',
+          kind: 'sight',
+          map: 'Shirakawa-go',
+        },
         {
           time: '18:00',
           title: '나고야역 도착',
@@ -95,6 +103,7 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '나고야역 바로 앞 최고층(44~46층) 전망대예요. 1일 차에 미라이 타워를 안 갔다면 저녁 먹기 전후로 여기서 야경을 편하게 봐요.',
           access: '나고야역 바로 앞',
+          map: 'Midland Square Sky Promenade',
           tags: ['view', 'indoor'],
         },
         {
@@ -105,6 +114,7 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '나고야역 지하로 이어진 상점가예요. 추운 밤에 밖으로 나가지 않고도 명물 식당, 기념품 가게, 드럭스토어를 한 번에 해결해요.',
           access: '나고야역 지하 연결',
+          map: 'ESCA Nagoya',
           tags: ['indoor', 'shop', 'food'],
         },
         {
@@ -115,24 +125,24 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '에도 시대 창고가 남아 있는 거리예요. 밤에는 조명이 은은하고 조용해서 저녁 먹고 가볍게 걷기 좋아요.',
           access: '나고야역에서 걸어서 10~15분',
+          map: 'Shikemichi Nagoya',
           tags: ['walk'],
         },
       ],
     },
     {
       date: '2027-01-14',
-      title: '게로 온천 1박',
+      title: '게로 온천 1박 (날짜 후보)',
       plan: [
         {
           time: '09:40',
           title: '특급 히다로 나고야 → 게로',
           note: '약 1시간 40분. 열차 시간은 예매할 때 확인',
           kind: 'train',
-          draft: true,
         },
-        { time: '11:30', title: '게로역 도착', kind: 'train' },
+        { time: '11:30', title: '게로역 도착', kind: 'train', map: 'Gero Station' },
         { time: '15:00', title: '료칸 체크인', kind: 'stay' },
-        { time: '18:00', title: '료칸 저녁 식사와 온천', kind: 'food', draft: true },
+        { time: '18:00', title: '료칸 저녁 식사와 온천', kind: 'food' },
       ],
       optionsWhen: '게로역 도착(11:30)부터 체크인(15:00)까지 3시간 반이 비어요. 날씨 보고 골라요.',
       options: [
@@ -144,6 +154,7 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '시라카와고의 전통 가옥을 옮겨 놓은 민속촌이에요. 2일 차에 못다 본 마을 산책과 도자기·화지 체험을 여유 있게 할 수 있어요.',
           access: '게로역에서 순환버스로 약 6분',
+          map: 'Gero Onsen Gassho Village',
           tags: ['walk'],
         },
         {
@@ -154,6 +165,7 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '온천 마을 위쪽 계단을 오르면 나오는 절이에요. 게로 마을이 한눈에 내려다보이고, 경내에 작은 족욕탕도 있어요. 계단이 있으니 천천히 올라가요.',
           access: '온천 마을 위쪽, 계단으로',
+          map: 'Onsenji Temple Gero',
           tags: ['view', 'walk'],
         },
         {
@@ -164,6 +176,7 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '게로 료칸은 대부분 오후 1~2시쯤 역 픽업 버스가 있고, 체크인 전에도 라운지나 짐 보관을 쓸 수 있어요. 역 앞 카페에서 온천 푸딩·말차 라테로 몸을 녹이다 일찍 들어가요.',
           access: '게로역 앞',
+          map: 'Gero Station',
           tags: ['indoor', 'food'],
         },
       ],
@@ -172,13 +185,14 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
       date: '2027-01-15',
       title: '나고야 복귀 · 오스 상점가',
       plan: [
-        { time: '10:00', title: '특급 히다로 게로 → 나고야', kind: 'train', draft: true },
-        { time: '12:00', title: '나고야 도착, 점심', kind: 'food', draft: true },
+        { time: '10:00', title: '특급 히다로 게로 → 나고야', kind: 'train' },
+        { time: '12:00', title: '나고야 도착, 점심', kind: 'food' },
         {
           time: '13:30',
           title: '오스 상점가',
           note: '취향 따라 1시간에도, 3시간에도 끝나요',
           kind: 'sight',
+          map: 'Osu Shopping Street Nagoya',
         },
       ],
       optionsWhen: '오스 상점가가 일찍 끝나면 골라요.',
@@ -191,6 +205,7 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '일본 도자기 브랜드 노리타케의 복합 문화 공간이에요. 붉은 벽돌 건물과 식기 아웃렛 구경, 바로 옆 이온몰(츠타야 서점 포토존)까지 쇼핑과 휴식을 한 번에 해요.',
           access: '나고야역에서 걸어서 12~15분',
+          map: 'Noritake Garden',
           tags: ['indoor', 'shop'],
         },
         {
@@ -201,6 +216,7 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '울창한 삼나무 숲길이 평지라 걷기 편해요. 바로 앞에 장어덮밥 본점(아츠타 호라이켄)과 키시멘 맛집(미야 키시멘)이 있어 식사와 묶기 좋아요.',
           access: '오스 상점가에서 지하철 메이조선 10분',
+          map: 'Atsuta Jingu',
           tags: ['walk', 'food'],
         },
         {
@@ -211,6 +227,7 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           detail:
             '기계가 실제로 움직이는 시연이 많아 지루하지 않아요. 추위를 피해서 1시간 30분 정도 알차게 보내기 좋아요.',
           access: '노리타케의 숲 근처',
+          map: 'Toyota Commemorative Museum of Industry and Technology',
           tags: ['indoor'],
         },
       ],
@@ -224,10 +241,16 @@ export const TRIP: { title: string; subtitle: string; days: Day[] } = {
           title: '메이테츠 나고야역 → 공항 (μSKY)',
           note: '공항까지 약 30분',
           kind: 'train',
-          draft: true,
+          map: 'Meitetsu Nagoya Station',
         },
-        { time: '08:55', title: '공항 도착 (출발 2시간 전)', kind: 'flight', draft: true },
-        { time: '10:55', title: '나고야 → 인천', kind: 'flight' },
+        { time: '08:55', title: '공항 도착 (출발 2시간 전)', kind: 'flight' },
+        {
+          time: '10:55',
+          title: '나고야 → 인천',
+          kind: 'flight',
+          fixed: true,
+          map: 'Chubu Centrair International Airport',
+        },
       ],
       options: [],
     },
