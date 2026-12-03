@@ -47,9 +47,13 @@ export function fits(order: Order, b: Bread): boolean {
   return true;
 }
 
+/** Each level of the secret sauce adds this much to what breads sell for. */
+export const SAUCE_STEP = 0.15;
+
 export function payFor(
   order: Order,
   breads: Bread[],
+  sauce = 0,
 ): { ok: boolean; pay: number; tip: number; angry?: boolean } {
   const ok = breads.length === order.count && breads.every((b) => fits(order, b));
   // What they asked for, but with mistakes in it: they will not pay and they will not be quiet.
@@ -59,7 +63,7 @@ export function payFor(
     breads.every((b) => matches(order, b)) &&
     breads.some(isFlawed);
   if (!ok) return angry ? { ok: false, pay: 0, tip: 0, angry } : { ok: false, pay: 0, tip: 0 };
-  const pay = breads.reduce((sum, b) => sum + priceOf(b), 0);
+  const pay = round10(breads.reduce((sum, b) => sum + priceOf(b), 0) * (1 + SAUCE_STEP * sauce));
   const tip =
     (breads.every((b) => b.doneness === 'perfect') ? TIP_PER_PERFECT * breads.length : 0) +
     (order.edge ? PREF_TIP * breads.length : 0) +
