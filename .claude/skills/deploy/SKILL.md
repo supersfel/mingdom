@@ -63,6 +63,8 @@ hq는 2026-12-02에 세팅을 끝냈다: `https://mingdom-hq.supersfel.workers.d
 
 ### 자동 배포 토큰 (한 번만, 사용자가 직접)
 
+> **2026-12-03 등록 완료.** 수동 실행 Deploy(run 47054993772)로 bungeoppang·hq·trip 배포 성공 확인. 이제 머지하면 자동 배포되고 `ship.sh`는 Actions 결과를 기다린다. 토큰이 만료·삭제되면 아래 절차를 다시 안내한다. 비밀값 입력은 Claude가 하지 않는다(사용자 직접).
+
 1. **Cloudflare 토큰 만들기**: https://dash.cloudflare.com/profile/api-tokens → Create Token → 템플릿 **"Edit Cloudflare Workers"** → Use template.
    Account Resources는 내 계정, Zone Resources는 All zones(또는 없음) → Continue → Create Token → **복사** (한 번만 보임).
 2. **GitHub에 넣기**: https://github.com/supersfel/mingdom/settings/secrets/actions/new
