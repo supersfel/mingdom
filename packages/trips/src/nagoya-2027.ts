@@ -14,6 +14,7 @@ export const NAGOYA_2027: Trip = {
     {
       date: '2027-01-12',
       minutes: 420,
+      start: '13:00',
       title: '나고야 도착 · 나고야성 · 사카에',
       plan: [
         {

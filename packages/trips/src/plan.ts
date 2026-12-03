@@ -36,6 +36,8 @@ export interface Day {
   plan: PlanItem[];
   /** Minutes free for sightseeing (default 600). 0 = travel day, nothing planned. */
   minutes?: number;
+  /** When sightseeing can start ("HH:MM", default 09:30), e.g. after landing. */
+  start?: string;
 }
 
 export interface Trip {
