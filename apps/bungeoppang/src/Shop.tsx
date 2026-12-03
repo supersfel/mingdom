@@ -15,6 +15,7 @@ import {
   isFlawed,
   payFor,
   PREF_TIP,
+  BULK_TIP,
 } from './game/economy.ts';
 import { useTrashDrag } from './useTrashDrag.ts';
 import { rackSummary } from './game/rack.ts';
@@ -35,6 +36,7 @@ import {
   REP_PER_EDGE,
   GOAL_REP,
   REP_PER_ANGRY,
+  REP_PER_BULK,
 } from './game/state.ts';
 import { PourGauge, Spoon, Kettle } from './Tools.tsx';
 import { usePourDrag } from './usePourDrag.ts';
@@ -269,8 +271,10 @@ export function Shop({
     update((g) => serve(g, order.id, ids));
     setSelected([]);
     const prefTip = order.edge ? PREF_TIP * order.count : 0;
+    const bulkTip = order.bulk ? BULK_TIP * order.count : 0;
     const extras = [
-      tip - prefTip && `팁 ${tip - prefTip}원`,
+      tip - prefTip - bulkTip && `팁 ${tip - prefTip - bulkTip}원`,
+      bulkTip && `단체 보너스 ${bulkTip}원 · 평판 +${REP_PER_BULK}`,
       prefTip && `취향 팁 ${prefTip}원`,
       wings && `바삭 테두리 · 평판 +${wings * REP_PER_EDGE}`,
     ].filter(Boolean);

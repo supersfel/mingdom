@@ -69,12 +69,12 @@ export function CustomerLine({
             const want = `${FILLING_NAME[c.filling]} ${c.count}개`;
             const wish = !unlocked.includes(c.filling);
             const edge = c.edge ? EDGE_WISH[c.edge] : null;
-            const asked = edge ? `${want} · ${edge}` : want;
+            const asked = `${c.bulk ? '단체 주문 · ' : ''}${edge ? `${want} · ${edge}` : want}`;
             return (
               <button
                 key={c.id}
                 type="button"
-                className={`ticket ticket--${mood} ${wish ? 'ticket--wish' : ''}`}
+                className={`ticket ticket--${mood} ${wish ? 'ticket--wish' : ''} ${c.bulk ? 'ticket--bulk' : ''}`}
                 style={{ rotate: `${(i % 2 ? 3 : -3) + (i === 2 ? 1 : 0)}deg` }}
                 aria-label={wish ? `${asked} · 상점에서 열면 팔 수 있어요` : `${asked} 건네기`}
                 onClick={() => (wish ? onWish(c) : onServe(c))}
@@ -85,6 +85,11 @@ export function CustomerLine({
                 {edge && (
                   <span className={`ticket__edge ticket__edge--${c.edge}`} aria-hidden>
                     {edge}
+                  </span>
+                )}
+                {c.bulk && (
+                  <span className="ticket__bulk" aria-hidden>
+                    단체 주문
                   </span>
                 )}
                 {wish && (

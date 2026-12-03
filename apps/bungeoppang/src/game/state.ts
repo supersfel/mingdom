@@ -26,6 +26,11 @@ const MIN_CUSTOMER_EVERY_MS = 2_500;
 /** Share of customers asking for a filling that is still locked (while any is). */
 const WISH_CHANCE = 1 / 12;
 const WISH_PATIENCE_MS = 25_000;
+/** Share of customers who come for a big order (단체 주문), one at a time. */
+export const BULK_CHANCE = 1 / 15;
+const BULK_MIN = 5;
+const BULK_SPREAD = 4;
+const BULK_PATIENCE_MS = 150_000;
 /** Breads waiting to be sold; older ones are thrown away so saves stay small. */
 export const TRAY_MAX = 60;
 const SLOT_COUNTS = [4, 6, 8];
@@ -177,6 +182,8 @@ export const REP_PER_EDGE = 3;
 export const REP_PER_MISS = 2;
 /** A customer handed a mistake. */
 export const REP_PER_ANGRY = 3;
+/** A big order handed over in full gets talked about. */
+export const REP_PER_BULK = 5;
 /** Every just-right bread sold, and reaching today's goal. */
 export const REP_PER_PERFECT = 1;
 export const GOAL_REP = 5;
@@ -431,14 +438,22 @@ export function spawnCustomer(g: GameState, now: number, random: () => number): 
   if (wish) filling = locked[Math.floor(random() * locked.length)] ?? filling;
   const picky = !wish && random() >= 1 - edgeChance(g);
   const edge: Order['edge'] = picky ? (random() < 0.5 ? 'with' : 'without') : undefined;
+  const bulk = !wish && !edge && !g.customers.some((c) => c.bulk) && random() >= 1 - BULK_CHANCE;
+  const many = bulk
+    ? BULK_MIN + Math.min(BULK_SPREAD - 1, Math.floor(random() * BULK_SPREAD))
+    : count;
+  const patienceMs = wish
+    ? WISH_PATIENCE_MS
+    : Math.round((bulk ? BULK_PATIENCE_MS : 50_000 + count * 10_000) * patienceBonus(g));
   const order: Order = {
     id: g.nextId,
     filling,
-    count,
+    count: many,
     arrivedAt: now,
-    patienceMs: wish ? WISH_PATIENCE_MS : Math.round((50_000 + count * 10_000) * patienceBonus(g)),
+    patienceMs,
     face,
     ...(edge ? { edge } : {}),
+    ...(bulk ? { bulk } : {}),
   };
   return { ...g, customers: [...g.customers, order], nextId: g.nextId + 1 };
 }
@@ -488,7 +503,8 @@ export function serve(g: GameState, orderId: number, breadIds: number[]): GameSt
   const repGain =
     breads.filter((b) => b.wings).length * REP_PER_EDGE +
     breads.filter((b) => b.doneness === 'perfect').length * REP_PER_PERFECT +
-    (goalHit && !g.stats.goalHit ? GOAL_REP : 0);
+    (goalHit && !g.stats.goalHit ? GOAL_REP : 0) +
+    (order.bulk ? REP_PER_BULK : 0);
   return {
     ...g,
     money: g.money + earned,

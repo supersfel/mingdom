@@ -60,9 +60,13 @@ export function payFor(
   const pay = breads.reduce((sum, b) => sum + priceOf(b), 0);
   const tip =
     (breads.every((b) => b.doneness === 'perfect') ? TIP_PER_PERFECT * breads.length : 0) +
-    (order.edge ? PREF_TIP * breads.length : 0);
+    (order.edge ? PREF_TIP * breads.length : 0) +
+    (order.bulk ? BULK_TIP * breads.length : 0);
   return { ok, pay, tip };
 }
+
+/** Bonus per bread for a big order (단체 주문). */
+export const BULK_TIP = 150;
 
 /** Money in the till on day one, enough for the first few rounds of batter and filling. */
 export const START_MONEY = 3_000;
