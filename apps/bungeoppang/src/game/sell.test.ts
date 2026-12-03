@@ -29,9 +29,9 @@ describe('pickFor (choosing breads for a customer)', () => {
     bread(5, 'overdone'),
   ];
 
-  it('prefers perfect breads of the right filling, never burnt ones', () => {
+  it('picks only just-right breads of the right filling (never mistakes)', () => {
     expect(pickFor(order(1), tray)).toEqual([3]);
-    expect(pickFor(order(3), tray)).toEqual([3, 1, 5]);
+    expect(pickFor(order(2), tray)).toBeNull();
   });
 
   it('returns null when there are not enough', () => {

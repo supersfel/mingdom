@@ -61,7 +61,7 @@ describe('running out of money', () => {
   it('needs help only when nothing can be baked or sold', () => {
     expect(needsRescue(broke())).toBe(true);
     expect(needsRescue(newGame())).toBe(false);
-    expect(needsRescue(broke({ tray: [{ id: 1, filling: 'redBean', doneness: 'raw' }] }))).toBe(
+    expect(needsRescue(broke({ tray: [{ id: 1, filling: 'redBean', doneness: 'perfect' }] }))).toBe(
       false,
     );
     const baking = { ...topped(newGame(), 0), money: 0 };

@@ -32,7 +32,8 @@ const isBread = (v: unknown) =>
   typeof v.doneness === 'string' &&
   DONENESS.has(v.doneness) &&
   isFlag(v.wings) &&
-  isFlag(v.thin);
+  isFlag(v.thin) &&
+  isFlag(v.open);
 const isOrder = (v: unknown) =>
   isObj(v) &&
   isNum(v.id) &&
@@ -95,6 +96,7 @@ export function load(text: string | null): GameState {
           ? data.stats.goal
           : dailyGoal(isNum(data.stats.bestDay) ? data.stats.bestDay : 0),
       goalHit: data.stats.goalHit === true,
+      angry: isNum(data.stats.angry) && data.stats.angry >= 0 ? Math.floor(data.stats.angry) : 0,
     },
   } as GameState);
 }

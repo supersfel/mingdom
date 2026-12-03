@@ -7,7 +7,8 @@ import { CustomerLine } from './Customers.tsx';
 import { LidButton } from './LidButton.tsx';
 import { FullscreenButton } from './FullscreenButton.tsx';
 import { GoalBar, MoneyBadge } from './Money.tsx';
-import { BATTER_COST, FILLING_COST, fits, payFor, PREF_TIP } from './game/economy.ts';
+import { BATTER_COST, FILLING_COST, fits, isFlawed, payFor, PREF_TIP } from './game/economy.ts';
+import { useTrashDrag } from './useTrashDrag.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
 import { pourCue, slotLevel, topLevel } from './game/pour.ts';
 import type { Cue } from './game/cues.ts';
@@ -24,6 +25,7 @@ import {
   takeOut,
   REP_PER_EDGE,
   GOAL_REP,
+  REP_PER_ANGRY,
 } from './game/state.ts';
 import { PourGauge, Spoon, Kettle } from './Tools.tsx';
 import { usePourDrag } from './usePourDrag.ts';
@@ -61,15 +63,18 @@ function bakeMessage(b: BakeSummary, streak: number): string {
     b.raw && `덜 익음 ${b.raw}개`,
     b.overdone && `조금 탐 ${b.overdone}개`,
     b.burnt && `타서 재가 됨 ${b.burnt}개`,
-    b.wasted && `덜 덮어서 버림 ${b.wasted}개`,
+    b.open && `위 반죽 없음 ${b.open}개`,
+    b.wasted && `소 없이 버림 ${b.wasted}개`,
   ].filter(Boolean);
+  const mistakes = b.raw + b.overdone + (b.open ?? 0);
+  if (mistakes > 0) extras.push('실수 빵은 쓰레기통으로');
   const head = b.perfect ? `딱 좋게 ${b.perfect}개 구웠어요!` : '이번엔 아쉬워요';
   const combo = b.bonus ? [`연속 ${streak}번 딱 좋음! +${b.bonus.toLocaleString('ko-KR')}원`] : [];
   return [head, ...combo, ...extras].join(' · ');
 }
 
 const breadName = (b: Bread) =>
-  `${b.wings ? '테두리 바삭 ' : b.thin ? '얇은 ' : ''}${DONENESS_NAME[b.doneness]} ${FILLING_NAME[b.filling]} 붕어빵`;
+  `${b.open ? '위가 빈 ' : ''}${b.wings ? '테두리 바삭 ' : b.thin ? '얇은 ' : ''}${DONENESS_NAME[b.doneness]} ${FILLING_NAME[b.filling]} 붕어빵`;
 
 /** The batter in a cavity: it rises with the bottom layer, and the top layer can spill over into a crispy edge. */
 function slotLook(slot: Slot) {
@@ -214,6 +219,10 @@ export function Shop({
     lastLevel.current = { slot: pour.slot, level: pourLevel };
   }, [pour, pourLevel, onCue]);
 
+  const trash = useTrashDrag((id) => {
+    update((g) => discard(g, [id]));
+    setSelected((ids) => ids.filter((x) => x !== id));
+  });
   const toggle = (id: number) =>
     setSelected((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
 
@@ -233,7 +242,16 @@ export function Shop({
     }
     const idSet = new Set(ids);
     const given = game.tray.filter((b) => idSet.has(b.id));
-    const { ok, pay, tip } = payFor(order, given);
+    const { ok, pay, tip, angry } = payFor(order, given);
+    if (angry) {
+      update((g) => serve(g, order.id, ids));
+      setSelected([]);
+      setNotice({
+        text: `손님이 화났어요! "이걸 팔아요?" · 돈은 못 받고 평판 -${REP_PER_ANGRY}`,
+        kind: 'warn',
+      });
+      return;
+    }
     const wings = given.filter((b) => b.wings).length;
     if (!ok) {
       setNotice({ text: `주문과 달라요 · ${name} ${order.count}개를 골라 주세요`, kind: 'warn' });
@@ -328,6 +346,7 @@ export function Shop({
                     filling={baked.filling}
                     wings={!!baked.wings}
                     thin={!!baked.thin}
+                    open={!!baked.open}
                   />
                 </span>
               ) : (
@@ -417,9 +436,31 @@ export function Shop({
 
   const tray = (
     <section className="rack" aria-label="진열대">
-      <h2 className="rack__title">
-        진열대 <span>{rack.length}</span>
-      </h2>
+      <div className="rack__head">
+        <h2 className="rack__title">
+          진열대 <span>{rack.length}</span>
+        </h2>
+        <button
+          type="button"
+          data-trash
+          className={`trash ${trash.drag?.over ? 'trash--open' : ''}`}
+          aria-label={
+            selected.length > 0
+              ? `고른 ${selected.length}개 쓰레기통에 버리기`
+              : '쓰레기통 · 실수 빵을 끌어다 버려요'
+          }
+          onClick={() => {
+            if (selected.length === 0) return;
+            update((g) => discard(g, selected));
+            setSelected([]);
+          }}
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+            <path className="trash__lid" d="M4 6h16M9 6V4h6v2" />
+            <path d="M6 6l1 14h10l1-14M10 10v7M14 10v7" />
+          </svg>
+        </button>
+      </div>
       {rack.length === 0 ? (
         <p className="rack__empty">아직 구운 붕어빵이 없어요</p>
       ) : (
@@ -428,15 +469,24 @@ export function Shop({
             <button
               key={b.id}
               type="button"
-              className="rack__item"
+              className={`rack__item ${isFlawed(b) ? 'rack__item--flaw' : ''} ${trash.drag?.id === b.id ? 'is-dragging' : ''}`}
               aria-pressed={selected.includes(b.id)}
-              onClick={() => toggle(b.id)}
+              onPointerDown={(e) => trash.start(b.id, e)}
+              onClick={() => {
+                if (!trash.wasDrag()) toggle(b.id);
+              }}
             >
+              {isFlawed(b) && (
+                <span className="rack__flaw" aria-hidden>
+                  실수
+                </span>
+              )}
               <Bun
                 look={b.doneness}
                 filling={b.filling}
                 wings={!!b.wings}
                 thin={!!b.thin}
+                open={!!b.open}
                 label={breadName(b)}
               />
             </button>
@@ -445,17 +495,27 @@ export function Shop({
       )}
       {selected.length > 0 && (
         <div className="rack__actions">
-          <span>{selected.length}개 골랐어요 · 쪽지를 눌러 건네요</span>
-          <button
-            type="button"
-            className="rack__discard"
-            onClick={() => {
-              update((g) => discard(g, selected));
-              setSelected([]);
-            }}
-          >
-            고른 {selected.length}개 버리기
-          </button>
+          <span>{selected.length}개 골랐어요 · 쪽지는 건네기, 쓰레기통은 버리기</span>
+        </div>
+      )}
+      {trash.drag && (
+        <div
+          className="rack__ghost"
+          style={{ transform: `translate(${trash.drag.x}px, ${trash.drag.y}px)` }}
+          aria-hidden
+        >
+          {(() => {
+            const b = game.tray.find((x) => x.id === trash.drag?.id);
+            return b ? (
+              <Bun
+                look={b.doneness}
+                filling={b.filling}
+                wings={!!b.wings}
+                thin={!!b.thin}
+                open={!!b.open}
+              />
+            ) : null;
+          })()}
         </div>
       )}
     </section>

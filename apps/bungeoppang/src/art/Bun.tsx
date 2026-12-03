@@ -83,6 +83,7 @@ export function Bun({
   fill = 1,
   wings = false,
   thin = false,
+  open = false,
 }: {
   look: BunLook;
   filling?: Filling;
@@ -93,6 +94,8 @@ export function Bun({
   wings?: boolean;
   /** Baked from too little batter: smaller and flatter. */
   thin?: boolean;
+  /** Baked without the top layer: the filling shows through a hole. */
+  open?: boolean;
 }) {
   const c = LOOK[look];
   // Raw batter grows with its level; a spill spreads into a square sheet around the fish.
@@ -139,7 +142,7 @@ export function Bun({
             <path d={RAYS} />
           </g>
         </g>
-        {look === 'filled' && (
+        {(look === 'filled' || (open && baked(look))) && (
           <g transform="translate(80 50)">
             <ellipse rx="30" ry="17" fill={f.base} />
             <g fill={f.bits}>
