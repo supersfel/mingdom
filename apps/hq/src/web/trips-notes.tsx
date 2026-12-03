@@ -15,7 +15,9 @@ export function NotesPanel({
   name: string;
   heading?: string;
 }) {
-  const items = store.entries.filter((e) => e.scope === scope && e.kind !== 'place');
+  const items = store.entries.filter(
+    (e) => e.scope === scope && (e.kind === 'note' || e.kind === 'link'),
+  );
   return (
     <section className="notes" aria-label={name}>
       {heading && <h2 className="notes__title">{heading}</h2>}
@@ -229,6 +231,57 @@ export function AddPlaceForm({ store, date }: { store: TripStore; date: string }
           닫기
         </button>
       </div>
+    </form>
+  );
+}
+
+/** My own stars (1–5) and one line about a place, kept once per place. */
+export function ReviewForm({ store, scope }: { store: TripStore; scope: string }) {
+  const existing = store.entries.find((e) => e.kind === 'review' && e.scope === scope);
+  const [rating, setRating] = useState(existing?.rating ?? 0);
+  const [body, setBody] = useState(existing?.body ?? '');
+  const [error, setError] = useState<string | null>(null);
+  if (store.status === 'offline')
+    return <p className="notes__error">지금은 후기를 저장할 수 없어요.</p>;
+  return (
+    <form
+      className="notes__form"
+      aria-label="내 후기"
+      onSubmit={async (event) => {
+        event.preventDefault();
+        if (rating < 1) return setError('별점을 먼저 골라 주세요.');
+        const failed = existing
+          ? await store.update(existing.id, { rating, body: body.trim() })
+          : await store.add({ kind: 'review', scope, rating, body: body.trim() });
+        setError(failed);
+      }}
+    >
+      <div className="stars" role="group" aria-label="별점">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button
+            key={n}
+            type="button"
+            aria-pressed={rating === n}
+            aria-label={`별 ${n}개`}
+            className={`star ${n <= rating ? 'is-on' : ''}`}
+            onClick={() => setRating(n)}
+          >
+            ★
+          </button>
+        ))}
+      </div>
+      <label>
+        <span>한 줄 후기</span>
+        <input value={body} maxLength={200} onChange={(e) => setBody(e.target.value)} />
+      </label>
+      {error && (
+        <p className="notes__error" role="alert">
+          {error}
+        </p>
+      )}
+      <button type="submit" className="notes__save">
+        후기 저장
+      </button>
     </form>
   );
 }
