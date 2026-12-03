@@ -54,6 +54,7 @@ GitHub 토큰은 `GITHUB_TOKEN` 환경 변수, 없으면 `gh auth token`을 서�
 
 ## 주요 결정
 
+- 2026-12-03: 내 앱은 브라우저 탭 대신 hq 안 전체 화면(iframe)으로 연다. 뒤로 가기·✕ 알약으로 돌아옴, 진동은 hq가 대신 (ADR 0007, #139)
 - 2026-12-02: Next.js 대신 Vite + Hono. 배포 대상이 Cloudflare이고 서버가 API 하나뿐이라 가볍게 감 (ADR 0003)
 - 2026-12-03: 글자색은 글자용 토큰(`--*-text`, `--on-*`)만 쓰고 라이트·다크 모두 WCAG AA 대비를 지킴. `colors.test.ts`와 `ui-check` 스킬로 검사
 - 2026-12-03: 다크 토큰은 `:root[data-theme='dark']`. 사용자가 고른 테마가 폰 설정보다 우선

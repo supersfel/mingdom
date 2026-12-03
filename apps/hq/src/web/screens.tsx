@@ -1,5 +1,7 @@
 import { AnimatePresence, LayoutGroup, m } from 'motion/react';
 import { useCallback, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { AppViewer, type ViewedApp } from './AppViewer.tsx';
 import { launcherApps } from '../shared/apps.ts';
 import { displayLabels } from '../shared/labels.ts';
 import { doneRecently } from '../shared/ticket.ts';
@@ -568,6 +570,8 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
 function MyApps({ projects }: { projects: Overview['projects'] }) {
   const apps = useMemo(() => launcherApps(projects), [projects]);
   const install = useInstall();
+  const [viewing, setViewing] = useState<ViewedApp | null>(null);
+  const close = useCallback(() => setViewing(null), []);
   return (
     <m.section variants={itemVariants} className="section launcher" aria-labelledby="apps-title">
       <div className="section__head">
@@ -601,6 +605,12 @@ function MyApps({ projects }: { projects: Overview['projects'] }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${app.name} 열기`}
+              onClick={(e) => {
+                if (!app.url) return;
+                // Open inside mingdom (no browser tab with an address bar).
+                e.preventDefault();
+                setViewing({ name: app.name, url: app.url });
+              }}
               whileTap={{ scale: 0.92 }}
             >
               <span className="launcher__icon" aria-hidden>
@@ -611,6 +621,7 @@ function MyApps({ projects }: { projects: Overview['projects'] }) {
           ))}
         </div>
       )}
+      {viewing && createPortal(<AppViewer app={viewing} onClose={close} />, document.body)}
     </m.section>
   );
 }
