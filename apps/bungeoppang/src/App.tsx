@@ -6,7 +6,15 @@ import { ArtDefs } from './art/ArtDefs.tsx';
 import { RecordsScreen, StoreScreen } from './Screens.tsx';
 import { Sheet } from './Sheet.tsx';
 import { Shop } from './Shop.tsx';
-import { closeLid, customerEveryMs, dropImpatient, openLid, spawnCustomer } from './game/state.ts';
+import {
+  closeLid,
+  customerEveryMs,
+  dropImpatient,
+  openLid,
+  pauseCustomers,
+  rescue,
+  spawnCustomer,
+} from './game/state.ts';
 import { useFold } from './useFold.ts';
 import { useGame } from './useGame.ts';
 
@@ -45,17 +53,28 @@ export function App() {
   const armed = game.mold.slots.some((s) => s.stage !== 'empty') || game.mold.closedAt !== null;
   useEffect(() => foldDispatch({ type: 'arm', armed }), [armed, foldDispatch]);
 
-  // Customers come and go on a one-second clock.
+  // Customers come and go on a one-second clock. While the mold is shut (or the phone folded)
+  // the shop is paused: nobody new arrives and those waiting lose no patience.
   const gameRef = useRef(game);
   gameRef.current = game;
+  const foldedRef = useRef(false);
+  foldedRef.current = fold.canDetect && fold.closed;
   const lastSpawn = useRef(Date.now());
+  const lastTick = useRef(Date.now());
   useEffect(() => {
     const id = setInterval(() => {
       const t = Date.now();
+      const dt = Math.max(0, t - lastTick.current);
+      lastTick.current = t;
+      if (gameRef.current.mold.closedAt !== null || foldedRef.current) {
+        lastSpawn.current += dt;
+        update((g) => pauseCustomers(g, dt));
+        return;
+      }
       const spawn = t - lastSpawn.current >= customerEveryMs(gameRef.current);
       if (spawn) lastSpawn.current = t;
       update((g) => {
-        const stayed = dropImpatient(g, t);
+        const stayed = rescue(dropImpatient(g, t));
         return spawn ? spawnCustomer(stayed, t, Math.random) : stayed;
       });
     }, 1000);

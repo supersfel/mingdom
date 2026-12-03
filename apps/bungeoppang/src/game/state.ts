@@ -181,7 +181,11 @@ function charge(before: GameState, after: GameState, cost: number): GameState {
 export const pour = (g: GameState, i: number) =>
   freshIn(g, i) || ashIn(g, i)
     ? g
-    : charge(g, updateSlot(g, i, 'empty', () => ({ stage: 'batter' })), BATTER_COST);
+    : charge(
+        g,
+        updateSlot(g, i, 'empty', () => ({ stage: 'batter' })),
+        BATTER_COST,
+      );
 
 export const addFilling = (g: GameState, i: number, filling: Filling) =>
   charge(

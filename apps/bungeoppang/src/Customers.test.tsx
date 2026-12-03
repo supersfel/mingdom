@@ -97,21 +97,24 @@ describe('a customer wishing for a locked filling', () => {
   });
 
   it('wait without losing patience while the phone is folded', async () => {
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    vi.useFakeTimers({
+      toFake: ['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'],
+    });
     seed({ customers: [customer(1)] });
     render(<App />);
     const resize = (w: number) =>
-      act(() => {
+      act(async () => {
         Object.defineProperty(window, 'innerWidth', { configurable: true, value: w });
         window.dispatchEvent(new Event('resize'));
+        vi.advanceTimersToNextFrame();
       });
-    await act(() => new Promise((r) => requestAnimationFrame(r)));
-    resize(412);
+    await resize(412);
+    expect(screen.queryByRole('region', { name: '손님' })).toBeNull();
     for (let i = 0; i < 90; i++) {
       now += 1_000;
       act(() => vi.advanceTimersByTime(1_000));
     }
-    resize(940);
+    await resize(940);
     act(() => vi.advanceTimersByTime(1_000));
     expect(screen.getByRole('button', { name: '팥 1개 건네기' })).toBeInTheDocument();
   });
