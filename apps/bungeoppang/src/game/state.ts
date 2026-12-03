@@ -12,6 +12,7 @@ import {
   SPILL_COST,
 } from './economy.ts';
 import { FILLINGS } from './labels.ts';
+import { weatherOf } from './weather.ts';
 import { addVisit, regularLevel, visitsOf } from './regulars.ts';
 import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
 
@@ -220,7 +221,9 @@ export const customerEveryMs = (g: GameState) =>
   Math.max(
     MIN_CUSTOMER_EVERY_MS,
     Math.round(
-      (SIGN_EVERY_MS[g.levels.sign] ?? SIGN_EVERY_MS.at(-1) ?? 15_000) * (1 - 0.3 * rep(g)),
+      (SIGN_EVERY_MS[g.levels.sign] ?? SIGN_EVERY_MS.at(-1) ?? 15_000) *
+        (1 - 0.3 * rep(g)) *
+        weatherOf(g.stats.day).arrival,
     ),
   );
 
@@ -480,6 +483,7 @@ export function serve(g: GameState, orderId: number, breadIds: number[]): GameSt
     breads,
     g.levels.recipe,
     regularLevel(visitsOf(g.stats, order.face)),
+    weatherOf(g.stats.day).price,
   );
   if (angry) {
     // Handed a mistake: no money, the bread is gone, the customer leaves and talks.

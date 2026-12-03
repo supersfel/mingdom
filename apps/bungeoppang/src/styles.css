@@ -2204,3 +2204,18 @@ button.cell:focus-visible {
   font-size: 13px;
   color: var(--sub);
 }
+
+/* Today's weather (#189) */
+.weather {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.weather--sunny {
+  display: none;
+}
