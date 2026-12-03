@@ -5,6 +5,9 @@ import { FILLINGS } from './labels.ts';
 import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
 
 const MAX_CUSTOMERS = 3;
+/** Time between customers at each sign level: big steps first, smaller ones later. */
+const SIGN_EVERY_MS = [15_000, 12_000, 9_000, 6_000, 5_000, 4_200, 3_600];
+const MIN_CUSTOMER_EVERY_MS = 2_500;
 /** Share of customers asking for a filling that is still locked (while any is). */
 const WISH_CHANCE = 1 / 12;
 const WISH_PATIENCE_MS = 25_000;
@@ -75,8 +78,9 @@ export const UPGRADES: Record<UpgradeId, Upgrade> = {
   sign: {
     name: '예쁜 간판',
     description: '손님이 더 자주 찾아와요',
-    maxLevel: 3,
-    cost: (level) => 2_500 * (level + 1),
+    maxLevel: SIGN_EVERY_MS.length - 1,
+    // 2,500 · 5,000 · 7,500, then 12,000 · 16,000 · 20,000원
+    cost: (level) => (level < 3 ? 2_500 * (level + 1) : 4_000 * level),
   },
 };
 
@@ -181,7 +185,12 @@ const withRep = (g: GameState, change: number) =>
 
 /** How often a new customer shows up: the sign and a good name bring them sooner. */
 export const customerEveryMs = (g: GameState) =>
-  Math.round((15_000 - g.levels.sign * 3_000) * (1 - 0.3 * rep(g)));
+  Math.max(
+    MIN_CUSTOMER_EVERY_MS,
+    Math.round(
+      (SIGN_EVERY_MS[g.levels.sign] ?? SIGN_EVERY_MS.at(-1) ?? 15_000) * (1 - 0.3 * rep(g)),
+    ),
+  );
 
 /** Share of customers who ask for the edge, or for none: 10%, up to 25% at a famous shop. */
 export const edgeChance = (g: GameState) => 0.1 + 0.15 * rep(g);
