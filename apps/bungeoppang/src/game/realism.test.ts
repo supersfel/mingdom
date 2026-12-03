@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BATTER_COST, FILLING_COST, START_MONEY } from './economy.ts';
+import { BATTER_COST, DEBT_LIMIT, FILLING_COST, START_MONEY } from './economy.ts';
 import { load, save } from './save.ts';
 import {
   addFilling,
@@ -42,10 +42,10 @@ describe('ingredients cost money', () => {
     expect(FILLING_COST.redBean).toBeLessThan(FILLING_COST.cheese);
   });
 
-  it('cannot pour or fill without enough money', () => {
-    const broke = { ...newGame(), money: BATTER_COST - 1 };
+  it('cannot pour or fill past the debt limit', () => {
+    const broke = { ...newGame(), money: -DEBT_LIMIT + BATTER_COST - 10 };
     expect(pour(broke, 0)).toBe(broke);
-    const poured = { ...pour(newGame(), 0), money: FILLING_COST.redBean - 1 };
+    const poured = { ...pour(newGame(), 0), money: -DEBT_LIMIT + FILLING_COST.redBean - 10 };
     expect(addFilling(poured, 0, 'redBean')).toBe(poured);
   });
 
@@ -56,7 +56,11 @@ describe('ingredients cost money', () => {
 });
 
 describe('running out of money', () => {
-  const broke = (g: Partial<GameState> = {}): GameState => ({ ...newGame(), money: 0, ...g });
+  const broke = (g: Partial<GameState> = {}): GameState => ({
+    ...newGame(),
+    money: -DEBT_LIMIT,
+    ...g,
+  });
 
   it('needs help only when nothing can be baked or sold', () => {
     expect(needsRescue(broke())).toBe(true);
@@ -64,7 +68,7 @@ describe('running out of money', () => {
     expect(needsRescue(broke({ tray: [{ id: 1, filling: 'redBean', doneness: 'perfect' }] }))).toBe(
       false,
     );
-    const baking = { ...topped(newGame(), 0), money: 0 };
+    const baking = { ...topped(newGame(), 0), money: -DEBT_LIMIT };
     expect(needsRescue(baking)).toBe(false);
   });
 
@@ -75,7 +79,7 @@ describe('running out of money', () => {
   });
 
   it('lends enough to start again', () => {
-    expect(rescue(broke()).money).toBe(RESCUE_MONEY);
+    expect(rescue(broke()).money).toBe(-DEBT_LIMIT + RESCUE_MONEY);
     const fine = newGame();
     expect(rescue(fine)).toBe(fine);
   });

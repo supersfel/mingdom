@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BATTER_COST, payFor, priceOf } from './economy.ts';
+import { BATTER_COST, DEBT_LIMIT, payFor, priceOf } from './economy.ts';
 import { load, save } from './save.ts';
 import { addFilling, closeLid, newGame, openLid, pourInto } from './state.ts';
 import { GOOD_FROM, POUR_FULL_MS, SPILL_FROM, levelZone, pourCue, slotLevel } from './pour.ts';
@@ -44,7 +44,7 @@ describe('pouring batter from the kettle', () => {
   });
 
   it('cannot pour without money for batter, or while the lid is shut', () => {
-    const poor = { ...newGame(), money: 0 };
+    const poor = { ...newGame(), money: -DEBT_LIMIT };
     expect(pourInto(poor, 0, ms(1))).toBe(poor);
     const shut = closeLid(make(1, 1), 0);
     expect(pourInto(shut, 1, ms(1))).toBe(shut);

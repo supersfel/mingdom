@@ -26,6 +26,8 @@ export interface Mold {
   closedAt: number | null;
   /** Bread id baked in each cavity, shown there until taken out; 'ash' for one that burnt to cinders. */
   fresh: (number | 'ash' | null)[];
+  /** Interest paid on the debt when this bake started. */
+  interest?: number | undefined;
 }
 
 export interface Order {

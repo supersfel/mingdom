@@ -248,18 +248,18 @@ describe('money for ingredients', () => {
   it('says so when there is not enough for batter', () => {
     localStorage.setItem(
       SAVE_KEY,
-      save({ ...newGame(), money: 150, tray: [{ id: 1, filling: 'redBean', doneness: 'raw' }] }),
+      save({ ...newGame(), money: -2_850, tray: [{ id: 1, filling: 'redBean', doneness: 'raw' }] }),
     );
     render(<App />);
-    expect(screen.getByRole('status')).toHaveTextContent('재료 살 돈이 모자라요');
+    expect(screen.getByRole('status')).toHaveTextContent('빚이 한도에 찼어요');
   });
 
   it('a neighbour lends money when nothing is left to bake or sell', () => {
     vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
-    localStorage.setItem(SAVE_KEY, save({ ...newGame(), money: 0 }));
+    localStorage.setItem(SAVE_KEY, save({ ...newGame(), money: -3_000 }));
     render(<App />);
     act(() => vi.advanceTimersByTime(1_000));
-    expect(screen.getByLabelText('가진 돈 1,000원')).toBeInTheDocument();
+    expect(screen.getByLabelText('가진 돈 -2,000원 (빚)')).toBeInTheDocument();
     vi.useRealTimers();
   });
 });

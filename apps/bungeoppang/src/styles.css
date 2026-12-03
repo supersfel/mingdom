@@ -740,6 +740,17 @@ button.cell:focus-visible {
     inset 0 1px 2px rgb(0 0 0 / 0.6),
     0 1px 0 rgb(255 255 255 / 0.12);
 }
+.money--debt {
+  color: #ffc9bf;
+}
+.money__debt {
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+  background: #b3261e;
+}
 .money__coin {
   width: 26px;
   height: 26px;

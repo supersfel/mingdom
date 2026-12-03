@@ -24,12 +24,21 @@ export function GoalBar({ earned, goal, hit }: { earned: number; goal: number; h
 
 export function MoneyBadge({ money }: { money: number }) {
   const shown = useCountUp(money);
+  const debt = money < 0;
   return (
-    <p className="money" aria-label={`가진 돈 ${won(money)}`}>
+    <p
+      className={`money ${debt ? 'money--debt' : ''}`}
+      aria-label={`가진 돈 ${won(money)}${debt ? ' (빚)' : ''}`}
+    >
       <span className="money__coin" aria-hidden>
         ₩
       </span>
-      {won(shown)}
+      <span aria-hidden>{won(shown)}</span>
+      {debt && (
+        <span className="money__debt" aria-hidden>
+          빚
+        </span>
+      )}
     </p>
   );
 }
