@@ -27,3 +27,17 @@ export function payFor(order: Order, breads: Bread[]): { ok: boolean; pay: numbe
   const tip = breads.every((b) => b.doneness === 'perfect') ? TIP_PER_PERFECT * breads.length : 0;
   return { ok, pay, tip };
 }
+
+/** Money in the till on day one, enough for the first few rounds of batter and filling. */
+export const START_MONEY = 3_000;
+/** Batter for one cavity, including the top layer poured over the filling. */
+export const BATTER_COST = 100;
+/** Filling for one cavity: about a fifth of what the bread sells for. */
+export const FILLING_COST: Record<Filling, number> = {
+  redBean: 100,
+  custard: 150,
+  sweetPotato: 150,
+  choco: 200,
+  pizza: 250,
+  cheese: 300,
+};

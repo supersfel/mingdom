@@ -51,7 +51,7 @@ describe('customers', () => {
   });
 
   it('pay for the best matching breads when served', async () => {
-    seed({ tray: [bread(1, 'raw'), bread(2, 'perfect')], customers: [customer(1)] });
+    seed({ money: 0, tray: [bread(1, 'raw'), bread(2, 'perfect')], customers: [customer(1)] });
     render(<App />);
     await userEvent.click(screen.getByRole('button', { name: '팥 1개 건네기' }));
     expect(screen.getByLabelText('가진 돈 700원')).toBeInTheDocument();
@@ -61,7 +61,7 @@ describe('customers', () => {
   });
 
   it('say how many more breads are needed', async () => {
-    seed({ tray: [bread(1, 'perfect')], customers: [customer(2)] });
+    seed({ money: 0, tray: [bread(1, 'perfect')], customers: [customer(2)] });
     render(<App />);
     await userEvent.click(screen.getByRole('button', { name: '팥 2개 건네기' }));
     expect(screen.getByRole('alert')).toHaveTextContent('팥 붕어빵이 1개 더 필요해요');
@@ -94,5 +94,28 @@ describe('a customer wishing for a locked filling', () => {
     expect(within(ticket).getByText('잠김')).toBeInTheDocument();
     await user.click(ticket);
     expect(screen.getByRole('dialog', { name: '상점' })).toBeInTheDocument();
+  });
+
+  it('wait without losing patience while the phone is folded', async () => {
+    vi.useFakeTimers({
+      toFake: ['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'],
+    });
+    seed({ customers: [customer(1)] });
+    render(<App />);
+    const resize = (w: number) =>
+      act(async () => {
+        Object.defineProperty(window, 'innerWidth', { configurable: true, value: w });
+        window.dispatchEvent(new Event('resize'));
+        vi.advanceTimersToNextFrame();
+      });
+    await resize(412);
+    expect(screen.queryByRole('region', { name: '손님' })).toBeNull();
+    for (let i = 0; i < 90; i++) {
+      now += 1_000;
+      act(() => vi.advanceTimersByTime(1_000));
+    }
+    await resize(940);
+    act(() => vi.advanceTimersByTime(1_000));
+    expect(screen.getByRole('button', { name: '팥 1개 건네기' })).toBeInTheDocument();
   });
 });

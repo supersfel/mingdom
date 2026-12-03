@@ -17,8 +17,8 @@ export interface Mold {
   slots: Slot[];
   /** When the lid (the fold) was closed; null while open. */
   closedAt: number | null;
-  /** Bread id baked in each cavity, shown there until taken out. */
-  fresh: (number | null)[];
+  /** Bread id baked in each cavity, shown there until taken out; 'ash' for one that burnt to cinders. */
+  fresh: (number | 'ash' | null)[];
 }
 
 export interface Order {

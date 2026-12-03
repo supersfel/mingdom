@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
+import { Ash } from './art/Ash.tsx';
 import { Bun } from './art/Bun.tsx';
 import { BakeTimer } from './BakeTimer.tsx';
 import { Cavity } from './art/Cavity.tsx';
@@ -6,10 +7,11 @@ import { CustomerLine } from './Customers.tsx';
 import { LidButton } from './LidButton.tsx';
 import { FullscreenButton } from './FullscreenButton.tsx';
 import { MoneyBadge } from './Money.tsx';
-import { payFor } from './game/economy.ts';
+import { BATTER_COST, FILLING_COST, payFor } from './game/economy.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
 import {
   addFilling,
+  ashIn,
   discard,
   freshIn,
   bakeUnitMs,
@@ -37,11 +39,11 @@ export function visibleBowls(unlocked: readonly Filling[]): Filling[] {
   return FILLINGS.filter((f) => unlocked.includes(f) || f === next);
 }
 
-/** One step forward for a cavity: take out a baked bread, or batter → filling → top. */
+/** One step forward for a cavity: take out a baked bread (or sweep ash), or batter → filling → top. */
 export function stepSlot(g: GameState, i: number, filling: Filling): GameState {
   const slot = g.mold.slots[i];
   if (!slot) return g;
-  if (freshIn(g, i)) return takeOut(g, i);
+  if (freshIn(g, i) || ashIn(g, i)) return takeOut(g, i);
   if (slot.stage === 'empty') return pour(g, i);
   if (slot.stage === 'batter') return addFilling(g, i, filling);
   if (slot.stage === 'filled') return top(g, i);
@@ -64,7 +66,7 @@ function bakeMessage(b: BakeSummary): string {
   const extras = [
     b.raw && `덜 익음 ${b.raw}개`,
     b.overdone && `조금 탐 ${b.overdone}개`,
-    b.burnt && `탐 ${b.burnt}개`,
+    b.burnt && `타서 재가 됨 ${b.burnt}개`,
     b.wasted && `덜 덮어서 버림 ${b.wasted}개`,
   ].filter(Boolean);
   const head = b.perfect ? `딱 좋게 ${b.perfect}개 구웠어요!` : '이번엔 아쉬워요';
@@ -144,6 +146,8 @@ export function Shop({
   onMenu: (sheet: 'store' | 'records') => void;
 }) {
   const [filling, setFilling] = useState<Filling>('redBean');
+  // Really folded onto the cover screen (not just the lid button on a wide screen).
+  const shut = folded && !wide;
   const closed = game.mold.closedAt !== null;
   // Baking hints need a quick clock; patience bars only need one tick a second.
   const now = useNow(closed ? 500 : game.customers.length > 0 ? 1000 : null);
@@ -196,13 +200,19 @@ export function Shop({
 
   const hasAny = slots.some((s) => s.stage !== 'empty');
   const allTopped = hasAny && slots.every((s) => s.stage === 'empty' || s.stage === 'topped');
-  const anyFresh = fresh.some(Boolean);
+  const ash = slots.map((_, i) => ashIn(game, i));
+  const anyAsh = ash.some(Boolean);
+  const anyFresh = fresh.some(Boolean) || anyAsh;
+  const short = (cost: number) => game.money < cost;
 
   let message: string;
   if (closed) {
     message = `굽는 중 · ${bakingHint(now - (game.mold.closedAt ?? now), perfectBonusMs(game), bakeUnitMs(game))}`;
   } else if (game.lastBake && anyFresh) {
-    message = `${bakeMessage(game.lastBake)} · 눌러서 꺼내요`;
+    const take = fresh.some(Boolean) ? '눌러서 꺼내요' : '눌러서 재를 치워요';
+    message = `${bakeMessage(game.lastBake)} · ${take}`;
+  } else if (!hasAny && short(BATTER_COST + FILLING_COST[filling])) {
+    message = '재료 살 돈이 모자라요 · 진열대 붕어빵을 팔아요';
   } else if (game.lastBake && !hasAny) {
     message = bakeMessage(game.lastBake);
   } else if (!hasAny) {
@@ -227,17 +237,39 @@ export function Shop({
       <Cavities count={slots.length}>
         {slots.map((slot, i) => {
           const baked = fresh[i];
+          const cinders = ash[i];
+          const what = cinders
+            ? '타서 재가 됐어요 · 치우기'
+            : baked
+              ? `${breadName(baked)} 꺼내기`
+              : slotLabel(slot);
           return (
             <button
               key={i}
               type="button"
-              className={`cell ${baked ? 'cell--fresh' : ''}`}
+              className={`cell ${baked || cinders ? 'cell--fresh' : ''}`}
               disabled={closed}
-              aria-label={`${i + 1}번 칸: ${baked ? `${breadName(baked)} 꺼내기` : slotLabel(slot)}`}
-              onClick={() => update((g) => stepSlot(g, i, filling))}
+              aria-label={`${i + 1}번 칸: ${what}`}
+              onClick={() => {
+                const cost =
+                  slot.stage === 'empty'
+                    ? BATTER_COST
+                    : slot.stage === 'batter'
+                      ? FILLING_COST[filling]
+                      : 0;
+                if (!baked && !cinders && short(cost)) {
+                  setNotice({ text: `재료비 ${cost}원이 모자라요`, kind: 'warn' });
+                  return;
+                }
+                update((g) => stepSlot(g, i, filling));
+              }}
             >
               <Cavity />
-              {baked ? (
+              {cinders ? (
+                <span className="cell__bun cell__bun--ash">
+                  <Ash />
+                </span>
+              ) : baked ? (
                 <span className="cell__bun cell__bun--baked">
                   <Bun look={baked.doneness} filling={baked.filling} />
                 </span>
@@ -388,7 +420,7 @@ export function Shop({
         </>
       )}
       {closed && <Steam />}
-      {closed && (
+      {closed && !shut && (
         <div className="baking">
           <BakeTimer
             elapsedMs={now - (game.mold.closedAt ?? now)}
@@ -405,13 +437,13 @@ export function Shop({
           </p>
         </div>
       )}
-      {closed || !folded ? lid : null}
-      {folded && !closed && (
-        <div className="baking">
-          <p className="status status--cover" role="status">
-            틀이 비어 있어요 · 폰을 펴서 반죽을 부어요
-          </p>
-        </div>
+      {/* Folded shut, the cover screen is only the closed mold: no timer, no buttons. */}
+      {shut ? (
+        <p className="sr-only" role="status">
+          {closed ? message : '틀이 비어 있어요 · 폰을 펴서 반죽을 부어요'}
+        </p>
+      ) : (
+        lid
       )}
       {perfectNow && <div className="sparkle" aria-hidden />}
       {notice && (

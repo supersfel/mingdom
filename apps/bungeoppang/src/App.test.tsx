@@ -2,7 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App.tsx';
-import { SAVE_KEY } from './game/save.ts';
+import { save, SAVE_KEY } from './game/save.ts';
+import { newGame } from './game/state.ts';
 
 let now = 1_000_000;
 
@@ -24,7 +25,7 @@ describe('App', () => {
   it('opens on the shop with the money counter', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: '붕어빵 가게' })).toBeInTheDocument();
-    expect(screen.getByLabelText('가진 돈 0원')).toBeInTheDocument();
+    expect(screen.getByLabelText('가진 돈 3,000원')).toBeInTheDocument();
   });
 
   it('opens the store and records as sheets over the mold', async () => {
@@ -94,7 +95,34 @@ describe('baking', () => {
     await resize(940);
     // The lid opens once the unfolded screen has settled.
     await act(() => new Promise((r) => setTimeout(r, 500)));
-    expect(slot(1)).toHaveAccessibleName('1번 칸: 탐 팥 붕어빵 꺼내기');
+    // Burnt to cinders: black ash stays in the cavity until swept out, never on the rack.
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 타서 재가 됐어요 · 치우기');
+    const tray = screen.getByRole('region', { name: '진열대' });
+    expect(within(tray).queryByRole('img')).toBeNull();
+    await user.click(slot(1));
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 비어 있음');
+  });
+
+  it('folded, the cover screen is just the shut mold: no timer, no buttons', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    for (let i = 0; i < 3; i++) await user.click(slot(1));
+    await act(async () => {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });
+      window.dispatchEvent(new Event('resize'));
+      await new Promise((r) => requestAnimationFrame(r));
+    });
+    expect(screen.queryByRole('timer')).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.queryByText(/굽는 중/, { selector: ':not(.sr-only)' })).toBeNull();
+  });
+
+  it('charges for batter and filling', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(slot(1));
+    await user.click(slot(1));
+    expect(screen.getByLabelText('가진 돈 2,800원')).toBeInTheDocument();
   });
 
   it('folded with nothing to bake, the cover screen still shows the shut lid', async () => {
@@ -128,5 +156,25 @@ describe('baking', () => {
 
     render(<App />);
     expect(slot(2)).toHaveAccessibleName('2번 칸: 반죽');
+  });
+});
+
+describe('money for ingredients', () => {
+  it('says so when there is not enough for batter', () => {
+    localStorage.setItem(
+      SAVE_KEY,
+      save({ ...newGame(), money: 150, tray: [{ id: 1, filling: 'redBean', doneness: 'raw' }] }),
+    );
+    render(<App />);
+    expect(screen.getByRole('status')).toHaveTextContent('재료 살 돈이 모자라요');
+  });
+
+  it('a neighbour lends money when nothing is left to bake or sell', () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    localStorage.setItem(SAVE_KEY, save({ ...newGame(), money: 0 }));
+    render(<App />);
+    act(() => vi.advanceTimersByTime(1_000));
+    expect(screen.getByLabelText('가진 돈 1,000원')).toBeInTheDocument();
+    vi.useRealTimers();
   });
 });

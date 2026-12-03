@@ -17,10 +17,10 @@ describe('fillings you open with money', () => {
   });
 
   it('cannot be used until bought, then works in the mold', () => {
-    const g = pour({ ...newGame(), money: 3_000 }, 0);
+    const g = pour({ ...newGame(), money: 3_250 }, 0); // batter 100, the upgrade 3,000, then 150 of filling
     expect(addFilling(g, 0, 'sweetPotato')).toBe(g);
     const bought = buy(g, 'sweetPotato');
-    expect(bought.money).toBe(0);
+    expect(bought.money).toBe(150);
     expect(bought.unlocked).toContain('sweetPotato');
     expect(addFilling(bought, 0, 'sweetPotato').mold.slots[0]).toEqual({
       stage: 'filled',
