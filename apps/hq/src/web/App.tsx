@@ -9,7 +9,7 @@ const loadMotionFeatures = () => import('./motion-features.ts').then((mod) => mo
 export function App() {
   const [tabId, setTabId] = useState(TABS[0]?.id ?? 'home');
   const [taskCategory, setTaskCategory] = useState<string | undefined>();
-  const { data, error, needsLogin, loading, refresh } = useOverview();
+  const { data, error, errorReason, needsLogin, loading, refresh } = useOverview();
 
   const navigate = useCallback((next: string, options?: { category?: string }) => {
     setTaskCategory(options?.category);
@@ -35,7 +35,7 @@ export function App() {
       />
     );
   } else if (error) {
-    content = <ErrorState onRetry={refresh} />;
+    content = <ErrorState onRetry={refresh} reason={errorReason} />;
   } else {
     content = <Skeleton />;
   }

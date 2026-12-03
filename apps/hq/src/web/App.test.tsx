@@ -322,6 +322,7 @@ describe('App', () => {
     );
     render(<App />);
     expect(await screen.findByText(/불러오지 못했어요/)).toBeInTheDocument();
+    expect(screen.getByText(/서버 응답 502/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'GitHub로 다시 로그인' })).toHaveAttribute(
       'href',
       '/auth/login',
@@ -340,6 +341,7 @@ describe('App', () => {
     render(<App />);
     expect(await screen.findByText(/불러오지 못했어요/)).toBeInTheDocument();
 
+    expect(screen.getByText(/연결 실패/)).toBeInTheDocument();
     online = true;
     act(() => {
       window.dispatchEvent(new Event('online'));
