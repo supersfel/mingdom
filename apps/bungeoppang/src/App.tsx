@@ -188,7 +188,13 @@ export function App() {
       )}
       {sheet === 'records' && (
         <Sheet label="기록" onClose={closeSheet}>
-          <RecordsScreen game={game} settings={settings} onSettings={changeSettings} />
+          <RecordsScreen
+            game={game}
+            settings={settings}
+            onSettings={changeSettings}
+            foldable={fold.canDetect}
+            canVibrate={typeof navigator.vibrate === 'function'}
+          />
         </Sheet>
       )}
     </div>
