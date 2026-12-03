@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fetchRepoSnapshot } from './github.ts';
+import { fetchRepoSnapshot, GitHubAuthError } from './github.ts';
 
 const graphqlResponse = {
   data: {
@@ -80,5 +80,16 @@ describe('fetchRepoSnapshot', () => {
     const fetchImpl = mockFetch(graphqlResponse);
     await expect(fetchRepoSnapshot({ fetchImpl, token: 't', repo: 'bad' })).rejects.toThrow();
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe('fetchRepoSnapshot with a revoked token', () => {
+  it('throws GitHubAuthError so the app can ask to sign in again', async () => {
+    const fetchImpl = vi.fn<typeof fetch>(
+      async () => new Response('Bad credentials', { status: 401 }),
+    );
+    await expect(fetchRepoSnapshot({ token: 't', repo: 'a/b', fetchImpl })).rejects.toBeInstanceOf(
+      GitHubAuthError,
+    );
   });
 });
