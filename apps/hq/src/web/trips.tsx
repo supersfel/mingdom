@@ -3,6 +3,16 @@ import { useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   SITUATIONS,
   addToDay,
+  areaLabel,
+  autoCourse,
+  autoPlace,
+  dayBudgets,
+  picksOf,
+  pickPlace,
+  setTheme,
+  themeOf,
+  unpickPlace,
+  unplaced,
   courseWarnings,
   moveInDay,
   removeFromDay,
@@ -19,7 +29,7 @@ import {
   toLocalDate,
   tripRange,
   tripStatus,
-  type Course,
+  type DayBudget,
   type Day,
   type Place,
   type PlaceArea,
@@ -140,6 +150,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
   const [dayIndex, setDayIndex] = useState(status.kind === 'during' ? status.dayIndex : 0);
   const [view, setView] = useState<'plan' | 'places' | 'course' | 'notes'>('plan');
   const store = useTripStore(trip.id);
+  const budgets = useMemo(() => dayBudgets(trip.days), [trip.days]);
   const day = trip.days[dayIndex] ?? trip.days[0];
   if (!day) return null;
 
@@ -202,9 +213,9 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
         /* Keyed by date: a new day starts on its own first time slot with options. */
         <DayView key={day.date} day={day} index={dayIndex} />
       ) : view === 'places' ? (
-        <Candidates date={day.date} store={store} />
+        <Candidates date={day.date} store={store} budgets={budgets} />
       ) : view === 'course' ? (
-        <CourseView date={day.date} store={store} />
+        <CourseView date={day.date} store={store} budgets={budgets} />
       ) : (
         <TripNotes store={store} date={day.date} />
       )}
@@ -463,7 +474,15 @@ const AREAS: { id: PlaceArea | null; label: string }[] = [
 ];
 
 /** Course candidates with hours and whether each is open on the chosen day. */
-function Candidates({ date, store }: { date: string; store: TripStore }) {
+function Candidates({
+  date,
+  store,
+  budgets,
+}: {
+  date: string;
+  store: TripStore;
+  budgets: DayBudget[];
+}) {
   const [area, setArea] = useState<PlaceArea | null>(null);
   const places = store.places.filter((p) => !area || p.area === area || p.id.startsWith('u:'));
   return (
@@ -488,7 +507,7 @@ function Candidates({ date, store }: { date: string; store: TripStore }) {
       <ul className="places__list">
         {places.map((p) => (
           <li key={p.id}>
-            <PlaceCard place={p} date={date} store={store} />
+            <PlaceCard place={p} date={date} store={store} budgets={budgets} />
           </li>
         ))}
       </ul>
@@ -496,9 +515,28 @@ function Candidates({ date, store }: { date: string; store: TripStore }) {
   );
 }
 
-function PlaceCard({ place, date, store }: { place: Place; date: string; store: TripStore }) {
+function PlaceCard({
+  place,
+  date,
+  store,
+  budgets,
+}: {
+  place: Place;
+  date: string;
+  store: TripStore;
+  budgets: DayBudget[];
+}) {
   const { course, setCourse: onChange } = store;
   const chosen = course[date]?.includes(place.id) ?? false;
+  const picked = picksOf(course).includes(place.id);
+  const placedOn = Object.keys(course).find(
+    (k) => /^\d{4}-/.test(k) && course[k]?.includes(place.id),
+  );
+  const pickNote = !picked
+    ? null
+    : placedOn
+      ? `${formatDay(placedOn)} 코스에 넣었어요`
+      : (unplaced(course, budgets, store.places).find((u) => u.id === place.id)?.why ?? null);
   const mine = place.id.startsWith('u:');
   const [notesOpen, setNotesOpen] = useState(false);
   const noteCount = store.entries.filter((e) => e.scope === place.id && e.kind !== 'place').length;
@@ -563,6 +601,26 @@ function PlaceCard({ place, date, store }: { place: Place; date: string; store: 
       )}
       <button
         type="button"
+        className={`place__pick ${picked ? 'is-picked' : ''}`}
+        aria-pressed={picked}
+        aria-label={`${place.name} ${picked ? '고르기 취소' : '고르기'}`}
+        onClick={() =>
+          onChange(
+            picked
+              ? unpickPlace(course, place.id)
+              : pickPlace(course, place, budgets, store.places).course,
+          )
+        }
+      >
+        {picked ? '♥ 골랐어요' : '♡ 고르기'}
+      </button>
+      {pickNote && (
+        <p className={`place__pick-note ${placedOn ? '' : 'is-warn'}`} role="status">
+          {pickNote}
+        </p>
+      )}
+      <button
+        type="button"
         className={`place__add ${chosen ? 'is-chosen' : ''}`}
         aria-label={`${place.name} ${chosen ? '코스에서 빼기' : '코스에 담기'}`}
         onClick={() =>
@@ -580,23 +638,82 @@ function PlaceCard({ place, date, store }: { place: Place; date: string; store: 
 const VIEW_LABEL = { plan: '일정', places: '후보', course: '코스', notes: '메모' } as const;
 
 /** One day's chosen course, in visiting order, with warnings for closed places. */
-function CourseView({ date, store }: { date: string; store: TripStore }) {
+function CourseView({
+  date,
+  store,
+  budgets,
+}: {
+  date: string;
+  store: TripStore;
+  budgets: DayBudget[];
+}) {
   const { course, setCourse: onChange } = store;
   const byId = useMemo(() => new Map(store.places.map((p) => [p.id, p])), [store.places]);
   const ids = course[date] ?? [];
   const warnings = courseWarnings(course, store.places, date);
+  const left = unplaced(course, budgets, store.places);
+  const theme = themeOf(course, date);
+  const tools = (
+    <>
+      <div className="trip-chips" role="group" aria-label="이 날 행선지">
+        {(['nagoya', 'shirakawa', 'gero'] as const).map((area) => (
+          <button
+            key={area}
+            type="button"
+            aria-pressed={theme === area}
+            className={`trip-chip ${theme === area ? 'is-active' : ''}`}
+            onClick={() => {
+              let next = setTheme(course, date, area);
+              // Picks that had no day yet may fit now.
+              for (const u of unplaced(next, budgets, store.places)) {
+                const p = byId.get(u.id);
+                if (p) next = autoPlace(next, p, budgets, store.places).course;
+              }
+              onChange(next);
+            }}
+          >
+            {areaLabel(area)}
+          </button>
+        ))}
+      </div>
+      {left.length > 0 && (
+        <section className="course-warn" aria-label="못 넣은 곳">
+          <strong>못 넣은 곳</strong>
+          <ul>
+            {left.map((u) => (
+              <li key={u.id}>
+                {byId.get(u.id)?.name}: {u.why}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {picksOf(course).length > 0 && (
+        <button
+          type="button"
+          className="notes__save"
+          onClick={() => onChange(autoCourse(course, budgets, store.places).course)}
+        >
+          다시 자동으로 짜기
+        </button>
+      )}
+    </>
+  );
   if (!ids.length)
     return (
       <section className="places" aria-label="내 코스">
+        {tools}
         <p className="trip-empty">
-          {formatDay(date)}에 아직 담은 곳이 없어요. "후보"에서 가고 싶은 곳을 담아 보세요.
+          {formatDay(date)}에 아직 담은 곳이 없어요. "후보"에서 ♡ 고르기를 누르면 알아서 들어가요.
         </p>
       </section>
     );
   return (
     <section className="places" aria-label="내 코스">
+      {tools}
       <p className="places__count">
-        {formatDay(date)} · {ids.length}곳
+        {formatDay(date)} · {ids.length}곳 · 예상{' '}
+        {Math.round(ids.reduce((sum, id) => sum + (byId.get(id)?.stay ?? 90), 0) / 6) / 10}시간
       </p>
       {warnings.length > 0 && (
         <div className="course-warn" role="alert">

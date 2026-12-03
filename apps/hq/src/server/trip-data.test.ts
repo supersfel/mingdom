@@ -104,6 +104,14 @@ describe('trip data API', () => {
     });
   });
 
+  it('keeps picks and day themes next to the day lists', async () => {
+    const course = { picks: ['osu', 'u:abc'], 'theme:2027-01-14': ['gero'], '2027-01-13': ['osu'] };
+    expect((await t.call('PUT', '/course', { course })).status).toBe(200);
+    expect(((await (await t.call('GET', '')).json()) as { course: unknown }).course).toEqual(
+      course,
+    );
+  });
+
   describe('validation', () => {
     it.each([
       ['nothing to save', { scope: 'trip' }],

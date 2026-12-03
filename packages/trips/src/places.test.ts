@@ -50,6 +50,12 @@ describe('PLACES data', () => {
       expect(p.checked, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
   });
+  it('gives every place a rough stay time and a time of day, so courses can be built', () => {
+    for (const p of PLACES) {
+      expect(p.stay, p.id).toBeGreaterThanOrEqual(30);
+      expect(p.slot, p.id).toBeTruthy();
+    }
+  });
   it('only pins places whose coordinates come with a source', () => {
     for (const p of PLACES.filter((x) => x.coord)) {
       expect(p.coord!.source, p.id).toMatch(/^https:\/\//);

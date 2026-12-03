@@ -2137,3 +2137,24 @@ h2 {
   font-size: 13px;
   font-weight: 800;
 }
+
+.place__pick {
+  min-height: 48px;
+  border-radius: 14px;
+  background: var(--press);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 800;
+}
+.place__pick.is-picked {
+  background: var(--red-soft);
+  color: var(--red-text);
+}
+.place__pick-note {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-text);
+}
+.place__pick-note.is-warn {
+  color: var(--red-text);
+}

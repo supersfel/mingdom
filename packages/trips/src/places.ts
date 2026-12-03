@@ -1,6 +1,7 @@
 import { mapUrl } from './plan.ts';
 
 export type PlaceArea = 'nagoya' | 'gero' | 'shirakawa';
+export type PlaceSlot = 'morning' | 'midday' | 'afternoon' | 'evening' | 'night';
 export type PlaceCategory = 'sight' | 'indoor' | 'food' | 'shop' | 'view' | 'onsen' | 'activity';
 
 export interface Source {
@@ -17,6 +18,10 @@ export interface Place {
   area: PlaceArea;
   category: PlaceCategory;
   blurb: string;
+  /** Rough minutes to spend there (an estimate, not an official figure). Default 90. */
+  stay?: number;
+  /** When in the day it fits best (an estimate). Default afternoon. */
+  slot?: PlaceSlot;
   /** Opening hours as published, e.g. "평일 14:00–24:00 · 주말·공휴일 10:00–22:00". Missing = not confirmed yet. */
   hours?: string;
   price?: string;

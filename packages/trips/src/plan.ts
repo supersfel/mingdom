@@ -34,6 +34,8 @@ export interface Day {
   date: string; // YYYY-MM-DD
   title: string;
   plan: PlanItem[];
+  /** Minutes free for sightseeing (default 600). 0 = travel day, nothing planned. */
+  minutes?: number;
 }
 
 export interface Trip {
