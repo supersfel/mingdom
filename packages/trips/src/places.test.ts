@@ -113,3 +113,21 @@ describe('routeUrl', () => {
     expect(routeUrl([])).toBe('');
   });
 });
+
+describe('place photos', () => {
+  const withPhoto = PLACES.filter((p) => p.photo);
+  it('has photos for most places', () => {
+    expect(withPhoto.length).toBeGreaterThanOrEqual(15);
+  });
+  it('only uses Wikimedia https images with a credit and a license', () => {
+    for (const { photo, id } of withPhoto) {
+      expect(photo!.src, id).toMatch(/^https:\/\/(thumb|upload)\.wikimedia\.org\//);
+      expect(photo!.page, id).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(photo!.credit.length, id).toBeGreaterThan(0);
+      expect(photo!.credit, id).not.toMatch(/[<>]/);
+      expect(photo!.license, id).not.toBe('');
+      expect(photo!.w, id).toBeGreaterThan(0);
+      expect(photo!.h, id).toBeGreaterThan(0);
+    }
+  });
+});

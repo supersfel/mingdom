@@ -378,6 +378,23 @@ describe('trips tab', () => {
       expect(within(panel).queryByText('고친 메모')).not.toBeInTheDocument();
     });
 
+    it('shows a photo with its credit and license on a candidate', async () => {
+      stubApi();
+      const user = userEvent.setup();
+      await open(user, '후보');
+      const card = screen.getByRole('article', { name: /나고야성/ });
+      const img = within(card).getByRole('img', { name: '나고야성 사진' });
+      expect(img).toHaveAttribute(
+        'src',
+        expect.stringMatching(/^https:\/\/thumb\.wikimedia\.org\//),
+      );
+      expect(img).toHaveAttribute('width');
+      expect(within(card).getByRole('link', { name: /사진: / })).toHaveAttribute(
+        'href',
+        expect.stringContaining('commons.wikimedia.org'),
+      );
+    });
+
     it('keeps a note on one candidate place', async () => {
       const api = stubApi();
       const user = userEvent.setup();
