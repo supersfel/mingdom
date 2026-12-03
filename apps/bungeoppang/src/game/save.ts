@@ -111,6 +111,9 @@ export function load(text: string | null): GameState {
           ? data.stats.goal
           : dailyGoal(isNum(data.stats.bestDay) ? data.stats.bestDay : 0),
       goalHit: data.stats.goalHit === true,
+      regulars: listOf(data.stats.regulars, (x) => isNum(x) && x >= 0, 4)
+        ? (data.stats.regulars as number[])
+        : undefined,
       angry: isNum(data.stats.angry) && data.stats.angry >= 0 ? Math.floor(data.stats.angry) : 0,
     },
   } as GameState);

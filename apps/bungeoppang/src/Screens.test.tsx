@@ -164,3 +164,35 @@ describe('Achievements', () => {
     ).toBeInTheDocument();
   });
 });
+
+describe('Regulars', () => {
+  it('lists the four regulars with their level on the records sheet', async () => {
+    seed({ stats: { ...newGame().stats, regulars: [12, 3, 0, 30] } });
+    await openTab('기록');
+    const list = screen.getByRole('region', { name: '단골 손님' });
+    expect(
+      within(list).getByRole('listitem', {
+        name: '민지: 단골 2단계, 12번 방문, 다음 단계까지 13번',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(list).getByRole('listitem', {
+        name: '할머니: 아직 손님, 0번 방문, 다음 단계까지 3번',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(list).getByRole('listitem', { name: '꼬마 하준: 단골 3단계, 30번 방문, 최고 단계' }),
+    ).toBeInTheDocument();
+  });
+
+  it('a regular on the line is marked on the ticket', async () => {
+    seed({
+      stats: { ...newGame().stats, regulars: [0, 0, 11, 0] },
+      customers: [
+        { id: 1, filling: 'redBean', count: 1, arrivedAt: Date.now(), patienceMs: 90_000, face: 2 },
+      ],
+    });
+    render(<App />);
+    expect(screen.getByRole('button', { name: '단골 할머니 · 팥 1개 건네기' })).toBeInTheDocument();
+  });
+});

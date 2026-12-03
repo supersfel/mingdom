@@ -1,3 +1,4 @@
+import { regularTip } from './regulars.ts';
 import type { Bread, Doneness, Filling, Order } from './types.ts';
 
 export const BASE_PRICE: Record<Filling, number> = {
@@ -54,6 +55,7 @@ export function payFor(
   order: Order,
   breads: Bread[],
   sauce = 0,
+  regular = 0,
 ): { ok: boolean; pay: number; tip: number; angry?: boolean } {
   const ok = breads.length === order.count && breads.every((b) => fits(order, b));
   // What they asked for, but with mistakes in it: they will not pay and they will not be quiet.
@@ -67,7 +69,8 @@ export function payFor(
   const tip =
     (breads.every((b) => b.doneness === 'perfect') ? TIP_PER_PERFECT * breads.length : 0) +
     (order.edge ? PREF_TIP * breads.length : 0) +
-    (order.bulk ? BULK_TIP * breads.length : 0);
+    (order.bulk ? BULK_TIP * breads.length : 0) +
+    regularTip(regular, breads.length);
   return { ok, pay, tip };
 }
 

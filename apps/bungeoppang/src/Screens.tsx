@@ -1,4 +1,6 @@
 import type { Settings } from './feedback.ts';
+import { Face } from './Customers.tsx';
+import { REGULAR_NAMES, REGULAR_VISITS, regularLevel, visitsOf } from './game/regulars.ts';
 import { ACHIEVEMENTS, achievementsOf, doneCount } from './game/achievements.ts';
 import { MoneyBadge, won } from './Money.tsx';
 import { buy, perfectRate, repRank, UPGRADES } from './game/state.ts';
@@ -202,6 +204,31 @@ export function RecordsScreen({
         {`구운 붕어빵 ${s.baked}개 · 판 붕어빵 ${s.sold}개 · 놓친 손님 ${s.missed}명`}
         {s.streak >= 2 && ` · 연속 딱 좋음 ${s.streak}번째`}
       </p>
+      <section className="regulars" aria-label="단골 손님">
+        <h2>단골 손님</h2>
+        <ul>
+          {REGULAR_NAMES.map((name, face) => {
+            const visits = visitsOf(s, face);
+            const level = regularLevel(visits);
+            const next = REGULAR_VISITS[level];
+            return (
+              <li
+                key={name}
+                aria-label={`${name}: ${level > 0 ? `단골 ${level}단계` : '아직 손님'}, ${visits}번 방문${next ? `, 다음 단계까지 ${next - visits}번` : ', 최고 단계'}`}
+              >
+                <Face variant={face} mood="happy" />
+                <span className="regulars__text" aria-hidden>
+                  <strong>{name}</strong>
+                  <small>
+                    {level > 0 ? '♥'.repeat(level) : '아직 손님'}
+                    {next ? ` · ${visits} / ${next}번` : ` · ${visits}번 · 최고 단계`}
+                  </small>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
       <section className="achievements" aria-label="업적">
         <h2>
           업적 <span>{`${doneCount(game)} / ${ACHIEVEMENTS.length}`}</span>
