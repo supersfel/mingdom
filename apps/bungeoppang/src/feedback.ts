@@ -43,9 +43,17 @@ export const VIBRATION: Record<Cue, number[] | null> = {
   customer: null,
   pourGood: [12],
   spill: [15, 40, 15],
+  sear: null,
+  plop: [8],
+  pop: [10],
 };
 
 type Sound = (cue: Cue) => void;
+/** Background sounds that keep going (0 = off). */
+export type HumKind = 'sizzle' | 'pour';
+export interface Hum {
+  set(kind: HumKind, strength: number): void;
+}
 
 /**
  * Plays cues. Browsers only allow audio after a user gesture, so sounds start after `unlock()`;
@@ -53,12 +61,19 @@ type Sound = (cue: Cue) => void;
  */
 export function createPlayer(deps: {
   makeSound: () => Sound;
+  makeHum?: () => Hum;
   vibrate: (pattern: number[]) => void;
 }) {
   let sound: Sound | null = null;
+  let hum: Hum | null = null;
   return {
     unlock() {
       sound ??= deps.makeSound();
+      hum ??= deps.makeHum?.() ?? null;
+    },
+    /** Starts, changes or stops a background sound. */
+    hum(kind: HumKind, strength: number, s: Settings) {
+      hum?.set(kind, s.sound ? strength : 0);
     },
     play(cue: Cue, s: Settings) {
       const pattern = VIBRATION[cue];

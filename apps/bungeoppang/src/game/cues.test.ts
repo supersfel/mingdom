@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { cuesFor } from './cues.ts';
-import { newGame } from './state.ts';
+import { cuesFor, sizzleLevel } from './cues.ts';
+import { addFilling, closeLid, newGame, openLid, pour, takeOut, top } from './state.ts';
 import type { GameState } from './types.ts';
 
 const g = newGame();
@@ -35,5 +35,20 @@ describe('cuesFor', () => {
     };
     expect(cuesFor(g, with_({ stats: { ...g.stats, sold: 1 } }))).toEqual(['sale']);
     expect(cuesFor(g, with_({ customers: [order] }))).toEqual(['customer']);
+  });
+});
+
+describe('sounds of the mold', () => {
+  it('a filling dropped in goes plop, a bread lifted out goes pop', () => {
+    const g = pour(newGame(), 0);
+    expect(cuesFor(g, addFilling(g, 0, 'redBean'))).toEqual(['plop']);
+    const baked = openLid(closeLid(top(addFilling(g, 0, 'redBean'), 0), 0), 9_000);
+    expect(cuesFor(baked, takeOut(baked, 0))).toEqual(['pop']);
+  });
+
+  it('the sizzle grows louder as the bread heads toward burning', () => {
+    expect(sizzleLevel(0)).toBeGreaterThan(0.3);
+    expect(sizzleLevel(1)).toBeGreaterThan(sizzleLevel(0.3));
+    expect(sizzleLevel(5)).toBeLessThanOrEqual(1);
   });
 });
