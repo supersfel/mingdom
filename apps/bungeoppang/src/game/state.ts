@@ -12,6 +12,7 @@ import {
   SPILL_COST,
 } from './economy.ts';
 import { FILLINGS } from './labels.ts';
+import { addVisit, regularLevel, visitsOf } from './regulars.ts';
 import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
 
 /** Longest line the stall ever has (the biggest sign); saves with more are broken. */
@@ -474,7 +475,12 @@ export function serve(g: GameState, orderId: number, breadIds: number[]): GameSt
   const ids = new Set(breadIds);
   const breads = g.tray.filter((b) => ids.has(b.id));
   if (!order || breads.length !== ids.size) return g;
-  const { ok, pay, tip, angry } = payFor(order, breads, g.levels.recipe);
+  const { ok, pay, tip, angry } = payFor(
+    order,
+    breads,
+    g.levels.recipe,
+    regularLevel(visitsOf(g.stats, order.face)),
+  );
   if (angry) {
     // Handed a mistake: no money, the bread is gone, the customer leaves and talks.
     return {
@@ -505,6 +511,7 @@ export function serve(g: GameState, orderId: number, breadIds: number[]): GameSt
     stats: {
       ...g.stats,
       sold: g.stats.sold + breads.length,
+      regulars: addVisit(g.stats, order.face),
       reputation: withRep(g, repGain),
       earnedToday,
       goalHit,

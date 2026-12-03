@@ -88,6 +88,8 @@ export interface Stats {
   goalHit: boolean;
   /** Customers who were handed a mistake and stormed off. */
   angry?: number;
+  /** Times each customer face (one regular per face) was served. */
+  regulars?: number[];
 }
 
 export interface GameState {

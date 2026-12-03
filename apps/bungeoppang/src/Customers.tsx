@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { REGULAR_NAMES, regularLevel } from './game/regulars.ts';
 import { FILLING_NAME } from './game/labels.ts';
 import type { Filling, Order } from './game/types.ts';
 
@@ -11,7 +12,7 @@ type Mood = 'happy' | 'okay' | 'upset';
 /** What a picky customer says about the crispy edge. */
 export const EDGE_WISH = { with: '테두리 바삭', without: '테두리 없이' } as const;
 
-function Face({ variant, mood }: { variant: number; mood: Mood }) {
+export function Face({ variant, mood }: { variant: number; mood: Mood }) {
   const v = Math.abs(variant) % SKIN.length;
   const hat = HATS[v];
   const mouth =
@@ -38,11 +39,14 @@ export function CustomerLine({
   customers,
   now,
   onServe,
+  regulars,
   activeId,
 }: {
   customers: Order[];
   now: number;
   onServe: (order: Order) => void;
+  /** Visits per customer face, to show who is a regular. */
+  regulars?: number[] | undefined;
   /** The customer whose bag is open. */
   activeId?: number | undefined;
 }) {
@@ -65,8 +69,9 @@ export function CustomerLine({
             const left = Math.max(0, 1 - (now - c.arrivedAt) / c.patienceMs);
             const mood: Mood = left > 0.5 ? 'happy' : left > 0.2 ? 'okay' : 'upset';
             const want = `${FILLING_NAME[c.filling]} ${c.count}개`;
+            const level = regularLevel(regulars?.[c.face] ?? 0);
             const edge = c.edge ? EDGE_WISH[c.edge] : null;
-            const asked = `${c.bulk ? '단체 주문 · ' : ''}${edge ? `${want} · ${edge}` : want}`;
+            const asked = `${level > 0 ? `단골 ${REGULAR_NAMES[c.face] ?? ''} · ` : ''}${c.bulk ? '단체 주문 · ' : ''}${edge ? `${want} · ${edge}` : want}`;
             return (
               <button
                 key={c.id}
@@ -79,6 +84,11 @@ export function CustomerLine({
                 <span className="ticket__clip" aria-hidden />
                 <Face variant={c.face} mood={mood} />
                 <span className="ticket__want">{want}</span>
+                {level > 0 && (
+                  <span className="ticket__regular" aria-hidden>
+                    {'♥'.repeat(level)}
+                  </span>
+                )}
                 {edge && (
                   <span className={`ticket__edge ticket__edge--${c.edge}`} aria-hidden>
                     {edge}

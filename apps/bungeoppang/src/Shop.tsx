@@ -4,6 +4,7 @@ import { Bun } from './art/Bun.tsx';
 import { BakeTimer } from './BakeTimer.tsx';
 import { Cavity } from './art/Cavity.tsx';
 import { Bag } from './Bag.tsx';
+import { regularLevel, visitsOf } from './game/regulars.ts';
 import { achievementsOf } from './game/achievements.ts';
 import { CustomerLine, EDGE_WISH } from './Customers.tsx';
 import { bagAdd, bagFill, bagKeep, bagReady, bagRemove } from './game/bag.ts';
@@ -275,7 +276,12 @@ export function Shop({
     const name = FILLING_NAME[order.filling];
     const idSet = new Set(ids);
     const given = game.tray.filter((b) => idSet.has(b.id));
-    const { ok, pay, tip, angry } = payFor(order, given, game.levels.recipe);
+    const { ok, pay, tip, angry } = payFor(
+      order,
+      given,
+      game.levels.recipe,
+      regularLevel(visitsOf(game.stats, order.face)),
+    );
     if (angry) {
       update((g) => serve(g, order.id, ids));
       setSelected([]);
@@ -440,6 +446,7 @@ export function Shop({
         customers={game.customers}
         now={now}
         onServe={openBag}
+        regulars={game.stats.regulars}
         activeId={bag?.orderId}
       />
       <Cavities count={slots.length}>
