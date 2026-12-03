@@ -66,6 +66,9 @@
 - 보드: https://github.com/users/supersfel/projects/2 (번호 `2`, project id `PVT_kwHOBODxms4BuPN9`)
   - Status 필드 id `PVTSSF_lAHOBODxms4BuPN9zhsUqDI`, 옵션 id: Todo `f75ad846` · In Progress `47fc9ee4` · Done `98236657`
   - 이슈가 닫히거나 PR이 머지되면 GitHub 기본 워크플로가 `Done`으로 옮긴다.
+- **클라우드 세션**(폰에서 연 claude.ai/code 세션)은 GraphQL과 계정 단위 API가 막혀 보드를 직접 못 옮긴다. 이 레포 REST API만 열려 있다.
+  - 그래서 상태는 이슈 레이블 `status:todo` / `status:progress`로 바꾸고, `.github/workflows/board.yml`이 보드를 옮긴다 (레포 secret `PROJECT_TOKEN` 필요, 없으면 건너뜀). `scripts/flow/status.sh`·`start.sh`는 보드가 안 되면 알아서 레이블로 한다.
+  - 이슈·PR·머지·코멘트도 `gh issue`/`gh pr`(GraphQL) 대신 `gh api repos/supersfel/mingdom/...`(REST)로 한다.
 - 명령 예시:
 
 ```bash
@@ -142,6 +145,7 @@ pnpm --filter @mingdom/<name> test   # 특정 패키지만
 ## 8. 환경
 
 - Windows 11 데스크탑, 24시간 켜져 있다. 셸은 PowerShell.
+- 폰에서 연 **클라우드 세션**(Linux 컨테이너)일 때도 있다. 그때는 ego 브라우저 대신 미리 설치된 Playwright로 화면을 확인하고, `*.workers.dev`는 프록시가 막아 배포 주소를 직접 못 연다. GitHub 제약은 1-1 참고.
 - Node 26, pnpm 12, Git, GitHub CLI(`gh`) 설치됨.
 - 원격 레포: https://github.com/supersfel/mingdom
 

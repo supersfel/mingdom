@@ -11,4 +11,5 @@ export {
 } from './contrast';
 export { checkThemePairs, readThemeTokens, type PairProblem, type Tokens } from './theme';
 export { deployTargets } from './deploy-targets';
+export { boardStatus, type BoardStatus } from './board-status';
 export { issueRefs } from './issue-refs';

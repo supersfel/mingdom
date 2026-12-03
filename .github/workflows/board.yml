@@ -1,0 +1,58 @@
+# Keeps the GitHub Projects board "mingdom" in step with issues.
+# Cloud sessions (Claude Code on the web / phone) can only call this repo's REST API, not the
+# account-level board, so they set a `status:todo` / `status:progress` label and this moves the item.
+# Needs the repository secret PROJECT_TOKEN: a token that can edit the user's Projects
+# (classic PAT with the `project` and `repo` scopes). Without it the job is skipped with a notice.
+name: Board
+
+on:
+  issues:
+    types: [opened, reopened, labeled, unlabeled, closed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: board-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+    steps:
+      - name: Check the board token
+        id: token
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::PROJECT_TOKEN is not set yet, so the board was not moved."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.ready == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.ready == 'true'
+        with:
+          node-version-file: .nvmrc
+
+      - name: Decide the board status
+        id: status
+        if: steps.token.outputs.ready == 'true'
+        env:
+          ACTION: ${{ github.event.action }}
+          STATE: ${{ github.event.issue.state }}
+          LABELS: ${{ toJson(github.event.issue.labels.*.name) }}
+        run: echo "status=$(node scripts/board-status.mjs)" >> "$GITHUB_OUTPUT"
+
+      - name: Move the board item
+        if: steps.status.outputs.status != ''
+        env:
+          ISSUE: ${{ github.event.issue.number }}
+          STATUS: ${{ steps.status.outputs.status }}
+        run: bash scripts/flow/board-move.sh "$ISSUE" "$STATUS"
