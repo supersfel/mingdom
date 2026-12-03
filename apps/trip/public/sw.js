@@ -1,0 +1,66 @@
+// Offline support for 여행 계획. Plain JS, served as-is from the site root.
+const CACHE = 'trip-v1';
+const SHELL = ['/', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png'];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(SHELL))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Pages: always try the network for the newest plan, fall back to the saved shell offline.
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put('/', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.open(CACHE).then((cache) => cache.match('/'))),
+    );
+    return;
+  }
+
+  // Built files have a content hash in their name, so a cached copy never goes stale.
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.open(CACHE).then((cache) =>
+        cache.match(url.pathname).then(
+          (hit) =>
+            hit ||
+            fetch(request).then((res) => {
+              if (res.ok) cache.put(url.pathname, res.clone());
+              return res;
+            }),
+        ),
+      ),
+    );
+    return;
+  }
+
+  // Everything else (icons, manifest): network first, cache when offline.
+  event.respondWith(
+    fetch(request).catch(() => caches.open(CACHE).then((cache) => cache.match(url.pathname))),
+  );
+});
