@@ -197,6 +197,27 @@ describe('App', () => {
     expect(within(todo).getByText('작업이 끝나면 카톡으로 알려준다')).toBeInTheDocument();
   });
 
+  it('on a folded phone, shows one board column at a time with a switch', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByLabelText('진행 중 1개');
+    await user.click(
+      within(screen.getByRole('navigation', { name: '메인 탭' })).getByRole('tab', {
+        name: '할 일',
+      }),
+    );
+
+    const views = await screen.findByRole('radiogroup', { name: '보드 칸' });
+    const doingTab = within(views).getByRole('radio', { name: '진행 중 1' });
+    expect(doingTab).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('region', { name: '진행 중 1개' })).toHaveClass('is-current');
+    expect(screen.getByRole('region', { name: '할 일 1개' })).not.toHaveClass('is-current');
+
+    await user.click(within(views).getByRole('radio', { name: '할 일 1' }));
+    expect(screen.getByRole('region', { name: '할 일 1개' })).toHaveClass('is-current');
+    expect(screen.getByRole('region', { name: '진행 중 1개' })).not.toHaveClass('is-current');
+  });
+
   it('narrows the board to one category', async () => {
     const user = userEvent.setup();
     render(<App />);

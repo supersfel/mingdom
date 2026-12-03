@@ -296,6 +296,9 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
   }, [data.issues, category]);
 
   const options = [{ key: ALL, name: '전체' }, ...data.categories];
+  // Folded phone: one column at a time. Starts on the work in progress, or the to-dos.
+  const [picked, setPicked] = useState<IssueStatus | null>(null);
+  const current: IssueStatus = picked ?? (columns.in_progress.length > 0 ? 'in_progress' : 'todo');
 
   return (
     <>
@@ -325,6 +328,29 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
         </div>
       </LayoutGroup>
 
+      <LayoutGroup id="board-view">
+        <div className="segments" role="radiogroup" aria-label="보드 칸">
+          {COLUMNS.map((status) => (
+            <button
+              key={status}
+              type="button"
+              role="radio"
+              aria-checked={current === status}
+              className={`segments__item ${current === status ? 'is-active' : ''}`}
+              onClick={() => setPicked(status)}
+            >
+              {current === status && (
+                <m.span layoutId="segment-pill" className="segments__pill" transition={spring} />
+              )}
+              <span className="segments__text">
+                {STATUS_LABEL[status]}{' '}
+                <span className="segments__count">{columns[status].length}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </LayoutGroup>
+
       <div className="board">
         {COLUMNS.map((status) => {
           const items = columns[status];
@@ -332,7 +358,7 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
           return (
             <section
               key={status}
-              className={`column column--${status}`}
+              className={`column column--${status} ${current === status ? 'is-current' : ''}`}
               aria-label={`${STATUS_LABEL[status]} ${items.length}개`}
             >
               <header className="column__head" aria-hidden>
