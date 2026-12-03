@@ -100,12 +100,12 @@ describe('the mold', () => {
     let g = newGame();
     expect(addFilling(g, 0, 'redBean')).toBe(g); // no batter yet: ignored
     g = pour(g, 0);
-    expect(g.mold.slots[0]).toEqual({ stage: 'batter' });
+    expect(g.mold.slots[0]).toMatchObject({ stage: 'batter' });
     expect(addFilling(g, 0, 'pizza')).toBe(g); // pizza is locked
     g = addFilling(g, 0, 'redBean');
-    expect(g.mold.slots[0]).toEqual({ stage: 'filled', filling: 'redBean' });
+    expect(g.mold.slots[0]).toMatchObject({ stage: 'filled', filling: 'redBean' });
     g = top(g, 0);
-    expect(g.mold.slots[0]).toEqual({ stage: 'topped', filling: 'redBean' });
+    expect(g.mold.slots[0]).toMatchObject({ stage: 'topped', filling: 'redBean' });
   });
 
   it('bakes topped slots by how long the lid stayed closed', () => {

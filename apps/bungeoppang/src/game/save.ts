@@ -1,4 +1,5 @@
 import { FILLINGS as FILLING_LIST } from './labels.ts';
+import { LEVEL_MAX } from './pour.ts';
 import { newGame, upgradeSave } from './state.ts';
 import type { GameState } from './types.ts';
 
@@ -15,17 +16,23 @@ const DONENESS = new Set(['raw', 'perfect', 'overdone', 'burnt']);
 const STAGES = new Set(['empty', 'batter', 'filled', 'topped']);
 
 const isFilling = (v: unknown) => typeof v === 'string' && FILLINGS.has(v);
+const isLevel = (v: unknown) => v === undefined || (isNum(v) && v >= 0 && v <= LEVEL_MAX);
+const isFlag = (v: unknown) => v === undefined || typeof v === 'boolean';
 const isSlot = (v: unknown) =>
   isObj(v) &&
   typeof v.stage === 'string' &&
   STAGES.has(v.stage) &&
-  (v.stage === 'empty' || v.stage === 'batter' || isFilling(v.filling));
+  (v.stage === 'empty' || v.stage === 'batter' || isFilling(v.filling)) &&
+  isLevel(v.level) &&
+  isLevel(v.top);
 const isBread = (v: unknown) =>
   isObj(v) &&
   isNum(v.id) &&
   isFilling(v.filling) &&
   typeof v.doneness === 'string' &&
-  DONENESS.has(v.doneness);
+  DONENESS.has(v.doneness) &&
+  isFlag(v.wings) &&
+  isFlag(v.thin);
 const isOrder = (v: unknown) =>
   isObj(v) &&
   isNum(v.id) &&

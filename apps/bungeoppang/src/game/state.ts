@@ -1,4 +1,5 @@
 import { judge } from './bake.ts';
+import { POUR_FULL_MS, levelAfter, slotLevel, slotZone, topLevel } from './pour.ts';
 import { BATTER_COST, FILLING_COST, payFor, START_MONEY } from './economy.ts';
 import { FILLINGS } from './labels.ts';
 import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
@@ -178,20 +179,47 @@ function charge(before: GameState, after: GameState, cost: number): GameState {
   return { ...after, money: after.money - cost };
 }
 
-export const pour = (g: GameState, i: number) =>
-  freshIn(g, i) || ashIn(g, i)
-    ? g
-    : charge(
+/**
+ * Holds the kettle over cavity i for `ms`: the first drop into an empty cavity pays for the
+ * batter, then the level rises; over the filling it pours the top layer.
+ */
+export function pourInto(g: GameState, i: number, ms: number): GameState {
+  const slot = g.mold.slots[i];
+  if (!slot || !(ms > 0) || freshIn(g, i) || ashIn(g, i)) return g;
+  switch (slot.stage) {
+    case 'empty':
+      return charge(
         g,
-        updateSlot(g, i, 'empty', () => ({ stage: 'batter' })),
+        updateSlot(g, i, 'empty', () => ({ stage: 'batter', level: levelAfter(0, ms) })),
         BATTER_COST,
       );
+    case 'batter':
+      return updateSlot(g, i, 'batter', (s) => ({
+        stage: 'batter',
+        level: levelAfter(slotLevel(s), ms),
+      }));
+    case 'filled':
+      return updateSlot(g, i, 'filled', (s) =>
+        s.stage === 'filled'
+          ? { stage: 'topped', filling: s.filling, level: slotLevel(s), top: levelAfter(0, ms) }
+          : null,
+      );
+    case 'topped':
+      return updateSlot(g, i, 'topped', (s) =>
+        s.stage === 'topped' ? { ...s, top: levelAfter(topLevel(s), ms) } : null,
+      );
+  }
+}
+
+/** A just-right bottom layer in one go (an empty cavity only). */
+export const pour = (g: GameState, i: number) =>
+  g.mold.slots[i]?.stage === 'empty' ? pourInto(g, i, POUR_FULL_MS) : g;
 
 export const addFilling = (g: GameState, i: number, filling: Filling) =>
   charge(
     g,
-    updateSlot(g, i, 'batter', () =>
-      g.unlocked.includes(filling) ? { stage: 'filled', filling } : null,
+    updateSlot(g, i, 'batter', (s) =>
+      g.unlocked.includes(filling) ? { stage: 'filled', filling, level: slotLevel(s) } : null,
     ),
     FILLING_COST[filling],
   );
@@ -219,10 +247,9 @@ export function pauseCustomers(g: GameState, ms: number): GameState {
   return { ...g, customers: g.customers.map((c) => ({ ...c, arrivedAt: c.arrivedAt + ms })) };
 }
 
+/** A just-right top layer in one go (over the filling only). */
 export const top = (g: GameState, i: number) =>
-  updateSlot(g, i, 'filled', (s) =>
-    s.stage === 'filled' ? { stage: 'topped', filling: s.filling } : null,
-  );
+  g.mold.slots[i]?.stage === 'filled' ? pourInto(g, i, POUR_FULL_MS) : g;
 
 export function closeLid(g: GameState, now: number): GameState {
   if (g.mold.closedAt !== null || g.mold.slots.every((s) => s.stage === 'empty')) return g;
@@ -251,7 +278,13 @@ export function openLid(g: GameState, now: number): GameState {
       continue;
     }
     fresh[fresh.length - 1] = nextId;
-    tray.push({ id: nextId++, filling: slot.filling, doneness });
+    const zone = slotZone(slot);
+    tray.push({
+      id: nextId++,
+      filling: slot.filling,
+      doneness,
+      ...(zone === 'wings' ? { wings: true } : zone === 'thin' ? { thin: true } : {}),
+    });
   }
   const baked = summary.perfect + summary.raw + summary.overdone + summary.burnt;
   return {

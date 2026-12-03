@@ -1,4 +1,5 @@
 import { bands, PERFECT_FROM_MS } from './bake.ts';
+import { levelZone, slotLevel } from './pour.ts';
 import type { Doneness, Filling, Slot } from './types.ts';
 
 export const FILLING_NAME: Record<Filling, string> = {
@@ -29,8 +30,10 @@ export function slotLabel(slot: Slot): string {
   switch (slot.stage) {
     case 'empty':
       return '비어 있음';
-    case 'batter':
-      return '반죽';
+    case 'batter': {
+      const zone = levelZone(slotLevel(slot));
+      return zone === 'thin' ? '반죽 (조금)' : zone === 'wings' ? '반죽 (넘침)' : '반죽';
+    }
     case 'filled':
       return `${FILLING_NAME[slot.filling]} 소`;
     case 'topped':

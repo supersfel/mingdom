@@ -13,8 +13,14 @@ const TIP_PER_PERFECT = 100;
 
 const round10 = (n: number) => Math.round(n / 10) * 10;
 
+/** Crispy wings are a treat customers pay a little extra for; a thin bread sells for less. */
+export const WINGS_BONUS = 100;
+const THIN_MULTIPLIER = 0.7;
+
 export function priceOf(bread: Bread): number {
-  return round10(BASE_PRICE[bread.filling] * MULTIPLIER[bread.doneness]);
+  if (bread.doneness === 'burnt') return 0;
+  const base = BASE_PRICE[bread.filling] * MULTIPLIER[bread.doneness];
+  return round10(bread.thin ? base * THIN_MULTIPLIER : base) + (bread.wings ? WINGS_BONUS : 0);
 }
 
 /** What a customer pays for these breads; `ok` is false when the order is not met. */

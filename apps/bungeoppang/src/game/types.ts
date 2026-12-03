@@ -5,13 +5,18 @@ export interface Bread {
   id: number;
   filling: Filling;
   doneness: Doneness;
+  /** Batter ran over the edge: crispy wings (날개). */
+  wings?: boolean;
+  /** Too little batter: a thin, flat bread. */
+  thin?: boolean;
 }
 
+/** `level`: how full the bottom layer is (1 = to the brim); `top`: the layer over the filling. */
 export type Slot =
   | { stage: 'empty' }
-  | { stage: 'batter' }
-  | { stage: 'filled'; filling: Filling }
-  | { stage: 'topped'; filling: Filling };
+  | { stage: 'batter'; level?: number }
+  | { stage: 'filled'; filling: Filling; level?: number }
+  | { stage: 'topped'; filling: Filling; level?: number; top?: number };
 
 export interface Mold {
   slots: Slot[];
