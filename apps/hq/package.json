@@ -9,7 +9,7 @@
     "start": "node src/server/node.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "deploy": "vite build && wrangler deploy",
+    "deploy": "vite build && node scripts/deploy.ts",
     "dev:worker": "vite build && wrangler dev"
   },
   "dependencies": {
