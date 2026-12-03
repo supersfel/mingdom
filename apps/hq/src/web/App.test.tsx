@@ -107,6 +107,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  window.history.replaceState(null, '', '/');
   vi.unstubAllGlobals();
 });
 
@@ -419,5 +420,34 @@ describe('App', () => {
 
     await user.click(within(today).getByRole('button', { name: /알림 끄기/ }));
     expect(await screen.findByRole('dialog', { name: '알림 끄기' })).toBeInTheDocument();
+  });
+
+  it('remembers the open tab in the address, so a refresh stays there', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByLabelText('진행 중 1개');
+    await user.click(
+      within(screen.getByRole('navigation', { name: '메인 탭' })).getByRole('tab', { name: 'PR' }),
+    );
+    expect(window.location.hash).toBe('#pulls');
+    cleanup();
+
+    render(<App />); // the refresh
+    const nav = await screen.findByRole('navigation', { name: '메인 탭' });
+    expect(within(nav).getByRole('tab', { name: 'PR' })).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it("closes the bottom sheet with the phone's back button instead of leaving the app", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const now = await screen.findByRole('region', { name: '지금 하는 일' });
+    await user.click(within(now).getByRole('button', { name: /관리 대시보드 만들기/ }));
+    await screen.findByRole('dialog');
+    expect(window.history.state).toMatchObject({ sheet: true });
+
+    act(() => {
+      window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+    });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 });
