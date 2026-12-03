@@ -125,10 +125,16 @@ export function RecordsScreen({
   game,
   settings,
   onSettings,
+  foldable = true,
+  canVibrate = true,
 }: {
   game: GameState;
   settings: Settings;
   onSettings: (s: Settings) => void;
+  /** The phone has shown its unfolded screen, so folding can be the lid. */
+  foldable?: boolean;
+  /** iPhone Safari has no Vibration API. */
+  canVibrate?: boolean;
 }) {
   const s = game.stats;
   const rate = perfectRate(s);
@@ -187,21 +193,29 @@ export function RecordsScreen({
           on={settings.sound}
           onChange={(sound) => onSettings({ ...settings, sound })}
         />
-        <Toggle
-          label="진동"
-          on={settings.vibrate}
-          onChange={(vibrate) => onSettings({ ...settings, vibrate })}
-        />
-        <Toggle
-          label="폰을 접어서 굽기"
-          on={settings.foldToBake}
-          onChange={(foldToBake) => onSettings({ ...settings, foldToBake })}
-        />
-        <p className="settings__note">
-          {settings.foldToBake
-            ? '폴드 모드: 폰을 접으면 뚜껑이 닫히고, 펴면 열려요'
-            : '버튼 모드: 접어도 그대로예요. 뚜껑은 버튼으로 닫고 열어요'}
-        </p>
+        {canVibrate ? (
+          <Toggle
+            label="진동"
+            on={settings.vibrate}
+            onChange={(vibrate) => onSettings({ ...settings, vibrate })}
+          />
+        ) : (
+          <p className="settings__note">이 폰은 진동을 지원하지 않아요. 소리로 알려드려요</p>
+        )}
+        {foldable && (
+          <>
+            <Toggle
+              label="폰을 접어서 굽기"
+              on={settings.foldToBake}
+              onChange={(foldToBake) => onSettings({ ...settings, foldToBake })}
+            />
+            <p className="settings__note">
+              {settings.foldToBake
+                ? '폴드 모드: 폰을 접으면 뚜껑이 닫히고, 펴면 열려요'
+                : '버튼 모드: 접어도 그대로예요. 뚜껑은 버튼으로 닫고 열어요'}
+            </p>
+          </>
+        )}
       </section>
     </>
   );

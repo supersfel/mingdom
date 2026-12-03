@@ -117,3 +117,29 @@ describe('Settings', () => {
     });
   });
 });
+
+describe('on a phone without vibration or a fold (iPhone)', () => {
+  it('hides the switches that would do nothing, and says why', async () => {
+    const vibrate = navigator.vibrate;
+    // @ts-expect-error -- iPhone Safari has no Vibration API
+    delete navigator.vibrate;
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
+    await openTab('기록');
+    expect(screen.getByRole('switch', { name: '효과음' })).toBeInTheDocument();
+    expect(screen.queryByRole('switch', { name: '진동' })).toBeNull();
+    expect(screen.queryByRole('switch', { name: '폰을 접어서 굽기' })).toBeNull();
+    expect(screen.getByText(/진동을 지원하지 않아요/)).toBeInTheDocument();
+    navigator.vibrate = vibrate;
+  });
+});
+
+describe('home screen app', () => {
+  it('works as a home screen app on iPhone too', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const html = readFileSync(resolve(process.cwd(), 'src/index.html'), 'utf8');
+    expect(html).toContain('name="apple-mobile-web-app-capable" content="yes"');
+    expect(html).toContain('name="apple-mobile-web-app-status-bar-style"');
+    expect(html).toContain('name="apple-mobile-web-app-title" content="붕어빵"');
+  });
+});
