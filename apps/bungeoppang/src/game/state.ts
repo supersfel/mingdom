@@ -24,8 +24,6 @@ export const maxCustomers = (g: Pick<GameState, 'levels'>) =>
 const SIGN_EVERY_MS = [15_000, 12_000, 9_000, 6_000, 5_000, 4_200, 3_600];
 const MIN_CUSTOMER_EVERY_MS = 2_500;
 /** Share of customers asking for a filling that is still locked (while any is). */
-const WISH_CHANCE = 1 / 12;
-const WISH_PATIENCE_MS = 25_000;
 /** Share of customers who come for a big order (단체 주문), one at a time. */
 export const BULK_CHANCE = 1 / 15;
 const BULK_MIN = 5;
@@ -423,22 +421,18 @@ export function openLid(g: GameState, now: number): GameState {
 /** Adds a customer if the queue has room. `random` returns [0, 1). */
 export function spawnCustomer(g: GameState, now: number, random: () => number): GameState {
   if (g.customers.length >= maxCustomers(g)) return g;
-  let filling = g.unlocked[Math.floor(random() * g.unlocked.length)] ?? 'redBean';
+  const filling = g.unlocked[Math.floor(random() * g.unlocked.length)] ?? 'redBean';
   const count = 1 + Math.min(2, Math.floor(random() * 3));
   const face = Math.floor(random() * 4);
-  // Now and then someone asks for a filling you have not opened yet: a nudge toward the store.
-  const locked = FILLINGS.filter((f) => !g.unlocked.includes(f));
-  const wish = locked.length > 0 && random() >= 1 - WISH_CHANCE;
-  if (wish) filling = locked[Math.floor(random() * locked.length)] ?? filling;
-  const picky = !wish && random() >= 1 - edgeChance(g);
+  const picky = random() >= 1 - edgeChance(g);
   const edge: Order['edge'] = picky ? (random() < 0.5 ? 'with' : 'without') : undefined;
-  const bulk = !wish && !edge && !g.customers.some((c) => c.bulk) && random() >= 1 - BULK_CHANCE;
+  const bulk = !edge && !g.customers.some((c) => c.bulk) && random() >= 1 - BULK_CHANCE;
   const many = bulk
     ? BULK_MIN + Math.min(BULK_SPREAD - 1, Math.floor(random() * BULK_SPREAD))
     : count;
-  const patienceMs = wish
-    ? WISH_PATIENCE_MS
-    : Math.round((bulk ? BULK_PATIENCE_MS : 50_000 + count * 10_000) * patienceBonus(g));
+  const patienceMs = Math.round(
+    (bulk ? BULK_PATIENCE_MS : 50_000 + count * 10_000) * patienceBonus(g),
+  );
   const order: Order = {
     id: g.nextId,
     filling,
@@ -452,14 +446,10 @@ export function spawnCustomer(g: GameState, now: number, random: () => number): 
   return { ...g, customers: [...g.customers, order], nextId: g.nextId + 1 };
 }
 
-/** The customer wants a filling that is not open yet, so they cannot be served for now. */
-export const isWish = (g: GameState, order: Order) => !g.unlocked.includes(order.filling);
-
 export function dropImpatient(g: GameState, now: number): GameState {
   const staying = g.customers.filter((c) => now - c.arrivedAt <= c.patienceMs);
   if (staying.length === g.customers.length) return g;
-  // Someone who wanted a filling you could not bake yet is not a customer you let down.
-  const missed = g.customers.filter((c) => !staying.includes(c) && !isWish(g, c)).length;
+  const missed = g.customers.length - staying.length;
   return {
     ...g,
     customers: staying,

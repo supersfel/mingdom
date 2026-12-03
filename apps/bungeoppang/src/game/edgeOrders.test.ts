@@ -35,12 +35,12 @@ describe('customers who care about the crispy edge', () => {
   });
 
   it('ask for "with" or "without" when the dice say so', () => {
-    // filling, count, face, wish, then: edge?, which one
-    const withEdge = spawnCustomer(newGame(), 0, seq([0.1, 0.1, 0.1, 0.1, 0.999, 0.2]));
+    // filling, count, face, then: edge?, which one
+    const withEdge = spawnCustomer(newGame(), 0, seq([0.1, 0.1, 0.1, 0.999, 0.2]));
     expect(withEdge.customers[0]?.edge).toBe('with');
-    const without = spawnCustomer(newGame(), 0, seq([0.1, 0.1, 0.1, 0.1, 0.999, 0.8]));
+    const without = spawnCustomer(newGame(), 0, seq([0.1, 0.1, 0.1, 0.999, 0.8]));
     expect(without.customers[0]?.edge).toBe('without');
-    const any = spawnCustomer(newGame(), 0, seq([0.1, 0.1, 0.1, 0.1, 0.1]));
+    const any = spawnCustomer(newGame(), 0, seq([0.1, 0.1, 0.1, 0.1]));
     expect(any.customers[0]?.edge).toBeUndefined();
   });
 
@@ -65,7 +65,7 @@ describe('customers who care about the crispy edge', () => {
     expect(serve(g, 9, [1]).customers).toHaveLength(0);
   });
 
-  it('survive a reload; a broken wish is dropped', () => {
+  it('survive a reload; a broken order is dropped', () => {
     const g = { ...newGame(), customers: [order('without')] };
     expect(load(save(g)).customers[0]?.edge).toBe('without');
     const bad = JSON.parse(save(g));

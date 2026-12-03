@@ -37,17 +37,12 @@ const SHOWN = 3;
 export function CustomerLine({
   customers,
   now,
-  unlocked,
   onServe,
-  onWish,
   activeId,
 }: {
   customers: Order[];
   now: number;
-  /** Fillings that are open; anything else is a wish that needs the store. */
-  unlocked: readonly Filling[];
   onServe: (order: Order) => void;
-  onWish: (order: Order) => void;
   /** The customer whose bag is open. */
   activeId?: number | undefined;
 }) {
@@ -70,17 +65,16 @@ export function CustomerLine({
             const left = Math.max(0, 1 - (now - c.arrivedAt) / c.patienceMs);
             const mood: Mood = left > 0.5 ? 'happy' : left > 0.2 ? 'okay' : 'upset';
             const want = `${FILLING_NAME[c.filling]} ${c.count}개`;
-            const wish = !unlocked.includes(c.filling);
             const edge = c.edge ? EDGE_WISH[c.edge] : null;
             const asked = `${c.bulk ? '단체 주문 · ' : ''}${edge ? `${want} · ${edge}` : want}`;
             return (
               <button
                 key={c.id}
                 type="button"
-                className={`ticket ticket--${mood} ${wish ? 'ticket--wish' : ''} ${c.bulk ? 'ticket--bulk' : ''} ${c.id === activeId ? 'ticket--open' : ''}`}
+                className={`ticket ticket--${mood} ${c.bulk ? 'ticket--bulk' : ''} ${c.id === activeId ? 'ticket--open' : ''}`}
                 style={{ rotate: `${(i % 2 ? 3 : -3) + (i === 2 ? 1 : 0)}deg` }}
-                aria-label={wish ? `${asked} · 상점에서 열면 팔 수 있어요` : `${asked} 건네기`}
-                onClick={() => (wish ? onWish(c) : onServe(c))}
+                aria-label={`${asked} 건네기`}
+                onClick={() => onServe(c)}
               >
                 <span className="ticket__clip" aria-hidden />
                 <Face variant={c.face} mood={mood} />
@@ -93,11 +87,6 @@ export function CustomerLine({
                 {c.bulk && (
                   <span className="ticket__bulk" aria-hidden>
                     단체 주문
-                  </span>
-                )}
-                {wish && (
-                  <span className="ticket__lock" aria-hidden>
-                    잠김
                   </span>
                 )}
                 <span className="patience" aria-hidden>

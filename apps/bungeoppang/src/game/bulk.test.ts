@@ -22,9 +22,9 @@ const breads = (n: number): Bread[] =>
   Array.from({ length: n }, (_, i) => ({ id: 100 + i, filling: 'redBean', doneness: 'perfect' }));
 
 describe('a special customer with a big order', () => {
-  // filling, count, face, wish, edge?, then: bulk?, how many
+  // filling, count, face, edge?, then: bulk?, how many
   const spawnBulk = (g: GameState = newGame(), many = 0.5) =>
-    spawnCustomer(g, 0, seq([0.1, 0.1, 0.1, 0.1, 0.1, 0.999, many]));
+    spawnCustomer(g, 0, seq([0.1, 0.1, 0.1, 0.1, 0.999, many]));
 
   it('comes now and then, asking for five to eight breads and waiting longer', () => {
     expect(BULK_CHANCE).toBeGreaterThan(0);

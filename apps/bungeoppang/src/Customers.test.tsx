@@ -102,17 +102,7 @@ describe('the tray', () => {
   });
 });
 
-describe('a customer wishing for a locked filling', () => {
-  it('says it needs the store, and tapping the ticket opens the store', async () => {
-    seed({ customers: [{ ...customer(1), filling: 'pizza' }] });
-    const user = userEvent.setup({ advanceTimers: () => undefined });
-    render(<App />);
-    const ticket = screen.getByRole('button', { name: '피자 1개 · 상점에서 열면 팔 수 있어요' });
-    expect(within(ticket).getByText('잠김')).toBeInTheDocument();
-    await user.click(ticket);
-    expect(screen.getByRole('dialog', { name: '상점' })).toBeInTheDocument();
-  });
-
+describe('waiting customers', () => {
   it('wait without losing patience while the app is out of sight, and while folded shut', async () => {
     vi.useFakeTimers({
       toFake: ['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'],
