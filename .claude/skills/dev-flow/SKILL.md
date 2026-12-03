@@ -84,12 +84,13 @@ gh pr diff
 ## 7. 머지
 
 ```powershell
+gh pr checks --watch            # GitHub CI(check)가 통과할 때까지 기다린다. 실패면 머지하지 않는다
 gh pr merge --squash --delete-branch
 git switch main
 git pull --ff-only
 ```
 
-- 머지 조건: 로컬 `pnpm check` 통과 + 셀프리뷰 완료 + 미해결 문제 없음.
+- 머지 조건: 로컬 `pnpm check`(또는 `bash scripts/check-local.sh`) 통과 + **PR의 GitHub CI 통과** + 셀프리뷰 완료 + 미해결 문제 없음.
 
 ## 8. 배포와 보고
 
