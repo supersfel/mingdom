@@ -1847,168 +1847,174 @@ button.cell:focus-visible {
   margin-top: 6px;
 }
 
-/* ---- The paper bag (#158) ---- */
+/* ---- The paper bag (#158): kraft paper, breads standing in it with their heads out ---- */
 .has-bag .plate--bottom .cavities,
 .has-bag .plate--bottom .cell {
   opacity: 0.45;
   transition: opacity 0.2s;
 }
 .bag {
-  --kraft: linear-gradient(90deg, #c99a62, #e2b983 50%, #c08c52);
   position: absolute;
   z-index: 7;
   left: 50%;
-  top: calc(var(--top) + 78px);
-  bottom: calc(var(--bottom) + 52px);
-  width: min(88%, 330px);
+  top: calc(var(--top) + 70px);
+  bottom: calc(var(--bottom) + 40px);
+  width: min(88%, 320px);
   translate: -50% 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 34px 14px 12px;
-  border-radius: 6px 6px 18px 18px;
-  color: #3a2410;
-  background: var(--kraft);
-  box-shadow:
-    0 10px 28px rgb(0 0 0 / 0.55),
-    inset 0 0 0 2px #9a6b38;
-  transform-origin: 50% 100%;
+  gap: 10px;
   animation: bag-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards;
-  transition:
-    box-shadow 0.15s,
-    transform 0.15s;
 }
 /* A wide screen: the bag opens on the right plate, above the rack. */
 .stall--wide .bag {
   left: 74%;
-  top: 92px;
-  bottom: calc(var(--bottom) + 56px);
+  top: 84px;
+  bottom: calc(var(--bottom) + 48px);
   width: min(42%, 340px);
 }
-.bag.is-over {
-  box-shadow:
-    0 10px 28px rgb(0 0 0 / 0.55),
-    inset 0 0 0 3px #ffcf6b,
-    0 0 22px 4px rgb(255 207 107 / 0.55);
-}
-.bag--bulk {
-  box-shadow:
-    0 10px 28px rgb(0 0 0 / 0.55),
-    inset 0 0 0 2px #9a6b38,
-    inset 0 0 0 6px #e2b983,
-    inset 0 0 0 7px #d89a2b;
-}
-/* Two alternating names, so every turned-away bread replays the shake. */
-.bag.is-shaking-0 {
-  animation: bag-shake-a 0.38s ease-in-out;
-}
-.bag.is-shaking-1 {
-  animation: bag-shake-b 0.38s ease-in-out;
-}
-/* The top flap: folds down over the bread when the bag is full and right. */
-.bag__flap {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 30px;
-  border-radius: 6px 6px 0 0;
-  background: linear-gradient(#b98550, #a7743f);
-  box-shadow: inset 0 -2px 0 #8a5f30;
-  transform-origin: 50% 0;
-  transition: transform 0.45s cubic-bezier(0.5, 0, 0.3, 1);
-}
-.bag.is-sealing .bag__flap {
-  height: 100%;
-  transform: scaleY(1);
-  border-radius: 6px 6px 18px 18px;
-  animation: bag-fold 0.5s cubic-bezier(0.5, 0, 0.3, 1) forwards;
-}
-.bag.is-sealing {
-  animation: bag-away 0.52s ease-in forwards;
-}
-.bag__want {
+.bag__paper {
   position: relative;
-  z-index: 1;
-  margin: 0;
-  font-size: 17px;
-  font-weight: 900;
-}
-.bag__places {
-  position: relative;
-  z-index: 1;
   flex: 1;
   min-height: 0;
+  max-width: 100%;
+  aspect-ratio: 5 / 6;
+  transform-origin: 50% 100%;
+  transition: filter 0.15s;
+  filter: drop-shadow(0 0 0 transparent);
+}
+.bag.is-over .bag__paper {
+  filter: drop-shadow(0 0 14px rgb(255 207 107 / 0.9));
+}
+.bag__back,
+.bag__front {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  margin: 0;
-  padding: 10px;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
-  gap: 10px;
-  overflow-y: auto;
-  border-radius: 10px;
-  background: rgb(60 30 5 / 0.22);
-  box-shadow: inset 0 2px 6px rgb(60 30 5 / 0.35);
-}
-.bag__places li {
-  display: grid;
-  flex: 0 0 min(46%, 130px);
-  height: clamp(44px, 14vh, 70px);
-}
-.bag__place,
-.bag__bread {
-  display: grid;
-  place-items: center;
   height: 100%;
-  min-height: 40px;
-  border-radius: 10px;
+  overflow: visible;
+  pointer-events: none;
 }
-.bag__place {
-  border: 2px dashed rgb(255 243 214 / 0.8);
-  opacity: 0.8;
+.bag__stack {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.bag__place .bun {
-  width: 78%;
-  max-height: 100%;
-  opacity: 0.28;
-  filter: grayscale(0.4);
+.bag__stack li {
+  position: absolute;
+  aspect-ratio: 172 / 104;
 }
 .bag__bread {
+  display: block;
+  width: 100%;
+  height: 100%;
   padding: 0;
-  animation: bag-drop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.4) backwards;
+}
+.bag__stack li {
+  animation: bag-drop 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
 }
 .bag__bread .bun {
-  width: 90%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
 }
 .bag__bread:active {
   transform: scale(0.94);
 }
-.bag__count {
-  position: relative;
-  z-index: 1;
+/* The note stuck on the bag: what was ordered, and how far along it is. */
+.bag__label {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  z-index: 4;
+  width: 68%;
+  translate: -50% 0;
+  rotate: -2deg;
+  padding: 7px 8px 6px;
+  border-radius: 3px;
+  text-align: center;
+  color: #3a2410;
+  background: #fbf6ea;
+  box-shadow:
+    0 2px 5px rgb(60 30 5 / 0.35),
+    inset 0 0 0 1px rgb(150 110 60 / 0.25);
+}
+.bag__label::before {
+  content: '';
+  position: absolute;
+  inset: -5px auto auto 50%;
+  width: 34px;
+  height: 11px;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: rgb(255 238 190 / 0.75);
+  box-shadow: 0 1px 2px rgb(60 30 5 / 0.25);
+}
+.bag__want {
   margin: 0;
-  font-size: 15px;
+  font-size: 18px;
+  font-weight: 900;
+}
+.bag__tag {
+  display: inline-block;
+  margin: 3px 0 0;
+  padding: 1px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 900;
+  color: #5a2f08;
+  background: #f7cf8a;
+}
+.bag__tag--bulk {
+  margin: 0 0 0 6px;
+  color: #ffffff;
+  background: #b3261e;
+}
+.bag__count {
+  margin: 4px 0 0;
+  font-size: 13px;
   font-weight: 800;
 }
+/* The top folds over the opening when the bag is full and right. */
+.bag__fold {
+  position: absolute;
+  left: 1%;
+  right: 1%;
+  top: 21%;
+  z-index: 5;
+  height: 22%;
+  border-radius: 3px 3px 6px 6px;
+  background:
+    linear-gradient(rgb(255 243 214 / 0.35), transparent 30%, rgb(90 55 20 / 0.28)),
+    linear-gradient(90deg, #c4935a, #e1b980 45%, #d6ac72 80%, #bd8c53);
+  box-shadow:
+    0 3px 6px rgb(60 30 5 / 0.45),
+    inset 0 -2px 0 rgb(90 55 20 / 0.4);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+.bag.is-sealing .bag__fold {
+  animation: bag-fold 0.3s cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+.bag.is-sealing .bag__paper {
+  animation: bag-away 0.34s ease-in 0.2s forwards;
+}
 .bag__actions {
-  position: relative;
-  z-index: 1;
   display: flex;
   gap: 8px;
 }
 .bag__btn {
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 20px;
   border-radius: 99px;
   font: inherit;
   font-size: 15px;
   font-weight: 900;
   color: #fff3d6;
   background: #5a3a1c;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.45);
 }
 .bag__btn:active {
   transform: scale(0.95);
@@ -2019,16 +2025,23 @@ button.cell:focus-visible {
 }
 .bag__close {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  z-index: 3;
+  top: -6px;
+  right: -6px;
+  z-index: 6;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  margin: -8px -8px 0 0;
   border-radius: 50%;
   color: #fff3d6;
+  background: rgb(0 0 0 / 0.35);
+}
+/* Two alternating names, so every turned-away bread replays the shake. */
+.bag.is-shaking-0 .bag__paper {
+  animation: bag-shake-a 0.38s ease-in-out;
+}
+.bag.is-shaking-1 .bag__paper {
+  animation: bag-shake-b 0.38s ease-in-out;
 }
 @keyframes bag-in {
   from {
@@ -2039,44 +2052,40 @@ button.cell:focus-visible {
 @keyframes bag-drop {
   from {
     opacity: 0;
-    transform: translateY(-18px) scale(0.7);
+    translate: 0 -46px;
   }
 }
 @keyframes bag-shake-a {
   20%,
   60% {
-    transform: translateX(-7px) rotate(-1.5deg);
+    transform: translateX(-7px) rotate(-2deg);
   }
   40%,
   80% {
-    transform: translateX(7px) rotate(1.5deg);
+    transform: translateX(7px) rotate(2deg);
   }
 }
 @keyframes bag-shake-b {
   20%,
   60% {
-    transform: translateX(-7px) rotate(-1.5deg);
+    transform: translateX(-7px) rotate(-2deg);
   }
   40%,
   80% {
-    transform: translateX(7px) rotate(1.5deg);
+    transform: translateX(7px) rotate(2deg);
   }
 }
 @keyframes bag-fold {
   from {
-    transform: scaleY(0.12);
+    transform: scaleY(0);
   }
   to {
     transform: scaleY(1);
   }
 }
 @keyframes bag-away {
-  60% {
-    transform: translateY(0) scale(0.96);
-    opacity: 1;
-  }
   to {
-    transform: translateY(-30px) scale(0.9);
+    transform: translateY(-36px) scale(0.92) rotate(3deg);
     opacity: 0;
   }
 }
