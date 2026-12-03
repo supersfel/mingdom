@@ -9,11 +9,16 @@ import {
   mapEmbedUrl,
   mapUrl,
   optionsFor,
+  PLACES,
+  placeStatus,
+  reviewUrl,
   sortTrips,
   toLocalDate,
   tripRange,
   tripStatus,
   type Day,
+  type Place,
+  type PlaceArea,
   type PlanItem,
   type Status,
   type SwapOption,
@@ -108,6 +113,7 @@ export function TripsView({
 function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack: () => void }) {
   const status = tripStatus(today, trip.days);
   const [dayIndex, setDayIndex] = useState(status.kind === 'during' ? status.dayIndex : 0);
+  const [view, setView] = useState<'plan' | 'places'>('plan');
   const day = trip.days[dayIndex] ?? trip.days[0];
   if (!day) return null;
 
@@ -127,6 +133,21 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
         <h1>{trip.title}</h1>
         <p className="trip__status">{statusText(status)}</p>
       </header>
+
+      <div className="trip-views" role="tablist" aria-label="보기">
+        {(['plan', 'places'] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            role="tab"
+            aria-selected={view === v}
+            className={`trip-view ${view === v ? 'is-active' : ''}`}
+            onClick={() => setView(v)}
+          >
+            {v === 'plan' ? '일정' : '후보'}
+          </button>
+        ))}
+      </div>
 
       <div className="trip-days" role="tablist" aria-label="여행 날짜">
         {trip.days.map((d, i) => {
@@ -151,11 +172,17 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
         })}
       </div>
 
-      {/* Keyed by date: a new day starts on its own first time slot with options. */}
-      <DayView key={day.date} day={day} index={dayIndex} />
+      {view === 'plan' ? (
+        /* Keyed by date: a new day starts on its own first time slot with options. */
+        <DayView key={day.date} day={day} index={dayIndex} />
+      ) : (
+        <Candidates date={day.date} />
+      )}
 
       <p className="trip__foot">
-        시간을 누르면 그 시간에 갈아탈 옵션과 지도가 나와요. "확정"은 예약한 것, 나머지는 후보예요.
+        {view === 'plan'
+          ? '시간을 누르면 그 시간에 갈아탈 옵션과 지도가 나와요. "확정"은 예약한 것, 나머지는 후보예요.'
+          : '시간·휴관일은 출처 페이지 기준이에요. 연말연시·겨울엔 바뀔 수 있어 가기 전 한 번 더 확인하세요.'}
       </p>
     </div>
   );
@@ -391,5 +418,89 @@ function Options({
         </>
       )}
     </>
+  );
+}
+
+const AREAS: { id: PlaceArea | null; label: string }[] = [
+  { id: null, label: '전체' },
+  { id: 'nagoya', label: '나고야' },
+  { id: 'shirakawa', label: '시라카와고' },
+  { id: 'gero', label: '게로' },
+];
+
+/** Course candidates with hours and whether each is open on the chosen day. */
+function Candidates({ date }: { date: string }) {
+  const [area, setArea] = useState<PlaceArea | null>(null);
+  const places = PLACES.filter((p) => !area || p.area === area);
+  return (
+    <section className="places" aria-label="후보 장소">
+      <div className="trip-chips" role="group" aria-label="지역">
+        {AREAS.map((a) => (
+          <button
+            key={a.label}
+            type="button"
+            aria-pressed={area === a.id}
+            className={`trip-chip ${area === a.id ? 'is-active' : ''}`}
+            onClick={() => setArea(a.id)}
+          >
+            {a.label}
+          </button>
+        ))}
+      </div>
+      <p className="places__count">
+        {places.length}곳 · {formatDay(date)} 기준
+      </p>
+      <ul className="places__list">
+        {places.map((p) => (
+          <li key={p.id}>
+            <PlaceCard place={p} date={date} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function PlaceCard({ place, date }: { place: Place; date: string }) {
+  const status = placeStatus(place, date);
+  return (
+    <article className={`place place--${status.kind}`} aria-label={place.name}>
+      <header className="place__head">
+        <h3>{place.name}</h3>
+        {status.kind === 'closed' && (
+          <span className="place__badge place__badge--closed">이날 휴관</span>
+        )}
+        {status.kind === 'check' && (
+          <span className="place__badge place__badge--check">확인 필요</span>
+        )}
+      </header>
+      <p className="place__blurb">{place.blurb}</p>
+      {status.kind !== 'open' && <p className="place__why">{status.why}</p>}
+      <dl className="place__facts">
+        <dt>시간</dt>
+        <dd>{place.hours ?? '아직 확인 못 함'}</dd>
+        {place.price && (
+          <>
+            <dt>요금</dt>
+            <dd>{place.price}</dd>
+          </>
+        )}
+      </dl>
+      {place.note && <p className="place__note">{place.note}</p>}
+      <div className="place__links">
+        <a href={mapUrl(place.map)} target="_blank" rel="noreferrer">
+          📍 구글맵
+        </a>
+        <a href={reviewUrl(place)} target="_blank" rel="noreferrer">
+          후기 보기
+        </a>
+        {place.sources.map((s) => (
+          <a key={s.url} href={s.url} target="_blank" rel="noreferrer">
+            {s.label}
+          </a>
+        ))}
+      </div>
+      <p className="place__checked">{place.checked} 확인</p>
+    </article>
   );
 }

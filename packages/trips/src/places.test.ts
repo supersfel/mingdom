@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+import { PLACES } from './places-data.ts';
+import { placeStatus, reviewUrl, type Place } from './places.ts';
+
+const base: Place = {
+  id: 'x',
+  name: '테스트',
+  ja: 'テスト',
+  area: 'nagoya',
+  category: 'sight',
+  blurb: '',
+  map: 'テスト',
+  checked: '2026-12-03',
+  sources: [{ label: '공식', url: 'https://example.com' }],
+};
+
+describe('placeStatus', () => {
+  it('is closed on a weekly closed day (0=Sun)', () => {
+    const p = { ...base, closedWeekdays: [1] };
+    expect(placeStatus(p, '2027-01-11')).toMatchObject({ kind: 'closed' }); // Mon
+    expect(placeStatus(p, '2027-01-12')).toMatchObject({ kind: 'open' }); // Tue
+  });
+  it('is closed on a listed date and says why', () => {
+    const p = { ...base, closedDates: { '2027-01-15': '매월 셋째 금요일 휴관' } };
+    expect(placeStatus(p, '2027-01-15')).toEqual({ kind: 'closed', why: '매월 셋째 금요일 휴관' });
+  });
+  it('asks to check on a date it could not confirm', () => {
+    const p = { ...base, checkDates: { '2027-01-12': '공휴일 다음날 휴관 가능' } };
+    expect(placeStatus(p, '2027-01-12')).toEqual({ kind: 'check', why: '공휴일 다음날 휴관 가능' });
+  });
+});
+
+describe('reviewUrl', () => {
+  it('searches Naver blogs for the place name with 후기', () => {
+    const url = new URL(reviewUrl(base));
+    expect(url.hostname).toBe('search.naver.com');
+    expect(url.searchParams.get('query')).toBe('테스트 후기');
+  });
+});
+
+describe('PLACES data', () => {
+  it('has unique ids and at least 25 candidates', () => {
+    expect(new Set(PLACES.map((p) => p.id)).size).toBe(PLACES.length);
+    expect(PLACES.length).toBeGreaterThanOrEqual(25);
+  });
+  it('gives every place a source link and a checked date', () => {
+    for (const p of PLACES) {
+      expect(p.sources.length, p.id).toBeGreaterThan(0);
+      for (const s of p.sources) expect(s.url, p.id).toMatch(/^https:\/\//);
+      expect(p.checked, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+  it('only pins places whose coordinates come with a source', () => {
+    for (const p of PLACES.filter((x) => x.coord)) {
+      expect(p.coord!.source, p.id).toMatch(/^https:\/\//);
+      expect(p.coord!.lat, p.id).toBeGreaterThan(34);
+      expect(p.coord!.lat, p.id).toBeLessThan(37);
+      expect(p.coord!.lng, p.id).toBeGreaterThan(135);
+      expect(p.coord!.lng, p.id).toBeLessThan(138);
+    }
+  });
+  it('includes the late-night climbing gym and flags the known trip-date closures', () => {
+    const knot = PLACES.find((p) => p.id === 'knot')!;
+    expect(knot.hours).toContain('24:00');
+    expect(placeStatus(knot, '2027-01-12').kind).toBe('open');
+    expect(
+      placeStatus(
+        PLACES.find((p) => p.id === 'science-museum')!,
+        '2027-01-15',
+      ).kind,
+    ).toBe('closed');
+    expect(
+      placeStatus(
+        PLACES.find((p) => p.id === 'railway-park')!,
+        '2027-01-12',
+      ).kind,
+    ).toBe('closed');
+    expect(
+      placeStatus(
+        PLACES.find((p) => p.id === 'horaiken')!,
+        '2027-01-13',
+      ).kind,
+    ).toBe('closed');
+    expect(
+      placeStatus(
+        PLACES.find((p) => p.id === 'gero-museum')!,
+        '2027-01-14',
+      ).kind,
+    ).toBe('closed');
+  });
+});

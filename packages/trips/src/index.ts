@@ -1,6 +1,8 @@
 import { NAGOYA_2027 } from './nagoya-2027.ts';
 import type { Trip } from './plan.ts';
 
+export * from './places.ts';
+export { PLACES } from './places-data.ts';
 export * from './plan.ts';
 
 /** Every trip, shown in the hq "여행" tab. Add a new trip file and list it here. */
