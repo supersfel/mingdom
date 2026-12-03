@@ -6,7 +6,7 @@ describe('custard from the start', () => {
   it('is open in a new game, so you can fill with it and customers order it', () => {
     const g = newGame();
     expect(g.unlocked).toEqual(['redBean', 'custard']);
-    expect(addFilling(pour(g, 0), 0, 'custard').mold.slots[0]).toEqual({
+    expect(addFilling(pour(g, 0), 0, 'custard').mold.slots[0]).toMatchObject({
       stage: 'filled',
       filling: 'custard',
     });

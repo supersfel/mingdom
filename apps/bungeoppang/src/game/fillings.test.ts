@@ -22,7 +22,7 @@ describe('fillings you open with money', () => {
     const bought = buy(g, 'sweetPotato');
     expect(bought.money).toBe(150);
     expect(bought.unlocked).toContain('sweetPotato');
-    expect(addFilling(bought, 0, 'sweetPotato').mold.slots[0]).toEqual({
+    expect(addFilling(bought, 0, 'sweetPotato').mold.slots[0]).toMatchObject({
       stage: 'filled',
       filling: 'sweetPotato',
     });

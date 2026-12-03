@@ -12,9 +12,9 @@ beforeEach(() => {
 afterEach(cleanup);
 
 const bowlNames = () =>
-  within(screen.getByRole('radiogroup', { name: '소 고르기' }))
-    .getAllByRole('radio')
-    .map((b) => b.getAttribute('aria-label'));
+  within(screen.getByRole('group', { name: '소 그릇' }))
+    .getAllByRole('button')
+    .map((b) => b.getAttribute('aria-label')?.replace(/ \(\d+원\).*/, ''));
 
 describe('filling bowls', () => {
   it('shows the open fillings plus the next one to buy', () => {

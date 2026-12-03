@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Ash } from './art/Ash.tsx';
 import { Bun } from './art/Bun.tsx';
 import { BakeTimer } from './BakeTimer.tsx';
@@ -9,19 +9,20 @@ import { FullscreenButton } from './FullscreenButton.tsx';
 import { MoneyBadge } from './Money.tsx';
 import { BATTER_COST, FILLING_COST, payFor } from './game/economy.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
+import { slotLevel, topLevel } from './game/pour.ts';
 import {
-  addFilling,
   ashIn,
   discard,
   freshIn,
   bakeUnitMs,
   perfectBonusMs,
   pickFor,
-  pour,
+  pourInto,
   serve,
   takeOut,
-  top,
 } from './game/state.ts';
+import { PourGauge, Spoon, Kettle } from './Tools.tsx';
+import { usePourDrag } from './usePourDrag.ts';
 import type { BakeSummary, Bread, Filling, GameState, Order, Slot } from './game/types.ts';
 
 const FILLING_COLOR: Record<Filling, string> = {
@@ -37,17 +38,6 @@ const FILLING_COLOR: Record<Filling, string> = {
 export function visibleBowls(unlocked: readonly Filling[]): Filling[] {
   const next = FILLINGS.find((f) => !unlocked.includes(f));
   return FILLINGS.filter((f) => unlocked.includes(f) || f === next);
-}
-
-/** One step forward for a cavity: take out a baked bread (or sweep ash), or batter → filling → top. */
-export function stepSlot(g: GameState, i: number, filling: Filling): GameState {
-  const slot = g.mold.slots[i];
-  if (!slot) return g;
-  if (freshIn(g, i) || ashIn(g, i)) return takeOut(g, i);
-  if (slot.stage === 'empty') return pour(g, i);
-  if (slot.stage === 'batter') return addFilling(g, i, filling);
-  if (slot.stage === 'filled') return top(g, i);
-  return g;
 }
 
 /** A clock that only ticks while something on screen depends on it. */
@@ -73,12 +63,15 @@ function bakeMessage(b: BakeSummary): string {
   return [head, ...extras].join(' · ');
 }
 
-const breadName = (b: Bread) => `${DONENESS_NAME[b.doneness]} ${FILLING_NAME[b.filling]} 붕어빵`;
+const breadName = (b: Bread) =>
+  `${b.wings ? '날개 달린 ' : b.thin ? '얇은 ' : ''}${DONENESS_NAME[b.doneness]} ${FILLING_NAME[b.filling]} 붕어빵`;
 
+/** The batter in a cavity: it rises with the bottom layer, and the top layer can spill into wings. */
 function slotLook(slot: Slot) {
   if (slot.stage === 'empty') return null;
-  if (slot.stage === 'batter') return <Bun look="batter" />;
-  return <Bun look={slot.stage} filling={slot.filling} />;
+  if (slot.stage === 'batter') return <Bun look="batter" fill={slotLevel(slot)} />;
+  const fill = Math.max(slotLevel(slot), topLevel(slot));
+  return <Bun look={slot.stage} filling={slot.filling} fill={fill} />;
 }
 
 /** The plate's cavities in a grid that is mirrored on the lid, so they meet when folded. */
@@ -146,7 +139,6 @@ export function Shop({
   onLid: (closed: boolean) => void;
   onMenu: (sheet: 'store' | 'records') => void;
 }) {
-  const [filling, setFilling] = useState<Filling>('redBean');
   const closed = game.mold.closedAt !== null;
   // Baking hints need a quick clock; patience bars only need one tick a second.
   const now = useNow(closed ? 500 : game.customers.length > 0 ? 1000 : null);
@@ -163,6 +155,9 @@ export function Shop({
   const fresh = slots.map((_, i) => freshIn(game, i));
   const freshIds = new Set(fresh.flatMap((b) => (b ? [b.id] : [])));
   const rack = game.tray.filter((b) => !freshIds.has(b.id));
+
+  const warn = useCallback((text: string) => setNotice({ text, kind: 'warn' }), []);
+  const { drag, pour, start } = usePourDrag({ game, update, warn });
 
   const toggle = (id: number) =>
     setSelected((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
@@ -210,16 +205,16 @@ export function Shop({
   } else if (game.lastBake && anyFresh) {
     const take = fresh.some(Boolean) ? '눌러서 꺼내요' : '눌러서 재를 치워요';
     message = `${bakeMessage(game.lastBake)} · ${take}`;
-  } else if (!hasAny && short(BATTER_COST + FILLING_COST[filling])) {
+  } else if (!hasAny && short(BATTER_COST + FILLING_COST.redBean)) {
     message = '재료 살 돈이 모자라요 · 진열대 붕어빵을 팔아요';
   } else if (game.lastBake && !hasAny) {
     message = bakeMessage(game.lastBake);
   } else if (!hasAny) {
-    message = '칸을 눌러 반죽을 부어요';
+    message = '주전자를 칸으로 끌어와 꾹 눌러 부어요';
   } else if (allTopped) {
     message = canDetect ? '다 덮었어요! 폰을 접어서 구워요' : '다 덮었어요! 뚜껑을 닫아 구워요';
   } else {
-    message = '한 번 더 누르면 소를, 또 누르면 반죽을 덮어요';
+    message = '소 그릇에서 소를 끌어 넣고, 주전자로 덮어요';
   }
 
   const perfectNow = game.lastBake !== null && game.lastBake.perfect > 0 && anyFresh;
@@ -234,7 +229,10 @@ export function Shop({
         onWish={() => onMenu('store')}
       />
       <Cavities count={slots.length}>
-        {slots.map((slot, i) => {
+        {slots.map((stored, i) => {
+          // While the kettle pours here, show the batter rising before it is committed.
+          const pouring = pour?.slot === i ? pour : null;
+          const slot = pouring ? (pourInto(game, i, pouring.ms).mold.slots[i] ?? stored) : stored;
           const baked = fresh[i];
           const cinders = ash[i];
           const what = cinders
@@ -246,21 +244,15 @@ export function Shop({
             <button
               key={i}
               type="button"
-              className={`cell ${baked || cinders ? 'cell--fresh' : ''}`}
+              className={`cell ${baked || cinders ? 'cell--fresh' : ''} ${drag?.over === i ? 'is-target' : ''}`}
+              data-slot={i}
               disabled={closed}
               aria-label={`${i + 1}번 칸: ${what}`}
               onClick={() => {
-                const cost =
-                  slot.stage === 'empty'
-                    ? BATTER_COST
-                    : slot.stage === 'batter'
-                      ? FILLING_COST[filling]
-                      : 0;
-                if (!baked && !cinders && short(cost)) {
-                  setNotice({ text: `재료비 ${cost}원이 모자라요`, kind: 'warn' });
-                  return;
-                }
-                update((g) => stepSlot(g, i, filling));
+                if (baked || cinders) update((g) => takeOut(g, i));
+                else if (slot.stage === 'empty' || slot.stage === 'filled')
+                  warn('주전자를 끌어와서 부어요');
+                else if (slot.stage === 'batter') warn('소 그릇에서 소를 끌어 넣어요');
               }}
             >
               <Cavity />
@@ -270,10 +262,22 @@ export function Shop({
                 </span>
               ) : baked ? (
                 <span className="cell__bun cell__bun--baked">
-                  <Bun look={baked.doneness} filling={baked.filling} />
+                  <Bun
+                    look={baked.doneness}
+                    filling={baked.filling}
+                    wings={!!baked.wings}
+                    thin={!!baked.thin}
+                  />
                 </span>
               ) : (
-                slotLook(slot) && <span className="cell__bun">{slotLook(slot)}</span>
+                slotLook(slot) && (
+                  <span className={`cell__bun ${pouring ? 'is-pouring' : ''}`}>
+                    {slotLook(slot)}
+                  </span>
+                )
+              )}
+              {pouring && (
+                <PourGauge level={slot.stage === 'topped' ? topLevel(slot) : slotLevel(slot)} />
               )}
             </button>
           );
@@ -282,20 +286,34 @@ export function Shop({
       <p className={`status ${closed ? 'is-baking' : ''}`} role="status">
         {message}
       </p>
-      <div className="bench">
-        <div className="bowls" role="radiogroup" aria-label="소 고르기">
+      <div className="bench" aria-label="도구">
+        <button
+          type="button"
+          className={`kettle-home ${drag?.tool === 'kettle' ? 'is-away' : ''}`}
+          aria-label={`반죽 주전자 (한 칸 ${BATTER_COST}원) · 칸으로 끌어 부어요`}
+          disabled={closed}
+          onPointerDown={(e) => start('kettle', e)}
+        >
+          <Kettle />
+          <span className="bench__name" aria-hidden>
+            반죽
+          </span>
+        </button>
+        <div className="bowls" role="group" aria-label="소 그릇">
           {visibleBowls(game.unlocked).map((f) => {
             const locked = !game.unlocked.includes(f);
             return (
               <button
                 key={f}
                 type="button"
-                role="radio"
-                aria-checked={filling === f}
-                aria-label={locked ? `${FILLING_NAME[f]} (상점에서 열어요)` : FILLING_NAME[f]}
+                aria-label={
+                  locked
+                    ? `${FILLING_NAME[f]} (상점에서 열어요)`
+                    : `${FILLING_NAME[f]} (${FILLING_COST[f]}원) · 칸으로 끌어 넣어요`
+                }
                 disabled={locked || closed}
-                className={`bowl ${filling === f ? 'is-active' : ''}`}
-                onClick={() => setFilling(f)}
+                className={`bowl ${drag?.tool === f ? 'is-active' : ''}`}
+                onPointerDown={(e) => start(f, e)}
               >
                 <span className="bowl__dish" aria-hidden>
                   <span style={{ background: FILLING_COLOR[f] }} />
@@ -307,16 +325,6 @@ export function Shop({
             );
           })}
         </div>
-        <button
-          type="button"
-          className="fill-all"
-          disabled={closed || (hasAny && allTopped && !anyFresh)}
-          onClick={() =>
-            update((g) => g.mold.slots.reduce((acc, _, i) => stepSlot(acc, i, filling), g))
-          }
-        >
-          한 번에 채우기
-        </button>
       </div>
     </section>
   );
@@ -353,7 +361,13 @@ export function Shop({
               aria-pressed={selected.includes(b.id)}
               onClick={() => toggle(b.id)}
             >
-              <Bun look={b.doneness} filling={b.filling} label={breadName(b)} />
+              <Bun
+                look={b.doneness}
+                filling={b.filling}
+                wings={!!b.wings}
+                thin={!!b.thin}
+                label={breadName(b)}
+              />
             </button>
           ))}
         </div>
@@ -447,6 +461,19 @@ export function Shop({
         </div>
       )}
       {lid}
+      {drag && (
+        <div
+          className={`ghost ghost--${drag.tool === 'kettle' ? 'kettle' : 'spoon'} ${pour ? 'is-pouring' : ''}`}
+          style={{ left: drag.x, top: drag.y }}
+          aria-hidden
+        >
+          {drag.tool === 'kettle' ? (
+            <Kettle pouring={pour !== null} />
+          ) : (
+            <Spoon color={FILLING_COLOR[drag.tool]} />
+          )}
+        </div>
+      )}
       {perfectNow && <div className="sparkle" aria-hidden />}
       {notice && (
         <p

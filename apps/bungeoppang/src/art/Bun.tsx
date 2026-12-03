@@ -1,4 +1,5 @@
 import type { Doneness, Filling } from '../game/types.ts';
+import { SPILL_FROM } from '../game/pour.ts';
 import { BODY, FINS, GILL, RAYS, SCALES, TAIL, VIEWBOX, WING } from './shapes.ts';
 
 export type BunLook = 'batter' | 'filled' | 'topped' | Doneness;
@@ -65,6 +66,9 @@ const FILLING_ART: Record<Filling, { base: string; bits: string; shine: string }
   cheese: { base: '#f8dc72', bits: '#fff6c9', shine: '#fff' },
 };
 
+/** Scales around the middle of the fish. */
+const around = (k: number) => `translate(80 50) scale(${k}) translate(-80 -50)`;
+
 const baked = (look: BunLook) =>
   look === 'raw' || look === 'perfect' || look === 'overdone' || look === 'burnt';
 
@@ -76,12 +80,24 @@ export function Bun({
   look,
   filling = 'redBean',
   label,
+  fill = 1,
+  wings = false,
+  thin = false,
 }: {
   look: BunLook;
   filling?: Filling;
   label?: string | undefined;
+  /** Batter level while pouring (1 = to the brim, past SPILL_FROM it spills into wings). */
+  fill?: number;
+  /** Baked with crispy wings (batter ran over the edge). */
+  wings?: boolean;
+  /** Baked from too little batter: smaller and flatter. */
+  thin?: boolean;
 }) {
   const c = LOOK[look];
+  // Raw batter grows with its level; a spill shows as a wing around the fish.
+  const grow = baked(look) ? (thin ? 0.86 : 1) : 0.45 + 0.55 * Math.min(1, fill);
+  const wing = baked(look) ? (wings ? 1 : 0) : Math.min(1, Math.max(0, (fill - SPILL_FROM) / 0.3));
   const f = FILLING_ART[filling];
   const crusty = look === 'perfect' || look === 'overdone' || look === 'burnt';
   return (
@@ -93,52 +109,60 @@ export function Bun({
       aria-hidden={label ? undefined : true}
       focusable="false"
     >
-      <path className="bun__wing" d={WING} fill={c.wing} opacity={baked(look) ? 0.92 : 0.85} />
-      {crusty && <path d={WING} fill="#000" filter="url(#bp-crust)" />}
-      <g fill={c.fill} stroke={c.edge} strokeWidth="1.6" filter="url(#bp-drop)">
-        <path d={FINS} />
-        <path d={TAIL} />
-        <path d={BODY} />
-      </g>
-      {crusty && (
-        <g filter="url(#bp-crust)">
-          <path d={BODY} fill="#000" />
-          <path d={TAIL} fill="#000" />
+      {wing > 0 && (
+        <g className="bun__wing" opacity={wing} transform={around(0.8 + 0.2 * wing)}>
+          <path d={WING} fill={c.wing} opacity={baked(look) ? 0.95 : 0.88} />
+          {crusty && <path d={WING} fill="#000" filter="url(#bp-crust)" />}
         </g>
       )}
-      <g fill="none" strokeLinecap="round" strokeWidth="2.6">
-        <g stroke={c.lo}>
-          <path d={SCALES} />
-          <path d={GILL} />
-          <path d={RAYS} />
+      <g transform={grow === 1 ? undefined : around(grow)}>
+        <g fill={c.fill} stroke={c.edge} strokeWidth="1.6" filter="url(#bp-drop)">
+          <path d={FINS} />
+          <path d={TAIL} />
+          <path d={BODY} />
         </g>
-        <g stroke={c.hi} opacity=".85" transform="translate(0 -1.4)">
-          <path d={SCALES} />
-          <path d={GILL} />
-          <path d={RAYS} />
-        </g>
-      </g>
-      {look === 'filled' && (
-        <g transform="translate(80 50)">
-          <ellipse rx="30" ry="17" fill={f.base} />
-          <g fill={f.bits}>
-            <circle cx="-12" cy="-4" r="5" />
-            <circle cx="2" cy="4" r="5.5" />
-            <circle cx="14" cy="-3" r="4.5" />
-            <circle cx="-2" cy="-9" r="3.5" />
+        {crusty && (
+          <g filter="url(#bp-crust)">
+            <path d={BODY} fill="#000" />
+            <path d={TAIL} fill="#000" />
           </g>
-          <g fill={f.shine} opacity=".45">
-            <circle cx="-14" cy="-6" r="1.4" />
-            <circle cx="0" cy="2" r="1.5" />
-            <circle cx="12" cy="-5" r="1.2" />
+        )}
+        <g fill="none" strokeLinecap="round" strokeWidth="2.6">
+          <g stroke={c.lo}>
+            <path d={SCALES} />
+            <path d={GILL} />
+            <path d={RAYS} />
+          </g>
+          <g stroke={c.hi} opacity=".85" transform="translate(0 -1.4)">
+            <path d={SCALES} />
+            <path d={GILL} />
+            <path d={RAYS} />
           </g>
         </g>
-      )}
-      {look === 'topped' && <ellipse cx="80" cy="50" rx="28" ry="15" fill={f.base} opacity=".18" />}
-      {look === 'perfect' && (
-        <ellipse cx="62" cy="26" rx="34" ry="8" fill="#fff2c8" opacity=".35" />
-      )}
-      <Face look={look} />
+        {look === 'filled' && (
+          <g transform="translate(80 50)">
+            <ellipse rx="30" ry="17" fill={f.base} />
+            <g fill={f.bits}>
+              <circle cx="-12" cy="-4" r="5" />
+              <circle cx="2" cy="4" r="5.5" />
+              <circle cx="14" cy="-3" r="4.5" />
+              <circle cx="-2" cy="-9" r="3.5" />
+            </g>
+            <g fill={f.shine} opacity=".45">
+              <circle cx="-14" cy="-6" r="1.4" />
+              <circle cx="0" cy="2" r="1.5" />
+              <circle cx="12" cy="-5" r="1.2" />
+            </g>
+          </g>
+        )}
+        {look === 'topped' && (
+          <ellipse cx="80" cy="50" rx="28" ry="15" fill={f.base} opacity=".18" />
+        )}
+        {look === 'perfect' && (
+          <ellipse cx="62" cy="26" rx="34" ry="8" fill="#fff2c8" opacity=".35" />
+        )}
+        <Face look={look} />
+      </g>
     </svg>
   );
 }
