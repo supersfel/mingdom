@@ -31,3 +31,19 @@ describe('checkThemePairs', () => {
     ]);
   });
 });
+
+describe('readThemeTokens with a user-picked theme', () => {
+  it("reads the dark theme from :root[data-theme='dark']", () => {
+    const picked = `
+:root {
+  --bg: #ffffff;
+  --sub: #999999;
+}
+:root[data-theme='dark'] {
+  --bg: #101010;
+}`;
+    const { light, dark } = readThemeTokens(picked);
+    expect(light['--bg']).toBe('#ffffff');
+    expect(dark).toMatchObject({ '--bg': '#101010', '--sub': '#999999' });
+  });
+});
