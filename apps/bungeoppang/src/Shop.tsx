@@ -18,7 +18,7 @@ import {
   BULK_TIP,
 } from './game/economy.ts';
 import { useTrashDrag } from './useTrashDrag.ts';
-import { rackSummary } from './game/rack.ts';
+import { rackSummary, stackRack } from './game/rack.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
 import { pourCue, slotLevel, topLevel } from './game/pour.ts';
 import type { Cue } from './game/cues.ts';
@@ -182,6 +182,8 @@ export function Shop({
   const fresh = slots.map((_, i) => freshIn(game, i));
   const freshIds = new Set(fresh.flatMap((b) => (b ? [b.id] : [])));
   const rack = game.tray.filter((b) => !freshIds.has(b.id));
+  const rackRef = useRef(rack);
+  rackRef.current = rack;
 
   const gameRef = useRef(game);
   gameRef.current = game;
@@ -230,12 +232,19 @@ export function Shop({
     lastLevel.current = { slot: pour.slot, level: pourLevel };
   }, [pour, pourLevel, onCue]);
 
+  // Dragging a pile into the trash throws away the whole pile.
   const trash = useTrashDrag((id) => {
-    update((g) => discard(g, [id]));
-    setSelected((ids) => ids.filter((x) => x !== id));
+    const pile = stackRack(rackRef.current).find((s) => s.breads.some((b) => b.id === id));
+    const ids = pile ? pile.breads.map((b) => b.id) : [id];
+    update((g) => discard(g, ids));
+    setSelected((sel) => sel.filter((x) => !ids.includes(x)));
   });
-  const toggle = (id: number) =>
-    setSelected((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
+  // A tap picks one more of the pile; past the last one it puts them all back.
+  const togglePile = (ids: number[]) =>
+    setSelected((sel) => {
+      const next = ids.find((id) => !sel.includes(id));
+      return next === undefined ? sel.filter((x) => !ids.includes(x)) : [...sel, next];
+    });
 
   const onServe = (order: Order) => {
     const chosen = selected.filter((id) => game.tray.some((b) => b.id === id));
@@ -506,17 +515,13 @@ export function Shop({
         <p className="rack__empty">아직 구운 붕어빵이 없어요</p>
       ) : (
         <div className="rack__list">
-          {rack.map((b) => (
-            <button
-              key={b.id}
-              type="button"
-              className={`rack__item ${isFlawed(b) ? 'rack__item--flaw' : ''} ${trash.drag?.id === b.id ? 'is-dragging' : ''}`}
-              aria-pressed={selected.includes(b.id)}
-              onPointerDown={(e) => trash.start(b.id, e)}
-              onClick={() => {
-                if (!trash.wasDrag()) toggle(b.id);
-              }}
-            >
+          {stackRack(rack).map(({ key, breads }) => {
+            const b = breads[0]!;
+            const ids = breads.map((x) => x.id);
+            const n = breads.length;
+            const picked = ids.filter((id) => selected.includes(id)).length;
+            const name = n > 1 ? `${breadName(b)} ${n}개` : breadName(b);
+            const art = (label?: string) => (
               <Bun
                 look={b.doneness}
                 filling={b.filling}
@@ -524,10 +529,34 @@ export function Shop({
                 thin={!!b.thin}
                 open={!!b.open}
                 hollow={!!b.hollow}
-                label={breadName(b)}
+                label={label}
               />
-            </button>
-          ))}
+            );
+            return (
+              <button
+                key={key}
+                type="button"
+                className={`rack__item ${isFlawed(b) ? 'rack__item--flaw' : ''} ${n > 1 ? 'rack__item--pile' : ''} ${trash.drag?.id !== undefined && ids.includes(trash.drag.id) ? 'is-dragging' : ''}`}
+                aria-label={
+                  n > 1 ? (picked > 0 ? `${name} · ${picked}개 골랐어요` : name) : undefined
+                }
+                aria-pressed={picked > 0}
+                onPointerDown={(e) => trash.start(b.id, e)}
+                onClick={() => {
+                  if (!trash.wasDrag()) togglePile(ids);
+                }}
+              >
+                {n > 2 && <span className="rack__under rack__under--2">{art()}</span>}
+                {n > 1 && <span className="rack__under rack__under--1">{art()}</span>}
+                <span className="rack__top">{art(n > 1 ? undefined : name)}</span>
+                {n > 1 && (
+                  <span className="rack__count" aria-hidden>
+                    {picked > 0 ? `${picked}/${n}` : `×${n}`}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
       )}
       {selected.length > 0 && (
