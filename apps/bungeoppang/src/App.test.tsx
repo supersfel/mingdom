@@ -91,7 +91,7 @@ describe('baking', () => {
     expect(container.querySelector('.ghost')).toBeNull();
   });
 
-  it('pouring too long spills over and the bread comes out with wings', async () => {
+  it('pouring too long spills over and the bread comes out with a crispy edge', async () => {
     const user = userEvent.setup();
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });
     render(<App />);
@@ -104,7 +104,7 @@ describe('baking', () => {
     await user.click(screen.getByRole('button', { name: '뚜껑 닫기' }));
     now += 9_000;
     await user.click(screen.getByRole('button', { name: '뚜껑 열기' }));
-    expect(slot(1)).toHaveAccessibleName('1번 칸: 날개 달린 딱 좋음 팥 붕어빵 꺼내기');
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 테두리 바삭 딱 좋음 팥 붕어빵 꺼내기');
   });
 
   it('a spoon of filling needs batter first, and tapping a cavity says how to fill it', async () => {

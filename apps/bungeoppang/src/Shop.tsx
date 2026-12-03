@@ -7,7 +7,7 @@ import { CustomerLine } from './Customers.tsx';
 import { LidButton } from './LidButton.tsx';
 import { FullscreenButton } from './FullscreenButton.tsx';
 import { MoneyBadge } from './Money.tsx';
-import { BATTER_COST, FILLING_COST, WINGS_BONUS, payFor } from './game/economy.ts';
+import { BATTER_COST, FILLING_COST, payFor } from './game/economy.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
 import { pourCue, slotLevel, topLevel } from './game/pour.ts';
 import type { Cue } from './game/cues.ts';
@@ -22,6 +22,7 @@ import {
   pourInto,
   serve,
   takeOut,
+  REP_PER_EDGE,
 } from './game/state.ts';
 import { PourGauge, Spoon, Kettle } from './Tools.tsx';
 import { usePourDrag } from './usePourDrag.ts';
@@ -66,9 +67,9 @@ function bakeMessage(b: BakeSummary): string {
 }
 
 const breadName = (b: Bread) =>
-  `${b.wings ? '날개 달린 ' : b.thin ? '얇은 ' : ''}${DONENESS_NAME[b.doneness]} ${FILLING_NAME[b.filling]} 붕어빵`;
+  `${b.wings ? '테두리 바삭 ' : b.thin ? '얇은 ' : ''}${DONENESS_NAME[b.doneness]} ${FILLING_NAME[b.filling]} 붕어빵`;
 
-/** The batter in a cavity: it rises with the bottom layer, and the top layer can spill into wings. */
+/** The batter in a cavity: it rises with the bottom layer, and the top layer can spill over into a crispy edge. */
 function slotLook(slot: Slot) {
   if (slot.stage === 'empty') return null;
   if (slot.stage === 'batter') return <Bun look="batter" fill={slotLevel(slot)} />;
@@ -222,9 +223,10 @@ export function Shop({
     }
     update((g) => serve(g, order.id, ids));
     setSelected([]);
-    const extras = [tip && `팁 ${tip}원`, wings && `날개 +${wings * WINGS_BONUS}원`].filter(
-      Boolean,
-    );
+    const extras = [
+      tip && `팁 ${tip}원`,
+      wings && `바삭 테두리 · 평판 +${wings * REP_PER_EDGE}`,
+    ].filter(Boolean);
     setNotice({
       text: `+${(pay + tip).toLocaleString('ko-KR')}원${extras.length ? ` (${extras.join(' · ')})` : ''}`,
       kind: 'sale',

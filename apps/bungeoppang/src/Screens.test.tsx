@@ -86,9 +86,11 @@ describe('Records', () => {
         earnedToday: 1_400,
         bestDay: 5_000,
         day: today(),
+        reputation: 42,
       },
     });
     await openTab('기록');
+    expect(screen.getByLabelText('가게 평판 42점')).toBeInTheDocument();
     expect(screen.getByLabelText('오늘 번 돈 1,400원')).toBeInTheDocument();
     expect(screen.getByLabelText('최고 기록 5,000원')).toBeInTheDocument();
     expect(screen.getByLabelText('딱 좋음 비율 75%')).toBeInTheDocument();

@@ -8,8 +8,11 @@ export const SCALES =
   'M60 34 q7 8 14 0 M78 34 q7 8 14 0 M96 34 q7 8 14 0 M69 48 q7 8 14 0 M87 48 q7 8 14 0 M105 48 q6 7 12 0 M60 62 q7 8 14 0 M78 62 q7 8 14 0 M96 62 q7 8 14 0';
 export const RAYS = 'M134 44 L152 30 M134 50 L154 50 M134 56 L152 70';
 export const GILL = 'M40 28 C30 42 30 60 40 74';
-/** Batter that spilled past the cavity and baked into a crispy "wing". */
+/**
+ * Batter that ran over the cavity and baked into a thin, crispy sheet that fills the square
+ * plate of the mold around the fish (테두리). Slightly uneven edges, like real spilled batter.
+ */
 export const WING =
-  'M4 52 C-2 22 34 2 72 4 C104 6 124 18 134 30 C146 18 162 14 164 18 L164 82 C162 86 146 82 134 70 C124 82 104 96 72 96 C34 98 -2 82 4 52Z';
+  'M4 2 C30 0 52 3 80 1 C108 0 132 3 156 1 Q163 1 163 8 C164 30 162 52 164 74 C163 84 164 92 162 96 Q161 99 154 99 C128 100 104 97 80 99 C54 100 30 98 6 99 Q-3 99 -3 92 C-4 70 -2 48 -4 26 C-3 16 -4 8 -2 4 Q-1 2 4 2Z';
 /** Everything is drawn in this box so bread and cavity line up exactly. */
 export const VIEWBOX = '-6 -2 172 104';
