@@ -7,6 +7,17 @@ description: mingdom 레포의 기본 작업 흐름. 기능 추가, 버그 수�
 
 사용자는 폰에서 지시만 한다. 이 흐름 전체를 **묻지 않고 끝까지** 수행한다.
 
+**명령으로 돌린다** (단계를 손으로 이어 붙이지 않는다):
+
+```bash
+bash scripts/flow/start.sh --title "<요약>" --labels "type:feat,priority:normal,app:hq" --body issue.md --branch feat/<name>
+# … TDD로 구현, 커밋 …
+bash scripts/flow/ship.sh --title "feat(hq): <요약>" --body pr.md --review review.md
+```
+
+`ship.sh`는 검사(`scripts/check-local.sh`) → push → PR → 셀프리뷰 코멘트 → CI 대기 → squash 머지 → 바뀐 앱 배포(토큰 있으면 Actions 확인, 없으면 손 배포) → 닫힌 이슈 Done → 보드 점검까지 한다. 어느 단계든 실패하면 거기서 멈춘다.
+pr.md에는 `Closes #N`(일부만이면 `Refs #N`)이 꼭 있어야 하고, review.md는 셀프리뷰(확인한 것, 고친 것, 남긴 것)다. 아래 절은 각 단계에서 무엇을 판단하는지 설명한다.
+
 ## 0. 계획
 
 - 요청을 한 문장 목표로 정리하고, 완료 기준(어떤 테스트가 통과하면 끝인지)을 정한다.
