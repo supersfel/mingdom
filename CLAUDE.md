@@ -29,7 +29,7 @@
 
 ## 1. 작업 흐름 (항상 지킨다) → 상세: `.claude/skills/dev-flow`
 
-0. **이슈를 만들거나 고른다** (아래 "이슈·프로젝트 보드"). 보드 상태를 `In Progress`로 옮긴다.
+0. **이슈를 만들거나 고른다** (`.claude/skills/intake`). 보드 상태를 `In Progress`로 옮긴다.
 1. `main`을 최신으로 당기고 작업 브랜치를 만든다. `main`에 직접 커밋하지 않는다.
 2. **TDD로 구현**한다 (아래 2번).
 3. **성능·보안 리팩터링 단계**를 반드시 거친다 (아래 3번).
@@ -46,6 +46,7 @@
 - 할 일은 **GitHub Issues**, 진행 상태는 **GitHub Projects 보드 "mingdom"**의 Status로 관리한다.
   - `Todo` → `In Progress` → `Done`. 막히면 `blocked` 레이블을 달고 이유를 이슈 코멘트로 남긴다.
 - 사용자 요청 하나 = 이슈 하나 (크면 여러 개로 쪼개고 서로 링크). 이슈를 만들면 보드에 추가한다.
+- **메시지를 받을 때마다 일 시작 전에 접수한다** (사용자 지시 2026-12-03, 상세: `.claude/skills/intake`): 사용자는 지시를 비동기로 계속 보내고 대시보드 "지금 하는 일"(보드 `In Progress`)로 진행을 본다. 열린 이슈와 겹치는지 보고 → 없으면 이슈 생성·보드 추가 → 지금 하는 일은 `In Progress`, 대기열은 `Todo`. 작업 중 새 지시가 와도 매번 한다. 질문만 한 메시지는 이슈를 만들지 않는다.
 - 이슈 레이블:
   - 종류 1개 필수: `type:feat` `type:fix` `type:refactor` `type:perf` `type:chore` `type:docs`
   - 우선순위 1개: `priority:high` `priority:normal` `priority:low` (모르면 normal)
