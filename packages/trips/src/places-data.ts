@@ -375,6 +375,34 @@ export const PLACES: Place[] = [
     checked: CHECKED,
   },
   {
+    id: 'kirin',
+    name: '기린 맥주공장 견학 (나고야 공장, 3종 시음)',
+    ja: 'キリンビール名古屋工場 見学ツアー',
+    area: 'nagoya',
+    category: 'activity',
+    blurb:
+      '이치방시보리 만드는 과정을 보고 마지막에 3종류를 시음. 예약 필수. 나고야 시내가 아니라 기요스시(오와리호시노미야역 도보 5분)라 이동 시간을 넉넉히.',
+    stay: 150,
+    slot: 'midday',
+    hours: '투어 10:10 · 11:10 · 12:10 · 13:10 · 14:10 · 15:10 시작 (하루 6회, 약 70~80분)',
+    price: '20세 이상 500엔 · 19세 이하 무료 (일부 사이트는 무료로 표기)',
+    closedWeekdays: [1],
+    closedDates: {
+      '2027-01-12': '월요일 휴무인데 공휴일(1/11 성인의 날)이면 다음 날이 휴무 — 휴무 규칙 기준',
+    },
+    note: '예약은 공식 사이트에서. 설비 점검일·연말연시도 휴무, 2027년 1월 견학 달력은 못 찾음 — 예약 화면에서 날짜 확인. 문의 052-408-2000 (9:30~16:00). 주소 기요스시 데라노 하나가사 100. 시음 구성은 제조 사정으로 바뀔 수 있음. 미성년자·운전자는 소프트드링크.',
+    map: 'キリンビール名古屋工場',
+    sources: [
+      { label: '아이치 관광', url: 'https://www.aichinow.pref.aichi.jp/spots/detail/2684/' },
+      {
+        label: '워커플러스',
+        url: 'https://summer.walkerplus.com/odekake/detail/ar0623s04455/data.html',
+      },
+      { label: '예약·후기 가이드', url: 'https://www.trvlogue.com/ja/nagoya-kirin-beer-tour' },
+    ],
+    checked: CHECKED,
+  },
+  {
     id: 'colorful-rock',
     name: '컬러풀록 (항구구, 평일 22:30까지)',
     ja: 'カラフルロック',
