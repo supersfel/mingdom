@@ -357,4 +357,27 @@ describe('App', () => {
     const sheet = await screen.findByRole('dialog', { name: '관리 대시보드 만들기' });
     expect(within(sheet).getByRole('link', { name: 'GitHub에서 자세히 보기' })).toBeInTheDocument();
   });
+
+  it('orders statuses the way work flows: todo, in progress, done', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByLabelText('진행 중 1개');
+    const todoStat = screen.getByLabelText('할 일 2개');
+    const doingStat = screen.getByLabelText('진행 중 1개');
+    expect(
+      todoStat.compareDocumentPosition(doingStat) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    await user.click(
+      within(screen.getByRole('navigation', { name: '메인 탭' })).getByRole('tab', {
+        name: '할 일',
+      }),
+    );
+    const views = await screen.findByRole('radiogroup', { name: '상태' });
+    expect(
+      within(views)
+        .getAllByRole('radio')
+        .map((r) => r.textContent),
+    ).toEqual(['할 일 1', '진행 중 1', '완료 0']);
+  });
 });

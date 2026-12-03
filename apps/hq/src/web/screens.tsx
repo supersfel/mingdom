@@ -108,15 +108,15 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
 
             <div className="grid">
               <Stat
-                label="진행 중"
-                value={stats.inProgress}
-                tone="blue"
-                onClick={() => navigate('tasks')}
-              />
-              <Stat
                 label="할 일"
                 value={stats.todo}
                 tone="neutral"
+                onClick={() => navigate('tasks')}
+              />
+              <Stat
+                label="진행 중"
+                value={stats.inProgress}
+                tone="blue"
                 onClick={() => navigate('tasks')}
               />
               <Stat
@@ -278,7 +278,8 @@ function useCategoryNames(categories: Category[]) {
 
 /* ───────────── Tasks (list + detail) ───────────── */
 
-const STATUSES: IssueStatus[] = ['in_progress', 'todo', 'done'];
+// The way work flows: waiting → being done → finished.
+const STATUSES: IssueStatus[] = ['todo', 'in_progress', 'done'];
 const DONE_LIMIT = 12;
 const ALL = 'all';
 const EMPTY: Record<IssueStatus, string> = {
