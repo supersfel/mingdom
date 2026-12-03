@@ -40,3 +40,13 @@ export function slotZone(slot: Slot | undefined): LevelZone {
   if (levels.some((l) => levelZone(l) === 'thin')) return 'thin';
   return 'good';
 }
+
+/** A tick as the batter reaches "just right", a double tick when it starts to spill over. */
+export function pourCue(before: number, after: number): 'pourGood' | 'spill' | null {
+  const from = levelZone(before);
+  const to = levelZone(after);
+  if (from === to) return null;
+  if (to === 'good' && from === 'thin') return 'pourGood';
+  if (to === 'wings') return 'spill';
+  return null;
+}

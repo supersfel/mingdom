@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Ash } from './art/Ash.tsx';
 import { Bun } from './art/Bun.tsx';
 import { BakeTimer } from './BakeTimer.tsx';
@@ -9,7 +9,8 @@ import { FullscreenButton } from './FullscreenButton.tsx';
 import { MoneyBadge } from './Money.tsx';
 import { BATTER_COST, FILLING_COST, payFor } from './game/economy.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
-import { slotLevel, topLevel } from './game/pour.ts';
+import { pourCue, slotLevel, topLevel } from './game/pour.ts';
+import type { Cue } from './game/cues.ts';
 import {
   ashIn,
   discard,
@@ -126,6 +127,7 @@ export function Shop({
   wide,
   folded = false,
   canDetect,
+  onCue,
   onLid,
   onMenu,
 }: {
@@ -136,6 +138,8 @@ export function Shop({
   folded?: boolean;
   /** Fold mode: folding the phone is the lid, so there are no lid buttons. */
   canDetect: boolean;
+  /** Sound and buzz for moments that are not game-state changes (pouring). */
+  onCue?: (cue: Cue) => void;
   onLid: (closed: boolean) => void;
   onMenu: (sheet: 'store' | 'records') => void;
 }) {
@@ -158,6 +162,27 @@ export function Shop({
 
   const warn = useCallback((text: string) => setNotice({ text, kind: 'warn' }), []);
   const { drag, pour, start } = usePourDrag({ game, update, warn });
+
+  // A tick as the batter reaches just right, a double tick as it spills.
+  const pourLevel = pour
+    ? (() => {
+        const s = pourInto(game, pour.slot, pour.ms).mold.slots[pour.slot];
+        return s?.stage === 'topped' ? topLevel(s) : slotLevel(s);
+      })()
+    : null;
+  const lastLevel = useRef<{ slot: number; level: number } | null>(null);
+  useEffect(() => {
+    if (!pour || pourLevel === null) {
+      lastLevel.current = null;
+      return;
+    }
+    const last = lastLevel.current;
+    if (last && last.slot === pour.slot) {
+      const cue = pourCue(last.level, pourLevel);
+      if (cue) onCue?.(cue);
+    }
+    lastLevel.current = { slot: pour.slot, level: pourLevel };
+  }, [pour, pourLevel, onCue]);
 
   const toggle = (id: number) =>
     setSelected((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPlayer, loadSettings, saveSettings, type Settings } from './feedback.ts';
-import { cuesFor } from './game/cues.ts';
+import { cuesFor, type Cue } from './game/cues.ts';
 import { makeSound } from './sounds.ts';
 import { ArtDefs } from './art/ArtDefs.tsx';
 import { RecordsScreen, StoreScreen } from './Screens.tsx';
@@ -120,6 +120,7 @@ export function App() {
     prevGame.current = game;
     for (const cue of cues) player.play(cue, settingsRef.current);
   }, [game, player]);
+  const playCue = useCallback((cue: Cue) => player.play(cue, settingsRef.current), [player]);
   const changeSettings = useCallback((next: Settings) => {
     setSettings(next);
     saveSettings(next);
@@ -142,6 +143,7 @@ export function App() {
         wide={fold.wide}
         folded={foldMode && fold.closed}
         canDetect={foldMode}
+        onCue={playCue}
         onLid={onLid}
         onMenu={setSheet}
       />

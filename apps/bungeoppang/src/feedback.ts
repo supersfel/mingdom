@@ -41,6 +41,8 @@ export const VIBRATION: Record<Cue, number[] | null> = {
   burnt: [120],
   sale: [20],
   customer: null,
+  pourGood: [12],
+  spill: [15, 40, 15],
 };
 
 type Sound = (cue: Cue) => void;

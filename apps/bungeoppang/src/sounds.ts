@@ -54,6 +54,11 @@ export function makeSound(): (cue: Cue) => void {
       tone(1319, 0.07, 0.25, 'square');
     },
     customer: () => tone(1046, 0, 0.2),
+    pourGood: () => tone(784, 0, 0.09, 'triangle'),
+    spill: () => {
+      tone(523, 0, 0.08, 'triangle');
+      tone(440, 0.09, 0.12, 'triangle');
+    },
   };
 
   return (cue) => {

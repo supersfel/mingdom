@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BATTER_COST, payFor, priceOf } from './economy.ts';
 import { load, save } from './save.ts';
 import { addFilling, closeLid, newGame, openLid, pourInto } from './state.ts';
-import { POUR_FULL_MS, levelZone, slotLevel } from './pour.ts';
+import { POUR_FULL_MS, levelZone, pourCue, slotLevel } from './pour.ts';
 import { slotLabel } from './labels.ts';
 import type { Bread, GameState } from './types.ts';
 
@@ -89,5 +89,15 @@ describe('what the pour does to the bread', () => {
   it('a saved pour survives a reload', () => {
     const g = pourInto(newGame(), 2, ms(1.3));
     expect(slotLevel(load(save(g)).mold.slots[2])).toBeCloseTo(1.3, 2);
+  });
+});
+
+describe('feel while pouring', () => {
+  it('a tick when the level reaches just right, a double tick when it starts to spill', () => {
+    expect(pourCue(0.5, 0.6)).toBeNull();
+    expect(pourCue(0.7, 0.8)).toBe('pourGood');
+    expect(pourCue(0.9, 1.0)).toBeNull();
+    expect(pourCue(1.1, 1.2)).toBe('spill');
+    expect(pourCue(1.2, 1.3)).toBeNull();
   });
 });
