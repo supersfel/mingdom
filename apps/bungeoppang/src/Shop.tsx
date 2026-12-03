@@ -4,6 +4,7 @@ import { Bun } from './art/Bun.tsx';
 import { BakeTimer } from './BakeTimer.tsx';
 import { Cavity } from './art/Cavity.tsx';
 import { Bag } from './Bag.tsx';
+import { weatherOf } from './game/weather.ts';
 import { regularLevel, visitsOf } from './game/regulars.ts';
 import { achievementsOf } from './game/achievements.ts';
 import { CustomerLine, EDGE_WISH } from './Customers.tsx';
@@ -207,6 +208,7 @@ export function Shop({
     return () => clearTimeout(id);
   }, [doneIds]);
 
+  const weather = weatherOf(game.stats.day);
   const slots = game.mold.slots;
   const fresh = slots.map((_, i) => freshIn(game, i));
   const freshIds = new Set(fresh.flatMap((b) => (b ? [b.id] : [])));
@@ -281,6 +283,7 @@ export function Shop({
       given,
       game.levels.recipe,
       regularLevel(visitsOf(game.stats, order.face)),
+      weatherOf(game.stats.day).price,
     );
     if (angry) {
       update((g) => serve(g, order.id, ids));
@@ -564,6 +567,12 @@ export function Shop({
       <div className="purse">
         <MoneyBadge money={game.money} />
         <GoalBar earned={game.stats.earnedToday} goal={game.stats.goal} hit={game.stats.goalHit} />
+        <p
+          className={`weather weather--${weather.id}`}
+          aria-label={`오늘 날씨 ${weather.name}, ${weather.hint}`}
+        >
+          <span aria-hidden>{`${weather.mark} ${weather.name}`}</span>
+        </p>
       </div>
       <div className="menu">
         <button type="button" className="menu__btn" onClick={() => onMenu('store')}>
