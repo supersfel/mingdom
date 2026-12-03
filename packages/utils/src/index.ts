@@ -1,1 +1,12 @@
 export { slugify } from './slugify';
+export {
+  auditContrast,
+  blend,
+  contrastAuditSource,
+  contrastRatio,
+  isReadable,
+  parseColor,
+  type ContrastProblem,
+  type Rgba,
+} from './contrast';
+export { checkThemePairs, readThemeTokens, type PairProblem, type Tokens } from './theme';

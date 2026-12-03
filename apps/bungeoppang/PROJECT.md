@@ -36,6 +36,7 @@ icon: 🐟
 ## 주요 결정
 
 - 2026-12-02: 네이티브 앱 대신 웹앱(PWA). 무료, 바로 확인, 접힘은 화면 크기 변화로 감지 ([ADR 0005](../../docs/decisions/0005-bungeoppang-platform.md))
+- 2026-12-03: 글자색은 글자용 토큰(`--*-text`, `--on-*`)만 쓰고 라이트·다크 모두 WCAG AA 대비를 지킴. `colors.test.ts`와 `ui-check` 스킬로 검사
 
 ## 다음 할 일
 

@@ -5,16 +5,20 @@ import type { GameState, UpgradeId } from './game/types.ts';
 
 type Update = (change: (g: GameState) => GameState) => void;
 
-const ICON: Record<UpgradeId, { mark: string; color: string }> = {
-  slots: { mark: '칸', color: '#57514d' },
-  fire: { mark: '불', color: '#e4572e' },
-  custard: { mark: '슈', color: '#f2c14e' },
-  sweetPotato: { mark: '고', color: '#e8a33c' },
-  choco: { mark: '초', color: '#6b3b25' },
-  pizza: { mark: '피', color: '#e8705a' },
-  cheese: { mark: '치', color: '#e9c845' },
-  goodMold: { mark: '틀', color: '#8a6a4a' },
-  sign: { mark: '간', color: '#5a8fff' },
+const INK = '#2b1d16';
+const WHITE = '#ffffff';
+
+/** Store icon: letter, background and letter color (checked for contrast in colors.test.ts). */
+export const ICON: Record<UpgradeId, { mark: string; color: string; ink: string }> = {
+  slots: { mark: '칸', color: '#57514d', ink: WHITE },
+  fire: { mark: '불', color: '#c9441c', ink: WHITE },
+  custard: { mark: '슈', color: '#f2c14e', ink: INK },
+  sweetPotato: { mark: '고', color: '#e8a33c', ink: INK },
+  choco: { mark: '초', color: '#6b3b25', ink: WHITE },
+  pizza: { mark: '피', color: '#e8705a', ink: INK },
+  cheese: { mark: '치', color: '#e9c845', ink: INK },
+  goodMold: { mark: '틀', color: '#8a6a4a', ink: WHITE },
+  sign: { mark: '간', color: '#5a8fff', ink: INK },
 };
 
 // Custard is open from the start, so it is not sold here.
@@ -53,7 +57,11 @@ export function StoreScreen({ game, update }: { game: GameState; update: Update 
               aria-label={u.name}
               style={{ animationDelay: `${i * 60}ms` }}
             >
-              <span className="upgrade__icon" style={{ background: ICON[id].color }} aria-hidden>
+              <span
+                className="upgrade__icon"
+                style={{ background: ICON[id].color, color: ICON[id].ink }}
+                aria-hidden
+              >
                 {ICON[id].mark}
               </span>
               <div className="upgrade__body">

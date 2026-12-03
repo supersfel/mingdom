@@ -2,7 +2,7 @@
   --bg: #f3f5f8;
   --card: #ffffff;
   --text: #1b1f27;
-  --sub: #6e7787;
+  --sub: #5b6475;
   --faint: #a3abb8;
   --line: #eceef2;
   --press: #f2f4f7;
@@ -15,6 +15,15 @@
   --purple-soft: #efebff;
   --red: #f0445a;
   --red-soft: #fde8eb;
+  /* Text colors. Never use the fill colors above (or --faint) for text: see CLAUDE.md 8-1. */
+  --primary-text: #1f5fe0;
+  --green-text: #08703f;
+  --red-text: #c8283e;
+  --purple-text: #5b3ae8;
+  /* Text on a strong fill: --on-text sits on var(--text), --on-accent on var(--accent-strong). */
+  --on-text: #ffffff;
+  --accent-strong: #2a62e0;
+  --on-accent: #ffffff;
   --radius: 22px;
   --shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 16px rgb(16 24 40 / 0.04);
   --tabbar-h: 68px;
@@ -35,6 +44,11 @@
     --green-soft: #15302a;
     --purple-soft: #261f43;
     --red-soft: #3a1c22;
+    --primary-text: #6a9bff;
+    --green-text: #2fd187;
+    --red-text: #ff7a8a;
+    --purple-text: #a08bff;
+    --on-text: #101217;
     --shadow: none;
   }
 }
@@ -101,7 +115,7 @@ h2 {
 .eyebrow {
   font-size: 14px;
   font-weight: 600;
-  color: var(--primary);
+  color: var(--primary-text);
   margin-bottom: 8px;
 }
 .screen-header h1 {
@@ -157,7 +171,7 @@ h2 {
   font-weight: 800;
   letter-spacing: -0.04em;
   margin: 6px 0 18px;
-  color: var(--primary);
+  color: var(--primary-text);
   font-variant-numeric: tabular-nums;
 }
 .unit {
@@ -200,13 +214,13 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 .stat--green .stat__value {
-  color: var(--green);
+  color: var(--green-text);
 }
 .stat--blue .stat__value {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 .stat--purple .stat__value {
-  color: var(--purple);
+  color: var(--purple-text);
 }
 
 /* Sections & lists */
@@ -259,7 +273,7 @@ h2 {
 }
 .row__chevron {
   flex: none;
-  color: var(--faint);
+  color: var(--sub);
 }
 
 .dot {
@@ -289,15 +303,15 @@ h2 {
   place-items: center;
 }
 .pr-icon--open {
-  color: var(--primary);
+  color: var(--primary-text);
   background: var(--primary-soft);
 }
 .pr-icon--merged {
-  color: var(--purple);
+  color: var(--purple-text);
   background: var(--purple-soft);
 }
 .pr-icon--closed {
-  color: var(--red);
+  color: var(--red-text);
   background: var(--red-soft);
 }
 
@@ -313,16 +327,16 @@ h2 {
 }
 .badge--open {
   background: var(--primary-soft);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 .badge--merged {
   background: var(--purple-soft);
-  color: var(--purple);
+  color: var(--purple-text);
 }
 .badge--closed,
 .badge--blocked {
   background: var(--red-soft);
-  color: var(--red);
+  color: var(--red-text);
 }
 .diff {
   display: inline-flex;
@@ -330,10 +344,10 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 .diff__add {
-  color: var(--green);
+  color: var(--green-text);
 }
 .diff__del {
-  color: var(--red);
+  color: var(--red-text);
 }
 
 /* Category chips (task board filter) */
@@ -362,7 +376,7 @@ h2 {
   transition: color 0.2s;
 }
 .chips__item.is-active {
-  color: #fff;
+  color: var(--on-text);
 }
 .chips__pill {
   position: absolute;
@@ -417,7 +431,7 @@ h2 {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: var(--faint);
+  color: var(--sub);
 }
 
 /* Categories */
@@ -467,10 +481,10 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 .cat__counts .is-doing {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 .cat__counts .is-done {
-  color: var(--green);
+  color: var(--green-text);
 }
 
 /* Task board: columns swipe sideways on narrow screens, sit side by side on wide ones */
@@ -522,7 +536,7 @@ h2 {
   padding: 18px 6px;
   text-align: center;
   font-size: 14px;
-  color: var(--faint);
+  color: var(--sub);
 }
 .column__more {
   padding: 6px;
@@ -546,7 +560,7 @@ h2 {
   place-items: center;
   font-size: 18px;
   font-weight: 800;
-  color: var(--primary);
+  color: var(--primary-text);
   background: var(--primary-soft);
 }
 .project__name {
@@ -560,7 +574,7 @@ h2 {
 }
 .chip {
   background: var(--primary-soft);
-  color: var(--primary);
+  color: var(--primary-text);
 }
 .project__summary {
   margin-top: 14px;
@@ -572,7 +586,7 @@ h2 {
   display: inline-block;
   margin-top: 14px;
   font-weight: 600;
-  color: var(--primary);
+  color: var(--primary-text);
   text-decoration: none;
 }
 
@@ -605,8 +619,8 @@ h2 {
   border-radius: 16px;
   font-size: 16px;
   font-weight: 700;
-  color: #fff;
-  background: var(--primary);
+  color: var(--on-accent);
+  background: var(--accent-strong);
 }
 
 .skeleton {
@@ -687,7 +701,7 @@ h2 {
   transition: color 0.2s;
 }
 .tabbar__item.is-active {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 .tabbar__pill {
   position: absolute;
@@ -727,7 +741,7 @@ h2 {
   padding: 0 14px;
   border-radius: 99px;
   background: var(--primary-soft);
-  color: var(--primary);
+  color: var(--primary-text);
   font: inherit;
   font-size: 14px;
   font-weight: 700;
@@ -762,7 +776,7 @@ h2 {
   height: 56px;
   border-radius: 18px;
   background: var(--primary-soft);
-  color: var(--primary);
+  color: var(--primary-text);
   font-size: 28px;
   font-weight: 800;
 }
@@ -887,8 +901,8 @@ h2 {
   place-items: center;
   font-size: 30px;
   font-weight: 800;
-  color: #fff;
-  background: var(--primary);
+  color: var(--on-accent);
+  background: var(--accent-strong);
 }
 .button--github {
   display: inline-flex;
