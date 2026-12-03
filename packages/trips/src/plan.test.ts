@@ -2,12 +2,15 @@ import { describe, expect, it } from 'vitest';
 import {
   formatDay,
   mapUrl,
+  defaultStop,
+  mapEmbedUrl,
   optionsFor,
   sortTrips,
   toLocalDate,
   tripRange,
   tripStatus,
   type Day,
+  type PlanItem,
   type Trip,
 } from './plan.ts';
 
@@ -44,22 +47,52 @@ describe('formatDay', () => {
 });
 
 describe('optionsFor', () => {
-  const day = {
-    date: '2027-01-12',
+  const stop = {
+    time: '13:30',
+    title: '성',
     options: [
       { id: 'a', tags: ['indoor'] },
       { id: 'b', tags: ['walk', 'view'] },
       { id: 'c', tags: ['indoor', 'view'] },
     ],
-  } as unknown as Day;
+  } as unknown as PlanItem;
 
-  it('shows every option without a filter', () => {
-    expect(optionsFor(day, null).map((o) => o.id)).toEqual(['a', 'b', 'c']);
+  it('shows every option of the time slot without a filter', () => {
+    expect(optionsFor(stop, null).map((o) => o.id)).toEqual(['a', 'b', 'c']);
   });
 
   it('keeps only the options that fit the situation', () => {
-    expect(optionsFor(day, 'indoor').map((o) => o.id)).toEqual(['a', 'c']);
-    expect(optionsFor(day, 'view').map((o) => o.id)).toEqual(['b', 'c']);
+    expect(optionsFor(stop, 'indoor').map((o) => o.id)).toEqual(['a', 'c']);
+    expect(optionsFor(stop, 'view').map((o) => o.id)).toEqual(['b', 'c']);
+  });
+
+  it('has nothing for a time slot without options', () => {
+    expect(optionsFor({ time: '08:00', title: '비행기' }, null)).toEqual([]);
+  });
+});
+
+describe('defaultStop', () => {
+  it('opens the first time slot that has swap options', () => {
+    const day = {
+      plan: [
+        { title: 'a' },
+        { title: 'b', options: [{ id: 'x' }] },
+        { title: 'c', options: [{ id: 'y' }] },
+      ],
+    } as unknown as Day;
+    expect(defaultStop(day)).toBe(1);
+  });
+
+  it('falls back to the first slot', () => {
+    expect(defaultStop({ plan: [{ title: 'a' }] } as unknown as Day)).toBe(0);
+  });
+});
+
+describe('mapEmbedUrl', () => {
+  it('embeds a Google map of the place without an API key', () => {
+    expect(mapEmbedUrl('Nagoya Castle')).toBe(
+      'https://www.google.com/maps?q=Nagoya%20Castle&hl=ko&output=embed',
+    );
   });
 });
 

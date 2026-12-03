@@ -12,11 +12,15 @@ describe('the Nagoya trip', () => {
     expect(TRIP.days[4]!.plan.some((p) => p.time === '10:55' && p.kind === 'flight')).toBe(true);
   });
 
-  it('gives 2 to 3 swap options for days 1 to 4, each tagged', () => {
+  it('gives days 1 to 4 one time slot with 2 to 3 tagged swap options', () => {
     for (const day of TRIP.days.slice(0, 4)) {
-      expect(day.options.length, day.date).toBeGreaterThanOrEqual(2);
-      expect(day.options.length, day.date).toBeLessThanOrEqual(3);
-      for (const option of day.options) expect(option.tags.length, option.title).toBeGreaterThan(0);
+      const slots = day.plan.filter((p) => p.options?.length);
+      expect(slots.length, day.date).toBe(1);
+      const options = slots[0]!.options!;
+      expect(options.length, day.date).toBeGreaterThanOrEqual(2);
+      expect(options.length, day.date).toBeLessThanOrEqual(3);
+      for (const option of options) expect(option.tags.length, option.title).toBeGreaterThan(0);
+      expect(slots[0]!.optionsWhen, day.date).toBeTruthy();
     }
   });
 
@@ -36,12 +40,12 @@ describe('the Nagoya trip', () => {
   it('can open every place and option on Google Maps', () => {
     for (const day of TRIP.days) {
       for (const p of day.plan) if (p.kind === 'sight') expect(p.map, p.title).toBeTruthy();
-      for (const o of day.options) expect(o.map, o.title).toBeTruthy();
+      for (const o of day.plan.flatMap((p) => p.options ?? [])) expect(o.map, o.title).toBeTruthy();
     }
   });
 
   it('has unique option ids', () => {
-    const ids = TRIP.days.flatMap((d) => d.options.map((o) => o.id));
+    const ids = TRIP.days.flatMap((d) => d.plan.flatMap((p) => p.options ?? []).map((o) => o.id));
     expect(new Set(ids).size).toBe(ids.length);
   });
 });

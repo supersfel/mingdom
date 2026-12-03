@@ -1,10 +1,12 @@
 import { m } from 'motion/react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   SITUATIONS,
   TAG_LABEL,
   TRIPS,
+  defaultStop,
   formatDay,
+  mapEmbedUrl,
   mapUrl,
   optionsFor,
   sortTrips,
@@ -14,10 +16,12 @@ import {
   type Day,
   type PlanItem,
   type Status,
+  type SwapOption,
   type Tag,
   type Trip,
 } from '@mingdom/trips';
 import type { ScreenProps } from './screens.tsx';
+import { useWide } from './tickets.tsx';
 import { Card, ScreenHeader, itemVariants, listVariants } from './ui.tsx';
 
 const KIND_ICON: Record<NonNullable<PlanItem['kind']>, string> = {
@@ -147,39 +151,97 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
         })}
       </div>
 
-      <m.div
-        key={day.date}
-        className="trip__board"
-        variants={listVariants}
-        initial="hidden"
-        animate="show"
-      >
-        <DayPlan day={day} index={dayIndex} />
-        <Options day={day} />
-      </m.div>
+      {/* Keyed by date: a new day starts on its own first time slot with options. */}
+      <DayView key={day.date} day={day} index={dayIndex} />
 
       <p className="trip__foot">
-        "확정"은 예약한 것, 나머지는 후보예요. 정해지면 채팅으로 알려 주세요.
+        시간을 누르면 그 시간에 갈아탈 옵션과 지도가 나와요. "확정"은 예약한 것, 나머지는 후보예요.
       </p>
     </div>
   );
 }
 
-function MapLink({ query, place }: { query: string; place: string }) {
+/** One day: the timetable on the left; the picked time's map and swap options on the right. */
+function DayView({ day, index }: { day: Day; index: number }) {
+  const wide = useWide();
+  const panelRef = useRef<HTMLElement>(null);
+  const [stopIndex, setStopIndex] = useState(() => defaultStop(day));
+  const [focus, setFocus] = useState<SwapOption | null>(null);
+  const stop = day.plan[stopIndex];
+
+  const pickStop = (i: number, scroll: boolean) => {
+    setStopIndex(i);
+    setFocus(null);
+    // Folded, the panel sits below the timetable: bring it into view.
+    if (scroll && !wide) panelRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+  };
+
+  const place = focus
+    ? { name: focus.title, query: focus.map }
+    : stop?.map
+      ? { name: stop.title, query: stop.map }
+      : null;
+
   return (
-    <a
-      className="map-link"
-      href={mapUrl(query)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${place} 지도 열기`}
-    >
-      <span aria-hidden>📍</span> 지도
-    </a>
+    <m.div className="trip__board" variants={listVariants} initial="hidden" animate="show">
+      <DayPlan day={day} index={index} selected={stopIndex} onPick={(i) => pickStop(i, true)} />
+      <m.section
+        ref={panelRef}
+        variants={itemVariants}
+        className="trip-options"
+        aria-label="갈아탈 옵션"
+      >
+        {place && <PlaceMap name={place.name} query={place.query} />}
+        {stop && (
+          <Options
+            day={day}
+            stop={stop}
+            focusId={focus?.id ?? null}
+            onFocus={(o) => {
+              setFocus(o);
+              if (!wide) panelRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+            }}
+            onJump={(i) => pickStop(i, false)}
+          />
+        )}
+      </m.section>
+    </m.div>
   );
 }
 
-function DayPlan({ day, index }: { day: Day; index: number }) {
+function PlaceMap({ name, query }: { name: string; query: string }) {
+  return (
+    <div className="card trip-map">
+      <div className="trip-map__head">
+        <p className="trip-map__name">📍 {name}</p>
+        <a className="map-link" href={mapUrl(query)} target="_blank" rel="noopener noreferrer">
+          구글맵에서 열기
+        </a>
+      </div>
+      <iframe
+        className="trip-map__frame"
+        key={query}
+        src={mapEmbedUrl(query)}
+        title={`${name} 지도`}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        allowFullScreen
+      />
+    </div>
+  );
+}
+
+function DayPlan({
+  day,
+  index,
+  selected,
+  onPick,
+}: {
+  day: Day;
+  index: number;
+  selected: number;
+  onPick: (i: number) => void;
+}) {
   const undecided = day.plan.some((p) => !p.fixed);
   return (
     <m.section variants={itemVariants} className="card trip-plan" aria-label="일정">
@@ -195,21 +257,31 @@ function DayPlan({ day, index }: { day: Day; index: number }) {
       ) : (
         <ol className="timeline">
           {day.plan.map((item, i) => (
-            <li key={i} className="timeline__stop">
-              <span className="timeline__time">{item.time || '·'}</span>
-              <span className="timeline__icon" aria-hidden>
-                {item.kind ? KIND_ICON[item.kind] : '•'}
-              </span>
-              <span className="timeline__what">
-                <span className="timeline__title">{item.title}</span>
-                {item.note && <span className="timeline__note">{item.note}</span>}
-                {(item.fixed || item.map) && (
-                  <span className="timeline__actions">
-                    {item.fixed && <span className="trip-badge trip-fixed">확정</span>}
-                    {item.map && <MapLink query={item.map} place={item.title} />}
-                  </span>
-                )}
-              </span>
+            <li key={i}>
+              <button
+                type="button"
+                className={`timeline__stop ${i === selected ? 'is-selected' : ''}`}
+                aria-pressed={i === selected}
+                aria-label={`${item.time} ${item.title}`.trim()}
+                onClick={() => onPick(i)}
+              >
+                <span className="timeline__time">{item.time || '·'}</span>
+                <span className="timeline__icon" aria-hidden>
+                  {item.kind ? KIND_ICON[item.kind] : '•'}
+                </span>
+                <span className="timeline__what">
+                  <span className="timeline__title">{item.title}</span>
+                  {item.note && <span className="timeline__note">{item.note}</span>}
+                  {(item.fixed || item.options?.length) && (
+                    <span className="timeline__actions">
+                      {item.fixed && <span className="trip-badge trip-fixed">확정</span>}
+                      {item.options?.length ? (
+                        <span className="trip-badge trip-tag">옵션 {item.options.length}</span>
+                      ) : null}
+                    </span>
+                  )}
+                </span>
+              </button>
             </li>
           ))}
         </ol>
@@ -218,20 +290,50 @@ function DayPlan({ day, index }: { day: Day; index: number }) {
   );
 }
 
-function Options({ day }: { day: Day }) {
+function Options({
+  day,
+  stop,
+  focusId,
+  onFocus,
+  onJump,
+}: {
+  day: Day;
+  stop: PlanItem;
+  focusId: string | null;
+  onFocus: (o: SwapOption) => void;
+  onJump: (i: number) => void;
+}) {
   const [tag, setTag] = useState<Tag | null>(null);
-  const shown = useMemo(() => optionsFor(day, tag), [day, tag]);
+  const shown = useMemo(() => optionsFor(stop, tag), [stop, tag]);
+  const withOptions = day.plan.map((p, i) => ({ p, i })).filter(({ p }) => p.options?.length);
 
   return (
-    <m.section variants={itemVariants} className="trip-options" aria-label="갈아탈 옵션">
+    <>
       <div className="section__head">
         <h2>갈아탈 옵션</h2>
+        <span className="trip-muted">
+          {stop.time} {stop.title}
+        </span>
       </div>
-      {day.options.length === 0 ? (
-        <p className="card trip-muted">이날은 옵션이 없어요.</p>
+      {!stop.options?.length ? (
+        <div className="card trip-none">
+          <p className="trip-muted">이 시간엔 갈아탈 옵션이 없어요.</p>
+          {withOptions.map(({ p, i }) => (
+            <m.button
+              key={i}
+              type="button"
+              className="pill-button"
+              aria-label={`${p.time} ${p.title} 옵션 보기`}
+              whileTap={{ scale: 0.94 }}
+              onClick={() => onJump(i)}
+            >
+              {p.time} {p.title} 옵션 보기 →
+            </m.button>
+          ))}
+        </div>
       ) : (
         <>
-          {day.optionsWhen && <p className="trip-muted">{day.optionsWhen}</p>}
+          {stop.optionsWhen && <p className="trip-muted">{stop.optionsWhen}</p>}
           <div className="trip-filters">
             {SITUATIONS.map((s) => (
               <m.button
@@ -248,10 +350,15 @@ function Options({ day }: { day: Day }) {
             ))}
           </div>
           {shown.length === 0 ? (
-            <p className="card trip-muted">이날은 맞는 옵션이 없어요. 다른 상황을 골라 보세요.</p>
+            <p className="card trip-muted">
+              이 시간엔 맞는 옵션이 없어요. 다른 상황을 골라 보세요.
+            </p>
           ) : (
             shown.map((o) => (
-              <article key={o.id} className="card trip-option">
+              <article
+                key={o.id}
+                className={`card trip-option ${o.id === focusId ? 'is-focused' : ''}`}
+              >
                 <div className="trip-option__head">
                   <span className="trip-option__label" aria-label={`옵션 ${o.label}`}>
                     {o.label}
@@ -262,7 +369,16 @@ function Options({ day }: { day: Day }) {
                 <p className="trip-option__detail">{o.detail}</p>
                 <div className="trip-option__foot">
                   {o.access && <span className="trip-option__access">🚶 {o.access}</span>}
-                  <MapLink query={o.map} place={o.title} />
+                  <m.button
+                    type="button"
+                    className="map-link"
+                    aria-pressed={o.id === focusId}
+                    aria-label={`${o.title} 지도에서 보기`}
+                    whileTap={{ scale: 0.94 }}
+                    onClick={() => onFocus(o)}
+                  >
+                    <span aria-hidden>📍</span> 지도
+                  </m.button>
                   {o.tags.map((t) => (
                     <span key={t} className="trip-badge trip-tag">
                       {TAG_LABEL[t]}
@@ -274,6 +390,6 @@ function Options({ day }: { day: Day }) {
           )}
         </>
       )}
-    </m.section>
+    </>
   );
 }

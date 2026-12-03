@@ -8,6 +8,10 @@ export interface PlanItem {
   fixed?: boolean;
   /** Google Maps search text (English or Japanese names find the right place). */
   map?: string;
+  /** Places to switch to around this time, e.g. when the castle visit ends early. */
+  options?: SwapOption[];
+  /** When to reach for those options, e.g. "나고야성이 일찍 끝나면". */
+  optionsWhen?: string;
 }
 
 /** Situations to filter swap options by. */
@@ -30,9 +34,6 @@ export interface Day {
   date: string; // YYYY-MM-DD
   title: string;
   plan: PlanItem[];
-  /** When to reach for the options, e.g. "나고야성이 일찍 끝나면". */
-  optionsWhen?: string;
-  options: SwapOption[];
 }
 
 export interface Trip {
@@ -72,8 +73,23 @@ export function formatDay(date: string): string {
   return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${WEEKDAYS[d.getUTCDay()]})`;
 }
 
-export function optionsFor(day: Day, tag: Tag | null): SwapOption[] {
-  return tag ? day.options.filter((o) => o.tags.includes(tag)) : day.options;
+/** The swap options of one time slot, narrowed to a situation. */
+export function optionsFor(stop: PlanItem, tag: Tag | null): SwapOption[] {
+  const options = stop.options ?? [];
+  return tag ? options.filter((o) => o.tags.includes(tag)) : options;
+}
+
+/** The time slot to show first: the first one with swap options. */
+export function defaultStop(day: Pick<Day, 'plan'>): number {
+  return Math.max(
+    0,
+    day.plan.findIndex((p) => p.options?.length),
+  );
+}
+
+/** A map to show inside the app (iframe). Keyless embed: the official Embed API needs billing. */
+export function mapEmbedUrl(query: string): string {
+  return `https://www.google.com/maps?q=${encodeURIComponent(query)}&hl=ko&output=embed`;
 }
 
 /** A Google Maps search link: opens the Maps app on phones, no API key needed. */

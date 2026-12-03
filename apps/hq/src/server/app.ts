@@ -73,8 +73,12 @@ export function createApp({
         connectSrc: ["'self'"],
         manifestSrc: ["'self'"],
         workerSrc: ["'self'"],
-        // Only our own apps, shown inside mingdom by the "내 앱" viewer.
-        frameSrc: ['https://*.supersfel.workers.dev'],
+        // Our own apps ("내 앱" viewer) and the trip map (keyless Google Maps embed). Nothing else.
+        frameSrc: [
+          'https://*.supersfel.workers.dev',
+          'https://www.google.com',
+          'https://maps.google.com',
+        ],
         frameAncestors: ["'none'"],
         baseUri: ["'none'"],
         formAction: ["'none'"],
