@@ -47,7 +47,16 @@ export interface Order {
 }
 
 export type UpgradeId =
-  'slots' | 'fire' | 'custard' | 'sweetPotato' | 'choco' | 'pizza' | 'cheese' | 'goodMold' | 'sign';
+  | 'slots'
+  | 'recipe'
+  | 'fire'
+  | 'custard'
+  | 'sweetPotato'
+  | 'choco'
+  | 'pizza'
+  | 'cheese'
+  | 'goodMold'
+  | 'sign';
 
 export interface BakeSummary {
   perfect: number;

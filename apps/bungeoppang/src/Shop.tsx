@@ -255,7 +255,7 @@ export function Shop({
     const name = FILLING_NAME[order.filling];
     const idSet = new Set(ids);
     const given = game.tray.filter((b) => idSet.has(b.id));
-    const { ok, pay, tip, angry } = payFor(order, given);
+    const { ok, pay, tip, angry } = payFor(order, given, game.levels.recipe);
     if (angry) {
       update((g) => serve(g, order.id, ids));
       setSelected([]);
