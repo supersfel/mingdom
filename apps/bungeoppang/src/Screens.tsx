@@ -192,6 +192,16 @@ export function RecordsScreen({
           on={settings.vibrate}
           onChange={(vibrate) => onSettings({ ...settings, vibrate })}
         />
+        <Toggle
+          label="폰을 접어서 굽기"
+          on={settings.foldToBake}
+          onChange={(foldToBake) => onSettings({ ...settings, foldToBake })}
+        />
+        <p className="settings__note">
+          {settings.foldToBake
+            ? '폴드 모드: 폰을 접으면 뚜껑이 닫히고, 펴면 열려요'
+            : '버튼 모드: 접어도 그대로예요. 뚜껑은 버튼으로 닫고 열어요'}
+        </p>
       </section>
     </>
   );

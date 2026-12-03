@@ -1146,6 +1146,11 @@ button.cell:focus-visible {
   font-weight: 800;
   color: var(--sub);
 }
+.settings__note {
+  margin: -4px 0 12px;
+  font-size: 13px;
+  color: var(--sub);
+}
 .toggle {
   display: flex;
   width: 100%;

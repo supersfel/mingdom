@@ -113,6 +113,7 @@ describe('Settings', () => {
     expect(JSON.parse(localStorage.getItem('bungeoppang:settings') ?? '{}')).toEqual({
       sound: false,
       vibrate: true,
+      foldToBake: true,
     });
   });
 });

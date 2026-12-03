@@ -23,6 +23,12 @@ export function App() {
   const closeSheet = useCallback(() => setSheet(null), []);
   const [game, update] = useGame();
   const [fold, foldDispatch] = useFold();
+  // Sound, vibration and play mode (fold mode or button mode).
+  const [settings, setSettings] = useState<Settings>(loadSettings);
+  const settingsRef = useRef(settings);
+  settingsRef.current = settings;
+  // Fold mode only works where folding can be seen (the screen has been wide).
+  const foldMode = settings.foldToBake && fold.canDetect;
 
   const setLid = useCallback(
     (closed: boolean, at = Date.now()) =>
@@ -35,23 +41,27 @@ export function App() {
   useEffect(() => {
     if (synced.current) return;
     synced.current = true;
-    if (game.mold.closedAt === null) return;
+    if (game.mold.closedAt === null || !settings.foldToBake) return;
     if (fold.canDetect && fold.wide) setLid(false);
     else foldDispatch({ type: 'manual', closed: true });
-  }, [game.mold.closedAt, fold.canDetect, fold.wide, foldDispatch, setLid]);
+  }, [game.mold.closedAt, fold.canDetect, fold.wide, foldDispatch, setLid, settings.foldToBake]);
 
   // Folding / unfolding (or the lid button) opens and closes the mold.
   const lastClosed = useRef(fold.closed);
   useEffect(() => {
     if (fold.closed === lastClosed.current) return;
     lastClosed.current = fold.closed;
+    if (!foldMode) return;
     // Judge the bake at the moment of unfolding, not after the screen settled.
     setLid(fold.closed, fold.closed ? Date.now() : (fold.openedAt ?? Date.now()));
-  }, [fold.closed, fold.openedAt, setLid]);
+  }, [fold.closed, fold.openedAt, setLid, foldMode]);
 
   // While there is batter in the mold, going to the background counts as folding.
   const armed = game.mold.slots.some((s) => s.stage !== 'empty') || game.mold.closedAt !== null;
-  useEffect(() => foldDispatch({ type: 'arm', armed }), [armed, foldDispatch]);
+  useEffect(
+    () => foldDispatch({ type: 'arm', armed: armed && foldMode }),
+    [armed, foldMode, foldDispatch],
+  );
 
   // Customers come and go on a one-second clock. While the mold is shut (or the app is out of
   // sight) the shop is paused: nobody new arrives and those waiting lose no patience.
@@ -81,10 +91,6 @@ export function App() {
     return () => clearInterval(id);
   }, [update]);
 
-  // Sounds and vibration for what just happened. Audio unlocks on the first touch.
-  const [settings, setSettings] = useState<Settings>(loadSettings);
-  const settingsRef = useRef(settings);
-  settingsRef.current = settings;
   const player = useMemo(
     () =>
       createPlayer({
@@ -134,7 +140,7 @@ export function App() {
         game={game}
         update={update}
         wide={fold.wide}
-        canDetect={fold.canDetect}
+        canDetect={foldMode}
         onLid={onLid}
         onMenu={setSheet}
       />
