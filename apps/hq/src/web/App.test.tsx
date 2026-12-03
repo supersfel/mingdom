@@ -197,6 +197,17 @@ describe('App', () => {
     expect(within(todo).getByText('작업이 끝나면 카톡으로 알려준다')).toBeInTheDocument();
   });
 
+  it('splits home into a summary pane and a details pane (unfolded: left and right of the fold)', async () => {
+    render(<App />);
+    const apps = await screen.findByRole('region', { name: '내 앱' });
+    expect(apps.closest('.home__main')).not.toBeNull();
+    expect(screen.getByLabelText('이번 주 진행률 50%').closest('.home__main')).not.toBeNull();
+    expect(
+      screen.getByRole('region', { name: '지금 하는 일' }).closest('.home__side'),
+    ).not.toBeNull();
+    expect(screen.getByRole('region', { name: '최근 활동' }).closest('.home__side')).not.toBeNull();
+  });
+
   it('on a folded phone, shows one board column at a time with a switch', async () => {
     const user = userEvent.setup();
     render(<App />);

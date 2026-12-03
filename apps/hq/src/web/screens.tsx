@@ -62,69 +62,74 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
   const percent = Math.round(progress * 100);
 
   return (
-    <>
-      <ScreenHeader
-        eyebrow="mingdom"
-        title={headline(data)}
-        fetchedAt={data.fetchedAt}
-        loading={loading}
-        onRefresh={refresh}
-      />
-      <m.div className="stack" variants={listVariants} initial="hidden" animate="show">
-        <MyApps projects={data.projects} />
+    // Unfolded: two panes split at the fold. Left (summary) stays put, right (details) scrolls.
+    <div className="home">
+      <div className="home__main">
+        <ScreenHeader
+          eyebrow="mingdom"
+          title={headline(data)}
+          fetchedAt={data.fetchedAt}
+          loading={loading}
+          onRefresh={refresh}
+        />
+        <m.div className="stack" variants={listVariants} initial="hidden" animate="show">
+          <MyApps projects={data.projects} />
 
-        <div className="overview">
-          <Card
-            className="hero"
-            label={`이번 주 진행률 ${percent}%`}
-            onClick={() => navigate('tasks')}
-          >
-            <p className="hero__label">이번 주 진행률</p>
-            <p className="hero__value">
-              <CountUp value={percent} />
-              <span className="unit">%</span>
-            </p>
-            <div className="progress" aria-hidden>
-              <m.div
-                className="progress__bar"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: progress }}
-                transition={{ ...spring, delay: 0.15 }}
+          <div className="overview">
+            <Card
+              className="hero"
+              label={`이번 주 진행률 ${percent}%`}
+              onClick={() => navigate('tasks')}
+            >
+              <p className="hero__label">이번 주 진행률</p>
+              <p className="hero__value">
+                <CountUp value={percent} />
+                <span className="unit">%</span>
+              </p>
+              <div className="progress" aria-hidden>
+                <m.div
+                  className="progress__bar"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: progress }}
+                  transition={{ ...spring, delay: 0.15 }}
+                />
+              </div>
+              <p className="hero__caption">
+                {stats.doneThisWeek}개 완료 · 남은 일 {remaining}개
+              </p>
+            </Card>
+
+            <div className="grid">
+              <Stat
+                label="진행 중"
+                value={stats.inProgress}
+                tone="blue"
+                onClick={() => navigate('tasks')}
+              />
+              <Stat
+                label="할 일"
+                value={stats.todo}
+                tone="neutral"
+                onClick={() => navigate('tasks')}
+              />
+              <Stat
+                label="열린 PR"
+                value={stats.openPullRequests}
+                tone="green"
+                onClick={() => navigate('pulls')}
+              />
+              <Stat
+                label="이번 주 머지"
+                value={stats.mergedThisWeek}
+                tone="purple"
+                onClick={() => navigate('pulls')}
               />
             </div>
-            <p className="hero__caption">
-              {stats.doneThisWeek}개 완료 · 남은 일 {remaining}개
-            </p>
-          </Card>
-
-          <div className="grid">
-            <Stat
-              label="진행 중"
-              value={stats.inProgress}
-              tone="blue"
-              onClick={() => navigate('tasks')}
-            />
-            <Stat
-              label="할 일"
-              value={stats.todo}
-              tone="neutral"
-              onClick={() => navigate('tasks')}
-            />
-            <Stat
-              label="열린 PR"
-              value={stats.openPullRequests}
-              tone="green"
-              onClick={() => navigate('pulls')}
-            />
-            <Stat
-              label="이번 주 머지"
-              value={stats.mergedThisWeek}
-              tone="purple"
-              onClick={() => navigate('pulls')}
-            />
           </div>
-        </div>
+        </m.div>
+      </div>
 
+      <m.div className="stack home__side" variants={listVariants} initial="hidden" animate="show">
         <m.section variants={itemVariants} className="section" aria-labelledby="now-title">
           <h2 id="now-title">지금 하는 일</h2>
           {doing.length === 0 ? (
@@ -187,7 +192,7 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
           )}
         </m.section>
       </m.div>
-    </>
+    </div>
   );
 }
 
@@ -414,7 +419,7 @@ export function PullsScreen({ data, loading, refresh }: ScreenProps) {
       {data.pullRequests.length === 0 ? (
         <Empty emoji="📭" title="아직 PR이 없어요" />
       ) : (
-        <m.div className="list" variants={listVariants} initial="hidden" animate="show">
+        <m.div className="list list--pulls" variants={listVariants} initial="hidden" animate="show">
           {data.pullRequests.map((pr) => (
             <LinkRow key={pr.number} href={pr.url}>
               <PrIcon state={pr.state} />
