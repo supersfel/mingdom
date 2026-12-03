@@ -167,6 +167,16 @@ describe('App', () => {
     expect(await screen.findByText('한눈에 보기')).toBeInTheDocument();
   });
 
+  it('has a trips tab that lists the trips', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByLabelText('진행 중 1개');
+    const nav = screen.getByRole('navigation', { name: '메인 탭' });
+    await user.click(within(nav).getByRole('tab', { name: '여행' }));
+    expect(await screen.findByRole('heading', { name: '여행' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '엄마랑 나고야 열기' })).toBeInTheDocument();
+  });
+
   it('shows what is being worked on, with descriptions and categories', async () => {
     render(<App />);
     const now = await screen.findByRole('region', { name: '지금 하는 일' });

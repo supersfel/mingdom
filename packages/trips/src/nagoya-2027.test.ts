@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TRIP } from './trip.ts';
+import { NAGOYA_2027 as TRIP } from './nagoya-2027.ts';
 
 describe('the Nagoya trip', () => {
   it('runs five days in a row from Jan 12 to Jan 16, 2027', () => {
