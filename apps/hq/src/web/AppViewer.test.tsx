@@ -77,3 +77,13 @@ describe('vibrateFromApp (apps in a frame cannot buzz, so mingdom does it for th
     expect(vibrate).toHaveBeenCalledWith([1_000, 0, 20, 1, 1, 1, 1, 1, 1, 1]);
   });
 });
+
+describe('AppViewer and the page behind it', () => {
+  it('stops the dashboard from scrolling while an app is open', () => {
+    document.body.style.overflow = 'auto';
+    const { unmount } = render(<AppViewer app={app} onClose={() => {}} />);
+    expect(document.body.style.overflow).toBe('hidden');
+    unmount();
+    expect(document.body.style.overflow).toBe('auto');
+  });
+});
