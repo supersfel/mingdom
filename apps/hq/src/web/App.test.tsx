@@ -280,4 +280,36 @@ describe('App', () => {
     expect(document.documentElement.dataset.theme).toBe('light');
     localStorage.clear();
   });
+
+  it('when loading fails, also offers to sign in again (in case the login ran out)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('{}', { status: 502 })),
+    );
+    render(<App />);
+    expect(await screen.findByText(/불러오지 못했어요/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'GitHub로 다시 로그인' })).toHaveAttribute(
+      'href',
+      '/auth/login',
+    );
+  });
+
+  it('reloads by itself when the phone gets its connection back', async () => {
+    let online = false;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        if (!online) throw new TypeError('Failed to fetch');
+        return new Response(JSON.stringify(overview), { status: 200 });
+      }),
+    );
+    render(<App />);
+    expect(await screen.findByText(/불러오지 못했어요/)).toBeInTheDocument();
+
+    online = true;
+    act(() => {
+      window.dispatchEvent(new Event('online'));
+    });
+    expect(await screen.findByLabelText('진행 중 1개')).toBeInTheDocument();
+  });
 });
