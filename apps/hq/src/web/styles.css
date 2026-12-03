@@ -1380,3 +1380,58 @@ h2 {
   background: var(--text);
   color: var(--bg);
 }
+
+/* "내 앱" opened inside mingdom: the app fills the screen, a small pill brings you back. */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  animation: viewer-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.viewer__frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.viewer__close {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 6px);
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  /* Over any app's colors: a fixed dark pill with light text. */
+  color: #fff;
+  background: rgb(20 22 28 / 0.72);
+  backdrop-filter: blur(6px);
+  opacity: 0.85;
+  transition:
+    opacity 0.2s,
+    transform 0.12s;
+}
+.viewer__close:active {
+  transform: scale(0.94);
+}
+.viewer__close:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+@keyframes viewer-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer {
+    animation: none;
+  }
+}

@@ -77,3 +77,12 @@ describe('service worker', () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 });
+
+describe('inside the mingdom app', () => {
+  it('can be shown inside mingdom, and nowhere else', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const headers = readFileSync(resolve(process.cwd(), 'public/_headers'), 'utf8');
+    expect(headers).toContain('frame-ancestors https://mingdom-hq.supersfel.workers.dev;');
+  });
+});

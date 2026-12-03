@@ -129,6 +129,17 @@ describe('App', () => {
     expect(within(apps).queryByRole('link', { name: /관리 대시보드/ })).toBeNull();
   });
 
+  it('opens an app inside mingdom instead of a browser tab', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const apps = await screen.findByRole('region', { name: '내 앱' });
+    await user.click(within(apps).getByRole('link', { name: '붕어빵 가게 열기' }));
+    const view = screen.getByRole('dialog', { name: '붕어빵 가게' });
+    expect(view.querySelector('iframe')).toHaveAttribute('src', 'https://bungeoppang.example.dev');
+    await user.click(screen.getByRole('button', { name: 'mingdom으로 돌아가기' }));
+    expect(screen.queryByRole('dialog', { name: '붕어빵 가게' })).toBeNull();
+  });
+
   it('offers to install itself when the browser allows it', async () => {
     const user = userEvent.setup();
     render(<App />);

@@ -146,5 +146,7 @@ describe('GET /api/overview', () => {
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("script-src 'self'");
     expect(csp).toContain("frame-ancestors 'none'");
+    // Only our own apps may be shown inside (the "내 앱" viewer).
+    expect(csp).toContain('frame-src https://*.supersfel.workers.dev');
   });
 });

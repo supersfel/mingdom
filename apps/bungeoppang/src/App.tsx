@@ -24,6 +24,7 @@ import {
   rescue,
   spawnCustomer,
 } from './game/state.ts';
+import { buzz } from './embed.ts';
 import { ModeChoice } from './ModeChoice.tsx';
 import { useDevice } from './useDevice.ts';
 import { useFold } from './useFold.ts';
@@ -113,9 +114,7 @@ export function App() {
       createPlayer({
         makeSound,
         makeHum,
-        vibrate: (pattern) => {
-          if ('vibrate' in navigator) navigator.vibrate(pattern);
-        },
+        vibrate: (pattern) => buzz(pattern),
       }),
     [],
   );

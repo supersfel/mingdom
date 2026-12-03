@@ -73,6 +73,8 @@ export function createApp({
         connectSrc: ["'self'"],
         manifestSrc: ["'self'"],
         workerSrc: ["'self'"],
+        // Only our own apps, shown inside mingdom by the "내 앱" viewer.
+        frameSrc: ['https://*.supersfel.workers.dev'],
         frameAncestors: ["'none'"],
         baseUri: ["'none'"],
         formAction: ["'none'"],
