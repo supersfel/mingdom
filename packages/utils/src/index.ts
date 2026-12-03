@@ -10,3 +10,4 @@ export {
   type Rgba,
 } from './contrast';
 export { checkThemePairs, readThemeTokens, type PairProblem, type Tokens } from './theme';
+export { deployTargets } from './deploy-targets';

@@ -37,7 +37,7 @@
 5. 앱에 영향이 있으면 그 앱의 `PROJECT.md`를 갱신하고, PR을 올린다 (`.github/pull_request_template.md` 형식). 본문에 `Closes #<이슈번호>`를 넣는다.
 6. **셀프리뷰**: diff 전체를 리뷰어 입장에서 다시 읽고, 찾은 문제는 고쳐서 커밋한다. 리뷰 결과를 PR 코멘트로 남긴다.
 7. squash merge 후 브랜치를 삭제하고 `main`으로 돌아온다. 이슈는 자동으로 닫히고 보드에서 `Done`이 된다.
-8. **배포된 앱에 영향이 있으면 머지 직후 바로 배포**한다 (`.claude/skills/deploy`). 보고에는 대시보드 주소(https://mingdom-hq.supersfel.workers.dev)와 바뀐 앱 주소를 넣어, 사용자가 대시보드에서 진행 상황을 보게 한다.
+8. **배포는 머지하면 GitHub Actions가 자동으로** 한다 (바뀐 앱만, `.github/workflows/deploy.yml`). Claude는 Deploy 실행이 성공했는지 확인하고, 실패하면 고친다. 손으로 배포는 토큰이 없을 때만 (`.claude/skills/deploy`). 보고에는 대시보드 주소(https://mingdom-hq.supersfel.workers.dev)와 바뀐 앱 주소를 넣어, 사용자가 대시보드에서 진행 상황을 보게 한다.
 
 한 PR은 한 가지 목적만 담는다. 큰 작업은 여러 PR로 쪼갠다.
 

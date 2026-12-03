@@ -1,20 +1,30 @@
 ---
 name: deploy
-description: mingdom 앱을 Cloudflare Workers(정적 자산 포함)에 무료로 배포하거나, 처음 배포 환경(로그인, GitHub OAuth App, 비밀값)을 세팅할 때 사용한다. 현재 대상은 apps/hq 대시보드.
+description: mingdom 앱의 Cloudflare Workers 배포. 머지하면 GitHub Actions가 바뀐 앱만 자동 배포하므로, 배포 결과를 확인하거나 실패를 고칠 때, 손으로 배포해야 할 때, 새 앱의 첫 배포 환경(로그인, GitHub OAuth App, 비밀값, 자동 배포 토큰)을 세팅할 때 사용한다.
 ---
 
 # deploy: Cloudflare 무료 배포
 
 비용 0원 원칙(CLAUDE.md 9번)을 지킨다. 카드 등록이 필요한 화면이 나오면 멈추고 사용자에게 묻는다.
 
-## 매번 배포 (세팅이 끝난 뒤)
+## 매번 배포: 자동 (GitHub Actions)
 
-`main`에 머지된 뒤 배포한다.
+`main`에 머지되면 `.github/workflows/deploy.yml`이 **바뀐 앱만** 배포한다. Claude가 손으로 배포하지 않는다.
+
+- 바뀐 앱 고르기: `scripts/deploy-targets.mjs` (`@mingdom/utils`의 `deployTargets`). `apps/<앱>/`이 바뀐 앱만,
+  `packages/`·`pnpm-lock.yaml`·`tsconfig.base.json` 등 공유 파일이 바뀌면 전부. 문서·규칙만 바뀌면 배포 없음.
+  배포 대상은 `wrangler.jsonc`와 `deploy` 스크립트가 있는 앱 (새 앱도 자동으로 포함).
+- 배포 전에 `pnpm check`를 다시 돌린다. 실패하면 배포하지 않는다.
+- 전체 다시 배포: Actions 탭 → Deploy → Run workflow (`gh workflow run deploy.yml`).
+- 머지 후 확인: `gh run list --workflow deploy.yml --limit 1` → `gh run watch <id> --exit-status`. 실패하면 로그(`gh run view <id> --log-failed`)를 보고 고친다.
+- 필요한 비밀값: 레포 secret `CLOUDFLARE_API_TOKEN` (아래 "자동 배포 토큰"). 없으면 job이 실패하지 않고 건너뛴다(notice).
+
+손으로 배포 (토큰이 없거나 Actions가 막혔을 때만):
 
 ```bash
 git switch main && git pull --ff-only
 pnpm check
-pnpm --filter hq deploy     # vite build && wrangler deploy
+cd apps/<앱> && CI=1 pnpm run deploy     # vite build && wrangler deploy
 ```
 
 배포 후 확인:
@@ -50,6 +60,15 @@ hq는 2026-12-02에 세팅을 끝냈다: `https://mingdom-hq.supersfel.workers.d
    - 확인: `wrangler secret list`로 이름만 보고, ego lite로 `/auth/login` → 대시보드가 뜨는지 본다.
    - 실패하면 `wrangler tail`을 켜고 다시 시도한다. 콜백은 `auth callback failed: ...`로 원인(예: `incorrect_client_credentials`)을 남긴다.
 6. `PROJECT.md`의 `url`, 상태를 갱신하고 이슈를 닫는다.
+
+### 자동 배포 토큰 (한 번만, 사용자가 직접)
+
+1. **Cloudflare 토큰 만들기**: https://dash.cloudflare.com/profile/api-tokens → Create Token → 템플릿 **"Edit Cloudflare Workers"** → Use template.
+   Account Resources는 내 계정, Zone Resources는 All zones(또는 없음) → Continue → Create Token → **복사** (한 번만 보임).
+2. **GitHub에 넣기**: https://github.com/supersfel/mingdom/settings/secrets/actions/new
+   이름 `CLOUDFLARE_API_TOKEN`, 값에 붙여넣기 → Add secret.
+3. Claude 확인: `gh secret list`로 **이름만** 확인하고 `gh workflow run deploy.yml`로 시험 배포.
+   계정 ID(`CLOUDFLARE_ACCOUNT_ID`)는 비밀이 아니라 워크플로에 적혀 있다.
 
 주의: 대시보드에서 `vars`를 고쳐도 다음 `wrangler deploy`가 `wrangler.jsonc` 값으로 되돌린다. 공개값은 항상 `wrangler.jsonc`에서 관리한다.
 
