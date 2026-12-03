@@ -541,4 +541,24 @@ describe('trips tab', () => {
       expect(second[0]).toHaveTextContent('17:00–18:00'); // evening view place waits for the evening
     });
   });
+  describe('whole-trip overview and day route', () => {
+    beforeEach(() => localStorage.clear());
+    it('lists every day with its stops and times, and opens the day as a Google Maps route', async () => {
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      await user.click(screen.getByRole('button', { name: '나고야성 고르기' }));
+      await user.click(screen.getByRole('button', { name: '오스 상점가 고르기' }));
+      await user.click(screen.getByRole('button', { name: '미라이 타워 (나고야 TV탑) 고르기' }));
+      await user.click(screen.getByRole('tab', { name: '코스' }));
+      const overview = screen.getByRole('region', { name: '전체 일정' });
+      expect(within(overview).getByText(/1월 12일/)).toBeInTheDocument();
+      expect(within(overview).getByText(/1월 13일/)).toBeInTheDocument();
+      expect(overview).toHaveTextContent('나고야성');
+      expect(overview).toHaveTextContent('오스 상점가');
+      const route = screen.getByRole('link', { name: /하루 경로/ });
+      expect(route).toHaveAttribute('href', expect.stringContaining('google.com/maps'));
+    });
+  });
 });
