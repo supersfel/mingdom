@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { REGULAR_NAMES, regularLevel } from './game/regulars.ts';
+import { Bun } from './art/Bun.tsx';
 import { FILLING_NAME } from './game/labels.ts';
 import type { Filling, Order } from './game/types.ts';
 
@@ -31,6 +32,18 @@ export function Face({ variant, mood }: { variant: number; mood: Mood }) {
   );
 }
 
+/** One dot per filling, for the "more waiting" chip. */
+const FILLING_DOT: Record<Filling, string> = {
+  redBean: '#9a4331',
+  custard: '#f2c14e',
+  sweetPotato: '#e8a33c',
+  choco: '#5a3420',
+  pizza: '#e8705a',
+  cheese: '#f8dc72',
+  pumpkin: '#f0a020',
+  greenTea: '#8fbf6a',
+};
+
 /** Tickets that fit side by side on the mold; the rest wait off to the right. */
 const SHOWN = 3;
 
@@ -52,6 +65,7 @@ export function CustomerLine({
 }) {
   const line = useRef<HTMLDivElement>(null);
   const more = customers.length - SHOWN;
+  const hidden = customers.slice(SHOWN);
   // Next tickets slide in; past the end, back to the first.
   const seeMore = () => {
     const el = line.current;
@@ -83,7 +97,11 @@ export function CustomerLine({
               >
                 <span className="ticket__clip" aria-hidden />
                 <Face variant={c.face} mood={mood} />
-                <span className="ticket__want">{want}</span>
+                <span className="ticket__art" aria-hidden>
+                  <Bun look="perfect" filling={c.filling} />
+                  <b>×{c.count}</b>
+                </span>
+                <span className="ticket__want">{FILLING_NAME[c.filling]}</span>
                 {level > 0 && (
                   <span className="ticket__regular" aria-hidden>
                     {'♥'.repeat(level)}
@@ -91,12 +109,12 @@ export function CustomerLine({
                 )}
                 {edge && (
                   <span className={`ticket__edge ticket__edge--${c.edge}`} aria-hidden>
-                    {edge}
+                    {c.edge === 'with' ? '바삭' : '무테'}
                   </span>
                 )}
                 {c.bulk && (
                   <span className="ticket__bulk" aria-hidden>
-                    단체 주문
+                    단체
                   </span>
                 )}
                 <span className="patience" aria-hidden>
@@ -112,9 +130,16 @@ export function CustomerLine({
           type="button"
           className="tickets__more"
           aria-label={`줄 선 손님 ${more}명 더 보기`}
+          title={hidden.map((c) => `${FILLING_NAME[c.filling]} ${c.count}개`).join(', ')}
           onClick={seeMore}
         >
-          +{more}명
+          <span aria-hidden>
+            {hidden.map((c) => (
+              <i key={c.id} style={{ boxShadow: `inset 0 0 0 3px ${FILLING_DOT[c.filling]}` }}>
+                {c.count}
+              </i>
+            ))}
+          </span>
         </button>
       )}
     </section>

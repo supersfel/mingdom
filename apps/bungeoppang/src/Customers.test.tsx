@@ -50,7 +50,7 @@ describe('customers', () => {
 
     now += 16_000;
     act(() => vi.advanceTimersByTime(1_000));
-    expect(within(line).getByText('팥 1개')).toBeInTheDocument();
+    expect(within(line).getByText('팥')).toBeInTheDocument();
   });
 
   it('love a crispy edge: the normal price, but the shop gets known for it', async () => {
@@ -142,7 +142,7 @@ describe('a customer who cares about the edge', () => {
     seed({ money: 0, tray: [bread(1, 'perfect')], customers: [{ ...customer(1), edge: 'with' }] });
     render(<App />);
     const ticket = screen.getByRole('button', { name: '팥 1개 · 테두리 바삭 건네기' });
-    expect(within(ticket).getByText('테두리 바삭')).toBeInTheDocument();
+    expect(within(ticket).getByText('바삭')).toBeInTheDocument();
     await userEvent.click(ticket);
     expect(screen.getByRole('alert')).toHaveTextContent('테두리 바삭 팥 붕어빵이 1개 더 필요해요');
   });

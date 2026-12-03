@@ -243,8 +243,8 @@ export const customerEveryMs = (g: GameState) =>
     ),
   );
 
-/** Share of customers who ask for the edge, or for none: 10%, up to 25% at a famous shop. */
-export const edgeChance = (g: GameState) => 0.1 + 0.15 * rep(g);
+/** Share of customers who ask for the edge, or for none: 5%, up to 15% at a famous shop (kept rare so the game stays easy). */
+export const edgeChance = (g: GameState) => 0.05 + 0.1 * rep(g);
 
 /** Customers of a well-known shop wait longer (×1 to ×1.25). */
 export const patienceBonus = (g: GameState) => 1 + 0.25 * rep(g);

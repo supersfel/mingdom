@@ -36,9 +36,9 @@ describe('a long line', () => {
     );
     render(<App />);
     expect(screen.getAllByRole('button', { name: '팥 1개 건네기' })).toHaveLength(5);
-    expect(screen.getByRole('button', { name: '줄 선 손님 2명 더 보기' })).toHaveTextContent(
-      '+2명',
-    );
+    const more = screen.getByRole('button', { name: '줄 선 손님 2명 더 보기' });
+    expect(more).toHaveTextContent('11');
+    expect(more).toHaveAttribute('title', '팥 1개, 팥 1개');
   });
 
   it('has no extra chip for three or fewer', () => {
