@@ -43,6 +43,12 @@ item=$(gh project item-add 2 --owner supersfel --url "$url" --format json --jq .
 - **나중에 할 일**(대기열): `Todo` (`f75ad846`) — 보드에 넣기만 하면 기본이 Todo가 아니므로 명시한다.
 - 하던 일을 멈추고 급한 일로 넘어가면, 멈춘 일은 `Todo`로 돌리고 이슈 코멘트에 어디까지 했는지 남긴다.
 - 막히면 `blocked` 레이블 + 이유 코멘트.
+- **클라우드 세션**에서는 `gh project`가 막힌다. `status.sh`가 대신 `status:todo`/`status:progress` 레이블을 달고, Board 워크플로가 보드를 옮긴다. 손으로 할 때도 레이블로:
+
+```bash
+gh api repos/supersfel/mingdom/issues/<번호>/labels -f 'labels[]=status:progress'
+gh api -X DELETE repos/supersfel/mingdom/issues/<번호>/labels/status:todo
+```
 
 ```bash
 gh project item-edit --id "$item" --project-id PVT_kwHOBODxms4BuPN9 \

@@ -24,8 +24,12 @@ done
 if [ -z "$issue" ]; then
   [ -n "$title" ] && [ -n "$labels" ] && [ -f "$body" ] || die "need --title, --labels and --body <file> (or --issue N)"
   case $title in *:*) echo "flow: note — titles go without a '앱:' prefix (labels say where)" >&2 ;; esac
-  url=$(gh issue create --title "$title" --body-file "$body" --label "$labels")
-  issue=${url##*/}
+  # REST, not `gh issue create` (GraphQL): cloud sessions only reach the repo's REST API.
+  label_args=()
+  IFS=',' read -ra label_list <<<"$labels"
+  for l in "${label_list[@]}"; do label_args+=(-f "labels[]=$l"); done
+  read -r issue url < <(gh api "repos/$OWNER/mingdom/issues" -f title="$title" -F body=@"$body" \
+    "${label_args[@]}" --jq '"\(.number) \(.html_url)"')
   echo "flow: created #$issue $url"
 fi
 
