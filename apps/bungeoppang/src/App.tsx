@@ -53,12 +53,12 @@ export function App() {
   const armed = game.mold.slots.some((s) => s.stage !== 'empty') || game.mold.closedAt !== null;
   useEffect(() => foldDispatch({ type: 'arm', armed }), [armed, foldDispatch]);
 
-  // Customers come and go on a one-second clock. While the mold is shut (or the phone folded)
-  // the shop is paused: nobody new arrives and those waiting lose no patience.
+  // Customers come and go on a one-second clock. While the mold is shut (or the app is out of
+  // sight) the shop is paused: nobody new arrives and those waiting lose no patience.
   const gameRef = useRef(game);
   gameRef.current = game;
   const foldedRef = useRef(false);
-  foldedRef.current = fold.canDetect && fold.closed;
+  foldedRef.current = fold.hidden;
   const lastSpawn = useRef(Date.now());
   const lastTick = useRef(Date.now());
   useEffect(() => {
@@ -134,7 +134,6 @@ export function App() {
         game={game}
         update={update}
         wide={fold.wide}
-        folded={fold.canDetect && fold.closed}
         canDetect={fold.canDetect}
         onLid={onLid}
         onMenu={setSheet}

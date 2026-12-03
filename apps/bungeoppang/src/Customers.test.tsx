@@ -96,25 +96,29 @@ describe('a customer wishing for a locked filling', () => {
     expect(screen.getByRole('dialog', { name: '상점' })).toBeInTheDocument();
   });
 
-  it('wait without losing patience while the phone is folded', async () => {
+  it('wait without losing patience while the app is out of sight, and stay on the cover screen', async () => {
     vi.useFakeTimers({
       toFake: ['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'],
     });
     seed({ customers: [customer(1)] });
     render(<App />);
-    const resize = (w: number) =>
-      act(async () => {
-        Object.defineProperty(window, 'innerWidth', { configurable: true, value: w });
-        window.dispatchEvent(new Event('resize'));
-        vi.advanceTimersToNextFrame();
+    const hide = (hidden: boolean) =>
+      act(() => {
+        Object.defineProperty(document, 'hidden', { configurable: true, value: hidden });
+        document.dispatchEvent(new Event('visibilitychange'));
       });
-    await resize(412);
-    expect(screen.queryByRole('region', { name: '손님' })).toBeNull();
+    hide(true);
     for (let i = 0; i < 90; i++) {
       now += 1_000;
       act(() => vi.advanceTimersByTime(1_000));
     }
-    await resize(940);
+    hide(false);
+    // Back on the cover screen (folded) the shop is still open to play with buttons.
+    await act(async () => {
+      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });
+      window.dispatchEvent(new Event('resize'));
+      vi.advanceTimersToNextFrame();
+    });
     act(() => vi.advanceTimersByTime(1_000));
     expect(screen.getByRole('button', { name: '팥 1개 건네기' })).toBeInTheDocument();
   });
