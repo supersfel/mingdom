@@ -43,7 +43,8 @@ const isOrder = (v: unknown) =>
   isNum(v.arrivedAt) &&
   isNum(v.patienceMs) &&
   isNum(v.face) &&
-  (v.edge === undefined || v.edge === 'with' || v.edge === 'without');
+  (v.edge === undefined || v.edge === 'with' || v.edge === 'without') &&
+  (v.bulk === undefined || typeof v.bulk === 'boolean');
 const listOf = (v: unknown, check: (x: unknown) => boolean, max: number) =>
   Array.isArray(v) && v.length <= max && v.every(check);
 

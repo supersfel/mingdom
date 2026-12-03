@@ -40,6 +40,8 @@ export interface Order {
   face: number;
   /** Some customers care about the crispy edge: only with it, or only without. */
   edge?: 'with' | 'without';
+  /** A special customer buying for a crowd (단체 주문): many breads, a long wait, a bonus. */
+  bulk?: boolean;
 }
 
 export type UpgradeId =
