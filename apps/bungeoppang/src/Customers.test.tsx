@@ -196,3 +196,21 @@ describe('mistakes (not just right, or no batter on top)', () => {
     ).toBeInTheDocument();
   });
 });
+
+describe('the rack summary', () => {
+  it('says how many of each kind are on the rack', () => {
+    seed({
+      tray: [
+        bread(1, 'perfect'),
+        { ...bread(2, 'perfect'), wings: true },
+        { ...bread(3, 'perfect'), filling: 'custard' },
+        bread(4, 'raw'),
+      ],
+    });
+    render(<App />);
+    const list = screen.getByRole('list', { name: '진열대에 있는 것' });
+    expect(within(list).getByLabelText('팥 2개, 테두리 바삭 1개')).toBeInTheDocument();
+    expect(within(list).getByLabelText('슈크림 1개')).toBeInTheDocument();
+    expect(within(list).getByLabelText('버릴 실수 빵 1개')).toBeInTheDocument();
+  });
+});
