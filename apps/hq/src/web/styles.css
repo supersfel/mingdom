@@ -719,6 +719,19 @@ h2 {
   color: var(--on-accent);
   background: var(--accent-strong);
 }
+.error-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.button--quiet {
+  display: inline-grid;
+  place-items: center;
+  text-decoration: none;
+  background: var(--press);
+  color: var(--text);
+}
 
 .skeleton {
   margin-top: 8px;

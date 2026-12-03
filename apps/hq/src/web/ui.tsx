@@ -281,10 +281,19 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
         🛰️
       </div>
       <p className="empty__title">데이터를 불러오지 못했어요</p>
-      <p className="empty__body">GitHub 연결을 확인하고 다시 시도해 주세요.</p>
-      <m.button type="button" className="button" whileTap={{ scale: 0.96 }} onClick={onRetry}>
-        다시 시도
-      </m.button>
+      <p className="empty__body">
+        인터넷이 연결되면 저절로 다시 불러와요.
+        <br />
+        계속 안 되면 다시 로그인해 보세요.
+      </p>
+      <div className="error-state__actions">
+        <m.button type="button" className="button" whileTap={{ scale: 0.96 }} onClick={onRetry}>
+          다시 시도
+        </m.button>
+        <m.a className="button button--quiet" href="/auth/login" whileTap={{ scale: 0.96 }}>
+          GitHub로 다시 로그인
+        </m.a>
+      </div>
     </div>
   );
 }

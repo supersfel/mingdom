@@ -3,6 +3,8 @@ import type { Overview } from '../shared/types.ts';
 import { checkForUpdate } from './update.ts';
 
 const AUTO_REFRESH_MS = 60_000;
+/** After a failed load, try again by itself (a phone waking up often has no network for a moment). */
+const RETRY_MS = [3_000, 10_000, 30_000];
 
 export interface OverviewState {
   data: Overview | null;
@@ -19,6 +21,7 @@ export function useOverview(): OverviewState {
   const [needsLogin, setNeedsLogin] = useState(false);
   const [loading, setLoading] = useState(true);
   const controller = useRef<AbortController | null>(null);
+  const retry = useRef<{ timer?: ReturnType<typeof setTimeout>; count: number }>({ count: 0 });
 
   const refresh = useCallback(() => {
     // Pull-to-refresh / the refresh button also picks up a newly deployed version.
@@ -26,6 +29,7 @@ export function useOverview(): OverviewState {
     controller.current?.abort();
     const ctrl = new AbortController();
     controller.current = ctrl;
+    clearTimeout(retry.current.timer);
     setLoading(true);
 
     fetch('/api/overview', { signal: ctrl.signal })
@@ -39,10 +43,16 @@ export function useOverview(): OverviewState {
         setData((await res.json()) as Overview);
         setNeedsLogin(false);
         setError(false);
+        retry.current.count = 0;
       })
       .catch((e: unknown) => {
         if (e instanceof DOMException && e.name === 'AbortError') return;
         setError(true);
+        const wait = RETRY_MS[retry.current.count];
+        if (wait !== undefined) {
+          retry.current.count += 1;
+          retry.current.timer = setTimeout(refresh, wait);
+        }
       })
       .finally(() => {
         if (controller.current === ctrl) setLoading(false);
@@ -59,8 +69,17 @@ export function useOverview(): OverviewState {
       if (document.visibilityState === 'visible') refresh();
     };
     document.addEventListener('visibilitychange', onVisible);
+    // Connection back (wifi reconnected, out of the subway): load again right away.
+    const onOnline = () => {
+      retry.current.count = 0;
+      refresh();
+    };
+    window.addEventListener('online', onOnline);
+    const pending = retry.current;
     return () => {
       clearInterval(timer);
+      clearTimeout(pending.timer);
+      window.removeEventListener('online', onOnline);
       document.removeEventListener('visibilitychange', onVisible);
       controller.current?.abort();
     };
