@@ -1,6 +1,7 @@
 import { NAGOYA_2027 } from './nagoya-2027.ts';
 import type { Trip } from './plan.ts';
 
+export * from './course.ts';
 export * from './places.ts';
 export { PLACES } from './places-data.ts';
 export * from './plan.ts';

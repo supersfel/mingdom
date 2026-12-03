@@ -1,0 +1,84 @@
+import { describe, expect, it } from 'vitest';
+import {
+  addToDay,
+  courseWarnings,
+  daysUsing,
+  moveInDay,
+  parseCourse,
+  removeFromDay,
+  type Course,
+} from './course.ts';
+import type { Place } from './places.ts';
+
+const place = (id: string, extra: Partial<Place> = {}): Place => ({
+  id,
+  name: id,
+  ja: id,
+  area: 'nagoya',
+  category: 'sight',
+  blurb: '',
+  map: id,
+  checked: '2026-12-03',
+  sources: [{ label: 's', url: 'https://example.com' }],
+  ...extra,
+});
+
+describe('editing a course', () => {
+  it('adds a place to the end of a day once', () => {
+    let c: Course = {};
+    c = addToDay(c, '2027-01-12', 'a');
+    c = addToDay(c, '2027-01-12', 'b');
+    c = addToDay(c, '2027-01-12', 'a');
+    expect(c).toEqual({ '2027-01-12': ['a', 'b'] });
+  });
+  it('removes a place and drops empty days', () => {
+    const c = removeFromDay({ '2027-01-12': ['a'], '2027-01-13': ['b'] }, '2027-01-12', 'a');
+    expect(c).toEqual({ '2027-01-13': ['b'] });
+  });
+  it('moves a place up or down, staying in range', () => {
+    const c: Course = { d: ['a', 'b', 'c'] };
+    expect(moveInDay(c, 'd', 'c', -1).d).toEqual(['a', 'c', 'b']);
+    expect(moveInDay(c, 'd', 'a', -1).d).toEqual(['a', 'b', 'c']);
+    expect(moveInDay(c, 'd', 'c', 1).d).toEqual(['a', 'b', 'c']);
+  });
+  it('never mutates its input', () => {
+    const c: Course = { d: ['a', 'b'] };
+    moveInDay(c, 'd', 'b', -1);
+    addToDay(c, 'd', 'z');
+    expect(c).toEqual({ d: ['a', 'b'] });
+  });
+  it('tells which days already use a place', () => {
+    expect(daysUsing({ x: ['a'], y: ['a', 'b'], z: ['b'] }, 'a')).toEqual(['x', 'y']);
+  });
+});
+
+describe('parseCourse', () => {
+  it('reads saved json and keeps only known place ids', () => {
+    const raw = JSON.stringify({ '2027-01-12': ['a', 'ghost'], '2027-01-13': ['ghost'] });
+    expect(parseCourse(raw, new Set(['a']))).toEqual({ '2027-01-12': ['a'] });
+  });
+  it('survives garbage', () => {
+    for (const raw of [null, '', 'not json', '[]', '{"d":"a"}', '{"d":[1,null]}'])
+      expect(parseCourse(raw, new Set(['a']))).toEqual({});
+  });
+});
+
+describe('courseWarnings', () => {
+  const places = [
+    place('open'),
+    place('shut', { closedWeekdays: [2] }), // Tuesday
+    place('maybe', { checkDates: { '2027-01-12': '확인 필요 이유' } }),
+    place('late', { hours: '평일 14:00–24:00' }),
+  ];
+  const day = '2027-01-12'; // Tuesday
+  it('warns about closed and unconfirmed places, nothing for open ones', () => {
+    const w = courseWarnings({ [day]: ['open', 'shut', 'maybe'] }, places, day);
+    expect(w).toEqual([
+      { placeId: 'shut', kind: 'closed', text: '매주 화요일 휴무' },
+      { placeId: 'maybe', kind: 'check', text: '확인 필요 이유' },
+    ]);
+  });
+  it('is empty for a day with no course', () => {
+    expect(courseWarnings({}, places, day)).toEqual([]);
+  });
+});

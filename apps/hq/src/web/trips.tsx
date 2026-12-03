@@ -1,7 +1,12 @@
 import { m } from 'motion/react';
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   SITUATIONS,
+  addToDay,
+  courseWarnings,
+  moveInDay,
+  parseCourse,
+  removeFromDay,
   TAG_LABEL,
   TRIPS,
   defaultStop,
@@ -16,6 +21,7 @@ import {
   toLocalDate,
   tripRange,
   tripStatus,
+  type Course,
   type Day,
   type Place,
   type PlaceArea,
@@ -113,7 +119,8 @@ export function TripsView({
 function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack: () => void }) {
   const status = tripStatus(today, trip.days);
   const [dayIndex, setDayIndex] = useState(status.kind === 'during' ? status.dayIndex : 0);
-  const [view, setView] = useState<'plan' | 'places'>('plan');
+  const [view, setView] = useState<'plan' | 'places' | 'course'>('plan');
+  const [course, setCourse] = useCourse(trip.id);
   const day = trip.days[dayIndex] ?? trip.days[0];
   if (!day) return null;
 
@@ -135,7 +142,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       </header>
 
       <div className="trip-views" role="tablist" aria-label="보기">
-        {(['plan', 'places'] as const).map((v) => (
+        {(['plan', 'places', 'course'] as const).map((v) => (
           <button
             key={v}
             type="button"
@@ -144,7 +151,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
             className={`trip-view ${view === v ? 'is-active' : ''}`}
             onClick={() => setView(v)}
           >
-            {v === 'plan' ? '일정' : '후보'}
+            {VIEW_LABEL[v]}
           </button>
         ))}
       </div>
@@ -175,14 +182,18 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       {view === 'plan' ? (
         /* Keyed by date: a new day starts on its own first time slot with options. */
         <DayView key={day.date} day={day} index={dayIndex} />
+      ) : view === 'places' ? (
+        <Candidates date={day.date} course={course} onChange={setCourse} />
       ) : (
-        <Candidates date={day.date} />
+        <CourseView date={day.date} course={course} onChange={setCourse} />
       )}
 
       <p className="trip__foot">
         {view === 'plan'
           ? '시간을 누르면 그 시간에 갈아탈 옵션과 지도가 나와요. "확정"은 예약한 것, 나머지는 후보예요.'
-          : '시간·휴관일은 출처 페이지 기준이에요. 연말연시·겨울엔 바뀔 수 있어 가기 전 한 번 더 확인하세요.'}
+          : view === 'places'
+            ? '시간·휴관일은 출처 페이지 기준이에요. 연말연시·겨울엔 바뀔 수 있어 가기 전 한 번 더 확인하세요.'
+            : '고른 코스는 이 폰에만 저장돼요.'}
       </p>
     </div>
   );
@@ -429,7 +440,15 @@ const AREAS: { id: PlaceArea | null; label: string }[] = [
 ];
 
 /** Course candidates with hours and whether each is open on the chosen day. */
-function Candidates({ date }: { date: string }) {
+function Candidates({
+  date,
+  course,
+  onChange,
+}: {
+  date: string;
+  course: Course;
+  onChange: (next: Course) => void;
+}) {
   const [area, setArea] = useState<PlaceArea | null>(null);
   const places = PLACES.filter((p) => !area || p.area === area);
   return (
@@ -453,7 +472,13 @@ function Candidates({ date }: { date: string }) {
       <ul className="places__list">
         {places.map((p) => (
           <li key={p.id}>
-            <PlaceCard place={p} date={date} />
+            <PlaceCard
+              place={p}
+              date={date}
+              chosen={course[date]?.includes(p.id) ?? false}
+              onChange={onChange}
+              course={course}
+            />
           </li>
         ))}
       </ul>
@@ -461,7 +486,19 @@ function Candidates({ date }: { date: string }) {
   );
 }
 
-function PlaceCard({ place, date }: { place: Place; date: string }) {
+function PlaceCard({
+  place,
+  date,
+  chosen,
+  course,
+  onChange,
+}: {
+  place: Place;
+  date: string;
+  chosen: boolean;
+  course: Course;
+  onChange: (next: Course) => void;
+}) {
   const status = placeStatus(place, date);
   return (
     <article className={`place place--${status.kind}`} aria-label={place.name}>
@@ -501,6 +538,130 @@ function PlaceCard({ place, date }: { place: Place; date: string }) {
         ))}
       </div>
       <p className="place__checked">{place.checked} 확인</p>
+      <button
+        type="button"
+        className={`place__add ${chosen ? 'is-chosen' : ''}`}
+        aria-label={`${place.name} ${chosen ? '코스에서 빼기' : '코스에 담기'}`}
+        onClick={() =>
+          onChange(
+            chosen ? removeFromDay(course, date, place.id) : addToDay(course, date, place.id),
+          )
+        }
+      >
+        {chosen ? '✓ 코스에 담음' : '+ 이 날 코스에 담기'}
+      </button>
     </article>
+  );
+}
+
+const VIEW_LABEL = { plan: '일정', places: '후보', course: '코스' } as const;
+
+const courseKey = (tripId: string) => `mingdom.trips.course.${tripId}`;
+
+/** The chosen course, kept in this phone's localStorage (no account, no server). */
+function useCourse(tripId: string): [Course, (next: Course) => void] {
+  const known = useMemo(() => new Set(PLACES.map((p) => p.id)), []);
+  const [course, setCourse] = useState<Course>(() => {
+    try {
+      return parseCourse(localStorage.getItem(courseKey(tripId)), known);
+    } catch {
+      return {};
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(courseKey(tripId), JSON.stringify(course));
+    } catch {
+      // Private mode or full storage: the course still works until the tab closes.
+    }
+  }, [course, tripId]);
+  return [course, setCourse];
+}
+
+/** One day's chosen course, in visiting order, with warnings for closed places. */
+function CourseView({
+  date,
+  course,
+  onChange,
+}: {
+  date: string;
+  course: Course;
+  onChange: (next: Course) => void;
+}) {
+  const byId = useMemo(() => new Map(PLACES.map((p) => [p.id, p])), []);
+  const ids = course[date] ?? [];
+  const warnings = courseWarnings(course, PLACES, date);
+  if (!ids.length)
+    return (
+      <section className="places" aria-label="내 코스">
+        <p className="trip-empty">
+          {formatDay(date)}에 아직 담은 곳이 없어요. "후보"에서 가고 싶은 곳을 담아 보세요.
+        </p>
+      </section>
+    );
+  return (
+    <section className="places" aria-label="내 코스">
+      <p className="places__count">
+        {formatDay(date)} · {ids.length}곳
+      </p>
+      {warnings.length > 0 && (
+        <div className="course-warn" role="alert">
+          <strong>확인이 필요해요</strong>
+          <ul>
+            {warnings.map((w) => (
+              <li key={w.placeId}>
+                {byId.get(w.placeId)?.name}: {w.text}
+                {w.kind === 'check' ? ' (확인 필요)' : ''}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <ol className="course-list" aria-label="코스">
+        {ids.map((id, i) => {
+          const place = byId.get(id);
+          if (!place) return null;
+          return (
+            <li key={id} className="course-item">
+              <span className="course-item__num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div className="course-item__body">
+                <strong>{place.name}</strong>
+                <span>{place.hours ?? '시간 아직 확인 못 함'}</span>
+                <a href={mapUrl(place.map)} target="_blank" rel="noreferrer">
+                  📍 구글맵
+                </a>
+              </div>
+              <div className="course-item__btns">
+                <button
+                  type="button"
+                  aria-label={`${place.name} 위로`}
+                  disabled={i === 0}
+                  onClick={() => onChange(moveInDay(course, date, id, -1))}
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  aria-label={`${place.name} 아래로`}
+                  disabled={i === ids.length - 1}
+                  onClick={() => onChange(moveInDay(course, date, id, 1))}
+                >
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  aria-label={`${place.name} 빼기`}
+                  onClick={() => onChange(removeFromDay(course, date, id))}
+                >
+                  ✕
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
