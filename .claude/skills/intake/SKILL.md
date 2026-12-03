@@ -9,6 +9,8 @@ description: 사용자 메시지(지시)를 받을 때마다 가장 먼저 쓰�
 사용자는 대시보드(https://mingdom-hq.supersfel.workers.dev)의 "지금 하는 일"(= 보드 `In Progress`)과 할 일 목록으로 진행을 본다.
 그러니 **일을 시작하기 전에** 보드부터 맞춘다.
 
+> 명령: 이 절차는 `scripts/flow/start.sh`·`status.sh`·`board.sh`가 한다. 아래 gh 명령은 스크립트가 안 될 때만 손으로.
+
 ## 1. 메시지를 나눈다
 
 - 한 메시지에 요청이 여러 개면 요청별로 나눈다. ("붕어빵 PR 머지" + "티켓 디자인" = 2개)

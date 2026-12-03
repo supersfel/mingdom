@@ -29,6 +29,17 @@
 
 ## 1. 작업 흐름 (항상 지킨다) → 상세: `.claude/skills/dev-flow`
 
+**흐름은 `scripts/flow/` 명령으로만 돌린다** (사용자 지시 2026-12-03: "반복되지 않게 일관되게"). 단계를 손으로 이어 붙이지 않는다.
+
+| 언제                       | 명령                                                                                                                                               |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 요청을 받으면 (일 시작 전) | `bash scripts/flow/start.sh --title … --labels … --body … --branch …` (나중 일은 `--todo`, 기존 이슈는 `--issue N`)                                |
+| 상태가 바뀌면              | `bash scripts/flow/status.sh <번호> todo                                                                                                           | progress | done | blocked ["이유"]` |
+| 끝낼 때                    | 커밋 후 `bash scripts/flow/ship.sh --title … --body pr.md --review review.md` (검사 → PR → 셀프리뷰 → CI → 머지 → 배포 → 보드 정리, 실패하면 멈춤) |
+| 보고 전                    | `bash scripts/flow/board.sh` (보드와 이슈 어긋남 자동 정리 + 현황)                                                                                 |
+
+사용자 메시지마다 `.claude/hooks/intake-reminder.mjs`(UserPromptSubmit hook)가 이 순서를 다시 알려준다.
+
 0. **이슈를 만들거나 고른다** (`.claude/skills/intake`). 보드 상태를 `In Progress`로 옮긴다.
 1. `main`을 최신으로 당기고 작업 브랜치를 만든다. `main`에 직접 커밋하지 않는다.
 2. **TDD로 구현**한다 (아래 2번).
