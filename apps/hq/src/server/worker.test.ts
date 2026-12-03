@@ -81,3 +81,23 @@ describe('worker', () => {
     expect(() => createWorkerApp({ ...env, SESSION_SECRET: 'short' })).toThrow();
   });
 });
+
+describe('worker with an expired GitHub token', () => {
+  it('asks to sign in again and drops the stale session', async () => {
+    const fetchImpl = vi.fn<typeof fetch>(
+      async () => new Response('Bad credentials', { status: 401 }),
+    );
+    const app = createWorkerApp(env, fetchImpl);
+    const cookie = await sealSession(
+      { token: 'gho_revoked', login: 'supersfel', exp: Date.now() + 60_000 },
+      env.SESSION_SECRET,
+    );
+
+    const res = await app.request('https://hq.test/api/overview', {
+      headers: { cookie: `hq_session=${cookie}` },
+    });
+
+    expect(res.status).toBe(401);
+    expect(res.headers.get('set-cookie')).toMatch(/hq_session=;.*Max-Age=0/);
+  });
+});

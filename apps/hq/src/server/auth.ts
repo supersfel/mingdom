@@ -1,4 +1,4 @@
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 
 /**
@@ -15,6 +15,11 @@ export interface Session {
 }
 
 export const SESSION_COOKIE = 'hq_session';
+
+/** Signs the visitor out by dropping the session cookie. */
+export function clearSession(c: Context): void {
+  deleteCookie(c, SESSION_COOKIE, { httpOnly: true, secure: true, sameSite: 'Lax', path: '/' });
+}
 const STATE_COOKIE = 'hq_oauth_state';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const STATE_TTL_S = 10 * 60;
@@ -186,7 +191,7 @@ export function createAuthRoutes({
   });
 
   auth.post('/logout', (c) => {
-    deleteCookie(c, SESSION_COOKIE, { ...cookieBase, path: '/' });
+    clearSession(c);
     return c.body(null, 204);
   });
 

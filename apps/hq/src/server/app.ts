@@ -4,7 +4,7 @@ import { summarize, toIssue, toPullRequest } from '../shared/issues.ts';
 import { groupCategories } from '../shared/work.ts';
 import { parseProjectCard } from '../shared/project-card.ts';
 import type { Overview } from '../shared/types.ts';
-import type { RepoSnapshot } from './github.ts';
+import { GitHubAuthError, type RepoSnapshot } from './github.ts';
 
 export interface AppOptions {
   repo: string;
@@ -18,6 +18,8 @@ export interface AppOptions {
   /** How long a GitHub snapshot is reused. Keeps us far below API rate limits. */
   cacheMs?: number;
   logError?: (error: unknown) => void;
+  /** Called when GitHub rejects the token, e.g. to drop the session cookie. */
+  onTokenRejected?: (c: Context) => void;
 }
 
 export function createApp({
@@ -27,6 +29,7 @@ export function createApp({
   now = () => new Date(),
   cacheMs = 30_000,
   logError = (error) => console.error('[hq] failed to load GitHub data:', error),
+  onTokenRejected = () => {},
 }: AppOptions) {
   let cached: { at: number; overview: Overview } | null = null;
   let inFlight: Promise<Overview> | null = null;
@@ -93,6 +96,10 @@ export function createApp({
     try {
       return c.json(await getOverview(token));
     } catch (error) {
+      if (error instanceof GitHubAuthError) {
+        onTokenRejected(c);
+        return c.json({ error: '다시 로그인해 주세요.' }, 401);
+      }
       logError(error);
       return c.json({ error: 'GitHub 데이터를 불러오지 못했어요.' }, 502);
     }

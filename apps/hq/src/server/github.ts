@@ -107,6 +107,14 @@ interface QueryResult {
   errors?: { message: string }[];
 }
 
+/** GitHub refused the token (revoked or expired): the user has to sign in again. */
+export class GitHubAuthError extends Error {
+  constructor() {
+    super('GitHub API 401');
+    this.name = 'GitHubAuthError';
+  }
+}
+
 export async function fetchRepoSnapshot({
   token,
   repo,
@@ -126,6 +134,7 @@ export async function fetchRepoSnapshot({
     body: JSON.stringify({ query: QUERY, variables: { owner, name } }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+  if (res.status === 401) throw new GitHubAuthError();
   if (!res.ok) throw new Error(`GitHub API ${res.status}`);
 
   const json = (await res.json()) as QueryResult;
