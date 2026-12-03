@@ -178,14 +178,21 @@ describe('App', () => {
     expect(await screen.findByText('한눈에 보기')).toBeInTheDocument();
   });
 
-  it('has a trips tab that lists the trips', async () => {
+  it('keeps trips inside the projects tab, not as a tab of their own', async () => {
     const user = userEvent.setup();
     render(<App />);
     await screen.findByLabelText('진행 중 1개');
     const nav = screen.getByRole('navigation', { name: '메인 탭' });
-    await user.click(within(nav).getByRole('tab', { name: '여행' }));
+    expect(within(nav).queryByRole('tab', { name: '여행' })).not.toBeInTheDocument();
+
+    await user.click(within(nav).getByRole('tab', { name: '프로젝트' }));
+    await user.click(await screen.findByRole('button', { name: '여행 열기' }));
     expect(await screen.findByRole('heading', { name: '여행' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '엄마랑 나고야 열기' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '나고야 열기' })).toBeInTheDocument();
+    expect(screen.queryByText(/엄마/)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '프로젝트로 돌아가기' }));
+    expect(await screen.findByRole('button', { name: '여행 열기' })).toBeInTheDocument();
   });
 
   it('shows what is being worked on, with descriptions and categories', async () => {

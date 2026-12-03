@@ -1,4 +1,4 @@
-import { lazy, type ComponentType, type ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
 import {
   HomeScreen,
   ProjectsScreen,
@@ -6,9 +6,6 @@ import {
   TasksScreen,
   type ScreenProps,
 } from './screens.tsx';
-
-// The trips tab (and its trip data) loads only when opened, so home stays light.
-const TripsScreen = lazy(() => import('./trips.tsx').then((mod) => ({ default: mod.TripsScreen })));
 
 export interface TabDefinition {
   id: string;
@@ -58,11 +55,5 @@ export const TABS: TabDefinition[] = [
     label: '프로젝트',
     icon: icon('M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z'),
     Screen: ProjectsScreen,
-  },
-  {
-    id: 'trips',
-    label: '여행',
-    icon: icon('M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 7h16v12H4zM4 12h16'),
-    Screen: TripsScreen,
   },
 ];
