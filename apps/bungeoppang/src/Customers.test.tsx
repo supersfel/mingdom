@@ -50,6 +50,14 @@ describe('customers', () => {
     expect(within(line).getByText('팥 1개')).toBeInTheDocument();
   });
 
+  it('pay a little extra for crispy wings, and say so', async () => {
+    seed({ money: 0, tray: [{ ...bread(1, 'perfect'), wings: true }], customers: [customer(1)] });
+    render(<App />);
+    await userEvent.click(screen.getByRole('button', { name: '팥 1개 건네기' }));
+    expect(screen.getByLabelText('가진 돈 800원')).toBeInTheDocument();
+    expect(screen.getByText(/날개 \+100원/)).toBeInTheDocument();
+  });
+
   it('pay for the best matching breads when served', async () => {
     seed({ money: 0, tray: [bread(1, 'raw'), bread(2, 'perfect')], customers: [customer(1)] });
     render(<App />);

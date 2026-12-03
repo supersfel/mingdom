@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App.tsx';
 import { save, SAVE_KEY } from './game/save.ts';
@@ -79,6 +79,15 @@ describe('baking', () => {
     expect(slot(1)).toHaveAccessibleName('1번 칸: 팥 소');
     await pourIn(1);
     expect(slot(1)).toHaveAccessibleName('1번 칸: 덮음 (팥)');
+  });
+
+  it('a quick tap on the kettle never leaves it stuck to the finger', async () => {
+    const { container } = render(<App />);
+    act(() => {
+      fireEvent.pointerDown(kettle(), { pointerId: 1, clientX: 5, clientY: 5 });
+      fireEvent.pointerUp(window, { pointerId: 1, clientX: 5, clientY: 5 });
+    });
+    expect(container.querySelector('.ghost')).toBeNull();
   });
 
   it('pouring too long spills over and the bread comes out with wings', async () => {

@@ -96,68 +96,82 @@ export function usePourDrag({
     [commit, flush, warn],
   );
 
+  // The latest handlers, so window listeners added at pointerdown always call fresh closures.
+  const handlers = useRef({ aim, commit, flush, update, warn });
+  handlers.current = { aim, commit, flush, update, warn };
+  const stopRef = useRef<() => void>(() => {});
+
+  const drop = (filling: Filling, i: number) => {
+    const { update, warn } = handlers.current;
+    const g = gameRef.current;
+    const slot = g.mold.slots[i];
+    if (!slot || !canPour(g, i)) return;
+    if (slot.stage === 'empty') return warn('먼저 주전자로 반죽을 부어요');
+    if (slot.stage !== 'batter') return warn('소는 반죽 위에 한 번만 넣어요');
+    if (g.money < FILLING_COST[filling])
+      return warn(`${FILLING_NAME[filling]} 값 ${FILLING_COST[filling]}원이 모자라요`);
+    update((s) => addFilling(s, i, filling));
+  };
+
   const start = useCallback((tool: Tool, e: ReactPointerEvent) => {
     if (gameRef.current.mold.closedAt !== null) return;
     e.preventDefault();
-    (e.target as Element).setPointerCapture?.(e.pointerId);
+    try {
+      (e.target as Element).setPointerCapture?.(e.pointerId);
+    } catch {
+      // not an active pointer (synthetic event): window listeners still follow it
+    }
+    stopRef.current();
     warned.current = null;
     const next = { tool, x: e.clientX, y: e.clientY, over: null };
     dragRef.current = next;
     setDrag(next);
-  }, []);
 
-  const active = drag !== null;
-  useEffect(() => {
-    if (!active) return;
-    const move = (e: PointerEvent) => {
+    // Listen from this very moment: a quick tap may let go before React renders again.
+    const move = (ev: PointerEvent) => {
       const d = dragRef.current;
       if (!d) return;
-      const over = slotAt(e.clientX, e.clientY);
-      const next = { ...d, x: e.clientX, y: e.clientY, over };
-      dragRef.current = next;
-      setDrag(next);
-      aim(over, Date.now());
+      const over = slotAt(ev.clientX, ev.clientY);
+      const moved = { ...d, x: ev.clientX, y: ev.clientY, over };
+      dragRef.current = moved;
+      setDrag(moved);
+      handlers.current.aim(over, Date.now());
     };
-    const end = (e: PointerEvent) => {
+    const end = (ev: PointerEvent) => {
       const d = dragRef.current;
+      stop();
       if (!d) return;
-      const over = slotAt(e.clientX, e.clientY);
+      const over = slotAt(ev.clientX, ev.clientY);
       if (d.tool === 'kettle') {
-        aim(over, Date.now());
-        commit();
+        handlers.current.aim(over, Date.now());
+        handlers.current.commit();
       } else if (over !== null) {
         drop(d.tool, over);
       }
       dragRef.current = null;
       setDrag(null);
     };
-    const drop = (filling: Filling, i: number) => {
-      const g = gameRef.current;
-      const slot = g.mold.slots[i];
-      if (!slot || !canPour(g, i)) return;
-      if (slot.stage === 'empty') return warn('먼저 주전자로 반죽을 부어요');
-      if (slot.stage !== 'batter') return warn('소는 반죽 위에 한 번만 넣어요');
-      if (g.money < FILLING_COST[filling])
-        return warn(`${FILLING_NAME[filling]} 값 ${FILLING_COST[filling]}원이 모자라요`);
-      update((s) => addFilling(s, i, filling));
-    };
     // While the finger rests over a cavity no events come, so the batter keeps rising per frame.
     let frame = 0;
     const tick = () => {
-      if (pourRef.current) flush(Date.now());
+      if (pourRef.current) handlers.current.flush(Date.now());
       frame = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', end);
+      window.removeEventListener('pointercancel', end);
+      stopRef.current = () => {};
     };
     frame = requestAnimationFrame(tick);
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', end);
     window.addEventListener('pointercancel', end);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', end);
-      window.removeEventListener('pointercancel', end);
-    };
-  }, [active, aim, commit, flush, update, warn]);
+    stopRef.current = stop;
+  }, []);
+
+  useEffect(() => () => stopRef.current(), []);
 
   return { drag, pour, start };
 }

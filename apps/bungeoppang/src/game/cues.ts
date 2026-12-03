@@ -1,7 +1,8 @@
 import type { GameState } from './types.ts';
 
 /** Moments that get a sound or a buzz. */
-export type Cue = 'close' | 'open' | 'perfect' | 'burnt' | 'sale' | 'customer';
+export type Cue =
+  'close' | 'open' | 'perfect' | 'burnt' | 'sale' | 'customer' | 'pourGood' | 'spill';
 
 /** What just happened between two game states, as feedback cues. */
 export function cuesFor(prev: GameState, next: GameState): Cue[] {
