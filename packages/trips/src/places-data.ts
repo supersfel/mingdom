@@ -24,10 +24,18 @@ export const PLACES: Place[] = [
     blurb: '금 샤치호코가 올라간 천수각. 혼마루 어전 구경.',
     stay: 120,
     slot: 'morning',
-    note: TBD,
+    hours: '9:00–16:30 (폐문 17:00) · 봄 축제 기간 기준 일반 시간',
+    price: '500엔 (중학생 이하 무료) — 2019년 기준 정보',
+    note: '연말연시(12/29~1/1)는 휴원이라 여행 기간에는 열려 있음. 2026~27년 겨울 정확한 시간과 혼마루 고텐·천수각 입장 조건은 못 찾음 — 공식 사이트 확인. 예전 자료상 1월 초(2~8일)에 서남 모퉁이 망루 특별 공개가 있었으나 매년 달라짐.',
     map: '名古屋城',
     coord: { lat: 35.18556, lng: 136.89861, source: wiki('名古屋城') },
-    sources: [{ label: '나고야성 공식', url: 'https://www.nagoyajo.city.nagoya.jp/' }],
+    sources: [
+      { label: '나고야성 공식', url: 'https://www.nagoyajo.city.nagoya.jp/' },
+      {
+        label: '시 발표 자료 PDF',
+        url: 'https://www.nagoyajo.city.nagoya.jp/event/uploads/d77910a508f233b3285100d2a2a4e2de.pdf',
+      },
+    ],
     checked: CHECKED,
   },
   {
@@ -39,10 +47,23 @@ export const PLACES: Place[] = [
     blurb: '연못 산책 정원. 겨울엔 한적하고 조용.',
     stay: 60,
     slot: 'morning',
-    note: TBD,
+    hours: '9:30–17:30 (입원 17:00까지)',
+    price: '300엔 (중학생 이하 무료)',
+    closedWeekdays: [1],
+    closedDates: {
+      '2027-01-12':
+        '월요일이 공휴일(1/11 성인의 날)이면 개원하고 다음 평일(1/12 화)이 휴원 — 휴원 규칙 기준',
+    },
+    note: '연말연시 12/28~1/1 휴원. 정보는 2025년 말~2026년 초 이벤트 안내 페이지 기준이라 공식 사이트 재확인 권장.',
     map: '徳川園',
     coord: { lat: 35.18444, lng: 136.93258, source: wiki('徳川園') },
-    sources: [{ label: '위키백과', url: wiki('徳川園') }],
+    sources: [
+      {
+        label: '아이치 관광 (사무라이 가든)',
+        url: 'https://aichinow.pref.aichi.jp/samurai_garden/spot/detail/01/',
+      },
+      { label: '위키백과', url: wiki('徳川園') },
+    ],
     checked: CHECKED,
   },
   {
@@ -283,7 +304,8 @@ export const PLACES: Place[] = [
     blurb: '먹거리·잡화·중고. 아케이드라 추워도 OK.',
     stay: 120,
     slot: 'afternoon',
-    note: '지도 핀은 오스 지구 대표 위치. ' + TBD,
+    hours: '가게마다 다름 (상점가 공통 영업시간 없음) · 오스칸논 경내는 자유·무휴(2차 정보)',
+    note: '지도 핀은 오스 지구 대표 위치. 정기휴일도 가게마다 달라서 가려는 가게는 따로 확인. 문의 오스 상점가 연맹 052-261-2287.',
     map: '大須商店街',
     coord: { lat: 35.15885, lng: 136.90374, source: wiki('大須 (名古屋市)') },
     sources: [
@@ -492,6 +514,30 @@ export const PLACES: Place[] = [
     note: '매주 목요일 휴관(공휴일이면 다음 날). 0576-25-3400.',
     map: '下呂発温泉博物館',
     sources: [{ label: '기후 관광', url: 'https://www.kankou-gifu.jp/spot/detail_1200.html' }],
+    checked: CHECKED,
+  },
+  {
+    id: 'shirasagi',
+    name: '시라사기노유 (게로 공영 온천)',
+    ja: '下呂温泉 白鷺の湯',
+    area: 'gero',
+    category: 'onsen',
+    blurb:
+      '게로 온천가 한가운데 공영 대욕장. 앞에 무료 족욕도 있다는 후기. 숙소 온천 말고 한 번 더.',
+    stay: 60,
+    slot: 'evening',
+    hours: '10:00–21:00 (접수 20:15까지)',
+    price: '성인 430엔 · 초등생 160엔 · 유아 80엔',
+    closedWeekdays: [3],
+    note: '영업시간이 사이트마다 다름(10:00–22:00 표기도 있음, 오래된 개인 사이트). 요금도 300엔 표기는 옛 정보로 보임. 휴무 수요일(1/13)이니 게로에 머무는 날과 겹치지 않는지 확인.',
+    map: '下呂温泉 白鷺の湯',
+    sources: [
+      {
+        label: '시라사기노유 소개',
+        url: 'https://www.asahi-net.or.jp/~UE3T-CB/spa/gero_sirasagi/gero_sirasagi.htm',
+      },
+      { label: '조르단 온천', url: 'https://sp.jorudan.co.jp/onsen/details/1781/' },
+    ],
     checked: CHECKED,
   },
   {
