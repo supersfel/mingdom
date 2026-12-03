@@ -1,5 +1,5 @@
 import { AnimatePresence, LayoutGroup, m } from 'motion/react';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { launcherApps } from '../shared/apps.ts';
 import { displayLabels } from '../shared/labels.ts';
 import { relativeTimeKo } from '../shared/time.ts';
@@ -15,6 +15,16 @@ import {
   spring,
 } from './ui.tsx';
 import { useInstall } from './install.ts';
+import {
+  BottomSheet,
+  NowCard,
+  STATUS_LABEL,
+  TicketDetail,
+  TicketRow,
+  toTicketView,
+  useWide,
+  type TicketView,
+} from './tickets.tsx';
 
 export interface ScreenProps {
   data: Overview;
@@ -23,12 +33,6 @@ export interface ScreenProps {
   navigate: (tab: string, options?: { category?: string }) => void;
   taskCategory?: string | undefined;
 }
-
-const STATUS_LABEL: Record<IssueStatus, string> = {
-  in_progress: '진행 중',
-  todo: '할 일',
-  done: '완료',
-};
 
 /* ───────────── Home ───────────── */
 
@@ -45,6 +49,9 @@ type Activity =
 export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
   const { stats } = data;
   const names = useCategoryNames(data.categories);
+  const [openNumber, setOpenNumber] = useState<number | null>(null);
+  const closeSheet = useCallback(() => setOpenNumber(null), []);
+  const openIssue = data.issues.find((i) => i.number === openNumber);
   const doing = useMemo(() => data.issues.filter((i) => i.status === 'in_progress'), [data.issues]);
   const activity = useMemo<Activity[]>(
     () =>
@@ -143,7 +150,11 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
           ) : (
             <div className="work-grid">
               {doing.map((issue) => (
-                <WorkCard key={issue.number} issue={issue} categoryName={names(issue.category)} />
+                <NowCard
+                  key={issue.number}
+                  ticket={toTicketView(issue, data.projects, names(issue.category))}
+                  onOpen={() => setOpenNumber(issue.number)}
+                />
               ))}
             </div>
           )}
@@ -192,6 +203,16 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
           )}
         </m.section>
       </m.div>
+      <BottomSheet open={openIssue !== undefined} onClose={closeSheet}>
+        {(titleId) =>
+          openIssue && (
+            <TicketDetail
+              ticket={toTicketView(openIssue, data.projects, names(openIssue.category))}
+              titleId={titleId}
+            />
+          )
+        }
+      </BottomSheet>
     </div>
   );
 }
@@ -248,33 +269,6 @@ function CategoryCard({ category, onClick }: { category: Category; onClick: () =
   );
 }
 
-function WorkCard({ issue, categoryName }: { issue: Issue; categoryName: string }) {
-  return (
-    <m.a
-      variants={itemVariants}
-      layout="position"
-      className={`work work--${issue.status}`}
-      href={issue.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      whileTap={{ scale: 0.97 }}
-      transition={spring}
-    >
-      <p className="work__title">{issue.title}</p>
-      {issue.summary && <p className="work__summary">{issue.summary}</p>}
-      <p className="work__meta">
-        {issue.blocked && issue.status !== 'done' && (
-          <span className="badge badge--blocked">막힘</span>
-        )}
-        <span className="chip">{categoryName}</span>
-        <span>
-          #{issue.number} · {relativeTimeKo(issue.closedAt ?? issue.updatedAt)}
-        </span>
-      </p>
-    </m.a>
-  );
-}
-
 function useCategoryNames(categories: Category[]) {
   return useMemo(() => {
     const map = new Map(categories.map((c) => [c.key, c.name]));
@@ -282,129 +276,178 @@ function useCategoryNames(categories: Category[]) {
   }, [categories]);
 }
 
-/* ───────────── Tasks (board) ───────────── */
+/* ───────────── Tasks (list + detail) ───────────── */
 
-const COLUMNS: IssueStatus[] = ['in_progress', 'todo', 'done'];
+const STATUSES: IssueStatus[] = ['in_progress', 'todo', 'done'];
 const DONE_LIMIT = 12;
 const ALL = 'all';
+const EMPTY: Record<IssueStatus, string> = {
+  in_progress: '진행 중인 작업이 없어요',
+  todo: '할 일이 없어요',
+  done: '아직 완료한 작업이 없어요',
+};
 
 export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProps) {
   const names = useCategoryNames(data.categories);
+  const wide = useWide();
   const [category, setCategory] = useState<string>(taskCategory ?? ALL);
+  const [picked, setPicked] = useState<IssueStatus | null>(null);
+  const [openNumber, setOpenNumber] = useState<number | null>(null);
 
-  const columns = useMemo(() => {
-    const out: Record<IssueStatus, Issue[]> = { in_progress: [], todo: [], done: [] };
+  const tickets = useMemo(() => {
+    const out = new Map<number, TicketView>();
     for (const issue of data.issues) {
-      if (category === ALL || issue.category === category) out[issue.status].push(issue);
+      out.set(issue.number, toTicketView(issue, data.projects, names(issue.category)));
     }
     return out;
-  }, [data.issues, category]);
+  }, [data.issues, data.projects, names]);
+
+  const columns = useMemo(() => {
+    const out: Record<IssueStatus, TicketView[]> = { in_progress: [], todo: [], done: [] };
+    for (const ticket of tickets.values()) {
+      if (category === ALL || ticket.issue.category === category)
+        out[ticket.issue.status].push(ticket);
+    }
+    return out;
+  }, [tickets, category]);
+
+  // Starts on the work in progress, or the to-dos.
+  const current: IssueStatus = picked ?? (columns.in_progress.length > 0 ? 'in_progress' : 'todo');
+  const items = columns[current];
+  const shown = current === 'done' ? items.slice(0, DONE_LIMIT) : items;
+  const left = columns.in_progress.length + columns.todo.length;
+
+  // Unfolded: the right pane always shows one ticket (the picked one, else the first).
+  const selected =
+    (openNumber !== null ? shown.find((t) => t.issue.number === openNumber) : undefined) ??
+    (wide ? shown[0] : undefined);
+  const sheetTicket = openNumber !== null ? tickets.get(openNumber) : undefined;
+  const closeSheet = useCallback(() => setOpenNumber(null), []);
 
   const options = [{ key: ALL, name: '전체' }, ...data.categories];
-  // Folded phone: one column at a time. Starts on the work in progress, or the to-dos.
-  const [picked, setPicked] = useState<IssueStatus | null>(null);
-  const current: IssueStatus = picked ?? (columns.in_progress.length > 0 ? 'in_progress' : 'todo');
 
   return (
-    <>
-      <ScreenHeader
-        title="할 일"
-        fetchedAt={data.fetchedAt}
-        loading={loading}
-        onRefresh={refresh}
-      />
-      <LayoutGroup id="task-category">
-        <div className="chips" role="radiogroup" aria-label="분류">
-          {options.map((o) => (
-            <button
-              key={o.key}
-              type="button"
-              role="radio"
-              aria-checked={category === o.key}
-              className={`chips__item ${category === o.key ? 'is-active' : ''}`}
-              onClick={() => setCategory(o.key)}
-            >
-              {category === o.key && (
-                <m.span layoutId="chip-pill" className="chips__pill" transition={spring} />
-              )}
-              <span className="chips__text">{o.name}</span>
-            </button>
-          ))}
-        </div>
-      </LayoutGroup>
+    <div className="tasks">
+      <div className="tasks__main">
+        <ScreenHeader
+          title="할 일"
+          fetchedAt={data.fetchedAt}
+          loading={loading}
+          onRefresh={refresh}
+        />
+        <p className="screen-lead">
+          {left > 0 ? `남은 일 ${left}개` : '남은 일이 없어요'}
+          {columns.done.length > 0 && ` · 끝낸 일 ${columns.done.length}개`}
+        </p>
 
-      <LayoutGroup id="board-view">
-        <div className="segments" role="radiogroup" aria-label="보드 칸">
-          {COLUMNS.map((status) => (
-            <button
-              key={status}
-              type="button"
-              role="radio"
-              aria-checked={current === status}
-              className={`segments__item ${current === status ? 'is-active' : ''}`}
-              onClick={() => setPicked(status)}
-            >
-              {current === status && (
-                <m.span layoutId="segment-pill" className="segments__pill" transition={spring} />
-              )}
-              <span className="segments__text">
-                {STATUS_LABEL[status]}{' '}
-                <span className="segments__count">{columns[status].length}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-      </LayoutGroup>
-
-      <div className="board">
-        {COLUMNS.map((status) => {
-          const items = columns[status];
-          const shown = status === 'done' ? items.slice(0, DONE_LIMIT) : items;
-          return (
-            <section
-              key={status}
-              className={`column column--${status} ${current === status ? 'is-current' : ''}`}
-              aria-label={`${STATUS_LABEL[status]} ${items.length}개`}
-            >
-              <header className="column__head" aria-hidden>
-                <StatusDot status={status} />
-                <span className="column__title">{STATUS_LABEL[status]}</span>
-                <span className="column__count">{items.length}</span>
-              </header>
-              <m.div
-                key={category}
-                className="column__list"
-                variants={listVariants}
-                initial="hidden"
-                animate="show"
+        <LayoutGroup id="task-category">
+          <div className="chips" role="radiogroup" aria-label="분류">
+            {options.map((o) => (
+              <button
+                key={o.key}
+                type="button"
+                role="radio"
+                aria-checked={category === o.key}
+                className={`chips__item ${category === o.key ? 'is-active' : ''}`}
+                onClick={() => setCategory(o.key)}
               >
-                <AnimatePresence initial={false}>
-                  {shown.map((issue) => (
-                    <WorkCard
-                      key={issue.number}
-                      issue={issue}
-                      categoryName={names(issue.category)}
-                    />
-                  ))}
-                </AnimatePresence>
-                {items.length === 0 && (
-                  <p className="column__empty">
-                    {status === 'in_progress'
-                      ? '진행 중인 작업이 없어요'
-                      : status === 'todo'
-                        ? '할 일이 없어요'
-                        : '아직 완료한 작업이 없어요'}
-                  </p>
+                {category === o.key && (
+                  <m.span layoutId="chip-pill" className="chips__pill" transition={spring} />
                 )}
-                {items.length > shown.length && (
-                  <p className="column__more">최근 {shown.length}개만 보여요</p>
+                <span className="chips__text">{o.name}</span>
+              </button>
+            ))}
+          </div>
+        </LayoutGroup>
+
+        <LayoutGroup id="task-status">
+          <div className="segments" role="radiogroup" aria-label="상태">
+            {STATUSES.map((status) => (
+              <button
+                key={status}
+                type="button"
+                role="radio"
+                aria-checked={current === status}
+                className={`segments__item ${current === status ? 'is-active' : ''}`}
+                onClick={() => setPicked(status)}
+              >
+                {current === status && (
+                  <m.span layoutId="segment-pill" className="segments__pill" transition={spring} />
                 )}
-              </m.div>
-            </section>
-          );
-        })}
+                <span className="segments__text">
+                  {STATUS_LABEL[status]}{' '}
+                  <span className="segments__count">{columns[status].length}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </LayoutGroup>
+
+        {shown.length > 0 ? (
+          <m.ul
+            key={`${category}-${current}`}
+            className="ticket-list"
+            aria-label={STATUS_LABEL[current]}
+            variants={listVariants}
+            initial="hidden"
+            animate="show"
+          >
+            {shown.map((ticket) => (
+              <TicketRow
+                key={ticket.issue.number}
+                ticket={ticket}
+                selected={wide && selected?.issue.number === ticket.issue.number}
+                onOpen={() => setOpenNumber(ticket.issue.number)}
+              />
+            ))}
+          </m.ul>
+        ) : (
+          <div className="ticket-empty" role="list" aria-label={STATUS_LABEL[current]}>
+            <span aria-hidden className="ticket-empty__emoji">
+              {current === 'done' ? '🌱' : '🎉'}
+            </span>
+            {EMPTY[current]}
+          </div>
+        )}
+        {items.length > shown.length && (
+          <p className="ticket-more">최근 {shown.length}개만 보여요</p>
+        )}
       </div>
-    </>
+
+      {wide && (
+        <section className="tasks__side" aria-label="작업 상세">
+          <AnimatePresence mode="wait" initial={false}>
+            {selected ? (
+              <m.div
+                key={selected.issue.number}
+                className="tasks__detail"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8, transition: { duration: 0.12 } }}
+                transition={spring}
+              >
+                <TicketDetail ticket={selected} />
+              </m.div>
+            ) : (
+              <m.p
+                key="none"
+                className="tasks__none"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                왼쪽에서 작업을 고르면 여기에 자세히 보여요
+              </m.p>
+            )}
+          </AnimatePresence>
+        </section>
+      )}
+
+      {!wide && (
+        <BottomSheet open={sheetTicket !== undefined} onClose={closeSheet}>
+          {(titleId) => sheetTicket && <TicketDetail ticket={sheetTicket} titleId={titleId} />}
+        </BottomSheet>
+      )}
+    </div>
   );
 }
 

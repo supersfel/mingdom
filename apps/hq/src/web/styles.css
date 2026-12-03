@@ -27,6 +27,8 @@
   --radius: 22px;
   --shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 16px rgb(16 24 40 / 0.04);
   --tabbar-h: 68px;
+  --seg-track: #e6e9ee;
+  --seg-pill: #ffffff;
   color-scheme: light dark;
 }
 
@@ -49,6 +51,8 @@
   --red-text: #ff7a8a;
   --purple-text: #a08bff;
   --on-text: #101217;
+  --seg-track: #1b1e25;
+  --seg-pill: #2b303a;
   --shadow: none;
 }
 
@@ -462,45 +466,45 @@ h2 {
   display: grid;
   gap: 12px;
 }
-.work {
-  display: block;
-  padding: 16px 18px;
-  border-radius: 18px;
+.now {
+  width: 100%;
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius);
   background: var(--card);
   box-shadow: var(--shadow);
-  color: inherit;
-  text-decoration: none;
-  border-left: 4px solid transparent;
+  text-align: left;
 }
-.work--in_progress {
-  border-left-color: var(--primary);
+.now__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
-.work--done {
-  opacity: 0.75;
+.now__live {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: var(--primary);
+  animation: live 1.6s ease-in-out infinite;
 }
-.work__title {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
+@keyframes live {
+  50% {
+    opacity: 0.3;
+  }
 }
-.work__summary {
-  margin-top: 6px;
+.now__summary {
+  padding-left: 58px;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--sub);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-.work__meta {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--sub);
 }
 
 /* Categories */
@@ -556,8 +560,7 @@ h2 {
   color: var(--green-text);
 }
 
-/* Task board: columns swipe sideways on narrow screens, sit side by side on wide ones */
-/* Folded phone: a switch on top, one full-width column at a time. */
+/* Status switch (진행 중 · 할 일 · 완료): a soft track with a sliding raised pill. */
 .segments {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -565,8 +568,7 @@ h2 {
   padding: 4px;
   margin-bottom: 12px;
   border-radius: 16px;
-  background: var(--card);
-  box-shadow: var(--shadow);
+  background: var(--seg-track);
 }
 .segments__item {
   position: relative;
@@ -577,13 +579,14 @@ h2 {
   color: var(--sub);
 }
 .segments__item.is-active {
-  color: var(--primary-text);
+  color: var(--text);
 }
 .segments__pill {
   position: absolute;
   inset: 0;
   border-radius: 12px;
-  background: var(--primary-soft);
+  background: var(--seg-pill);
+  box-shadow: 0 1px 3px rgb(16 24 40 / 0.12);
 }
 .segments__text {
   position: relative;
@@ -591,52 +594,241 @@ h2 {
 .segments__count {
   font-variant-numeric: tabular-nums;
 }
-.board {
-  display: block;
+/* Tasks: one calm list. Tap a row for its details (sheet when folded, right pane when unfolded). */
+.screen-lead {
+  margin: -14px 4px 18px;
+  font-size: 15px;
+  color: var(--sub);
 }
-/* The switch above already names the column. */
-.board .column__head {
-  display: none;
-}
-.column:not(.is-current) {
-  display: none;
-}
-.column {
-  min-width: 0;
-  padding: 14px 12px;
+.ticket-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--sub) 8%, transparent);
+  background: var(--card);
+  box-shadow: var(--shadow);
 }
-.column__head {
+.ticket {
+  width: 100%;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 6px 12px;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px;
+  border-radius: 16px;
+  background: transparent;
+  text-align: left;
+  transition: background-color 0.15s;
 }
-.column__title {
+.ticket:active,
+.ticket.is-selected {
+  background: var(--press);
+}
+@media (hover: hover) {
+  .ticket:hover {
+    background: var(--press);
+  }
+}
+.ticket-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font-size: 22px;
+  line-height: 1;
+}
+.ticket-icon--lg {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  font-size: 30px;
+}
+.ticket-icon--blue {
+  background: var(--primary-soft);
+}
+.ticket-icon--purple {
+  background: var(--purple-soft);
+}
+.ticket-icon--green {
+  background: var(--green-soft);
+}
+.ticket__body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.ticket__title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.ticket__meta {
+  font-size: 13px;
+  color: var(--sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ticket__chevron {
+  flex: none;
+  color: var(--sub);
+}
+.ticket-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 40px 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  font-size: 15px;
+  color: var(--sub);
+}
+.ticket-empty__emoji {
+  font-size: 32px;
+}
+.ticket-more {
+  padding: 14px 6px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+/* Ticket details */
+.detail {
+  display: grid;
+  justify-items: start;
+}
+.detail__title {
+  margin-top: 18px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.detail__tags {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--press);
+  color: var(--text);
+}
+.tag--todo {
+  color: var(--sub);
+}
+.tag--in_progress {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+.tag--done {
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+.tag--blocked {
+  background: var(--red-soft);
+  color: var(--red-text);
+}
+.detail__summary {
+  margin-top: 20px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  word-break: keep-all;
+}
+.detail__summary--empty {
+  color: var(--sub);
+}
+.detail__facts {
+  width: 100%;
+  margin: 22px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.detail__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 15px;
+}
+.detail__facts dt {
+  color: var(--sub);
+}
+.detail__facts dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}
+.detail__cta {
+  width: 100%;
+  margin-top: 20px;
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  border-radius: 16px;
   font-size: 16px;
   font-weight: 700;
+  text-decoration: none;
+  background: var(--accent-strong);
+  color: var(--on-accent);
 }
-.column__count {
-  margin-left: auto;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--sub);
-  font-variant-numeric: tabular-nums;
+
+/* Bottom sheet */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(0 0 0 / 0.45);
 }
-.column__list {
-  display: grid;
-  gap: 10px;
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 10px 24px calc(env(safe-area-inset-bottom) + 24px);
+  border-radius: 28px 28px 0 0;
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+  touch-action: none;
 }
-.column__empty,
-.column__more {
-  padding: 18px 6px;
+@media (min-width: 600px) {
+  .sheet {
+    width: min(520px, 100%);
+    margin: 0 auto;
+  }
+}
+.sheet__handle {
+  width: 40px;
+  height: 5px;
+  margin: 0 auto 18px;
+  border-radius: 99px;
+  background: var(--line);
+}
+
+.tasks__none {
+  padding: 40px 12px;
   text-align: center;
-  font-size: 14px;
   color: var(--sub);
-}
-.column__more {
-  padding: 6px;
 }
 
 /* Projects */
@@ -976,20 +1168,23 @@ h2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
-  .segments {
-    display: none;
-  }
-  .board {
+  /* Tasks unfolded: list left of the fold, the picked ticket right of it. */
+  .tasks {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
     align-items: start;
   }
-  .column:not(.is-current) {
-    display: block;
-  }
-  .board .column__head {
-    display: flex;
+  .tasks__side {
+    position: sticky;
+    top: 0;
+    margin-top: 12px;
+    padding: 28px;
+    border-radius: 28px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - 40px);
+    overflow-y: auto;
   }
 
   /*
@@ -1093,7 +1288,8 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   .skeleton > *,
-  .skeleton__grid > * {
+  .skeleton__grid > *,
+  .now__live {
     animation: none;
   }
 }

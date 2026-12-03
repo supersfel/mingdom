@@ -179,24 +179,6 @@ describe('App', () => {
     ).toBeInTheDocument();
   });
 
-  it('shows in-progress, todo and done side by side on the task board', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-    await screen.findByLabelText('진행 중 1개');
-    await user.click(
-      within(screen.getByRole('navigation', { name: '메인 탭' })).getByRole('tab', {
-        name: '할 일',
-      }),
-    );
-
-    const doing = await screen.findByRole('region', { name: '진행 중 1개' });
-    const todo = screen.getByRole('region', { name: '할 일 1개' });
-    expect(screen.getByRole('region', { name: '완료 0개' })).toBeInTheDocument();
-    expect(within(doing).getByText('관리 대시보드 만들기')).toBeInTheDocument();
-    expect(within(todo).getByText('카카오 알림')).toBeInTheDocument();
-    expect(within(todo).getByText('작업이 끝나면 카톡으로 알려준다')).toBeInTheDocument();
-  });
-
   it('splits home into a summary pane and a details pane (unfolded: left and right of the fold)', async () => {
     render(<App />);
     const apps = await screen.findByRole('region', { name: '내 앱' });
@@ -208,7 +190,7 @@ describe('App', () => {
     expect(screen.getByRole('region', { name: '최근 활동' }).closest('.home__side')).not.toBeNull();
   });
 
-  it('on a folded phone, shows one board column at a time with a switch', async () => {
+  it('lists tickets one per row (no wall of text), switching between in progress, todo and done', async () => {
     const user = userEvent.setup();
     render(<App />);
     await screen.findByLabelText('진행 중 1개');
@@ -218,15 +200,67 @@ describe('App', () => {
       }),
     );
 
-    const views = await screen.findByRole('radiogroup', { name: '보드 칸' });
-    const doingTab = within(views).getByRole('radio', { name: '진행 중 1' });
-    expect(doingTab).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByRole('region', { name: '진행 중 1개' })).toHaveClass('is-current');
-    expect(screen.getByRole('region', { name: '할 일 1개' })).not.toHaveClass('is-current');
+    const views = await screen.findByRole('radiogroup', { name: '상태' });
+    expect(within(views).getByRole('radio', { name: '진행 중 1' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    const doing = screen.getByRole('list', { name: '진행 중' });
+    expect(within(doing).getByRole('button', { name: /관리 대시보드 만들기/ })).toBeInTheDocument();
+    expect(within(doing).queryByText('폰에서 보는 현황판을 만든다')).toBeNull();
 
     await user.click(within(views).getByRole('radio', { name: '할 일 1' }));
-    expect(screen.getByRole('region', { name: '할 일 1개' })).toHaveClass('is-current');
-    expect(screen.getByRole('region', { name: '진행 중 1개' })).not.toHaveClass('is-current');
+    const todo = await screen.findByRole('list', { name: '할 일' });
+    expect(within(todo).getByRole('button', { name: /카카오 알림/ })).toBeInTheDocument();
+  });
+
+  it('on a folded phone, opens a ticket in a bottom sheet with its description and GitHub link', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByLabelText('진행 중 1개');
+    await user.click(
+      within(screen.getByRole('navigation', { name: '메인 탭' })).getByRole('tab', {
+        name: '할 일',
+      }),
+    );
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await user.click(await screen.findByRole('button', { name: /관리 대시보드 만들기/ }));
+
+    const sheet = await screen.findByRole('dialog', { name: '관리 대시보드 만들기' });
+    expect(within(sheet).getByText('폰에서 보는 현황판을 만든다')).toBeInTheDocument();
+    expect(within(sheet).getByText('#6')).toBeInTheDocument();
+    expect(within(sheet).getByRole('link', { name: 'GitHub에서 자세히 보기' })).toHaveAttribute(
+      'href',
+      'https://github.com/supersfel/mingdom/issues/6',
+    );
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('unfolded, shows the picked ticket beside the list (right of the fold) instead of a sheet', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('min-width'),
+      media: query,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByLabelText('진행 중 1개');
+    await user.click(
+      within(screen.getByRole('navigation', { name: '메인 탭' })).getByRole('tab', {
+        name: '할 일',
+      }),
+    );
+
+    const detail = await screen.findByRole('region', { name: '작업 상세' });
+    expect(within(detail).getByText('폰에서 보는 현황판을 만든다')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('radio', { name: '할 일 1' }));
+    await user.click(await screen.findByRole('button', { name: /카카오 알림/ }));
+    expect(await within(detail).findByText('작업이 끝나면 카톡으로 알려준다')).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('narrows the board to one category', async () => {
@@ -311,5 +345,14 @@ describe('App', () => {
       window.dispatchEvent(new Event('online'));
     });
     expect(await screen.findByLabelText('진행 중 1개')).toBeInTheDocument();
+  });
+
+  it('opens what is being worked on, right from home', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const now = await screen.findByRole('region', { name: '지금 하는 일' });
+    await user.click(within(now).getByRole('button', { name: /관리 대시보드 만들기/ }));
+    const sheet = await screen.findByRole('dialog', { name: '관리 대시보드 만들기' });
+    expect(within(sheet).getByRole('link', { name: 'GitHub에서 자세히 보기' })).toBeInTheDocument();
   });
 });
