@@ -4,6 +4,7 @@ import { Bun } from './art/Bun.tsx';
 import { BakeTimer } from './BakeTimer.tsx';
 import { Cavity } from './art/Cavity.tsx';
 import { Bag } from './Bag.tsx';
+import { achievementsOf } from './game/achievements.ts';
 import { CustomerLine, EDGE_WISH } from './Customers.tsx';
 import { bagAdd, bagFill, bagKeep, bagReady, bagRemove } from './game/bag.ts';
 import { LidButton } from './LidButton.tsx';
@@ -185,6 +186,25 @@ export function Shop({
     const id = setTimeout(() => setNotice(null), 2400);
     return () => clearTimeout(id);
   }, [notice]);
+
+  // A new achievement is announced a moment after the sale notice, so it is not hidden by it.
+  const doneIds = achievementsOf(game)
+    .filter((a) => a.done)
+    .map((a) => a.id)
+    .join(',');
+  const seenDone = useRef(doneIds);
+  useEffect(() => {
+    const before = new Set(seenDone.current.split(',').filter(Boolean));
+    seenDone.current = doneIds;
+    const fresh = achievementsOf(gameRef.current).filter((a) => a.done && !before.has(a.id));
+    const first = fresh[0];
+    if (!first) return;
+    const id = setTimeout(
+      () => setNotice({ text: `업적 달성! ${first.name}`, kind: 'sale' }),
+      1400,
+    );
+    return () => clearTimeout(id);
+  }, [doneIds]);
 
   const slots = game.mold.slots;
   const fresh = slots.map((_, i) => freshIn(game, i));

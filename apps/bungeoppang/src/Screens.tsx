@@ -1,4 +1,5 @@
 import type { Settings } from './feedback.ts';
+import { ACHIEVEMENTS, achievementsOf, doneCount } from './game/achievements.ts';
 import { MoneyBadge, won } from './Money.tsx';
 import { buy, perfectRate, repRank, UPGRADES } from './game/state.ts';
 import type { GameState, UpgradeId } from './game/types.ts';
@@ -201,6 +202,33 @@ export function RecordsScreen({
         {`구운 붕어빵 ${s.baked}개 · 판 붕어빵 ${s.sold}개 · 놓친 손님 ${s.missed}명`}
         {s.streak >= 2 && ` · 연속 딱 좋음 ${s.streak}번째`}
       </p>
+      <section className="achievements" aria-label="업적">
+        <h2>
+          업적 <span>{`${doneCount(game)} / ${ACHIEVEMENTS.length}`}</span>
+        </h2>
+        <ul>
+          {achievementsOf(game).map((a) => (
+            <li
+              key={a.id}
+              className={a.done ? 'is-done' : ''}
+              aria-label={`${a.name}: ${a.hint}, ${a.done ? '달성' : `${a.progress} / ${a.goal}`}`}
+            >
+              <span className="achievements__mark" aria-hidden>
+                {a.done ? '★' : '☆'}
+              </span>
+              <span className="achievements__text" aria-hidden>
+                <strong>{a.name}</strong>
+                <small>{a.hint}</small>
+                {!a.done && (
+                  <span className="achievements__bar">
+                    <span style={{ width: `${(a.progress / a.goal) * 100}%` }} />
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="settings" aria-label="설정">
         <h2>설정</h2>
         <Toggle
