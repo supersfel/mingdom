@@ -5,15 +5,24 @@ import { load, save } from './save.ts';
 import { addFilling, buy, newGame, pour, UPGRADES } from './state.ts';
 
 describe('fillings you open with money', () => {
-  it('lines up six fillings, cheapest first', () => {
-    expect(FILLINGS).toEqual(['redBean', 'custard', 'sweetPotato', 'choco', 'pizza', 'cheese']);
+  it('lines up eight fillings, cheapest first', () => {
+    expect(FILLINGS).toEqual([
+      'redBean',
+      'custard',
+      'sweetPotato',
+      'choco',
+      'pizza',
+      'cheese',
+      'pumpkin',
+      'greenTea',
+    ]);
   });
 
   it('sells each new filling once, at a rising price', () => {
-    const costs = (['sweetPotato', 'choco', 'pizza', 'cheese'] as const).map((id) =>
-      UPGRADES[id].cost(0),
+    const costs = (['sweetPotato', 'choco', 'pizza', 'cheese', 'pumpkin', 'greenTea'] as const).map(
+      (id) => UPGRADES[id].cost(0),
     );
-    expect(costs).toEqual([3_000, 5_000, 8_000, 12_000]);
+    expect(costs).toEqual([3_000, 5_000, 8_000, 12_000, 15_000, 18_000]);
   });
 
   it('cannot be used until bought, then works in the mold', () => {

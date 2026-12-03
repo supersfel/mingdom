@@ -54,6 +54,8 @@ const FILLING_COLOR: Record<Filling, string> = {
   choco: '#4a2a1a',
   pizza: '#e8705a',
   cheese: '#f8dc72',
+  pumpkin: '#f0a020',
+  greenTea: '#8fbf6a',
 };
 
 /** The fillings already open, plus the next one to buy as a locked teaser. */

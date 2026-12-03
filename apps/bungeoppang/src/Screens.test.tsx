@@ -41,7 +41,7 @@ describe('Store', () => {
     seed({ money: 3_000 });
     await openTab('상점');
     const list = screen.getByRole('list', { name: '업그레이드' });
-    expect(within(list).getAllByRole('listitem')).toHaveLength(9);
+    expect(within(list).getAllByRole('listitem')).toHaveLength(11);
     expect(within(list).getByRole('button', { name: '센 불 4,000원에 사기' })).toBeDisabled();
     expect(within(list).queryByRole('listitem', { name: '슈크림' })).toBeNull();
     expect(within(list).getByRole('button', { name: '더 큰 틀 1,500원에 사기' })).toBeEnabled();

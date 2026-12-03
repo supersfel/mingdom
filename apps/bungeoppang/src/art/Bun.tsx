@@ -64,6 +64,8 @@ const FILLING_ART: Record<Filling, { base: string; bits: string; shine: string }
   choco: { base: '#3f2216', bits: '#6b3b25', shine: '#fff' },
   pizza: { base: '#d9542f', bits: '#f7d36b', shine: '#fff' },
   cheese: { base: '#f8dc72', bits: '#fff6c9', shine: '#fff' },
+  pumpkin: { base: '#f0a020', bits: '#c97a10', shine: '#fff' },
+  greenTea: { base: '#8fbf6a', bits: '#5f9a48', shine: '#fff' },
 };
 
 /** Scales around the middle of the fish. */

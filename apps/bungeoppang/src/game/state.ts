@@ -83,6 +83,18 @@ export const UPGRADES: Record<UpgradeId, Upgrade> = {
     maxLevel: 1,
     cost: () => 8_000,
   },
+  pumpkin: {
+    name: '단호박 소',
+    description: '달콤한 단호박 붕어빵을 팔 수 있어요',
+    maxLevel: 1,
+    cost: () => 15_000,
+  },
+  greenTea: {
+    name: '녹차 소',
+    description: '향긋한 녹차 붕어빵을 팔 수 있어요',
+    maxLevel: 1,
+    cost: () => 18_000,
+  },
   cheese: {
     name: '치즈 소',
     description: '쭉 늘어나는 치즈 붕어빵을 팔 수 있어요',
@@ -93,8 +105,8 @@ export const UPGRADES: Record<UpgradeId, Upgrade> = {
     name: '비법 소스',
     description: '붕어빵 값이 단계마다 15%씩 올라요 (후반용)',
     maxLevel: 5,
-    // 6,000 · 12,000 · 24,000 · 48,000 · 96,000원
-    cost: (level) => 6_000 * 2 ** level,
+    // 6,000 · 9,000 · 13,000 · 18,000 · 24,000원
+    cost: (level) => [6_000, 9_000, 13_000, 18_000, 24_000][level] ?? Infinity,
   },
   goodMold: {
     name: '좋은 무쇠 틀',
@@ -117,6 +129,8 @@ const UNLOCKS: Partial<Record<UpgradeId, Filling>> = {
   choco: 'choco',
   pizza: 'pizza',
   cheese: 'cheese',
+  pumpkin: 'pumpkin',
+  greenTea: 'greenTea',
 };
 
 const emptySlots = (n: number): Slot[] => Array.from({ length: n }, () => ({ stage: 'empty' }));
@@ -134,6 +148,8 @@ export function newGame(): GameState {
       choco: 0,
       pizza: 0,
       cheese: 0,
+      pumpkin: 0,
+      greenTea: 0,
       recipe: 0,
       goodMold: 0,
       sign: 0,

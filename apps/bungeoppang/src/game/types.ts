@@ -1,4 +1,5 @@
-export type Filling = 'redBean' | 'custard' | 'sweetPotato' | 'choco' | 'pizza' | 'cheese';
+export type Filling =
+  'redBean' | 'custard' | 'sweetPotato' | 'choco' | 'pizza' | 'cheese' | 'pumpkin' | 'greenTea';
 export type Doneness = 'raw' | 'perfect' | 'overdone' | 'burnt';
 
 export interface Bread {
@@ -55,6 +56,8 @@ export type UpgradeId =
   | 'choco'
   | 'pizza'
   | 'cheese'
+  | 'pumpkin'
+  | 'greenTea'
   | 'goodMold'
   | 'sign';
 

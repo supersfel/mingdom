@@ -2219,3 +2219,20 @@ button.cell:focus-visible {
 .weather--sunny {
   display: none;
 }
+
+/* Up to eight bowls plus the kettle: keep them on one row on the narrow cover screen. */
+@media (max-width: 520px) {
+  .bench {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+  .bowls {
+    gap: 2px;
+  }
+  .bowl {
+    min-width: 36px;
+  }
+  .bowls .bowl svg {
+    width: 36px;
+  }
+}

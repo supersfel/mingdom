@@ -18,10 +18,14 @@ describe('secret sauce (비법 소스)', () => {
     expect(payFor(order, breads, 5).pay).toBeGreaterThan(payFor(order, breads, 4).pay);
   });
 
-  it('has five levels and each costs double the last', () => {
+  it('has five levels; each costs more than the last, but never double', () => {
     const u = UPGRADES.recipe;
     expect(u.maxLevel).toBe(5);
-    for (let l = 1; l < 5; l++) expect(u.cost(l)).toBe(u.cost(l - 1) * 2);
+    for (let l = 1; l < 5; l++) {
+      expect(u.cost(l)).toBeGreaterThan(u.cost(l - 1));
+      expect(u.cost(l)).toBeLessThan(u.cost(l - 1) * 1.6);
+    }
+    expect(u.cost(4)).toBeLessThanOrEqual(25_000);
   });
 
   it('can be bought, and an old save without it still loads', () => {

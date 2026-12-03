@@ -22,10 +22,28 @@ describe('filling bowls', () => {
     expect(bowlNames()).toEqual(['팥', '슈크림', '고구마 (상점에서 열어요)']);
   });
 
-  it('grows as fillings are bought, up to all six', () => {
-    const unlocked: Filling[] = ['redBean', 'custard', 'sweetPotato', 'choco', 'pizza', 'cheese'];
+  it('grows as fillings are bought, up to all eight', () => {
+    const unlocked: Filling[] = [
+      'redBean',
+      'custard',
+      'sweetPotato',
+      'choco',
+      'pizza',
+      'cheese',
+      'pumpkin',
+      'greenTea',
+    ];
     localStorage.setItem(SAVE_KEY, save({ ...newGame(), unlocked }));
     render(<App />);
-    expect(bowlNames()).toEqual(['팥', '슈크림', '고구마', '초코', '피자', '치즈']);
+    expect(bowlNames()).toEqual([
+      '팥',
+      '슈크림',
+      '고구마',
+      '초코',
+      '피자',
+      '치즈',
+      '단호박',
+      '녹차',
+    ]);
   });
 });

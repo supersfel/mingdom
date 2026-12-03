@@ -20,6 +20,8 @@ export const ICON: Record<UpgradeId, { mark: string; color: string; ink: string 
   choco: { mark: '초', color: '#6b3b25', ink: WHITE },
   pizza: { mark: '피', color: '#e8705a', ink: INK },
   cheese: { mark: '치', color: '#e9c845', ink: INK },
+  pumpkin: { mark: '호', color: '#f0a020', ink: INK },
+  greenTea: { mark: '녹', color: '#8fbf6a', ink: INK },
   recipe: { mark: '비', color: '#b8452c', ink: WHITE },
   goodMold: { mark: '틀', color: '#8a6a4a', ink: WHITE },
   sign: { mark: '간', color: '#5a8fff', ink: INK },
@@ -36,6 +38,8 @@ const ORDER: UpgradeId[] = [
   'choco',
   'pizza',
   'cheese',
+  'pumpkin',
+  'greenTea',
 ];
 
 export function StoreScreen({ game, update }: { game: GameState; update: Update }) {

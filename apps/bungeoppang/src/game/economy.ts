@@ -8,6 +8,8 @@ export const BASE_PRICE: Record<Filling, number> = {
   choco: 900,
   pizza: 1000,
   cheese: 1200,
+  pumpkin: 1300,
+  greenTea: 1400,
 };
 const MULTIPLIER: Record<Doneness, number> = { perfect: 1.2, raw: 0.5, overdone: 0.5, burnt: 0 };
 const TIP_PER_PERFECT = 100;
@@ -109,4 +111,6 @@ export const FILLING_COST: Record<Filling, number> = {
   choco: 200,
   pizza: 250,
   cheese: 300,
+  pumpkin: 320,
+  greenTea: 340,
 };
