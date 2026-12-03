@@ -851,7 +851,7 @@ button.cell:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 6px 6px 14px;
+  padding: 8px 14px;
   border-radius: 99px;
   font-size: 13px;
   color: #3a2a20;
@@ -1572,4 +1572,90 @@ button.cell:focus-visible {
 /* On the narrow screen the tickets hang right under the money: keep the goal bar clear. */
 .stall--narrow .tickets {
   margin-top: -6px;
+}
+
+/* Rack header: title on the left, the trash can on the right (on the iron: fixed colors). */
+.rack__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.trash {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -4px -4px -4px 0;
+  border-radius: 50%;
+  color: #e8d9ca;
+  background: rgb(24 19 16 / 0.92);
+  box-shadow: inset 0 0 0 1.5px #6b5d52;
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+.trash svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.trash__lid {
+  transform-origin: 18px 6px;
+  transition: transform 0.18s;
+}
+.trash--open {
+  color: #ffd2c4;
+  background: #8c3b2a;
+  transform: scale(1.12);
+}
+.trash--open .trash__lid {
+  transform: rotate(-24deg) translateY(-1px);
+}
+.rack__item {
+  position: relative;
+}
+.rack__item.is-dragging {
+  opacity: 0.35;
+}
+/* A mistake: say so on the bread, so it is easy to throw out. */
+.rack__flaw {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  z-index: 1;
+  padding: 0 5px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 16px;
+  color: #fff;
+  background: #b3261e;
+}
+.rack__ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 84px;
+  height: 56px;
+  margin: -28px 0 0 -42px;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.5));
+}
+.rack__ghost svg {
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trash,
+  .trash__lid {
+    transition: none;
+  }
+}
+/* Narrow screen: the "picked" pill floats just above the rack, clear of its title. */
+.stall--narrow .rack__actions {
+  bottom: calc(var(--bottom) + 40px);
 }

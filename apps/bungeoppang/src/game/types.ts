@@ -9,6 +9,8 @@ export interface Bread {
   wings?: boolean;
   /** Too little batter: a thin, flat bread. */
   thin?: boolean;
+  /** Never covered with batter on top: the filling shows. A mistake, not for sale. */
+  open?: boolean;
 }
 
 /** `level`: how full the bottom layer is (1 = to the brim); `top`: the layer over the filling. */
@@ -47,6 +49,8 @@ export interface BakeSummary {
   overdone: number;
   burnt: number;
   wasted: number;
+  /** Baked without the top layer (open-top mistakes). */
+  open?: number;
   /** Paid on the spot for a streak of all-perfect bakes. */
   bonus?: number;
 }
@@ -67,6 +71,8 @@ export interface Stats {
   /** Today's earnings goal (set at the start of each day) and whether it was reached. */
   goal: number;
   goalHit: boolean;
+  /** Customers who were handed a mistake and stormed off. */
+  angry?: number;
 }
 
 export interface GameState {

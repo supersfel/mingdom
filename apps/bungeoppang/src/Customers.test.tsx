@@ -3,6 +3,7 @@ import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App.tsx';
 import { save, SAVE_KEY } from './game/save.ts';
+import { dragTo, stubPointing } from './test-drag.ts';
 import { newGame } from './game/state.ts';
 import type { Bread, GameState } from './game/types.ts';
 
@@ -29,6 +30,7 @@ beforeEach(() => {
   vi.spyOn(Date, 'now').mockImplementation(() => now);
   vi.spyOn(Math, 'random').mockReturnValue(0.1);
   localStorage.clear();
+  stubPointing();
   Object.defineProperty(window, 'innerWidth', { configurable: true, value: 940 });
 });
 
@@ -88,7 +90,7 @@ describe('the tray', () => {
       'aria-pressed',
       'true',
     );
-    await user.click(within(tray).getByRole('button', { name: '고른 1개 버리기' }));
+    await user.click(within(tray).getByRole('button', { name: '고른 1개 쓰레기통에 버리기' }));
     expect(within(tray).queryByRole('button', { name: '탐 팥 붕어빵' })).not.toBeInTheDocument();
   });
 });
@@ -159,5 +161,38 @@ describe('a customer who cares about the edge', () => {
     expect(screen.getByText(/취향 팁/)).toBeInTheDocument();
     const tray = screen.getByRole('region', { name: '진열대' });
     expect(within(tray).getByRole('img', { name: /테두리 바삭/ })).toBeInTheDocument();
+  });
+});
+
+describe('mistakes (not just right, or no batter on top)', () => {
+  it('handed to a customer: they storm off, pay nothing, and the shop loses reputation', async () => {
+    const user = userEvent.setup();
+    seed({ money: 0, tray: [bread(1, 'raw')], customers: [customer(1)] });
+    render(<App />);
+    const tray = screen.getByRole('region', { name: '진열대' });
+    await user.click(within(tray).getByRole('button', { name: '덜 익음 팥 붕어빵' }));
+    await user.click(screen.getByRole('button', { name: '팥 1개 건네기' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('손님이 화났어요');
+    expect(screen.getByLabelText('가진 돈 0원')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '팥 1개 건네기' })).toBeNull();
+  });
+
+  it('are dragged into the trash can', async () => {
+    seed({ tray: [bread(1, 'overdone'), bread(2, 'perfect')] });
+    render(<App />);
+    const tray = screen.getByRole('region', { name: '진열대' });
+    const trash = within(tray).getByRole('button', { name: /쓰레기통/ });
+    await dragTo(within(tray).getByRole('button', { name: '조금 탐 팥 붕어빵' }), trash);
+    expect(within(tray).queryByRole('button', { name: '조금 탐 팥 붕어빵' })).toBeNull();
+    expect(within(tray).getByRole('button', { name: '딱 좋음 팥 붕어빵' })).toBeInTheDocument();
+  });
+
+  it('a bread baked without its top layer shows its filling and must go too', () => {
+    seed({ tray: [{ ...bread(1, 'perfect'), open: true }] });
+    render(<App />);
+    const tray = screen.getByRole('region', { name: '진열대' });
+    expect(
+      within(tray).getByRole('img', { name: '위가 빈 딱 좋음 팥 붕어빵' }),
+    ).toBeInTheDocument();
   });
 });

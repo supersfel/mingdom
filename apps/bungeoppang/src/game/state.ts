@@ -1,6 +1,14 @@
 import { judge } from './bake.ts';
 import { POUR_FULL_MS, SPILL_FROM, levelAfter, slotLevel, slotZone, topLevel } from './pour.ts';
-import { BATTER_COST, FILLING_COST, fits, payFor, START_MONEY, SPILL_COST } from './economy.ts';
+import {
+  BATTER_COST,
+  FILLING_COST,
+  fits,
+  isFlawed,
+  payFor,
+  START_MONEY,
+  SPILL_COST,
+} from './economy.ts';
 import { FILLINGS } from './labels.ts';
 import type { BakeSummary, Bread, Filling, GameState, Order, Slot, UpgradeId } from './types.ts';
 
@@ -126,6 +134,7 @@ export function newGame(): GameState {
       streak: 0,
       goal: dailyGoal(0),
       goalHit: false,
+      angry: 0,
     },
     nextId: 1,
   };
@@ -159,6 +168,8 @@ export const bakeUnitMs = (g: GameState) =>
 /** Reputation points: a crispy-edged bread sold, a customer who gave up waiting. */
 export const REP_PER_EDGE = 3;
 export const REP_PER_MISS = 2;
+/** A customer handed a mistake. */
+export const REP_PER_ANGRY = 3;
 /** Every just-right bread sold, and reaching today's goal. */
 export const REP_PER_PERFECT = 1;
 export const GOAL_REP = 5;
@@ -309,7 +320,7 @@ export function needsRescue(g: GameState): boolean {
     g.money < BATTER_COST + FILLING_COST.redBean &&
     g.mold.closedAt === null &&
     g.mold.slots.every((s) => s.stage === 'empty') &&
-    !g.tray.some((b) => b.doneness !== 'burnt')
+    !g.tray.some((b) => !isFlawed(b))
   );
 }
 
@@ -342,12 +353,15 @@ export function openLid(g: GameState, now: number): GameState {
   for (const slot of g.mold.slots) {
     fresh.push(null);
     if (slot.stage === 'empty') continue;
-    if (slot.stage !== 'topped') {
+    // Batter alone (no filling) is nothing: thrown away.
+    if (slot.stage === 'batter') {
       summary.wasted++;
       continue;
     }
+    const open = slot.stage === 'filled';
     const doneness = judge(now - closedAt, perfectBonusMs(g), bakeUnitMs(g));
-    summary[doneness]++;
+    if (open && doneness !== 'burnt') summary.open = (summary.open ?? 0) + 1;
+    else summary[doneness]++;
     // Burnt to cinders: it stays in the cavity as black ash and never reaches the rack.
     if (doneness === 'burnt') {
       fresh[fresh.length - 1] = 'ash';
@@ -359,11 +373,14 @@ export function openLid(g: GameState, now: number): GameState {
       id: nextId++,
       filling: slot.filling,
       doneness,
+      ...(open ? { open: true } : {}),
       ...(zone === 'wings' ? { wings: true } : zone === 'thin' ? { thin: true } : {}),
     });
   }
-  const baked = summary.perfect + summary.raw + summary.overdone + summary.burnt;
+  const baked =
+    summary.perfect + summary.raw + summary.overdone + summary.burnt + (summary.open ?? 0);
   const allPerfect = summary.perfect > 0 && summary.perfect === baked && summary.wasted === 0;
+  // (open-top breads count in baked, so they break the streak too)
   const streak = allPerfect ? (g.stats.streak ?? 0) + 1 : 0;
   const bonus = streak >= 2 ? STREAK_BONUS * Math.min(streak - 1, STREAK_STEPS) : 0;
   if (bonus) summary.bonus = bonus;
@@ -431,7 +448,20 @@ export function serve(g: GameState, orderId: number, breadIds: number[]): GameSt
   const ids = new Set(breadIds);
   const breads = g.tray.filter((b) => ids.has(b.id));
   if (!order || breads.length !== ids.size) return g;
-  const { ok, pay, tip } = payFor(order, breads);
+  const { ok, pay, tip, angry } = payFor(order, breads);
+  if (angry) {
+    // Handed a mistake: no money, the bread is gone, the customer leaves and talks.
+    return {
+      ...g,
+      tray: g.tray.filter((b) => !ids.has(b.id)),
+      customers: g.customers.filter((c) => c.id !== orderId),
+      stats: {
+        ...g.stats,
+        angry: (g.stats.angry ?? 0) + 1,
+        reputation: withRep(g, -REP_PER_ANGRY),
+      },
+    };
+  }
   if (!ok) return g;
   const earned = pay + tip;
   const earnedToday = g.stats.earnedToday + earned;

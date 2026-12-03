@@ -26,17 +26,37 @@ export function priceOf(bread: Bread): number {
 /** Extra tip from a customer who got the edge (or no edge) they asked for. */
 export const PREF_TIP = 100;
 
-/** The bread is one this customer will take. */
-export function fits(order: Order, b: Bread): boolean {
-  if (b.filling !== order.filling || b.doneness === 'burnt') return false;
+/** A mistake: not baked just right, or no batter on top. Throw it away; never sell it. */
+export const isFlawed = (b: Bread) => b.doneness !== 'perfect' || b.open === true;
+
+/** Right filling and the edge they asked for, good or not. */
+function matches(order: Order, b: Bread): boolean {
+  if (b.filling !== order.filling) return false;
   if (order.edge === 'with') return b.wings === true;
   if (order.edge === 'without') return !b.wings;
   return true;
 }
 
-export function payFor(order: Order, breads: Bread[]): { ok: boolean; pay: number; tip: number } {
+/** The bread is one this customer will take. */
+export function fits(order: Order, b: Bread): boolean {
+  if (b.filling !== order.filling || isFlawed(b)) return false;
+  if (order.edge === 'with') return b.wings === true;
+  if (order.edge === 'without') return !b.wings;
+  return true;
+}
+
+export function payFor(
+  order: Order,
+  breads: Bread[],
+): { ok: boolean; pay: number; tip: number; angry?: boolean } {
   const ok = breads.length === order.count && breads.every((b) => fits(order, b));
-  if (!ok) return { ok: false, pay: 0, tip: 0 };
+  // What they asked for, but with mistakes in it: they will not pay and they will not be quiet.
+  const angry =
+    !ok &&
+    breads.length === order.count &&
+    breads.every((b) => matches(order, b)) &&
+    breads.some(isFlawed);
+  if (!ok) return angry ? { ok: false, pay: 0, tip: 0, angry } : { ok: false, pay: 0, tip: 0 };
   const pay = breads.reduce((sum, b) => sum + priceOf(b), 0);
   const tip =
     (breads.every((b) => b.doneness === 'perfect') ? TIP_PER_PERFECT * breads.length : 0) +
