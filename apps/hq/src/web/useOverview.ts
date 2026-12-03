@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Overview } from '../shared/types.ts';
 import { checkForUpdate } from './update.ts';
 
-const AUTO_REFRESH_MS = 60_000;
+// Short, so work Claude just started or finished shows up within ~30s (with the 10s server cache).
+const AUTO_REFRESH_MS = 20_000;
 /** After a failed load, try again by itself (a phone waking up often has no network for a moment). */
 const RETRY_MS = [3_000, 10_000, 30_000];
 

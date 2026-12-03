@@ -27,7 +27,7 @@ export function createApp({
   loadSnapshot,
   getToken = async () => '',
   now = () => new Date(),
-  cacheMs = 30_000,
+  cacheMs = 10_000,
   logError = (error) => console.error('[hq] failed to load GitHub data:', error),
   onTokenRejected = () => {},
 }: AppOptions) {
