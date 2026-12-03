@@ -131,6 +131,7 @@ export function Shop({
   game,
   update,
   wide,
+  folded = false,
   canDetect,
   onLid,
   onMenu,
@@ -138,13 +139,14 @@ export function Shop({
   game: GameState;
   update: (change: (g: GameState) => GameState) => void;
   wide: boolean;
+  /** Fold mode and the phone is shut (cover screen), even with nothing to bake. */
+  folded?: boolean;
+  /** Fold mode: folding the phone is the lid, so there are no lid buttons. */
   canDetect: boolean;
   onLid: (closed: boolean) => void;
   onMenu: (sheet: 'store' | 'records') => void;
 }) {
   const [filling, setFilling] = useState<Filling>('redBean');
-  // Folding can close the lid only from the unfolded screen; on the cover screen it is the button.
-  const foldable = canDetect && wide;
   const closed = game.mold.closedAt !== null;
   // Baking hints need a quick clock; patience bars only need one tick a second.
   const now = useNow(closed ? 500 : game.customers.length > 0 ? 1000 : null);
@@ -215,7 +217,7 @@ export function Shop({
   } else if (!hasAny) {
     message = '칸을 눌러 반죽을 부어요';
   } else if (allTopped) {
-    message = foldable ? '다 덮었어요! 폰을 접어서 구워요' : '다 덮었어요! 뚜껑을 닫아 구워요';
+    message = canDetect ? '다 덮었어요! 폰을 접어서 구워요' : '다 덮었어요! 뚜껑을 닫아 구워요';
   } else {
     message = '한 번 더 누르면 소를, 또 누르면 반죽을 덮어요';
   }
@@ -374,13 +376,16 @@ export function Shop({
     </section>
   );
 
-  const lid = (
-    <LidButton
-      closed={closed}
-      canDetect={foldable}
-      disabled={!closed && !hasAny}
-      onToggle={onLid}
-    />
+  // Fold mode: the phone is the lid (fold to close, unfold to open), so no buttons, only a hint.
+  const lid = canDetect ? (
+    !closed &&
+    !folded && (
+      <div className="lid">
+        <p className="lid__hint">폰을 접으면 뚜껑이 닫혀요</p>
+      </div>
+    )
+  ) : (
+    <LidButton closed={closed} canDetect={false} disabled={!closed && !hasAny} onToggle={onLid} />
   );
 
   return (
@@ -407,7 +412,7 @@ export function Shop({
             </div>
           </div>
         </>
-      ) : closed ? (
+      ) : closed || folded ? (
         <LidBack count={slots.length} />
       ) : (
         <>
@@ -417,6 +422,13 @@ export function Shop({
         </>
       )}
       {closed && <Steam />}
+      {folded && !closed && !wide && (
+        <div className="baking">
+          <p className="status status--cover" role="status">
+            틀이 비어 있어요 · 폰을 펴서 반죽을 부어요
+          </p>
+        </div>
+      )}
       {closed && (
         <div className="baking">
           <BakeTimer

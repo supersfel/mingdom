@@ -96,7 +96,7 @@ describe('a customer wishing for a locked filling', () => {
     expect(screen.getByRole('dialog', { name: '상점' })).toBeInTheDocument();
   });
 
-  it('wait without losing patience while the app is out of sight, and stay on the cover screen', async () => {
+  it('wait without losing patience while the app is out of sight, and while folded shut', async () => {
     vi.useFakeTimers({
       toFake: ['setInterval', 'clearInterval', 'requestAnimationFrame', 'cancelAnimationFrame'],
     });
@@ -113,12 +113,18 @@ describe('a customer wishing for a locked filling', () => {
       act(() => vi.advanceTimersByTime(1_000));
     }
     hide(false);
-    // Back on the cover screen (folded) the shop is still open to play with buttons.
-    await act(async () => {
-      Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });
-      window.dispatchEvent(new Event('resize'));
-      vi.advanceTimersToNextFrame();
-    });
+    const resize = (w: number) =>
+      act(async () => {
+        Object.defineProperty(window, 'innerWidth', { configurable: true, value: w });
+        window.dispatchEvent(new Event('resize'));
+        vi.advanceTimersToNextFrame();
+      });
+    await resize(412);
+    for (let i = 0; i < 90; i++) {
+      now += 1_000;
+      act(() => vi.advanceTimersByTime(1_000));
+    }
+    await resize(940);
     act(() => vi.advanceTimersByTime(1_000));
     expect(screen.getByRole('button', { name: '팥 1개 건네기' })).toBeInTheDocument();
   });
