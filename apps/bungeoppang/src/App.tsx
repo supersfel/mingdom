@@ -1,17 +1,26 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { createPlayer, loadSettings, saveSettings, type Settings } from './feedback.ts';
-import { cuesFor, type Cue } from './game/cues.ts';
-import { makeSound } from './sounds.ts';
+import {
+  createPlayer,
+  loadSettings,
+  saveSettings,
+  type HumKind,
+  type Settings,
+} from './feedback.ts';
+import { bakeGauge } from './game/bake.ts';
+import { cuesFor, sizzleLevel, type Cue } from './game/cues.ts';
+import { makeHum, makeSound } from './sounds.ts';
 import { ArtDefs } from './art/ArtDefs.tsx';
 import { RecordsScreen, StoreScreen } from './Screens.tsx';
 import { Sheet } from './Sheet.tsx';
 import { Shop } from './Shop.tsx';
 import {
+  bakeUnitMs,
   closeLid,
   customerEveryMs,
   dropImpatient,
   openLid,
   pauseCustomers,
+  perfectBonusMs,
   rescue,
   spawnCustomer,
 } from './game/state.ts';
@@ -95,6 +104,7 @@ export function App() {
     () =>
       createPlayer({
         makeSound,
+        makeHum,
         vibrate: (pattern) => {
           if ('vibrate' in navigator) navigator.vibrate(pattern);
         },
@@ -120,6 +130,29 @@ export function App() {
     prevGame.current = game;
     for (const cue of cues) player.play(cue, settingsRef.current);
   }, [game, player]);
+  // The sizzle under the closed lid, louder as the bread heads toward burning.
+  const closedAt = game.mold.closedAt;
+  useEffect(() => {
+    if (closedAt === null) {
+      player.hum('sizzle', 0, settingsRef.current);
+      return;
+    }
+    const tick = () => {
+      const g = gameRef.current;
+      const at = bakeGauge(Date.now() - closedAt, perfectBonusMs(g), bakeUnitMs(g)).at;
+      player.hum('sizzle', sizzleLevel(at), settingsRef.current);
+    };
+    tick();
+    const id = setInterval(tick, 500);
+    return () => {
+      clearInterval(id);
+      player.hum('sizzle', 0, settingsRef.current);
+    };
+  }, [closedAt, player]);
+  const hum = useCallback(
+    (kind: HumKind, strength: number) => player.hum(kind, strength, settingsRef.current),
+    [player],
+  );
   const playCue = useCallback((cue: Cue) => player.play(cue, settingsRef.current), [player]);
   const changeSettings = useCallback((next: Settings) => {
     setSettings(next);
@@ -144,6 +177,7 @@ export function App() {
         folded={foldMode && fold.closed}
         canDetect={foldMode}
         onCue={playCue}
+        onHum={hum}
         onLid={onLid}
         onMenu={setSheet}
       />

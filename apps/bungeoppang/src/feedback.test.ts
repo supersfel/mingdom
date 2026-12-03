@@ -45,4 +45,21 @@ describe('createPlayer', () => {
     player.play('customer', { sound: true, vibrate: true, foldToBake: true });
     expect(vibrate).not.toHaveBeenCalled();
   });
+
+  it('keeps a background hum (sizzle, pouring) only while sound is on and unlocked', () => {
+    const set = vi.fn();
+    const player = createPlayer({
+      makeSound: () => vi.fn(),
+      makeHum: () => ({ set }),
+      vibrate: vi.fn(),
+    });
+    const on = { sound: true, vibrate: true, foldToBake: true };
+    player.hum('sizzle', 0.8, on);
+    expect(set).not.toHaveBeenCalled(); // not unlocked yet
+    player.unlock();
+    player.hum('sizzle', 0.8, on);
+    expect(set).toHaveBeenLastCalledWith('sizzle', 0.8);
+    player.hum('sizzle', 0.8, { ...on, sound: false });
+    expect(set).toHaveBeenLastCalledWith('sizzle', 0);
+  });
 });

@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { App } from './App.tsx';
 import { save, SAVE_KEY } from './game/save.ts';
 import { newGame } from './game/state.ts';
+import { POUR_FULL_MS } from './game/pour.ts';
 import { dragTo, stubPointing } from './test-drag.ts';
 
 let now = 1_000_000;
@@ -34,8 +35,8 @@ const wait = (ms: number) => {
 };
 const kettle = () => screen.getByRole('button', { name: /반죽 주전자/ });
 const bowl = (name: string) => screen.getByRole('button', { name: new RegExp(`^${name} \\(`) });
-/** Holds the kettle over cavity n (1.2 s fills one layer just right). */
-const pourIn = (n: number, ms = 1_200) => dragTo(kettle(), slot(n), ms, wait);
+/** Holds the kettle over cavity n (POUR_FULL_MS fills one layer just right). */
+const pourIn = (n: number, ms = POUR_FULL_MS) => dragTo(kettle(), slot(n), ms, wait);
 const fillIn = (n: number, name = '팥') => dragTo(bowl(name), slot(n));
 /** Batter, red bean, batter on top: ready to bake. */
 const prepare = async (n: number) => {
@@ -94,9 +95,9 @@ describe('baking', () => {
     const user = userEvent.setup();
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });
     render(<App />);
-    await pourIn(1, 400);
+    await pourIn(1, 250);
     expect(slot(1)).toHaveAccessibleName('1번 칸: 반죽 (조금)');
-    await pourIn(1, 1_300);
+    await pourIn(1, 700);
     expect(slot(1)).toHaveAccessibleName('1번 칸: 반죽 (넘침)');
     await fillIn(1);
     await pourIn(1);

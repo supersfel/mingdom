@@ -11,6 +11,7 @@ import { BATTER_COST, FILLING_COST, WINGS_BONUS, payFor } from './game/economy.t
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
 import { pourCue, slotLevel, topLevel } from './game/pour.ts';
 import type { Cue } from './game/cues.ts';
+import type { HumKind } from './feedback.ts';
 import {
   ashIn,
   discard,
@@ -128,6 +129,7 @@ export function Shop({
   folded = false,
   canDetect,
   onCue,
+  onHum,
   onLid,
   onMenu,
 }: {
@@ -140,6 +142,8 @@ export function Shop({
   canDetect: boolean;
   /** Sound and buzz for moments that are not game-state changes (pouring). */
   onCue?: (cue: Cue) => void;
+  /** Background sound while pouring. */
+  onHum?: (kind: HumKind, strength: number) => void;
   onLid: (closed: boolean) => void;
   onMenu: (sheet: 'store' | 'records') => void;
 }) {
@@ -160,6 +164,8 @@ export function Shop({
   const freshIds = new Set(fresh.flatMap((b) => (b ? [b.id] : [])));
   const rack = game.tray.filter((b) => !freshIds.has(b.id));
 
+  const gameRef = useRef(game);
+  gameRef.current = game;
   const warn = useCallback((text: string) => setNotice({ text, kind: 'warn' }), []);
   const { drag, pour, start } = usePourDrag({ game, update, warn });
 
@@ -170,6 +176,14 @@ export function Shop({
         return s?.stage === 'topped' ? topLevel(s) : slotLevel(s);
       })()
     : null;
+  const pouringSlot = pour?.slot ?? null;
+  useEffect(() => {
+    if (pouringSlot === null) return;
+    onHum?.('pour', 1);
+    // Batter hitting the hot, empty iron hisses.
+    if (gameRef.current.mold.slots[pouringSlot]?.stage === 'empty') onCue?.('sear');
+    return () => onHum?.('pour', 0);
+  }, [pouringSlot, onHum, onCue]);
   const lastLevel = useRef<{ slot: number; level: number } | null>(null);
   useEffect(() => {
     if (!pour || pourLevel === null) {
@@ -298,6 +312,13 @@ export function Shop({
                 slotLook(slot) && (
                   <span className={`cell__bun ${pouring ? 'is-pouring' : ''}`}>
                     {slotLook(slot)}
+                    {/* Raw batter on hot iron bubbles. */}
+                    <span className="bubbles" aria-hidden>
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                    </span>
                   </span>
                 )
               )}
