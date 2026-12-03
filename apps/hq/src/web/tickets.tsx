@@ -215,20 +215,32 @@ export function BottomSheet({
   const titleId = useId();
   const sheet = useRef<HTMLDivElement>(null);
 
+  // Latest onClose without re-running the open/close effect (which owns a history entry).
+  const close = useRef(onClose);
+  close.current = onClose;
+
   useEffect(() => {
     if (!open) return;
     const back = document.activeElement as HTMLElement | null;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close.current();
     document.addEventListener('keydown', onKey);
+    // The phone's back button closes the sheet instead of leaving the app: the sheet gets its own
+    // history entry, and going back from it (popstate) closes it.
+    window.history.pushState({ sheet: true }, '');
+    const onBack = () => close.current();
+    window.addEventListener('popstate', onBack);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     sheet.current?.focus();
     return () => {
       document.removeEventListener('keydown', onKey);
+      window.removeEventListener('popstate', onBack);
+      // Closed some other way (Esc, backdrop, swipe): drop the sheet's history entry too.
+      if ((window.history.state as { sheet?: boolean } | null)?.sheet) window.history.back();
       document.body.style.overflow = overflow;
       back?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.y > 120 || info.velocity.y > 600) onClose();

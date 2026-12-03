@@ -4,16 +4,25 @@ import { TABS } from './tabs.tsx';
 import { ErrorState, LoginState, Skeleton, ease, spring } from './ui.tsx';
 import { useOverview } from './useOverview.ts';
 
+/** The tab named in the address (#tasks), so a refresh opens the same tab. */
+function tabFromAddress(): string {
+  const id = window.location.hash.slice(1);
+  return TABS.some((t) => t.id === id) ? id : (TABS[0]?.id ?? 'home');
+}
+
 const loadMotionFeatures = () => import('./motion-features.ts').then((mod) => mod.default);
 
 export function App() {
-  const [tabId, setTabId] = useState(TABS[0]?.id ?? 'home');
+  const [tabId, setTabId] = useState(tabFromAddress);
   const [taskCategory, setTaskCategory] = useState<string | undefined>();
   const { data, error, errorReason, needsLogin, loading, refresh } = useOverview();
 
   const navigate = useCallback((next: string, options?: { category?: string }) => {
     setTaskCategory(options?.category);
     setTabId(next);
+    // Replace, not push: switching tabs should not pile up back-button steps.
+    const address = next === TABS[0]?.id ? window.location.pathname : `#${next}`;
+    window.history.replaceState(window.history.state, '', address);
     window.scrollTo({ top: 0 });
   }, []);
 
