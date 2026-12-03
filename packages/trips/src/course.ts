@@ -1,4 +1,4 @@
-import { placeStatus, type Place } from './places.ts';
+import { placeStatus, type Place, type PlaceArea, type PlaceSlot } from './places.ts';
 
 /** The user's chosen course: for each date (YYYY-MM-DD), place ids in visiting order. */
 export type Course = Record<string, string[]>;
@@ -32,8 +32,157 @@ export function moveInDay(course: Course, date: string, id: string, delta: -1 | 
 
 export function daysUsing(course: Course, id: string): string[] {
   return Object.keys(course)
-    .filter((date) => course[date]?.includes(id))
+    .filter((date) => date !== PICKS && !date.startsWith(THEME) && course[date]?.includes(id))
     .sort();
+}
+
+// ── Picks and themes live next to the day lists, under reserved keys ──
+const PICKS = 'picks';
+const THEME = 'theme:';
+const isDate = (key: string) => /^\d{4}-\d{2}-\d{2}$/.test(key);
+const AREAS: readonly PlaceArea[] = ['nagoya', 'shirakawa', 'gero'];
+const AREA_LABEL: Record<PlaceArea, string> = {
+  nagoya: '나고야',
+  shirakawa: '시라카와고',
+  gero: '게로',
+};
+const SLOT_ORDER: Record<PlaceSlot, number> = {
+  morning: 0,
+  midday: 1,
+  afternoon: 2,
+  evening: 3,
+  night: 4,
+};
+
+export const areaLabel = (area: PlaceArea) => AREA_LABEL[area];
+
+/** Places I tapped ♥ on, in the order I picked them. */
+export function picksOf(course: Course): string[] {
+  return course[PICKS] ?? [];
+}
+
+export function togglePick(course: Course, id: string): Course {
+  const picks = picksOf(course);
+  const next = picks.includes(id) ? picks.filter((x) => x !== id) : [...picks, id];
+  const { [PICKS]: _old, ...rest } = course;
+  return next.length ? { ...rest, [PICKS]: next } : rest;
+}
+
+/** Where a day goes: Nagoya unless I said Shirakawa-go or Gero. */
+export function themeOf(course: Course, date: string): PlaceArea {
+  const value = course[THEME + date]?.[0];
+  return AREAS.find((a) => a === value) ?? 'nagoya';
+}
+
+export function setTheme(course: Course, date: string, area: PlaceArea): Course {
+  const { [THEME + date]: _old, ...rest } = course;
+  return area === 'nagoya' ? rest : { ...rest, [THEME + date]: [area] };
+}
+
+/** Time available for sightseeing on a date, in minutes (0 = travel day, nothing planned). */
+export interface DayBudget {
+  date: string;
+  minutes: number;
+}
+
+const stayOf = (p: Place) => p.stay ?? 90;
+const slotOf = (p: Place) => SLOT_ORDER[p.slot ?? 'afternoon'];
+
+export interface Placement {
+  course: Course;
+  /** Why it could not be placed, in plain Korean; null when it was. */
+  reason: string | null;
+}
+
+/** Puts one picked place on the best day: right area, open, enough time, least busy; ordered by time of day. */
+export function autoPlace(
+  course: Course,
+  place: Place,
+  days: readonly DayBudget[],
+  places: readonly Place[],
+): Placement {
+  const byId = new Map(places.map((p) => [p.id, p]));
+  const used = (date: string) =>
+    (course[date] ?? []).reduce((sum, id) => sum + (byId.get(id) ? stayOf(byId.get(id)!) : 90), 0);
+  const usable = days.filter((d) => d.minutes > 0 && themeOf(course, d.date) === place.area);
+  if (!usable.length)
+    return {
+      course,
+      reason: `${AREA_LABEL[place.area]}로 가는 날이 없어요. 코스 탭에서 날짜의 행선지를 바꿔 주세요.`,
+    };
+  const open = usable.filter((d) => placeStatus(place, d.date).kind !== 'closed');
+  if (!open.length) return { course, reason: '갈 수 있는 날이 모두 휴관이에요.' };
+  const fits = open.filter((d) => used(d.date) + stayOf(place) <= d.minutes);
+  if (!fits.length)
+    return { course, reason: '그날들 시간이 모자라요. 다른 곳을 빼거나 날을 늘려 주세요.' };
+  const best = fits.reduce((a, b) => (used(b.date) < used(a.date) ? b : a));
+  const ids = [...(course[best.date] ?? [])];
+  let at = ids.length;
+  while (at > 0 && slotOf(byId.get(ids[at - 1]!) ?? place) > slotOf(place)) at--;
+  ids.splice(at, 0, place.id);
+  return { course: { ...course, [best.date]: ids }, reason: null };
+}
+
+/** ♥ a place: remember the pick and drop it on the best day right away. */
+export function pickPlace(
+  course: Course,
+  place: Place,
+  days: readonly DayBudget[],
+  places: readonly Place[],
+): Placement {
+  return autoPlace(
+    picksOf(course).includes(place.id) ? course : togglePick(course, place.id),
+    place,
+    days,
+    places,
+  );
+}
+
+/** Un-♥: forget the pick and take the place off every day. */
+export function unpickPlace(course: Course, id: string): Course {
+  let next = picksOf(course).includes(id) ? togglePick(course, id) : course;
+  for (const key of Object.keys(next)) if (isDate(key)) next = removeFromDay(next, key, id);
+  return next;
+}
+
+/** Picks that are not on any day yet, each with the reason (closed, no time, no trip that way). */
+export function unplaced(
+  course: Course,
+  days: readonly DayBudget[],
+  places: readonly Place[],
+): { id: string; why: string }[] {
+  const byId = new Map(places.map((p) => [p.id, p]));
+  const onDays = new Set(
+    Object.keys(course)
+      .filter(isDate)
+      .flatMap((d) => course[d] ?? []),
+  );
+  return picksOf(course)
+    .filter((id) => !onDays.has(id) && byId.has(id))
+    .map((id) => ({
+      id,
+      why: autoPlace(course, byId.get(id)!, days, places).reason ?? '아직 안 들어갔어요.',
+    }));
+}
+
+/** Rebuilds all day lists from the picks (themes and picks are kept; manual order is not). */
+export function autoCourse(
+  course: Course,
+  days: readonly DayBudget[],
+  places: readonly Place[],
+): { course: Course; left: { id: string; why: string }[] } {
+  const byId = new Map(places.map((p) => [p.id, p]));
+  const kept = Object.fromEntries(Object.entries(course).filter(([key]) => !isDate(key)));
+  let next: Course = kept;
+  const left: { id: string; why: string }[] = [];
+  for (const id of picksOf(course)) {
+    const place = byId.get(id);
+    if (!place) continue;
+    const placed = autoPlace(next, place, days, places);
+    next = placed.course;
+    if (placed.reason) left.push({ id, why: placed.reason });
+  }
+  return { course: next, left };
 }
 
 /** Reads a saved course; anything malformed or unknown is dropped instead of crashing. */
@@ -53,6 +202,11 @@ export function parseCourse(
   const course: Course = {};
   for (const [date, ids] of Object.entries(data)) {
     if (!Array.isArray(ids)) continue;
+    if (date.startsWith(THEME)) {
+      const area = ids.find((a) => AREAS.includes(a as PlaceArea));
+      if (area) course[date] = [area as string];
+      continue;
+    }
     const kept = ids.filter((id): id is string => typeof id === 'string' && isKnown(id));
     if (kept.length) course[date] = [...new Set(kept)];
   }
@@ -75,3 +229,6 @@ export function courseWarnings(
   }
   return warnings;
 }
+
+export const dayBudgets = (days: readonly { date: string; minutes?: number }[]): DayBudget[] =>
+  days.map((d) => ({ date: d.date, minutes: d.minutes ?? 600 }));

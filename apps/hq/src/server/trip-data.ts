@@ -120,14 +120,15 @@ function parseCourse(input: unknown): Parsed<Record<string, string[]>> {
   if (!input || typeof input !== 'object' || Array.isArray(input))
     return bad('코스가 올바르지 않아요.');
   const entries = Object.entries(input);
-  if (entries.length > LIMITS.days) return bad('코스 날짜가 너무 많아요.');
+  if (entries.length > LIMITS.days * 2 + 1) return bad('코스 날짜가 너무 많아요.');
   const course: Record<string, string[]> = {};
   for (const [date, ids] of entries) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) && date !== 'trip')
+    // Day lists are keyed by date; "picks" (♥) and "theme:<date>" (where that day goes) sit beside them.
+    if (!/^(\d{4}-\d{2}-\d{2}|picks|theme:\d{4}-\d{2}-\d{2})$/.test(date))
       return bad('코스 날짜가 올바르지 않아요.');
     if (
       !Array.isArray(ids) ||
-      ids.length > LIMITS.perDay ||
+      ids.length > (date === 'picks' ? 200 : LIMITS.perDay) ||
       !ids.every((id) => typeof id === 'string' && id.length > 0 && id.length <= LIMITS.idLen)
     )
       return bad('코스 장소가 올바르지 않아요.');

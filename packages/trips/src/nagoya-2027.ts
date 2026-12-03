@@ -13,6 +13,7 @@ export const NAGOYA_2027: Trip = {
   days: [
     {
       date: '2027-01-12',
+      minutes: 420,
       title: '나고야 도착 · 나고야성 · 사카에',
       plan: [
         {
@@ -278,6 +279,7 @@ export const NAGOYA_2027: Trip = {
     },
     {
       date: '2027-01-16',
+      minutes: 0,
       title: '집으로',
       plan: [
         {

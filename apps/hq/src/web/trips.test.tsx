@@ -436,4 +436,64 @@ describe('trips tab', () => {
       expect(await screen.findByText(/저장소에 연결하지 못해/)).toBeInTheDocument();
     });
   });
+  describe('picking builds the course automatically', () => {
+    beforeEach(() => localStorage.clear());
+    const toCandidates = async (user: ReturnType<typeof userEvent.setup>) => {
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+    };
+    const pick = (user: ReturnType<typeof userEvent.setup>, name: string) =>
+      user.click(screen.getByRole('button', { name: `${name} 고르기` }));
+    const courseNames = () =>
+      within(screen.getByRole('list', { name: '코스' }))
+        .getAllByRole('listitem')
+        .map((li) => li.textContent ?? '');
+
+    it('♥ puts the place on a day by itself and says where it went', async () => {
+      const user = userEvent.setup();
+      await toCandidates(user);
+      await pick(user, '나고야성');
+      const card = screen.getByRole('article', { name: /나고야성/ });
+      expect(card).toHaveTextContent('1월 12일 (화) 코스에 넣었어요');
+      expect(screen.getByRole('button', { name: '나고야성 고르기 취소' })).toBeInTheDocument();
+      await user.click(screen.getByRole('tab', { name: '코스' }));
+      expect(courseNames()[0]).toContain('나고야성');
+    });
+
+    it('spreads picks over days and skips a closed day', async () => {
+      const user = userEvent.setup();
+      await toCandidates(user);
+      await pick(user, '리니어·철도관'); // closed Tue 1/12 → goes to 1/13
+      expect(screen.getByRole('article', { name: /리니어·철도관/ })).toHaveTextContent(
+        '1월 13일 (수) 코스에 넣었어요',
+      );
+    });
+
+    it('explains why a pick has no day, then fixes it when the day is pointed at Shirakawa-go', async () => {
+      const user = userEvent.setup();
+      await toCandidates(user);
+      await pick(user, '시라카와고 오기마치 마을');
+      const card = screen.getByRole('article', { name: /시라카와고 오기마치 마을/ });
+      expect(card).toHaveTextContent('시라카와고로 가는 날이 없어요');
+      await user.click(screen.getByRole('tab', { name: '코스' }));
+      expect(screen.getByRole('region', { name: '못 넣은 곳' })).toHaveTextContent(
+        '시라카와고 오기마치 마을',
+      );
+      await user.click(screen.getByRole('tab', { name: /^2일/ }));
+      await user.click(screen.getByRole('button', { name: '시라카와고' }));
+      await user.click(screen.getByRole('button', { name: '다시 자동으로 짜기' }));
+      expect(courseNames()[0]).toContain('시라카와고 오기마치 마을');
+      expect(screen.queryByRole('region', { name: '못 넣은 곳' })).not.toBeInTheDocument();
+    });
+
+    it('un-♥ takes the place off the course', async () => {
+      const user = userEvent.setup();
+      await toCandidates(user);
+      await pick(user, '나고야성');
+      await user.click(screen.getByRole('button', { name: '나고야성 고르기 취소' }));
+      await user.click(screen.getByRole('tab', { name: '코스' }));
+      expect(screen.getByText(/아직 담은 곳이 없어요/)).toBeInTheDocument();
+    });
+  });
 });
