@@ -3,6 +3,7 @@ import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App.tsx';
 import { save, SAVE_KEY } from './game/save.ts';
+import { serveWithBag } from './test-bag.ts';
 import { dragTo, stubPointing } from './test-drag.ts';
 import { newGame } from './game/state.ts';
 import type { Bread, GameState } from './game/types.ts';
@@ -55,7 +56,7 @@ describe('customers', () => {
   it('love a crispy edge: the normal price, but the shop gets known for it', async () => {
     seed({ money: 0, tray: [{ ...bread(1, 'perfect'), wings: true }], customers: [customer(1)] });
     render(<App />);
-    await userEvent.click(screen.getByRole('button', { name: '팥 1개 건네기' }));
+    await serveWithBag(userEvent.setup(), '팥 1개 건네기');
     expect(screen.getByLabelText('가진 돈 700원')).toBeInTheDocument();
     expect(screen.getByText(/바삭 테두리 · 평판 \+3/)).toBeInTheDocument();
   });
@@ -63,7 +64,7 @@ describe('customers', () => {
   it('pay for the best matching breads when served', async () => {
     seed({ money: 0, tray: [bread(1, 'raw'), bread(2, 'perfect')], customers: [customer(1)] });
     render(<App />);
-    await userEvent.click(screen.getByRole('button', { name: '팥 1개 건네기' }));
+    await serveWithBag(userEvent.setup(), '팥 1개 건네기');
     expect(screen.getByLabelText('가진 돈 700원')).toBeInTheDocument();
     const tray = screen.getByRole('region', { name: '진열대' });
     expect(within(tray).getByRole('img', { name: '덜 익음 팥 붕어빵' })).toBeInTheDocument();
@@ -73,8 +74,12 @@ describe('customers', () => {
   it('say how many more breads are needed', async () => {
     seed({ money: 0, tray: [bread(1, 'perfect')], customers: [customer(2)] });
     render(<App />);
-    await userEvent.click(screen.getByRole('button', { name: '팥 2개 건네기' }));
-    expect(screen.getByRole('alert')).toHaveTextContent('팥 붕어빵이 1개 더 필요해요');
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: '팥 2개 건네기' }));
+    expect(screen.getByRole('dialog', { name: '팥 2개 봉투' })).toHaveTextContent('0 / 2개');
+    await user.click(screen.getByRole('button', { name: '알아서 담기' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('팥 2개 붕어빵이 1개 더 필요해요');
+    expect(screen.getByRole('dialog', { name: '팥 2개 봉투' })).toHaveTextContent('1 / 2개');
     expect(screen.getByLabelText('가진 돈 0원')).toBeInTheDocument();
   });
 });
@@ -159,7 +164,7 @@ describe('a customer who cares about the edge', () => {
       customers: [{ ...customer(1), edge: 'without' }],
     });
     render(<App />);
-    await userEvent.click(screen.getByRole('button', { name: '팥 1개 · 테두리 없이 건네기' }));
+    await serveWithBag(userEvent.setup(), '팥 1개 · 테두리 없이 건네기');
     expect(screen.getByText(/취향 팁/)).toBeInTheDocument();
     const tray = screen.getByRole('region', { name: '진열대' });
     expect(within(tray).getByRole('img', { name: /테두리 바삭/ })).toBeInTheDocument();
@@ -174,6 +179,10 @@ describe('mistakes (not just right, or no batter on top)', () => {
     const tray = screen.getByRole('region', { name: '진열대' });
     await user.click(within(tray).getByRole('button', { name: '덜 익음 팥 붕어빵' }));
     await user.click(screen.getByRole('button', { name: '팥 1개 건네기' }));
+    expect(screen.getByRole('dialog', { name: '팥 1개 봉투' })).toHaveTextContent(
+      '이걸 줘도 될까요?',
+    );
+    await user.click(screen.getByRole('button', { name: '그래도 건네기' }));
     expect(screen.getByRole('alert')).toHaveTextContent('손님이 화났어요');
     expect(screen.getByLabelText('가진 돈 0원')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '팥 1개 건네기' })).toBeNull();

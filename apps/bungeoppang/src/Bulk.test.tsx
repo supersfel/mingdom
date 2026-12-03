@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { App } from './App.tsx';
 import { save, SAVE_KEY } from './game/save.ts';
 import { newGame } from './game/state.ts';
+import { serveWithBag } from './test-bag.ts';
 import { stubPointing } from './test-drag.ts';
 
 const now = 1_000_000;
@@ -47,7 +48,7 @@ describe('a big order', () => {
     const ticket = screen.getByRole('button', { name: '단체 주문 · 팥 6개 건네기' });
     expect(ticket).toHaveClass('ticket--bulk');
     expect(ticket).toHaveTextContent('단체 주문');
-    await userEvent.click(ticket);
+    await serveWithBag(userEvent.setup(), '단체 주문 · 팥 6개 건네기');
     expect(screen.getByText(/단체 보너스 900원 · 평판 \+5/)).toBeInTheDocument();
   });
 });

@@ -31,7 +31,7 @@ export const isFlawed = (b: Bread) =>
   b.doneness !== 'perfect' || b.open === true || b.hollow === true;
 
 /** Right filling and the edge they asked for, good or not. */
-function matches(order: Order, b: Bread): boolean {
+export function matches(order: Order, b: Bread): boolean {
   // A hollow bread looks like any filling from outside.
   if (!b.hollow && b.filling !== order.filling) return false;
   if (order.edge === 'with') return b.wings === true;
