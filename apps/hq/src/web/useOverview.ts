@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Overview } from '../shared/types.ts';
+import { checkForUpdate } from './update.ts';
 
 const AUTO_REFRESH_MS = 60_000;
 
@@ -20,6 +21,8 @@ export function useOverview(): OverviewState {
   const controller = useRef<AbortController | null>(null);
 
   const refresh = useCallback(() => {
+    // Pull-to-refresh / the refresh button also picks up a newly deployed version.
+    void checkForUpdate();
     controller.current?.abort();
     const ctrl = new AbortController();
     controller.current = ctrl;
