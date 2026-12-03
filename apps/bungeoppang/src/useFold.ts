@@ -18,10 +18,21 @@ interface PostureLike extends EventTarget {
  */
 export const OPEN_SETTLE_MS = 400;
 
+/** Set once this phone has shown the unfolded screen, so a later folded start is recognised. */
+export const FOLDABLE_KEY = 'bungeoppang:foldable';
+
+function knownFoldable(): boolean {
+  try {
+    return localStorage.getItem(FOLDABLE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 /** Wires window size, page visibility and (when available) device posture into the fold state. */
 export function useFold(): [FoldState, (event: FoldEvent) => void] {
   const [state, dispatchRaw] = useReducer(foldReducer, undefined, () =>
-    initialFold(typeof window === 'undefined' ? 0 : window.innerWidth),
+    initialFold(typeof window === 'undefined' ? 0 : window.innerWidth, knownFoldable()),
   );
   const [shown, setShown] = useState<{ closed: boolean; openedAt?: number }>({
     closed: state.closed,
@@ -55,6 +66,15 @@ export function useFold(): [FoldState, (event: FoldEvent) => void] {
       posture?.removeEventListener('change', onPosture);
     };
   }, []);
+
+  useEffect(() => {
+    if (!state.wide) return;
+    try {
+      localStorage.setItem(FOLDABLE_KEY, '1');
+    } catch {
+      // storage blocked: a folded start looks like a plain phone
+    }
+  }, [state.wide]);
 
   // Closing shows at once; opening only after the open screen has held still for a moment.
   useEffect(() => {
