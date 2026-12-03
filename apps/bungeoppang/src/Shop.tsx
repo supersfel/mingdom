@@ -7,7 +7,7 @@ import { CustomerLine } from './Customers.tsx';
 import { LidButton } from './LidButton.tsx';
 import { FullscreenButton } from './FullscreenButton.tsx';
 import { MoneyBadge } from './Money.tsx';
-import { BATTER_COST, FILLING_COST, payFor } from './game/economy.ts';
+import { BATTER_COST, FILLING_COST, WINGS_BONUS, payFor } from './game/economy.ts';
 import { DONENESS_NAME, FILLING_NAME, FILLINGS, bakingHint, slotLabel } from './game/labels.ts';
 import { pourCue, slotLevel, topLevel } from './game/pour.ts';
 import type { Cue } from './game/cues.ts';
@@ -199,20 +199,20 @@ export function Shop({
       return;
     }
     const idSet = new Set(ids);
-    const { ok, pay, tip } = payFor(
-      order,
-      game.tray.filter((b) => idSet.has(b.id)),
-    );
+    const given = game.tray.filter((b) => idSet.has(b.id));
+    const { ok, pay, tip } = payFor(order, given);
+    const wings = given.filter((b) => b.wings).length;
     if (!ok) {
       setNotice({ text: `주문과 달라요 · ${name} ${order.count}개를 골라 주세요`, kind: 'warn' });
       return;
     }
     update((g) => serve(g, order.id, ids));
     setSelected([]);
+    const extras = [tip && `팁 ${tip}원`, wings && `날개 +${wings * WINGS_BONUS}원`].filter(
+      Boolean,
+    );
     setNotice({
-      text: tip
-        ? `+${(pay + tip).toLocaleString('ko-KR')}원 (팁 ${tip}원)`
-        : `+${pay.toLocaleString('ko-KR')}원`,
+      text: `+${(pay + tip).toLocaleString('ko-KR')}원${extras.length ? ` (${extras.join(' · ')})` : ''}`,
       kind: 'sale',
     });
   };
