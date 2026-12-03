@@ -84,6 +84,7 @@ export function Bun({
   wings = false,
   thin = false,
   open = false,
+  hollow = false,
 }: {
   look: BunLook;
   filling?: Filling;
@@ -96,6 +97,8 @@ export function Bun({
   thin?: boolean;
   /** Baked without the top layer: the filling shows through a hole. */
   open?: boolean;
+  /** Baked with no filling: it caves in the middle. */
+  hollow?: boolean;
 }) {
   const c = LOOK[look];
   // Raw batter grows with its level; a spill spreads into a square sheet around the fish.
@@ -164,9 +167,87 @@ export function Bun({
         {look === 'perfect' && (
           <ellipse cx="62" cy="26" rx="34" ry="8" fill="#fff2c8" opacity=".35" />
         )}
+        {baked(look) && <Mistake look={look} hollow={hollow} />}
         <Face look={look} />
       </g>
+      {look === 'burnt' && (
+        <g
+          className="bun__smoke"
+          fill="none"
+          stroke="#cfc6bf"
+          strokeWidth="3"
+          strokeLinecap="round"
+          aria-hidden
+        >
+          <path d="M58 28 q-7 -7 0 -14 q7 -7 0 -14" />
+          <path d="M84 24 q-6 -6 0 -12 q6 -6 0 -12" />
+          <path d="M108 30 q-6 -6 0 -12 q6 -6 0 -12" />
+        </g>
+      )}
     </svg>
+  );
+}
+
+/**
+ * What went wrong, drawn so anyone can tell at a glance (no "실수" badge, #157):
+ * burnt is cracked with embers (and smokes, drawn above), raw drips pale batter,
+ * overdone has scorch spots, hollow caves in where the filling should be.
+ */
+function Mistake({ look, hollow }: { look: BunLook; hollow: boolean }) {
+  return (
+    <>
+      {hollow && (
+        <g className="bun__dent">
+          <ellipse cx="80" cy="52" rx="32" ry="15" fill="#3d1c06" opacity=".5" />
+          <ellipse cx="80" cy="49" rx="26" ry="9" fill="#1f0d02" opacity=".35" />
+          <path
+            d="M50 60 q30 12 60 0"
+            fill="none"
+            stroke="#fff3d6"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            opacity=".55"
+          />
+          <path
+            d="M62 46 l6 4 l-3 5 M96 44 l-5 5 l4 5"
+            fill="none"
+            stroke="#000"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            opacity=".35"
+          />
+        </g>
+      )}
+      {look === 'burnt' && (
+        <path
+          className="bun__cracks"
+          d="M48 26 l9 11 l-5 9 l10 10 M90 20 l-6 13 l8 7 l-3 9 M106 56 l-9 7 l4 11 M70 66 l-6 8"
+          fill="none"
+          stroke="#e0612a"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          opacity=".85"
+        />
+      )}
+      {look === 'raw' && (
+        <g className="bun__drip" fill="#fbeccb" stroke="#e6c98d" strokeWidth="1">
+          <path d="M40 78 q2 12 -2 16 q-6 3 -6 -4 q0 -6 8 -12z" />
+          <path d="M78 86 q3 9 0 12 q-6 2 -5 -4 q1 -5 5 -8z" />
+          <path d="M108 76 q2 10 -1 13 q-5 3 -6 -3 q0 -5 7 -10z" />
+          <ellipse cx="70" cy="34" rx="16" ry="5" fill="#fffaf0" stroke="none" opacity=".7" />
+          <ellipse cx="100" cy="52" rx="9" ry="3.5" fill="#fffaf0" stroke="none" opacity=".6" />
+        </g>
+      )}
+      {look === 'overdone' && (
+        <g className="bun__char" fill="#160903" opacity=".55">
+          <ellipse cx="60" cy="30" rx="7" ry="4" />
+          <ellipse cx="98" cy="64" rx="9" ry="5" />
+          <ellipse cx="114" cy="40" rx="5" ry="3" />
+          <ellipse cx="44" cy="70" rx="6" ry="3.5" />
+        </g>
+      )}
+    </>
   );
 }
 

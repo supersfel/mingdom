@@ -364,6 +364,7 @@ export function Shop({
                     wings={!!baked.wings}
                     thin={!!baked.thin}
                     open={!!baked.open}
+                    hollow={!!baked.hollow}
                   />
                 </span>
               ) : (
@@ -516,17 +517,13 @@ export function Shop({
                 if (!trash.wasDrag()) toggle(b.id);
               }}
             >
-              {isFlawed(b) && (
-                <span className="rack__flaw" aria-hidden>
-                  실수
-                </span>
-              )}
               <Bun
                 look={b.doneness}
                 filling={b.filling}
                 wings={!!b.wings}
                 thin={!!b.thin}
                 open={!!b.open}
+                hollow={!!b.hollow}
                 label={breadName(b)}
               />
             </button>
@@ -553,6 +550,7 @@ export function Shop({
                 wings={!!b.wings}
                 thin={!!b.thin}
                 open={!!b.open}
+                hollow={!!b.hollow}
               />
             ) : null;
           })()}

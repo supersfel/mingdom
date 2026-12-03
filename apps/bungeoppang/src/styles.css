@@ -1702,19 +1702,37 @@ button.cell:focus-visible {
 .rack__item.is-dragging {
   opacity: 0.35;
 }
-/* A mistake: say so on the bread, so it is easy to throw out. */
-.rack__flaw {
-  position: absolute;
-  top: -4px;
-  right: -2px;
-  z-index: 1;
-  padding: 0 5px;
-  border-radius: 99px;
-  font-size: 10px;
-  font-weight: 900;
-  line-height: 16px;
-  color: #fff;
-  background: #b3261e;
+/* Burnt bread smokes: wisps rise and fade (off with reduced motion, global rule). */
+.bun {
+  overflow: visible;
+}
+.bun__smoke path {
+  animation: smoke 2.4s ease-out infinite;
+  opacity: 0;
+}
+.bun__smoke path:nth-child(2) {
+  animation-delay: 0.8s;
+}
+.bun__smoke path:nth-child(3) {
+  animation-delay: 1.6s;
+}
+@keyframes smoke {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bun__smoke path {
+    opacity: 0.6;
+  }
 }
 .rack__ghost {
   position: fixed;
