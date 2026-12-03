@@ -2,6 +2,7 @@ import { AnimatePresence, LayoutGroup, m } from 'motion/react';
 import { useCallback, useMemo, useState } from 'react';
 import { launcherApps } from '../shared/apps.ts';
 import { displayLabels } from '../shared/labels.ts';
+import { doneRecently } from '../shared/ticket.ts';
 import { relativeTimeKo } from '../shared/time.ts';
 import type { Category, Issue, IssueStatus, Overview, PullRequest } from '../shared/types.ts';
 import {
@@ -53,6 +54,10 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
   const closeSheet = useCallback(() => setOpenNumber(null), []);
   const openIssue = data.issues.find((i) => i.number === openNumber);
   const doing = useMemo(() => data.issues.filter((i) => i.status === 'in_progress'), [data.issues]);
+  const doneToday = useMemo(
+    () => doneRecently(data.issues, new Date(data.fetchedAt)),
+    [data.issues, data.fetchedAt],
+  );
   const activity = useMemo<Activity[]>(
     () =>
       [
@@ -159,6 +164,28 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
             </div>
           )}
         </m.section>
+
+        {doneToday.length > 0 && (
+          <m.section variants={itemVariants} className="section" aria-labelledby="done-title">
+            <h2 id="done-title">오늘 끝낸 일</h2>
+            <m.ul
+              className="ticket-list"
+              aria-label="오늘 끝낸 일 목록"
+              variants={listVariants}
+              initial="hidden"
+              animate="show"
+            >
+              {doneToday.map((issue) => (
+                <TicketRow
+                  key={issue.number}
+                  ticket={toTicketView(issue, data.projects, names(issue.category))}
+                  selected={false}
+                  onOpen={() => setOpenNumber(issue.number)}
+                />
+              ))}
+            </m.ul>
+          </m.section>
+        )}
 
         <m.section variants={itemVariants} className="section" aria-labelledby="cat-title">
           <h2 id="cat-title">분류별 현황</h2>

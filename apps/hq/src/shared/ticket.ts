@@ -30,3 +30,17 @@ export function ticketTone(category: string): TicketTone {
   for (const ch of category) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
   return TONES[hash % TONES.length] ?? 'blue';
 }
+
+/** Work finished in the last `hours`, newest first: so home shows what was just done. */
+export function doneRecently<T extends { status: string; closedAt: string | null }>(
+  issues: readonly T[],
+  now: Date,
+  hours = 24,
+  limit = 5,
+): T[] {
+  const since = now.getTime() - hours * 60 * 60 * 1000;
+  return issues
+    .filter((i) => i.status === 'done' && i.closedAt !== null && Date.parse(i.closedAt) >= since)
+    .sort((a, b) => Date.parse(b.closedAt ?? '') - Date.parse(a.closedAt ?? ''))
+    .slice(0, limit);
+}
