@@ -2195,3 +2195,58 @@ button.cell:focus-visible {
   padding: 0;
   color: #d9c8b8;
 }
+
+/* The oven keeps its room: the rack is back to one short row of cards that scrolls sideways. */
+.stall--narrow > .rack {
+  height: 112px;
+  min-height: 0;
+  max-height: none;
+}
+.stall--wide .plate--top {
+  grid-template-rows: var(--top) minmax(0, 1fr) var(--bottom);
+}
+.stall--wide .rack {
+  max-height: none;
+}
+.rack {
+  padding: 4px 10px 6px;
+}
+.rack__list {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 6px;
+  margin-top: -2px;
+  padding: 2px 8px 2px 0;
+  scrollbar-width: none;
+}
+.rack__item {
+  width: 66px;
+  min-height: 62px;
+  padding: 3px 2px 3px;
+  border-radius: 10px;
+}
+.rack__top {
+  height: 28px;
+}
+.rack__cap b {
+  font-size: 13px;
+}
+.rack__cap small {
+  font-size: 10px;
+}
+.rack__count {
+  right: 2px;
+  top: 2px;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 0 5px;
+}
+.trash {
+  width: 34px;
+  height: 34px;
+  margin: 0;
+}
+.stall--wide .plate--top {
+  grid-template-rows: var(--top) minmax(0, 1fr) calc(var(--bottom) + 16px);
+}
