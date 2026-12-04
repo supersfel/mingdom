@@ -2348,3 +2348,28 @@ h2 {
   padding: 6px 10px;
   overflow-wrap: anywhere;
 }
+
+/* 여행 머리글: 한 줄로 줄여 일정이 먼저 보이게 */
+.trip__top {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0 12px;
+}
+.trip__top .pill-button {
+  grid-column: 1 / -1;
+  margin-bottom: 6px;
+}
+.trip__top .eyebrow,
+.trip__top h1 {
+  grid-column: 1;
+}
+.trip__top h1 {
+  font-size: 24px;
+}
+.trip__status {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  align-self: center;
+  justify-self: end;
+  font-size: 24px;
+}
