@@ -588,8 +588,6 @@ export function Shop({
                   if (!trash.wasDrag()) togglePile(ids);
                 }}
               >
-                {n > 2 && <span className="rack__under rack__under--2">{art()}</span>}
-                {n > 1 && <span className="rack__under rack__under--1">{art()}</span>}
                 <span className="rack__top">{art(n > 1 ? undefined : name)}</span>
                 <span className="rack__cap" aria-hidden>
                   <b>{b.hollow ? '소 없음' : FILLING_NAME[b.filling]}</b>
