@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 /**
  * Asked once on a phone the game could not recognise: fold the phone to bake (book-style
- * foldables), or use the lid buttons (every phone). Can be changed later in 기록 → 설정.
+ * foldables), or use the lid buttons (every phone). Can be changed later in 설정.
  */
 export function ModeChoice({ onChoose }: { onChoose: (fold: boolean) => void }) {
   const first = useRef<HTMLButtonElement>(null);
@@ -11,7 +11,7 @@ export function ModeChoice({ onChoose }: { onChoose: (fold: boolean) => void }) 
     <div className="sheet-backdrop">
       <div className="sheet mode" role="dialog" aria-modal="true" aria-label="어떻게 구울까요?">
         <h2 className="mode__title">어떻게 구울까요?</h2>
-        <p className="mode__lead">나중에 기록 → 설정에서 바꿀 수 있어요</p>
+        <p className="mode__lead">나중에 설정에서 바꿀 수 있어요</p>
         <div className="mode__options">
           <button
             ref={first}

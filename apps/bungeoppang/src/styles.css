@@ -2322,3 +2322,28 @@ button.cell:focus-visible {
   bottom: 12px;
   right: 7px;
 }
+
+.settings__btn {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  margin: 8px 0;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--on-accent);
+  background: var(--accent);
+  transition: transform 0.12s;
+}
+.settings__btn:active {
+  transform: scale(0.97);
+}
+.settings__link {
+  margin: 4px 0 0;
+  font-size: 13px;
+  word-break: break-all;
+  color: var(--sub);
+  user-select: all;
+}
