@@ -2188,3 +2188,10 @@ button.cell:focus-visible {
 .rack__cap small {
   font-size: 10.5px;
 }
+
+/* An empty tray just says so, no extra pill on the card tray. */
+.rack__empty {
+  background: none;
+  padding: 0;
+  color: #d9c8b8;
+}
