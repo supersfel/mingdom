@@ -2287,3 +2287,64 @@ h2 {
   color: inherit;
   text-decoration: underline;
 }
+
+/* 코스: 끌어서 순서 바꾸기·메모·다른 날로 */
+.course-item {
+  flex-wrap: wrap;
+  position: relative;
+}
+.course-item.is-dragging {
+  z-index: 2;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.22);
+  opacity: 0.95;
+}
+.course-handle {
+  flex: none;
+  width: 36px;
+  height: 44px;
+  margin: -6px 0 -6px -8px;
+  border-radius: 10px;
+  color: var(--sub);
+  background: var(--press);
+  font-size: 24px;
+  line-height: 1;
+  touch-action: none;
+  cursor: grab;
+}
+.course-item__btns {
+  flex: 1 0 100%;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.course-item__btns select {
+  min-height: 44px;
+  max-width: 120px;
+  border-radius: 12px;
+  background: var(--press);
+  color: var(--text);
+  border: 0;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.course-item__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.course-item__memo-btn {
+  min-height: 36px;
+  color: var(--primary-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.course-item__memo {
+  color: var(--text);
+  background: var(--primary-soft);
+  border-radius: 10px;
+  padding: 6px 10px;
+  overflow-wrap: anywhere;
+}

@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { LazyMotion, domAnimation } from 'motion/react';
 import type { Trip } from '@mingdom/trips';
 import { TripsView } from './trips.tsx';
+import { dropIndex } from './trips-course-item.tsx';
 
 afterEach(() => {
   cleanup();
@@ -611,6 +612,53 @@ describe('trips tab', () => {
       const card = screen.getByRole('article', { name: /나고야성/ });
       await user.click(within(card).getByRole('button', { name: '후기 저장' }));
       expect(await within(card).findByRole('alert')).toHaveTextContent('별점');
+    });
+  });
+
+  describe('editing the course', () => {
+    beforeEach(() => localStorage.clear());
+    const open = async (user: ReturnType<typeof userEvent.setup>, tab: string) => {
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: tab }));
+    };
+    const pickTwo = async (user: ReturnType<typeof userEvent.setup>) => {
+      await open(user, '후보');
+      await user.click(screen.getByRole('button', { name: '나고야성 고르기' }));
+      await user.click(screen.getByRole('button', { name: /^오스 상점가 고르기$/ }));
+      await user.click(screen.getByRole('tab', { name: '코스' }));
+    };
+
+    it('drops where the dragged row is let go', () => {
+      expect(dropIndex([10, 50, 90], 0, 95)).toBe(2);
+      expect(dropIndex([10, 50, 90], 2, 5)).toBe(0);
+      expect(dropIndex([10, 50, 90], 1, 52)).toBe(1);
+    });
+
+    it('writes a memo right inside a course row', async () => {
+      const api = stubApi();
+      const user = userEvent.setup();
+      await pickTwo(user);
+      const row = screen
+        .getAllByRole('listitem')
+        .find((li) => li.textContent?.includes('나고야성'))!;
+      await user.click(within(row).getByRole('button', { name: /나고야성 메모/ }));
+      await user.type(within(row).getByLabelText('메모'), '일찍 가기');
+      await user.click(within(row).getByRole('button', { name: '저장' }));
+      expect(await within(row).findByText(/일찍 가기/)).toBeInTheDocument();
+      expect(api.db.entries[0]).toMatchObject({ scope: 'nagoya-castle', body: '일찍 가기' });
+    });
+
+    it('moves a place to another day from its row', async () => {
+      stubApi();
+      const user = userEvent.setup();
+      await pickTwo(user);
+      const select = screen.getByLabelText('나고야성 다른 날로');
+      await user.selectOptions(
+        select,
+        select.querySelector('option:nth-child(2)') as HTMLOptionElement,
+      );
+      expect(screen.queryByLabelText('나고야성 다른 날로')).not.toBeInTheDocument();
     });
   });
 });

@@ -82,3 +82,34 @@ describe('courseWarnings', () => {
     expect(courseWarnings({}, places, day)).toEqual([]);
   });
 });
+
+import { moveToDay, moveToIndex } from './course.ts';
+
+describe('moveToIndex (drag and drop)', () => {
+  const c = { '2027-01-12': ['a', 'b', 'c', 'd'] };
+  it('moves an item to the dropped position', () => {
+    expect(moveToIndex(c, '2027-01-12', 'a', 2)['2027-01-12']).toEqual(['b', 'c', 'a', 'd']);
+    expect(moveToIndex(c, '2027-01-12', 'd', 0)['2027-01-12']).toEqual(['d', 'a', 'b', 'c']);
+  });
+  it('clamps and ignores no-ops', () => {
+    expect(moveToIndex(c, '2027-01-12', 'a', 99)['2027-01-12']).toEqual(['b', 'c', 'd', 'a']);
+    expect(moveToIndex(c, '2027-01-12', 'b', 1)).toBe(c);
+    expect(moveToIndex(c, '2027-01-12', 'zz', 1)).toBe(c);
+  });
+});
+
+describe('moveToDay', () => {
+  it('moves a place to the end of another day', () => {
+    const c = { '2027-01-12': ['a', 'b'], '2027-01-13': ['x'], picks: ['a'] };
+    const next = moveToDay(c, '2027-01-12', '2027-01-13', 'a');
+    expect(next['2027-01-12']).toEqual(['b']);
+    expect(next['2027-01-13']).toEqual(['x', 'a']);
+    expect(next.picks).toEqual(['a']);
+  });
+  it('drops the empty source day and does not duplicate', () => {
+    const c = { '2027-01-12': ['a'], '2027-01-13': ['a'] };
+    const next = moveToDay(c, '2027-01-12', '2027-01-13', 'a');
+    expect(next['2027-01-12']).toBeUndefined();
+    expect(next['2027-01-13']).toEqual(['a']);
+  });
+});

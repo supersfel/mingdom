@@ -30,6 +30,24 @@ export function moveInDay(course: Course, date: string, id: string, delta: -1 | 
   return { ...course, [date]: ids };
 }
 
+/** Put one place at `index` of its day (clamped): where a drag ends. */
+export function moveToIndex(course: Course, date: string, id: string, index: number): Course {
+  const ids = [...(course[date] ?? [])];
+  const from = ids.indexOf(id);
+  if (from < 0) return course;
+  const to = Math.max(0, Math.min(ids.length - 1, index));
+  if (to === from) return course;
+  ids.splice(from, 1);
+  ids.splice(to, 0, id);
+  return { ...course, [date]: ids };
+}
+
+/** Move a place to the end of another day (keeps ♥ picks and everything else). */
+export function moveToDay(course: Course, from: string, to: string, id: string): Course {
+  if (from === to) return course;
+  return addToDay(removeFromDay(course, from, id), to, id);
+}
+
 export function daysUsing(course: Course, id: string): string[] {
   return Object.keys(course)
     .filter((date) => date !== PICKS && !date.startsWith(THEME) && course[date]?.includes(id))

@@ -17,6 +17,8 @@ import {
   unplaced,
   courseWarnings,
   moveInDay,
+  moveToDay,
+  moveToIndex,
   removeFromDay,
   TAG_LABEL,
   TRIPS,
@@ -44,6 +46,7 @@ import {
 } from '@mingdom/trips';
 import type { ScreenProps } from './screens.tsx';
 import { useWide } from './tickets.tsx';
+import { CourseList } from './trips-course-item.tsx';
 import { useTripStore, type TripStore } from './trip-store.ts';
 import { AddPlaceForm, NotesPanel, ReviewForm } from './trips-notes.tsx';
 import { Card, ScreenHeader, itemVariants, listVariants } from './ui.tsx';
@@ -536,6 +539,7 @@ function PlaceCard({
   budgets: DayBudget[];
 }) {
   const { course, setCourse: onChange } = store;
+  const [memoOpen, setMemoOpen] = useState<string | null>(null);
   const chosen = course[date]?.includes(place.id) ?? false;
   const picked = picksOf(course).includes(place.id);
   const placedOn = Object.keys(course).find(
@@ -720,6 +724,7 @@ function CourseView({
   days: Day[];
 }) {
   const { course, setCourse: onChange } = store;
+  const [memoOpen, setMemoOpen] = useState<string | null>(null);
   const byId = useMemo(() => new Map(store.places.map((p) => [p.id, p])), [store.places]);
   const ids = course[date] ?? [];
   const warnings = courseWarnings(course, store.places, date);
@@ -841,13 +846,21 @@ function CourseView({
       >
         🗺️ 하루 경로 구글맵으로 보기
       </a>
-      <ol className="course-list" aria-label="코스">
-        {ids.map((id, i) => {
+      <CourseList
+        ids={ids}
+        nameOf={(id) => byId.get(id)?.name ?? id}
+        onMove={(id, to) => onChange(moveToIndex(course, date, id, to))}
+        renderRow={(id, i, handle) => {
           const place = byId.get(id);
           const row = rows.find((r) => r.id === id);
           if (!place) return null;
+          const memos = store.entries.filter(
+            (e) => e.scope === id && (e.kind === 'note' || e.kind === 'link'),
+          );
+          const open = memoOpen === id;
           return (
-            <li key={id} className="course-item">
+            <>
+              {handle}
               <span className="course-item__num" aria-hidden="true">
                 {i + 1}
               </span>
@@ -860,9 +873,26 @@ function CourseView({
                 )}
                 {row?.warn && <span className="course-item__warn">{row.warn}</span>}
                 <span>{place.hours ?? '영업시간 아직 확인 못 함'}</span>
-                <a href={mapUrl(place.map)} target="_blank" rel="noreferrer">
-                  📍 구글맵
-                </a>
+                {memos[0] && !open && (
+                  <span className="course-item__memo">
+                    📝 {memos[0].body || memos[0].title || memos[0].url}
+                  </span>
+                )}
+                <span className="course-item__links">
+                  <a href={mapUrl(place.map)} target="_blank" rel="noreferrer">
+                    📍 구글맵
+                  </a>
+                  <button
+                    type="button"
+                    className="course-item__memo-btn"
+                    aria-expanded={open}
+                    aria-label={`${place.name} 메모${memos.length ? ` ${memos.length}개` : ''}`}
+                    onClick={() => setMemoOpen(open ? null : id)}
+                  >
+                    📝 메모{memos.length ? ` ${memos.length}` : ''}
+                  </button>
+                </span>
+                {open && <NotesPanel store={store} scope={id} name={`${place.name} 메모 작성`} />}
               </div>
               <div className="course-item__btns">
                 <button
@@ -881,6 +911,22 @@ function CourseView({
                 >
                   ↓
                 </button>
+                <select
+                  aria-label={`${place.name} 다른 날로`}
+                  value=""
+                  onChange={(e) => {
+                    if (e.target.value) onChange(moveToDay(course, date, e.target.value, id));
+                  }}
+                >
+                  <option value="">날짜</option>
+                  {days
+                    .filter((d) => d.date !== date)
+                    .map((d) => (
+                      <option key={d.date} value={d.date}>
+                        {formatDay(d.date)}
+                      </option>
+                    ))}
+                </select>
                 <button
                   type="button"
                   aria-label={`${place.name} 빼기`}
@@ -889,10 +935,16 @@ function CourseView({
                   ✕
                 </button>
               </div>
-            </li>
+            </>
           );
-        })}
-      </ol>
+        }}
+      />
+      <NotesPanel
+        store={store}
+        scope={date}
+        name={`${formatDay(date)} 메모`}
+        heading={`${formatDay(date)} 메모`}
+      />
       {overview}
     </section>
   );
