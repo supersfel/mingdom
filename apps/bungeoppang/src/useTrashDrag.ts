@@ -7,8 +7,6 @@ export interface TrashDrag {
   y: number;
   /** The finger is over the trash can. */
   over: boolean;
-  /** The finger is over the open bag. */
-  overBag: boolean;
 }
 
 /** Further than this and a touch on a bread is a drag, not a tap. */
@@ -16,19 +14,15 @@ const DRAG_PX = 4;
 
 const overTrash = (x: number, y: number) =>
   !!document.elementFromPoint?.(x, y)?.closest('[data-trash]');
-const overBag = (x: number, y: number) =>
-  !!document.elementFromPoint?.(x, y)?.closest('[data-bag]');
 
 /**
  * Dragging a bread from the rack into the trash can. A short touch stays a tap (select);
  * `wasDrag()` tells the tap handler to ignore the click that ends a drag.
  */
-export function useTrashDrag(onDrop: (id: number) => void, onBag?: (id: number) => void) {
+export function useTrashDrag(onDrop: (id: number) => void) {
   const [drag, setDrag] = useState<TrashDrag | null>(null);
   const dropRef = useRef(onDrop);
   dropRef.current = onDrop;
-  const bagRef = useRef(onBag);
-  bagRef.current = onBag;
   const dragged = useRef(false);
   const cleanup = useRef<(() => void) | null>(null);
 
@@ -48,13 +42,11 @@ export function useTrashDrag(onDrop: (id: number) => void, onBag?: (id: number) 
         x: ev.clientX,
         y: ev.clientY,
         over: overTrash(ev.clientX, ev.clientY),
-        overBag: overBag(ev.clientX, ev.clientY),
       });
     };
     const up = (ev: PointerEvent) => {
       stop();
       if (moving && overTrash(ev.clientX, ev.clientY)) dropRef.current(id);
-      else if (moving && overBag(ev.clientX, ev.clientY)) bagRef.current?.(id);
       setDrag(null);
     };
     const stop = () => {

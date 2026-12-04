@@ -53,15 +53,12 @@ export function CustomerLine({
   now,
   onServe,
   regulars,
-  activeId,
 }: {
   customers: Order[];
   now: number;
   onServe: (order: Order) => void;
   /** Visits per customer face, to show who is a regular. */
   regulars?: number[] | undefined;
-  /** The customer whose bag is open. */
-  activeId?: number | undefined;
 }) {
   const line = useRef<HTMLDivElement>(null);
   const more = customers.length - SHOWN;
@@ -90,7 +87,7 @@ export function CustomerLine({
               <button
                 key={c.id}
                 type="button"
-                className={`ticket ticket--${mood} ${c.bulk ? 'ticket--bulk' : ''} ${c.id === activeId ? 'ticket--open' : ''}`}
+                className={`ticket ticket--${mood} ${c.bulk ? 'ticket--bulk' : ''}`}
                 style={{ rotate: `${(i % 2 ? 3 : -3) + (i === 2 ? 1 : 0)}deg` }}
                 aria-label={`${asked} 건네기`}
                 onClick={() => onServe(c)}

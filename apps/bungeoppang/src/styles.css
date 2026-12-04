@@ -1866,257 +1866,6 @@ button.cell:focus-visible {
   margin-top: 6px;
 }
 
-/* ---- The paper bag (#158): kraft paper, breads standing in it with their heads out ---- */
-.has-bag .plate--bottom .cavities,
-.has-bag .plate--bottom .cell {
-  opacity: 0.45;
-  transition: opacity 0.2s;
-}
-.bag {
-  position: absolute;
-  z-index: 7;
-  left: 50%;
-  top: calc(var(--top) + 70px);
-  bottom: calc(var(--bottom) + 40px);
-  width: min(88%, 320px);
-  translate: -50% 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  animation: bag-in 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.25) backwards;
-}
-/* A wide screen: the bag opens on the right plate, above the rack. */
-.stall--wide .bag {
-  left: 74%;
-  top: 84px;
-  bottom: calc(var(--bottom) + 48px);
-  width: min(42%, 340px);
-}
-.bag__paper {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  max-width: 100%;
-  aspect-ratio: 5 / 6;
-  transform-origin: 50% 100%;
-  transition: filter 0.15s;
-  filter: drop-shadow(0 0 0 transparent);
-}
-.bag.is-over .bag__paper {
-  filter: drop-shadow(0 0 14px rgb(255 207 107 / 0.9));
-}
-.bag__back,
-.bag__front {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.bag__stack {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.bag__stack li {
-  position: absolute;
-  aspect-ratio: 172 / 104;
-}
-.bag__bread {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-}
-.bag__stack li {
-  animation: bag-drop 0.34s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
-}
-.bag__bread .bun {
-  width: 100%;
-  height: 100%;
-}
-.bag__bread:active {
-  transform: scale(0.94);
-}
-/* The note stuck on the bag: what was ordered, and how far along it is. */
-.bag__label {
-  position: absolute;
-  left: 50%;
-  top: 46%;
-  z-index: 4;
-  width: 78%;
-  translate: -50% 0;
-  rotate: -2deg;
-  padding: 7px 8px 6px;
-  border-radius: 3px;
-  text-align: center;
-  color: #3a2410;
-  background: #fbf6ea;
-  box-shadow:
-    0 2px 5px rgb(60 30 5 / 0.35),
-    inset 0 0 0 1px rgb(150 110 60 / 0.25);
-}
-.bag__label::before {
-  content: '';
-  position: absolute;
-  inset: -5px auto auto 50%;
-  width: 34px;
-  height: 11px;
-  translate: -50% 0;
-  border-radius: 2px;
-  background: rgb(255 238 190 / 0.75);
-  box-shadow: 0 1px 2px rgb(60 30 5 / 0.25);
-}
-.bag__want {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 900;
-}
-.bag__tag {
-  display: inline-block;
-  margin: 3px 0 0;
-  padding: 1px 8px;
-  border-radius: 99px;
-  font-size: 11px;
-  font-weight: 900;
-  color: #5a2f08;
-  background: #f7cf8a;
-}
-.bag__tag--bulk {
-  margin: 0 0 0 6px;
-  color: #ffffff;
-  background: #b3261e;
-}
-.bag__count {
-  margin: 4px 0 0;
-  font-size: 13px;
-  font-weight: 800;
-}
-/* The top folds over the opening when the bag is full and right. */
-.bag__fold {
-  position: absolute;
-  left: 1%;
-  right: 1%;
-  top: 21%;
-  z-index: 5;
-  height: 22%;
-  border-radius: 3px 3px 6px 6px;
-  background:
-    linear-gradient(rgb(255 243 214 / 0.35), transparent 30%, rgb(90 55 20 / 0.28)),
-    linear-gradient(90deg, #c4935a, #e1b980 45%, #d6ac72 80%, #bd8c53);
-  box-shadow:
-    0 3px 6px rgb(60 30 5 / 0.45),
-    inset 0 -2px 0 rgb(90 55 20 / 0.4);
-  transform-origin: 50% 0;
-  transform: scaleY(0);
-}
-.bag.is-sealing .bag__fold {
-  animation: bag-fold 0.3s cubic-bezier(0.5, 0, 0.3, 1) forwards;
-}
-.bag.is-sealing .bag__paper {
-  animation: bag-away 0.34s ease-in 0.2s forwards;
-}
-.bag__actions {
-  display: flex;
-  gap: 8px;
-}
-.bag__btn {
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 99px;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 900;
-  color: #fff3d6;
-  background: #5a3a1c;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.45);
-}
-.bag__btn:active {
-  transform: scale(0.95);
-}
-.bag__btn--warn {
-  color: #ffffff;
-  background: #b3261e;
-}
-.bag__close {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  z-index: 6;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  color: #fff3d6;
-  background: rgb(0 0 0 / 0.35);
-}
-/* Two alternating names, so every turned-away bread replays the shake. */
-.bag.is-shaking-0 .bag__paper {
-  animation: bag-shake-a 0.38s ease-in-out;
-}
-.bag.is-shaking-1 .bag__paper {
-  animation: bag-shake-b 0.38s ease-in-out;
-}
-@keyframes bag-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.9);
-  }
-}
-@keyframes bag-drop {
-  from {
-    opacity: 0;
-    translate: 0 -46px;
-  }
-}
-@keyframes bag-shake-a {
-  20%,
-  60% {
-    transform: translateX(-7px) rotate(-2deg);
-  }
-  40%,
-  80% {
-    transform: translateX(7px) rotate(2deg);
-  }
-}
-@keyframes bag-shake-b {
-  20%,
-  60% {
-    transform: translateX(-7px) rotate(-2deg);
-  }
-  40%,
-  80% {
-    transform: translateX(7px) rotate(2deg);
-  }
-}
-@keyframes bag-fold {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-@keyframes bag-away {
-  to {
-    transform: translateY(-36px) scale(0.92) rotate(3deg);
-    opacity: 0;
-  }
-}
-
-/* The ticket whose bag is open stands out among the others. */
-.ticket--open {
-  scale: 1.06;
-  box-shadow:
-    0 0 0 3px #ffcf6b,
-    0 4px 14px rgb(0 0 0 / 0.55);
-}
-
 /* Achievements (#183) */
 .achievements {
   margin-top: 20px;
@@ -2271,76 +2020,6 @@ button.cell:focus-visible {
   }
 }
 
-/* ---- Picking breads for a bag: the rack opens up big, each pile named, bag above it ---- */
-.rack__cap {
-  display: none;
-}
-.has-bag .rack__list {
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 10px 8px;
-  margin-top: 0;
-  padding: 10px 6px 6px 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
-.has-bag .rack__item {
-  width: 92px;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 4px 2px 3px;
-}
-.has-bag .rack__top,
-.has-bag .rack__under {
-  height: 56px;
-}
-.has-bag .rack__under {
-  inset: 4px 2px auto;
-}
-.has-bag .rack__cap {
-  display: grid;
-  justify-items: center;
-  line-height: 1.15;
-  padding: 1px 7px;
-  border-radius: 99px;
-  background: rgb(24 19 16 / 0.92);
-}
-.has-bag .rack__cap b {
-  font-size: 13px;
-  color: #fff3d6;
-}
-.has-bag .rack__cap small {
-  font-size: 11px;
-  color: #e8d9ca;
-}
-.has-bag .rack__count {
-  left: 2px;
-  top: 0;
-  font-size: 13px;
-  line-height: 22px;
-  padding: 0 8px;
-}
-.has-bag .rack__kinds {
-  display: none;
-}
-.stall--wide.has-bag .plate--top {
-  grid-template-rows: var(--top) minmax(0, 1fr) 34%;
-}
-.stall--wide.has-bag .bag {
-  top: calc(var(--top) - 6px);
-  bottom: calc(34% + 14px);
-}
-.stall--narrow.has-bag > .rack {
-  height: 206px;
-}
-.stall--narrow.has-bag .bag {
-  top: calc(var(--top) + 84px);
-  bottom: 276px;
-}
-
 /* A long rack scrolls inside its own box; it must never widen the plate (the oven got cut off). */
 .rack {
   grid-template-columns: minmax(0, 1fr);
@@ -2352,4 +2031,74 @@ button.cell:focus-visible {
 }
 .plate > * {
   min-width: 0;
+}
+
+/* The rack: every pile has its name under it, so the kinds are easy to tell apart. */
+.rack__cap {
+  display: grid;
+  justify-items: center;
+  line-height: 1.15;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgb(24 19 16 / 0.92);
+  white-space: nowrap;
+}
+.rack__cap b {
+  font-size: 13px;
+  color: #fff3d6;
+}
+.rack__cap small {
+  font-size: 11px;
+  color: #f2c98a;
+}
+.rack__cap small:empty {
+  display: none;
+}
+.rack__item {
+  width: 78px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 0 2px;
+}
+.rack__top,
+.rack__under {
+  height: 44px;
+}
+.rack__item--pile .rack__under {
+  inset: 4px 0 auto;
+}
+.rack__kinds {
+  display: none;
+}
+.stall--narrow > .rack {
+  height: 132px;
+}
+.stall--wide .plate--top {
+  grid-template-rows: var(--top) minmax(0, 1fr) 128px;
+}
+/* Many kinds wrap onto a second row instead of hiding off to the side. */
+.rack__list {
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.stall--narrow > .rack {
+  height: 196px;
+}
+.stall--wide .plate--top {
+  grid-template-rows: var(--top) minmax(0, 1fr) 182px;
+}
+.rack__item {
+  width: 68px;
+}
+.stall--narrow > .rack {
+  height: 218px;
+}
+.stall--wide .plate--top {
+  grid-template-rows: var(--top) minmax(0, 1fr) 228px;
 }

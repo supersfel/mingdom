@@ -76,10 +76,7 @@ describe('customers', () => {
     render(<App />);
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: '팥 2개 건네기' }));
-    expect(screen.getByRole('dialog', { name: '팥 2개 봉투' })).toHaveTextContent('0 / 2개');
-    await user.click(screen.getByRole('button', { name: '알아서 담기' }));
-    expect(screen.getByRole('alert')).toHaveTextContent('팥 2개 붕어빵이 1개 더 필요해요');
-    expect(screen.getByRole('dialog', { name: '팥 2개 봉투' })).toHaveTextContent('1 / 2개');
+    expect(screen.getByRole('alert')).toHaveTextContent('팥 붕어빵이 1개 더 필요해요');
     expect(screen.getByLabelText('가진 돈 0원')).toBeInTheDocument();
   });
 });
@@ -169,10 +166,6 @@ describe('mistakes (not just right, or no batter on top)', () => {
     const tray = screen.getByRole('region', { name: '진열대' });
     await user.click(within(tray).getByRole('button', { name: '덜 익음 팥 붕어빵' }));
     await user.click(screen.getByRole('button', { name: '팥 1개 건네기' }));
-    expect(screen.getByRole('dialog', { name: '팥 1개 봉투' })).toHaveTextContent(
-      '이걸 줘도 될까요?',
-    );
-    await user.click(screen.getByRole('button', { name: '그래도 건네기' }));
     expect(screen.getByRole('alert')).toHaveTextContent('손님이 화났어요');
     expect(screen.getByLabelText('가진 돈 0원')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '팥 1개 건네기' })).toBeNull();
