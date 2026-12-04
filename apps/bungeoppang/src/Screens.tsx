@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { installHelp, isInstalled, shareApp } from './share.ts';
 import type { Settings } from './feedback.ts';
 import { Face } from './Customers.tsx';
 import { REGULAR_NAMES, REGULAR_VISITS, regularLevel, visitsOf } from './game/regulars.ts';
@@ -130,26 +132,7 @@ function Toggle({
   );
 }
 
-export function RecordsScreen({
-  game,
-  settings,
-  onSettings,
-  foldable = true,
-  canVibrate = true,
-  foldOn = settings.foldToBake,
-  onFoldMode = (foldToBake: boolean) => onSettings({ ...settings, foldToBake }),
-}: {
-  game: GameState;
-  settings: Settings;
-  onSettings: (s: Settings) => void;
-  /** The phone might fold (not an iPhone or a computer): the fold switch is offered. */
-  foldable?: boolean;
-  /** Fold mode is on. */
-  foldOn?: boolean;
-  onFoldMode?: (on: boolean) => void;
-  /** iPhone Safari has no Vibration API. */
-  canVibrate?: boolean;
-}) {
+export function RecordsScreen({ game }: { game: GameState }) {
   const s = game.stats;
   const rate = perfectRate(s);
   return (
@@ -260,8 +243,54 @@ export function RecordsScreen({
           ))}
         </ul>
       </section>
-      <section className="settings" aria-label="설정">
-        <h2>설정</h2>
+    </>
+  );
+}
+
+export function SettingsScreen({
+  settings,
+  onSettings,
+  foldable = true,
+  canVibrate = true,
+  foldOn = settings.foldToBake,
+  onFoldMode = (foldToBake: boolean) => onSettings({ ...settings, foldToBake }),
+  appUrl = window.location.origin + '/',
+  onInstall,
+}: {
+  settings: Settings;
+  onSettings: (s: Settings) => void;
+  /** The phone might fold (not an iPhone or a computer): the fold switch is offered. */
+  foldable?: boolean;
+  /** Fold mode is on. */
+  foldOn?: boolean;
+  onFoldMode?: (on: boolean) => void;
+  /** iPhone Safari has no Vibration API. */
+  canVibrate?: boolean;
+  appUrl?: string;
+  /** The browser offered a one-tap install; undefined when it did not (or it is installed). */
+  onInstall?: (() => void) | undefined;
+}) {
+  const [note, setNote] = useState('');
+  const share = async () => {
+    const r = await shareApp(appUrl);
+    setNote(
+      r === 'copied'
+        ? '링크를 복사했어요. 붙여넣어 보내 주세요'
+        : r === 'failed'
+          ? '공유하지 못했어요. 아래 주소를 꾹 눌러 복사해 주세요'
+          : '',
+    );
+  };
+  return (
+    <>
+      <header className="header">
+        <div>
+          <p className="eyebrow">내 폰에 맞춰요</p>
+          <h1>설정</h1>
+        </div>
+      </header>
+      <section className="settings" aria-label="소리와 진동">
+        <h2>소리와 진동</h2>
         <Toggle
           label="효과음"
           on={settings.sound}
@@ -286,6 +315,25 @@ export function RecordsScreen({
             </p>
           </>
         )}
+      </section>
+      <section className="settings" aria-label="앱">
+        <h2>앱</h2>
+        {isInstalled() ? (
+          <p className="settings__note">이미 앱으로 쓰고 있어요</p>
+        ) : onInstall ? (
+          <button type="button" className="settings__btn" onClick={onInstall}>
+            내 폰에 앱 설치
+          </button>
+        ) : (
+          <p className="settings__note">{installHelp()}</p>
+        )}
+        <button type="button" className="settings__btn" onClick={() => void share()}>
+          링크 공유
+        </button>
+        <p className="settings__link">{appUrl}</p>
+        <p className="settings__note" role="status">
+          {note}
+        </p>
       </section>
     </>
   );

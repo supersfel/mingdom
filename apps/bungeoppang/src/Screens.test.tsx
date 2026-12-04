@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App.tsx';
 import { perfectRate } from './game/state.ts';
@@ -108,8 +108,38 @@ describe('Records', () => {
 });
 
 describe('Settings', () => {
+  it('offers sharing the link, and copies it when there is no share sheet', async () => {
+    const user = await openTab('설정');
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    // @ts-expect-error -- no share sheet on desktop
+    delete navigator.share;
+    await user.click(screen.getByRole('button', { name: '링크 공유' }));
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('http'));
+    expect(await screen.findByText(/링크를 복사했어요/)).toBeInTheDocument();
+  });
+
+  it('says how to install when the browser gives no install button', async () => {
+    await openTab('설정');
+    expect(screen.getByText(/앱 설치|홈 화면에 추가/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '내 폰에 앱 설치' })).toBeNull();
+  });
+
+  it('shows a one-tap install once the browser offers it', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const prompt = vi.fn().mockResolvedValue(undefined);
+    const ev = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt });
+    act(() => {
+      window.dispatchEvent(ev);
+    });
+    await user.click(screen.getByRole('button', { name: '설정' }));
+    await user.click(screen.getByRole('button', { name: '내 폰에 앱 설치' }));
+    expect(prompt).toHaveBeenCalled();
+  });
+
   it('turns sound and vibration off and remembers it', async () => {
-    const user = await openTab('기록');
+    const user = await openTab('설정');
     const sound = screen.getByRole('switch', { name: '효과음' });
     const buzz = screen.getByRole('switch', { name: '진동' });
     expect(sound).toBeChecked();
@@ -130,7 +160,7 @@ describe('on a phone without vibration or a fold (iPhone)', () => {
     // @ts-expect-error -- iPhone Safari has no Vibration API
     delete navigator.vibrate;
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
-    await openTab('기록');
+    await openTab('설정');
     expect(screen.getByRole('switch', { name: '효과음' })).toBeInTheDocument();
     expect(screen.queryByRole('switch', { name: '진동' })).toBeNull();
     expect(screen.queryByRole('switch', { name: '폰을 접어서 굽기' })).toBeNull();

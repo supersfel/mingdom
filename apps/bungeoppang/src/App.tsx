@@ -10,7 +10,7 @@ import { bakeGauge } from './game/bake.ts';
 import { cuesFor, sizzleLevel, type Cue } from './game/cues.ts';
 import { makeHum, makeSound } from './sounds.ts';
 import { ArtDefs } from './art/ArtDefs.tsx';
-import { RecordsScreen, StoreScreen } from './Screens.tsx';
+import { RecordsScreen, SettingsScreen, StoreScreen } from './Screens.tsx';
 import { Sheet } from './Sheet.tsx';
 import { Shop } from './Shop.tsx';
 import {
@@ -29,9 +29,11 @@ import { ModeChoice } from './ModeChoice.tsx';
 import { useDevice } from './useDevice.ts';
 import { useFold } from './useFold.ts';
 import { useGame } from './useGame.ts';
+import { useInstall } from './useInstall.ts';
 
 export function App() {
-  const [sheet, setSheet] = useState<'store' | 'records' | null>(null);
+  const [sheet, setSheet] = useState<'store' | 'records' | 'settings' | null>(null);
+  const install = useInstall();
   const closeSheet = useCallback(() => setSheet(null), []);
   const [game, update] = useGame();
   const [fold, foldDispatch] = useFold();
@@ -211,14 +213,19 @@ export function App() {
       )}
       {sheet === 'records' && (
         <Sheet label="기록" onClose={closeSheet}>
-          <RecordsScreen
-            game={game}
+          <RecordsScreen game={game} />
+        </Sheet>
+      )}
+      {sheet === 'settings' && (
+        <Sheet label="설정" onClose={closeSheet}>
+          <SettingsScreen
             settings={settings}
             onSettings={changeSettings}
             foldable={isFoldable || !device.surelyPlain}
             foldOn={foldMode}
             onFoldMode={setFoldMode}
             canVibrate={typeof navigator.vibrate === 'function'}
+            onInstall={install}
           />
         </Sheet>
       )}

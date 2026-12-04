@@ -183,7 +183,7 @@ describe('baking', () => {
   it('button mode: folding never touches the lid, only the buttons do', async () => {
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: '기록' }));
+    await user.click(screen.getByRole('button', { name: '설정' }));
     const mode = screen.getByRole('switch', { name: '폰을 접어서 굽기' });
     expect(mode).toBeChecked();
     await user.click(mode);

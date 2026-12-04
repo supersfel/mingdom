@@ -175,7 +175,7 @@ export function Shop({
   /** Background sound while pouring. */
   onHum?: (kind: HumKind, strength: number) => void;
   onLid: (closed: boolean) => void;
-  onMenu: (sheet: 'store' | 'records') => void;
+  onMenu: (sheet: 'store' | 'records' | 'settings') => void;
 }) {
   const closed = game.mold.closedAt !== null;
   // Baking hints need a quick clock; patience bars only need one tick a second.
@@ -529,6 +529,9 @@ export function Shop({
         </button>
         <button type="button" className="menu__btn" onClick={() => onMenu('records')}>
           기록
+        </button>
+        <button type="button" className="menu__btn" onClick={() => onMenu('settings')}>
+          설정
         </button>
         <FullscreenButton />
       </div>

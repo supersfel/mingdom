@@ -74,13 +74,13 @@ describe('how to bake: fold or buttons', () => {
     expect(screen.getByRole('button', { name: '뚜껑 닫기' })).toBeInTheDocument();
   });
 
-  it('a phone that chose buttons can still switch to folding in the records', async () => {
+  it('a phone that chose buttons can still switch to folding in the settings', async () => {
     phone({ width: 412 });
     localStorage.setItem(FOLDABLE_KEY, '0');
     const user = userEvent.setup();
     render(<App />);
     await settle();
-    await user.click(screen.getByRole('button', { name: '기록' }));
+    await user.click(screen.getByRole('button', { name: '설정' }));
     const mode = screen.getByRole('switch', { name: '폰을 접어서 굽기' });
     expect(mode).not.toBeChecked();
     await user.click(mode);
