@@ -2250,3 +2250,75 @@ button.cell:focus-visible {
 .stall--wide .plate--top {
   grid-template-rows: var(--top) minmax(0, 1fr) calc(var(--bottom) + 16px);
 }
+
+/* Badges on a ticket: hearts at the left, the edge/bulk tag at the right, both above the order. */
+.ticket__regular {
+  position: absolute;
+  left: 7px;
+  top: 3px;
+  grid-column: auto;
+}
+.ticket__bulk {
+  left: auto;
+  right: 5px;
+  top: 2px;
+}
+.ticket__edge {
+  top: 2px;
+}
+
+/* What the customer says on the way out. */
+.say {
+  position: absolute;
+  z-index: 5;
+  left: 6px;
+  top: 74px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 20px);
+  padding: 5px 14px 5px 5px;
+  border-radius: 99px;
+  color: #3a2a20;
+  background: #fffaf0;
+  box-shadow: 0 5px 14px rgb(0 0 0 / 0.45);
+  animation: say-pop 2.6s ease both;
+  pointer-events: none;
+}
+.say p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+}
+.say .ticket__face {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+@keyframes say-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.9);
+  }
+  10%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+/* Tags sit on the name row, hearts left and edge/bulk right, clear of the count. */
+.ticket__regular {
+  top: auto;
+  bottom: 13px;
+  left: 8px;
+}
+.ticket__edge,
+.ticket__bulk {
+  top: auto;
+  bottom: 12px;
+  right: 7px;
+}
