@@ -16,8 +16,23 @@ const seq = (...n: number[]) => {
 
 describe('farewell lines', () => {
   it('has plenty of plain thank-yous so they do not repeat quickly', () => {
-    expect(FAREWELLS.plain.length).toBeGreaterThanOrEqual(8);
+    expect(FAREWELLS.plain.length).toBeGreaterThanOrEqual(40);
     expect(new Set(FAREWELLS.plain).size).toBe(FAREWELLS.plain.length);
+  });
+
+  it('every group is big and has no duplicate lines', () => {
+    const groups: (readonly string[])[] = [
+      FAREWELLS.perfect,
+      FAREWELLS.bulk,
+      FAREWELLS.edge,
+      FAREWELLS.angry,
+      ...Object.values(FAREWELLS.weather),
+      ...FAREWELLS.regular,
+    ];
+    for (const g of groups) {
+      expect(g.length).toBeGreaterThanOrEqual(6);
+      expect(new Set(g).size).toBe(g.length);
+    }
   });
 
   it('picks a different line for a different roll', () => {
