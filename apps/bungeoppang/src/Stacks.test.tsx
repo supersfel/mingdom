@@ -5,7 +5,6 @@ import { App } from './App.tsx';
 import { save, SAVE_KEY } from './game/save.ts';
 import { newGame } from './game/state.ts';
 import type { Bread } from './game/types.ts';
-import { bagGone } from './test-bag.ts';
 import { stubPointing } from './test-drag.ts';
 
 const bread = (id: number, patch: Partial<Bread> = {}): Bread => ({
@@ -83,7 +82,6 @@ describe('the rack shows same breads as one pile', () => {
     await user.click(pile());
     await user.click(pile());
     await user.click(screen.getByRole('button', { name: '팥 2개 건네기' }));
-    await bagGone();
     expect(rack().getByRole('button', { name: '딱 좋음 팥 붕어빵' })).toBeInTheDocument();
   });
 });

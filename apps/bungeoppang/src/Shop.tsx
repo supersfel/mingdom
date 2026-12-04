@@ -3,12 +3,11 @@ import { Ash } from './art/Ash.tsx';
 import { Bun } from './art/Bun.tsx';
 import { BakeTimer } from './BakeTimer.tsx';
 import { Cavity } from './art/Cavity.tsx';
-import { Bag } from './Bag.tsx';
 import { weatherOf } from './game/weather.ts';
 import { regularLevel, visitsOf } from './game/regulars.ts';
 import { achievementsOf } from './game/achievements.ts';
 import { CustomerLine, EDGE_WISH } from './Customers.tsx';
-import { bagAdd, bagFill, bagKeep, bagReady, bagRemove } from './game/bag.ts';
+import { bagAdd, bagFill, bagKeep } from './game/bag.ts';
 import { LidButton } from './LidButton.tsx';
 import { FullscreenButton } from './FullscreenButton.tsx';
 import { GoalBar, MoneyBadge } from './Money.tsx';
@@ -70,9 +69,6 @@ export function visibleBowls(unlocked: readonly Filling[]): Filling[] {
   const next = FILLINGS.find((f) => !unlocked.includes(f));
   return FILLINGS.filter((f) => unlocked.includes(f) || f === next);
 }
-
-/** How long the bag takes to fold shut before it goes to the customer. */
-const SEAL_MS = 520;
 
 /** A clock that only ticks while something on screen depends on it. */
 function useNow(everyMs: number | null) {
@@ -184,12 +180,6 @@ export function Shop({
   // Baking hints need a quick clock; patience bars only need one tick a second.
   const now = useNow(closed ? 500 : game.customers.length > 0 ? 1000 : null);
   const [selected, setSelected] = useState<number[]>([]);
-  // The open bag: whose order, and which breads are in it so far (#158).
-  const [bag, setBag] = useState<{ orderId: number; ids: number[] } | null>(null);
-  const [sealing, setSealing] = useState(false);
-  const [shake, setShake] = useState(0);
-  // Set while a bag is being handed over: the customer then leaves because they were served.
-  const handedOver = useRef(false);
   const [notice, setNotice] = useState<{ text: string; kind: 'sale' | 'warn' } | null>(null);
 
   useEffect(() => {
@@ -260,23 +250,14 @@ export function Shop({
   }, [pour, pourLevel, onCue]);
 
   // Dragging a pile into the trash throws away the whole pile.
-  const trash = useTrashDrag(
-    (id) => {
-      const pile = stackRack(rackRef.current).find((s) => s.breads.some((b) => b.id === id));
-      const ids = pile ? pile.breads.map((b) => b.id) : [id];
-      update((g) => discard(g, ids));
-      setSelected((sel) => sel.filter((x) => !ids.includes(x)));
-    },
-    (id) => dropInBag(id),
-  );
-  // A pile dragged onto the open bag puts one bread in.
-  const dropInBag = (id: number) => {
-    const pile = stackRack(rackRef.current).find((st) => st.breads.some((b) => b.id === id));
-    if (pile) putInBag(pile.breads.map((b) => b.id));
-  };
+  const trash = useTrashDrag((id) => {
+    const pile = stackRack(rackRef.current).find((s) => s.breads.some((b) => b.id === id));
+    const ids = pile ? pile.breads.map((b) => b.id) : [id];
+    update((g) => discard(g, ids));
+    setSelected((sel) => sel.filter((x) => !ids.includes(x)));
+  });
   // A tap picks one more of the pile; past the last one it puts them all back.
   const togglePile = (ids: number[]) => {
-    if (bag) return putInBag(ids);
     setSelected((sel) => {
       const next = ids.find((id) => !sel.includes(id));
       return next === undefined ? sel.filter((x) => !ids.includes(x)) : [...sel, next];
@@ -327,99 +308,27 @@ export function Shop({
     });
   };
 
-  const bagOrder = bag ? game.customers.find((c) => c.id === bag.orderId) : undefined;
   const orderTitle = (order: Order) => {
     const want = `${FILLING_NAME[order.filling]} ${order.count}개`;
     return order.edge ? `${want} · ${EDGE_WISH[order.edge]}` : want;
   };
-  const handOverRef = useRef(handOver);
-  handOverRef.current = handOver;
 
-  /** The customer's ticket was tapped: open their bag, with what was already picked on the rack. */
-  const openBag = (order: Order) => {
-    const fit = game.tray.filter((b) => fits(order, b)).length;
-    if (fit === 0 && selected.length === 0) {
+  /** A customer's ticket was tapped: hand over what was picked, topped up with the best that fit. */
+  const serveOrder = (order: Order) => {
+    let ids: number[] = [];
+    for (const id of bagKeep(game.tray, selected)) ids = bagAdd(order, game.tray, ids, id).ids;
+    ids = bagFill(order, game.tray, ids);
+    if (ids.length < order.count) {
       const kind =
         order.edge === 'with' ? '테두리 바삭 ' : order.edge === 'without' ? '테두리 없는 ' : '';
       setNotice({
-        text: `${kind}${FILLING_NAME[order.filling]} 붕어빵이 ${order.count}개 더 필요해요`,
+        text: `${kind}${FILLING_NAME[order.filling]} 붕어빵이 ${order.count - ids.length}개 더 필요해요`,
         kind: 'warn',
       });
       return;
     }
-    let ids: number[] = [];
-    for (const id of bagKeep(game.tray, selected)) ids = bagAdd(order, game.tray, ids, id).ids;
-    setSelected([]);
-    setSealing(false);
-    handedOver.current = false;
-    setBag({ orderId: order.id, ids });
+    handOver(order, ids);
   };
-  const closeBag = () => {
-    setBag(null);
-    setSealing(false);
-  };
-  /** One of the breads of a pile goes into the open bag; the wrong one bounces back. */
-  const putInBag = (pileIds: number[]) => {
-    if (!bag || !bagOrder || sealing) return;
-    const id = pileIds.find((x) => !bag.ids.includes(x));
-    if (id === undefined) return;
-    const r = bagAdd(bagOrder, game.tray, bag.ids, id);
-    if (r.reject === 'wrong') {
-      setShake((n) => n + 1);
-      setNotice({ text: `${orderTitle(bagOrder)}만 담을 수 있어요`, kind: 'warn' });
-      return;
-    }
-    if (r.reject === 'full') {
-      setShake((n) => n + 1);
-      return;
-    }
-    onCue?.('plop');
-    setBag({ orderId: bag.orderId, ids: r.ids });
-  };
-
-  // Gone from the rack meanwhile (thrown away) or the customer left: the bag follows.
-  useEffect(() => {
-    if (!bag) return;
-    if (!bagOrder) {
-      setBag(null);
-      setSealing(false);
-      if (handedOver.current) return;
-      setNotice({ text: '손님이 기다리다 가버렸어요', kind: 'warn' });
-      return;
-    }
-    const kept = bagKeep(game.tray, bag.ids);
-    if (kept.length !== bag.ids.length) setBag({ orderId: bag.orderId, ids: kept });
-  }, [bag, bagOrder, game.tray]);
-
-  // Full and right: the flap folds down, then the bag goes to the customer.
-  const ready = !!bag && !!bagOrder && bagReady(bagOrder, game.tray, bag.ids);
-  const readyKey = ready && bag ? bag.ids.join(',') : '';
-  useEffect(() => {
-    if (!readyKey || !bag || !bagOrder) return;
-    const order = bagOrder;
-    const ids = bag.ids;
-    setSealing(true);
-    const id = setTimeout(() => {
-      handedOver.current = true;
-      handOverRef.current(order, ids);
-      setBag(null);
-      setSealing(false);
-    }, SEAL_MS);
-    return () => {
-      clearTimeout(id);
-      setSealing(false);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [readyKey]);
-
-  useEffect(() => {
-    if (!bag) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeBag();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [bag !== null]);
 
   const hasAny = slots.some((s) => s.stage !== 'empty');
   const allTopped = hasAny && slots.every((s) => s.stage === 'empty' || s.stage === 'topped');
@@ -457,9 +366,8 @@ export function Shop({
       <CustomerLine
         customers={game.customers}
         now={now}
-        onServe={openBag}
+        onServe={serveOrder}
         regulars={game.stats.regulars}
-        activeId={bag?.orderId}
       />
       <Cavities count={slots.length}>
         {slots.map((stored, i) => {
@@ -649,7 +557,7 @@ export function Shop({
         <p className="rack__empty">아직 구운 붕어빵이 없어요</p>
       ) : (
         <div className="rack__list">
-          {stackRack(rack.filter((x) => !bag?.ids.includes(x.id))).map(({ key, breads }) => {
+          {stackRack(rack).map(({ key, breads }) => {
             const b = breads[0]!;
             const ids = breads.map((x) => x.id);
             const n = breads.length;
@@ -686,8 +594,12 @@ export function Shop({
                 <span className="rack__cap" aria-hidden>
                   <b>{b.hollow ? '소 없음' : FILLING_NAME[b.filling]}</b>
                   <small>
-                    {DONENESS_NAME[b.doneness]}
-                    {b.wings ? ' · 바삭' : ''}
+                    {[
+                      b.doneness === 'perfect' ? '' : DONENESS_NAME[b.doneness],
+                      b.wings ? '바삭' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </small>
                 </span>
                 {n > 1 && (
@@ -742,9 +654,7 @@ export function Shop({
   );
 
   return (
-    <div
-      className={`stall ${wide ? 'stall--wide' : 'stall--narrow'} ${closed ? 'is-closed' : ''} ${bag ? 'has-bag' : ''}`}
-    >
+    <div className={`stall ${wide ? 'stall--wide' : 'stall--narrow'} ${closed ? 'is-closed' : ''}`}>
       <h1 className="sr-only">붕어빵 가게</h1>
       {wide ? (
         <>
@@ -814,37 +724,6 @@ export function Shop({
             <Spoon color={FILLING_COLOR[drag.tool]} />
           )}
         </div>
-      )}
-      {bag && bagOrder && (
-        <Bag
-          order={bagOrder}
-          title={orderTitle(bagOrder)}
-          breads={bag.ids.flatMap((id) => game.tray.filter((x) => x.id === id))}
-          sealing={sealing}
-          shake={shake}
-          dropOver={!!trash.drag?.overBag}
-          mistake={bag.ids.length === bagOrder.count && !ready}
-          onRemove={(id) => {
-            if (sealing) return;
-            onCue?.('pop');
-            setBag({ orderId: bag.orderId, ids: bagRemove(bag.ids, id) });
-          }}
-          onAuto={() => {
-            const ids = bagFill(bagOrder, game.tray, bag.ids);
-            if (ids.length < bagOrder.count)
-              setNotice({
-                text: `${orderTitle(bagOrder)} 붕어빵이 ${bagOrder.count - ids.length}개 더 필요해요`,
-                kind: 'warn',
-              });
-            setBag({ orderId: bag.orderId, ids });
-          }}
-          onHandOver={() => {
-            handedOver.current = true;
-            handOver(bagOrder, bag.ids);
-            closeBag();
-          }}
-          onClose={closeBag}
-        />
       )}
       {perfectNow && <div className="sparkle" aria-hidden />}
       {notice && (
