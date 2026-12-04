@@ -649,6 +649,18 @@ describe('trips tab', () => {
       expect(api.db.entries[0]).toMatchObject({ scope: 'nagoya-castle', body: '일찍 가기' });
     });
 
+    it('writes the day memo right on the schedule tab', async () => {
+      const api = stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      const panel = await screen.findByRole('region', { name: /1월 12일 .* 메모$/ });
+      await user.type(within(panel).getByLabelText('메모'), '공항에서 유심');
+      await user.click(within(panel).getByRole('button', { name: '저장' }));
+      expect(await within(panel).findByText('공항에서 유심')).toBeInTheDocument();
+      expect(api.db.entries[0]).toMatchObject({ scope: '2027-01-12', body: '공항에서 유심' });
+    });
+
     it('moves a place to another day from its row', async () => {
       stubApi();
       const user = userEvent.setup();

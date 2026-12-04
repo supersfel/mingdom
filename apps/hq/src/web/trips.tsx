@@ -217,7 +217,15 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
 
       {view === 'plan' ? (
         /* Keyed by date: a new day starts on its own first time slot with options. */
-        <DayView key={day.date} day={day} index={dayIndex} />
+        <>
+          <DayView key={day.date} day={day} index={dayIndex} />
+          <NotesPanel
+            store={store}
+            scope={day.date}
+            name={`${formatDay(day.date)} 메모`}
+            heading={`${formatDay(day.date)} 메모·링크`}
+          />
+        </>
       ) : view === 'places' ? (
         <Candidates date={day.date} store={store} budgets={budgets} />
       ) : view === 'course' ? (
