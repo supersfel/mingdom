@@ -4,6 +4,7 @@ import { Bun } from './art/Bun.tsx';
 import { BakeTimer } from './BakeTimer.tsx';
 import { Cavity } from './art/Cavity.tsx';
 import { weatherOf } from './game/weather.ts';
+import { farewell } from './game/lines.ts';
 import { regularLevel, visitsOf } from './game/regulars.ts';
 import { achievementsOf } from './game/achievements.ts';
 import { CustomerLine, EDGE_WISH } from './Customers.tsx';
@@ -264,6 +265,34 @@ export function Shop({
     });
   };
 
+  // The speech bubble of the customer who just left.
+  const [say, setSay] = useState<{
+    key: number;
+    face: number;
+    text: string;
+    angry: boolean;
+  } | null>(null);
+  useEffect(() => {
+    if (!say) return;
+    const id = setTimeout(() => setSay(null), 2600);
+    return () => clearTimeout(id);
+  }, [say]);
+  const speak = (order: Order, given: Bread[], angry: boolean, ok: boolean) => {
+    const text = farewell(
+      {
+        face: order.face,
+        regular: regularLevel(visitsOf(game.stats, order.face)),
+        perfect: given.length > 0 && given.every((b) => b.doneness === 'perfect'),
+        bulk: !!order.bulk,
+        edgeMatched: ok && !!order.edge,
+        weather: weatherOf(game.stats.day).id,
+        angry,
+      },
+      Math.random,
+    );
+    setSay({ key: order.id, face: order.face, text, angry });
+  };
+
   const handOver = (order: Order, ids: number[]) => {
     const name = FILLING_NAME[order.filling];
     const idSet = new Set(ids);
@@ -276,6 +305,7 @@ export function Shop({
       weatherOf(game.stats.day).price,
     );
     if (angry) {
+      speak(order, given, true, false);
       update((g) => serve(g, order.id, ids));
       setSelected([]);
       setNotice({
@@ -289,6 +319,7 @@ export function Shop({
       setNotice({ text: `주문과 달라요 · ${name} ${order.count}개를 골라 주세요`, kind: 'warn' });
       return;
     }
+    speak(order, given, false, ok);
     update((g) => serve(g, order.id, ids));
     setSelected([]);
     const prefTip = order.edge ? PREF_TIP * order.count : 0;
@@ -368,6 +399,7 @@ export function Shop({
         now={now}
         onServe={serveOrder}
         regulars={game.stats.regulars}
+        say={say}
       />
       <Cavities count={slots.length}>
         {slots.map((stored, i) => {

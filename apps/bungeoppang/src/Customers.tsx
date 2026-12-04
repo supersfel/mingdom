@@ -53,10 +53,13 @@ export function CustomerLine({
   now,
   onServe,
   regulars,
+  say,
 }: {
   customers: Order[];
   now: number;
   onServe: (order: Order) => void;
+  /** What the customer who just left said (a speech bubble by the tickets). */
+  say?: { key: number; face: number; text: string; angry: boolean } | null | undefined;
   /** Visits per customer face, to show who is a regular. */
   regulars?: number[] | undefined;
 }) {
@@ -122,6 +125,12 @@ export function CustomerLine({
           })
         )}
       </div>
+      {say && (
+        <div key={say.key} className="say" aria-live="polite">
+          <Face variant={say.face} mood={say.angry ? 'upset' : 'happy'} />
+          <p>{say.text}</p>
+        </div>
+      )}
       {more > 0 && (
         <button
           type="button"
