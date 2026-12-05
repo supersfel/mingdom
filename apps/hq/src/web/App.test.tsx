@@ -416,6 +416,8 @@ describe('App', () => {
     const base = overview.issues[1]!;
     const withDone: Overview = {
       ...overview,
+      // Same clock as the closedAt values above, so the test does not depend on today's date.
+      fetchedAt: new Date().toISOString(),
       issues: [
         ...overview.issues,
         {
