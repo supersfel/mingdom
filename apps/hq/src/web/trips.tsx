@@ -1272,21 +1272,22 @@ function TripNotes({ store, days }: { store: TripStore; days: Day[] }) {
       {places.map((p) => {
         const review = reviewOf(p.id);
         return (
-          <section key={p.id} className="notes-view__place">
-            {review && (
-              <p className="place__review">
-                내 별점 ★{review.rating}
-                {review.body ? ` · ${review.body}` : ''}
-              </p>
-            )}
-            <NotesPanel
-              store={store}
-              scope={p.id}
-              name={`${p.name} 메모`}
-              heading={p.name}
-              compact
-            />
-          </section>
+          <NotesPanel
+            key={p.id}
+            store={store}
+            scope={p.id}
+            name={`${p.name} 메모`}
+            heading={p.name}
+            compact
+            extra={
+              review && (
+                <p className="place__review">
+                  내 별점 ★{review.rating}
+                  {review.body ? ` · ${review.body}` : ''}
+                </p>
+              )
+            }
+          />
         );
       })}
       {!datedDays.length && !places.length && (

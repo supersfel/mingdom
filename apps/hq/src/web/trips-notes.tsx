@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import type { Entry, TripStore } from './trip-store.ts';
 
 const label = (e: Entry) => e.body || e.title || e.url;
@@ -10,6 +10,7 @@ export function NotesPanel({
   name,
   heading,
   compact = false,
+  extra,
 }: {
   store: TripStore;
   scope: string;
@@ -17,6 +18,8 @@ export function NotesPanel({
   heading?: string;
   /** Show only a "+ 메모" button until it is pressed (keeps long pages short). */
   compact?: boolean;
+  /** Shown under the heading, e.g. my rating of the place. */
+  extra?: ReactNode;
 }) {
   const [writing, setWriting] = useState(!compact);
   const items = store.entries.filter(
@@ -25,6 +28,7 @@ export function NotesPanel({
   return (
     <section className="notes" aria-label={name}>
       {heading && <h2 className="notes__title">{heading}</h2>}
+      {extra}
       {items.length > 0 && (
         <ul className="notes__list">
           {items.map((e) => (
