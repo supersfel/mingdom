@@ -38,6 +38,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '13:30',
           title: '나고야성',
+          place: 'nagoya-castle',
           kind: 'sight',
           map: 'Nagoya Castle',
           optionsWhen:
@@ -81,12 +82,14 @@ export const NAGOYA_2027: Trip = {
         {
           time: '16:00',
           title: '사카에 · 오아시스 21',
+          place: 'oasis21',
           kind: 'sight',
           map: 'Oasis 21 Nagoya',
         },
         {
           time: '17:00',
           title: '미라이 타워에서 해 질 녘 야경',
+          place: 'mirai-tower',
           note: '1월 해 지는 시간은 오후 5시쯤',
           kind: 'sight',
           map: 'Chubu Electric Power MIRAI TOWER',
@@ -95,6 +98,10 @@ export const NAGOYA_2027: Trip = {
     },
     {
       date: '2027-01-13',
+      area: 'shirakawa',
+      // Rough guess: bus tours reach the village late morning and leave mid-afternoon.
+      start: '10:30',
+      minutes: 270,
       title: '시라카와고 버스투어',
       plan: [
         {
@@ -107,6 +114,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '',
           title: '시라카와고 눈 덮인 갓쇼즈쿠리 마을 산책',
+          place: 'shirakawago',
           kind: 'sight',
           map: 'Shirakawa-go',
         },
@@ -156,6 +164,9 @@ export const NAGOYA_2027: Trip = {
     },
     {
       date: '2027-01-14',
+      area: 'gero',
+      start: '11:40', // after the Hida express arrives
+      minutes: 400,
       title: '게로 온천 1박 (날짜 후보)',
       plan: [
         {
@@ -215,12 +226,15 @@ export const NAGOYA_2027: Trip = {
         {
           time: '18:00',
           title: '료칸 저녁 식사와 온천',
+          place: 'gero-onsen',
           kind: 'food',
         },
       ],
     },
     {
       date: '2027-01-15',
+      start: '12:30', // back in Nagoya at noon, then lunch
+      minutes: 510,
       title: '나고야 복귀 · 오스 상점가',
       plan: [
         {
@@ -236,6 +250,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '13:30',
           title: '오스 상점가',
+          place: 'osu',
           note: '취향 따라 1시간에도, 3시간에도 끝나요',
           kind: 'sight',
           map: 'Osu Shopping Street Nagoya',

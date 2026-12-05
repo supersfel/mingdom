@@ -87,20 +87,23 @@ export function togglePick(course: Course, id: string): Course {
 }
 
 /** Where a day goes: Nagoya unless I said Shirakawa-go or Gero. */
-export function themeOf(course: Course, date: string): PlaceArea {
+/** Where a day goes: what the user chose, else the trip's own plan for that day, else Nagoya. */
+export function themeOf(course: Course, date: string, fallback: PlaceArea = 'nagoya'): PlaceArea {
   const value = course[THEME + date]?.[0];
-  return AREAS.find((a) => a === value) ?? 'nagoya';
+  return AREAS.find((a) => a === value) ?? fallback;
 }
 
 export function setTheme(course: Course, date: string, area: PlaceArea): Course {
   const { [THEME + date]: _old, ...rest } = course;
-  return area === 'nagoya' ? rest : { ...rest, [THEME + date]: [area] };
+  return { ...rest, [THEME + date]: [area] };
 }
 
 /** Time available for sightseeing on a date, in minutes (0 = travel day, nothing planned). */
 export interface DayBudget {
   date: string;
   minutes: number;
+  /** The trip's own destination for the day (used until the user picks one). */
+  area?: PlaceArea;
 }
 
 const stayOf = (p: Place) => p.stay ?? 90;
@@ -122,11 +125,13 @@ export function autoPlace(
   const byId = new Map(places.map((p) => [p.id, p]));
   const used = (date: string) =>
     (course[date] ?? []).reduce((sum, id) => sum + (byId.get(id) ? stayOf(byId.get(id)!) : 90), 0);
-  const usable = days.filter((d) => d.minutes > 0 && themeOf(course, d.date) === place.area);
+  const usable = days.filter(
+    (d) => d.minutes > 0 && themeOf(course, d.date, d.area) === place.area,
+  );
   if (!usable.length)
     return {
       course,
-      reason: `${AREA_LABEL[place.area]}로 가는 날이 없어요. 코스 탭에서 날짜의 행선지를 바꿔 주세요.`,
+      reason: `${AREA_LABEL[place.area]}로 가는 날이 없어요. 일정 탭에서 날짜의 행선지를 바꿔 주세요.`,
     };
   const open = usable.filter((d) => placeStatus(place, d.date).kind !== 'closed');
   if (!open.length) return { course, reason: '갈 수 있는 날이 모두 휴관이에요.' };
@@ -248,5 +253,11 @@ export function courseWarnings(
   return warnings;
 }
 
-export const dayBudgets = (days: readonly { date: string; minutes?: number }[]): DayBudget[] =>
-  days.map((d) => ({ date: d.date, minutes: d.minutes ?? 600 }));
+export const dayBudgets = (
+  days: readonly { date: string; minutes?: number; area?: PlaceArea }[],
+): DayBudget[] =>
+  days.map((d) => ({
+    date: d.date,
+    minutes: d.minutes ?? 600,
+    ...(d.area ? { area: d.area } : {}),
+  }));

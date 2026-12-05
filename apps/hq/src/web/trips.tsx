@@ -9,14 +9,15 @@ import {
   dayBudgets,
   picksOf,
   pickPlace,
-  scheduleDay,
   setTheme,
   timeText,
   themeOf,
   unpickPlace,
   unplaced,
   courseWarnings,
-  moveInDay,
+  dayTimeline,
+  recommendedPlaces,
+  togglePick,
   moveToDay,
   moveToIndex,
   removeFromDay,
@@ -154,7 +155,7 @@ export function TripsView({
 function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack: () => void }) {
   const status = tripStatus(today, trip.days);
   const [dayIndex, setDayIndex] = useState(status.kind === 'during' ? status.dayIndex : 0);
-  const [view, setView] = useState<'plan' | 'places' | 'course' | 'notes'>('plan');
+  const [view, setView] = useState<'plan' | 'places' | 'notes'>('plan');
   const store = useTripStore(trip.id);
   const budgets = useMemo(() => dayBudgets(trip.days), [trip.days]);
   const day = trip.days[dayIndex] ?? trip.days[0];
@@ -178,7 +179,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       </header>
 
       <div className="trip-views" role="tablist" aria-label="보기">
-        {(['plan', 'places', 'course', 'notes'] as const).map((v) => (
+        {(['plan', 'places', 'notes'] as const).map((v) => (
           <button
             key={v}
             type="button"
@@ -216,38 +217,26 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       </div>
 
       {view === 'plan' ? (
-        /* Keyed by date: a new day starts on its own first time slot with options. */
-        <>
-          <DayView key={day.date} day={day} index={dayIndex} />
-          <NotesPanel
-            store={store}
-            scope={day.date}
-            name={`${formatDay(day.date)} 메모`}
-            heading={`${formatDay(day.date)} 메모·링크`}
-          />
-        </>
-      ) : view === 'places' ? (
-        <Candidates date={day.date} store={store} budgets={budgets} />
-      ) : view === 'course' ? (
-        <CourseView
-          date={day.date}
+        <ScheduleView
+          key={day.date}
+          day={day}
+          index={dayIndex}
           store={store}
           budgets={budgets}
-          dayStart={day.start ?? '09:30'}
           days={trip.days}
         />
+      ) : view === 'places' ? (
+        <Candidates date={day.date} store={store} budgets={budgets} />
       ) : (
         <TripNotes store={store} date={day.date} />
       )}
 
       <p className="trip__foot">
         {view === 'plan'
-          ? '시간을 누르면 그 시간에 갈아탈 옵션과 지도가 나와요. "확정"은 예약한 것, 나머지는 후보예요.'
+          ? '시각은 예상이에요(머무는 시간은 대략). 고른 곳·메모는 서버에 저장돼 폰·노트북 어디서든 같아요.'
           : view === 'places'
-            ? '시간·휴관일은 출처 페이지 기준이에요. 연말연시·겨울엔 바뀔 수 있어 가기 전 한 번 더 확인하세요.'
-            : view === 'course'
-              ? '고른 코스와 메모는 서버에 저장돼 폰·노트북 어디서든 같아요.'
-              : '메모와 링크는 서버에 저장돼요. 나만 볼 수 있어요.'}
+            ? '♡를 누르면 일정에 알아서 들어가요. 시간·휴관일은 출처 페이지 기준이라 가기 전 한 번 더 확인하세요.'
+            : '메모와 링크는 서버에 저장돼요. 나만 볼 수 있어요.'}
       </p>
     </div>
   );
@@ -342,7 +331,7 @@ function DayPlan({
       </p>
       <h2>{day.title}</h2>
       {undecided && day.plan.length > 0 && (
-        <p className="trip-badge trip-candidate">코스 후보 · 아직 정하는 중</p>
+        <p className="trip-badge trip-candidate">처음 짠 추천 계획</p>
       )}
       {day.plan.length === 0 ? (
         <p className="trip-muted">아직 일정이 없어요.</p>
@@ -556,7 +545,7 @@ function PlaceCard({
   const pickNote = !picked
     ? null
     : placedOn
-      ? `${formatDay(placedOn)} 코스에 넣었어요`
+      ? `${formatDay(placedOn)} 일정에 넣었어요`
       : (unplaced(course, budgets, store.places).find((u) => u.id === place.id)?.why ?? null);
   const mine = place.id.startsWith('u:');
   const [more, setMore] = useState(false);
@@ -678,14 +667,14 @@ function PlaceCard({
           <button
             type="button"
             className={`place__add ${chosen ? 'is-chosen' : ''}`}
-            aria-label={`${place.name} ${chosen ? '코스에서 빼기' : '코스에 담기'}`}
+            aria-label={`${place.name} ${chosen ? '일정에서 빼기' : '일정에 담기'}`}
             onClick={() =>
               onChange(
                 chosen ? removeFromDay(course, date, place.id) : addToDay(course, date, place.id),
               )
             }
           >
-            {chosen ? '✓ 이 날 코스에 담음' : '+ 이 날(날짜 직접 지정) 코스에 담기'}
+            {chosen ? '✓ 이 날 일정에 담음' : '+ 지금 보는 날 일정에 담기'}
           </button>
           <button
             type="button"
@@ -715,124 +704,183 @@ function PlaceCard({
   );
 }
 
-const VIEW_LABEL = { plan: '일정', places: '후보', course: '코스', notes: '메모' } as const;
+const VIEW_LABEL = { plan: '일정', places: '후보', notes: '메모' } as const;
 
-/** One day's chosen course, in visiting order, with warnings for closed places. */
-function CourseView({
-  date,
+/** One day as a single timetable: fixed things (flights, trains, the inn) and my picked places. */
+function ScheduleView({
+  day,
+  index,
   store,
   budgets,
-  dayStart,
   days,
 }: {
-  date: string;
+  day: Day;
+  index: number;
   store: TripStore;
   budgets: DayBudget[];
-  dayStart: string;
   days: Day[];
 }) {
   const { course, setCourse: onChange } = store;
+  const date = day.date;
   const [memoOpen, setMemoOpen] = useState<string | null>(null);
+  const [ideasOpen, setIdeasOpen] = useState(false);
   const byId = useMemo(() => new Map(store.places.map((p) => [p.id, p])), [store.places]);
   const ids = course[date] ?? [];
   const warnings = courseWarnings(course, store.places, date);
   const left = unplaced(course, budgets, store.places);
-  const rows = scheduleDay(ids, store.places, date, dayStart);
-  const theme = themeOf(course, date);
-  const tools = (
-    <>
-      <div className="trip-chips" role="group" aria-label="이 날 행선지">
-        {(['nagoya', 'shirakawa', 'gero'] as const).map((area) => (
+  const timeline = dayTimeline(day, ids, store.places);
+  const theme = themeOf(course, date, day.area);
+  const order = timeline.flatMap((e) => (e.kind === 'place' ? [e.row.id] : []));
+  const ideas = recommendedPlaces(day).filter((id) => byId.has(id) && !ids.includes(id));
+  const travelDay = (day.minutes ?? 600) === 0;
+
+  const fillIdeas = () => {
+    let next = course;
+    for (const id of ideas) {
+      next = addToDay(next, date, id);
+      if (!picksOf(next).includes(id)) next = togglePick(next, id);
+    }
+    onChange(next);
+  };
+
+  const placeRow = (id: string, n: number, handle: ReactNode) => {
+    const place = byId.get(id);
+    const entry = timeline.find((e) => e.kind === 'place' && e.row.id === id);
+    const row = entry?.kind === 'place' ? entry.row : undefined;
+    if (!place) return null;
+    const memos = store.entries.filter(
+      (e) => e.scope === id && (e.kind === 'note' || e.kind === 'link'),
+    );
+    const open = memoOpen === id;
+    const at = order.indexOf(id);
+    return (
+      <>
+        {handle}
+        <span className="course-item__time-col">
+          {row ? timeText(row.start) : ''}
+          <small>{row ? `~${timeText(row.end)}` : ''}</small>
+        </span>
+        <div className="course-item__body">
+          <strong>
+            <span className="course-item__num" aria-hidden="true">
+              {n}
+            </span>{' '}
+            {place.name}
+          </strong>
+          {row?.warn && <span className="course-item__warn">{row.warn}</span>}
+          <span>{place.hours ?? '영업시간 아직 확인 못 함'}</span>
+          {memos[0] && !open && (
+            <span className="course-item__memo">
+              📝 {memos[0].body || memos[0].title || memos[0].url}
+            </span>
+          )}
+          <span className="course-item__links">
+            <a href={mapUrl(place.map)} target="_blank" rel="noreferrer">
+              📍 구글맵
+            </a>
+            <button
+              type="button"
+              className="course-item__memo-btn"
+              aria-expanded={open}
+              aria-label={`${place.name} 메모${memos.length ? ` ${memos.length}개` : ''}`}
+              onClick={() => setMemoOpen(open ? null : id)}
+            >
+              📝 메모{memos.length ? ` ${memos.length}` : ''}
+            </button>
+          </span>
+          {open && <NotesPanel store={store} scope={id} name={`${place.name} 메모 작성`} />}
+        </div>
+        <div className="course-item__btns">
           <button
-            key={area}
             type="button"
-            aria-pressed={theme === area}
-            className={`trip-chip ${theme === area ? 'is-active' : ''}`}
-            onClick={() => {
-              let next = setTheme(course, date, area);
-              // Picks that had no day yet may fit now.
-              for (const u of unplaced(next, budgets, store.places)) {
-                const p = byId.get(u.id);
-                if (p) next = autoPlace(next, p, budgets, store.places).course;
-              }
-              onChange(next);
+            aria-label={`${place.name} 위로`}
+            disabled={at === 0}
+            onClick={() => onChange(moveToIndex(course, date, id, ids.indexOf(order[at - 1]!)))}
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            aria-label={`${place.name} 아래로`}
+            disabled={at === order.length - 1}
+            onClick={() => onChange(moveToIndex(course, date, id, ids.indexOf(order[at + 1]!)))}
+          >
+            ↓
+          </button>
+          <select
+            aria-label={`${place.name} 다른 날로`}
+            value=""
+            onChange={(e) => {
+              if (e.target.value) onChange(moveToDay(course, date, e.target.value, id));
             }}
           >
-            {areaLabel(area)}
+            <option value="">다른 날로</option>
+            {days
+              .filter((d) => d.date !== date && (d.minutes ?? 600) > 0)
+              .map((d) => (
+                <option key={d.date} value={d.date}>
+                  {formatDay(d.date)}
+                </option>
+              ))}
+          </select>
+          <button
+            type="button"
+            aria-label={`${place.name} 빼기`}
+            onClick={() => onChange(removeFromDay(course, date, id))}
+          >
+            ✕
           </button>
-        ))}
-      </div>
-      {left.length > 0 && (
-        <section className="course-warn" aria-label="못 넣은 곳">
-          <strong>못 넣은 곳</strong>
-          <ul>
-            {left.map((u) => (
-              <li key={u.id}>
-                {byId.get(u.id)?.name}: {u.why}
-              </li>
-            ))}
-          </ul>
-        </section>
+        </div>
+      </>
+    );
+  };
+
+  let n = 0;
+  const items = timeline.map((e) =>
+    e.kind === 'anchor'
+      ? { key: `a:${e.item.time}:${e.item.title}` }
+      : { key: e.row.id, dragId: e.row.id },
+  );
+
+  return (
+    <section className="places schedule" aria-label="하루 일정">
+      <header className="schedule__head">
+        <p className="eyebrow">
+          {index + 1}일 차 · {formatDay(date)}
+        </p>
+        <h2>{day.title}</h2>
+      </header>
+
+      {!travelDay && (
+        <div className="trip-chips" role="group" aria-label="이 날 행선지">
+          {(['nagoya', 'shirakawa', 'gero'] as const).map((area) => (
+            <button
+              key={area}
+              type="button"
+              aria-pressed={theme === area}
+              className={`trip-chip ${theme === area ? 'is-active' : ''}`}
+              onClick={() => {
+                let next = setTheme(course, date, area);
+                // Picks that had no day yet may fit now.
+                for (const u of unplaced(next, budgets, store.places)) {
+                  const p = byId.get(u.id);
+                  if (p) next = autoPlace(next, p, budgets, store.places).course;
+                }
+                onChange(next);
+              }}
+            >
+              {areaLabel(area)}
+            </button>
+          ))}
+        </div>
       )}
-      {picksOf(course).length > 0 && (
-        <button
-          type="button"
-          className="notes__save"
-          onClick={() => onChange(autoCourse(course, budgets, store.places).course)}
-        >
-          다시 자동으로 짜기
+
+      {ideas.length > 0 && (
+        <button type="button" className="schedule__fill" onClick={fillIdeas}>
+          ✨ 추천대로 채우기 ({ideas.map((id) => byId.get(id)?.name.split(' (')[0]).join(', ')})
         </button>
       )}
-    </>
-  );
-  const overview = (
-    <section className="course-overview" aria-label="전체 일정">
-      <h2 className="notes__title">전체 일정</h2>
-      <ol className="course-overview__days">
-        {days.map((d) => {
-          const list = course[d.date] ?? [];
-          const times = scheduleDay(list, store.places, d.date, d.start ?? '09:30');
-          return (
-            <li key={d.date}>
-              <p className="course-overview__day">
-                <strong>{formatDay(d.date)}</strong> · {areaLabel(themeOf(course, d.date))}
-              </p>
-              {list.length === 0 ? (
-                <p className="course-overview__empty">
-                  {(d.minutes ?? 600) === 0 ? '이동하는 날' : '아직 비어 있어요'}
-                </p>
-              ) : (
-                <ul>
-                  {times.map((r) => (
-                    <li key={r.id}>
-                      <span>{timeText(r.start)}</span> {byId.get(r.id)?.name}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          );
-        })}
-      </ol>
-    </section>
-  );
-  if (!ids.length)
-    return (
-      <section className="places" aria-label="내 코스">
-        {tools}
-        <p className="trip-empty">
-          {formatDay(date)}에 아직 담은 곳이 없어요. "후보"에서 ♡ 고르기를 누르면 알아서 들어가요.
-        </p>
-        {overview}
-      </section>
-    );
-  return (
-    <section className="places" aria-label="내 코스">
-      {tools}
-      <p className="places__count">
-        {formatDay(date)} · {ids.length}곳 · 예상 시각 기준 · 합계{' '}
-        {Math.round(ids.reduce((sum, id) => sum + (byId.get(id)?.stay ?? 90), 0) / 6) / 10}시간
-      </p>
+
       {warnings.length > 0 && (
         <div className="course-warn" role="alert">
           <strong>확인이 필요해요</strong>
@@ -846,114 +894,128 @@ function CourseView({
           </ul>
         </div>
       )}
-      <a
-        className="course-route"
-        href={routeUrl(ids.map((id) => byId.get(id)).filter((p): p is Place => !!p))}
-        target="_blank"
-        rel="noreferrer"
-      >
-        🗺️ 하루 경로 구글맵으로 보기
-      </a>
+
       <CourseList
-        ids={ids}
+        label="이 날 일정"
+        items={items}
         nameOf={(id) => byId.get(id)?.name ?? id}
-        onMove={(id, to) => onChange(moveToIndex(course, date, id, to))}
-        renderRow={(id, i, handle) => {
-          const place = byId.get(id);
-          const row = rows.find((r) => r.id === id);
-          if (!place) return null;
-          const memos = store.entries.filter(
-            (e) => e.scope === id && (e.kind === 'note' || e.kind === 'link'),
+        onMove={(id, to) => {
+          // `to` counts rows on screen; the stored order is the same list of my places.
+          const target = order[to];
+          onChange(moveToIndex(course, date, id, target ? ids.indexOf(target) : to));
+        }}
+        renderRow={(item, handle) => {
+          if (item.dragId) return placeRow(item.dragId, ++n, handle);
+          const e = timeline.find(
+            (t) => t.kind === 'anchor' && `a:${t.item.time}:${t.item.title}` === item.key,
           );
-          const open = memoOpen === id;
+          if (e?.kind !== 'anchor') return null;
           return (
             <>
-              {handle}
-              <span className="course-item__num" aria-hidden="true">
-                {i + 1}
-              </span>
+              <span className="course-item__time-col">{e.item.time}</span>
               <div className="course-item__body">
-                <strong>{place.name}</strong>
-                {row && (
-                  <span className="course-item__time">
-                    {timeText(row.start)}–{timeText(row.end)}
-                  </span>
-                )}
-                {row?.warn && <span className="course-item__warn">{row.warn}</span>}
-                <span>{place.hours ?? '영업시간 아직 확인 못 함'}</span>
-                {memos[0] && !open && (
-                  <span className="course-item__memo">
-                    📝 {memos[0].body || memos[0].title || memos[0].url}
-                  </span>
-                )}
-                <span className="course-item__links">
-                  <a href={mapUrl(place.map)} target="_blank" rel="noreferrer">
-                    📍 구글맵
-                  </a>
-                  <button
-                    type="button"
-                    className="course-item__memo-btn"
-                    aria-expanded={open}
-                    aria-label={`${place.name} 메모${memos.length ? ` ${memos.length}개` : ''}`}
-                    onClick={() => setMemoOpen(open ? null : id)}
-                  >
-                    📝 메모{memos.length ? ` ${memos.length}` : ''}
-                  </button>
-                </span>
-                {open && <NotesPanel store={store} scope={id} name={`${place.name} 메모 작성`} />}
-              </div>
-              <div className="course-item__btns">
-                <button
-                  type="button"
-                  aria-label={`${place.name} 위로`}
-                  disabled={i === 0}
-                  onClick={() => onChange(moveInDay(course, date, id, -1))}
-                >
-                  ↑
-                </button>
-                <button
-                  type="button"
-                  aria-label={`${place.name} 아래로`}
-                  disabled={i === ids.length - 1}
-                  onClick={() => onChange(moveInDay(course, date, id, 1))}
-                >
-                  ↓
-                </button>
-                <select
-                  aria-label={`${place.name} 다른 날로`}
-                  value=""
-                  onChange={(e) => {
-                    if (e.target.value) onChange(moveToDay(course, date, e.target.value, id));
-                  }}
-                >
-                  <option value="">날짜</option>
-                  {days
-                    .filter((d) => d.date !== date)
-                    .map((d) => (
-                      <option key={d.date} value={d.date}>
-                        {formatDay(d.date)}
-                      </option>
-                    ))}
-                </select>
-                <button
-                  type="button"
-                  aria-label={`${place.name} 빼기`}
-                  onClick={() => onChange(removeFromDay(course, date, id))}
-                >
-                  ✕
-                </button>
+                <strong>
+                  <span aria-hidden="true">{KIND_ICON[e.item.kind ?? 'sight']}</span> {e.item.title}
+                </strong>
+                {e.item.note && <span>{e.item.note}</span>}
+                {e.item.fixed && <span className="trip-badge trip-fixed">확정</span>}
               </div>
             </>
           );
         }}
       />
+
+      {!ids.length && !travelDay && (
+        <p className="trip-empty">
+          아직 고른 곳이 없어요. "후보"에서 ♡를 누르면 시간에 맞춰 알아서 들어가요.
+        </p>
+      )}
+
+      {left.length > 0 && (
+        <section className="course-warn" aria-label="못 넣은 곳">
+          <strong>못 넣은 곳</strong>
+          <ul>
+            {left.map((u) => (
+              <li key={u.id}>
+                {byId.get(u.id)?.name}: {u.why}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className="schedule__actions">
+        {ids.length > 0 && (
+          <a
+            className="course-route"
+            href={routeUrl(ids.map((id) => byId.get(id)).filter((p): p is Place => !!p))}
+            target="_blank"
+            rel="noreferrer"
+          >
+            🗺️ 하루 경로 구글맵으로 보기
+          </a>
+        )}
+        {picksOf(course).length > 0 && (
+          <button
+            type="button"
+            className="schedule__redo"
+            onClick={() => onChange(autoCourse(course, budgets, store.places).course)}
+          >
+            ↻ 고른 곳 전체 다시 자동 배치
+          </button>
+        )}
+      </div>
+
       <NotesPanel
         store={store}
         scope={date}
         name={`${formatDay(date)} 메모`}
-        heading={`${formatDay(date)} 메모`}
+        heading={`${formatDay(date)} 메모·링크`}
       />
-      {overview}
+
+      {day.plan.length > 0 && (
+        <section className="schedule__ideas">
+          <button
+            type="button"
+            className="schedule__ideas-toggle"
+            aria-expanded={ideasOpen}
+            onClick={() => setIdeasOpen(!ideasOpen)}
+          >
+            💡 처음 짠 추천 계획 · 갈아탈 옵션·지도 {ideasOpen ? '접기' : '보기'}
+          </button>
+          {ideasOpen && <DayView day={day} index={index} />}
+        </section>
+      )}
+
+      <section className="course-overview" aria-label="전체 일정">
+        <h2 className="notes__title">전체 일정</h2>
+        <ol className="course-overview__days">
+          {days.map((d) => {
+            const rows = dayTimeline(d, course[d.date] ?? [], store.places);
+            return (
+              <li key={d.date}>
+                <p className="course-overview__day">
+                  <strong>{formatDay(d.date)}</strong> ·{' '}
+                  {(d.minutes ?? 600) === 0 ? '귀국' : areaLabel(themeOf(course, d.date, d.area))}
+                </p>
+                <ul>
+                  {rows.map((r) =>
+                    r.kind === 'anchor' ? (
+                      <li key={`a${r.item.time}${r.item.title}`} className="is-fixed">
+                        <span>{r.item.time}</span> {r.item.title}
+                      </li>
+                    ) : (
+                      <li key={r.row.id}>
+                        <span>{timeText(r.row.start)}</span> {byId.get(r.row.id)?.name}
+                      </li>
+                    ),
+                  )}
+                </ul>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
     </section>
   );
 }

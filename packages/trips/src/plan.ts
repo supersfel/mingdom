@@ -1,3 +1,5 @@
+import type { PlaceArea } from './places.ts';
+
 /** One stop on a day's main plan. `time` is local Japan time ("HH:MM"), empty when flexible. */
 export interface PlanItem {
   time: string;
@@ -12,6 +14,8 @@ export interface PlanItem {
   options?: SwapOption[];
   /** When to reach for those options, e.g. "나고야성이 일찍 끝나면". */
   optionsWhen?: string;
+  /** The candidate place (id in PLACES) this idea is about, so it can be picked in one tap. */
+  place?: string;
 }
 
 /** Situations to filter swap options by. */
@@ -38,6 +42,8 @@ export interface Day {
   minutes?: number;
   /** When sightseeing can start ("HH:MM", default 09:30), e.g. after landing. */
   start?: string;
+  /** Where the day goes (default nagoya): picks for that area land on this day. */
+  area?: PlaceArea;
 }
 
 export interface Trip {
