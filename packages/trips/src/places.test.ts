@@ -131,3 +131,31 @@ describe('place photos', () => {
     }
   });
 });
+
+import { groupPlaces } from './places.ts';
+
+describe('groupPlaces', () => {
+  const p = (id: string, category: Place['category'], extra: Partial<Place> = {}): Place => ({
+    ...base,
+    id,
+    category,
+    ...extra,
+  });
+  it('groups by kind in a fixed order, my places last, closed ones at the end of each group', () => {
+    const groups = groupPlaces(
+      [
+        p('u:1', 'sight'),
+        p('ramen', 'food'),
+        p('shut', 'sight', { closedWeekdays: [2] }),
+        p('castle', 'sight'),
+      ],
+      '2027-01-12', // Tuesday
+    );
+    expect(groups.map((g) => [g.key, g.places.map((x) => x.id)])).toEqual([
+      ['sight', ['castle', 'shut']],
+      ['food', ['ramen']],
+      ['mine', ['u:1']],
+    ]);
+    expect(groups[0]!.label).toContain('둘러보기');
+  });
+});

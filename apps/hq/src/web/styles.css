@@ -2535,3 +2535,22 @@ h2 {
   font-size: 14px;
   font-weight: 700;
 }
+
+/* 후보: 종류별 묶음 */
+.places__group {
+  display: grid;
+  gap: 10px;
+}
+.places__group-title {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 2px;
+  background: var(--bg);
+  font-size: 16px;
+  font-weight: 800;
+}
+.places__group-title span {
+  color: var(--sub);
+  font-weight: 700;
+}

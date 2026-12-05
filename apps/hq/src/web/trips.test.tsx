@@ -787,4 +787,21 @@ describe('trips tab', () => {
       expect(within(side).getByRole('heading', { name: '비행기' })).toBeInTheDocument();
     });
   });
+
+  describe('candidates grouped by kind', () => {
+    beforeEach(() => localStorage.clear());
+    it('groups by kind and can show only my picks', async () => {
+      stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      const food = screen.getByRole('region', { name: /먹거리/ });
+      expect(within(food).getByRole('article', { name: /아쓰타 호라이켄/ })).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: '나고야성 고르기' }));
+      await user.click(screen.getByRole('button', { name: /♥ 고른 곳 1/ }));
+      expect(screen.getAllByRole('article')).toHaveLength(1);
+      expect(screen.getByRole('article', { name: /나고야성/ })).toBeInTheDocument();
+    });
+  });
 });
