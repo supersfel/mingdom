@@ -2382,3 +2382,141 @@ button.cell:focus-visible {
   margin: 0;
   z-index: 1;
 }
+
+/* ───────── Shop look: what the sign upgrade shows (#243). Only the top strip and the glow; never over a ticket or a cavity. ───────── */
+.stall::before {
+  height: 30%;
+  background: linear-gradient(to top, rgb(255 106 16 / var(--glow, 0.55)), transparent);
+}
+.decor {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 22px;
+  z-index: 6;
+  pointer-events: none;
+}
+.decor__lights {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 12px;
+  background:
+    radial-gradient(
+        circle at 7px 6px,
+        #ffd36b 0 2.6px,
+        rgb(255 211 107 / 0.35) 3px 6px,
+        transparent 6.5px
+      )
+      0 0 / 42px 12px repeat-x,
+    radial-gradient(
+        circle at 7px 6px,
+        #ff9a6b 0 2.6px,
+        rgb(255 154 107 / 0.35) 3px 6px,
+        transparent 6.5px
+      )
+      14px 0 / 42px 12px repeat-x,
+    radial-gradient(
+        circle at 7px 6px,
+        #fff0b8 0 2.6px,
+        rgb(255 240 184 / 0.35) 3px 6px,
+        transparent 6.5px
+      )
+      28px 0 / 42px 12px repeat-x;
+}
+.decor__lights {
+  top: 0;
+  animation: twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.7;
+  }
+}
+.decor__awning {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, #e24b4b 0 24px, #fff1d6 24px 48px);
+  -webkit-mask:
+    linear-gradient(#000, #000) 0 0 / 100% 6px no-repeat,
+    radial-gradient(circle at 12px 0, #000 11.5px, transparent 12px) 0 4px / 24px 10px repeat-x;
+  mask:
+    linear-gradient(#000, #000) 0 0 / 100% 6px no-repeat,
+    radial-gradient(circle at 12px 0, #000 11.5px, transparent 12px) 0 4px / 24px 10px repeat-x;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5));
+}
+.decor__lights--low {
+  top: 12px;
+}
+.decor__sign {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.decor__sign--wood {
+  color: #fff1d6;
+  background: #8a5a2b;
+  box-shadow:
+    inset 0 0 0 1.5px #5a3a1a,
+    0 2px 4px rgb(0 0 0 / 0.5);
+}
+.decor__sign--neon {
+  color: #ffd1e6;
+  background: #2a1020;
+  box-shadow:
+    inset 0 0 0 2px #ff8fc0,
+    0 0 10px rgb(255 122 176 / 0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .decor__lights {
+    animation: none;
+  }
+}
+
+/* The brighter the shop, the warmer the room and the iron's rim light (--warm: 0 plain … 1 full). */
+.stall {
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgb(255 140 60 / calc(var(--warm, 0) * 0.5)),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgb(255 200 120 / calc(var(--warm, 0) * 0.3)),
+      transparent 60%
+    ),
+    #191513;
+}
+.plate {
+  box-shadow:
+    inset 0 0 0 2px #77706a,
+    inset 0 0 0 12px rgb(0 0 0 / 0.12),
+    inset 0 0 0 14px rgb(0 0 0 / 0.35),
+    0 0 calc(var(--warm, 0) * 28px) rgb(255 150 70 / calc(var(--warm, 0) * 0.6)),
+    0 8px 22px rgb(0 0 0 / 0.6);
+}
+.decor__sign {
+  top: 3px;
+  padding: 3px 16px;
+  font-size: 14px;
+  line-height: 18px;
+}
+/* This hint sits over the shop's warm glow, so it needs a light color to stay readable. */
+.lid__hint {
+  color: #fff6ec;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+.lid__hint {
+  padding: 1px 10px;
+  border-radius: 99px;
+  background: rgb(20 12 8 / 0.7);
+  text-shadow: none;
+}
