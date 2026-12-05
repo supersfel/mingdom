@@ -595,32 +595,7 @@ function PlaceCard({
           {review.body ? ` · ${review.body}` : ''}
         </p>
       )}
-      {place.photo && (
-        <figure className="place__photo">
-          <img
-            src={place.photo.src}
-            width={place.photo.w}
-            height={place.photo.h}
-            alt={`${place.name} 사진`}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-          />
-          <figcaption>
-            <a href={place.photo.page} target="_blank" rel="noreferrer">
-              사진: {place.photo.credit}
-            </a>
-            {' · '}
-            {place.photo.licenseUrl ? (
-              <a href={place.photo.licenseUrl} target="_blank" rel="noreferrer">
-                {place.photo.license}
-              </a>
-            ) : (
-              place.photo.license
-            )}
-          </figcaption>
-        </figure>
-      )}
+      <PlacePhoto place={place} />
       <p className="place__blurb">{place.blurb}</p>
       {status.kind !== 'open' && <p className="place__why">{status.why}</p>}
       <dl className="place__facts">
@@ -706,6 +681,117 @@ function PlaceCard({
 
 const VIEW_LABEL = { plan: '일정', places: '후보', notes: '메모' } as const;
 
+/** A free-licensed photo with the credit its license asks for (nothing when there is none). */
+function PlacePhoto({ place }: { place: Place }) {
+  if (!place.photo) return null;
+  const { photo } = place;
+  return (
+    <figure className="place__photo">
+      <img
+        src={photo.src}
+        width={photo.w}
+        height={photo.h}
+        alt={`${place.name} 사진`}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+      />
+      <figcaption>
+        <a href={photo.page} target="_blank" rel="noreferrer">
+          사진: {photo.credit}
+        </a>
+        {' · '}
+        {photo.licenseUrl ? (
+          <a href={photo.licenseUrl} target="_blank" rel="noreferrer">
+            {photo.license}
+          </a>
+        ) : (
+          photo.license
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
+/** Everything about one row of the day: photo, facts, links, my review, the map and swap options. */
+function StopDetail({
+  day,
+  store,
+  place,
+  item,
+}: {
+  day: Day;
+  store: TripStore;
+  place?: Place | undefined;
+  item?: PlanItem | undefined;
+}) {
+  const [focus, setFocus] = useState<SwapOption | null>(null);
+  // The first plan's idea for this place (or the fixed thing itself) may carry swap options.
+  const stop = item ?? day.plan.find((p) => place && p.place === place.id);
+  const name = place?.name ?? item?.title ?? '';
+  const query = focus?.map ?? place?.map ?? item?.map;
+  const review = place && store.entries.find((e) => e.kind === 'review' && e.scope === place.id);
+  const status = place ? placeStatus(place, day.date) : null;
+  return (
+    <div className="stop-detail">
+      {place && <PlacePhoto place={place} />}
+      <h3 className="stop-detail__name">{name}</h3>
+      {place && <p className="place__blurb">{place.blurb}</p>}
+      {item?.note && <p className="place__blurb">{item.note}</p>}
+      {status && status.kind !== 'open' && <p className="place__why">{status.why}</p>}
+      {place && (
+        <dl className="place__facts">
+          <dt>시간</dt>
+          <dd>{place.hours ?? '아직 확인 못 함'}</dd>
+          {place.price && (
+            <>
+              <dt>요금</dt>
+              <dd>{place.price}</dd>
+            </>
+          )}
+          {place.stay && (
+            <>
+              <dt>머무는 시간</dt>
+              <dd>약 {place.stay}분 (예상)</dd>
+            </>
+          )}
+        </dl>
+      )}
+      {place?.note && <p className="place__note">{place.note}</p>}
+      {review && (
+        <p className="place__review">
+          내 별점 ★{review.rating}
+          {review.body ? ` · ${review.body}` : ''}
+        </p>
+      )}
+      {place && (
+        <div className="place__links">
+          <a href={reviewUrl(place)} target="_blank" rel="noreferrer">
+            후기 보기
+          </a>
+          {place.sources.map((src) => (
+            <a key={src.url} href={src.url} target="_blank" rel="noreferrer">
+              {src.label}
+            </a>
+          ))}
+        </div>
+      )}
+      {query && <PlaceMap name={focus?.title ?? name} query={query} />}
+      {stop?.options?.length ? (
+        <section className="trip-options" aria-label="갈아탈 옵션">
+          <Options
+            day={day}
+            stop={stop}
+            focusId={focus?.id ?? null}
+            onFocus={setFocus}
+            onJump={() => undefined}
+          />
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
 /** One day as a single timetable: fixed things (flights, trains, the inn) and my picked places. */
 function ScheduleView({
   day,
@@ -724,6 +810,8 @@ function ScheduleView({
   const date = day.date;
   const [memoOpen, setMemoOpen] = useState<string | null>(null);
   const [ideasOpen, setIdeasOpen] = useState(false);
+  const wide = useWide();
+  const [picked, setPicked] = useState<string | null>(null);
   const byId = useMemo(() => new Map(store.places.map((p) => [p.id, p])), [store.places]);
   const ids = course[date] ?? [];
   const warnings = courseWarnings(course, store.places, date);
@@ -761,12 +849,19 @@ function ScheduleView({
           <small>{row ? `~${timeText(row.end)}` : ''}</small>
         </span>
         <div className="course-item__body">
-          <strong>
-            <span className="course-item__num" aria-hidden="true">
-              {n}
-            </span>{' '}
-            {place.name}
-          </strong>
+          {openButton(
+            id,
+            place.name,
+            <strong>
+              <span className="course-item__num" aria-hidden="true">
+                {n}
+              </span>{' '}
+              {place.name}{' '}
+              <span className="course-item__chev" aria-hidden="true">
+                ›
+              </span>
+            </strong>,
+          )}
           {row?.warn && <span className="course-item__warn">{row.warn}</span>}
           <span>{place.hours ?? '영업시간 아직 확인 못 함'}</span>
           {memos[0] && !open && (
@@ -790,50 +885,88 @@ function ScheduleView({
           </span>
           {open && <NotesPanel store={store} scope={id} name={`${place.name} 메모 작성`} />}
         </div>
-        <div className="course-item__btns">
-          <button
-            type="button"
-            aria-label={`${place.name} 위로`}
-            disabled={at === 0}
-            onClick={() => onChange(moveToIndex(course, date, id, ids.indexOf(order[at - 1]!)))}
-          >
-            ↑
-          </button>
-          <button
-            type="button"
-            aria-label={`${place.name} 아래로`}
-            disabled={at === order.length - 1}
-            onClick={() => onChange(moveToIndex(course, date, id, ids.indexOf(order[at + 1]!)))}
-          >
-            ↓
-          </button>
-          <select
-            aria-label={`${place.name} 다른 날로`}
-            value=""
-            onChange={(e) => {
-              if (e.target.value) onChange(moveToDay(course, date, e.target.value, id));
-            }}
-          >
-            <option value="">다른 날로</option>
-            {days
-              .filter((d) => d.date !== date && (d.minutes ?? 600) > 0)
-              .map((d) => (
-                <option key={d.date} value={d.date}>
-                  {formatDay(d.date)}
-                </option>
-              ))}
-          </select>
-          <button
-            type="button"
-            aria-label={`${place.name} 빼기`}
-            onClick={() => onChange(removeFromDay(course, date, id))}
-          >
-            ✕
-          </button>
-        </div>
+        {selected === id && (
+          <div className="course-item__btns">
+            <button
+              type="button"
+              aria-label={`${place.name} 위로`}
+              disabled={at === 0}
+              onClick={() => onChange(moveToIndex(course, date, id, ids.indexOf(order[at - 1]!)))}
+            >
+              ↑
+            </button>
+            <button
+              type="button"
+              aria-label={`${place.name} 아래로`}
+              disabled={at === order.length - 1}
+              onClick={() => onChange(moveToIndex(course, date, id, ids.indexOf(order[at + 1]!)))}
+            >
+              ↓
+            </button>
+            <select
+              aria-label={`${place.name} 다른 날로`}
+              value=""
+              onChange={(e) => {
+                if (e.target.value) onChange(moveToDay(course, date, e.target.value, id));
+              }}
+            >
+              <option value="">다른 날로</option>
+              {days
+                .filter((d) => d.date !== date && (d.minutes ?? 600) > 0)
+                .map((d) => (
+                  <option key={d.date} value={d.date}>
+                    {formatDay(d.date)}
+                  </option>
+                ))}
+            </select>
+            <button
+              type="button"
+              aria-label={`${place.name} 빼기`}
+              onClick={() => onChange(removeFromDay(course, date, id))}
+            >
+              ✕
+            </button>
+          </div>
+        )}
+        {inline(id)}
       </>
     );
   };
+
+  const keyOf = (e: (typeof timeline)[number]) =>
+    e.kind === 'anchor' ? `a:${e.item.time}:${e.item.title}` : e.row.id;
+  const fallback =
+    timeline.find((e) => e.kind === 'place') ??
+    timeline.find((e) => e.kind === 'anchor' && e.item.map);
+  // Wide (Fold open): something is always shown on the right. Folded: only what was tapped.
+  const selected =
+    picked && timeline.some((e) => keyOf(e) === picked)
+      ? picked
+      : wide && fallback
+        ? keyOf(fallback)
+        : null;
+  const detailOf = (key: string) => {
+    const e = timeline.find((t) => keyOf(t) === key);
+    if (!e) return null;
+    return e.kind === 'place' ? (
+      <StopDetail day={day} store={store} place={byId.get(e.row.id)} />
+    ) : (
+      <StopDetail day={day} store={store} item={e.item} />
+    );
+  };
+  const openButton = (key: string, label: string, children: ReactNode) => (
+    <button
+      type="button"
+      className="course-item__open"
+      aria-expanded={selected === key}
+      aria-label={`${label} 자세히 보기`}
+      onClick={() => setPicked(selected === key && !wide ? null : key)}
+    >
+      {children}
+    </button>
+  );
+  const inline = (key: string) =>
+    !wide && selected === key ? <div className="course-item__detail">{detailOf(key)}</div> : null;
 
   let n = 0;
   const items = timeline.map((e) =>
@@ -843,180 +976,196 @@ function ScheduleView({
   );
 
   return (
-    <section className="places schedule" aria-label="하루 일정">
-      <header className="schedule__head">
-        <p className="eyebrow">
-          {index + 1}일 차 · {formatDay(date)}
-        </p>
-        <h2>{day.title}</h2>
-      </header>
+    <div className={wide ? 'schedule-layout' : 'schedule-layout is-folded'}>
+      <section className="places schedule" aria-label="하루 일정">
+        <header className="schedule__head">
+          <p className="eyebrow">
+            {index + 1}일 차 · {formatDay(date)}
+          </p>
+          <h2>{day.title}</h2>
+        </header>
 
-      {!travelDay && (
-        <div className="trip-chips" role="group" aria-label="이 날 행선지">
-          {(['nagoya', 'shirakawa', 'gero'] as const).map((area) => (
-            <button
-              key={area}
-              type="button"
-              aria-pressed={theme === area}
-              className={`trip-chip ${theme === area ? 'is-active' : ''}`}
-              onClick={() => {
-                let next = setTheme(course, date, area);
-                // Picks that had no day yet may fit now.
-                for (const u of unplaced(next, budgets, store.places)) {
-                  const p = byId.get(u.id);
-                  if (p) next = autoPlace(next, p, budgets, store.places).course;
-                }
-                onChange(next);
-              }}
-            >
-              {areaLabel(area)}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {ideas.length > 0 && (
-        <button type="button" className="schedule__fill" onClick={fillIdeas}>
-          ✨ 추천대로 채우기 ({ideas.map((id) => byId.get(id)?.name.split(' (')[0]).join(', ')})
-        </button>
-      )}
-
-      {warnings.length > 0 && (
-        <div className="course-warn" role="alert">
-          <strong>확인이 필요해요</strong>
-          <ul>
-            {warnings.map((w) => (
-              <li key={w.placeId}>
-                {byId.get(w.placeId)?.name}: {w.text}
-                {w.kind === 'check' ? ' (확인 필요)' : ''}
-              </li>
+        {!travelDay && (
+          <div className="trip-chips" role="group" aria-label="이 날 행선지">
+            {(['nagoya', 'shirakawa', 'gero'] as const).map((area) => (
+              <button
+                key={area}
+                type="button"
+                aria-pressed={theme === area}
+                className={`trip-chip ${theme === area ? 'is-active' : ''}`}
+                onClick={() => {
+                  let next = setTheme(course, date, area);
+                  // Picks that had no day yet may fit now.
+                  for (const u of unplaced(next, budgets, store.places)) {
+                    const p = byId.get(u.id);
+                    if (p) next = autoPlace(next, p, budgets, store.places).course;
+                  }
+                  onChange(next);
+                }}
+              >
+                {areaLabel(area)}
+              </button>
             ))}
-          </ul>
-        </div>
-      )}
-
-      <CourseList
-        label="이 날 일정"
-        items={items}
-        nameOf={(id) => byId.get(id)?.name ?? id}
-        onMove={(id, to) => {
-          // `to` counts rows on screen; the stored order is the same list of my places.
-          const target = order[to];
-          onChange(moveToIndex(course, date, id, target ? ids.indexOf(target) : to));
-        }}
-        renderRow={(item, handle) => {
-          if (item.dragId) return placeRow(item.dragId, ++n, handle);
-          const e = timeline.find(
-            (t) => t.kind === 'anchor' && `a:${t.item.time}:${t.item.title}` === item.key,
-          );
-          if (e?.kind !== 'anchor') return null;
-          return (
-            <>
-              <span className="course-item__time-col">{e.item.time}</span>
-              <div className="course-item__body">
-                <strong>
-                  <span aria-hidden="true">{KIND_ICON[e.item.kind ?? 'sight']}</span> {e.item.title}
-                </strong>
-                {e.item.note && <span>{e.item.note}</span>}
-                {e.item.fixed && <span className="trip-badge trip-fixed">확정</span>}
-              </div>
-            </>
-          );
-        }}
-      />
-
-      {!ids.length && !travelDay && (
-        <p className="trip-empty">
-          아직 고른 곳이 없어요. "후보"에서 ♡를 누르면 시간에 맞춰 알아서 들어가요.
-        </p>
-      )}
-
-      {left.length > 0 && (
-        <section className="course-warn" aria-label="못 넣은 곳">
-          <strong>못 넣은 곳</strong>
-          <ul>
-            {left.map((u) => (
-              <li key={u.id}>
-                {byId.get(u.id)?.name}: {u.why}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <div className="schedule__actions">
-        {ids.length > 0 && (
-          <a
-            className="course-route"
-            href={routeUrl(ids.map((id) => byId.get(id)).filter((p): p is Place => !!p))}
-            target="_blank"
-            rel="noreferrer"
-          >
-            🗺️ 하루 경로 구글맵으로 보기
-          </a>
+          </div>
         )}
-        {picksOf(course).length > 0 && (
-          <button
-            type="button"
-            className="schedule__redo"
-            onClick={() => onChange(autoCourse(course, budgets, store.places).course)}
-          >
-            ↻ 고른 곳 전체 다시 자동 배치
+
+        {ideas.length > 0 && (
+          <button type="button" className="schedule__fill" onClick={fillIdeas}>
+            ✨ 추천대로 채우기 ({ideas.map((id) => byId.get(id)?.name.split(' (')[0]).join(', ')})
           </button>
         )}
-      </div>
 
-      <NotesPanel
-        store={store}
-        scope={date}
-        name={`${formatDay(date)} 메모`}
-        heading={`${formatDay(date)} 메모·링크`}
-      />
+        {warnings.length > 0 && (
+          <div className="course-warn" role="alert">
+            <strong>확인이 필요해요</strong>
+            <ul>
+              {warnings.map((w) => (
+                <li key={w.placeId}>
+                  {byId.get(w.placeId)?.name}: {w.text}
+                  {w.kind === 'check' ? ' (확인 필요)' : ''}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
-      {day.plan.length > 0 && (
-        <section className="schedule__ideas">
-          <button
-            type="button"
-            className="schedule__ideas-toggle"
-            aria-expanded={ideasOpen}
-            onClick={() => setIdeasOpen(!ideasOpen)}
-          >
-            💡 처음 짠 추천 계획 · 갈아탈 옵션·지도 {ideasOpen ? '접기' : '보기'}
-          </button>
-          {ideasOpen && <DayView day={day} index={index} />}
-        </section>
-      )}
-
-      <section className="course-overview" aria-label="전체 일정">
-        <h2 className="notes__title">전체 일정</h2>
-        <ol className="course-overview__days">
-          {days.map((d) => {
-            const rows = dayTimeline(d, course[d.date] ?? [], store.places);
-            return (
-              <li key={d.date}>
-                <p className="course-overview__day">
-                  <strong>{formatDay(d.date)}</strong> ·{' '}
-                  {(d.minutes ?? 600) === 0 ? '귀국' : areaLabel(themeOf(course, d.date, d.area))}
-                </p>
-                <ul>
-                  {rows.map((r) =>
-                    r.kind === 'anchor' ? (
-                      <li key={`a${r.item.time}${r.item.title}`} className="is-fixed">
-                        <span>{r.item.time}</span> {r.item.title}
-                      </li>
-                    ) : (
-                      <li key={r.row.id}>
-                        <span>{timeText(r.row.start)}</span> {byId.get(r.row.id)?.name}
-                      </li>
-                    ),
-                  )}
-                </ul>
-              </li>
+        <CourseList
+          label="이 날 일정"
+          items={items}
+          nameOf={(id) => byId.get(id)?.name ?? id}
+          onMove={(id, to) => {
+            // `to` counts rows on screen; the stored order is the same list of my places.
+            const target = order[to];
+            onChange(moveToIndex(course, date, id, target ? ids.indexOf(target) : to));
+          }}
+          renderRow={(item, handle) => {
+            if (item.dragId) return placeRow(item.dragId, ++n, handle);
+            const e = timeline.find(
+              (t) => t.kind === 'anchor' && `a:${t.item.time}:${t.item.title}` === item.key,
             );
-          })}
-        </ol>
+            if (e?.kind !== 'anchor') return null;
+            return (
+              <>
+                <span className="course-item__time-col">{e.item.time}</span>
+                <div className="course-item__body">
+                  {openButton(
+                    item.key,
+                    e.item.title,
+                    <strong>
+                      <span aria-hidden="true">{KIND_ICON[e.item.kind ?? 'sight']}</span>{' '}
+                      {e.item.title}{' '}
+                      <span className="course-item__chev" aria-hidden="true">
+                        ›
+                      </span>
+                    </strong>,
+                  )}
+                  {e.item.note && <span>{e.item.note}</span>}
+                  {e.item.fixed && <span className="trip-badge trip-fixed">확정</span>}
+                </div>
+                {inline(item.key)}
+              </>
+            );
+          }}
+        />
+
+        {!ids.length && !travelDay && (
+          <p className="trip-empty">
+            아직 고른 곳이 없어요. "후보"에서 ♡를 누르면 시간에 맞춰 알아서 들어가요.
+          </p>
+        )}
+
+        {left.length > 0 && (
+          <section className="course-warn" aria-label="못 넣은 곳">
+            <strong>못 넣은 곳</strong>
+            <ul>
+              {left.map((u) => (
+                <li key={u.id}>
+                  {byId.get(u.id)?.name}: {u.why}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <div className="schedule__actions">
+          {ids.length > 0 && (
+            <a
+              className="course-route"
+              href={routeUrl(ids.map((id) => byId.get(id)).filter((p): p is Place => !!p))}
+              target="_blank"
+              rel="noreferrer"
+            >
+              🗺️ 하루 경로 구글맵으로 보기
+            </a>
+          )}
+          {picksOf(course).length > 0 && (
+            <button
+              type="button"
+              className="schedule__redo"
+              onClick={() => onChange(autoCourse(course, budgets, store.places).course)}
+            >
+              ↻ 고른 곳 전체 다시 자동 배치
+            </button>
+          )}
+        </div>
+
+        <NotesPanel
+          store={store}
+          scope={date}
+          name={`${formatDay(date)} 메모`}
+          heading={`${formatDay(date)} 메모·링크`}
+        />
+
+        {day.plan.length > 0 && (
+          <section className="schedule__ideas">
+            <button
+              type="button"
+              className="schedule__ideas-toggle"
+              aria-expanded={ideasOpen}
+              onClick={() => setIdeasOpen(!ideasOpen)}
+            >
+              💡 처음 짠 추천 계획 · 갈아탈 옵션·지도 {ideasOpen ? '접기' : '보기'}
+            </button>
+            {ideasOpen && <DayView day={day} index={index} />}
+          </section>
+        )}
+
+        <section className="course-overview" aria-label="전체 일정">
+          <h2 className="notes__title">전체 일정</h2>
+          <ol className="course-overview__days">
+            {days.map((d) => {
+              const rows = dayTimeline(d, course[d.date] ?? [], store.places);
+              return (
+                <li key={d.date}>
+                  <p className="course-overview__day">
+                    <strong>{formatDay(d.date)}</strong> ·{' '}
+                    {(d.minutes ?? 600) === 0 ? '귀국' : areaLabel(themeOf(course, d.date, d.area))}
+                  </p>
+                  <ul>
+                    {rows.map((r) =>
+                      r.kind === 'anchor' ? (
+                        <li key={`a${r.item.time}${r.item.title}`} className="is-fixed">
+                          <span>{r.item.time}</span> {r.item.title}
+                        </li>
+                      ) : (
+                        <li key={r.row.id}>
+                          <span>{timeText(r.row.start)}</span> {byId.get(r.row.id)?.name}
+                        </li>
+                      ),
+                    )}
+                  </ul>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
       </section>
-    </section>
+      {wide && selected && (
+        <aside className="schedule-detail" aria-label="자세히 보기">
+          {detailOf(selected)}
+        </aside>
+      )}
+    </div>
   );
 }
 

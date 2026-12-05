@@ -2473,3 +2473,57 @@ h2 {
 .course-item__body .trip-badge {
   justify-self: start;
 }
+
+/* 하루 일정: 펼친 폴드는 오른쪽에 자세히, 접힌 화면은 누른 칸 아래에 */
+.schedule-layout {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+@media (min-width: 600px) {
+  .schedule-layout:not(.is-folded) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.schedule-detail {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.stop-detail {
+  display: grid;
+  gap: 10px;
+}
+.stop-detail__name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.stop-detail .place__photo img {
+  height: 200px;
+}
+.course-item__open {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  text-align: left;
+  background: none;
+}
+.course-item__open[aria-expanded='true'] strong {
+  color: var(--primary-text);
+}
+.course-item__chev {
+  color: var(--sub);
+  font-weight: 700;
+}
+.course-item__detail {
+  flex: 1 0 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
