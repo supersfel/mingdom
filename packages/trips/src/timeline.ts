@@ -12,7 +12,7 @@ const SLOT_EARLIEST: Record<PlaceSlot, number> = {
 export const timeText = (minutes: number) =>
   `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
 
-const toMinutes = (clock: string) => {
+export const toMinutes = (clock: string) => {
   const [h, m] = clock.split(':');
   return Number(h) * 60 + Number(m);
 };
@@ -45,6 +45,7 @@ export function scheduleDay(
   places: readonly Place[],
   date: string,
   startAt: string,
+  busy: readonly { start: number; end: number }[] = [],
 ): Row[] {
   const byId = new Map(places.map((p) => [p.id, p]));
   const rows: Row[] = [];
@@ -53,8 +54,12 @@ export function scheduleDay(
     const place = byId.get(id);
     if (!place) continue;
     const hours = hoursOn(place.hours, date);
-    const start = Math.max(cursor, SLOT_EARLIEST[place.slot ?? 'afternoon'], hours?.open ?? 0);
-    const end = start + (place.stay ?? 90);
+    let start = Math.max(cursor, SLOT_EARLIEST[place.slot ?? 'afternoon'], hours?.open ?? 0);
+    const stay = place.stay ?? 90;
+    // Don't overlap a fixed thing (a train, the check-in): start after it instead.
+    for (const block of [...busy].sort((x, y) => x.start - y.start))
+      if (start < block.end && start + stay > block.start) start = block.end + GAP;
+    const end = start + stay;
     const row: Row = { id, start, end };
     if (hours && end > hours.close)
       row.warn = `${timeText(hours.close)}에 문을 닫아요 — 시간이 모자랄 수 있어요`;

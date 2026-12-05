@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react';
-/** Where a dragged row would land, given the vertical centres of every row. */
+
+/** Where a dragged row would land, given the vertical centres of every draggable row. */
 export function dropIndex(centres: number[], from: number, y: number): number {
   let index = 0;
   centres.forEach((c, i) => {
@@ -16,28 +17,42 @@ interface Drag {
   centres: number[];
 }
 
-/** The ordered list of one day. Rows reorder by dragging the ⠿ handle (touch or mouse). */
+export interface ListItem {
+  key: string;
+  /** Set for rows that can be dragged (my places); fixed things have none. */
+  dragId?: string;
+}
+
+/**
+ * A day as one list. Rows with a dragId reorder by dragging the ⠿ handle (touch or mouse);
+ * the drop index counts draggable rows only, so fixed rows in between never get in the way.
+ */
 export function CourseList({
-  ids,
+  items,
+  label,
   nameOf,
   onMove,
   renderRow,
 }: {
-  ids: string[];
+  items: ListItem[];
+  label: string;
   nameOf: (id: string) => string;
   onMove: (id: string, toIndex: number) => void;
-  renderRow: (id: string, index: number, handle: ReactNode) => ReactNode;
+  renderRow: (item: ListItem, handle: ReactNode) => ReactNode;
 }) {
   const listRef = useRef<HTMLOListElement>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
+  const dragIds = items.flatMap((i) => (i.dragId ? [i.dragId] : []));
 
-  const start = (id: string, from: number, clientY: number) => {
-    const rows = Array.from(listRef.current?.children ?? []) as HTMLElement[];
+  const start = (id: string, clientY: number) => {
+    const rows = Array.from(
+      listRef.current?.querySelectorAll<HTMLElement>(':scope > [data-drag-row]') ?? [],
+    );
     const centres = rows.map((row) => {
       const r = row.getBoundingClientRect();
       return r.top + r.height / 2;
     });
-    setDrag({ id, from, startY: clientY, dy: 0, centres });
+    setDrag({ id, from: dragIds.indexOf(id), startY: clientY, dy: 0, centres });
   };
   const finish = () => {
     if (!drag) return;
@@ -47,18 +62,18 @@ export function CourseList({
   };
 
   return (
-    <ol className="course-list" aria-label="코스" ref={listRef}>
-      {ids.map((id, i) => {
-        const dragging = drag?.id === id;
-        const handle = (
+    <ol className="course-list" aria-label={label} ref={listRef}>
+      {items.map((item) => {
+        const id = item.dragId;
+        const dragging = !!id && drag?.id === id;
+        const handle = id ? (
           <button
             type="button"
             className="course-handle"
             aria-label={`${nameOf(id)} 끌어서 순서 바꾸기`}
-            data-drag-handle={id}
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture?.(e.pointerId);
-              start(id, i, e.clientY);
+              start(id, e.clientY);
             }}
             onPointerMove={(e) => {
               if (drag && dragging) setDrag({ ...drag, dy: e.clientY - drag.startY });
@@ -68,14 +83,15 @@ export function CourseList({
           >
             ⠿
           </button>
-        );
+        ) : null;
         return (
           <li
-            key={id}
-            className={`course-item ${dragging ? 'is-dragging' : ''}`}
+            key={item.key}
+            data-drag-row={id ? '' : undefined}
+            className={`course-item ${id ? '' : 'course-item--fixed'} ${dragging ? 'is-dragging' : ''}`}
             style={dragging ? { transform: `translateY(${drag.dy}px)` } : undefined}
           >
-            {renderRow(id, i, handle)}
+            {renderRow(item, handle)}
           </li>
         );
       })}

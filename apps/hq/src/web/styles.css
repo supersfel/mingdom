@@ -2378,3 +2378,98 @@ h2 {
 .places__list {
   align-items: start;
 }
+
+/* 여행 · 하루 일정 (정해진 것 + 내가 고른 곳을 한 줄 타임라인으로) */
+.schedule {
+  gap: 12px;
+}
+.schedule__head {
+  display: grid;
+  gap: 2px;
+}
+.schedule__head h2 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.schedule .course-list {
+  position: relative;
+  gap: 8px;
+}
+.course-item__time-col {
+  flex: none;
+  width: 52px;
+  display: grid;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.course-item__time-col small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.course-item .course-item__num {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+  vertical-align: 2px;
+}
+.course-item--fixed {
+  background: var(--bg);
+  box-shadow: none;
+  border: 1px dashed var(--line);
+  padding: 10px 14px;
+}
+.course-item--fixed .course-item__time-col {
+  color: var(--sub);
+}
+.course-item--fixed .course-item__body strong {
+  font-size: 15px;
+}
+.schedule__fill {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+}
+.schedule__actions {
+  display: grid;
+  gap: 8px;
+}
+.schedule__redo {
+  min-height: 44px;
+  border-radius: 14px;
+  background: var(--press);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.schedule__ideas-toggle {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+}
+.schedule__ideas {
+  display: grid;
+  gap: 12px;
+}
+.course-overview li.is-fixed {
+  color: var(--sub);
+}
+.course-item__body .trip-badge {
+  justify-self: start;
+}
