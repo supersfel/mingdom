@@ -1,9 +1,18 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import { Ash } from './art/Ash.tsx';
 import { Bun } from './art/Bun.tsx';
 import { BakeTimer } from './BakeTimer.tsx';
 import { Cavity } from './art/Cavity.tsx';
 import { weatherOf } from './game/weather.ts';
+import { shopLook } from './game/look.ts';
+import { Decor } from './Decor.tsx';
 import { farewell } from './game/lines.ts';
 import { regularLevel, visitsOf } from './game/regulars.ts';
 import { achievementsOf } from './game/achievements.ts';
@@ -694,8 +703,17 @@ export function Shop({
   );
 
   return (
-    <div className={`stall ${wide ? 'stall--wide' : 'stall--narrow'} ${closed ? 'is-closed' : ''}`}>
+    <div
+      className={`stall ${wide ? 'stall--wide' : 'stall--narrow'} ${closed ? 'is-closed' : ''}`}
+      style={
+        {
+          '--glow': shopLook(game.levels.sign).glow,
+          '--warm': (shopLook(game.levels.sign).glow - 0.55) / 0.45,
+        } as CSSProperties
+      }
+    >
       <h1 className="sr-only">붕어빵 가게</h1>
+      <Decor sign={game.levels.sign} />
       {wide ? (
         <>
           {bottom}
