@@ -2554,3 +2554,11 @@ h2 {
   color: var(--sub);
   font-weight: 700;
 }
+.course-item__travel {
+  flex: 1 0 100%;
+  order: -1;
+  margin: -4px 0 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub);
+}

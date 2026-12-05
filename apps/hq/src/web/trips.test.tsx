@@ -804,4 +804,20 @@ describe('trips tab', () => {
       expect(screen.getByRole('article', { name: /나고야성/ })).toBeInTheDocument();
     });
   });
+
+  it('shows the estimated travel time to the next place', async () => {
+    localStorage.clear();
+    stubApi({
+      course: {
+        '2027-01-12': ['nagoya-castle', 'mirai-tower'],
+        picks: ['nagoya-castle', 'mirai-tower'],
+      },
+    });
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    await screen.findByRole('button', { name: /미라이 타워.* 자세히 보기/ });
+    expect(placeRows()[1]).toHaveTextContent(/이동 약 \d+분 \(예상\)/);
+    expect(placeRows()[0]).not.toHaveTextContent('이동 약');
+  });
 });

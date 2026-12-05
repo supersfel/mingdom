@@ -868,6 +868,9 @@ function ScheduleView({
     const at = order.indexOf(id);
     return (
       <>
+        {row?.travel ? (
+          <span className="course-item__travel">🚇 이동 약 {row.travel}분 (예상)</span>
+        ) : null}
         {handle}
         <span className="course-item__time-col">
           {row ? timeText(row.start) : ''}

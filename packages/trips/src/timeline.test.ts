@@ -71,3 +71,28 @@ describe('scheduleDay', () => {
     expect(scheduleDay(['ghost'], [], date, '09:30')).toEqual([]);
   });
 });
+
+import { travelMinutes } from './timeline.ts';
+
+describe('travelMinutes', () => {
+  const at = (lat: number, lng: number) => ({ lat, lng, source: 'x' });
+  it('is a flat 20 minutes when either place has no known position', () => {
+    expect(travelMinutes(place('a'), place('b'))).toBe(20);
+  });
+  it('grows with distance, rounded to 5 minutes, between 10 and 60', () => {
+    const castle = place('a', { coord: at(35.1856, 136.8992) });
+    const near = place('b', { coord: at(35.1856, 136.9042) }); // ~0.45 km
+    const far = place('c', { coord: at(35.0, 136.85) }); // ~21 km
+    expect(travelMinutes(castle, near)).toBe(10);
+    expect(travelMinutes(castle, far)).toBe(60);
+    const mid = place('d', { coord: at(35.1585, 136.9066) }); // ~3 km
+    expect(travelMinutes(castle, mid)).toBe(25);
+  });
+  it('is used between places in the timetable and shown on the row', () => {
+    const a = place('a', { stay: 60, slot: 'morning', coord: at(35.1856, 136.8992) });
+    const b = place('b', { stay: 60, slot: 'morning', coord: at(35.1585, 136.9066) });
+    const rows = scheduleDay(['a', 'b'], [a, b], '2027-01-13', '09:00');
+    expect(rows[1]).toMatchObject({ start: 10 * 60 + 25, travel: 25 });
+    expect(rows[0]?.travel).toBeUndefined();
+  });
+});
