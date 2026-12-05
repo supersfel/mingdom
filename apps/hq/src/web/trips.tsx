@@ -197,28 +197,30 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
         ))}
       </div>
 
-      <div className="trip-days" role="tablist" aria-label="여행 날짜">
-        {trip.days.map((d, i) => {
-          const isToday = status.kind === 'during' && status.dayIndex === i;
-          return (
-            <m.button
-              key={d.date}
-              type="button"
-              role="tab"
-              aria-selected={i === dayIndex}
-              className={`trip-day ${i === dayIndex ? 'is-active' : ''}`}
-              whileTap={{ scale: 0.94 }}
-              onClick={() => setDayIndex(i)}
-            >
-              <span className="trip-day__num">{i + 1}일</span>
-              <span className="trip-day__date">
-                {formatDay(d.date).replace(/^\d+월 /, '')}
-                {isToday ? ' · 오늘' : ''}
-              </span>
-            </m.button>
-          );
-        })}
-      </div>
+      {view !== 'notes' && (
+        <div className="trip-days" role="tablist" aria-label="여행 날짜">
+          {trip.days.map((d, i) => {
+            const isToday = status.kind === 'during' && status.dayIndex === i;
+            return (
+              <m.button
+                key={d.date}
+                type="button"
+                role="tab"
+                aria-selected={i === dayIndex}
+                className={`trip-day ${i === dayIndex ? 'is-active' : ''}`}
+                whileTap={{ scale: 0.94 }}
+                onClick={() => setDayIndex(i)}
+              >
+                <span className="trip-day__num">{i + 1}일</span>
+                <span className="trip-day__date">
+                  {formatDay(d.date).replace(/^\d+월 /, '')}
+                  {isToday ? ' · 오늘' : ''}
+                </span>
+              </m.button>
+            );
+          })}
+        </div>
+      )}
 
       {view === 'plan' ? (
         <ScheduleView
@@ -232,7 +234,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       ) : view === 'places' ? (
         <Candidates date={day.date} store={store} budgets={budgets} />
       ) : (
-        <TripNotes store={store} date={day.date} />
+        <TripNotes store={store} days={trip.days} />
       )}
 
       <p className="trip__foot">
@@ -1241,7 +1243,12 @@ function ScheduleView({
 }
 
 /** Free notes and links: for the whole trip and for the picked day. */
-function TripNotes({ store, date }: { store: TripStore; date: string }) {
+function TripNotes({ store, days }: { store: TripStore; days: Day[] }) {
+  const noted = (scope: string) =>
+    store.entries.some((e) => e.scope === scope && (e.kind === 'note' || e.kind === 'link'));
+  const reviewOf = (id: string) => store.entries.find((e) => e.kind === 'review' && e.scope === id);
+  const datedDays = days.filter((d) => noted(d.date));
+  const places = store.places.filter((p) => noted(p.id) || reviewOf(p.id));
   return (
     <div className="notes-view">
       {store.status === 'offline' && (
@@ -1250,12 +1257,43 @@ function TripNotes({ store, date }: { store: TripStore; date: string }) {
         </p>
       )}
       <NotesPanel store={store} scope="trip" name="여행 전체 메모" heading="여행 전체" />
-      <NotesPanel
-        store={store}
-        scope={date}
-        name={`${formatDay(date)} 메모`}
-        heading={formatDay(date)}
-      />
+      {datedDays.length > 0 && <h2 className="notes-view__title">📅 날짜별 메모</h2>}
+      {datedDays.map((d) => (
+        <NotesPanel
+          key={d.date}
+          store={store}
+          scope={d.date}
+          name={`${formatDay(d.date)} 메모`}
+          heading={`${formatDay(d.date)} · ${d.title}`}
+          compact
+        />
+      ))}
+      {places.length > 0 && <h2 className="notes-view__title">📍 장소 메모·내 후기</h2>}
+      {places.map((p) => {
+        const review = reviewOf(p.id);
+        return (
+          <section key={p.id} className="notes-view__place">
+            {review && (
+              <p className="place__review">
+                내 별점 ★{review.rating}
+                {review.body ? ` · ${review.body}` : ''}
+              </p>
+            )}
+            <NotesPanel
+              store={store}
+              scope={p.id}
+              name={`${p.name} 메모`}
+              heading={p.name}
+              compact
+            />
+          </section>
+        );
+      })}
+      {!datedDays.length && !places.length && (
+        <p className="trip-empty">
+          일정의 각 장소(📝 메모)나 날짜 아래에서 남긴 메모, 후보의 별점·후기가 여기 모여요.
+        </p>
+      )}
     </div>
   );
 }
