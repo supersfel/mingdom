@@ -94,3 +94,50 @@ describe('recommendedPlaces', () => {
     ]);
   });
 });
+
+import { fillersFor, freeGaps } from './schedule.ts';
+
+describe('freeGaps', () => {
+  it('finds stretches of 90+ minutes between things in the day', () => {
+    const places = [
+      place('a', { stay: 60, slot: 'morning' }),
+      place('b', { stay: 60, slot: 'evening' }),
+    ];
+    const plain: Day = { date: '2027-01-13', title: 'x', start: '09:00', plan: [] };
+    const rows = dayTimeline(plain, ['a', 'b'], places);
+    // a 09:00–10:00, b 17:00–18:00 → free 10:00–17:00 after the first row
+    expect(freeGaps(rows)).toEqual([{ after: 0, start: 10 * 60, end: 17 * 60 }]);
+  });
+  it('never counts time before sightseeing starts (on the plane, getting to town)', () => {
+    const arrival: Day = {
+      date: '2027-01-12',
+      title: 'x',
+      start: '13:00',
+      plan: [
+        { time: '08:00', title: '비행기', kind: 'flight' },
+        { time: '10:00', title: '공항철도', kind: 'train' },
+      ],
+    };
+    const rows = dayTimeline(arrival, ['a'], [place('a', { stay: 60 })]);
+    expect(freeGaps(rows, 90, 13 * 60)).toEqual([]);
+  });
+  it('ignores short breaks', () => {
+    const places = [place('a', { stay: 60 }), place('b', { stay: 60 })];
+    const plain: Day = { date: '2027-01-13', title: 'x', start: '13:00', plan: [] };
+    expect(freeGaps(dayTimeline(plain, ['a', 'b'], places))).toEqual([]);
+  });
+});
+
+describe('fillersFor', () => {
+  it('suggests unpicked places of the day’s area that are open and fit the gap', () => {
+    const places = [
+      place('fits', { stay: 60 }),
+      place('long', { stay: 300 }),
+      place('picked', { stay: 30 }),
+      place('far', { stay: 30, area: 'gero' }),
+      place('shut', { stay: 30, closedWeekdays: [3] }),
+    ];
+    const ids = fillersFor(places, ['picked'], 'nagoya', '2027-01-13', 120).map((p) => p.id);
+    expect(ids).toEqual(['fits']);
+  });
+});

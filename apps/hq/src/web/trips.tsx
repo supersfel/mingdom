@@ -17,6 +17,9 @@ import {
   unplaced,
   courseWarnings,
   dayTimeline,
+  fillersFor,
+  freeGaps,
+  toMinutes,
   recommendedPlaces,
   togglePick,
   moveToDay,
@@ -997,11 +1000,49 @@ function ScheduleView({
     !wide && selected === key ? <div className="course-item__detail">{detailOf(key)}</div> : null;
 
   let n = 0;
-  const items = timeline.map((e) =>
-    e.kind === 'anchor'
-      ? { key: `a:${e.item.time}:${e.item.title}` }
-      : { key: e.row.id, dragId: e.row.id },
-  );
+  const gaps = freeGaps(timeline, 90, toMinutes(day.start ?? '09:30'));
+  const items = timeline.flatMap((e, i) => {
+    const row =
+      e.kind === 'anchor'
+        ? { key: `a:${e.item.time}:${e.item.title}` }
+        : { key: e.row.id, dragId: e.row.id };
+    return gaps.some((g) => g.after === i) ? [row, { key: `gap:${i}` }] : [row];
+  });
+  const fillGap = (after: number, id: string) => {
+    // Put it right after the rows before the gap, so it lands in that free time.
+    const before = timeline.slice(0, after + 1).filter((t) => t.kind === 'place').length;
+    let next = moveToIndex(addToDay(course, date, id), date, id, before);
+    if (!picksOf(next).includes(id)) next = togglePick(next, id);
+    onChange(next);
+  };
+  const gapRow = (after: number) => {
+    const gap = gaps.find((g) => g.after === after);
+    if (!gap) return null;
+    const length = gap.end - gap.start;
+    const ideasForGap = fillersFor(store.places, picksOf(course), theme, date, length);
+    return (
+      <div className="course-gap">
+        <p>
+          ⏳ 빈 시간 {timeText(gap.start)}–{timeText(gap.end)} (약{' '}
+          {length >= 60 ? `${Math.round(length / 30) / 2}시간` : `${length}분`})
+        </p>
+        {ideasForGap.length > 0 && (
+          <div className="course-gap__ideas">
+            {ideasForGap.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                aria-label={`빈 시간에 ${p.name} 넣기`}
+                onClick={() => fillGap(after, p.id)}
+              >
+                + {p.name.split(' (')[0]} · {p.stay ?? 90}분
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className={wide ? 'schedule-layout' : 'schedule-layout is-folded'}>
@@ -1068,6 +1109,7 @@ function ScheduleView({
           }}
           renderRow={(item, handle) => {
             if (item.dragId) return placeRow(item.dragId, ++n, handle);
+            if (item.key.startsWith('gap:')) return gapRow(Number(item.key.slice(4)));
             const e = timeline.find(
               (t) => t.kind === 'anchor' && `a:${t.item.time}:${t.item.title}` === item.key,
             );

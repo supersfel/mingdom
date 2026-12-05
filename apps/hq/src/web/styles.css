@@ -2562,3 +2562,33 @@ h2 {
   font-weight: 700;
   color: var(--sub);
 }
+
+/* 일정: 빈 시간 + 채울 후보 */
+.course-item--gap {
+  background: none;
+  box-shadow: none;
+  padding: 2px 4px;
+}
+.course-gap {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.course-gap__ideas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.course-gap__ideas button {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 1px dashed var(--line);
+  background: var(--card);
+  color: var(--primary-text);
+  font-size: 13px;
+  font-weight: 700;
+}
