@@ -2600,3 +2600,14 @@ h2 {
   background: transparent;
   border: 1px solid var(--line);
 }
+
+/* 메모 탭: 모아 보기 */
+.notes-view__title {
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.notes-view__place {
+  display: grid;
+  gap: 6px;
+}

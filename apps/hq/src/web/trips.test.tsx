@@ -843,4 +843,52 @@ describe('trips tab', () => {
     ).toContain(name.split(' (')[0]);
     await vi.waitFor(() => expect(api.db.course['2027-01-12']).toHaveLength(3));
   });
+
+  it('collects every note and my reviews in the 메모 tab', async () => {
+    localStorage.clear();
+    stubApi({
+      entries: [
+        {
+          id: 'n1',
+          kind: 'note',
+          scope: 'nagoya-castle',
+          title: '',
+          body: '아침 일찍',
+          url: '',
+          time: '',
+        },
+        {
+          id: 'n2',
+          kind: 'note',
+          scope: '2027-01-13',
+          title: '',
+          body: '도시락',
+          url: '',
+          time: '',
+        },
+        {
+          id: 'r1',
+          kind: 'review',
+          scope: 'osu',
+          title: '',
+          body: '재밌음',
+          url: '',
+          time: '',
+          rating: 5,
+        },
+      ],
+    });
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    await user.click(screen.getByRole('tab', { name: '메모' }));
+    expect(screen.queryByRole('tablist', { name: '여행 날짜' })).not.toBeInTheDocument();
+    expect(
+      within(await screen.findByRole('region', { name: '나고야성 메모' })).getByText('아침 일찍'),
+    ).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: /1월 13일 .* 메모/ })).getByText('도시락'),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/내 별점 ★5 · 재밌음/)).toBeInTheDocument();
+  });
 });
