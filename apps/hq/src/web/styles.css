@@ -2592,3 +2592,11 @@ h2 {
   font-size: 13px;
   font-weight: 700;
 }
+
+/* 비활성 버튼도 글자가 읽히게: 흐리게 하지 않고 회색 글자 + 빈 배경 */
+.course-item__btns button:disabled {
+  opacity: 1;
+  color: var(--sub);
+  background: transparent;
+  border: 1px solid var(--line);
+}
