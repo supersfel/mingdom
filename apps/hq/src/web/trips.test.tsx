@@ -820,4 +820,27 @@ describe('trips tab', () => {
     expect(placeRows()[1]).toHaveTextContent(/이동 약 \d+분 \(예상\)/);
     expect(placeRows()[0]).not.toHaveTextContent('이동 약');
   });
+
+  it('points out free time in the day and fills it in one tap', async () => {
+    localStorage.clear();
+    const api = stubApi({
+      course: {
+        '2027-01-12': ['nagoya-castle', 'mirai-tower'],
+        picks: ['nagoya-castle', 'mirai-tower'],
+      },
+    });
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    expect(await screen.findByText(/빈 시간 \d\d:\d\d–\d\d:\d\d/)).toBeInTheDocument();
+    const add = screen.getAllByRole('button', { name: /^빈 시간에 .* 넣기$/ })[0]!;
+    const name = add.getAttribute('aria-label')!.replace('빈 시간에 ', '').replace(' 넣기', '');
+    await user.click(add);
+    expect(
+      placeRows()
+        .map((r) => r.textContent)
+        .join(),
+    ).toContain(name.split(' (')[0]);
+    await vi.waitFor(() => expect(api.db.course['2027-01-12']).toHaveLength(3));
+  });
 });

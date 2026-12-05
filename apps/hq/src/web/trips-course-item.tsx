@@ -88,7 +88,7 @@ export function CourseList({
           <li
             key={item.key}
             data-drag-row={id ? '' : undefined}
-            className={`course-item ${id ? '' : 'course-item--fixed'} ${dragging ? 'is-dragging' : ''}`}
+            className={`course-item ${id ? '' : item.key.startsWith('gap:') ? 'course-item--gap' : 'course-item--fixed'} ${dragging ? 'is-dragging' : ''}`}
             style={dragging ? { transform: `translateY(${drag.dy}px)` } : undefined}
           >
             {renderRow(item, handle)}

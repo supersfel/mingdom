@@ -1,4 +1,4 @@
-import type { Place } from './places.ts';
+import { placeStatus, type Place } from './places.ts';
 import type { Day, PlanItem } from './plan.ts';
 import { scheduleDay, toMinutes, type Row } from './timeline.ts';
 
@@ -34,3 +34,43 @@ export function dayTimeline(
 /** Places my first plan suggested for the day (picked in one tap with "추천대로 채우기"). */
 export const recommendedPlaces = (day: Day): string[] =>
   day.plan.flatMap((item) => (item.place && !isAnchor(item) ? [item.place] : []));
+
+/** Free time worth filling between two things of the day (90+ minutes), after row `after`. */
+export interface Gap {
+  after: number;
+  start: number;
+  end: number;
+}
+
+export function freeGaps(rows: readonly TimelineEntry[], minimum = 90, dayStart = 0): Gap[] {
+  const startOf = (e: TimelineEntry) => (e.kind === 'anchor' ? e.time : e.row.start);
+  const endOf = (e: TimelineEntry) => (e.kind === 'anchor' ? e.time + ANCHOR_MINUTES : e.row.end);
+  const gaps: Gap[] = [];
+  for (let i = 0; i + 1 < rows.length; i++) {
+    const start = Math.max(endOf(rows[i]!), dayStart);
+    const end = startOf(rows[i + 1]!);
+    if (end - start >= minimum) gaps.push({ after: i, start, end });
+  }
+  return gaps;
+}
+
+/** Places to suggest for free time: right area, open that day, not picked yet, short enough. */
+export function fillersFor(
+  places: readonly Place[],
+  picked: readonly string[],
+  area: Place['area'],
+  date: string,
+  minutes: number,
+  limit = 3,
+): Place[] {
+  return places
+    .filter(
+      (p) =>
+        p.area === area &&
+        !picked.includes(p.id) &&
+        !p.id.startsWith('u:') &&
+        (p.stay ?? 90) <= minutes &&
+        placeStatus(p, date).kind !== 'closed',
+    )
+    .slice(0, limit);
+}
