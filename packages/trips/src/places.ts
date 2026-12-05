@@ -89,3 +89,32 @@ export function routeUrl(places: readonly Pick<Place, 'map'>[]): string {
   if (middle.length) q.set('waypoints', middle.join('|'));
   return `https://www.google.com/maps/dir/?${q}`;
 }
+
+const GROUPS: { key: PlaceCategory | 'mine'; label: string }[] = [
+  { key: 'sight', label: '🏯 둘러보기' },
+  { key: 'view', label: '🌇 전망·야경' },
+  { key: 'indoor', label: '🏛️ 실내 (박물관·체험관)' },
+  { key: 'activity', label: '🧗 체험' },
+  { key: 'food', label: '🍜 먹거리' },
+  { key: 'shop', label: '🛍️ 쇼핑' },
+  { key: 'onsen', label: '♨️ 온천' },
+  { key: 'mine', label: '📌 내가 추가한 곳' },
+];
+
+/** Candidates by kind for scanning: fixed order, my places last, places closed that day sink. */
+export function groupPlaces(
+  places: readonly Place[],
+  date: string,
+): { key: PlaceCategory | 'mine'; label: string; places: Place[] }[] {
+  const rank = (p: Place) => (placeStatus(p, date).kind === 'closed' ? 1 : 0);
+  return GROUPS.map((g) => ({
+    ...g,
+    places: places
+      .filter((p) =>
+        g.key === 'mine' ? p.id.startsWith('u:') : !p.id.startsWith('u:') && p.category === g.key,
+      )
+      .map((p, i) => ({ p, i }))
+      .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+      .map(({ p }) => p),
+  })).filter((g) => g.places.length > 0);
+}

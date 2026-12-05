@@ -7,6 +7,7 @@ import {
   autoCourse,
   autoPlace,
   dayBudgets,
+  groupPlaces,
   picksOf,
   pickPlace,
   setTheme,
@@ -493,7 +494,13 @@ function Candidates({
   budgets: DayBudget[];
 }) {
   const [area, setArea] = useState<PlaceArea | null>(null);
-  const places = store.places.filter((p) => !area || p.area === area || p.id.startsWith('u:'));
+  const [onlyPicked, setOnlyPicked] = useState(false);
+  const picks = picksOf(store.course);
+  const places = store.places.filter(
+    (p) =>
+      (!area || p.area === area || p.id.startsWith('u:')) && (!onlyPicked || picks.includes(p.id)),
+  );
+  const groups = groupPlaces(places, date);
   return (
     <section className="places" aria-label="후보 장소">
       <div className="trip-chips" role="group" aria-label="지역">
@@ -508,18 +515,36 @@ function Candidates({
             {a.label}
           </button>
         ))}
+        <button
+          type="button"
+          aria-pressed={onlyPicked}
+          className={`trip-chip ${onlyPicked ? 'is-active' : ''}`}
+          onClick={() => setOnlyPicked(!onlyPicked)}
+        >
+          ♥ 고른 곳 {picks.length}
+        </button>
       </div>
       <AddPlaceForm store={store} date={date} />
       <p className="places__count">
         {places.length}곳 · {formatDay(date)} 기준
       </p>
-      <ul className="places__list">
-        {places.map((p) => (
-          <li key={p.id}>
-            <PlaceCard place={p} date={date} store={store} budgets={budgets} />
-          </li>
-        ))}
-      </ul>
+      {onlyPicked && !places.length && (
+        <p className="trip-empty">아직 고른 곳이 없어요. ♡ 고르기를 눌러 보세요.</p>
+      )}
+      {groups.map((g) => (
+        <section key={g.key} className="places__group" aria-label={g.label}>
+          <h2 className="places__group-title">
+            {g.label} <span>{g.places.length}</span>
+          </h2>
+          <ul className="places__list">
+            {g.places.map((p) => (
+              <li key={p.id}>
+                <PlaceCard place={p} date={date} store={store} budgets={budgets} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </section>
   );
 }
