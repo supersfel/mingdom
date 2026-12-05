@@ -2380,3 +2380,71 @@ button.cell:focus-visible {
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
   mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
 }
+
+/* The "more waiting" chip sits in the ticket row itself, never over the oven. The tickets scroll beside it. */
+.line {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+.line > .tickets {
+  flex: 1 1 0;
+}
+.line > .tickets__more {
+  position: static;
+  flex: none;
+  width: 54px;
+  min-width: 0;
+  min-height: 0;
+  margin-top: 6px;
+  padding: 6px 5px;
+  border-radius: 18px;
+  justify-content: center;
+}
+.tickets__more span {
+  display: grid;
+  grid-template-columns: repeat(2, 20px);
+  gap: 3px;
+}
+.tickets__more i {
+  min-width: 0;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+}
+/* Three tickets and the chip fit side by side without cutting a ticket in half. */
+.line > .tickets {
+  margin-right: 0;
+  padding-right: 4px;
+  gap: 6px;
+}
+.line .ticket {
+  width: 120px;
+}
+.line .ticket__want {
+  font-size: 13px;
+}
+@media (max-width: 520px) {
+  .line .ticket {
+    width: 104px;
+    padding: 13px 6px 6px;
+    gap: 1px 3px;
+  }
+  .line .ticket__face {
+    width: 24px;
+    height: 24px;
+  }
+  .line .ticket__art .bun {
+    width: 34px;
+    height: 21px;
+  }
+  .line .ticket__art b {
+    font-size: 17px;
+  }
+  .line .ticket__want {
+    font-size: 12.5px;
+  }
+  .line > .tickets {
+    gap: 4px;
+  }
+}

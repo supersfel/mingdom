@@ -140,7 +140,7 @@ export function CustomerLine({
           onClick={seeMore}
         >
           <span aria-hidden>
-            {hidden.map((c) => (
+            {hidden.slice(0, 6).map((c) => (
               <i key={c.id} style={{ boxShadow: `inset 0 0 0 3px ${FILLING_DOT[c.filling]}` }}>
                 {c.count}
               </i>
