@@ -1,6 +1,22 @@
 import type { Place, PlaceSlot } from './places.ts';
 
-const GAP = 20; // minutes to get from one place to the next
+const GAP = 20; // minutes to get from one place to the next when we don't know where they are
+
+/**
+ * Rough door-to-door minutes between two places (walk + subway + waiting), from their cited
+ * positions: 8 min + 6 min per km, rounded to 5, kept between 10 and 60. Flat 20 when unknown.
+ */
+export function travelMinutes(from: Place, to: Place): number {
+  if (!from.coord || !to.coord) return GAP;
+  const rad = Math.PI / 180;
+  const dLat = (to.coord.lat - from.coord.lat) * rad;
+  const dLng = (to.coord.lng - from.coord.lng) * rad;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(from.coord.lat * rad) * Math.cos(to.coord.lat * rad) * Math.sin(dLng / 2) ** 2;
+  const km = 2 * 6371 * Math.asin(Math.sqrt(h));
+  return Math.min(60, Math.max(10, Math.round((8 + 6 * km) / 5) * 5));
+}
 const SLOT_EARLIEST: Record<PlaceSlot, number> = {
   morning: 0,
   midday: 11 * 60 + 30,
@@ -37,6 +53,8 @@ export interface Row {
   start: number;
   end: number;
   warn?: string;
+  /** Estimated minutes to get here from the previous place (absent for the first). */
+  travel?: number;
 }
 
 /** A day's visiting order as a timetable: stays, time-of-day, opening hours, and a gap to move. */
@@ -50,9 +68,12 @@ export function scheduleDay(
   const byId = new Map(places.map((p) => [p.id, p]));
   const rows: Row[] = [];
   let cursor = toMinutes(startAt);
+  let prev: Place | null = null;
   for (const id of ids) {
     const place = byId.get(id);
     if (!place) continue;
+    const travel = prev ? travelMinutes(prev, place) : 0;
+    cursor += travel;
     const hours = hoursOn(place.hours, date);
     let start = Math.max(cursor, SLOT_EARLIEST[place.slot ?? 'afternoon'], hours?.open ?? 0);
     const stay = place.stay ?? 90;
@@ -61,10 +82,12 @@ export function scheduleDay(
       if (start < block.end && start + stay > block.start) start = block.end + GAP;
     const end = start + stay;
     const row: Row = { id, start, end };
+    if (prev) row.travel = travel;
     if (hours && end > hours.close)
       row.warn = `${timeText(hours.close)}에 문을 닫아요 — 시간이 모자랄 수 있어요`;
     rows.push(row);
-    cursor = end + GAP;
+    cursor = end;
+    prev = place;
   }
   return rows;
 }
