@@ -518,9 +518,10 @@ export function Shop({
         <GoalBar earned={game.stats.earnedToday} goal={game.stats.goal} hit={game.stats.goalHit} />
         <p
           className={`weather weather--${weather.id}`}
+          style={{ background: weather.fill, color: weather.ink }}
           aria-label={`오늘 날씨 ${weather.name}, ${weather.hint}`}
         >
-          <span aria-hidden>{`${weather.mark} ${weather.name}`}</span>
+          <span aria-hidden>{`${weather.mark} ${weather.name} · ${weather.tag}`}</span>
         </p>
       </div>
       <div className="menu">
@@ -591,7 +592,13 @@ export function Shop({
       {rack.length === 0 ? (
         <p className="rack__empty">아직 구운 붕어빵이 없어요</p>
       ) : (
-        <div className="rack__list">
+        <div
+          className={`rack__list ${stackRack(rack).length > 5 ? 'is-long' : ''}`}
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            el.dataset.end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 ? '1' : '';
+          }}
+        >
           {stackRack(rack).map(({ key, breads }) => {
             const b = breads[0]!;
             const ids = breads.map((x) => x.id);
