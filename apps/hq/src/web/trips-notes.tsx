@@ -9,12 +9,16 @@ export function NotesPanel({
   scope,
   name,
   heading,
+  compact = false,
 }: {
   store: TripStore;
   scope: string;
   name: string;
   heading?: string;
+  /** Show only a "+ 메모" button until it is pressed (keeps long pages short). */
+  compact?: boolean;
 }) {
+  const [writing, setWriting] = useState(!compact);
   const items = store.entries.filter(
     (e) => e.scope === scope && (e.kind === 'note' || e.kind === 'link'),
   );
@@ -28,7 +32,13 @@ export function NotesPanel({
           ))}
         </ul>
       )}
-      <NoteForm store={store} scope={scope} />
+      {writing ? (
+        <NoteForm store={store} scope={scope} />
+      ) : (
+        <button type="button" className="notes__open" onClick={() => setWriting(true)}>
+          ＋ 메모·링크 쓰기
+        </button>
+      )}
     </section>
   );
 }

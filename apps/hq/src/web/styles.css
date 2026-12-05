@@ -2527,3 +2527,11 @@ h2 {
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }
+.notes__open {
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--press);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}

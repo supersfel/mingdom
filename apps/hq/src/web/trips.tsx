@@ -1114,6 +1114,7 @@ function ScheduleView({
           scope={date}
           name={`${formatDay(date)} 메모`}
           heading={`${formatDay(date)} 메모·링크`}
+          compact
         />
 
         {day.plan.length > 0 && (

@@ -668,6 +668,8 @@ describe('trips tab', () => {
       show();
       await openTrip(user);
       const panel = await screen.findByRole('region', { name: /1월 12일 .* 메모$/ });
+      expect(within(panel).queryByLabelText('메모')).not.toBeInTheDocument();
+      await user.click(within(panel).getByRole('button', { name: '＋ 메모·링크 쓰기' }));
       await user.type(within(panel).getByLabelText('메모'), '공항에서 유심');
       await user.click(within(panel).getByRole('button', { name: '저장' }));
       expect(await within(panel).findByText('공항에서 유심')).toBeInTheDocument();
