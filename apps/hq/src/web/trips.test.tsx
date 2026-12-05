@@ -314,6 +314,7 @@ describe('trips tab', () => {
       await add(user, '나고야성');
       await add(user, '오스 상점가');
       await goCourse(user);
+      await user.click(screen.getByRole('button', { name: '오스 상점가 자세히 보기' }));
       await user.click(screen.getByRole('button', { name: '오스 상점가 위로' }));
       const names = () => placeRows().map((li) => li.textContent);
       expect(names()[0]).toContain('오스 상점가');
@@ -456,6 +457,7 @@ describe('trips tab', () => {
           '나고야성',
         ),
       ).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: '나고야성 자세히 보기' }));
       await user.click(screen.getByRole('button', { name: '나고야성 빼기' }));
       await vi.waitFor(() => expect(api.db.course).toEqual({}));
     });
@@ -676,6 +678,7 @@ describe('trips tab', () => {
       stubApi();
       const user = userEvent.setup();
       await pickTwo(user);
+      await user.click(screen.getByRole('button', { name: '나고야성 자세히 보기' }));
       const select = screen.getByLabelText('나고야성 다른 날로');
       await user.selectOptions(
         select,
@@ -743,6 +746,43 @@ describe('trips tab', () => {
       expect(screen.getByRole('article', { name: /시라카와고 오기마치 마을/ })).toHaveTextContent(
         '1월 13일 (수) 일정에 넣었어요',
       );
+    });
+  });
+
+  describe('details of a stop: on the right when the Fold is open, under the row when folded', () => {
+    beforeEach(() => localStorage.clear());
+
+    it('folded: tapping a place opens its photo, facts, map and swap options under it', async () => {
+      stubApi({ course: { '2027-01-12': ['nagoya-castle'], picks: ['nagoya-castle'] } });
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      expect(screen.queryByRole('img', { name: '나고야성 사진' })).not.toBeInTheDocument();
+      await user.click(await screen.findByRole('button', { name: '나고야성 자세히 보기' }));
+      const row = placeRows()[0]!;
+      expect(within(row).getByRole('img', { name: '나고야성 사진' })).toBeInTheDocument();
+      expect(within(row).getByRole('link', { name: '후기 보기' })).toBeInTheDocument();
+      expect(within(row).getByTitle('나고야성 지도')).toBeInTheDocument();
+      expect(within(row).getByText('따뜻한 카페')).toBeInTheDocument(); // the first plan's options
+      await user.click(screen.getByRole('button', { name: '나고야성 자세히 보기' }));
+      expect(screen.queryByRole('img', { name: '나고야성 사진' })).not.toBeInTheDocument();
+    });
+
+    it('Fold open: shows the first place on the right without a tap, and follows taps', async () => {
+      vi.stubGlobal('matchMedia', (q: string) => ({
+        matches: true,
+        media: q,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      }));
+      stubApi({ course: { '2027-01-12': ['nagoya-castle'], picks: ['nagoya-castle'] } });
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      const side = await screen.findByRole('complementary', { name: '자세히 보기' });
+      expect(await within(side).findByText('나고야성')).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: '비행기 자세히 보기' }));
+      expect(within(side).getByRole('heading', { name: '비행기' })).toBeInTheDocument();
     });
   });
 });
