@@ -3,6 +3,11 @@ export interface Weather {
   name: string;
   mark: string;
   hint: string;
+  /** What it does to the day, in a few words, for the chip next to the money. */
+  tag: string;
+  /** Chip colors (fixed, so they read the same in light and dark). */
+  fill: string;
+  ink: string;
   /** Multiplies the time between customers (above 1 is slower). */
   arrival: number;
   /** Multiplies what breads sell for. */
@@ -17,6 +22,9 @@ export const WEATHERS: Weather[] = [
     mark: '☀️',
     name: '맑음',
     hint: '평범한 하루예요',
+    tag: '',
+    fill: '#f6c453',
+    ink: '#2b1d16',
     arrival: 1,
     price: 1,
     weight: 40,
@@ -26,6 +34,9 @@ export const WEATHERS: Weather[] = [
     mark: '☔',
     name: '비 오는 날',
     hint: '손님이 뜸해요',
+    tag: '손님 적음',
+    fill: '#b9d3ee',
+    ink: '#12263f',
     arrival: 1.4,
     price: 1,
     weight: 20,
@@ -35,6 +46,9 @@ export const WEATHERS: Weather[] = [
     mark: '❄️',
     name: '쌀쌀한 날',
     hint: '붕어빵이 잘 팔려서 값이 15% 올라요',
+    tag: '값 +15%',
+    fill: '#8ec9f0',
+    ink: '#0b2a40',
     arrival: 1,
     price: 1.15,
     weight: 20,
@@ -44,6 +58,9 @@ export const WEATHERS: Weather[] = [
     mark: '🎉',
     name: '동네 축제',
     hint: '손님이 몰려와요',
+    tag: '손님 폭주',
+    fill: '#f7b3c8',
+    ink: '#4a1226',
     arrival: 0.7,
     price: 1,
     weight: 20,

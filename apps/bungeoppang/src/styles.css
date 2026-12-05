@@ -1992,12 +1992,11 @@ button.cell:focus-visible {
 .weather {
   display: inline-block;
   margin: 4px 0 0;
-  padding: 2px 10px;
+  padding: 3px 11px;
   border-radius: 99px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
-  color: var(--on-accent);
-  background: var(--accent);
+  white-space: nowrap;
 }
 .weather--sunny {
   display: none;
@@ -2346,4 +2345,38 @@ button.cell:focus-visible {
   word-break: break-all;
   color: var(--sub);
   user-select: all;
+}
+
+/* All eight fillings plus the kettle always fit on one row, on the fold's half screen too, so the kettle never lands on the hint above it. */
+.bench {
+  flex-wrap: nowrap;
+  gap: 4px 6px;
+}
+.bowls {
+  gap: 3px;
+}
+.bowl {
+  min-width: 38px;
+}
+.bowl__dish {
+  width: 38px;
+  height: 22px;
+}
+.bowl__dish span {
+  width: 28px;
+  height: 13px;
+}
+.bowl__name {
+  font-size: 11px;
+}
+@media (min-width: 521px) {
+  .stall--wide .bench {
+    gap: 6px 8px;
+  }
+}
+
+/* A rack with more kinds than fit fades at the edge, so it is clear you can slide it. */
+.rack__list.is-long:not([data-end='1']) {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 30px), transparent);
 }
