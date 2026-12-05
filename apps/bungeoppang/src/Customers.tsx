@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { REGULAR_NAMES, regularLevel } from './game/regulars.ts';
 import { Bun } from './art/Bun.tsx';
 import { FILLING_NAME } from './game/labels.ts';
@@ -32,20 +31,7 @@ export function Face({ variant, mood }: { variant: number; mood: Mood }) {
   );
 }
 
-/** One dot per filling, for the "more waiting" chip. */
-const FILLING_DOT: Record<Filling, string> = {
-  redBean: '#9a4331',
-  custard: '#f2c14e',
-  sweetPotato: '#e8a33c',
-  choco: '#5a3420',
-  pizza: '#e8705a',
-  cheese: '#f8dc72',
-  pumpkin: '#f0a020',
-  greenTea: '#8fbf6a',
-};
-
 /** Tickets that fit side by side on the mold; the rest wait off to the right. */
-const SHOWN = 3;
 
 /** Customers' orders, clipped to the top of the mold like paper tickets. Tap one to hand over breads. */
 export function CustomerLine({
@@ -63,19 +49,9 @@ export function CustomerLine({
   /** Visits per customer face, to show who is a regular. */
   regulars?: number[] | undefined;
 }) {
-  const line = useRef<HTMLDivElement>(null);
-  const more = customers.length - SHOWN;
-  const hidden = customers.slice(SHOWN);
-  // Next tickets slide in; past the end, back to the first.
-  const seeMore = () => {
-    const el = line.current;
-    if (!el) return;
-    const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
-    el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + el.clientWidth * 0.75, behavior: 'smooth' });
-  };
   return (
     <section className="line" aria-label="손님">
-      <div className="tickets" ref={line}>
+      <div className="tickets">
         {customers.length === 0 ? (
           <p className="tickets__empty">손님을 기다리는 중이에요</p>
         ) : (
@@ -130,23 +106,6 @@ export function CustomerLine({
           <Face variant={say.face} mood={say.angry ? 'upset' : 'happy'} />
           <p>{say.text}</p>
         </div>
-      )}
-      {more > 0 && (
-        <button
-          type="button"
-          className="tickets__more"
-          aria-label={`줄 선 손님 ${more}명 더 보기`}
-          title={hidden.map((c) => `${FILLING_NAME[c.filling]} ${c.count}개`).join(', ')}
-          onClick={seeMore}
-        >
-          <span aria-hidden>
-            {hidden.slice(0, 6).map((c) => (
-              <i key={c.id} style={{ boxShadow: `inset 0 0 0 3px ${FILLING_DOT[c.filling]}` }}>
-                {c.count}
-              </i>
-            ))}
-          </span>
-        </button>
       )}
     </section>
   );
