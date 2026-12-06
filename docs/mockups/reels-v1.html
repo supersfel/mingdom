@@ -1,79 +1,436 @@
-<!doctype html><meta charset="utf-8"><style>
-*{box-sizing:border-box}body{margin:0;background:#101014;font-family:Pretendard,'Malgun Gothic',sans-serif;color:#fff;width:1500px}
-.wrap{display:flex;gap:28px;padding:28px;align-items:flex-start}
-.col{width:270px}.cap{margin-top:12px}.cap b{font-size:17px}.cap p{margin:4px 0 0;font-size:13px;color:#b9b9c4;line-height:1.45}
-.ph{width:270px;height:480px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 10px 30px #0008}
-.ui{position:absolute;right:10px;bottom:70px;display:grid;gap:16px;font-size:10px;text-align:center;opacity:.85}
-.ui i{display:block;width:26px;height:26px;border-radius:50%;background:#ffffff30;margin:0 auto 3px}
-.acct{position:absolute;left:12px;bottom:28px;font-size:11px;opacity:.9}
-.bar{position:absolute;left:0;bottom:0;height:3px;background:#fff;width:35%}
-h1{font-size:15px;margin:0 0 6px;color:#ddd}
-/* A */
-.a{background:linear-gradient(160deg,#1b1b22,#0b0b0f)}
-.a .tag{position:absolute;top:58px;left:18px;background:#ff3b5c;padding:4px 9px;border-radius:6px;font-weight:900;font-size:12px}
-.a .hook{position:absolute;top:92px;left:18px;right:18px;font-size:27px;font-weight:900;line-height:1.22;letter-spacing:-.5px}
-.a .hook em{font-style:normal;color:#111;background:#ffe14d;padding:0 4px;border-radius:4px}
-.a .card{position:absolute;left:18px;right:18px;background:#fff;color:#111;border-radius:14px;padding:10px 12px;font-size:12px;line-height:1.4;box-shadow:0 6px 18px #0009}
-.a .card small{display:block;color:#888;font-size:10px;margin-bottom:3px}
-.a .src{position:absolute;top:222px;left:18px;font-size:10px;color:#aaa}
-/* B */
-.b{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='270' height='480'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23495a6e'/%3E%3Cstop offset='1' stop-color='%23151a22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='270' height='480' fill='url(%23g)'/%3E%3Crect x='30' y='150' width='210' height='130' rx='6' fill='%23293644'/%3E%3Crect x='42' y='162' width='60' height='106' fill='%23b7c6d6' opacity='.35'/%3E%3Crect x='110' y='162' width='60' height='106' fill='%23b7c6d6' opacity='.35'/%3E%3Crect x='178' y='162' width='50' height='106' fill='%23b7c6d6' opacity='.35'/%3E%3Ccircle cx='75' cy='330' r='26' fill='%23202833'/%3E%3Crect x='50' y='355' width='50' height='90' rx='20' fill='%23202833'/%3E%3Ccircle cx='190' cy='325' r='24' fill='%23202833'/%3E%3Crect x='166' y='348' width='48' height='95' rx='20' fill='%23202833'/%3E%3C/svg%3E")}
-.b .sub{position:absolute;left:14px;right:14px;top:250px;text-align:center;font-size:25px;font-weight:900;line-height:1.25;-webkit-text-stroke:5px #000;paint-order:stroke fill}
-.b .sub span{color:#ffe14d}
-.b .top{position:absolute;top:56px;left:0;right:0;text-align:center}
-.b .top b{display:inline-block;background:#000c;padding:6px 12px;border-radius:8px;font-size:15px}
-/* C */
-.c{background:linear-gradient(180deg,#2b1055,#7597de)}
-.c .t{position:absolute;top:60px;left:18px;right:18px;font-size:22px;font-weight:900;line-height:1.25}
-.c .row{position:absolute;left:18px;right:18px;display:flex;gap:10px;align-items:center;background:#ffffff1f;border-radius:14px;padding:10px;backdrop-filter:blur(6px)}
-.c .n{font-size:26px;font-weight:900;color:#ffe14d;width:24px}
-.c .row div{font-size:12.5px;font-weight:700;line-height:1.3}.c .row small{display:block;font-weight:400;color:#e5e5f5;font-size:10px}
-/* app */
-.app{width:330px;height:600px;border-radius:26px;background:#f6f6f8;color:#16161a;padding:22px 16px;position:relative;overflow:hidden}
-.app h2{margin:0;font-size:21px}.app .s{color:#6b6b76;font-size:12px;margin:4px 0 14px}
-.today{background:#fff;border-radius:18px;padding:12px;display:flex;gap:12px;box-shadow:0 4px 14px #0000000d;margin-bottom:10px}
-.thumb{width:76px;height:135px;border-radius:12px;flex:none;position:relative;overflow:hidden}
-.thumb::after{content:'▶';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:18px}
-.today b{font-size:14px;line-height:1.35;display:block}.today small{color:#6b6b76;font-size:11px;display:block;margin-top:4px}
-.chip{display:inline-block;margin-top:8px;padding:3px 8px;border-radius:99px;font-size:10.5px;font-weight:700;background:#ffe9ee;color:#b0173a}
-.btns{display:flex;gap:6px;margin-top:8px}.btns span{font-size:11px;font-weight:700;padding:6px 9px;border-radius:10px;background:#16161a;color:#fff}.btns span.l{background:#ececf1;color:#16161a}
-.tab{position:absolute;left:0;right:0;bottom:0;height:56px;background:#fff;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#6b6b76;border-top:1px solid #eee}.tab b{color:#16161a}
-.set{background:#fff;border-radius:18px;padding:4px 14px;margin-top:6px}
-.set div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f0f3;font-size:12.5px}.set div:last-child{border:0}.set div span{color:#6b6b76}
+<!doctype html><meta charset="utf-8" /><style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: #101014;
+    font-family: Pretendard, 'Malgun Gothic', sans-serif;
+    color: #fff;
+    width: 1500px;
+  }
+  .wrap {
+    display: flex;
+    gap: 28px;
+    padding: 28px;
+    align-items: flex-start;
+  }
+  .col {
+    width: 270px;
+  }
+  .cap {
+    margin-top: 12px;
+  }
+  .cap b {
+    font-size: 17px;
+  }
+  .cap p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #b9b9c4;
+    line-height: 1.45;
+  }
+  .ph {
+    width: 270px;
+    height: 480px;
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 30px #0008;
+  }
+  .ui {
+    position: absolute;
+    right: 10px;
+    bottom: 70px;
+    display: grid;
+    gap: 16px;
+    font-size: 10px;
+    text-align: center;
+    opacity: 0.85;
+  }
+  .ui i {
+    display: block;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #ffffff30;
+    margin: 0 auto 3px;
+  }
+  .acct {
+    position: absolute;
+    left: 12px;
+    bottom: 28px;
+    font-size: 11px;
+    opacity: 0.9;
+  }
+  .bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    background: #fff;
+    width: 35%;
+  }
+  h1 {
+    font-size: 15px;
+    margin: 0 0 6px;
+    color: #ddd;
+  }
+  /* A */
+  .a {
+    background: linear-gradient(160deg, #1b1b22, #0b0b0f);
+  }
+  .a .tag {
+    position: absolute;
+    top: 58px;
+    left: 18px;
+    background: #ff3b5c;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-weight: 900;
+    font-size: 12px;
+  }
+  .a .hook {
+    position: absolute;
+    top: 92px;
+    left: 18px;
+    right: 18px;
+    font-size: 27px;
+    font-weight: 900;
+    line-height: 1.22;
+    letter-spacing: -0.5px;
+  }
+  .a .hook em {
+    font-style: normal;
+    color: #111;
+    background: #ffe14d;
+    padding: 0 4px;
+    border-radius: 4px;
+  }
+  .a .card {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    background: #fff;
+    color: #111;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.4;
+    box-shadow: 0 6px 18px #0009;
+  }
+  .a .card small {
+    display: block;
+    color: #888;
+    font-size: 10px;
+    margin-bottom: 3px;
+  }
+  .a .src {
+    position: absolute;
+    top: 222px;
+    left: 18px;
+    font-size: 10px;
+    color: #aaa;
+  }
+  /* B */
+  .b {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='270' height='480'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23495a6e'/%3E%3Cstop offset='1' stop-color='%23151a22'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='270' height='480' fill='url(%23g)'/%3E%3Crect x='30' y='150' width='210' height='130' rx='6' fill='%23293644'/%3E%3Crect x='42' y='162' width='60' height='106' fill='%23b7c6d6' opacity='.35'/%3E%3Crect x='110' y='162' width='60' height='106' fill='%23b7c6d6' opacity='.35'/%3E%3Crect x='178' y='162' width='50' height='106' fill='%23b7c6d6' opacity='.35'/%3E%3Ccircle cx='75' cy='330' r='26' fill='%23202833'/%3E%3Crect x='50' y='355' width='50' height='90' rx='20' fill='%23202833'/%3E%3Ccircle cx='190' cy='325' r='24' fill='%23202833'/%3E%3Crect x='166' y='348' width='48' height='95' rx='20' fill='%23202833'/%3E%3C/svg%3E");
+  }
+  .b .sub {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: 250px;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.25;
+    -webkit-text-stroke: 5px #000;
+    paint-order: stroke fill;
+  }
+  .b .sub span {
+    color: #ffe14d;
+  }
+  .b .top {
+    position: absolute;
+    top: 56px;
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+  .b .top b {
+    display: inline-block;
+    background: #000c;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  /* C */
+  .c {
+    background: linear-gradient(180deg, #2b1055, #7597de);
+  }
+  .c .t {
+    position: absolute;
+    top: 60px;
+    left: 18px;
+    right: 18px;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+  .c .row {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #ffffff1f;
+    border-radius: 14px;
+    padding: 10px;
+    backdrop-filter: blur(6px);
+  }
+  .c .n {
+    font-size: 26px;
+    font-weight: 900;
+    color: #ffe14d;
+    width: 24px;
+  }
+  .c .row div {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .c .row small {
+    display: block;
+    font-weight: 400;
+    color: #e5e5f5;
+    font-size: 10px;
+  }
+  /* app */
+  .app {
+    width: 330px;
+    height: 600px;
+    border-radius: 26px;
+    background: #f6f6f8;
+    color: #16161a;
+    padding: 22px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .app h2 {
+    margin: 0;
+    font-size: 21px;
+  }
+  .app .s {
+    color: #6b6b76;
+    font-size: 12px;
+    margin: 4px 0 14px;
+  }
+  .today {
+    background: #fff;
+    border-radius: 18px;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    box-shadow: 0 4px 14px #0000000d;
+    margin-bottom: 10px;
+  }
+  .thumb {
+    width: 76px;
+    height: 135px;
+    border-radius: 12px;
+    flex: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .thumb::after {
+    content: '▶';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 18px;
+  }
+  .today b {
+    font-size: 14px;
+    line-height: 1.35;
+    display: block;
+  }
+  .today small {
+    color: #6b6b76;
+    font-size: 11px;
+    display: block;
+    margin-top: 4px;
+  }
+  .chip {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: #ffe9ee;
+    color: #b0173a;
+  }
+  .btns {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .btns span {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 9px;
+    border-radius: 10px;
+    background: #16161a;
+    color: #fff;
+  }
+  .btns span.l {
+    background: #ececf1;
+    color: #16161a;
+  }
+  .tab {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
+    background: #fff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 11px;
+    color: #6b6b76;
+    border-top: 1px solid #eee;
+  }
+  .tab b {
+    color: #16161a;
+  }
+  .set {
+    background: #fff;
+    border-radius: 18px;
+    padding: 4px 14px;
+    margin-top: 6px;
+  }
+  .set div {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f3;
+    font-size: 12.5px;
+  }
+  .set div:last-child {
+    border: 0;
+  }
+  .set div span {
+    color: #6b6b76;
+  }
 </style>
 <div class="wrap">
-<div class="col"><h1>A. 이슈 정리 카드형</h1>
-<div class="ph a"><span class="tag">커뮤 3곳 동시 화제</span>
-<div class="hook">출근길 지하철<br>‘백팩 앞으로 메기’<br><em>논쟁 터진 이유</em></div>
-<div class="src">더쿠 · 디시 · X 에서 오늘 가장 많이 언급</div>
-<div class="card" style="top:248px"><small>반응 1 · 요약</small>러시아워엔 앞으로 메는 게 기본 매너 아님?</div>
-<div class="card" style="top:312px;left:40px;right:12px"><small>반응 2 · 요약</small>가방 앞으로 메면 오히려 더 자리 차지함 ㅋㅋ</div>
-<div class="ui"><div><i></i>1.2만</div><div><i></i>842</div><div><i></i>공유</div></div>
-<div class="acct">@오늘의이슈 · 원본 음악</div><div class="bar"></div></div>
-<div class="cap"><b>훅 → 요약 → 반응 → 마무리</b><p>첫 1초 큰 훅 문장, 반응은 원문 대신 요약 말풍선. 30~40초. 깔끔한 정보형.</p></div></div>
+  <div class="col">
+    <h1>A. 이슈 정리 카드형</h1>
+    <div class="ph a">
+      <span class="tag">커뮤 3곳 동시 화제</span>
+      <div class="hook">출근길 지하철<br />‘백팩 앞으로 메기’<br /><em>논쟁 터진 이유</em></div>
+      <div class="src">더쿠 · 디시 · X 에서 오늘 가장 많이 언급</div>
+      <div class="card" style="top: 248px">
+        <small>반응 1 · 요약</small>러시아워엔 앞으로 메는 게 기본 매너 아님?
+      </div>
+      <div class="card" style="top: 312px; left: 40px; right: 12px">
+        <small>반응 2 · 요약</small>가방 앞으로 메면 오히려 더 자리 차지함 ㅋㅋ
+      </div>
+      <div class="ui">
+        <div><i></i>1.2만</div>
+        <div><i></i>842</div>
+        <div><i></i>공유</div>
+      </div>
+      <div class="acct">@오늘의이슈 · 원본 음악</div>
+      <div class="bar"></div>
+    </div>
+    <div class="cap">
+      <b>훅 → 요약 → 반응 → 마무리</b>
+      <p>첫 1초 큰 훅 문장, 반응은 원문 대신 요약 말풍선. 30~40초. 깔끔한 정보형.</p>
+    </div>
+  </div>
 
-<div class="col"><h1>B. 자막 썰 풀기형</h1>
-<div class="ph b"><div class="top"><b>오늘 커뮤 1위 썰</b></div>
-<div class="sub">근데 진짜 문제는<br><span>그 다음</span>이었음</div>
-<div class="ui"><div><i></i>3.4만</div><div><i></i>1,203</div><div><i></i>공유</div></div>
-<div class="acct">@오늘의이슈 · AI 목소리</div><div class="bar" style="width:62%"></div></div>
-<div class="cap"><b>배경 영상 + 큰 단어 자막 + 목소리</b><p>무료 스톡 영상 위에 말하는 속도에 맞춘 한두 단어 자막. 가장 요즘 릴스 같은 형식.</p></div></div>
+  <div class="col">
+    <h1>B. 자막 썰 풀기형</h1>
+    <div class="ph b">
+      <div class="top"><b>오늘 커뮤 1위 썰</b></div>
+      <div class="sub">근데 진짜 문제는<br /><span>그 다음</span>이었음</div>
+      <div class="ui">
+        <div><i></i>3.4만</div>
+        <div><i></i>1,203</div>
+        <div><i></i>공유</div>
+      </div>
+      <div class="acct">@오늘의이슈 · AI 목소리</div>
+      <div class="bar" style="width: 62%"></div>
+    </div>
+    <div class="cap">
+      <b>배경 영상 + 큰 단어 자막 + 목소리</b>
+      <p>무료 스톡 영상 위에 말하는 속도에 맞춘 한두 단어 자막. 가장 요즘 릴스 같은 형식.</p>
+    </div>
+  </div>
 
-<div class="col"><h1>C. 오늘의 TOP3형</h1>
-<div class="ph c"><div class="t">오늘 커뮤에서<br>제일 시끄러웠던 3가지</div>
-<div class="row" style="top:150px"><span class="n">1</span><div>지하철 백팩 논쟁<small>더쿠·디시·X 동시 화제</small></div></div>
-<div class="row" style="top:220px"><span class="n">2</span><div>편의점 신상 디저트 품절<small>인스타·에펨 언급 급증</small></div></div>
-<div class="row" style="top:290px;opacity:.55"><span class="n">3</span><div>??? <small>끝까지 보면 공개</small></div></div>
-<div class="ui"><div><i></i>9,870</div><div><i></i>412</div><div><i></i>공유</div></div>
-<div class="acct">@오늘의이슈 · 원본 음악</div><div class="bar" style="width:20%"></div></div>
-<div class="cap"><b>하루 요약 순위</b><p>세 가지를 빠르게. 3위를 끝에 공개해 끝까지 보게 만든다.</p></div></div>
+  <div class="col">
+    <h1>C. 오늘의 TOP3형</h1>
+    <div class="ph c">
+      <div class="t">오늘 커뮤에서<br />제일 시끄러웠던 3가지</div>
+      <div class="row" style="top: 150px">
+        <span class="n">1</span>
+        <div>지하철 백팩 논쟁<small>더쿠·디시·X 동시 화제</small></div>
+      </div>
+      <div class="row" style="top: 220px">
+        <span class="n">2</span>
+        <div>편의점 신상 디저트 품절<small>인스타·에펨 언급 급증</small></div>
+      </div>
+      <div class="row" style="top: 290px; opacity: 0.55">
+        <span class="n">3</span>
+        <div>??? <small>끝까지 보면 공개</small></div>
+      </div>
+      <div class="ui">
+        <div><i></i>9,870</div>
+        <div><i></i>412</div>
+        <div><i></i>공유</div>
+      </div>
+      <div class="acct">@오늘의이슈 · 원본 음악</div>
+      <div class="bar" style="width: 20%"></div>
+    </div>
+    <div class="cap">
+      <b>하루 요약 순위</b>
+      <p>세 가지를 빠르게. 3위를 끝에 공개해 끝까지 보게 만든다.</p>
+    </div>
+  </div>
 
-<div class="col" style="width:330px"><h1>앱 화면 (폰)</h1>
-<div class="app"><h2>오늘의 릴스</h2><p class="s">12월 7일 · 오전 9시에 만들었어요</p>
-<div class="today"><div class="thumb" style="background:linear-gradient(160deg,#1b1b22,#3a3a48)"></div>
-<div><b>출근길 ‘백팩 앞으로 메기’ 논쟁 터진 이유</b><small>A 카드형 · 34초 · 더쿠·디시·X</small><span class="chip">화제도 92</span><div class="btns"><span>저장</span><span class="l">다시 만들기</span></div></div></div>
-<div class="today"><div class="thumb" style="background:linear-gradient(180deg,#2b1055,#7597de)"></div>
-<div><b>오늘 커뮤에서 제일 시끄러웠던 3가지</b><small>C TOP3형 · 28초</small><span class="chip" style="background:#eef0ff;color:#3442a8">오후 6시 예정</span></div></div>
-<div class="set"><div>하루 개수<span>2개</span></div><div>형식<span>A, B 번갈아</span></div><div>목소리<span>여성 · 차분하게</span></div><div>피할 주제<span>정치, 사건사고</span></div></div>
-<div class="tab"><b>오늘</b><span>보관함</span><span>설정</span></div></div></div>
+  <div class="col" style="width: 330px">
+    <h1>앱 화면 (폰)</h1>
+    <div class="app">
+      <h2>오늘의 릴스</h2>
+      <p class="s">12월 7일 · 오전 9시에 만들었어요</p>
+      <div class="today">
+        <div class="thumb" style="background: linear-gradient(160deg, #1b1b22, #3a3a48)"></div>
+        <div>
+          <b>출근길 ‘백팩 앞으로 메기’ 논쟁 터진 이유</b><small>A 카드형 · 34초 · 더쿠·디시·X</small
+          ><span class="chip">화제도 92</span>
+          <div class="btns"><span>저장</span><span class="l">다시 만들기</span></div>
+        </div>
+      </div>
+      <div class="today">
+        <div class="thumb" style="background: linear-gradient(180deg, #2b1055, #7597de)"></div>
+        <div>
+          <b>오늘 커뮤에서 제일 시끄러웠던 3가지</b><small>C TOP3형 · 28초</small
+          ><span class="chip" style="background: #eef0ff; color: #3442a8">오후 6시 예정</span>
+        </div>
+      </div>
+      <div class="set">
+        <div>하루 개수<span>2개</span></div>
+        <div>형식<span>A, B 번갈아</span></div>
+        <div>목소리<span>여성 · 차분하게</span></div>
+        <div>피할 주제<span>정치, 사건사고</span></div>
+      </div>
+      <div class="tab"><b>오늘</b><span>보관함</span><span>설정</span></div>
+    </div>
+  </div>
 </div>
