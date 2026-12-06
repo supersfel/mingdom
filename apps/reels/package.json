@@ -7,10 +7,12 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "studio": "remotion studio src/remotion/index.ts",
-    "render:sample": "node --experimental-strip-types src/cli/render-sample.ts"
+    "render:sample": "node --experimental-strip-types src/cli/render-sample.ts",
+    "make": "node --experimental-strip-types src/cli/make.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
     "@remotion/renderer": "4.0.548",
     "msedge-tts": "2.1.1",
     "react": "^19.3.1",

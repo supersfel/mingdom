@@ -1,4 +1,6 @@
-import { render } from './render.ts';
+import { stills } from './render.ts';
 
-const out = process.argv[2] ?? 'out/hello.mp4';
-console.log(await render('Hello', out));
+/** Usage: render-sample <Card|Story|Top3> <seconds,comma> → out/stills/*.png */
+const id = process.argv[2] ?? 'Card';
+const secs = (process.argv[3] ?? '0.5,2,6,13,20').split(',').map(Number);
+console.log((await stills(id, 'out/stills', secs)).join('\n'));
