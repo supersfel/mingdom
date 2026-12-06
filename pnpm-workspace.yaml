@@ -4,3 +4,5 @@ packages:
 allowBuilds:
   esbuild: true
   workerd: true
+  # Its only install script is a package-manager check (npx only-allow pnpm); not needed.
+  msedge-tts: false
