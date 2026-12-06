@@ -12,9 +12,10 @@
   "dependencies": {
     "@remotion/bundler": "4.0.548",
     "@remotion/renderer": "4.0.548",
-    "remotion": "4.0.548",
+    "msedge-tts": "2.1.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.548"
   },
   "devDependencies": {
     "@remotion/cli": "4.0.548",

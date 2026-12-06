@@ -1,0 +1,72 @@
+import { describe, expect, it } from 'vitest';
+import { SAMPLES } from './script.ts';
+import { captions, parseBoundaries, segmentsOf, timeline, type Word } from './voice.ts';
+
+const meta = {
+  Metadata: [
+    {
+      Type: 'WordBoundary',
+      Data: { Offset: 1_000_000, Duration: 2_625_000, text: { Text: '하루' } },
+    },
+    { Type: 'SentenceBoundary', Data: { Offset: 0, Duration: 1, text: { Text: 'x' } } },
+    {
+      Type: 'WordBoundary',
+      Data: { Offset: 3_750_000, Duration: 3_500_000, text: { Text: '만에' } },
+    },
+  ],
+};
+
+describe('voice timing', () => {
+  it('reads word times in seconds from the voice metadata', () => {
+    expect(parseBoundaries(meta)).toEqual([
+      { text: '하루', start: 0.1, end: 0.3625 },
+      { text: '만에', start: 0.375, end: 0.725 },
+    ]);
+    expect(parseBoundaries({})).toEqual([]);
+  });
+
+  it('groups words into short captions that never run past the next word', () => {
+    const w = (text: string, start: number): Word => ({ text, start, end: start + 0.3 });
+    const words = [
+      w('근데', 0),
+      w('진짜', 0.4),
+      w('문제는', 0.8),
+      w('그', 1.3),
+      w('다음이었어요', 1.5),
+    ];
+    const c = captions(words, 6);
+    expect(c.map((x) => x.text)).toEqual(['근데 진짜', '문제는 그', '다음이었어요']);
+    for (let i = 1; i < c.length; i++) expect(c[i - 1]!.end).toBeLessThanOrEqual(c[i]!.start);
+  });
+
+  it('lays segments one after another with a short breath between', () => {
+    const t = timeline([1.2, 2, 0.5], 0.2);
+    expect(t).toEqual([
+      { start: 0, end: 1.2 },
+      { start: 1.4, end: 3.4 },
+      { start: 3.6, end: 4.1 },
+    ]);
+  });
+});
+
+describe('what gets read out', () => {
+  it('reads a card reel hook, lines, reactions, then the outro', () => {
+    const s = segmentsOf(SAMPLES.card);
+    expect(s[0]).toEqual({ key: 'hook', text: SAMPLES.card.hook.text });
+    expect(s.map((x) => x.key)).toEqual([
+      'hook',
+      'line0',
+      'line1',
+      'line2',
+      'reaction0',
+      'reaction1',
+      'reaction2',
+      'outro',
+    ]);
+  });
+  it('reads TOP3 items from first to third', () => {
+    const keys = segmentsOf(SAMPLES.top3).map((x) => x.key);
+    expect(keys.slice(-4)).toEqual(['item1', 'item2', 'item3', 'outro']);
+    expect(segmentsOf(SAMPLES.top3).find((x) => x.key === 'item1')!.text).toMatch(/^1위/);
+  });
+});
