@@ -1,0 +1,26 @@
+{
+  "name": "reels",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/remotion/index.ts",
+    "render:sample": "node --experimental-strip-types src/cli/render-sample.ts"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "remotion": "4.0.548",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.548",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: 오늘의 릴스
-status: 기획
+status: 개발
 url:
 icon: 🎬
 ---
@@ -11,7 +11,7 @@ icon: 🎬
 
 ## 현황
 
-- 상태: 기획
+- 상태: 개발 (파이프라인 뼈대)
 - 배포: 없음
 - 스택: Vite + React PWA, Hono Worker, Remotion, Node 파이프라인(이 PC)
 - 데이터 저장소: D1(목록·설정), KV(영상)
