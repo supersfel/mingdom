@@ -1,0 +1,60 @@
+import { describe, expect, it } from 'vitest';
+import { checkScript, estimateSeconds, SAMPLES } from './script.ts';
+
+describe('reel script', () => {
+  it('every sample script is valid', () => {
+    for (const s of Object.values(SAMPLES)) expect(checkScript(s)).toEqual([]);
+  });
+
+  it('wants a short hook whose highlight is really in it', () => {
+    const s = {
+      ...SAMPLES.card,
+      hook: {
+        text: '이건 정말로 너무너무 길어서 첫 일초 안에 절대 못 읽는 훅 문장입니다',
+        highlight: '없는 말',
+      },
+    };
+    const errors = checkScript(s);
+    expect(errors.some((e) => e.includes('훅'))).toBe(true);
+    expect(errors.some((e) => e.includes('강조'))).toBe(true);
+  });
+
+  it('keeps a card reel to two or three reactions', () => {
+    expect(checkScript({ ...SAMPLES.card, reactions: [] }).join()).toMatch(/반응/);
+  });
+
+  it('a top 3 has exactly ranks 1, 2, 3', () => {
+    const s = SAMPLES.top3;
+    expect(checkScript({ ...s, items: s.items?.slice(0, 2) }).join()).toMatch(/TOP3/);
+  });
+
+  it('keeps on-screen text short enough to read', () => {
+    const s = {
+      ...SAMPLES.story,
+      lines: [
+        {
+          say: '짧게',
+          show: '화면에 띄우기엔 너무나도 길고 긴 자막 문장이라서 두 줄을 넘깁니다 정말로',
+        },
+      ],
+    };
+    expect(checkScript(s).join()).toMatch(/화면 글자/);
+  });
+
+  it('lands between 15 and 50 seconds of talking', () => {
+    expect(estimateSeconds(SAMPLES.card)).toBeGreaterThan(15);
+    expect(estimateSeconds(SAMPLES.card)).toBeLessThan(50);
+    const long = {
+      ...SAMPLES.story,
+      lines: Array.from({ length: 40 }, () => ({
+        say: '아주 긴 문장을 계속 말하면 영상이 너무 길어져요 그러면 안 돼요',
+      })),
+    };
+    expect(checkScript(long).join()).toMatch(/길이/);
+  });
+
+  it('rejects anything that is not a script', () => {
+    expect(checkScript(null).length).toBeGreaterThan(0);
+    expect(checkScript({ format: 'dance' }).length).toBeGreaterThan(0);
+  });
+});
