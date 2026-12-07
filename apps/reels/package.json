@@ -10,7 +10,8 @@
     "render:sample": "node --experimental-strip-types src/cli/render-sample.ts",
     "make": "node --experimental-strip-types src/cli/make.ts",
     "collect": "node --experimental-strip-types src/cli/collect.ts",
-    "requests": "node --experimental-strip-types src/cli/requests.ts"
+    "requests": "node --experimental-strip-types src/cli/requests.ts",
+    "recent": "node --experimental-strip-types src/cli/recent.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",

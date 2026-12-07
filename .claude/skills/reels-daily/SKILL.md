@@ -1,0 +1,85 @@
+---
+name: reels-daily
+description: 오늘의 릴스 자동 실행 절차. 예약 작업(하루 3번)이 "자동 릴스 1개 + 앱 요청 처리"를 할 때, 또는 요청만 처리할 때 쓴다. 수집 → 주제 고르기 → 대본 → 영상·게시 → 요청 이슈 닫기, 실패하면 이슈로 알림.
+---
+
+# reels-daily: 릴스 자동 실행
+
+예약 작업이 이 레포(`C:\dev\mingdom`)에서 실행한다. **사람에게 묻지 않고 끝까지 한다.** 코드는 바꾸지 않는다 (고칠 게 보이면 이슈만 만든다). 모든 명령은 `apps/reels`에서.
+
+인자: `auto` = 자동 릴스 1개 + 요청 처리, `requests` = 요청만.
+
+## 0. 준비
+
+```bash
+cd /c/dev/mingdom && git checkout -q main && git pull -q && pnpm install --frozen-lockfile >/dev/null
+cd apps/reels
+```
+
+`main`이 아닌 브랜치에 바뀐 파일이 있으면(사람이 작업 중) `git` 명령은 건너뛰고 그대로 진행한다.
+
+## 1. 앱 요청 처리 (auto·requests 둘 다)
+
+```bash
+pnpm -s requests            # 열린 요청 목록 (JSON). making:true는 이미 누가 맡은 것 → 건너뜀
+pnpm -s requests take <번호> # 앱에 "만드는 중"
+```
+
+요청마다:
+
+- `topic`이 있으면 그 주제로, 비어 있으면 2번처럼 오늘 수집 결과에서 고른다.
+- `format`: `auto`면 주제에 맞게 고른다 (편 가르기 → `card`, 사연 → `story`, 여러 개 → `top3`).
+- 3~4번으로 만들고 `pnpm -s requests done <번호> <릴리스 URL>`.
+
+## 2. 주제 고르기 (auto)
+
+```bash
+pnpm -s collect             # out/topics/<시각>.json
+pnpm -s recent              # 최근 7일에 만든 릴스 제목 + 오늘 개수
+```
+
+- `today`가 6 이상이면 자동 릴스는 만들지 않는다 (하루 3개 + 요청 여유분, 폭주 방지).
+- 콘셉트는 `apps/reels/SPEC.md` 0번 "댓글에서 편 갈리는 오늘의 논쟁"이다. 순서는 `debates` → `topics` → `hot`.
+- **오늘 수집된 글에서만 고른다.** 오래된 논쟁(부먹찍먹, 민초 등)을 지어내지 않는다.
+- 최근 7일 제목과 겹치는 주제는 고르지 않는다.
+- 피할 주제: 정치(사람 이름 포함), 사건사고, 혐오(성별·지역·인종·종교), 성적인 것, 실명 일반인. 애매하면 버리고 다음 주제를 본다.
+- 원문은 링크 제목만 본다. 본문을 퍼 오지 않는다. 대본은 요약과 일반적인 양쪽 입장으로만 쓴다.
+
+## 3. 대본 (JSON)
+
+- 형식: `src/script.ts`의 `Script`. 예시: `SAMPLES`, `out/jobs/*.json`.
+- 규칙 (`checkScript`가 검사):
+  - 훅 26자, 화면 글자 24자, 사진 검색어는 영어로.
+  - 이슈 정리·썰은 `vote` 필수 (질문 20자, 선택지 12자). 15~50초 분량.
+- 말투: 친구한테 얘기하듯 짧은 구어체. 양쪽 입장을 한 줄씩 공정하게, 한쪽 편을 들지 않는다.
+- `sources`에는 사이트 이름을 넣는다. 원문 링크는 `out/jobs/<id>.md`에 메모한다.
+- 저장: `out/jobs/<YYYYMMDD-HHmm>.json`. 확인 명령:
+
+```bash
+node --experimental-strip-types -e "import('./src/script.ts').then(async m=>console.log(m.checkScript(JSON.parse(require('fs').readFileSync('out/jobs/<id>.json','utf8')))))"
+```
+
+빈 배열 `[]`이 나와야 한다.
+
+## 4. 영상·게시
+
+```bash
+pnpm -s make out/jobs/<id>.json out/<id> --publish   # 마지막 줄 = 릴리스 URL
+```
+
+`out/<id>/thumb.jpg`를 열어 본다. 사진이 주제와 안 맞거나 글자가 잘리면 `pic`·문장을 고쳐서 다시 만든다 (최대 2번). 이미 게시했다면 `gh release delete <태그> --repo supersfel/mingdom --yes --cleanup-tag`로 지우고 다시 올린다.
+
+## 5. 실패하면
+
+어느 단계든 2번 다시 해도 안 되면 이슈로 남기고 멈춘다 (폰 보드에 보임):
+
+```bash
+gh api repos/supersfel/mingdom/issues -f title="릴스 자동 실행 실패: <단계> (<날짜>)" \
+  -f body="<무슨 명령이 어떤 오류로>" -f "labels[]=type:fix" -f "labels[]=app:reels" -f "labels[]=priority:high"
+```
+
+맡았던 요청이 있으면 `reels:making` 레이블을 떼서(`gh api -X DELETE repos/supersfel/mingdom/issues/<번호>/labels/reels:making`) 다음 실행이 다시 잡게 한다.
+
+## 6. 끝
+
+마지막 메시지에 한국어로 한두 줄 남긴다: 만든 릴스 제목, URL, 처리한 요청 번호.
