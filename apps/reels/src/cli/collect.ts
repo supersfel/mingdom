@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import type { Post } from '../collect/parse.ts';
 import { allowed } from '../collect/robots.ts';
 import { DEFAULT_AVOID, SOURCES, type Source } from '../collect/sources.ts';
-import { debates, rankTopics, type Topic } from '../collect/topics.ts';
+import { debates, rankTopics, talkedAbout, type Topic } from '../collect/topics.ts';
 
 const UA = 'Mozilla/5.0 (compatible; mingdom-reels/0.1; +https://github.com/supersfel/mingdom)';
 /** List pages are small; anything bigger is not what we expect. */
@@ -37,6 +37,8 @@ export interface Collected {
   hot: Post[];
   /** Posts that ask readers to pick a side, from any one site: the best reel material (#277). */
   debates: Post[];
+  /** Posts with the most comments right now (per site): where people are actually arguing (#294). */
+  talk: Post[];
 }
 
 const HOT_PER_SOURCE = 8;
@@ -73,6 +75,7 @@ export async function collect(avoid: string[] = DEFAULT_AVOID): Promise<Collecte
     topics: rankTopics(posts, { avoid }),
     hot,
     debates: debates(posts, { avoid }),
+    talk: talkedAbout(posts, { avoid, limit: 12 }),
   };
 }
 

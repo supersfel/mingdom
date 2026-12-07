@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Post } from './parse.ts';
-import { debates, debateScore, keywords, rankTopics } from './topics.ts';
+import { debates, debateScore, keywords, rankTopics, talkedAbout } from './topics.ts';
 
 const post = (source: string, title: string, score = 10, related: string[] = []): Post => ({
   source,
@@ -142,5 +142,29 @@ describe('debateScore on real titles (2026-12-07 hot lists)', () => {
       '신입이 칼퇴하는데 상사가 한마디 함',
     ])
       expect(debateScore(t), t).toBeGreaterThan(0);
+  });
+});
+
+describe('talkedAbout (#294: where people are arguing right now)', () => {
+  const p = (title: string, comments: number | undefined, source = 'a') => ({
+    source,
+    title,
+    url: `https://x/${title}`,
+    score: 0,
+    ...(comments === undefined ? {} : { comments }),
+  });
+  it('ranks by comments (relative to each site), debate wording breaking ties, skipping avoided words', () => {
+    const got = talkedAbout(
+      [
+        p('조용한 글', 2),
+        p('축의금 5만원 vs 10만원', 40),
+        p('회식 강제 참석 맞나요?', 40),
+        p('선거 얘기', 90),
+        p('댓글 수 모름', undefined),
+        p('다른 사이트 인기글', 8, 'b'),
+      ],
+      { avoid: ['선거'], limit: 3 },
+    ).map((x) => x.title);
+    expect(got).toEqual(['축의금 5만원 vs 10만원', '회식 강제 참석 맞나요?', '다른 사이트 인기글']);
   });
 });

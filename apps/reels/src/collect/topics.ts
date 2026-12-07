@@ -53,6 +53,32 @@ export function debates(
     .map((x) => x.p);
 }
 
+/**
+ * Where people are arguing right now (#294): posts whose list shows a comment count, ranked by
+ * comments relative to the busiest post of the same site (sites differ a lot in size),
+ * with debate wording breaking ties.
+ */
+export function talkedAbout(
+  posts: Post[],
+  { avoid = [], limit = 10 }: { avoid?: string[]; limit?: number } = {},
+): Post[] {
+  const kept = posts.filter(
+    (p) => p.comments !== undefined && !avoid.some((a) => a !== '' && p.title.includes(a)),
+  );
+  const top = new Map<string, number>();
+  for (const p of kept) top.set(p.source, Math.max(top.get(p.source) ?? 0, p.comments!));
+  return kept
+    .map((p) => ({
+      p,
+      heat: p.comments! / Math.max(1, top.get(p.source)!),
+      d: debateScore(p.title),
+    }))
+    .filter((x) => x.p.comments! > 0)
+    .sort((a, b) => b.heat - a.heat || b.d - a.d)
+    .slice(0, limit)
+    .map((x) => x.p);
+}
+
 /** Endings dropped from the end of a word when what is left still has two or more letters. */
 const PARTICLES = [
   '에서',
