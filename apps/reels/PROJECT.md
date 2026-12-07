@@ -33,3 +33,4 @@ icon: 🎬
 - 2026-12-07: AI 티 빼기(시안 `docs/mockups/reels-v2.html` 사용자 OK): 그라디언트·이모지 → 대본의 영어 검색어(`pic`)로 Openverse에서 실제 사진(CC0·퍼블릭 도메인·CC BY만, 화면에 출처 표기). A형=위 고정 제목·가운데 사진·아래 한 줄 자막+댓글 카드, B형=전체 화면 사진+큰 자막, C형=순위별 사진 썸네일. 출처 태그·가라오케 자막 제거, 샘플 말투를 구어체로 (#271)
 - 2026-12-07: 글씨체를 Pretendard(OFL, 영상에 내장)로 통일, 줄마다 노란 강조어(`mark`), 참여 유도 투표 장면(`vote`: 질문 + 1·2 선택지 + "댓글에 1 또는 2"). Google Fonts 다운로드 없앰 (#275)
 - 2026-12-07: 업로드 `make <대본> --publish`: 커버 프레임(thumb.jpg)과 함께 `gh release create reels/<한국시간>-<형식> --prerelease`. 본문 = 올릴 때 붙일 캡션(제목·투표·해시태그) + 사진 출처 + 숨은 메타. hq 릴스 탭이 이걸 읽음 (#261)
+- 2026-12-07: 앱에서 주문하기 (#272): hq 릴스 화면 "새로 만들어 줘"(주제는 비우면 오늘 화제에서, 형식 알아서·이슈 정리·썰·TOP3) → `reels:request` 레이블 이슈. PC 처리 순서: `pnpm --filter reels requests`(목록) → `requests take <번호>`(`reels:making`, 앱에 "만드는 중") → 대본 작성 → `make <대본> --publish` → `requests done <번호> <릴리스 URL>`(링크 댓글 + 닫기). 매일 자동 실행은 #263
