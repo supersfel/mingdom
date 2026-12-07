@@ -1,5 +1,3 @@
-import { loadFont as loadHook } from '@remotion/google-fonts/BlackHanSans';
-import { loadFont as loadBody } from '@remotion/google-fonts/NotoSansKR';
 import type { CSSProperties } from 'react';
 import {
   AbsoluteFill,
@@ -17,13 +15,13 @@ import type { Script } from '../script.ts';
 import type { Track } from '../track.ts';
 import { segmentsOf } from '../voice.ts';
 
-export const HOOK_FONT = loadHook().fontFamily;
-export const BODY_FONT = loadBody('normal', {
-  weights: ['500', '700', '900'],
-  // Korean comes in many small slices; loading them all is expected, so skip the warning.
-  subsets: ['korean', 'latin'],
-  ignoreTooManyRequestsWarning: true,
-}).fontFamily;
+import { FONT } from './fonts.ts';
+
+export { FONT };
+/** Big titles and captions: Pretendard Black, tight like hand-made reels. */
+export const HOOK = { fontFamily: FONT, fontWeight: 900, letterSpacing: '-0.03em' } as const;
+/** A thick black outline so white text reads on any photo. */
+export const STROKE = { WebkitTextStroke: '14px #000', paintOrder: 'stroke fill' } as const;
 
 export const INK = {
   yellow: '#ffe14d',
@@ -172,13 +170,115 @@ export function CommentPill({ at }: { at: number }) {
         borderRadius: 99,
         background: INK.yellow,
         color: '#15151a',
-        fontSize: 44,
-        fontWeight: 900,
+        ...HOOK,
+        fontSize: 46,
         opacity: pop,
         transform: `translateY(${Math.sin((t - at) * 5) * 8}px) scale(${0.85 + 0.15 * pop})`,
       }}
     >
       댓글로 알려 주세요 👇
+    </div>
+  );
+}
+
+/** "1 or 2 in the comments": two big choices that pop in one after the other. */
+export function VoteScene({
+  question,
+  a,
+  b,
+  at,
+  style,
+}: {
+  question: string;
+  a: string;
+  b: string;
+  at: number;
+  style?: CSSProperties;
+}) {
+  const q = usePop(at, 12);
+  const one = usePop(at + 0.7, 11);
+  const two = usePop(at + 1.4, 11);
+  const t = useSeconds();
+  if (t < at - 0.05) return null;
+  const choice = (n: 1 | 2, text: string, pop: number, color: string) => (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 28,
+        width: '100%',
+        padding: '26px 34px',
+        borderRadius: 30,
+        background: '#ffffff',
+        color: '#15151a',
+        boxShadow: '0 18px 40px rgba(0,0,0,0.45)',
+        transform: `translateX(${(1 - pop) * (n === 1 ? -140 : 140)}px)`,
+        opacity: pop,
+      }}
+    >
+      <div
+        style={{
+          ...HOOK,
+          width: 96,
+          height: 96,
+          flex: 'none',
+          borderRadius: '50%',
+          background: color,
+          color: '#ffffff',
+          fontSize: 64,
+          display: 'grid',
+          placeItems: 'center',
+        }}
+      >
+        {n}
+      </div>
+      <div style={{ ...HOOK, fontSize: 64, lineHeight: 1.15, wordBreak: 'keep-all' }}>{text}</div>
+    </div>
+  );
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 30,
+        ...style,
+      }}
+    >
+      <div
+        style={{
+          ...HOOK,
+          ...STROKE,
+          fontSize: 88,
+          lineHeight: 1.15,
+          textAlign: 'center',
+          wordBreak: 'keep-all',
+          marginBottom: 10,
+          transform: `scale(${0.85 + 0.15 * q})`,
+          opacity: q,
+        }}
+      >
+        {question}
+      </div>
+      {choice(1, a, one, '#2f6bff')}
+      {choice(2, b, two, '#ff3b5c')}
+      <div
+        style={{
+          marginTop: 10,
+          padding: '16px 32px',
+          borderRadius: 99,
+          background: INK.yellow,
+          color: '#15151a',
+          ...HOOK,
+          fontSize: 46,
+          opacity: two,
+          transform: `translateY(${Math.sin((t - at) * 5) * 8}px)`,
+        }}
+      >
+        댓글에 1 또는 2 👇
+      </div>
     </div>
   );
 }

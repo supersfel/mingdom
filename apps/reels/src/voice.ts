@@ -1,4 +1,4 @@
-import type { Script } from './script.ts';
+import { voteSay, type Script } from './script.ts';
 
 /** A spoken word and when it is heard, in seconds from the start of its clip. */
 export interface Word {
@@ -72,6 +72,7 @@ export function segmentsOf(s: Script): Segment[] {
     .forEach((it) =>
       out.push({ key: `item${it.rank}`, text: `${it.rank}위, ${it.title}. ${it.note}` }),
     );
+  if (s.vote) out.push({ key: 'vote', text: voteSay(s.vote) });
   out.push({ key: 'outro', text: s.outro.say });
   return out;
 }

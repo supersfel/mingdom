@@ -52,6 +52,23 @@ describe('reel script', () => {
     for (const s of Object.values(SAMPLES)) expect(s.hook.pic).toBeTruthy();
   });
 
+  it('asks people to vote 1 or 2 in the issue and story samples', () => {
+    expect(SAMPLES.card.vote).toBeDefined();
+    expect(SAMPLES.story.vote).toBeDefined();
+  });
+
+  it('keeps vote choices short and different', () => {
+    const v = { question: '어느 쪽?', a: '앞으로', b: '앞으로' };
+    expect(checkScript({ ...SAMPLES.card, vote: v }).join()).toMatch(/투표/);
+    const long = { question: '어느 쪽?', a: '아주아주아주아주 긴 선택지입니다', b: '짧게' };
+    expect(checkScript({ ...SAMPLES.card, vote: long }).join()).toMatch(/투표/);
+  });
+
+  it('wants the yellow word of a line to really be in that line', () => {
+    const lines = [{ say: '요즘 출근길마다 싸움 나요', show: '출근길마다 싸움', mark: '없는말' }];
+    expect(checkScript({ ...SAMPLES.card, lines }).join()).toMatch(/강조/);
+  });
+
   it('lands between 15 and 50 seconds of talking', () => {
     expect(estimateSeconds(SAMPLES.card)).toBeGreaterThan(15);
     expect(estimateSeconds(SAMPLES.card)).toBeLessThan(50);

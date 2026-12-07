@@ -3,16 +3,7 @@ import type { Photo } from '../photos.ts';
 import { clipOf } from '../track.ts';
 import { SAFE } from '../video.ts';
 import { FRAME, Title, type ReelProps } from './Card.tsx';
-import {
-  BODY_FONT,
-  CommentPill,
-  HOOK_FONT,
-  INK,
-  PhotoView,
-  usePop,
-  useSeconds,
-  Voice,
-} from './common.tsx';
+import { FONT, CommentPill, HOOK, INK, PhotoView, usePop, useSeconds, Voice } from './common.tsx';
 
 const W = 1080 - SAFE.left - SAFE.right;
 const MEDAL = { 1: '#ffd34d', 2: '#d9e2ec', 3: '#f0a46b' } as const;
@@ -29,7 +20,7 @@ export function Top3({ script, track, photos }: ReelProps) {
     extrapolateRight: 'clamp',
   });
   return (
-    <AbsoluteFill style={{ fontFamily: BODY_FONT, color: INK.white, background: '#000' }}>
+    <AbsoluteFill style={{ fontFamily: FONT, color: INK.white, background: '#000' }}>
       <Title text={script.hook.text} mark={script.hook.highlight} />
       <AbsoluteFill style={{ opacity: away }}>
         {items.map((it, i) => {
@@ -101,7 +92,7 @@ function Row({
     >
       <div
         style={{
-          fontFamily: HOOK_FONT,
+          ...HOOK,
           fontSize: 96,
           color: MEDAL[rank],
           width: 90,
@@ -171,7 +162,7 @@ function Closing({ text, at }: { text: string; at: number }) {
     >
       <div
         style={{
-          fontFamily: HOOK_FONT,
+          ...HOOK,
           fontSize: 104,
           lineHeight: 1.18,
           wordBreak: 'keep-all',
