@@ -8,6 +8,8 @@ export interface Post {
   url: string;
   /** Likes (communities) or search volume (trends): only compared within one source. */
   score: number;
+  /** Comments on the post, where the list shows them: the best sign people are arguing (#294). */
+  comments?: number;
   /** Headlines that explain a search trend. */
   related?: string[];
 }
@@ -103,6 +105,64 @@ export function parseTrends(xml: string): Post[] {
       url: link ? text(link) : 'https://trends.google.com/trending?geo=KR',
       score: num(/<ht:approx_traffic>([\s\S]*?)<\/ht:approx_traffic>/.exec(item)?.[1]),
       related,
+    });
+  }
+  return out;
+}
+
+/** 오늘의유머 베스트오브베스트. Its politics board (sisa) is skipped: fights, not talks. */
+export function parseTodayhumor(html: string): Post[] {
+  const out: Post[] = [];
+  for (const row of chunks(html, '<tr class="view ')) {
+    if (row.startsWith('list_tr_sisa')) continue;
+    const m =
+      /<td class="subject"><a href="\/board\/view\.php\?table=bestofbest&no=(\d+)[^"]*"[^>]*>([\s\S]*?)<\/a>/.exec(
+        row,
+      );
+    if (!m) continue;
+    out.push({
+      source: '오늘의유머',
+      title: text(m[2]!),
+      url: `https://www.todayhumor.co.kr/board/view.php?table=bestofbest&no=${m[1]}`,
+      score: num(/<td class="oknok">([\s\S]*?)<\/td>/.exec(row)?.[1]),
+      comments: num(/list_memo_count_span'>\s*\[(\d+)\]/.exec(row)?.[1]),
+    });
+  }
+  return out;
+}
+
+/** 인벤 오픈이슈갤러리: score is the comment count. */
+export function parseInven(html: string): Post[] {
+  const out: Post[] = [];
+  for (const row of chunks(html, 'class="subject-link"')) {
+    const m =
+      /^\s*href="(https:\/\/www\.inven\.co\.kr\/board\/webzine\/2097\/\d+)[^"]*">([\s\S]*?)<\/a>/.exec(
+        row,
+      );
+    if (!m) continue;
+    const title = text(m[2]!.replace(/<span class="category">[\s\S]*?<\/span>/, ''));
+    // The count sits right after the link, before the row ends.
+    const comments = num(/class="con-comment">\[(\d+)\]/.exec(row.split('</tr>')[0]!)?.[1]);
+    out.push({ source: '인벤', title, url: m[1]!, score: comments, comments });
+  }
+  return out;
+}
+
+/** 82쿡 자유게시판 (생활 고민이 많은 곳): newest first, score is views. Notices skipped. */
+export function parse82cook(html: string): Post[] {
+  const out: Post[] = [];
+  for (const row of chunks(html, '<tr')) {
+    if (row.startsWith(' class="noticeList"')) continue;
+    const m = /<td class="title"><a\s+href="read\.php\?bn=15&num=(\d+)[^"]*">([\s\S]*?)<\/a>/.exec(
+      row,
+    );
+    if (!m) continue;
+    const cells = [...row.matchAll(/<td class="numbers">([\d,]+)<\/td>/g)];
+    out.push({
+      source: '82쿡',
+      title: text(m[2]!),
+      url: `https://www.82cook.com/entiz/read.php?bn=15&num=${m[1]}`,
+      score: num(cells.at(-1)?.[1]),
     });
   }
   return out;

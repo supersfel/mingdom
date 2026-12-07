@@ -1,4 +1,13 @@
-import { parseBobae, parseClien, parseRuliweb, parseTrends, type Post } from './parse.ts';
+import {
+  parse82cook,
+  parseBobae,
+  parseClien,
+  parseInven,
+  parseRuliweb,
+  parseTodayhumor,
+  parseTrends,
+  type Post,
+} from './parse.ts';
 
 export interface Source {
   id: string;
@@ -10,7 +19,10 @@ export interface Source {
 /**
  * Where hot topics are read from (ADR 0008, robots.txt checked 2026-12-07). One list page each.
  * Left out: DC·FMKorea·Instiz (block AI bots), Nate Pann (blocks all bots),
- * theqoo (shuts out every Anthropic crawler by name), Ppomppu (answers bots with 403).
+ * theqoo (shuts out every Anthropic crawler by name), Ppomppu (answers bots with 403),
+ * MLBPARK·SLR클럽 (allow only search engines), Naver News (blocks all bots), 웃긴대학 (blocks its best board).
+ * Added 2026-12-07 (#294), robots.txt checked that day: 오늘의유머, 인벤, 82쿡 — lists that show comment counts
+ * or are full of everyday arguments.
  */
 export const SOURCES: Source[] = [
   {
@@ -30,6 +42,24 @@ export const SOURCES: Source[] = [
     name: '보배드림',
     url: 'https://www.bobaedream.co.kr/list?code=best',
     parse: parseBobae,
+  },
+  {
+    id: 'todayhumor',
+    name: '오늘의유머',
+    url: 'https://www.todayhumor.co.kr/board/list.php?table=bestofbest',
+    parse: parseTodayhumor,
+  },
+  {
+    id: 'inven',
+    name: '인벤',
+    url: 'https://www.inven.co.kr/board/webzine/2097?my=chu',
+    parse: parseInven,
+  },
+  {
+    id: '82cook',
+    name: '82쿡',
+    url: 'https://www.82cook.com/entiz/enti.php?bn=15',
+    parse: parse82cook,
   },
   {
     id: 'trends',
@@ -78,6 +108,13 @@ export const DEFAULT_AVOID = [
   '무슬림',
   '탄압',
   '성매매',
+  // Comment-heavy boards (#294) also bring adult bait and gender fights.
+  '여혐',
+  '남혐',
+  'ㅎㅂ',
+  '후방',
+  '19금',
+  '몸매',
   '혐오',
   '페미',
   '젠더',

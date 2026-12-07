@@ -23,3 +23,15 @@ describe('avoided (default list)', () => {
       expect(avoided(t), t).toBe(false);
   });
 });
+
+describe('avoid list for the new comment-heavy sources (#294)', () => {
+  it('skips adult and gender-hate bait', () => {
+    for (const t of [
+      '(ㅎㅂ) 왁싱샵 사장 몸매',
+      '여혐이 생겼다는 임산부',
+      '남혐 논란',
+      '후방주의 사진',
+    ])
+      expect(avoided(t), t).toBe(true);
+  });
+});

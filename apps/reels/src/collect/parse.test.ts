@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { parseBobae, parseClien, parseRuliweb, parseTrends } from './parse.ts';
+import {
+  parse82cook,
+  parseBobae,
+  parseClien,
+  parseInven,
+  parseRuliweb,
+  parseTodayhumor,
+  parseTrends,
+} from './parse.ts';
 
 // Small stand-ins shaped like each site's list markup (no real posts or nicknames are stored).
 const RULIWEB = `
@@ -157,6 +165,56 @@ describe('parseTrends', () => {
         url: 'https://trends.google.com/trending?geo=KR',
         score: 20000,
         related: [],
+      },
+    ]);
+  });
+});
+
+describe('more sources with comment counts (#294)', () => {
+  const HUMOR = `<table><tr class="view list_tr_sisa" mn='1'><td class="no">1</td><td class="subject"><a href="/board/view.php?table=bestofbest&no=11&s_no=11&page=1" target="_top">정치 글</a><span class='list_memo_count_span'> [90]</span></td><td class="oknok">99</td></tr>
+<tr class="view list_tr_humordata" mn='2'><td class="no">2</td><td class="subject"><a href="/board/view.php?table=bestofbest&no=12&s_no=12&page=1" target="_top">결혼식 축의금 5만원 &amp; 밥값</a><span class='list_memo_count_span'> [37]</span> <span style='color:#999'>3일</span></td><td class="name">x</td><td class="date">26/12/07 13:15</td><td class="hits">2684</td><td class="oknok">54</td></tr></table>`;
+  it('reads 오늘의유머 best, skipping its politics board', () => {
+    expect(parseTodayhumor(HUMOR)).toEqual([
+      {
+        source: '오늘의유머',
+        title: '결혼식 축의금 5만원 & 밥값',
+        url: 'https://www.todayhumor.co.kr/board/view.php?table=bestofbest&no=12',
+        score: 54,
+        comments: 37,
+      },
+    ]);
+  });
+
+  const INVEN = `<tr><td class="tit"><div class="text-wrap"><div><a class="subject-link" href="https://www.inven.co.kr/board/webzine/2097/2760580?my=chu"> <span class="category">[이슈]</span> 회사 회식 강제 참석 맞나요 </a></div> <span data-opinion-bbs-uid="2760580" class="con-comment">[14]</span></div></td></tr>
+<tr><td class="tit"><div class="text-wrap"><div><a class="subject-link" href="https://www.inven.co.kr/board/webzine/2097/2760581?my=chu"> 댓글 없는 글 </a></div></div></td></tr>`;
+  it('reads 인벤 오픈이슈갤러리 with its comment count (0 when none)', () => {
+    expect(parseInven(INVEN)).toEqual([
+      {
+        source: '인벤',
+        title: '회사 회식 강제 참석 맞나요',
+        url: 'https://www.inven.co.kr/board/webzine/2097/2760580',
+        score: 14,
+        comments: 14,
+      },
+      {
+        source: '인벤',
+        title: '댓글 없는 글',
+        url: 'https://www.inven.co.kr/board/webzine/2097/2760581',
+        score: 0,
+        comments: 0,
+      },
+    ]);
+  });
+
+  const COOK = `<table><tr class="noticeList"><td></td><td class="title"><a class="bbs_title_word" href="read.php?bn=15&num=1&page=1"><b>공지</b></a></td><td class="numbers">201,525</td></tr>
+<tr> <td class="numbers"><a href="read.php?bn=15&num=4266588&page=1" class="photolink">1856249</a></td> <td class="title"><a  href="read.php?bn=15&num=4266588&page=1">시댁 김장 안 가면 이상한가요</a> </td> <td class="user_function">...</td> <td class="regdate numbers" title="2026-12-07 14:01:54"> 14:01:54</td> <td class="numbers">1,186</td> </tr></table>`;
+  it('reads 82쿡 자유게시판 by views, without notices', () => {
+    expect(parse82cook(COOK)).toEqual([
+      {
+        source: '82쿡',
+        title: '시댁 김장 안 가면 이상한가요',
+        url: 'https://www.82cook.com/entiz/read.php?bn=15&num=4266588',
+        score: 1186,
       },
     ]);
   });
