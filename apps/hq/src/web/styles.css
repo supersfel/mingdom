@@ -2903,3 +2903,28 @@ h2 {
     text-align: left;
   }
 }
+
+/* Phone notifications bell (#262) */
+.notify {
+  position: relative;
+}
+.notify__button.is-on {
+  color: var(--primary-text);
+}
+.notify__note {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  width: max-content;
+  max-width: min(260px, 80vw);
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}

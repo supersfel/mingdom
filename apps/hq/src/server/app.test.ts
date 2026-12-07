@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createApp } from './app.ts';
+import { fakeD1 } from './test-d1.ts';
 import type { RepoSnapshot } from './github.ts';
 import type { Overview } from '../shared/types.ts';
 
@@ -289,5 +290,21 @@ describe('reel requests API', () => {
       requests: { number: number }[];
     };
     expect(after.requests.map((r) => r.number)).toEqual([300, 299]);
+  });
+});
+
+describe('push routes in the app (#262)', () => {
+  const loadSnapshot = async () => snapshot;
+  it('are there when D1 is, and absent on the local server', async () => {
+    const withDb = createApp({
+      repo: 'o/r',
+      loadSnapshot,
+      getToken: async () => 'tok',
+      now,
+      db: fakeD1(),
+    });
+    expect((await withDb.request('/api/push/key')).status).toBe(200);
+    const local = createApp({ repo: 'o/r', loadSnapshot, getToken: async () => 'tok', now });
+    expect((await local.request('/api/push/key')).status).toBe(404);
   });
 });

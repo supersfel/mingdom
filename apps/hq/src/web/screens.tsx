@@ -521,9 +521,22 @@ export function PullsScreen({ data, loading, refresh }: ScreenProps) {
 
 /* ───────────── Projects ───────────── */
 
+/** A project named in the address (#projects/reels), e.g. when a notification is tapped. */
+export function projectFromAddress(hash: string): 'travel' | 'reels' | null {
+  const name = hash.replace(/^#/, '').split('/')[1];
+  return name === 'travel' || name === 'reels' ? name : null;
+}
+
 export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
-  const [opened, setOpened] = useState<'travel' | 'reels' | null>(null);
-  const exit = useCallback(() => setOpened(null), []);
+  const [opened, setOpened] = useState<'travel' | 'reels' | null>(() =>
+    projectFromAddress(window.location.hash),
+  );
+  // The address follows the open project, so a refresh (or a notification) lands in the same place.
+  const open = useCallback((name: 'travel' | 'reels' | null) => {
+    setOpened(name);
+    window.history.replaceState(window.history.state, '', name ? `#projects/${name}` : '#projects');
+  }, []);
+  const exit = useCallback(() => open(null), [open]);
   if (opened === 'reels')
     return (
       <Suspense fallback={<p className="trip-empty">불러오는 중…</p>}>
@@ -545,7 +558,7 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
         onRefresh={refresh}
       />
       <m.div className="stack stack--cards" variants={listVariants} initial="hidden" animate="show">
-        <Card className="project" label="여행 열기" onClick={() => setOpened('travel')}>
+        <Card className="project" label="여행 열기" onClick={() => open('travel')}>
           <div className="project__head">
             <span className="project__avatar" aria-hidden>
               ✈️
@@ -560,7 +573,7 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
             여행 계획을 한곳에서. 안에서 여행(나고야 등)을 골라 열어요.
           </p>
         </Card>
-        <Card className="project" label="릴스 열기" onClick={() => setOpened('reels')}>
+        <Card className="project" label="릴스 열기" onClick={() => open('reels')}>
           <div className="project__head">
             <span className="project__avatar" aria-hidden>
               🎬

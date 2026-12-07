@@ -66,3 +66,54 @@ describe('installable app (PWA)', () => {
     expect(handles('https://hq.test/assets/index-abc.js')).toBe(true);
   });
 });
+
+describe('service worker notifications (#262)', () => {
+  function load() {
+    const handlers = new Map<string, Handler>();
+    const showNotification = vi.fn(async () => {});
+    const openWindow = vi.fn(async () => null);
+    const self = {
+      location: { origin: 'https://hq.test' },
+      addEventListener: (type: string, fn: Handler) => handlers.set(type, fn),
+      skipWaiting: vi.fn(),
+      registration: { showNotification },
+      clients: { claim: vi.fn(), matchAll: vi.fn(async () => []), openWindow },
+    };
+    new Function('self', 'caches', 'fetch', read('sw.js'))(self, {}, vi.fn());
+    return { handlers, showNotification, openWindow };
+  }
+
+  it('shows the pushed message and only follows same-site paths', async () => {
+    const { handlers, showNotification } = load();
+    const waits: Promise<unknown>[] = [];
+    const push = (data: unknown) =>
+      handlers.get('push')!({
+        data: { json: () => data },
+        waitUntil: (p: Promise<unknown>) => waits.push(p),
+      });
+    push({ title: '새 릴스가 나왔어요 🎬', body: '축의금', url: '/?open=reels' });
+    push({ title: 'x', body: 'y', url: 'https://evil.example/' });
+    await Promise.all(waits);
+    expect(showNotification).toHaveBeenNthCalledWith(
+      1,
+      '새 릴스가 나왔어요 🎬',
+      expect.objectContaining({ body: '축의금', data: { url: '/?open=reels' } }),
+    );
+    expect(showNotification).toHaveBeenNthCalledWith(
+      2,
+      'x',
+      expect.objectContaining({ data: { url: '/' } }),
+    );
+  });
+
+  it('opens the app at the message page when tapped', async () => {
+    const { handlers, openWindow } = load();
+    const waits: Promise<unknown>[] = [];
+    handlers.get('notificationclick')!({
+      notification: { close: vi.fn(), data: { url: '/?open=reels' } },
+      waitUntil: (p: Promise<unknown>) => waits.push(p),
+    });
+    await Promise.all(waits);
+    expect(openWindow).toHaveBeenCalledWith('https://hq.test/?open=reels');
+  });
+});
