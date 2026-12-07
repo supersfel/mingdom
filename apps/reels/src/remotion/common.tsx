@@ -15,7 +15,12 @@ import type { Track } from '../track.ts';
 import type { Word } from '../voice.ts';
 
 export const HOOK_FONT = loadHook().fontFamily;
-export const BODY_FONT = loadBody('normal', { weights: ['500', '700', '900'] }).fontFamily;
+export const BODY_FONT = loadBody('normal', {
+  weights: ['500', '700', '900'],
+  // Korean comes in many small slices; loading them all is expected, so skip the warning.
+  subsets: ['korean', 'latin'],
+  ignoreTooManyRequestsWarning: true,
+}).fontFamily;
 
 export const INK = {
   yellow: '#ffe14d',
