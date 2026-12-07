@@ -4,9 +4,9 @@ import type { Script } from '../script.ts';
 import { clipOf, type Track } from '../track.ts';
 import { SAFE } from '../video.ts';
 import {
-  BODY_FONT,
+  FONT,
   CommentPill,
-  HOOK_FONT,
+  HOOK,
   INK,
   Marked,
   PhotoView,
@@ -15,6 +15,7 @@ import {
   usePop,
   useSeconds,
   Voice,
+  VoteScene,
 } from './common.tsx';
 
 export type ReelProps = {
@@ -43,16 +44,17 @@ export function Card({ script, track, photos }: ReelProps) {
   }));
   const inReactions = key.startsWith('reaction');
   const inOutro = key === 'outro';
+  const inVote = key === 'vote' && script.vote !== undefined;
   const line = key.startsWith('line') ? script.lines[Number(key.slice(4))] : undefined;
   const caption = line ? (line.show ?? line.say) : inReactions ? '댓글 반응은?' : '';
 
   return (
-    <AbsoluteFill style={{ fontFamily: BODY_FONT, color: INK.white, background: '#000' }}>
+    <AbsoluteFill style={{ fontFamily: FONT, color: INK.white, background: '#000' }}>
       <Title text={script.hook.text} mark={script.hook.highlight} />
       <PhotoView
         photo={photo}
         at={at}
-        dim={inOutro ? 0.6 : inReactions ? 0.5 : 0}
+        dim={inOutro || inVote ? 0.65 : inReactions ? 0.5 : 0}
         style={{ top: FRAME.photoTop, left: 0, width: 1080, height: FRAME.photoHeight }}
       />
       {inReactions &&
@@ -61,8 +63,19 @@ export function Card({ script, track, photos }: ReelProps) {
           .map((r, i) => <Comment key={i} text={r.text} at={r.c.start} index={i} />)}
       {inOutro ? (
         <Question text={script.outro.show} at={outro.start} />
+      ) : inVote ? (
+        <VoteScene
+          {...script.vote!}
+          at={clip.start}
+          style={{
+            top: FRAME.photoTop + 30,
+            height: FRAME.photoHeight + 200,
+            left: SAFE.left,
+            width: W,
+          }}
+        />
       ) : (
-        caption && <Caption key={key} text={caption} at={clip.start} />
+        caption && <Caption key={key} text={caption} mark={line?.mark ?? ''} at={clip.start} />
       )}
       <Voice track={track} />
     </AbsoluteFill>
@@ -80,8 +93,8 @@ export function Title({ text, mark }: { text: string; mark: string }) {
         left: SAFE.left,
         width: W,
         textAlign: 'center',
-        fontFamily: HOOK_FONT,
-        fontSize: 92,
+        ...HOOK,
+        fontSize: 100,
         lineHeight: 1.2,
         wordBreak: 'keep-all',
         transform: `scale(${0.9 + 0.1 * pop})`,
@@ -93,7 +106,7 @@ export function Title({ text, mark }: { text: string; mark: string }) {
   );
 }
 
-function Caption({ text, at }: { text: string; at: number }) {
+function Caption({ text, mark, at }: { text: string; mark: string; at: number }) {
   const pop = usePop(at, 14);
   return (
     <div
@@ -103,15 +116,15 @@ function Caption({ text, at }: { text: string; at: number }) {
         left: SAFE.left,
         width: W,
         textAlign: 'center',
-        fontSize: 66,
-        fontWeight: 900,
+        ...HOOK,
+        fontSize: 72,
         lineHeight: 1.3,
         wordBreak: 'keep-all',
         transform: `scale(${0.92 + 0.08 * pop})`,
         opacity: Math.min(1, pop * 1.5),
       }}
     >
-      {text}
+      <Marked text={text} mark={mark} />
     </div>
   );
 }
@@ -166,7 +179,7 @@ function Question({ text, at }: { text: string; at: number }) {
     >
       <div
         style={{
-          fontFamily: HOOK_FONT,
+          ...HOOK,
           fontSize: 104,
           lineHeight: 1.18,
           wordBreak: 'keep-all',

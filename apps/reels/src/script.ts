@@ -11,6 +11,8 @@ export interface Line {
   show?: string;
   /** English words to search a photo for this beat; without one, the last photo stays. */
   pic?: string;
+  /** Words of `show` to paint yellow. */
+  mark?: string;
 }
 
 export interface Script {
@@ -24,12 +26,23 @@ export interface Script {
   reactions?: { text: string }[];
   /** TOP3 reels: rank 1..3, the third is revealed last. */
   items?: { rank: 1 | 2 | 3; title: string; note: string; pic?: string }[];
+  /** A 1-or-2 poll before the outro (card/story): the easiest comment anyone can leave. */
+  vote?: Vote;
   /** Last beat: a question that invites comments. */
   outro: { say: string; show: string };
   /** Where the topic came from (site names only). */
   sources: string[];
   mood: 'calm' | 'fun';
 }
+
+export interface Vote {
+  question: string;
+  a: string;
+  b: string;
+}
+
+/** What the voice says for a vote. */
+export const voteSay = (v: Vote) => `${v.question} ${v.a}면 1, ${v.b}면 2. 댓글로 남겨 주세요!`;
 
 const FORMATS: readonly Format[] = ['card', 'story', 'top3'];
 /** Korean neural voices read about 7 syllables a second at a natural pace. */
@@ -40,6 +53,8 @@ export const LIMITS = {
   title: 40,
   reaction: 40,
   pic: 40,
+  voteQuestion: 20,
+  choice: 12,
   minSeconds: 15,
   maxSeconds: 50,
 } as const;
@@ -49,6 +64,7 @@ const spoken = (s: Script) => [
   ...s.lines.map((l) => l.say),
   ...(s.reactions ?? []).map((r) => r.text),
   ...(s.items ?? []).map((i) => `${i.title} ${i.note}`),
+  ...(s.vote ? [voteSay(s.vote)] : []),
   s.outro.say,
 ];
 
@@ -84,6 +100,11 @@ export function checkScript(x: unknown): string[] {
       if (!isObj(l) || !isStr(l.say)) errors.push(`${i + 1}번째 줄에 말할 내용이 없어요`);
       else if (isStr(l.show) && l.show.length > LIMITS.show)
         errors.push(`${i + 1}번째 줄 화면 글자는 ${LIMITS.show}자 이하`);
+      else if (
+        l.mark !== undefined &&
+        (!isStr(l.mark) || !String(l.show ?? l.say).includes(l.mark))
+      )
+        errors.push(`${i + 1}번째 줄 강조할 말은 그 줄 화면 글자 안에 있어야 해요`);
     }
   if (!isObj(x.outro) || !isStr(x.outro.say) || !isStr(x.outro.show))
     errors.push('마무리가 없어요');
@@ -95,6 +116,22 @@ export function checkScript(x: unknown): string[] {
   ].filter((p) => p !== undefined);
   if (pics.some((p) => !isStr(p) || p.length > LIMITS.pic || !/^[ -~]+$/.test(p)))
     errors.push(`사진 검색어는 영어로 ${LIMITS.pic}자 이하`);
+  if (x.vote !== undefined) {
+    const v = x.vote;
+    const ok =
+      isObj(v) &&
+      isStr(v.question) &&
+      isStr(v.a) &&
+      isStr(v.b) &&
+      v.question.length <= LIMITS.voteQuestion &&
+      v.a.length <= LIMITS.choice &&
+      v.b.length <= LIMITS.choice &&
+      v.a !== v.b;
+    if (!ok)
+      errors.push(
+        `투표는 질문 ${LIMITS.voteQuestion}자, 선택지 ${LIMITS.choice}자 이하로 서로 다르게`,
+      );
+  }
   if (x.mood !== 'calm' && x.mood !== 'fun') errors.push('말투는 calm·fun 중 하나예요');
 
   if (x.format === 'card') {
@@ -128,20 +165,27 @@ export const SAMPLES: Record<Format, Script> = {
       {
         say: '요즘 출근길마다 백팩 때문에 싸움 난대요.',
         show: '출근길마다 백팩 때문에 싸움',
+        mark: '싸움',
       },
       {
         say: '붐비는 지하철에서 백팩 뒤로 메면 뒷사람 얼굴을 친다는 거죠.',
         show: '뒤로 메면 뒷사람 얼굴 퍽',
+        mark: '얼굴 퍽',
         pic: 'crowded subway train',
       },
-      { say: '근데 댓글 반응은 완전 반반이에요.', show: '근데 반응은 완전 반반' },
+      {
+        say: '근데 댓글 반응은 완전 반반이에요.',
+        show: '근데 반응은 완전 반반',
+        mark: '완전 반반',
+      },
     ],
     reactions: [
       { text: '앞으로 메면 앞사람 등 찌르는 건 똑같지 않음?' },
       { text: '그냥 손에 들면 다 해결됨ㅋㅋ' },
       { text: '출근길 2호선 타보면 이 말 나옴' },
     ],
-    outro: { say: '여러분은 어떻게 메세요? 댓글로 알려 주세요.', show: '여러분은 어느 쪽?' },
+    vote: { question: '여러분은 어떻게 메요?', a: '앞으로 메기', b: '손에 들기' },
+    outro: { say: '다른 생각 있으면 댓글로 싸워 주세요.', show: '다른 의견은 댓글로' },
     sources: ['루리웹', '클리앙', '보배드림'],
     mood: 'calm',
   },
@@ -169,7 +213,8 @@ export const SAMPLES: Record<Format, Script> = {
         pic: 'delivery boxes',
       },
     ],
-    outro: { say: '여러분은 줄 서서라도 드실 거예요?', show: '줄 서서 먹는다 vs 안 먹는다' },
+    vote: { question: '여러분이라면?', a: '줄 서서 먹는다', b: '안 먹는다' },
+    outro: { say: '먹어 본 사람 후기 댓글로 부탁해요.', show: '먹어 본 사람 후기 좀' },
     sources: ['루리웹', '구글 트렌드'],
     mood: 'fun',
   },

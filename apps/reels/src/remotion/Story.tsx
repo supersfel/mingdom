@@ -4,16 +4,18 @@ import { SAFE } from '../video.ts';
 import { captions } from '../voice.ts';
 import type { ReelProps } from './Card.tsx';
 import {
-  BODY_FONT,
+  FONT,
   CommentPill,
-  HOOK_FONT,
+  HOOK,
   INK,
   PhotoView,
+  STROKE,
   useBeat,
   usePhoto,
   usePop,
   useSeconds,
   Voice,
+  VoteScene,
 } from './common.tsx';
 
 /** B. Story: a full-screen photo per beat and one-or-two-word captions in time with the voice. */
@@ -21,10 +23,17 @@ export function Story({ script, track, photos }: ReelProps) {
   const { key, clip } = useBeat(script, track);
   const { photo, at } = usePhoto(script, track, photos);
   const outro = clipOf(track, 'outro')!;
+  const line = key.startsWith('line') ? script.lines[Number(key.slice(4))] : undefined;
+  const mark = key === 'hook' ? script.hook.highlight : (line?.mark ?? '');
 
   return (
-    <AbsoluteFill style={{ fontFamily: BODY_FONT, color: INK.white, background: '#000' }}>
-      <PhotoView photo={photo} at={at} style={{ inset: 0 }} dim={key === 'outro' ? 0.5 : 0.1} />
+    <AbsoluteFill style={{ fontFamily: FONT, color: INK.white, background: '#000' }}>
+      <PhotoView
+        photo={photo}
+        at={at}
+        style={{ inset: 0 }}
+        dim={key === 'outro' || key === 'vote' ? 0.55 : 0.1}
+      />
       {/* Dark bottom so captions always sit on dark, whatever the photo */}
       <AbsoluteFill
         style={{
@@ -33,18 +42,19 @@ export function Story({ script, track, photos }: ReelProps) {
       />
       {key === 'outro' ? (
         <Question text={script.outro.show} at={outro.start} />
+      ) : key === 'vote' && script.vote ? (
+        <VoteScene
+          {...script.vote}
+          at={clip.start}
+          style={{ top: SAFE.top + 100, bottom: SAFE.bottom, left: SAFE.left, right: SAFE.right }}
+        />
       ) : (
-        <Caption beat={clip} mark={key === 'hook' ? script.hook.highlight : ''} />
+        <Caption beat={clip} mark={mark} />
       )}
       <Voice track={track} />
     </AbsoluteFill>
   );
 }
-
-const STROKE = {
-  WebkitTextStroke: '14px #000',
-  paintOrder: 'stroke fill',
-} as const;
 
 /** The caption being said right now: one or two words, big, popping in on every change. */
 function Caption({ beat, mark }: { beat: Track['clips'][number]; mark: string }) {
@@ -63,7 +73,7 @@ function Caption({ beat, mark }: { beat: Track['clips'][number]; mark: string })
         right: SAFE.right - 100,
         top: 1150,
         textAlign: 'center',
-        fontFamily: HOOK_FONT,
+        ...HOOK,
         fontSize: 132,
         lineHeight: 1.1,
         wordBreak: 'keep-all',
@@ -93,7 +103,7 @@ function Question({ text, at }: { text: string; at: number }) {
     >
       <div
         style={{
-          fontFamily: HOOK_FONT,
+          ...HOOK,
           fontSize: 104,
           lineHeight: 1.15,
           wordBreak: 'keep-all',

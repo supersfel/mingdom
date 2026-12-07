@@ -61,8 +61,15 @@ describe('what gets read out', () => {
       'reaction0',
       'reaction1',
       'reaction2',
+      'vote',
       'outro',
     ]);
+  });
+  it('reads the vote with the two choices as 1 and 2', () => {
+    const vote = segmentsOf(SAMPLES.card).find((x) => x.key === 'vote');
+    expect(vote?.text).toContain('1');
+    expect(vote?.text).toContain(SAMPLES.card.vote!.a);
+    expect(vote?.text).toContain('2');
   });
   it('reads TOP3 items from first to third', () => {
     const keys = segmentsOf(SAMPLES.top3).map((x) => x.key);
