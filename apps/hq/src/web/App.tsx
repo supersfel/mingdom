@@ -4,9 +4,9 @@ import { TABS } from './tabs.tsx';
 import { ErrorState, LoginState, Skeleton, ease, spring } from './ui.tsx';
 import { useOverview } from './useOverview.ts';
 
-/** The tab named in the address (#tasks), so a refresh opens the same tab. */
+/** The tab named in the address (#tasks, or #projects/reels from a notification). */
 function tabFromAddress(): string {
-  const id = window.location.hash.slice(1);
+  const id = window.location.hash.slice(1).split('/')[0] ?? '';
   return TABS.some((t) => t.id === id) ? id : (TABS[0]?.id ?? 'home');
 }
 

@@ -16,6 +16,7 @@ import {
 import type { Overview } from '../shared/types.ts';
 import { GitHubAuthError, type RepoSnapshot } from './github.ts';
 import { createTripRoutes, type D1Like } from './trip-data.ts';
+import { createPushRoutes } from './push.ts';
 
 export interface AppOptions {
   repo: string;
@@ -42,6 +43,8 @@ export interface AppOptions {
   onTokenRejected?: (c: Context) => void;
   /** Cloudflare D1 for trip notes, links and the chosen course. Missing = the API answers 503. */
   db?: D1Like;
+  /** Encrypts the signed-in token for the push cron (worker: sealSession). Missing = not stored. */
+  seal?: (token: string) => Promise<string>;
 }
 
 /** Where GitHub release downloads are served from (download link → redirect). */
@@ -63,6 +66,7 @@ export function createApp({
   logError = (error) => console.error('[hq] failed to load GitHub data:', error),
   onTokenRejected = () => {},
   db,
+  seal = async () => '',
 }: AppOptions) {
   // Only finished results are shared between requests. Never share a pending promise: on Workers a
   // promise started by one request can never settle in another once the first one ends (client
@@ -208,6 +212,8 @@ export function createApp({
   });
 
   app.route('/api/trips', createTripRoutes({ db, getToken, now }));
+  // Phone notifications need D1 (keys and subscriptions); the local server has none.
+  if (db) app.route('/api/push', createPushRoutes({ db, getToken, seal, now }));
 
   // Must stay last among API routes: stops unknown /api paths from reaching the SPA fallback.
   app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404));

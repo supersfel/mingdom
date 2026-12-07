@@ -209,8 +209,17 @@ describe('App', () => {
     await user.click(within(nav).getByRole('tab', { name: '프로젝트' }));
     await user.click(await screen.findByRole('button', { name: '릴스 열기' }));
     expect(await screen.findByRole('heading', { name: '릴스' })).toBeInTheDocument();
+    expect(window.location.hash).toBe('#projects/reels');
     await user.click(screen.getByRole('button', { name: '프로젝트로 돌아가기' }));
     expect(await screen.findByRole('button', { name: '릴스 열기' })).toBeInTheDocument();
+    expect(window.location.hash).toBe('#projects');
+  });
+
+  it('opens 릴스 straight from a notification link (#projects/reels)', async () => {
+    window.history.replaceState(null, '', '/#projects/reels');
+    render(<App />);
+    expect(await screen.findByRole('heading', { name: '릴스' })).toBeInTheDocument();
+    window.history.replaceState(null, '', '/');
   });
 
   it('shows what is being worked on, with descriptions and categories', async () => {

@@ -2,7 +2,14 @@
 // protected by GitHub login. Local development keeps using node.ts.
 import type { Hono } from 'hono';
 import { createApp } from './app.ts';
-import { clearSession, createAuthRoutes, sessionFromCookieHeader } from './auth.ts';
+import {
+  clearSession,
+  createAuthRoutes,
+  sealSession,
+  sessionFromCookieHeader,
+  unsealSession,
+} from './auth.ts';
+import { runNotify } from './push.ts';
 import { createIssue, fetchReelRequests, fetchReleases, fetchRepoSnapshot } from './github.ts';
 import type { D1Like } from './trip-data.ts';
 
@@ -18,6 +25,7 @@ export interface Env {
 }
 
 const MIN_SECRET_LENGTH = 32;
+const PUSH_TOKEN_MS = 30 * 86_400_000;
 
 export function createWorkerApp(env: Env, fetchImpl: typeof fetch = fetch): Hono {
   if (!env.SESSION_SECRET || env.SESSION_SECRET.length < MIN_SECRET_LENGTH) {
@@ -34,6 +42,13 @@ export function createWorkerApp(env: Env, fetchImpl: typeof fetch = fetch): Hono
     createIssue: (token, issue) => createIssue({ token, repo: env.HQ_REPO, fetchImpl }, issue),
     onTokenRejected: clearSession,
     ...(env.DB ? { db: env.DB } : {}),
+    // Kept for the push cron; same encryption as the session cookie, 30 days, renewed when the app
+    // re-subscribes on open.
+    seal: (token) =>
+      sealSession(
+        { token, login: env.ALLOWED_LOGIN, exp: Date.now() + PUSH_TOKEN_MS },
+        env.SESSION_SECRET,
+      ),
   });
 
   app.route(
@@ -59,9 +74,23 @@ export function createWorkerApp(env: Env, fetchImpl: typeof fetch = fetch): Hono
 
 let app: Hono | null = null;
 
+/** Cron (wrangler.jsonc triggers): news since the last tick → phone notifications. */
+export async function scheduled(env: Env, fetchImpl: typeof fetch = fetch) {
+  if (!env.DB) return;
+  await runNotify({
+    db: env.DB,
+    repo: env.HQ_REPO,
+    unseal: async (s) => (await unsealSession(s, env.SESSION_SECRET))?.token ?? null,
+    fetchImpl,
+  });
+}
+
 export default {
   fetch(request: Request, env: Env): Response | Promise<Response> {
     app ??= createWorkerApp(env);
     return app.fetch(request, env);
+  },
+  scheduled(_event: unknown, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) {
+    ctx.waitUntil(scheduled(env));
   },
 };

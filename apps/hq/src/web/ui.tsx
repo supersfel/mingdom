@@ -8,6 +8,7 @@ import {
 } from 'motion/react';
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useTheme, type ThemeChoice } from './theme.ts';
+import { NotifyButton } from './notify.tsx';
 import { relativeTimeKo } from '../shared/time.ts';
 
 export const spring = { type: 'spring', stiffness: 420, damping: 34, mass: 0.8 } as const;
@@ -60,6 +61,7 @@ export function ScreenHeader({
         <h1>{title}</h1>
       </div>
       <div className="screen-header__actions">
+        <NotifyButton />
         <ThemeButton />
         <m.button
           type="button"
