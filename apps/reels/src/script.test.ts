@@ -105,3 +105,23 @@ describe('no stale topics in a script (#301)', () => {
     expect(checkScript(s).join()).toMatch(/올드/);
   });
 });
+
+describe('post capture (#303)', () => {
+  const post = {
+    site: '82쿡',
+    title: '시댁 김장 안 가면 이상한가요',
+    summary: '올해 처음 김장에 빠지겠다고 했더니 시댁 분위기가 싸해졌대요',
+    comments: 213,
+  };
+  it('accepts a post card with the site, its real title and our own summary', () => {
+    expect(checkScript({ ...SAMPLES.card, post })).toEqual([]);
+  });
+  it('keeps it short and from a site we read', () => {
+    expect(
+      checkScript({ ...SAMPLES.card, post: { ...post, summary: '가'.repeat(90) } }).join(),
+    ).toMatch(/본문 요약/);
+    expect(checkScript({ ...SAMPLES.card, post: { ...post, site: '아무데나' } }).join()).toMatch(
+      /출처/,
+    );
+  });
+});

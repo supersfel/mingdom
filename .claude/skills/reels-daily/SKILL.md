@@ -49,6 +49,8 @@ pnpm -s recent              # 최근 7일에 만든 릴스 제목 + 오늘 개�
 
 ## 3. 대본 (JSON)
 
+- 고른 글이 있으면 `post`를 넣는다 (#303): `site`는 수집 결과의 `source`, `title`은 목록 제목 그대로, `comments`는 목록에 보이던 숫자(없으면 빼기), `summary`는 제목만 보고 **우리 말로** 한 줄(70자 이하). 본문을 퍼 오지 않는다.
+
 - 형식: `src/script.ts`의 `Script`. 예시: `SAMPLES`, `out/jobs/*.json`.
 - 규칙 (`checkScript`가 검사):
   - 훅 26자, 화면 글자 24자, 사진 검색어는 영어로.
