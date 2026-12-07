@@ -138,6 +138,8 @@ export function createApp({
           'data:',
           'https://thumb.wikimedia.org',
           'https://upload.wikimedia.org',
+          // Trip map pins (#163): keyless OpenStreetMap tiles.
+          'https://tile.openstreetmap.org',
           ...GITHUB_ASSETS,
         ],
         // Reel videos: GitHub release downloads redirect to its asset hosts.
