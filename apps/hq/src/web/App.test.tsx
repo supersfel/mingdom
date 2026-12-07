@@ -215,6 +215,38 @@ describe('App', () => {
     expect(window.location.hash).toBe('#projects');
   });
 
+  it('puts every app at the top of 프로젝트, with what is happening now below (#280)', async () => {
+    const user = userEvent.setup();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        url === '/api/reels'
+          ? new Response(
+              JSON.stringify({
+                reels: [],
+                requests: [
+                  { number: 9, topic: '축의금', format: 'auto', createdAt: '', making: true },
+                ],
+              }),
+            )
+          : new Response(JSON.stringify(overview), { status: 200 }),
+      ),
+    );
+    render(<App />);
+    await screen.findByLabelText('진행 중 1개');
+    await user.click(
+      within(screen.getByRole('navigation', { name: '메인 탭' })).getByRole('tab', {
+        name: '프로젝트',
+      }),
+    );
+    const apps = await screen.findByRole('region', { name: '모든 앱' });
+    expect(within(apps).getByRole('button', { name: '릴스 열기' })).toBeInTheDocument();
+    expect(within(apps).getByRole('button', { name: '여행 열기' })).toBeInTheDocument();
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+    expect(headings[0]).toBe('모든 앱');
+    expect(await screen.findByText('요청 1개 만드는 중')).toBeInTheDocument();
+  });
+
   it('opens 릴스 straight from a notification link (#projects/reels)', async () => {
     window.history.replaceState(null, '', '/#projects/reels');
     render(<App />);

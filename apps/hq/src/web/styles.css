@@ -3017,3 +3017,117 @@ h2 {
 .status-control .segments {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+
+/* Projects tab home (#280): all apps on top, live cards, project rows */
+.apps-grid .launcher__app {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.apps-grid__icon {
+  position: relative;
+  /* The gradients are fixed colors in both themes, so the letter is fixed too (≥3:1 on every stop). */
+  color: #14161b;
+  font-size: 30px;
+}
+.apps-grid__badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 99px;
+  border: 2px solid var(--card);
+  background: var(--text);
+  color: var(--on-text);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 18px;
+}
+.live-cards {
+  display: grid;
+  gap: 12px;
+}
+@media (min-width: 600px) {
+  .live-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.live {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.live__kicker {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.live__big {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.live__small {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.live__line {
+  margin: 0;
+  font-size: 14px;
+  color: var(--sub);
+}
+.live__thumbs {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.live__thumbs img {
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--press);
+}
+.project-rows {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+}
+.project-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+}
+.project-row__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--press);
+  font-size: 18px;
+}
+.project-row__text {
+  flex: 1;
+  min-width: 0;
+}
+.project-row__name {
+  margin: 0;
+  font-weight: 700;
+}
+.project-row__summary {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

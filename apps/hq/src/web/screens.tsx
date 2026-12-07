@@ -3,6 +3,7 @@ import { Suspense, lazy, useCallback, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AppViewer, type ViewedApp } from './AppViewer.tsx';
 import { launcherApps } from '../shared/apps.ts';
+import { ProjectsHome } from './projects.tsx';
 import { displayLabels } from '../shared/labels.ts';
 import { doneRecently } from '../shared/ticket.ts';
 import { relativeTimeKo } from '../shared/time.ts';
@@ -588,57 +589,8 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
         loading={loading}
         onRefresh={refresh}
       />
-      <m.div className="stack stack--cards" variants={listVariants} initial="hidden" animate="show">
-        <Card className="project" label="여행 열기" onClick={() => open('travel')}>
-          <div className="project__head">
-            <span className="project__avatar" aria-hidden>
-              ✈️
-            </span>
-            <div>
-              <p className="project__name">여행</p>
-              <p className="project__slug">일정 · 후보 · 코스 · 메모</p>
-            </div>
-            <span className="chip">내 계획</span>
-          </div>
-          <p className="project__summary">
-            여행 계획을 한곳에서. 안에서 여행(나고야 등)을 골라 열어요.
-          </p>
-        </Card>
-        <Card className="project" label="릴스 열기" onClick={() => open('reels')}>
-          <div className="project__head">
-            <span className="project__avatar" aria-hidden>
-              🎬
-            </span>
-            <div>
-              <p className="project__name">릴스</p>
-              <p className="project__slug">오늘 · 보관함 · 저장</p>
-            </div>
-            <span className="chip">하루 3개</span>
-          </div>
-          <p className="project__summary">
-            커뮤니티 논쟁거리로 자동으로 만든 릴스. 재생하고 저장하고 캡션을 복사해요.
-          </p>
-        </Card>
-        {data.projects.map((p) => (
-          <Card key={p.slug} className="project">
-            <div className="project__head">
-              <span className="project__avatar" aria-hidden>
-                {p.name.slice(0, 1)}
-              </span>
-              <div>
-                <p className="project__name">{p.name}</p>
-                <p className="project__slug">apps/{p.slug}</p>
-              </div>
-              <span className="chip">{p.status}</span>
-            </div>
-            {p.summary && <p className="project__summary">{p.summary}</p>}
-            {p.url && (
-              <a className="project__link" href={p.url} target="_blank" rel="noopener noreferrer">
-                열어보기 →
-              </a>
-            )}
-          </Card>
-        ))}
+      <m.div className="stack" variants={listVariants} initial="hidden" animate="show">
+        <ProjectsHome projects={data.projects} onOpen={open} />
       </m.div>
     </>
   );

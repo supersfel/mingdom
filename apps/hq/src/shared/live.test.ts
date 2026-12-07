@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+import { reelsLive, tripLive } from './live.ts';
+
+const reel = (createdAt: string, thumb: string | null = 'https://x/t.jpg') => ({
+  tag: createdAt,
+  title: 't',
+  format: 'card',
+  seconds: 30,
+  caption: '',
+  credits: [],
+  createdAt,
+  video: 'v',
+  thumb,
+  page: 'p',
+  sizeMb: 1,
+});
+
+describe('reelsLive', () => {
+  it('counts today’s reels (Korean day) and requests, with up to 3 thumbnails', () => {
+    const now = new Date('2026-12-07T12:00:00Z');
+    const live = reelsLive(
+      {
+        reels: [
+          reel('2026-12-07T10:00:00Z'),
+          reel('2026-12-07T09:00:00Z', null),
+          reel('2026-12-07T08:00:00Z'),
+          reel('2026-12-07T07:00:00Z'),
+          reel('2026-12-05T07:00:00Z'),
+        ],
+        requests: [
+          { number: 1, topic: '', format: 'auto', createdAt: '', making: true },
+          { number: 2, topic: 'a', format: 'auto', createdAt: '', making: false },
+        ],
+      },
+      now,
+    );
+    expect(live).toEqual({
+      today: 4,
+      line: '요청 1개 만드는 중 · 1개 대기',
+      thumbs: ['https://x/t.jpg', 'https://x/t.jpg', 'https://x/t.jpg'],
+    });
+  });
+  it('says what is coming when nothing is going on', () => {
+    expect(reelsLive({ reels: [], requests: [] }, new Date()).line).toBe('하루 3번 새로 만들어요');
+  });
+});
+
+describe('tripLive', () => {
+  const trip = {
+    title: '나고야 여행',
+    subtitle: '나고야 · 게로 온천 4박 5일',
+    days: [{ date: '2027-01-12' }, { date: '2027-01-16' }],
+  };
+  it('counts down to the next trip', () => {
+    expect(tripLive(trip, '2026-12-07')).toEqual({
+      title: '나고야 여행',
+      line: '나고야 · 게로 온천 4박 5일',
+      big: 'D-36',
+      small: '출발까지',
+    });
+  });
+  it('shows the day number while travelling, and nothing after', () => {
+    expect(tripLive(trip, '2027-01-13')?.big).toBe('2일째');
+    expect(tripLive(trip, '2027-01-20')).toBeNull();
+  });
+});
