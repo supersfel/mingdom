@@ -35,6 +35,8 @@ describe('ReelsView', () => {
   it('shows today’s reels first with format and length', () => {
     show(
       <ReelsView
+        requests={[]}
+        onRequest={async () => {}}
         reels={[
           reel(),
           reel({ tag: 'reels/old', title: '지난 릴스', createdAt: '2026-12-01T00:00:00Z' }),
@@ -50,6 +52,8 @@ describe('ReelsView', () => {
   it('shows older reels in 보관함', async () => {
     show(
       <ReelsView
+        requests={[]}
+        onRequest={async () => {}}
         reels={[
           reel(),
           reel({ tag: 'reels/old', title: '지난 릴스', createdAt: '2026-12-01T00:00:00Z' }),
@@ -64,7 +68,7 @@ describe('ReelsView', () => {
   it('opens a reel with a player, a download link and caption copy', async () => {
     const writeText = vi.fn(async () => {});
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-    show(<ReelsView reels={[reel()]} now={now} />);
+    show(<ReelsView requests={[]} onRequest={async () => {}} reels={[reel()]} now={now} />);
     await userEvent.click(screen.getByRole('button', { name: /출근길 지하철 백팩/ }));
     const save = await screen.findByRole('link', { name: /저장/ });
     expect(save.getAttribute('href')).toBe(reel().video);
@@ -75,7 +79,57 @@ describe('ReelsView', () => {
   });
 
   it('says so when there is nothing yet', () => {
-    show(<ReelsView reels={[]} now={now} />);
+    show(<ReelsView requests={[]} onRequest={async () => {}} reels={[]} now={now} />);
     expect(screen.getByText(/아직 만든 릴스가 없어요/)).toBeTruthy();
+  });
+
+  it('asks for a new reel: topic optional, format "알아서" by default', async () => {
+    const onRequest = vi.fn(async () => {});
+    show(<ReelsView reels={[reel()]} requests={[]} onRequest={onRequest} now={now} />);
+    await userEvent.click(screen.getByRole('button', { name: /새로 만들어 줘/ }));
+    await userEvent.type(await screen.findByRole('textbox', { name: '주제' }), '탕수육 부먹 찍먹');
+    await userEvent.click(screen.getByRole('button', { name: '만들어 줘' }));
+    expect(onRequest).toHaveBeenCalledWith({ topic: '탕수육 부먹 찍먹', format: 'auto' });
+  });
+
+  it('keeps the sheet open and says so when sending fails', async () => {
+    const onRequest = vi.fn(async () => {
+      throw new Error('500');
+    });
+    show(<ReelsView reels={[]} requests={[]} onRequest={onRequest} now={now} />);
+    await userEvent.click(screen.getByRole('button', { name: /새로 만들어 줘/ }));
+    await userEvent.click(await screen.findByRole('button', { name: '만들어 줘' }));
+    expect((await screen.findByRole('alert')).textContent).toMatch(/못 보냈어요/);
+    expect(screen.getByRole('textbox', { name: '주제' })).toBeTruthy();
+  });
+
+  it('shows requests waiting or being made', () => {
+    show(
+      <ReelsView
+        reels={[]}
+        requests={[
+          {
+            number: 300,
+            topic: '탕수육 부먹 찍먹',
+            format: 'auto',
+            createdAt: '2026-12-07T04:00:00Z',
+            making: true,
+          },
+          {
+            number: 301,
+            topic: '',
+            format: 'top3',
+            createdAt: '2026-12-07T04:10:00Z',
+            making: false,
+          },
+        ]}
+        onRequest={async () => {}}
+        now={now}
+      />,
+    );
+    expect(screen.getByText('탕수육 부먹 찍먹')).toBeTruthy();
+    expect(screen.getByText('만드는 중')).toBeTruthy();
+    expect(screen.getByText('오늘 화제에서 골라요')).toBeTruthy();
+    expect(screen.getByText('대기 중')).toBeTruthy();
   });
 });

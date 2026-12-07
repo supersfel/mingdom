@@ -3,7 +3,16 @@ import { secureHeaders } from 'hono/secure-headers';
 import { summarize, toIssue, toPullRequest } from '../shared/issues.ts';
 import { groupCategories } from '../shared/work.ts';
 import { parseProjectCard } from '../shared/project-card.ts';
-import { toReel, type RawRelease, type Reel } from '../shared/reels.ts';
+import {
+  checkRequest,
+  requestIssue,
+  toReel,
+  toRequest,
+  type RawRelease,
+  type RawRequestIssue,
+  type Reel,
+  type ReelRequest,
+} from '../shared/reels.ts';
 import type { Overview } from '../shared/types.ts';
 import { GitHubAuthError, type RepoSnapshot } from './github.ts';
 import { createTripRoutes, type D1Like } from './trip-data.ts';
@@ -13,6 +22,13 @@ export interface AppOptions {
   loadSnapshot: (token: string) => Promise<RepoSnapshot>;
   /** GitHub releases, where apps/reels uploads finished reels. Missing = empty list. */
   loadReleases?: (token: string) => Promise<RawRelease[]>;
+  /** Open "릴스 요청" issues (label reels:request). Missing = none. */
+  loadRequests?: (token: string) => Promise<RawRequestIssue[]>;
+  /** Files an issue (a reel request from the app). Missing = the API answers 503. */
+  createIssue?: (
+    token: string,
+    issue: { title: string; body: string; labels: string[] },
+  ) => Promise<{ number: number }>;
   /**
    * Resolves the GitHub token for a request, or null when the visitor is not signed in.
    * Defaults to "no auth" (empty token) for tests and the local-only server, which supplies its own.
@@ -39,6 +55,8 @@ export function createApp({
   repo,
   loadSnapshot,
   loadReleases = async () => [],
+  loadRequests = async () => [],
+  createIssue,
   getToken = async () => '',
   now = () => new Date(),
   cacheMs = 10_000,
@@ -76,15 +94,25 @@ export function createApp({
   }
 
   // Reels change a few times a day; a longer reuse window is fine.
-  let reelsCache: { at: number; reels: Reel[] } | null = null;
-  async function getReels(token: string): Promise<Reel[]> {
-    if (reelsCache && now().getTime() - reelsCache.at < cacheMs * 3) return reelsCache.reels;
-    const reels = (await loadReleases(token))
-      .map(toReel)
-      .filter((r): r is Reel => r !== null)
-      .sort((x, y) => y.createdAt.localeCompare(x.createdAt));
-    reelsCache = { at: now().getTime(), reels };
-    return reels;
+  type ReelsPayload = { reels: Reel[]; requests: ReelRequest[] };
+  let reelsCache: { at: number; payload: ReelsPayload } | null = null;
+  async function getReels(token: string): Promise<ReelsPayload> {
+    if (reelsCache && now().getTime() - reelsCache.at < cacheMs * 3) return reelsCache.payload;
+    const [releases, issues] = await Promise.all([loadReleases(token), loadRequests(token)]);
+    const newest = <T extends { createdAt: string }>(x: T, y: T) =>
+      y.createdAt.localeCompare(x.createdAt) || 0;
+    const payload: ReelsPayload = {
+      reels: releases
+        .map(toReel)
+        .filter((r): r is Reel => r !== null)
+        .sort(newest),
+      requests: issues
+        .map(toRequest)
+        .filter((r): r is ReelRequest => r !== null)
+        .sort((x, y) => newest(x, y) || y.number - x.number),
+    };
+    reelsCache = { at: now().getTime(), payload };
+    return payload;
   }
 
   const app = new Hono();
@@ -145,7 +173,7 @@ export function createApp({
     const token = await getToken(c);
     if (token === null) return c.json({ error: '로그인이 필요해요.' }, 401);
     try {
-      return c.json({ reels: await getReels(token) });
+      return c.json(await getReels(token));
     } catch (error) {
       if (error instanceof GitHubAuthError) {
         onTokenRejected(c);
@@ -153,6 +181,29 @@ export function createApp({
       }
       logError(error);
       return c.json({ error: '릴스를 불러오지 못했어요.' }, 502);
+    }
+  });
+
+  app.post('/api/reels/requests', async (c) => {
+    const token = await getToken(c);
+    if (token === null) return c.json({ error: '로그인이 필요해요.' }, 401);
+    // JSON only: a plain cross-site form can't send it, on top of the SameSite session cookie.
+    if (!(c.req.header('content-type') ?? '').startsWith('application/json'))
+      return c.json({ error: 'JSON으로 보내 주세요.' }, 415);
+    const input = checkRequest(await c.req.json().catch(() => null));
+    if (!input) return c.json({ error: '주제는 60자 이하, 형식은 정해진 것 중 하나예요.' }, 400);
+    if (!createIssue) return c.json({ error: '지금은 요청을 받을 수 없어요.' }, 503);
+    try {
+      const created = await createIssue(token, requestIssue(input));
+      reelsCache = null; // show the new request right away
+      return c.json({ number: created.number }, 201);
+    } catch (error) {
+      if (error instanceof GitHubAuthError) {
+        onTokenRejected(c);
+        return c.json({ error: '다시 로그인해 주세요.' }, 401);
+      }
+      logError(error);
+      return c.json({ error: '요청을 보내지 못했어요.' }, 502);
     }
   });
 

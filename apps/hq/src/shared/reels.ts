@@ -83,3 +83,91 @@ const kstDay = (d: Date) => new Date(d.getTime() + 9 * 3600_000).toISOString().s
 export function isToday(iso: string, now: Date): boolean {
   return kstDay(new Date(iso)) === kstDay(now);
 }
+
+/* ───────────── Requests from the app ("새로 만들어 줘") ───────────── */
+
+export const REQUEST_FORMATS = ['auto', 'card', 'story', 'top3'] as const;
+export type RequestFormat = (typeof REQUEST_FORMATS)[number];
+export interface ReelRequestInput {
+  /** Empty = pick from today's hot topics. */
+  topic: string;
+  format: RequestFormat;
+}
+export interface ReelRequest extends ReelRequestInput {
+  number: number;
+  createdAt: string;
+  /** The PC has picked it up. */
+  making: boolean;
+}
+
+export const REQUEST_LABEL = 'reels:request';
+export const MAKING_LABEL = 'reels:making';
+export const TOPIC_MAX = 60;
+const REQUEST_META = /<!-- reel-request (\{.*?\}) -->/;
+
+export function checkRequest(x: unknown): ReelRequestInput | null {
+  if (typeof x !== 'object' || x === null) return null;
+  const { topic, format } = x as Record<string, unknown>;
+  if (typeof topic !== 'string' || typeof format !== 'string') return null;
+  const t = topic.replace(/\s+/g, ' ').trim();
+  if (t.length > TOPIC_MAX || !(REQUEST_FORMATS as readonly string[]).includes(format)) return null;
+  return { topic: t, format: format as RequestFormat };
+}
+
+/** JSON that can sit inside an HTML comment: `<` `>` become \u escapes, which JSON.parse reads back. */
+const safeJson = (x: unknown) =>
+  JSON.stringify(x).replace(/</g, '\\u003c').replace(/>/g, '\\u003e');
+
+export function requestIssue(r: ReelRequestInput): {
+  title: string;
+  body: string;
+  labels: string[];
+} {
+  const what =
+    r.topic || `오늘 화제에서${r.format === 'auto' ? '' : ` (${formatLabel(r.format)})`}`;
+  return {
+    title: `릴스 요청: ${what}`,
+    body: `앱에서 보낸 릴스 요청이에요. 이 PC의 예약 작업이 만들어서 결과 링크를 달고 닫아요.\n\n<!-- reel-request ${safeJson(r)} -->\n`,
+    labels: [REQUEST_LABEL],
+  };
+}
+
+export interface RawRequestIssue {
+  number: number;
+  title: string;
+  body: string | null;
+  created_at: string;
+  labels: { name: string }[];
+}
+
+export function toRequest(i: RawRequestIssue): ReelRequest | null {
+  const m = REQUEST_META.exec(i.body ?? '');
+  let input: ReelRequestInput | null = null;
+  try {
+    input = m ? checkRequest(JSON.parse(m[1]!)) : null;
+  } catch {
+    input = null;
+  }
+  if (!input) return null;
+  return {
+    number: i.number,
+    ...input,
+    createdAt: i.created_at,
+    making: i.labels.some((l) => l.name === MAKING_LABEL),
+  };
+}
+
+/** How long a just-sent request shows on its own while GitHub's label list catches up. */
+const SENT_GRACE_MS = 5 * 60_000;
+
+/**
+ * GitHub's issue list by label lags a few seconds behind a new issue, so the screen keeps what this
+ * phone just sent until the list has it (then the listed one wins, e.g. once it is "만드는 중").
+ */
+export function withSent(listed: ReelRequest[], sent: ReelRequest[], now: Date): ReelRequest[] {
+  const known = new Set(listed.map((r) => r.number));
+  const fresh = sent.filter(
+    (r) => !known.has(r.number) && now.getTime() - Date.parse(r.createdAt) < SENT_GRACE_MS,
+  );
+  return [...listed, ...fresh];
+}

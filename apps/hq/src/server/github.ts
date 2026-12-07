@@ -1,4 +1,4 @@
-import type { RawRelease } from '../shared/reels.ts';
+import type { RawRelease, RawRequestIssue } from '../shared/reels.ts';
 import type { RawIssue, RawPullRequest } from '../shared/types.ts';
 
 export interface RepoSnapshot {
@@ -175,4 +175,45 @@ export async function fetchReleases({
   if (res.status === 401) throw new GitHubAuthError();
   if (!res.ok) throw new Error(`GitHub API ${res.status}`);
   return (await res.json()) as RawRelease[];
+}
+
+const restHeaders = (token: string) => ({
+  authorization: `Bearer ${token}`,
+  accept: 'application/vnd.github+json',
+  'user-agent': 'mingdom-hq',
+});
+
+/** Open "릴스 요청" issues (the REST issues list also returns PRs; those are dropped). */
+export async function fetchReelRequests({
+  token,
+  repo,
+  fetchImpl = fetch,
+}: FetchSnapshotOptions): Promise<RawRequestIssue[]> {
+  if (!REPO_PATTERN.test(repo)) throw new Error(`Invalid repo "${repo}", expected owner/name`);
+  const url = `https://api.github.com/repos/${repo}/issues?labels=${encodeURIComponent('reels:request')}&state=open&per_page=30`;
+  const res = await fetchImpl(url, {
+    headers: restHeaders(token),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (res.status === 401) throw new GitHubAuthError();
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  const list = (await res.json()) as (RawRequestIssue & { pull_request?: unknown })[];
+  return list.filter((i) => !i.pull_request);
+}
+
+export async function createIssue(
+  { token, repo, fetchImpl = fetch }: FetchSnapshotOptions,
+  issue: { title: string; body: string; labels: string[] },
+): Promise<{ number: number }> {
+  if (!REPO_PATTERN.test(repo)) throw new Error(`Invalid repo "${repo}", expected owner/name`);
+  const res = await fetchImpl(`https://api.github.com/repos/${repo}/issues`, {
+    method: 'POST',
+    headers: { ...restHeaders(token), 'content-type': 'application/json' },
+    body: JSON.stringify(issue),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (res.status === 401) throw new GitHubAuthError();
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  const { number } = (await res.json()) as { number: number };
+  return { number };
 }

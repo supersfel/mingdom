@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { formatLabel, isToday, toReel, type RawRelease } from './reels.ts';
+import {
+  checkRequest,
+  formatLabel,
+  isToday,
+  requestIssue,
+  toReel,
+  toRequest,
+  withSent,
+  type RawRelease,
+} from './reels.ts';
 
 const body = `출근길 지하철 백팩, 앞으로 메야 할까
 
@@ -72,5 +81,91 @@ describe('isToday', () => {
     const now = new Date('2026-12-07T14:00:00Z'); // 23:00 KST
     expect(isToday('2026-12-06T15:30:00Z', now)).toBe(true); // 00:30 KST same day
     expect(isToday('2026-12-06T14:30:00Z', now)).toBe(false); // 23:30 KST day before
+  });
+});
+
+describe('reel requests', () => {
+  it('accepts an empty topic (= pick from today) and a known format', () => {
+    expect(checkRequest({ topic: '  ', format: 'auto' })).toEqual({ topic: '', format: 'auto' });
+    expect(checkRequest({ topic: '탕수육 부먹 찍먹', format: 'card' })).toEqual({
+      topic: '탕수육 부먹 찍먹',
+      format: 'card',
+    });
+  });
+
+  it('rejects odd input', () => {
+    expect(checkRequest({ topic: 'x'.repeat(61), format: 'auto' })).toBeNull();
+    expect(checkRequest({ topic: 'a', format: 'movie' })).toBeNull();
+    expect(checkRequest('nope')).toBeNull();
+  });
+
+  it('becomes a labelled issue the PC picks up, and reads back', () => {
+    const issue = requestIssue({ topic: '탕수육 부먹 찍먹', format: 'auto' });
+    expect(issue.title).toBe('릴스 요청: 탕수육 부먹 찍먹');
+    expect(issue.labels).toEqual(['reels:request']);
+    const back = toRequest({
+      number: 300,
+      title: issue.title,
+      body: issue.body,
+      created_at: '2026-12-07T01:00:00Z',
+      labels: [{ name: 'reels:request' }, { name: 'reels:making' }],
+    });
+    expect(back).toEqual({
+      number: 300,
+      topic: '탕수육 부먹 찍먹',
+      format: 'auto',
+      createdAt: '2026-12-07T01:00:00Z',
+      making: true,
+    });
+  });
+
+  it('shows a just-sent request right away, until GitHub lists it (or a few minutes pass)', () => {
+    const now = new Date('2026-12-07T01:05:00Z');
+    const listed = {
+      number: 300,
+      topic: 'a',
+      format: 'auto' as const,
+      createdAt: '2026-12-07T01:00:00Z',
+      making: true,
+    };
+    const sent = (number: number, createdAt: string) => ({
+      number,
+      topic: 'b',
+      format: 'card' as const,
+      createdAt,
+      making: false,
+    });
+    expect(
+      withSent(
+        [listed],
+        [
+          sent(300, '2026-12-07T01:00:00Z'),
+          sent(301, '2026-12-07T01:04:00Z'),
+          sent(302, '2026-12-07T00:50:00Z'),
+        ],
+        now,
+      ).map((r) => [r.number, r.making]),
+    ).toEqual([
+      [300, true],
+      [301, false],
+    ]);
+  });
+
+  it('survives a topic that looks like the end of the hidden comment', () => {
+    const issue = requestIssue({ topic: '괄호} --> 이상한 주제', format: 'auto' });
+    const back = toRequest({
+      number: 1,
+      title: issue.title,
+      body: issue.body,
+      created_at: '2026-12-07T01:00:00Z',
+      labels: [],
+    });
+    expect(back?.topic).toBe('괄호} --> 이상한 주제');
+  });
+
+  it('names an empty topic as today’s pick', () => {
+    expect(requestIssue({ topic: '', format: 'top3' }).title).toBe(
+      '릴스 요청: 오늘 화제에서 (TOP3)',
+    );
   });
 });

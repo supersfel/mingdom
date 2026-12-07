@@ -1,6 +1,16 @@
 import { AnimatePresence, LayoutGroup, m } from 'motion/react';
-import { useCallback, useEffect, useState } from 'react';
-import { formatLabel, isToday, type Reel } from '../shared/reels.ts';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import {
+  formatLabel,
+  isToday,
+  REQUEST_FORMATS,
+  TOPIC_MAX,
+  type Reel,
+  type ReelRequest,
+  type ReelRequestInput,
+  type RequestFormat,
+  withSent,
+} from '../shared/reels.ts';
 import { relativeTimeKo } from '../shared/time.ts';
 import { BottomSheet, useWide } from './tickets.tsx';
 import { ErrorState, ScreenHeader, Skeleton, listVariants, itemVariants, spring } from './ui.tsx';
@@ -9,6 +19,7 @@ import { ErrorState, ScreenHeader, Skeleton, listVariants, itemVariants, spring 
 
 function useReels() {
   const [reels, setReels] = useState<Reel[] | null>(null);
+  const [requests, setRequests] = useState<ReelRequest[]>([]);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -18,8 +29,9 @@ function useReels() {
     fetch('/api/reels', { signal: ctrl.signal })
       .then(async (res) => {
         if (!res.ok) throw new Error(String(res.status));
-        const body = (await res.json()) as { reels: Reel[] };
+        const body = (await res.json()) as { reels: Reel[]; requests?: ReelRequest[] };
         setReels(Array.isArray(body.reels) ? body.reels : []);
+        setRequests(Array.isArray(body.requests) ? body.requests : []);
         setFailed(false);
       })
       .catch((e: unknown) => {
@@ -30,14 +42,37 @@ function useReels() {
   }, []);
 
   useEffect(() => load(), [load]);
-  return { reels, failed, loading, reload: load };
+  return { reels, requests, failed, loading, reload: load };
+}
+
+/** Files a request (an issue the PC picks up). Throws so the sheet can say it failed. */
+async function sendRequest(input: ReelRequestInput): Promise<number> {
+  const res = await fetch('/api/reels/requests', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) throw new Error(String(res.status));
+  const { number } = (await res.json()) as { number: number };
+  return number;
 }
 
 /* ───────────── Screen ───────────── */
 
 /** Opened from the projects tab (like 여행), not a bottom tab of its own. */
 export function ReelsScreen({ onExit }: { onExit: () => void }) {
-  const { reels, failed, loading, reload } = useReels();
+  const { reels, requests, failed, loading, reload } = useReels();
+  const [sent, setSent] = useState<ReelRequest[]>([]);
+  const onRequest = useCallback(
+    async (input: ReelRequestInput) => {
+      const number = await sendRequest(input);
+      const at = new Date().toISOString();
+      setSent((s) => [...s, { number, ...input, createdAt: at, making: false }]);
+      reload();
+    },
+    [reload],
+  );
+  const shownRequests = withSent(requests, sent, new Date());
   return (
     <div className="reels-screen">
       <m.button
@@ -51,7 +86,7 @@ export function ReelsScreen({ onExit }: { onExit: () => void }) {
       </m.button>
       <ScreenHeader eyebrow="오늘의 릴스" title="릴스" loading={loading} onRefresh={reload} />
       {reels ? (
-        <ReelsView reels={reels} now={new Date()} />
+        <ReelsView reels={reels} requests={shownRequests} onRequest={onRequest} now={new Date()} />
       ) : failed ? (
         <ErrorState onRetry={reload} reason="릴스를 불러오지 못했어요" />
       ) : (
@@ -67,8 +102,50 @@ const length = (r: Reel) =>
 type View = 'today' | 'all';
 
 /** List + player. Unfolded: list left of the fold, player right. Cover: tap opens a sheet. */
-export function ReelsView({ reels, now }: { reels: Reel[]; now: Date }) {
+export function ReelsView({
+  reels,
+  requests,
+  onRequest,
+  now,
+}: {
+  reels: Reel[];
+  requests: ReelRequest[];
+  onRequest: (input: ReelRequestInput) => Promise<void>;
+  now: Date;
+}) {
   const wide = useWide();
+  const [asking, setAsking] = useState(false);
+  const stopAsking = useCallback(() => setAsking(false), []);
+  const ask = (
+    <>
+      <m.button
+        type="button"
+        className="reel-ask"
+        whileTap={{ scale: 0.97 }}
+        onClick={() => setAsking(true)}
+      >
+        <span aria-hidden>✨</span> 새로 만들어 줘
+      </m.button>
+      {requests.length > 0 && (
+        <ul className="reel-requests" aria-label="요청한 릴스">
+          {requests.map((q) => (
+            <li key={q.number} className="reel-request">
+              <span className="reel-request__topic">{q.topic || '오늘 화제에서 골라요'}</span>
+              <span className="reel-request__meta">
+                {q.format !== 'auto' && <span className="reel-chip">{formatLabel(q.format)}</span>}
+                <span className={`reel-chip ${q.making ? 'is-new' : ''}`}>
+                  {q.making ? '만드는 중' : '대기 중'}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <BottomSheet open={asking} onClose={stopAsking}>
+        {(titleId) => <RequestForm titleId={titleId} onRequest={onRequest} onDone={stopAsking} />}
+      </BottomSheet>
+    </>
+  );
   const today = reels.filter((r) => isToday(r.createdAt, now));
   const [picked, setPicked] = useState<View | null>(null);
   // Starts on today, or on everything when nothing was made today.
@@ -81,17 +158,23 @@ export function ReelsView({ reels, now }: { reels: Reel[]; now: Date }) {
 
   if (reels.length === 0)
     return (
-      <p className="reels__none">
-        <span aria-hidden>🎬</span>
-        아직 만든 릴스가 없어요.
-        <br />
-        하루 3개씩 자동으로 만들어서 여기에 올려 드려요.
-      </p>
+      <div className="reels">
+        <div className="reels__main">
+          {ask}
+          <p className="reels__none">
+            <span aria-hidden>🎬</span>
+            아직 만든 릴스가 없어요.
+            <br />
+            하루 3개씩 자동으로 만들어서 여기에 올려 드려요.
+          </p>
+        </div>
+      </div>
     );
 
   return (
     <div className="reels">
       <div className="reels__main">
+        {ask}
         <LayoutGroup id="reels-view">
           <div className="segments" role="radiogroup" aria-label="보기">
             {(
@@ -183,6 +266,91 @@ export function ReelsView({ reels, now }: { reels: Reel[]; now: Date }) {
         </BottomSheet>
       )}
     </div>
+  );
+}
+
+const FORMAT_NAMES: Record<RequestFormat, string> = {
+  auto: '알아서',
+  card: formatLabel('card'),
+  story: formatLabel('story'),
+  top3: formatLabel('top3'),
+};
+
+function RequestForm({
+  titleId,
+  onRequest,
+  onDone,
+}: {
+  titleId: string;
+  onRequest: (input: ReelRequestInput) => Promise<void>;
+  onDone: () => void;
+}) {
+  const [topic, setTopic] = useState('');
+  const [format, setFormat] = useState<RequestFormat>('auto');
+  const [state, setState] = useState<'idle' | 'sending' | 'failed'>('idle');
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (state === 'sending') return;
+    setState('sending');
+    try {
+      await onRequest({ topic: topic.trim(), format });
+      navigator.vibrate?.(10);
+      onDone();
+    } catch {
+      setState('failed');
+    }
+  };
+
+  return (
+    <form className="reel-form" onSubmit={(e) => void submit(e)}>
+      <h2 id={titleId} className="reel-player__title">
+        어떤 릴스를 만들까요?
+      </h2>
+      <label className="reel-form__field">
+        <span className="reel-form__label">주제</span>
+        <input
+          aria-label="주제"
+          value={topic}
+          maxLength={TOPIC_MAX}
+          placeholder="비워 두면 오늘 화제에서 골라요"
+          onChange={(e) => setTopic(e.target.value)}
+        />
+      </label>
+      <div className="segments reel-form__formats" role="radiogroup" aria-label="형식">
+        {REQUEST_FORMATS.map((f) => (
+          <button
+            key={f}
+            type="button"
+            role="radio"
+            aria-checked={format === f}
+            className={`segments__item ${format === f ? 'is-active' : ''}`}
+            onClick={() => setFormat(f)}
+          >
+            {format === f && (
+              <m.span layoutId="reel-form-pill" className="segments__pill" transition={spring} />
+            )}
+            <span className="segments__text">{FORMAT_NAMES[f]}</span>
+          </button>
+        ))}
+      </div>
+      <p className="reel-form__hint">
+        PC가 차례대로 받아서 만들어요. 다 되면 오늘 목록에 올라와요.
+      </p>
+      {state === 'failed' && (
+        <p className="reel-form__error" role="alert">
+          요청을 못 보냈어요. 잠시 뒤 다시 눌러 주세요.
+        </p>
+      )}
+      <m.button
+        type="submit"
+        className="reel-action is-main reel-form__submit"
+        whileTap={{ scale: 0.97 }}
+        disabled={state === 'sending'}
+      >
+        {state === 'sending' ? '보내는 중…' : '만들어 줘'}
+      </m.button>
+    </form>
   );
 }
 

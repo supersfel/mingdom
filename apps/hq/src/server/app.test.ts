@@ -210,3 +210,84 @@ describe('GET /api/reels', () => {
     expect(loadReleases).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('reel requests API', () => {
+  const base = { repo: 'o/r', loadSnapshot: async () => snapshot, now };
+
+  it('creates a labelled issue for a valid request', async () => {
+    const createIssue = vi.fn(async () => ({ number: 300 }));
+    const app = createApp({ ...base, createIssue });
+    const res = await app.request('/api/reels/requests', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ topic: '탕수육 부먹 찍먹', format: 'auto' }),
+    });
+    expect(res.status).toBe(201);
+    expect(await res.json()).toEqual({ number: 300 });
+    expect(createIssue).toHaveBeenCalledWith(
+      '',
+      expect.objectContaining({ title: '릴스 요청: 탕수육 부먹 찍먹', labels: ['reels:request'] }),
+    );
+  });
+
+  it('refuses bad input and non-JSON posts', async () => {
+    const createIssue = vi.fn(async () => ({ number: 1 }));
+    const app = createApp({ ...base, createIssue });
+    const bad = await app.request('/api/reels/requests', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ topic: 'x', format: 'movie' }),
+    });
+    expect(bad.status).toBe(400);
+    const form = await app.request('/api/reels/requests', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: 'topic=x&format=auto',
+    });
+    expect(form.status).toBe(415);
+    expect(createIssue).not.toHaveBeenCalled();
+  });
+
+  it('needs sign-in to ask', async () => {
+    const createIssue = vi.fn(async () => ({ number: 1 }));
+    const app = createApp({ ...base, createIssue, getToken: async () => null });
+    const res = await app.request('/api/reels/requests', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ topic: '', format: 'auto' }),
+    });
+    expect(res.status).toBe(401);
+    expect(createIssue).not.toHaveBeenCalled();
+  });
+
+  it('lists open requests next to the reels, and shows a new one right away', async () => {
+    let open = [
+      {
+        number: 299,
+        title: '릴스 요청: 오늘 화제에서',
+        body: '<!-- reel-request {"topic":"","format":"auto"} -->',
+        created_at: '2026-12-07T01:00:00Z',
+        labels: [{ name: 'reels:request' }],
+      },
+    ];
+    const loadRequests = vi.fn(async () => open);
+    const createIssue = vi.fn(async () => {
+      open = [...open, { ...open[0]!, number: 300 }];
+      return { number: 300 };
+    });
+    const app = createApp({ ...base, loadRequests, createIssue });
+    const first = (await (await app.request('/api/reels')).json()) as {
+      requests: { number: number }[];
+    };
+    expect(first.requests.map((r) => r.number)).toEqual([299]);
+    await app.request('/api/reels/requests', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ topic: '', format: 'auto' }),
+    });
+    const after = (await (await app.request('/api/reels')).json()) as {
+      requests: { number: number }[];
+    };
+    expect(after.requests.map((r) => r.number)).toEqual([300, 299]);
+  });
+});

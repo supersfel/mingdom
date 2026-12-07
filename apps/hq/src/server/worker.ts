@@ -3,7 +3,7 @@
 import type { Hono } from 'hono';
 import { createApp } from './app.ts';
 import { clearSession, createAuthRoutes, sessionFromCookieHeader } from './auth.ts';
-import { fetchReleases, fetchRepoSnapshot } from './github.ts';
+import { createIssue, fetchReelRequests, fetchReleases, fetchRepoSnapshot } from './github.ts';
 import type { D1Like } from './trip-data.ts';
 
 export interface Env {
@@ -30,6 +30,8 @@ export function createWorkerApp(env: Env, fetchImpl: typeof fetch = fetch): Hono
       (await sessionFromCookieHeader(c.req.header('cookie'), env.SESSION_SECRET))?.token ?? null,
     loadSnapshot: (token) => fetchRepoSnapshot({ token, repo: env.HQ_REPO, fetchImpl }),
     loadReleases: (token) => fetchReleases({ token, repo: env.HQ_REPO, fetchImpl }),
+    loadRequests: (token) => fetchReelRequests({ token, repo: env.HQ_REPO, fetchImpl }),
+    createIssue: (token, issue) => createIssue({ token, repo: env.HQ_REPO, fetchImpl }, issue),
     onTokenRejected: clearSession,
     ...(env.DB ? { db: env.DB } : {}),
   });

@@ -1,5 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fetchReleases, fetchRepoSnapshot, GitHubAuthError } from './github.ts';
+import {
+  createIssue,
+  fetchReelRequests,
+  fetchReleases,
+  fetchRepoSnapshot,
+  GitHubAuthError,
+} from './github.ts';
 
 const graphqlResponse = {
   data: {
@@ -113,5 +119,36 @@ describe('fetchReleases', () => {
     await expect(fetchReleases({ token: 't', repo: 'o/r', fetchImpl })).rejects.toThrow(
       GitHubAuthError,
     );
+  });
+});
+
+describe('reel request issues', () => {
+  it('reads open issues labelled reels:request', async () => {
+    const fetchImpl = vi.fn(async (_url: string | URL | Request, _init?: RequestInit) =>
+      Response.json([{ number: 1 }, { number: 2, pull_request: {} }]),
+    );
+    const list = await fetchReelRequests({ token: 't', repo: 'o/r', fetchImpl });
+    expect(list).toEqual([{ number: 1 }]);
+    expect(String(fetchImpl.mock.calls[0]![0])).toBe(
+      'https://api.github.com/repos/o/r/issues?labels=reels%3Arequest&state=open&per_page=30',
+    );
+  });
+
+  it('files an issue with title, body and labels', async () => {
+    const fetchImpl = vi.fn(async (_url: string | URL | Request, _init?: RequestInit) =>
+      Response.json({ number: 9 }, { status: 201 }),
+    );
+    const out = await createIssue(
+      { token: 't', repo: 'o/r', fetchImpl },
+      { title: 'a', body: 'b', labels: ['reels:request'] },
+    );
+    expect(out).toEqual({ number: 9 });
+    const init = fetchImpl.mock.calls[0]![1]!;
+    expect(init.method).toBe('POST');
+    expect(JSON.parse(String(init.body))).toEqual({
+      title: 'a',
+      body: 'b',
+      labels: ['reels:request'],
+    });
   });
 });

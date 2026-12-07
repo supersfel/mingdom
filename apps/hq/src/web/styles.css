@@ -2750,6 +2750,106 @@ h2 {
   background: var(--text);
   color: var(--on-text);
 }
+/* 릴스 요청 (#272) */
+.reel-ask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  margin: 0 0 12px;
+  border: 1.5px dashed var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.reel-requests {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.reel-request {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.reel-request__topic {
+  min-width: 0;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reel-request__meta {
+  flex: none;
+  display: flex;
+  gap: 5px;
+}
+.reel-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.reel-form__field {
+  display: grid;
+  gap: 6px;
+}
+.reel-form__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.reel-form__field input {
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.reel-form__field input:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+}
+.reel-form__field input::placeholder {
+  color: var(--sub);
+}
+.segments.reel-form__formats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.reel-form__hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.5;
+}
+.reel-form__error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--red-soft);
+  color: var(--red-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.reel-form__submit:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
 .reel-player__credits {
   margin: 0;
   font-size: 12px;
@@ -2773,6 +2873,7 @@ h2 {
     box-shadow: var(--shadow);
     max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - 40px);
     overflow-y: auto;
+    container-type: inline-size;
   }
   /* Unfolded: video on the left, title and buttons on the right, all above the tab bar. */
   .reels__side .reel-player {
@@ -2786,7 +2887,8 @@ h2 {
   .reels__side .reel-player__video {
     grid-column: 1;
     grid-row: 1 / 4;
-    width: min(56vw, calc((100dvh - var(--tabbar-h) - 240px) * 9 / 16));
+    /* Tall desktop windows: never wider than ~60% of the panel, or it spills out (#272). */
+    width: min(60cqi, calc((100dvh - var(--tabbar-h) - 240px) * 9 / 16));
   }
   .reels__side .reel-player__title,
   .reels__side .reel-player__actions,
