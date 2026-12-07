@@ -409,6 +409,19 @@ describe('trips tab', () => {
       );
     });
 
+    it('shows the candidates as pins on a map; a pin opens that place (#163)', async () => {
+      stubApi();
+      const user = userEvent.setup();
+      await open(user, '후보');
+      await user.click(screen.getByRole('radio', { name: '🗺️ 지도' }));
+      const map = await screen.findByRole('region', { name: '후보 장소 지도' });
+      expect(screen.getByText(/좌표 확인 전이라 목록에만/)).toBeInTheDocument();
+      // jsdom has no layout for Leaflet's click position; Enter on a focused pin is the same select.
+      (await within(map).findByTitle('나고야성')).focus();
+      await user.keyboard('{Enter}');
+      expect(await screen.findByRole('article', { name: /나고야성/ })).toBeInTheDocument();
+    });
+
     it('keeps a note on one candidate place', async () => {
       const api = stubApi();
       const user = userEvent.setup();

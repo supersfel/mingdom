@@ -1,5 +1,5 @@
 import { m } from 'motion/react';
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   SITUATIONS,
   addToDay,
@@ -500,6 +500,8 @@ function Candidates({
 }) {
   const [area, setArea] = useState<PlaceArea | null>(null);
   const [onlyPicked, setOnlyPicked] = useState(false);
+  const [view, setView] = useState<'list' | 'map'>('list');
+  const [pinned, setPinned] = useState<string | null>(null);
   const picks = picksOf(store.course);
   const places = store.places.filter(
     (p) =>
@@ -529,28 +531,99 @@ function Candidates({
           ♥ 고른 곳 {picks.length}
         </button>
       </div>
-      <AddPlaceForm store={store} date={date} />
-      <p className="places__count">
-        {places.length}곳 · {formatDay(date)} 기준
-      </p>
-      {onlyPicked && !places.length && (
-        <p className="trip-empty">아직 고른 곳이 없어요. ♡ 고르기를 눌러 보세요.</p>
+      <div className="segments places__view" role="radiogroup" aria-label="보기">
+        {(['list', 'map'] as const).map((v) => (
+          <button
+            key={v}
+            type="button"
+            role="radio"
+            aria-checked={view === v}
+            className={`segments__item ${view === v ? 'is-active' : ''}`}
+            onClick={() => setView(v)}
+          >
+            {view === v && <m.span layoutId="places-view-pill" className="segments__pill" />}
+            <span className="segments__text">{v === 'list' ? '☰ 목록' : '🗺️ 지도'}</span>
+          </button>
+        ))}
+      </div>
+      {view === 'map' ? (
+        <PinsView
+          places={places}
+          picks={picks}
+          selected={pinned}
+          onSelect={setPinned}
+          date={date}
+          store={store}
+          budgets={budgets}
+        />
+      ) : (
+        <>
+          <AddPlaceForm store={store} date={date} />
+          <p className="places__count">
+            {places.length}곳 · {formatDay(date)} 기준
+          </p>
+          {onlyPicked && !places.length && (
+            <p className="trip-empty">아직 고른 곳이 없어요. ♡ 고르기를 눌러 보세요.</p>
+          )}
+          {groups.map((g) => (
+            <section key={g.key} className="places__group" aria-label={g.label}>
+              <h2 className="places__group-title">
+                {g.label} <span>{g.places.length}</span>
+              </h2>
+              <ul className="places__list">
+                {g.places.map((p) => (
+                  <li key={p.id}>
+                    <PlaceCard place={p} date={date} store={store} budgets={budgets} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </>
       )}
-      {groups.map((g) => (
-        <section key={g.key} className="places__group" aria-label={g.label}>
-          <h2 className="places__group-title">
-            {g.label} <span>{g.places.length}</span>
-          </h2>
-          <ul className="places__list">
-            {g.places.map((p) => (
-              <li key={p.id}>
-                <PlaceCard place={p} date={date} store={store} budgets={budgets} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
     </section>
+  );
+}
+
+const TripMap = lazy(() => import('./trip-map.tsx'));
+
+/** The 지도 view: every candidate as a pin; tapping one shows its card under the map (#163). */
+function PinsView({
+  places,
+  picks,
+  selected,
+  onSelect,
+  date,
+  store,
+  budgets,
+}: {
+  places: Place[];
+  picks: string[];
+  selected: string | null;
+  onSelect: (id: string | null) => void;
+  date: string;
+  store: TripStore;
+  budgets: DayBudget[];
+}) {
+  const place = places.find((p) => p.id === selected);
+  const missing = places.filter((p) => !p.coord).length;
+  return (
+    <div className="trip-pins">
+      <Suspense
+        fallback={<div className="trip-pins__map trip-pins__loading">지도 불러오는 중…</div>}
+      >
+        <TripMap places={places} picks={picks} selected={selected} onSelect={onSelect} />
+      </Suspense>
+      <p className="places__count">
+        핀 {places.length - missing}곳 · ♥ 고른 곳은 빨간 테두리
+        {missing > 0 && ` · ${missing}곳은 좌표 확인 전이라 목록에만 있어요`}
+      </p>
+      {place ? (
+        <PlaceCard place={place} date={date} store={store} budgets={budgets} />
+      ) : (
+        <p className="trip-empty">핀을 누르면 그 장소 정보가 여기 나와요.</p>
+      )}
+    </div>
   );
 }
 

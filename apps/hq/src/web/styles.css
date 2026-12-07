@@ -3131,3 +3131,118 @@ h2 {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Trip candidates on a map (#163) */
+.places__view {
+  margin: 4px 0 10px;
+}
+.trip-pins {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.trip-pins__map {
+  height: min(52vh, 420px);
+  min-height: 260px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--press);
+  box-shadow: var(--shadow);
+  z-index: 0; /* keep Leaflet's panes under the sheets and the tab bar */
+}
+.trip-pins__loading {
+  display: grid;
+  place-items: center;
+  color: var(--sub);
+}
+/* Dark theme: dim and invert the light OSM tiles so the map does not glare. */
+:root[data-theme='dark'] .trip-pins__map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+}
+.trip-pins__map .leaflet-container,
+.trip-pins__map.leaflet-container {
+  font: inherit;
+  background: var(--press);
+}
+.trip-pins__map.leaflet-container .leaflet-control-attribution {
+  background: var(--card);
+  color: var(--sub);
+}
+.trip-pins__map.leaflet-container .leaflet-control-attribution a {
+  color: var(--primary-text);
+}
+.trip-pins__map.leaflet-container .leaflet-bar a {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--line, var(--press));
+}
+.trip-pins__map.leaflet-container .leaflet-tooltip {
+  background: var(--card);
+  color: var(--text);
+  border: 0;
+  box-shadow: var(--shadow);
+  font-weight: 700;
+}
+.pin {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #14161b; /* fixed white disc in both themes */
+  border: 3px solid #5b6475;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.3);
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+.pin--sight {
+  border-color: #3d6bff;
+}
+.pin--indoor {
+  border-color: #7a5af8;
+}
+.pin--food {
+  border-color: #f08c00;
+}
+.pin--shop {
+  border-color: #d6409f;
+}
+.pin--view {
+  border-color: #1c7ed6;
+}
+.pin--onsen {
+  border-color: #0ca678;
+}
+.pin--activity {
+  border-color: #e8590c;
+}
+.pin.is-picked {
+  box-shadow:
+    0 0 0 3px #f0445a,
+    0 2px 6px rgb(0 0 0 / 0.3);
+}
+.pin i {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #c8283e;
+  color: #ffffff;
+  font-size: 11px;
+  font-style: normal;
+}
+.pin.is-on {
+  transform: scale(1.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin {
+    transition: none;
+  }
+}
