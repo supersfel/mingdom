@@ -1,4 +1,5 @@
 import { mkdir, readFile, rename, rm } from 'node:fs/promises';
+import { PACE } from '../theme.ts';
 import { join } from 'node:path';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 import type { Script } from '../script.ts';
@@ -40,14 +41,14 @@ export async function speak(
     for (const [i, seg] of segs.entries()) {
       const tmp = join(out, `tmp-${i}`);
       await mkdir(tmp, { recursive: true });
-      const r = await tts.toFile(tmp, escapeXml(seg.text), { rate: opts.rate ?? '+12%' });
+      const r = await tts.toFile(tmp, escapeXml(seg.text), { rate: opts.rate ?? PACE.rate });
       const file = `voice/${String(i).padStart(2, '0')}.mp3`;
       await rename(r.audioFilePath, join(dir, file));
       const words = r.metadataFilePath
         ? parseBoundaries(JSON.parse(await readFile(r.metadataFilePath, 'utf8')))
         : [];
       // The clip ends a beat after its last word (the voice trails off a little).
-      const length = (words.at(-1)?.end ?? 1) + 0.25;
+      const length = (words.at(-1)?.end ?? 1) + PACE.tail;
       clips.push({ key: seg.key, file, words, length });
       await rm(tmp, { recursive: true, force: true });
     }
@@ -56,10 +57,10 @@ export async function speak(
   }
   const placed = timeline(
     clips.map((c) => c.length),
-    0.12,
+    PACE.gap,
   );
   return {
     clips: clips.map((c, i) => ({ key: c.key, file: c.file, words: c.words, ...placed[i]! })),
-    duration: (placed.at(-1)?.end ?? 0) + 0.8,
+    duration: (placed.at(-1)?.end ?? 0) + PACE.end,
   };
 }

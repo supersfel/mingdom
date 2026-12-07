@@ -12,6 +12,7 @@ import {
 } from 'remotion';
 import { photoAt, type Photo, type Photos } from '../photos.ts';
 import type { Script } from '../script.ts';
+import { punch, type Entry } from '../theme.ts';
 import type { Track } from '../track.ts';
 import { segmentsOf } from '../voice.ts';
 
@@ -59,6 +60,9 @@ export function Voice({ track }: { track: Track }) {
   );
 }
 
+/** Start time of every voice clip: where the picture punches in. */
+export const beatsOf = (track: Track) => track.clips.map((c) => c.start);
+
 /** The beat being spoken now (hook, line0…, reaction0…, item1…, outro) and when it started. */
 export function useBeat(script: Script, track: Track) {
   const t = useSeconds();
@@ -84,14 +88,19 @@ export function PhotoView({
   at,
   style,
   dim = 0,
+  beats = [],
 }: {
   photo: Photo | undefined;
   at: number;
   style?: CSSProperties;
   dim?: number;
+  /** Beat start times: the picture punches in on each, and again every PACE.maxStill seconds (#296). */
+  beats?: number[];
 }) {
-  const t = useSeconds() - at;
-  const zoom = 1.04 + 0.06 * Math.min(1, Math.max(0, t) / 6);
+  const now = useSeconds();
+  const t = now - at;
+  const { bump, side } = punch(now, beats);
+  const zoom = 1.04 + 0.08 * Math.min(1, Math.max(0, t) / 3) + bump;
   const fade = interpolate(t, [0, 0.25], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -105,7 +114,7 @@ export function PhotoView({
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            transform: `scale(${zoom})`,
+            transform: `scale(${zoom}) translateX(${side * bump * 120}px)`,
             opacity: fade,
             filter: dim > 0 ? `brightness(${1 - dim})` : undefined,
           }}
@@ -131,14 +140,25 @@ export function PhotoView({
   );
 }
 
-/** Text with the `mark` words painted yellow. */
-export function Marked({ text, mark }: { text: string; mark: string }) {
+/** Text with the `mark` words painted in the reel's accent color. */
+export function Marked({
+  text,
+  mark,
+  accent = INK.yellow,
+  markStyle,
+}: {
+  text: string;
+  mark: string;
+  accent?: string;
+  /** Replaces the accent color, e.g. a white highlighter on an accent box. */
+  markStyle?: CSSProperties | undefined;
+}) {
   if (!mark || !text.includes(mark)) return <>{text}</>;
   const [before, ...rest] = text.split(mark);
   return (
     <>
       {before}
-      <span style={{ color: INK.yellow }}>{mark}</span>
+      <span style={markStyle ?? { color: accent }}>{mark}</span>
       {rest.join(mark)}
     </>
   );
@@ -159,7 +179,7 @@ export function useInOut(from: number, to: number) {
 }
 
 /** The bouncing "comment below" pill that ends every reel. */
-export function CommentPill({ at }: { at: number }) {
+export function CommentPill({ at, accent = INK.yellow }: { at: number; accent?: string }) {
   const t = useSeconds();
   const pop = usePop(at, 11);
   return (
@@ -168,7 +188,7 @@ export function CommentPill({ at }: { at: number }) {
         display: 'inline-block',
         padding: '18px 34px',
         borderRadius: 99,
-        background: INK.yellow,
+        background: accent,
         color: '#15151a',
         ...HOOK,
         fontSize: 46,
@@ -188,12 +208,14 @@ export function VoteScene({
   b,
   at,
   style,
+  accent = INK.yellow,
 }: {
   question: string;
   a: string;
   b: string;
   at: number;
   style?: CSSProperties;
+  accent?: string;
 }) {
   const q = usePop(at, 12);
   const one = usePop(at + 0.7, 11);
@@ -269,7 +291,7 @@ export function VoteScene({
           marginTop: 10,
           padding: '16px 32px',
           borderRadius: 99,
-          background: INK.yellow,
+          background: accent,
           color: '#15151a',
           ...HOOK,
           fontSize: 46,
@@ -281,4 +303,12 @@ export function VoteScene({
       </div>
     </div>
   );
+}
+
+/** How a caption or title arrives, per the reel's theme (#296). */
+export function entryStyle(entry: Entry, pop: number): CSSProperties {
+  const opacity = Math.min(1, pop * 1.6);
+  if (entry === 'slide') return { transform: `translateX(${(1 - pop) * 160}px)`, opacity };
+  if (entry === 'zoom') return { transform: `scale(${1.35 - 0.35 * pop})`, opacity };
+  return { transform: `scale(${0.88 + 0.12 * pop})`, opacity };
 }
