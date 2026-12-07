@@ -128,3 +128,34 @@ export const DEFAULT_AVOID = [
 /** True if a title has a word from the list (default: DEFAULT_AVOID). */
 export const avoided = (title: string, list: readonly string[] = DEFAULT_AVOID) =>
   list.some((a) => a !== '' && title.includes(a));
+
+/**
+ * Old evergreen debates everyone has seen a hundred times (#301, 사용자 "주제가 올드하지 않게").
+ * Matched with spaces removed, so "부먹 찍먹" and "부먹찍먹" both count.
+ */
+export const STALE_DEBATES = [
+  '부먹',
+  '찍먹',
+  '민초',
+  '민트초코',
+  '깻잎논쟁',
+  '깻잎떼',
+  '패딩논쟁',
+  '새우논쟁',
+  '새우껍질',
+  '짜장vs짬뽕',
+  '짜장짬뽕',
+  '탕수육소스',
+  '겨울vs여름',
+  '여름vs겨울',
+  '물냉비냉',
+  '물냉vs비냉',
+  '고양이vs강아지',
+  '강아지vs고양이',
+  '깻잎',
+];
+
+export const stale = (title: string) => {
+  const t = title.replace(/\s+/g, '').toLowerCase();
+  return STALE_DEBATES.some((w) => t.includes(w.toLowerCase()));
+};

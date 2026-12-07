@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { avoided } from './sources.ts';
+import { avoided, stale } from './sources.ts';
 
 describe('avoided (default list)', () => {
   it('skips politics even when only names or jargon show it', () => {
@@ -33,5 +33,26 @@ describe('avoid list for the new comment-heavy sources (#294)', () => {
       '후방주의 사진',
     ])
       expect(avoided(t), t).toBe(true);
+  });
+});
+
+describe('stale (#301: no old evergreen debates)', () => {
+  it('spots the usual old debates, whatever the spacing', () => {
+    for (const t of [
+      '부먹 찍먹 논쟁 또 시작',
+      '민초단 모여라',
+      '깻잎 논쟁 결론',
+      '짜장 vs 짬뽕',
+      '패딩 논쟁',
+    ])
+      expect(stale(t), t).toBe(true);
+  });
+  it('lets today’s concrete stories through', () => {
+    for (const t of [
+      '시댁 김장 안 가면 이상한가요',
+      '축의금 5만원 vs 10만원',
+      '회식 강제 참석 맞나요',
+    ])
+      expect(stale(t), t).toBe(false);
   });
 });
