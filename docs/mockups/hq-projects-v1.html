@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>hq 프로젝트 탭 시안 v1 (슈퍼앱 전체 서비스)</title>
+    <style>
+      :root {
+        --bg: #f3f5f8;
+        --card: #fff;
+        --text: #1b1f27;
+        --sub: #5b6475;
+        --line: #eceef2;
+        --primary: #3d7bff;
+        --primary-soft: #e8f0ff;
+        --primary-text: #1f5fe0;
+        --green-soft: #e3f7ee;
+        --green-text: #08703f;
+        --orange-soft: #fff1e6;
+        --orange-text: #a84a0c;
+        --shadow: 0 2px 10px rgba(20, 30, 50, 0.06);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 20px;
+        background: #d9dde4;
+        font-family: Pretendard, 'Noto Sans KR', sans-serif;
+        color: var(--text);
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 4px;
+      }
+      .note {
+        margin: 0 0 14px;
+        font-size: 13px;
+        color: var(--sub);
+      }
+      .row {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+      .label {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--sub);
+        margin-bottom: 6px;
+      }
+      .phone {
+        background: var(--bg);
+        border-radius: 22px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      }
+      .cover {
+        width: 475px;
+        height: 751px;
+      }
+      .wide {
+        width: 940px;
+        height: 705px;
+      }
+      .screen {
+        padding: 22px 20px 100px;
+      }
+      .eyebrow {
+        color: var(--primary-text);
+        font-size: 13px;
+        font-weight: 800;
+        margin: 0;
+      }
+      .title {
+        font-size: 26px;
+        font-weight: 900;
+        margin: 2px 0 16px;
+        letter-spacing: -0.02em;
+      }
+      .sec {
+        font-size: 15px;
+        font-weight: 800;
+        margin: 18px 0 10px;
+      }
+      /* Live big cards */
+      .live {
+        display: grid;
+        gap: 10px;
+      }
+      .livecard {
+        background: var(--card);
+        border-radius: 22px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+        display: grid;
+        grid-template-columns: 52px 1fr auto;
+        gap: 12px;
+        align-items: center;
+      }
+      .icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        font-size: 26px;
+      }
+      .i-reels {
+        background: linear-gradient(140deg, #ff7a59, #ff3d77);
+      }
+      .i-trip {
+        background: linear-gradient(140deg, #4fa3ff, #3d6bff);
+      }
+      .i-fish {
+        background: linear-gradient(140deg, #ffc65a, #ff9b3d);
+      }
+      .i-hq {
+        background: linear-gradient(140deg, #6fd3a8, #2bb07a);
+      }
+      .i-more {
+        background: var(--line);
+      }
+      .name {
+        font-weight: 800;
+        font-size: 16px;
+      }
+      .info {
+        font-size: 13px;
+        color: var(--sub);
+        margin-top: 3px;
+      }
+      .big {
+        font-size: 22px;
+        font-weight: 900;
+        text-align: right;
+      }
+      .big small {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--sub);
+      }
+      .thumbs {
+        display: flex;
+        gap: 4px;
+        margin-top: 8px;
+      }
+      .thumbs span {
+        width: 30px;
+        height: 52px;
+        border-radius: 6px;
+        background: linear-gradient(160deg, #2a2f3a, #555c6b);
+      }
+      .chip {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 800;
+        background: var(--green-soft);
+        color: var(--green-text);
+      }
+      .chip.o {
+        background: var(--orange-soft);
+        color: var(--orange-text);
+      }
+      /* Tile grid */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px 8px;
+        background: var(--card);
+        border-radius: 22px;
+        padding: 16px 10px;
+        box-shadow: var(--shadow);
+      }
+      .tile {
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .tile .icon {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+        position: relative;
+      }
+      .dot {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 5px;
+        border-radius: 9px;
+        background: #e5354f;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+      }
+      .tabbar {
+        position: absolute;
+        left: 50%;
+        bottom: 12px;
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+        max-width: 520px;
+        height: 62px;
+        background: var(--card);
+        border-radius: 22px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        align-items: center;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--sub);
+      }
+      .tabbar .on {
+        color: var(--primary-text);
+        background: var(--primary-soft);
+        margin: 6px;
+        border-radius: 16px;
+        padding: 14px 0;
+      }
+      .wide .screen {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 40px;
+        padding: 26px 40px 100px;
+      }
+      .wide .head {
+        grid-column: 1 / -1;
+      }
+      /* Transition frames */
+      .steps {
+        display: flex;
+        gap: 12px;
+      }
+      .step {
+        width: 150px;
+        height: 240px;
+        border-radius: 16px;
+        background: var(--bg);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      }
+      .step .grow {
+        position: absolute;
+        background: linear-gradient(140deg, #ff7a59, #ff3d77);
+      }
+      .cap {
+        font-size: 12px;
+        color: var(--sub);
+        margin-top: 6px;
+        width: 150px;
+        line-height: 1.4;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>프로젝트 탭: 슈퍼앱 "전체 서비스"처럼 (시안 v1, #280)</h1>
+    <p class="note">
+      위: 지금 살아있는 정보가 있는 앱은 큰 카드(오늘 릴스 3개, 여행 D-day). 아래: 모든 앱을 아이콘
+      타일로. 누르면 아이콘이 화면 가득 커지며 그 앱으로 들어가요.
+    </p>
+    <div class="row">
+      <div>
+        <div class="label">커버 화면 (475×751)</div>
+        <div class="phone cover">
+          <div class="screen">
+            <p class="eyebrow">mingdom</p>
+            <div class="title">프로젝트</div>
+            <div class="live">
+              <div class="livecard">
+                <div class="icon i-reels">🎬</div>
+                <div>
+                  <div class="name">오늘의 릴스</div>
+                  <div class="info">새 릴스 2개 · 요청 1개 만드는 중</div>
+                  <div class="thumbs"><span></span><span></span><span></span></div>
+                </div>
+                <div class="big">3<small>오늘</small></div>
+              </div>
+              <div class="livecard">
+                <div class="icon i-trip">✈️</div>
+                <div>
+                  <div class="name">나고야 여행</div>
+                  <div class="info">1월 · 코스 12곳 · 후보 29곳</div>
+                </div>
+                <div class="big">D-36<small>출발까지</small></div>
+              </div>
+            </div>
+            <div class="sec">모든 앱</div>
+            <div class="grid">
+              <div class="tile">
+                <div class="icon i-reels">🎬<span class="dot">2</span></div>
+                릴스
+              </div>
+              <div class="tile">
+                <div class="icon i-trip">✈️</div>
+                여행
+              </div>
+              <div class="tile">
+                <div class="icon i-fish">🐟</div>
+                붕어빵 가게
+              </div>
+              <div class="tile">
+                <div class="icon i-hq">📊</div>
+                대시보드
+              </div>
+            </div>
+            <div class="sec">만드는 중 <span class="chip o">개발</span></div>
+            <div class="info">오늘의 릴스 파이프라인 · 붕어빵 랭킹 (나중에)</div>
+          </div>
+          <div class="tabbar">
+            <div>홈</div>
+            <div>할 일</div>
+            <div>PR</div>
+            <div class="on">프로젝트</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="label">펼친 화면 (940×705)</div>
+        <div class="phone wide">
+          <div class="screen">
+            <div class="head">
+              <p class="eyebrow">mingdom</p>
+              <div class="title">프로젝트</div>
+            </div>
+            <div>
+              <div class="live">
+                <div class="livecard">
+                  <div class="icon i-reels">🎬</div>
+                  <div>
+                    <div class="name">오늘의 릴스</div>
+                    <div class="info">새 릴스 2개 · 요청 1개 만드는 중</div>
+                    <div class="thumbs"><span></span><span></span><span></span></div>
+                  </div>
+                  <div class="big">3<small>오늘</small></div>
+                </div>
+                <div class="livecard">
+                  <div class="icon i-trip">✈️</div>
+                  <div>
+                    <div class="name">나고야 여행</div>
+                    <div class="info">1월 · 코스 12곳 · 후보 29곳</div>
+                  </div>
+                  <div class="big">D-36<small>출발까지</small></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="grid" style="margin-top: 0">
+                <div class="tile">
+                  <div class="icon i-reels">🎬<span class="dot">2</span></div>
+                  릴스
+                </div>
+                <div class="tile">
+                  <div class="icon i-trip">✈️</div>
+                  여행
+                </div>
+                <div class="tile">
+                  <div class="icon i-fish">🐟</div>
+                  붕어빵 가게
+                </div>
+                <div class="tile">
+                  <div class="icon i-hq">📊</div>
+                  대시보드
+                </div>
+              </div>
+              <div class="sec">만드는 중 <span class="chip o">개발</span></div>
+              <div class="info">오늘의 릴스 파이프라인 · 붕어빵 랭킹 (나중에)</div>
+            </div>
+          </div>
+          <div class="tabbar">
+            <div>홈</div>
+            <div>할 일</div>
+            <div>PR</div>
+            <div class="on">프로젝트</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="label">들어가기 전환 (0.35초)</div>
+        <div class="steps">
+          <div>
+            <div class="step">
+              <div
+                class="grow"
+                style="left: 14px; top: 150px; width: 30px; height: 30px; border-radius: 9px"
+              ></div>
+            </div>
+            <div class="cap">1. 릴스 아이콘을 누르면 살짝 눌림</div>
+          </div>
+          <div>
+            <div class="step">
+              <div
+                class="grow"
+                style="
+                  left: 10px;
+                  top: 60px;
+                  width: 130px;
+                  height: 150px;
+                  border-radius: 18px;
+                  opacity: 0.85;
+                "
+              ></div>
+            </div>
+            <div class="cap">2. 아이콘 색이 화면으로 커짐</div>
+          </div>
+          <div>
+            <div class="step" style="background: var(--card)">
+              <div style="padding: 12px; font-size: 12px; font-weight: 800">
+                ← 프로젝트<br /><span style="font-size: 18px">릴스</span>
+              </div>
+            </div>
+            <div class="cap">3. 릴스 화면. 뒤로 가기·← 누르면 거꾸로 줄어들며 나옴</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
