@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Post } from './parse.ts';
-import { keywords, rankTopics } from './topics.ts';
+import { debates, debateScore, keywords, rankTopics } from './topics.ts';
 
 const post = (source: string, title: string, score = 10, related: string[] = []): Post => ({
   source,
@@ -77,5 +77,70 @@ describe('rankTopics', () => {
     expect(top!.heat).toBeGreaterThan(second!.heat);
     expect(top!.heat).toBeLessThanOrEqual(100);
     expect(second!.heat).toBeGreaterThan(0);
+  });
+});
+
+describe('debateScore', () => {
+  it('finds titles that ask people to take a side', () => {
+    for (const t of [
+      '부먹 vs 찍먹',
+      '이거 제가 예민한 건가요?',
+      '더치페이 호불호 갈리네',
+      '여러분이라면 어떻게 하실래요',
+      '신혼집 반반 이게 맞나요',
+      '회식 2차 강요 선 넘은 거 아님?',
+    ])
+      expect(debateScore(t), t).toBeGreaterThan(0);
+  });
+  it('gives nothing to plain news or jokes', () => {
+    for (const t of ['서울 첫눈 예보 주말', '고양이 귀여운 짤 모음', '오늘 점심 메뉴'])
+      expect(debateScore(t), t).toBe(0);
+  });
+  it('stays between 0 and 1 and grows with more signals', () => {
+    expect(debateScore('이거 맞나요? 호불호 vs 논쟁')).toBeLessThanOrEqual(1);
+    expect(debateScore('이거 맞나요? 호불호 갈림')).toBeGreaterThan(debateScore('이거 맞나요'));
+  });
+});
+
+describe('debates', () => {
+  it('lists today’s arguable posts from any one site, strongest first, without avoided words', () => {
+    const list = debates(
+      [
+        post('클리앙', '서울 첫눈 예보', 900),
+        post('루리웹', '축의금 5만원 vs 10만원', 30),
+        post('보배드림', '주차 이렇게 하면 민폐인가요? 의견 갈림', 50),
+        post('클리앙', '대통령 발언 논쟁', 999),
+      ],
+      { avoid: ['대통령'] },
+    );
+    expect(list.map((p) => p.title)).toEqual([
+      '주차 이렇게 하면 민폐인가요? 의견 갈림',
+      '축의금 5만원 vs 10만원',
+    ]);
+  });
+});
+
+describe('rankTopics with debate', () => {
+  it('lifts a topic people argue about above an equally hot plain one', () => {
+    const t = rankTopics([
+      post('루리웹', '첫눈 소식', 10),
+      post('클리앙', '첫눈 사진', 10),
+      post('루리웹', '축의금 호불호', 10),
+      post('클리앙', '축의금 어떻게 생각해요?', 10),
+    ]);
+    expect(t[0]?.keyword).toBe('축의금');
+    expect(t[0]?.debate).toBeGreaterThan(0);
+  });
+});
+
+describe('debateScore on real titles (2026-12-07 hot lists)', () => {
+  it('catches SNS fights, family and work conflicts', () => {
+    for (const t of [
+      '쓰레드 댓글 3,400개로 불타는 강남맘 글',
+      '성매매 업소를 갔었냐는 장모님과 처남의 질문',
+      '레벨 스케일링이 있는 게임의 단점.x',
+      '신입이 칼퇴하는데 상사가 한마디 함',
+    ])
+      expect(debateScore(t), t).toBeGreaterThan(0);
   });
 });

@@ -86,3 +86,15 @@ describe('reel script', () => {
     expect(checkScript({ format: 'dance' }).length).toBeGreaterThan(0);
   });
 });
+
+describe('debate concept (#277)', () => {
+  it('needs a 1 vs 2 vote in the issue and story formats', () => {
+    const { vote: _c, ...card } = SAMPLES.card;
+    const { vote: _s, ...story } = SAMPLES.story;
+    expect(checkScript(card).join()).toMatch(/투표/);
+    expect(checkScript(story).join()).toMatch(/투표/);
+  });
+  it('lets TOP3 ask for a rank in the comments instead', () => {
+    expect(checkScript(SAMPLES.top3)).toEqual([]);
+  });
+});
