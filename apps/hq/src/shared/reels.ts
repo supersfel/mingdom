@@ -169,5 +169,6 @@ export function withSent(listed: ReelRequest[], sent: ReelRequest[], now: Date):
   const fresh = sent.filter(
     (r) => !known.has(r.number) && now.getTime() - Date.parse(r.createdAt) < SENT_GRACE_MS,
   );
-  return [...listed, ...fresh];
+  // Newest first, like the server list.
+  return [...fresh.reverse(), ...listed];
 }

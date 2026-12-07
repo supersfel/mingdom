@@ -146,8 +146,8 @@ describe('reel requests', () => {
         now,
       ).map((r) => [r.number, r.making]),
     ).toEqual([
-      [300, true],
       [301, false],
+      [300, true],
     ]);
   });
 
