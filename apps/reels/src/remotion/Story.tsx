@@ -1,4 +1,5 @@
 import { AbsoluteFill, interpolate } from 'remotion';
+import { pickTheme, type Theme } from '../theme.ts';
 import { clipOf, type Track } from '../track.ts';
 import { SAFE } from '../video.ts';
 import { captions } from '../voice.ts';
@@ -10,6 +11,7 @@ import {
   INK,
   PhotoView,
   STROKE,
+  beatsOf,
   useBeat,
   usePhoto,
   usePop,
@@ -25,12 +27,14 @@ export function Story({ script, track, photos }: ReelProps) {
   const outro = clipOf(track, 'outro')!;
   const line = key.startsWith('line') ? script.lines[Number(key.slice(4))] : undefined;
   const mark = key === 'hook' ? script.hook.highlight : (line?.mark ?? '');
+  const theme = pickTheme(script.title);
 
   return (
-    <AbsoluteFill style={{ fontFamily: FONT, color: INK.white, background: '#000' }}>
+    <AbsoluteFill style={{ fontFamily: FONT, color: INK.white, background: theme.background }}>
       <PhotoView
         photo={photo}
         at={at}
+        beats={beatsOf(track)}
         style={{ inset: 0 }}
         dim={key === 'outro' || key === 'vote' ? 0.55 : 0.1}
       />
@@ -41,15 +45,16 @@ export function Story({ script, track, photos }: ReelProps) {
         }}
       />
       {key === 'outro' ? (
-        <Question text={script.outro.show} at={outro.start} />
+        <Question text={script.outro.show} at={outro.start} accent={theme.accent} />
       ) : key === 'vote' && script.vote ? (
         <VoteScene
           {...script.vote}
+          accent={theme.accent}
           at={clip.start}
           style={{ top: SAFE.top + 100, bottom: SAFE.bottom, left: SAFE.left, right: SAFE.right }}
         />
       ) : (
-        <Caption beat={clip} mark={mark} />
+        <Caption beat={clip} mark={mark} theme={theme} />
       )}
       <Voice track={track} />
     </AbsoluteFill>
@@ -57,7 +62,18 @@ export function Story({ script, track, photos }: ReelProps) {
 }
 
 /** The caption being said right now: one or two words, big, popping in on every change. */
-function Caption({ beat, mark }: { beat: Track['clips'][number]; mark: string }) {
+/** Caption height per layout, so stories do not all put words in the same place (#296). */
+const CAPTION_TOP = { classic: 1150, split: 960, full: 1260 } as const;
+
+function Caption({
+  beat,
+  mark,
+  theme,
+}: {
+  beat: Track['clips'][number];
+  mark: string;
+  theme: Theme;
+}) {
   const t = useSeconds() - beat.start;
   const list = captions(beat.words, 7);
   const cur = list.findLast((c) => t >= c.start - 0.03) ?? list[0];
@@ -71,13 +87,13 @@ function Caption({ beat, mark }: { beat: Track['clips'][number]; mark: string })
         position: 'absolute',
         left: SAFE.left,
         right: SAFE.right - 100,
-        top: 1150,
+        top: CAPTION_TOP[theme.layout],
         textAlign: 'center',
         ...HOOK,
         fontSize: 132,
         lineHeight: 1.1,
         wordBreak: 'keep-all',
-        color: marked ? INK.yellow : INK.white,
+        color: marked ? theme.accent : INK.white,
         transform: `scale(${interpolate(pop, [0, 1], [0.7, 1])})`,
         ...STROKE,
       }}
@@ -87,7 +103,7 @@ function Caption({ beat, mark }: { beat: Track['clips'][number]; mark: string })
   );
 }
 
-function Question({ text, at }: { text: string; at: number }) {
+function Question({ text, at, accent }: { text: string; at: number; accent: string }) {
   const pop = usePop(at, 11);
   return (
     <div
@@ -113,7 +129,7 @@ function Question({ text, at }: { text: string; at: number }) {
       >
         {text}
       </div>
-      <CommentPill at={at + 0.2} />
+      <CommentPill at={at + 0.2} accent={accent} />
     </div>
   );
 }

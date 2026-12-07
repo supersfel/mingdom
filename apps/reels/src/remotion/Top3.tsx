@@ -3,7 +3,18 @@ import type { Photo } from '../photos.ts';
 import { clipOf } from '../track.ts';
 import { SAFE } from '../video.ts';
 import { FRAME, Title, type ReelProps } from './Card.tsx';
-import { FONT, CommentPill, HOOK, INK, PhotoView, usePop, useSeconds, Voice } from './common.tsx';
+import { pickTheme } from '../theme.ts';
+import {
+  FONT,
+  CommentPill,
+  HOOK,
+  INK,
+  PhotoView,
+  beatsOf,
+  usePop,
+  useSeconds,
+  Voice,
+} from './common.tsx';
 
 const W = 1080 - SAFE.left - SAFE.right;
 const MEDAL = { 1: '#ffd34d', 2: '#d9e2ec', 3: '#f0a46b' } as const;
@@ -14,14 +25,16 @@ export function Top3({ script, track, photos }: ReelProps) {
   const t = useSeconds();
   const outro = clipOf(track, 'outro')!;
   const items = [...(script.items ?? [])].sort((a, b) => a.rank - b.rank);
+  // TOP3 keeps its list frame, but colors and motion still change per reel (#296).
+  const theme = { ...pickTheme(script.title), layout: 'classic' as const };
   // The list leaves for the closing question.
   const away = interpolate(t, [outro.start - 0.2, outro.start + 0.2], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
   return (
-    <AbsoluteFill style={{ fontFamily: FONT, color: INK.white, background: '#000' }}>
-      <Title text={script.hook.text} mark={script.hook.highlight} />
+    <AbsoluteFill style={{ fontFamily: FONT, color: INK.white, background: theme.background }}>
+      <Title text={script.hook.text} mark={script.hook.highlight} theme={theme} />
       <AbsoluteFill style={{ opacity: away }}>
         {items.map((it, i) => {
           const c = clipOf(track, `item${it.rank}`);
@@ -43,10 +56,11 @@ export function Top3({ script, track, photos }: ReelProps) {
           <PhotoView
             photo={photos.hook}
             at={outro.start}
+            beats={beatsOf(track)}
             dim={0.6}
             style={{ top: FRAME.photoTop, left: 0, width: 1080, height: FRAME.photoHeight }}
           />
-          <Closing text={script.outro.show} at={outro.start} />
+          <Closing text={script.outro.show} at={outro.start} accent={theme.accent} />
         </>
       )}
       <Voice track={track} />
@@ -142,7 +156,7 @@ function Row({
   );
 }
 
-function Closing({ text, at }: { text: string; at: number }) {
+function Closing({ text, at, accent }: { text: string; at: number; accent: string }) {
   const pop = usePop(at, 11);
   return (
     <div
@@ -172,7 +186,7 @@ function Closing({ text, at }: { text: string; at: number }) {
       >
         {text}
       </div>
-      <CommentPill at={at + 0.2} />
+      <CommentPill at={at + 0.2} accent={accent} />
     </div>
   );
 }
