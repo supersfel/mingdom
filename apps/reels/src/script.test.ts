@@ -41,6 +41,17 @@ describe('reel script', () => {
     expect(checkScript(s).join()).toMatch(/화면 글자/);
   });
 
+  it('wants photo search words short and in English (the photo library is English)', () => {
+    const bad = { ...SAMPLES.card, hook: { ...SAMPLES.card.hook, pic: '지하철 출근길' } };
+    expect(checkScript(bad).join()).toMatch(/사진 검색어/);
+    const long = { ...SAMPLES.card, hook: { ...SAMPLES.card.hook, pic: 'x'.repeat(41) } };
+    expect(checkScript(long).join()).toMatch(/사진 검색어/);
+  });
+
+  it('every sample asks for a photo on its first beat', () => {
+    for (const s of Object.values(SAMPLES)) expect(s.hook.pic).toBeTruthy();
+  });
+
   it('lands between 15 and 50 seconds of talking', () => {
     expect(estimateSeconds(SAMPLES.card)).toBeGreaterThan(15);
     expect(estimateSeconds(SAMPLES.card)).toBeLessThan(50);

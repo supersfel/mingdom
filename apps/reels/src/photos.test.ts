@@ -1,0 +1,100 @@
+import { describe, expect, it } from 'vitest';
+import {
+  credit,
+  photoAt,
+  photoQueries,
+  pickPhoto,
+  searchUrl,
+  thumbUrl,
+  type Found,
+} from './photos.ts';
+import { SAMPLES } from './script.ts';
+
+const found = (over: Partial<Found> = {}): Found => ({
+  url: 'https://upload.wikimedia.org/wikipedia/commons/2/2f/A_b.jpg',
+  license: 'by',
+  creator: 'Kim',
+  width: 2000,
+  height: 1500,
+  mature: false,
+  ...over,
+});
+
+describe('searchUrl', () => {
+  it('asks Openverse for free-to-reuse photos only', () => {
+    const u = new URL(searchUrl('subway crowd'));
+    expect(u.origin).toBe('https://api.openverse.org');
+    expect(u.searchParams.get('q')).toBe('subway crowd');
+    expect(u.searchParams.get('license')).toBe('cc0,pdm,by');
+    expect(u.searchParams.get('mature')).toBe('false');
+  });
+});
+
+describe('pickPhoto', () => {
+  it('takes the first big enough, reusable, safe photo', () => {
+    const list = [
+      found({ width: 400, height: 300 }),
+      found({ license: 'by-nd' }),
+      found({ mature: true }),
+      found({ creator: 'Lee' }),
+    ];
+    expect(pickPhoto(list)?.creator).toBe('Lee');
+  });
+  it('accepts the usual 1024×683 Flickr size', () => {
+    expect(pickPhoto([found({ width: 1024, height: 683 })])).toBeDefined();
+  });
+  it('skips photos already used in the same reel', () => {
+    const a = found({ url: 'https://x/a.jpg' });
+    const b = found({ url: 'https://x/b.jpg' });
+    expect(pickPhoto([a, b], new Set(['https://x/a.jpg']))).toBe(b);
+  });
+  it('gives nothing when nothing fits', () => {
+    expect(pickPhoto([found({ license: 'by-sa' })])).toBeUndefined();
+  });
+});
+
+describe('credit', () => {
+  it('names the author and license', () => {
+    expect(credit(found())).toBe('사진: Kim · CC BY');
+    expect(credit(found({ license: 'cc0', creator: null }))).toBe('사진: CC0');
+  });
+});
+
+describe('thumbUrl', () => {
+  it('asks Wikimedia for a 960px copy instead of the full file', () => {
+    expect(thumbUrl('https://upload.wikimedia.org/wikipedia/commons/2/2f/A_b.jpg')).toBe(
+      'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/A_b.jpg/960px-A_b.jpg',
+    );
+  });
+  it('leaves other hosts alone', () => {
+    expect(thumbUrl('https://cdn.example/a.jpg')).toBe('https://cdn.example/a.jpg');
+  });
+});
+
+describe('photoQueries', () => {
+  it('lists each beat that asks for a photo, keyed like the voice clips', () => {
+    expect(photoQueries(SAMPLES.top3).map((q) => q.key)).toEqual([
+      'hook',
+      'item1',
+      'item2',
+      'item3',
+    ]);
+    expect(photoQueries(SAMPLES.card)[0]).toEqual({ key: 'hook', query: 'subway commuters' });
+  });
+});
+
+describe('photoAt', () => {
+  const photos = {
+    hook: { file: 'img/0.jpg', credit: 'a' },
+    line2: { file: 'img/2.jpg', credit: 'b' },
+  };
+  const order = ['hook', 'line0', 'line1', 'line2', 'outro'];
+  it('keeps the last photo shown until a beat brings a new one', () => {
+    expect(photoAt(photos, order, 'line1')?.file).toBe('img/0.jpg');
+    expect(photoAt(photos, order, 'line2')?.file).toBe('img/2.jpg');
+    expect(photoAt(photos, order, 'outro')?.file).toBe('img/2.jpg');
+  });
+  it('gives nothing when there are no photos', () => {
+    expect(photoAt({}, order, 'line1')).toBeUndefined();
+  });
+});

@@ -1,19 +1,21 @@
 import { mkdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { checkScript, SAMPLES, type Script } from '../script.ts';
+import { findPhotos } from './photos.ts';
 import { render } from './render.ts';
 import { speak } from './speak.ts';
 
 const COMPOSITION = { card: 'Card', story: 'Story', top3: 'Top3' } as const;
 
-/** Script → voice → mp4. Returns the video path. */
+/** Script → photos + voice → mp4. Returns the video path. */
 export async function make(script: Script, dir: string, opts: { voice?: 'female' | 'male' } = {}) {
   const errors = checkScript(script);
   if (errors.length) throw new Error(`대본 오류: ${errors.join(' / ')}`);
   await mkdir(dir, { recursive: true });
+  const photos = await findPhotos(script, dir);
   const track = await speak(script, dir, opts);
   const out = join(dir, 'reel.mp4');
-  await render(COMPOSITION[script.format], out, { script, track }, dir);
+  await render(COMPOSITION[script.format], out, { script, track, photos }, dir);
   return out;
 }
 

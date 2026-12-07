@@ -19,7 +19,7 @@ export function Root() {
         component={Card}
         {...size}
         durationInFrames={frames(30)}
-        defaultProps={{ script: SAMPLES.card, track: fakeTrack(SAMPLES.card) }}
+        defaultProps={{ script: SAMPLES.card, track: fakeTrack(SAMPLES.card), photos: {} }}
         calculateMetadata={length}
       />
       <Composition
@@ -27,7 +27,7 @@ export function Root() {
         component={Story}
         {...size}
         durationInFrames={frames(30)}
-        defaultProps={{ script: SAMPLES.story, track: fakeTrack(SAMPLES.story) }}
+        defaultProps={{ script: SAMPLES.story, track: fakeTrack(SAMPLES.story), photos: {} }}
         calculateMetadata={length}
       />
       <Composition
@@ -35,7 +35,7 @@ export function Root() {
         component={Top3}
         {...size}
         durationInFrames={frames(30)}
-        defaultProps={{ script: SAMPLES.top3, track: fakeTrack(SAMPLES.top3) }}
+        defaultProps={{ script: SAMPLES.top3, track: fakeTrack(SAMPLES.top3), photos: {} }}
         calculateMetadata={length}
       />
     </>

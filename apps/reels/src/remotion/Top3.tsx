@@ -1,13 +1,14 @@
-import { AbsoluteFill, interpolate } from 'remotion';
+import { AbsoluteFill, Img, interpolate, staticFile } from 'remotion';
+import type { Photo } from '../photos.ts';
 import { clipOf } from '../track.ts';
 import { SAFE } from '../video.ts';
-import type { ReelProps } from './Card.tsx';
+import { FRAME, Title, type ReelProps } from './Card.tsx';
 import {
-  Backdrop,
   BODY_FONT,
+  CommentPill,
   HOOK_FONT,
   INK,
-  Spoken,
+  PhotoView,
   usePop,
   useSeconds,
   Voice,
@@ -15,44 +16,22 @@ import {
 
 const W = 1080 - SAFE.left - SAFE.right;
 const MEDAL = { 1: '#ffd34d', 2: '#d9e2ec', 3: '#f0a46b' } as const;
+const ROW = 230;
 
-/** C. TOP3: a title, then 1st and 2nd fill in, and the 3rd stays a mystery until the end. */
-export function Top3({ script, track }: ReelProps) {
+/** C. TOP3: a fixed title, then each rank opens (with its photo) as it is read; unread ranks stay blurred. */
+export function Top3({ script, track, photos }: ReelProps) {
   const t = useSeconds();
-  const hook = clipOf(track, 'hook')!;
   const outro = clipOf(track, 'outro')!;
   const items = [...(script.items ?? [])].sort((a, b) => a.rank - b.rank);
-  const titlePop = usePop(0.05, 12);
-  // The list sits under the title; the whole list leaves for the closing question.
+  // The list leaves for the closing question.
   const away = interpolate(t, [outro.start - 0.2, outro.start + 0.2], [1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
   return (
-    <AbsoluteFill style={{ fontFamily: BODY_FONT, color: INK.white }}>
-      <Backdrop hue={255} />
+    <AbsoluteFill style={{ fontFamily: BODY_FONT, color: INK.white, background: '#000' }}>
+      <Title text={script.hook.text} mark={script.hook.highlight} />
       <AbsoluteFill style={{ opacity: away }}>
-        <div
-          style={{
-            position: 'absolute',
-            top: SAFE.top,
-            left: SAFE.left,
-            width: W,
-            fontFamily: HOOK_FONT,
-            fontSize: 104,
-            lineHeight: 1.15,
-            transform: `scale(${0.85 + 0.15 * titlePop})`,
-            transformOrigin: 'left top',
-          }}
-        >
-          <Spoken
-            words={hook.words}
-            text={script.hook.text}
-            at={hook.start}
-            mark={script.hook.highlight}
-            lit
-          />
-        </div>
         {items.map((it, i) => {
           const c = clipOf(track, `item${it.rank}`);
           return c ? (
@@ -61,13 +40,24 @@ export function Top3({ script, track }: ReelProps) {
               rank={it.rank}
               title={it.title}
               note={it.note}
+              photo={photos[`item${it.rank}`]}
               at={c.start}
-              y={640 + i * 250}
+              y={FRAME.photoTop + 60 + i * (ROW + 30)}
             />
           ) : null;
         })}
       </AbsoluteFill>
-      <Closing text={script.outro.show} at={outro.start} />
+      {t >= outro.start - 0.2 && (
+        <>
+          <PhotoView
+            photo={photos.hook}
+            at={outro.start}
+            dim={0.6}
+            style={{ top: FRAME.photoTop, left: 0, width: 1080, height: FRAME.photoHeight }}
+          />
+          <Closing text={script.outro.show} at={outro.start} />
+        </>
+      )}
       <Voice track={track} />
     </AbsoluteFill>
   );
@@ -77,12 +67,14 @@ function Row({
   rank,
   title,
   note,
+  photo,
   at,
   y,
 }: {
   rank: 1 | 2 | 3;
   title: string;
   note: string;
+  photo: Photo | undefined;
   at: number;
   y: number;
 }) {
@@ -96,33 +88,54 @@ function Row({
         top: y,
         left: SAFE.left,
         width: W,
-        minHeight: 200,
+        height: ROW,
         display: 'flex',
         alignItems: 'center',
-        gap: 34,
-        padding: '26px 34px',
-        borderRadius: 36,
-        background: open ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.07)',
-        border: `3px solid ${open ? MEDAL[rank] : 'rgba(255,255,255,0.12)'}`,
-        transform: `scale(${open ? 0.94 + 0.06 * pop : 0.94})`,
-        boxShadow: open ? `0 0 50px ${MEDAL[rank]}55` : 'none',
+        gap: 26,
+        borderRadius: 28,
+        overflow: 'hidden',
+        background: '#17171c',
+        border: `3px solid ${open ? MEDAL[rank] : 'rgba(255,255,255,0.1)'}`,
+        transform: `scale(${open ? 0.96 + 0.04 * pop : 0.96})`,
       }}
     >
       <div
         style={{
           fontFamily: HOOK_FONT,
-          fontSize: 120,
+          fontSize: 96,
           color: MEDAL[rank],
           width: 90,
           textAlign: 'center',
+          flex: 'none',
         }}
       >
         {rank}
       </div>
-      <div style={{ flex: 1, wordBreak: 'keep-all' }}>
+      <div
+        style={{
+          width: ROW,
+          height: ROW,
+          flex: 'none',
+          background: '#26262c',
+          overflow: 'hidden',
+        }}
+      >
+        {photo && (
+          <Img
+            src={staticFile(photo.file)}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              filter: open ? 'none' : 'blur(18px) brightness(0.6)',
+            }}
+          />
+        )}
+      </div>
+      <div style={{ flex: 1, paddingRight: 20, wordBreak: 'keep-all' }}>
         <div
           style={{
-            fontSize: 58,
+            fontSize: 54,
             fontWeight: 900,
             lineHeight: 1.2,
             filter: open ? 'none' : 'blur(14px)',
@@ -130,7 +143,7 @@ function Row({
         >
           {open ? title : '???'}
         </div>
-        <div style={{ marginTop: 10, fontSize: 38, fontWeight: 500, color: INK.dim }}>
+        <div style={{ marginTop: 10, fontSize: 36, fontWeight: 500, color: INK.dim }}>
           {open ? note : '끝까지 보면 공개'}
         </div>
       </div>
@@ -140,16 +153,26 @@ function Row({
 
 function Closing({ text, at }: { text: string; at: number }) {
   const pop = usePop(at, 11);
-  const t = useSeconds();
-  if (t < at - 0.2) return null;
   return (
-    <AbsoluteFill
-      style={{ justifyContent: 'center', paddingLeft: SAFE.left, paddingRight: SAFE.right }}
+    <div
+      style={{
+        position: 'absolute',
+        top: FRAME.photoTop,
+        height: FRAME.photoHeight,
+        left: SAFE.left,
+        width: W,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 50,
+        textAlign: 'center',
+      }}
     >
       <div
         style={{
           fontFamily: HOOK_FONT,
-          fontSize: 112,
+          fontSize: 104,
           lineHeight: 1.18,
           wordBreak: 'keep-all',
           transform: `scale(${0.85 + 0.15 * pop})`,
@@ -158,22 +181,7 @@ function Closing({ text, at }: { text: string; at: number }) {
       >
         {text}
       </div>
-      <div
-        style={{
-          alignSelf: 'flex-start',
-          marginTop: 50,
-          padding: '18px 34px',
-          borderRadius: 99,
-          background: INK.yellow,
-          color: '#15151a',
-          fontSize: 44,
-          fontWeight: 900,
-          opacity: pop,
-          transform: `translateY(${Math.sin((t - at) * 5) * 8}px)`,
-        }}
-      >
-        댓글로 알려 주세요 👇
-      </div>
-    </AbsoluteFill>
+      <CommentPill at={at + 0.2} />
+    </div>
   );
 }
