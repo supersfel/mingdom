@@ -1,5 +1,5 @@
 import { AbsoluteFill, interpolate } from 'remotion';
-import { pickTheme, type Theme } from '../theme.ts';
+import { beatLook, pickTheme, type Theme } from '../theme.ts';
 import { clipOf, type Track } from '../track.ts';
 import { SAFE } from '../video.ts';
 import { captions } from '../voice.ts';
@@ -62,9 +62,6 @@ export function Story({ script, track, photos }: ReelProps) {
 }
 
 /** The caption being said right now: one or two words, big, popping in on every change. */
-/** Caption height per layout, so stories do not all put words in the same place (#296). */
-const CAPTION_TOP = { classic: 1150, split: 960, full: 1260 } as const;
-
 function Caption({
   beat,
   mark,
@@ -79,6 +76,8 @@ function Caption({
   const cur = list.findLast((c) => t >= c.start - 0.03) ?? list[0];
   const pop = usePop(beat.start + (cur?.start ?? 0), 10);
   if (!cur) return null;
+  // Each caption chunk leans and sits a little differently (#300).
+  const look = beatLook(theme, beat.key + cur.start.toFixed(2));
   const marked =
     mark !== '' && cur.text.split(' ').some((w) => mark.includes(w.replace(/[?!.,]/g, '')));
   return (
@@ -87,14 +86,14 @@ function Caption({
         position: 'absolute',
         left: SAFE.left,
         right: SAFE.right - 100,
-        top: CAPTION_TOP[theme.layout],
+        top: theme.storyCaptionTop,
         textAlign: 'center',
         ...HOOK,
         fontSize: 132,
         lineHeight: 1.1,
         wordBreak: 'keep-all',
         color: marked ? theme.accent : INK.white,
-        transform: `scale(${interpolate(pop, [0, 1], [0.7, 1])})`,
+        transform: `translateY(${look.tilt * 12}px) rotate(${look.tilt / 1.5}deg) scale(${interpolate(pop, [0, 1], [0.7, 1])})`,
         ...STROKE,
       }}
     >
