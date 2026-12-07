@@ -318,3 +318,95 @@ export function entryStyle(entry: Entry, pop: number, side = 1): CSSProperties {
     return { transform: `rotate(${side * (1 - pop) * 8}deg) scale(${0.9 + 0.1 * pop})`, opacity };
   return { transform: `scale(${0.88 + 0.12 * pop})`, opacity };
 }
+
+/**
+ * The community post, drawn like a capture (#303). Only the site, the real title and the listed
+ * comment count are real; the author is hidden and the body is our own summary.
+ */
+export function PostCapture({
+  post,
+  at,
+  tilt = -1,
+  style,
+}: {
+  post: { site: string; title: string; summary: string; comments?: number };
+  at: number;
+  tilt?: number;
+  style?: CSSProperties;
+}) {
+  const pop = usePop(at, 13);
+  const gray = '#5f5f6b';
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        padding: '28px 34px 24px',
+        borderRadius: 28,
+        background: '#ffffff',
+        color: '#15151a',
+        boxShadow: '0 26px 60px rgba(0,0,0,0.55)',
+        transform: `rotate(${tilt}deg) translateY(${(1 - pop) * 80}px) scale(${0.94 + 0.06 * pop})`,
+        opacity: Math.min(1, pop * 1.5),
+        ...style,
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 28 }}>
+        <span
+          style={{
+            padding: '6px 16px',
+            borderRadius: 99,
+            background: '#ececf1',
+            fontWeight: 800,
+          }}
+        >
+          {post.site}
+        </span>
+        <span style={{ color: gray, fontWeight: 600 }}>인기글</span>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 20 }}>
+        <div style={{ width: 52, height: 52, borderRadius: '50%', background: '#d6d6de' }} />
+        {/* The author's name is hidden, like a careful capture. */}
+        <div style={{ width: 150, height: 26, borderRadius: 8, background: '#d6d6de' }} />
+        <span style={{ fontSize: 26, color: gray }}>오늘</span>
+      </div>
+      <div
+        style={{
+          marginTop: 18,
+          fontSize: 54,
+          fontWeight: 900,
+          lineHeight: 1.25,
+          letterSpacing: '-0.02em',
+          wordBreak: 'keep-all',
+        }}
+      >
+        {post.title}
+      </div>
+      <div
+        style={{
+          marginTop: 14,
+          fontSize: 38,
+          fontWeight: 500,
+          lineHeight: 1.45,
+          color: '#33333d',
+          wordBreak: 'keep-all',
+        }}
+      >
+        {post.summary}
+      </div>
+      {post.comments !== undefined && (
+        <div
+          style={{
+            marginTop: 18,
+            paddingTop: 16,
+            borderTop: '2px solid #ececf0',
+            fontSize: 28,
+            fontWeight: 700,
+            color: gray,
+          }}
+        >
+          💬 댓글 {post.comments.toLocaleString('ko-KR')}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-import { stale } from './collect/sources.ts';
+import { SOURCES, stale } from './collect/sources.ts';
 /**
  * The script Claude writes for one reel. The renderer only ever draws what is in here,
  * so the checks below are what keeps a reel short, readable and on time.
@@ -23,6 +23,11 @@ export interface Script {
   /** First second: one punchy sentence and the words to paint yellow. */
   hook: { text: string; highlight: string; pic?: string };
   lines: Line[];
+  /**
+   * The community post, drawn like a capture right after the hook (#303): the site, its real
+   * title and comment count as listed, and the body summarized in our own words (never copied).
+   */
+  post?: { site: string; title: string; summary: string; comments?: number };
   /** Card reels: what people said, summarized in our own words (never quoted). */
   reactions?: { text: string }[];
   /** TOP3 reels: rank 1..3, the third is revealed last. */
@@ -55,6 +60,8 @@ export const LIMITS = {
   reaction: 40,
   pic: 40,
   voteQuestion: 20,
+  postTitle: 60,
+  postSummary: 70,
   choice: 12,
   minSeconds: 12,
   maxSeconds: 50,
@@ -62,6 +69,7 @@ export const LIMITS = {
 
 const spoken = (s: Script) => [
   s.hook.text,
+  ...(s.post ? [s.post.summary] : []),
   ...s.lines.map((l) => l.say),
   ...(s.reactions ?? []).map((r) => r.text),
   ...(s.items ?? []).map((i) => `${i.title} ${i.note}`),
@@ -136,6 +144,22 @@ export function checkScript(x: unknown): string[] {
         `투표는 질문 ${LIMITS.voteQuestion}자, 선택지 ${LIMITS.choice}자 이하로 서로 다르게`,
       );
   }
+  if (x.post !== undefined) {
+    const p = x.post;
+    if (!isObj(p) || !isStr(p.site) || !SOURCES.some((src) => src.name === p.site))
+      errors.push(
+        `글 캡처의 출처는 읽는 사이트 중 하나예요 (${SOURCES.map((src) => src.name).join(', ')})`,
+      );
+    else if (!isStr(p.title) || p.title.length > LIMITS.postTitle)
+      errors.push(`글 제목은 ${LIMITS.postTitle}자 이하`);
+    else if (!isStr(p.summary) || p.summary.length > LIMITS.postSummary)
+      errors.push(`본문 요약은 ${LIMITS.postSummary}자 이하, 우리 말로`);
+    else if (
+      p.comments !== undefined &&
+      !(Number.isInteger(p.comments) && (p.comments as number) >= 0)
+    )
+      errors.push('댓글 수는 목록에 보이던 숫자 그대로');
+  }
   if (x.mood !== 'calm' && x.mood !== 'fun') errors.push('말투는 calm·fun 중 하나예요');
 
   if (x.format === 'card') {
@@ -170,6 +194,13 @@ export const SAMPLES: Record<Format, Script> = {
     format: 'card',
     title: '출근길 지하철 백팩, 앞으로 메야 할까',
     hook: { text: '지하철 백팩, 앞으로 메야 함?', highlight: '앞으로', pic: 'subway commuters' },
+    // A made-up post for previews (real reels take the title and count from the collected list).
+    post: {
+      site: '82쿡',
+      title: '출근길 백팩 때문에 아침마다 기분 상해요',
+      summary: '뒤로 멘 가방에 계속 밀려서 한마디 했다가 오히려 눈총 받았다는 사연',
+      comments: 187,
+    },
     lines: [
       {
         say: '요즘 출근길마다 백팩 때문에 싸움 난대요.',

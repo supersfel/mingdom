@@ -13,6 +13,7 @@ import {
   INK,
   Marked,
   PhotoView,
+  PostCapture,
   STROKE,
   beatsOf,
   entryStyle,
@@ -68,10 +69,18 @@ export function Card({ script, track, photos }: ReelProps) {
         at={at}
         beats={beatsOf(track)}
         strength={look.punch}
-        dim={inOutro || inVote ? 0.65 : inReactions ? 0.5 : theme.dim}
+        dim={inOutro || inVote ? 0.65 : inReactions || key === 'post' ? 0.5 : theme.dim}
         style={{ top: theme.photoTop, left: 0, width: 1080, height: theme.photoHeight }}
       />
       <Title text={script.hook.text} mark={script.hook.highlight} theme={theme} />
+      {key === 'post' && script.post && (
+        <PostCapture
+          post={script.post}
+          at={clip.start}
+          tilt={look.tilt / 2}
+          style={{ top: middle.top + 40, left: SAFE.left - 10, width: W + 20 }}
+        />
+      )}
       {inReactions && (
         <Thread
           comments={commentThread(script.reactions ?? [], script.title)}

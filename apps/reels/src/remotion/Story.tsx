@@ -10,6 +10,7 @@ import {
   HOOK,
   INK,
   PhotoView,
+  PostCapture,
   STROKE,
   beatsOf,
   useBeat,
@@ -36,7 +37,7 @@ export function Story({ script, track, photos }: ReelProps) {
         at={at}
         beats={beatsOf(track)}
         style={{ inset: 0 }}
-        dim={key === 'outro' || key === 'vote' ? 0.55 : 0.1}
+        dim={key === 'outro' || key === 'vote' || key === 'post' ? 0.55 : 0.1}
       />
       {/* Dark bottom so captions always sit on dark, whatever the photo */}
       <AbsoluteFill
@@ -44,7 +45,14 @@ export function Story({ script, track, photos }: ReelProps) {
           background: 'linear-gradient(to bottom, transparent 40%, rgba(0,0,0,0.65) 78%)',
         }}
       />
-      {key === 'outro' ? (
+      {key === 'post' && script.post ? (
+        <PostCapture
+          post={script.post}
+          at={clip.start}
+          tilt={-1.2}
+          style={{ top: 520, left: SAFE.left - 10, right: SAFE.right - 90 }}
+        />
+      ) : key === 'outro' ? (
         <Question text={script.outro.show} at={outro.start} accent={theme.accent} />
       ) : key === 'vote' && script.vote ? (
         <VoteScene

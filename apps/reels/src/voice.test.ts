@@ -50,11 +50,12 @@ describe('voice timing', () => {
 });
 
 describe('what gets read out', () => {
-  it('reads a card reel hook, lines, reactions, then the outro', () => {
+  it('reads a card reel hook, the post, lines, reactions, then the outro', () => {
     const s = segmentsOf(SAMPLES.card);
     expect(s[0]).toEqual({ key: 'hook', text: SAMPLES.card.hook.text });
     expect(s.map((x) => x.key)).toEqual([
       'hook',
+      'post',
       'line0',
       'line1',
       'line2',
@@ -75,5 +76,16 @@ describe('what gets read out', () => {
     const keys = segmentsOf(SAMPLES.top3).map((x) => x.key);
     expect(keys.slice(-4)).toEqual(['item1', 'item2', 'item3', 'outro']);
     expect(segmentsOf(SAMPLES.top3).find((x) => x.key === 'item1')!.text).toMatch(/^1위/);
+  });
+});
+
+describe('segmentsOf with a post (#303)', () => {
+  it('reads the post summary right after the hook', async () => {
+    const { SAMPLES } = await import('./script.ts');
+    const s = { ...SAMPLES.card, post: { site: '인벤', title: 't', summary: '요약이에요' } };
+    expect(segmentsOf(s).slice(0, 2)).toEqual([
+      { key: 'hook', text: s.hook.text },
+      { key: 'post', text: '요약이에요' },
+    ]);
   });
 });
