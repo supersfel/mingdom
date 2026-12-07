@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { AbsoluteFill } from 'remotion';
 import type { Photos } from '../photos.ts';
+import { commentThread, type ThreadComment } from '../comments.ts';
 import type { Script } from '../script.ts';
 import { pickTheme, type Layout, type Theme } from '../theme.ts';
 import { clipOf, type Track } from '../track.ts';
@@ -90,7 +91,8 @@ export function Card({ script, track, photos }: ReelProps) {
   const inOutro = key === 'outro';
   const inVote = key === 'vote' && script.vote !== undefined;
   const line = key.startsWith('line') ? script.lines[Number(key.slice(4))] : undefined;
-  const caption = line ? (line.show ?? line.say) : inReactions ? '댓글 반응은?' : '';
+  // The comment thread carries its own "댓글" header, so no caption under it (#295).
+  const caption = line ? (line.show ?? line.say) : '';
   // Where comments, the vote and the question go: over the photo, or mid-screen on the full layout.
   const middle =
     theme.layout === 'full'
@@ -107,12 +109,14 @@ export function Card({ script, track, photos }: ReelProps) {
         style={{ top: frame.photoTop, left: 0, width: 1080, height: frame.photoHeight }}
       />
       <Title text={script.hook.text} mark={script.hook.highlight} theme={theme} />
-      {inReactions &&
-        reactions
-          .filter((r) => r.c.start <= clip.start)
-          .map((r, i) => (
-            <Comment key={i} text={r.text} at={r.c.start} index={i} top={middle.top} />
-          ))}
+      {inReactions && (
+        <Thread
+          comments={commentThread(script.reactions ?? [], script.title)}
+          starts={reactions.map((r) => r.c.start)}
+          now={clip.start}
+          top={middle.top}
+        />
+      )}
       {inOutro ? (
         <Question text={script.outro.show} at={outro.start} theme={theme} {...middle} />
       ) : inVote ? (
@@ -251,39 +255,101 @@ function Caption({
   );
 }
 
-/** A plain anonymous comment, in our own words (never copied from a site). */
-function Comment({
-  text,
-  at,
-  index,
+/**
+ * What people said, drawn like a captured comment thread pasted on the reel (#295).
+ * Our own summaries under generic nicknames: nothing is copied from a site, and no like counts.
+ */
+function Thread({
+  comments,
+  starts,
+  now,
   top,
 }: {
-  text: string;
-  at: number;
-  index: number;
+  comments: ThreadComment[];
+  starts: number[];
+  now: number;
   top: number;
 }) {
-  const pop = usePop(at, 12);
-  const right = index % 2 === 1;
+  const panel = usePop(starts[0] ?? now, 14);
   return (
     <div
       style={{
         position: 'absolute',
-        top: top + 70 + index * 230,
-        left: right ? SAFE.left + 80 : SAFE.left,
-        width: W - 80,
-        padding: '24px 30px',
-        borderRadius: 26,
+        top: top + 40,
+        left: SAFE.left - 10,
+        width: W + 20,
+        padding: '22px 30px 10px',
+        borderRadius: 28,
         background: '#ffffff',
         color: '#15151a',
-        boxShadow: '0 16px 40px rgba(0,0,0,0.5)',
-        transform: `rotate(${right ? 1.2 : -1.2}deg) translateY(${(1 - pop) * 60}px)`,
+        boxShadow: '0 24px 60px rgba(0,0,0,0.55)',
+        transform: `rotate(-1.2deg) scale(${0.92 + 0.08 * panel})`,
+        opacity: panel,
+      }}
+    >
+      <div
+        style={{
+          fontSize: 30,
+          fontWeight: 800,
+          paddingBottom: 14,
+          borderBottom: '2px solid #ececf0',
+        }}
+      >
+        댓글
+      </div>
+      {comments.map((c, i) =>
+        (starts[i] ?? Infinity) <= now ? <ThreadRow key={i} c={c} at={starts[i]!} /> : null,
+      )}
+    </div>
+  );
+}
+
+function ThreadRow({ c, at }: { c: ThreadComment; at: number }) {
+  const pop = usePop(at, 12);
+  return (
+    <div
+      style={{
+        display: 'flex',
+        gap: 20,
+        padding: '20px 0',
+        borderBottom: '2px solid #ececf0',
+        transform: `translateY(${(1 - pop) * 40}px)`,
         opacity: pop,
       }}
     >
-      <div style={{ fontSize: 28, fontWeight: 700, color: '#5b5b66', marginBottom: 6 }}>ㅇㅇ</div>
-      <div style={{ fontSize: 44, fontWeight: 700, lineHeight: 1.35, wordBreak: 'keep-all' }}>
-        {text}
+      <div
+        style={{
+          width: 64,
+          height: 64,
+          flex: 'none',
+          borderRadius: '50%',
+          background: c.avatar,
+          color: '#ffffff',
+          display: 'grid',
+          placeItems: 'center',
+          fontSize: 30,
+          fontWeight: 800,
+        }}
+      >
+        {c.nick.slice(0, 1)}
+      </div>
+      <div style={{ minWidth: 0 }}>
+        <div style={{ fontSize: 28 }}>
+          <span style={{ fontWeight: 800 }}>{c.nick}</span>
+          <span style={{ color: '#6b6b76', marginLeft: 12 }}>{c.ago}</span>
+        </div>
+        <div
+          style={{
+            marginTop: 6,
+            fontSize: 44,
+            fontWeight: 700,
+            lineHeight: 1.35,
+            wordBreak: 'keep-all',
+          }}
+        >
+          {c.text}
+        </div>
+        <div style={{ marginTop: 8, fontSize: 24, color: '#6b6b76' }}>답글 달기 · 공감</div>
       </div>
     </div>
   );
