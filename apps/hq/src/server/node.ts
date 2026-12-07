@@ -4,7 +4,7 @@ import { promisify } from 'node:util';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { createApp } from './app.ts';
-import { fetchRepoSnapshot } from './github.ts';
+import { fetchReleases, fetchRepoSnapshot } from './github.ts';
 
 const run = promisify(execFile);
 
@@ -32,6 +32,7 @@ const app = createApp({
   // Local-only server: always acts as the `gh` user logged in on this PC.
   getToken,
   loadSnapshot: (token) => fetchRepoSnapshot({ token, repo: REPO }),
+  loadReleases: (token) => fetchReleases({ token, repo: REPO }),
 });
 
 if (existsSync(DIST)) {

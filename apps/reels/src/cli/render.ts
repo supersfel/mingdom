@@ -8,12 +8,16 @@ const entryPoint = fileURLToPath(new URL('../remotion/index.ts', import.meta.url
 export const bundleReels = (publicDir?: string) =>
   bundle({ entryPoint, ...(publicDir ? { publicDir } : {}) });
 
-/** Renders one composition to an mp4 (H.264, the format every app accepts). */
+/**
+ * Renders one composition to an mp4 (H.264, the format every app accepts).
+ * With `thumb`, also saves a JPEG cover frame from the same bundle.
+ */
 export async function render(
   id: string,
   out: string,
   inputProps: Record<string, unknown> = {},
   publicDir?: string,
+  thumb?: { file: string; at: number },
 ) {
   const serveUrl = await bundleReels(publicDir);
   const composition = await selectComposition({ serveUrl, id, inputProps });
@@ -25,6 +29,17 @@ export async function render(
     inputProps,
     crf: 18,
   });
+  if (thumb)
+    await renderStill({
+      composition,
+      serveUrl,
+      output: thumb.file,
+      inputProps,
+      imageFormat: 'jpeg',
+      jpegQuality: 82,
+      scale: 0.5,
+      frame: Math.min(composition.durationInFrames - 1, Math.round(thumb.at * composition.fps)),
+    });
   return out;
 }
 
