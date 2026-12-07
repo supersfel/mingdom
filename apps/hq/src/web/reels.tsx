@@ -335,7 +335,7 @@ function RequestForm({
         ))}
       </div>
       <p className="reel-form__hint">
-        PC가 차례대로 받아서 만들어요. 다 되면 오늘 목록에 올라와요.
+        PC가 8시·12시·19시에 받아서 만들어요. 다 되면 오늘 목록에 올라와요.
       </p>
       {state === 'failed' && (
         <p className="reel-form__error" role="alert">
