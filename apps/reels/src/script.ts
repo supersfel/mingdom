@@ -1,3 +1,4 @@
+import { stale } from './collect/sources.ts';
 /**
  * The script Claude writes for one reel. The renderer only ever draws what is in here,
  * so the checks below are what keeps a reel short, readable and on time.
@@ -148,6 +149,11 @@ export function checkScript(x: unknown): string[] {
     const ranks = Array.isArray(items) ? items.map((i) => (isObj(i) ? i.rank : 0)).sort() : [];
     if (ranks.join() !== '1,2,3') errors.push('TOP3형은 1·2·3위가 하나씩 있어야 해요');
   }
+  if (
+    isObj(x) &&
+    [x.title, isObj(x.hook) ? x.hook.text : ''].some((t) => typeof t === 'string' && stale(t))
+  )
+    errors.push('올드한 단골 논쟁이에요. 오늘 커뮤에서 나온 주제로 바꿔 주세요');
   if (errors.length === 0) {
     const sec = estimateSeconds(x as unknown as Script);
     if (sec < LIMITS.minSeconds || sec > LIMITS.maxSeconds)

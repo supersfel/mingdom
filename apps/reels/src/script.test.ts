@@ -98,3 +98,10 @@ describe('debate concept (#277)', () => {
     expect(checkScript(SAMPLES.top3)).toEqual([]);
   });
 });
+
+describe('no stale topics in a script (#301)', () => {
+  it('rejects a script whose title or hook is an old evergreen debate', () => {
+    const s = { ...SAMPLES.card, title: '부먹 vs 찍먹 최종 결론', hook: { ...SAMPLES.card.hook } };
+    expect(checkScript(s).join()).toMatch(/올드/);
+  });
+});

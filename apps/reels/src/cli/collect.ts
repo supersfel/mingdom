@@ -7,7 +7,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Post } from '../collect/parse.ts';
 import { allowed } from '../collect/robots.ts';
-import { DEFAULT_AVOID, SOURCES, type Source } from '../collect/sources.ts';
+import { DEFAULT_AVOID, SOURCES, stale, type Source } from '../collect/sources.ts';
 import { debates, rankTopics, talkedAbout, type Topic } from '../collect/topics.ts';
 
 const UA = 'Mozilla/5.0 (compatible; mingdom-reels/0.1; +https://github.com/supersfel/mingdom)';
@@ -56,7 +56,8 @@ export async function collect(avoid: string[] = DEFAULT_AVOID): Promise<Collecte
   // One site at a time: a few requests a day, never a burst.
   for (const s of SOURCES) {
     try {
-      const list = await read(s);
+      // Old evergreen debates never reach the topic lists (#301).
+      const list = (await read(s)).filter((p) => !stale(p.title));
       posts.push(...list);
       sources.push({ id: s.id, name: s.name, posts: list.length });
     } catch (e) {
