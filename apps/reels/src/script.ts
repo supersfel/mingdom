@@ -9,8 +9,8 @@ export interface Line {
   say: string;
   /** What the screen shows while it is said (short); defaults to the spoken words. */
   show?: string;
-  /** One emoji to illustrate the line (B/C backgrounds). */
-  emoji?: string;
+  /** English words to search a photo for this beat; without one, the last photo stays. */
+  pic?: string;
 }
 
 export interface Script {
@@ -18,12 +18,12 @@ export interface Script {
   /** For the app list, max 40 characters. */
   title: string;
   /** First second: one punchy sentence and the words to paint yellow. */
-  hook: { text: string; highlight: string };
+  hook: { text: string; highlight: string; pic?: string };
   lines: Line[];
   /** Card reels: what people said, summarized in our own words (never quoted). */
   reactions?: { text: string }[];
   /** TOP3 reels: rank 1..3, the third is revealed last. */
-  items?: { rank: 1 | 2 | 3; title: string; note: string }[];
+  items?: { rank: 1 | 2 | 3; title: string; note: string; pic?: string }[];
   /** Last beat: a question that invites comments. */
   outro: { say: string; show: string };
   /** Where the topic came from (site names only). */
@@ -39,6 +39,7 @@ export const LIMITS = {
   show: 24,
   title: 40,
   reaction: 40,
+  pic: 40,
   minSeconds: 15,
   maxSeconds: 50,
 } as const;
@@ -87,6 +88,13 @@ export function checkScript(x: unknown): string[] {
   if (!isObj(x.outro) || !isStr(x.outro.say) || !isStr(x.outro.show))
     errors.push('마무리가 없어요');
   if (!Array.isArray(x.sources) || !x.sources.every(isStr)) errors.push('출처 목록이 없어요');
+  const pics = [
+    isObj(hook) ? hook.pic : undefined,
+    ...(Array.isArray(x.lines) ? x.lines : []).map((l: unknown) => (isObj(l) ? l.pic : undefined)),
+    ...(Array.isArray(x.items) ? x.items : []).map((i: unknown) => (isObj(i) ? i.pic : undefined)),
+  ].filter((p) => p !== undefined);
+  if (pics.some((p) => !isStr(p) || p.length > LIMITS.pic || !/^[ -~]+$/.test(p)))
+    errors.push(`사진 검색어는 영어로 ${LIMITS.pic}자 이하`);
   if (x.mood !== 'calm' && x.mood !== 'fun') errors.push('말투는 calm·fun 중 하나예요');
 
   if (x.format === 'card') {
@@ -114,72 +122,82 @@ export function checkScript(x: unknown): string[] {
 export const SAMPLES: Record<Format, Script> = {
   card: {
     format: 'card',
-    title: '출근길 ‘백팩 앞으로 메기’ 논쟁 터진 이유',
-    hook: { text: '백팩 앞으로 메기, 매너일까?', highlight: '매너일까?' },
+    title: '출근길 지하철 백팩, 앞으로 메야 할까',
+    hook: { text: '지하철 백팩, 앞으로 메야 함?', highlight: '앞으로', pic: 'subway commuters' },
     lines: [
       {
-        say: '오늘 커뮤니티 세 곳에서 동시에 불붙은 주제예요.',
-        show: '커뮤 3곳 동시 화제',
-        emoji: '🔥',
+        say: '요즘 출근길마다 백팩 때문에 싸움 난대요.',
+        show: '출근길마다 백팩 때문에 싸움',
       },
       {
-        say: '출근길 지하철에서 백팩을 앞으로 메야 하냐는 글이 올라왔는데요.',
-        show: '지하철 백팩, 앞으로?',
+        say: '붐비는 지하철에서 백팩 뒤로 메면 뒷사람 얼굴을 친다는 거죠.',
+        show: '뒤로 메면 뒷사람 얼굴 퍽',
+        pic: 'crowded subway train',
       },
-      { say: '반응이 정확히 반반으로 갈렸어요.', show: '반응은 딱 반반', emoji: '⚖️' },
+      { say: '근데 댓글 반응은 완전 반반이에요.', show: '근데 반응은 완전 반반' },
     ],
     reactions: [
-      { text: '러시아워엔 앞으로 메는 게 기본 매너 아님?' },
-      { text: '앞으로 메면 오히려 자리를 더 차지한다는 의견도' },
-      { text: '그냥 손에 들자는 제3의 길까지 등장' },
+      { text: '앞으로 메면 앞사람 등 찌르는 건 똑같지 않음?' },
+      { text: '그냥 손에 들면 다 해결됨ㅋㅋ' },
+      { text: '출근길 2호선 타보면 이 말 나옴' },
     ],
-    outro: { say: '여러분은 어느 쪽이세요? 댓글로 알려 주세요.', show: '여러분은 어느 쪽?' },
-    sources: ['더쿠', '루리웹', '클리앙'],
+    outro: { say: '여러분은 어떻게 메세요? 댓글로 알려 주세요.', show: '여러분은 어느 쪽?' },
+    sources: ['루리웹', '클리앙', '보배드림'],
     mood: 'calm',
   },
   story: {
     format: 'story',
     title: '편의점 신상 디저트, 하루 만에 품절된 사연',
-    hook: { text: '하루 만에 전국 품절?', highlight: '전국 품절' },
+    hook: { text: '하루 만에 전국 품절?', highlight: '전국 품절', pic: 'chocolate dessert cake' },
     lines: [
+      { say: '어제 나온 편의점 신상 디저트가 있거든요.', show: '어제 나온 신상 디저트' },
       {
-        say: '어제 나온 편의점 신상 디저트가 있는데요.',
-        show: '어제 나온 신상 디저트',
-        emoji: '🍰',
+        say: '누가 후기 하나 올리자마자',
+        show: '후기 하나 올라오자마자',
+        pic: 'phone in hand',
       },
-      { say: '한 사람이 후기를 올리자마자', show: '후기 하나 올라오자마자', emoji: '📱' },
       {
-        say: '근처 편의점을 다 돌아도 없다는 글이 쏟아졌어요.',
+        say: '동네 편의점 다 돌아도 없다는 글이 막 쏟아졌어요.',
         show: '어디에도 없음',
-        emoji: '🏃',
+        pic: 'convenience store',
       },
-      { say: '근데 진짜 문제는 그 다음이었어요.', show: '진짜 문제는 그 다음', emoji: '😳' },
-      { say: '되팔기 글이 정가의 세 배로 올라온 거죠.', show: '되팔기 정가 3배', emoji: '💸' },
+      { say: '근데 진짜 문제는 그 다음이에요.', show: '진짜 문제는 그 다음' },
+      { say: '되팔기 글이 정가 세 배로 올라온 거죠.', show: '되팔기 정가 3배', pic: 'money cash' },
       {
-        say: '편의점 측은 다음 주에 물량을 두 배로 늘린다고 밝혔어요.',
+        say: '결국 편의점에서 다음 주에 물량 두 배로 푼대요.',
         show: '다음 주 물량 2배',
-        emoji: '📦',
+        pic: 'delivery boxes',
       },
     ],
-    outro: { say: '여러분은 줄 서서라도 드실 건가요?', show: '줄 서서 먹는다 vs 안 먹는다' },
-    sources: ['더쿠', '구글 트렌드'],
+    outro: { say: '여러분은 줄 서서라도 드실 거예요?', show: '줄 서서 먹는다 vs 안 먹는다' },
+    sources: ['루리웹', '구글 트렌드'],
     mood: 'fun',
   },
   top3: {
     format: 'top3',
-    title: '오늘 커뮤에서 제일 시끄러웠던 3가지',
-    hook: { text: '오늘 제일 시끄러웠던 3가지', highlight: '3가지' },
+    title: '오늘 사람들이 제일 많이 싸운 3가지',
+    hook: { text: '오늘 제일 많이 싸운 3가지', highlight: '3가지', pic: 'city crowd street' },
     lines: [
-      { say: '오늘 커뮤니티에서 가장 뜨거웠던 이야기, 3위부터가 아니라 1위부터 갑니다.' },
-      { say: '마지막 3위는 끝까지 보셔야 알 수 있어요.' },
+      { say: '오늘 사람들이 제일 많이 싸운 얘기, 1위부터 바로 갑니다.' },
+      { say: '3위는 끝까지 보셔야 나와요.' },
     ],
     items: [
-      { rank: 1, title: '지하철 백팩 논쟁', note: '세 곳에서 동시에 불붙었어요' },
-      { rank: 2, title: '편의점 신상 디저트 품절', note: '하루 만에 되팔기까지 등장' },
-      { rank: 3, title: '첫눈 예보', note: '주말 데이트 계획 다시 세우는 중' },
+      {
+        rank: 1,
+        title: '지하철 백팩 논쟁',
+        note: '앞으로 메기 vs 손에 들기',
+        pic: 'subway commuters',
+      },
+      {
+        rank: 2,
+        title: '편의점 신상 디저트',
+        note: '하루 만에 품절, 되팔이까지',
+        pic: 'chocolate dessert cake',
+      },
+      { rank: 3, title: '첫눈 예보', note: '주말 약속 다 바뀌는 중', pic: 'snow city street' },
     ],
-    outro: { say: '오늘 이슈 중에 뭐가 제일 공감되세요?', show: '제일 공감되는 건?' },
-    sources: ['더쿠', '루리웹', '구글 트렌드'],
+    outro: { say: '여러분은 어떤 게 제일 공감돼요?', show: '제일 공감되는 건?' },
+    sources: ['루리웹', '클리앙', '구글 트렌드'],
     mood: 'fun',
   },
 };

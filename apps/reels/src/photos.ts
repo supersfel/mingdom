@@ -1,0 +1,80 @@
+import type { Script } from './script.ts';
+
+/**
+ * Real photos instead of gradients and emoji (what made reels look machine-made, #271).
+ * Openverse indexes Flickr, Wikimedia Commons and more; only licenses that allow reuse in a video
+ * with a credit are asked for: CC0, public domain and CC BY (BY-SA/ND/NC are left out).
+ */
+export interface Found {
+  url: string;
+  license: string;
+  creator: string | null;
+  width: number | null;
+  height: number | null;
+  mature: boolean;
+}
+
+/** A downloaded photo, as the renderer gets it (`file` is relative to the job folder). */
+export interface Photo {
+  file: string;
+  credit: string;
+}
+export type Photos = Record<string, Photo>;
+
+const LICENSES = ['cc0', 'pdm', 'by'];
+/** Flickr serves 1024px on the long side; anything with a 600px short side fills the frame well. */
+const MIN_SIDE = 600;
+
+export function searchUrl(query: string): string {
+  const u = new URL('https://api.openverse.org/v1/images/');
+  u.searchParams.set('q', query);
+  u.searchParams.set('license', LICENSES.join(','));
+  u.searchParams.set('mature', 'false');
+  u.searchParams.set('page_size', '20');
+  return u.href;
+}
+
+export function pickPhoto(list: Found[], used: Set<string> = new Set()): Found | undefined {
+  return list.find(
+    (f) =>
+      LICENSES.includes(f.license) &&
+      !f.mature &&
+      !used.has(f.url) &&
+      Math.min(f.width ?? 0, f.height ?? 0) >= MIN_SIDE,
+  );
+}
+
+export function credit(f: Found): string {
+  const license = f.license === 'by' ? 'CC BY' : f.license === 'pdm' ? '퍼블릭 도메인' : 'CC0';
+  return f.creator ? `사진: ${f.creator} · ${license}` : `사진: ${license}`;
+}
+
+/** Wikimedia serves fixed thumbnail widths; 960px is plenty for a 1080px-wide frame. */
+export function thumbUrl(url: string): string {
+  const m = /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/(\w)\/(\w\w)\/([^/?]+)$/.exec(
+    url,
+  );
+  if (!m) return url;
+  const [, a, b, file] = m;
+  return `https://upload.wikimedia.org/wikipedia/commons/thumb/${a}/${b}/${file}/960px-${file}`;
+}
+
+/** The beats that ask for a photo, keyed like the voice clips. */
+export function photoQueries(s: Script): { key: string; query: string }[] {
+  const out: { key: string; query: string }[] = [];
+  if (s.hook.pic) out.push({ key: 'hook', query: s.hook.pic });
+  s.lines.forEach((l, i) => l.pic && out.push({ key: `line${i}`, query: l.pic }));
+  [...(s.items ?? [])]
+    .sort((a, b) => a.rank - b.rank)
+    .forEach((it) => it.pic && out.push({ key: `item${it.rank}`, query: it.pic }));
+  return out;
+}
+
+/** The photo on screen during beat `key`: the latest one at or before it in `order`. */
+export function photoAt(photos: Photos, order: string[], key: string): Photo | undefined {
+  for (let i = order.indexOf(key); i >= 0; i--) {
+    const p = photos[order[i]!];
+    if (p) return p;
+  }
+  return undefined;
+}
