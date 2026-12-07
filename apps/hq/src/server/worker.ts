@@ -10,7 +10,13 @@ import {
   unsealSession,
 } from './auth.ts';
 import { runNotify } from './push.ts';
-import { createIssue, fetchReelRequests, fetchReleases, fetchRepoSnapshot } from './github.ts';
+import {
+  createIssue,
+  fetchReelRequests,
+  fetchReleases,
+  fetchRepoSnapshot,
+  moveTask,
+} from './github.ts';
 import type { D1Like } from './trip-data.ts';
 
 export interface Env {
@@ -40,6 +46,8 @@ export function createWorkerApp(env: Env, fetchImpl: typeof fetch = fetch): Hono
     loadReleases: (token) => fetchReleases({ token, repo: env.HQ_REPO, fetchImpl }),
     loadRequests: (token) => fetchReelRequests({ token, repo: env.HQ_REPO, fetchImpl }),
     createIssue: (token, issue) => createIssue({ token, repo: env.HQ_REPO, fetchImpl }, issue),
+    moveTask: (token, number, status) =>
+      moveTask({ token, repo: env.HQ_REPO, fetchImpl }, number, status),
     onTokenRejected: clearSession,
     ...(env.DB ? { db: env.DB } : {}),
     // Kept for the push cron; same encryption as the session cookie, 30 days, renewed when the app

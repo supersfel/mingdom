@@ -2847,7 +2847,8 @@ h2 {
   font-weight: 700;
 }
 .reel-form__submit:disabled {
-  opacity: 0.6;
+  background: var(--press);
+  color: var(--sub);
   cursor: default;
 }
 .reel-player__credits {
@@ -2927,4 +2928,92 @@ h2 {
   font-size: 13px;
   font-weight: 700;
   line-height: 1.45;
+}
+
+/* 할 일 추가·상태 바꾸기 (#11) */
+.task-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 48px;
+  margin: 4px 0 12px;
+  border: 1.5px dashed var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.task-form__title {
+  margin: 0;
+  font-size: 18px;
+}
+.task-form input {
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.task-form input:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+}
+.task-form input::placeholder {
+  color: var(--sub);
+}
+.segments.task-form__kinds {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.task-form__hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+.task-form__error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--red-soft);
+  color: var(--red-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.task-form__submit {
+  min-height: 50px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--text);
+  color: var(--on-text);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+/* Disabled: muted solid colors, not opacity (opacity drops text below AA). */
+.task-form__submit:disabled {
+  background: var(--press);
+  color: var(--sub);
+  cursor: default;
+}
+.status-control {
+  display: grid;
+  gap: 8px;
+  align-self: stretch;
+  width: 100%;
+  margin: 4px 0 8px;
+}
+.status-control .segments {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }

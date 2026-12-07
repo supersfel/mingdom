@@ -6,6 +6,7 @@ import type { Issue, IssueStatus } from '../shared/types.ts';
 import { CLAUDE_HOME, claudeSessionUrl, readClaudeLink, saveClaudeLink } from './claude-link.ts';
 import { askText, ticketIcon, ticketTitle, ticketTone, type TicketTone } from '../shared/ticket.ts';
 import { itemVariants, spring } from './ui.tsx';
+import { StatusControl } from './task-edit.tsx';
 
 export const STATUS_LABEL: Record<IssueStatus, string> = {
   in_progress: '진행 중',
@@ -152,7 +153,16 @@ export function NowCard({ ticket, onOpen }: { ticket: TicketView; onOpen: () => 
 const dateKo = (iso: string) =>
   new Date(iso).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' });
 
-export function TicketDetail({ ticket, titleId }: { ticket: TicketView; titleId?: string }) {
+export function TicketDetail({
+  ticket,
+  titleId,
+  onMove,
+}: {
+  ticket: TicketView;
+  titleId?: string;
+  /** Given on the 할 일 screen: the detail can move the to-do between columns (#11). */
+  onMove?: (number: number, status: IssueStatus) => Promise<void>;
+}) {
   const { issue } = ticket;
   const [copied, setCopied] = useState(false);
   const [link, setLink] = useState(() => readClaudeLink(localStorage));
@@ -168,6 +178,13 @@ export function TicketDetail({ ticket, titleId }: { ticket: TicketView; titleId?
         {blocked && <span className="tag tag--blocked">막힘</span>}
         <span className="tag">{ticket.categoryName}</span>
       </p>
+      {onMove && (
+        <StatusControl
+          key={`${issue.number}-${issue.status}`}
+          status={issue.status}
+          onMove={(status) => onMove(issue.number, status)}
+        />
+      )}
       {issue.summary ? (
         <p className="detail__summary">{issue.summary}</p>
       ) : (

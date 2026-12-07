@@ -17,6 +17,8 @@ import type { Overview } from '../shared/types.ts';
 import { GitHubAuthError, type RepoSnapshot } from './github.ts';
 import { createTripRoutes, type D1Like } from './trip-data.ts';
 import { createPushRoutes } from './push.ts';
+import { checkNewTask, checkStatus, newTaskIssue } from '../shared/tasks.ts';
+import type { IssueStatus } from '../shared/types.ts';
 
 export interface AppOptions {
   repo: string;
@@ -26,6 +28,8 @@ export interface AppOptions {
   /** Open "릴스 요청" issues (label reels:request). Missing = none. */
   loadRequests?: (token: string) => Promise<RawRequestIssue[]>;
   /** Files an issue (a reel request from the app). Missing = the API answers 503. */
+  /** Moves an issue to a board column (done closes it). Missing = the task API answers 503. */
+  moveTask?: (token: string, number: number, status: IssueStatus) => Promise<void>;
   createIssue?: (
     token: string,
     issue: { title: string; body: string; labels: string[] },
@@ -60,6 +64,7 @@ export function createApp({
   loadReleases = async () => [],
   loadRequests = async () => [],
   createIssue,
+  moveTask,
   getToken = async () => '',
   now = () => new Date(),
   cacheMs = 10_000,
@@ -210,6 +215,54 @@ export function createApp({
       return c.json({ error: '요청을 보내지 못했어요.' }, 502);
     }
   });
+
+  /** Runs a GitHub write for the signed-in user with the usual 401/415/502 answers. */
+  async function write(
+    c: Context,
+    work: (token: string, body: unknown) => Promise<Response>,
+  ): Promise<Response> {
+    const token = await getToken(c);
+    if (token === null) return c.json({ error: '로그인이 필요해요.' }, 401);
+    if (!(c.req.header('content-type') ?? '').startsWith('application/json'))
+      return c.json({ error: 'JSON으로 보내 주세요.' }, 415);
+    try {
+      return await work(token, await c.req.json().catch(() => null));
+    } catch (error) {
+      if (error instanceof GitHubAuthError) {
+        onTokenRejected(c);
+        return c.json({ error: '다시 로그인해 주세요.' }, 401);
+      }
+      logError(error);
+      return c.json({ error: 'GitHub에 반영하지 못했어요.' }, 502);
+    }
+  }
+
+  // Dashboard to-dos (#11): add one, or move it between columns.
+  app.post('/api/tasks', (c) =>
+    write(c, async (token, body) => {
+      const task = checkNewTask(body);
+      if (!task) return c.json({ error: '할 일은 80자 이하 한 줄로 적어 주세요.' }, 400);
+      if (!createIssue || !moveTask) return c.json({ error: '지금은 추가할 수 없어요.' }, 503);
+      const { number } = await createIssue(token, newTaskIssue(task, now()));
+      cached = null;
+      // The issue exists even if the board move fails; it still shows as 할 일.
+      await moveTask(token, number, 'todo').catch(logError);
+      return c.json({ number }, 201);
+    }),
+  );
+
+  app.patch('/api/tasks/:number', (c) =>
+    write(c, async (token, body) => {
+      const number = Number(c.req.param('number'));
+      const status = checkStatus(body);
+      if (!Number.isInteger(number) || number < 1 || !status)
+        return c.json({ error: '번호와 상태(todo·in_progress·done)를 확인해 주세요.' }, 400);
+      if (!moveTask) return c.json({ error: '지금은 바꿀 수 없어요.' }, 503);
+      await moveTask(token, number, status);
+      cached = null;
+      return c.body(null, 204);
+    }),
+  );
 
   app.route('/api/trips', createTripRoutes({ db, getToken, now }));
   // Phone notifications need D1 (keys and subscriptions); the local server has none.

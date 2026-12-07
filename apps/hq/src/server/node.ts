@@ -4,7 +4,13 @@ import { promisify } from 'node:util';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { createApp } from './app.ts';
-import { createIssue, fetchReelRequests, fetchReleases, fetchRepoSnapshot } from './github.ts';
+import {
+  createIssue,
+  fetchReelRequests,
+  fetchReleases,
+  fetchRepoSnapshot,
+  moveTask,
+} from './github.ts';
 
 const run = promisify(execFile);
 
@@ -35,6 +41,7 @@ const app = createApp({
   loadReleases: (token) => fetchReleases({ token, repo: REPO }),
   loadRequests: (token) => fetchReelRequests({ token, repo: REPO }),
   createIssue: (token, issue) => createIssue({ token, repo: REPO }, issue),
+  moveTask: (token, number, status) => moveTask({ token, repo: REPO }, number, status),
 });
 
 if (existsSync(DIST)) {
