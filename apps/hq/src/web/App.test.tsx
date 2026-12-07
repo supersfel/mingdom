@@ -195,6 +195,24 @@ describe('App', () => {
     expect(await screen.findByRole('button', { name: '여행 열기' })).toBeInTheDocument();
   });
 
+  it('keeps reels inside the projects tab too: the bottom bar stays 홈·할 일·PR·프로젝트', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByLabelText('진행 중 1개');
+    const nav = screen.getByRole('navigation', { name: '메인 탭' });
+    expect(
+      within(nav)
+        .getAllByRole('tab')
+        .map((t) => t.textContent),
+    ).toEqual(['홈', '할 일', 'PR', '프로젝트']);
+
+    await user.click(within(nav).getByRole('tab', { name: '프로젝트' }));
+    await user.click(await screen.findByRole('button', { name: '릴스 열기' }));
+    expect(await screen.findByRole('heading', { name: '릴스' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '프로젝트로 돌아가기' }));
+    expect(await screen.findByRole('button', { name: '릴스 열기' })).toBeInTheDocument();
+  });
+
   it('shows what is being worked on, with descriptions and categories', async () => {
     render(<App />);
     const now = await screen.findByRole('region', { name: '지금 하는 일' });

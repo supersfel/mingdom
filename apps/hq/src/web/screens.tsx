@@ -31,6 +31,7 @@ import {
 
 // The trips project (and its trip data) loads only when opened, so home stays light.
 const TripsScreen = lazy(() => import('./trips.tsx').then((mod) => ({ default: mod.TripsScreen })));
+const ReelsScreen = lazy(() => import('./reels.tsx').then((mod) => ({ default: mod.ReelsScreen })));
 
 export interface ScreenProps {
   data: Overview;
@@ -521,16 +522,18 @@ export function PullsScreen({ data, loading, refresh }: ScreenProps) {
 /* ───────────── Projects ───────────── */
 
 export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
-  const [travelOpen, setTravelOpen] = useState(false);
-  if (travelOpen)
+  const [opened, setOpened] = useState<'travel' | 'reels' | null>(null);
+  const exit = useCallback(() => setOpened(null), []);
+  if (opened === 'reels')
     return (
       <Suspense fallback={<p className="trip-empty">불러오는 중…</p>}>
-        <TripsScreen
-          data={data}
-          loading={loading}
-          refresh={refresh}
-          onExit={() => setTravelOpen(false)}
-        />
+        <ReelsScreen onExit={exit} />
+      </Suspense>
+    );
+  if (opened === 'travel')
+    return (
+      <Suspense fallback={<p className="trip-empty">불러오는 중…</p>}>
+        <TripsScreen data={data} loading={loading} refresh={refresh} onExit={exit} />
       </Suspense>
     );
   return (
@@ -542,7 +545,7 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
         onRefresh={refresh}
       />
       <m.div className="stack stack--cards" variants={listVariants} initial="hidden" animate="show">
-        <Card className="project" label="여행 열기" onClick={() => setTravelOpen(true)}>
+        <Card className="project" label="여행 열기" onClick={() => setOpened('travel')}>
           <div className="project__head">
             <span className="project__avatar" aria-hidden>
               ✈️
@@ -555,6 +558,21 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
           </div>
           <p className="project__summary">
             여행 계획을 한곳에서. 안에서 여행(나고야 등)을 골라 열어요.
+          </p>
+        </Card>
+        <Card className="project" label="릴스 열기" onClick={() => setOpened('reels')}>
+          <div className="project__head">
+            <span className="project__avatar" aria-hidden>
+              🎬
+            </span>
+            <div>
+              <p className="project__name">릴스</p>
+              <p className="project__slug">오늘 · 보관함 · 저장</p>
+            </div>
+            <span className="chip">하루 3개</span>
+          </div>
+          <p className="project__summary">
+            커뮤니티 논쟁거리로 자동으로 만든 릴스. 재생하고 저장하고 캡션을 복사해요.
           </p>
         </Card>
         {data.projects.map((p) => (

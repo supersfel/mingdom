@@ -2,7 +2,6 @@ import { AnimatePresence, LayoutGroup, m } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 import { formatLabel, isToday, type Reel } from '../shared/reels.ts';
 import { relativeTimeKo } from '../shared/time.ts';
-import type { ScreenProps } from './screens.tsx';
 import { BottomSheet, useWide } from './tickets.tsx';
 import { ErrorState, ScreenHeader, Skeleton, listVariants, itemVariants, spring } from './ui.tsx';
 
@@ -20,7 +19,7 @@ function useReels() {
       .then(async (res) => {
         if (!res.ok) throw new Error(String(res.status));
         const body = (await res.json()) as { reels: Reel[] };
-        setReels(body.reels);
+        setReels(Array.isArray(body.reels) ? body.reels : []);
         setFailed(false);
       })
       .catch((e: unknown) => {
@@ -36,11 +35,21 @@ function useReels() {
 
 /* ───────────── Screen ───────────── */
 
-export function ReelsScreen(_: ScreenProps) {
+/** Opened from the projects tab (like 여행), not a bottom tab of its own. */
+export function ReelsScreen({ onExit }: { onExit: () => void }) {
   const { reels, failed, loading, reload } = useReels();
   return (
     <div className="reels-screen">
-      <ScreenHeader title="릴스" loading={loading} onRefresh={reload} />
+      <m.button
+        type="button"
+        className="pill-button"
+        aria-label="프로젝트로 돌아가기"
+        whileTap={{ scale: 0.94 }}
+        onClick={onExit}
+      >
+        ← 프로젝트
+      </m.button>
+      <ScreenHeader eyebrow="오늘의 릴스" title="릴스" loading={loading} onRefresh={reload} />
       {reels ? (
         <ReelsView reels={reels} now={new Date()} />
       ) : failed ? (
