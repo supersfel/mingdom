@@ -31,6 +31,8 @@ pnpm -s requests take <번호> # 앱에 "만드는 중"
 - `format`: `auto`면 주제에 맞게 고른다 (편 가르기 → `card`, 사연 → `story`, 여러 개 → `top3`).
 - 3~4번으로 만들고 `pnpm -s requests done <번호> <릴리스 URL>`.
 
+> **먼저 `.claude/skills/reels-style/SKILL.md`를 읽는다.** 주제·대본·모양의 기준(빠르게, 매번 다르게, 올드 금지, 캡처 느낌)은 거기 있다.
+
 ## 2. 주제 고르기 (auto)
 
 ```bash
