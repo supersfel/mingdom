@@ -35,7 +35,7 @@ export interface Place {
   note?: string;
   /** Google Maps search text. */
   map: string;
-  /** Only filled from a cited source, never guessed. */
+  /** Only filled from a cited source (Wikipedia, Wikidata or OpenStreetMap), never guessed. */
   coord?: { lat: number; lng: number; source: string };
   /** Free-licensed photo (Wikimedia Commons) with the credit its license requires. */
   photo?: {
