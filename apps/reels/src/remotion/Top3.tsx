@@ -26,7 +26,7 @@ export function Top3({ script, track, photos }: ReelProps) {
   const outro = clipOf(track, 'outro')!;
   const items = [...(script.items ?? [])].sort((a, b) => a.rank - b.rank);
   // TOP3 keeps its list frame, but colors and motion still change per reel (#296).
-  const theme = { ...pickTheme(script.title), layout: 'classic' as const };
+  const theme = { ...pickTheme(script.title), full: false };
   // The list leaves for the closing question.
   const away = interpolate(t, [outro.start - 0.2, outro.start + 0.2], [1, 0], {
     extrapolateLeft: 'clamp',

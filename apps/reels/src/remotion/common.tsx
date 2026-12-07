@@ -89,6 +89,7 @@ export function PhotoView({
   style,
   dim = 0,
   beats = [],
+  strength = 0.07,
 }: {
   photo: Photo | undefined;
   at: number;
@@ -96,10 +97,12 @@ export function PhotoView({
   dim?: number;
   /** Beat start times: the picture punches in on each, and again every PACE.maxStill seconds (#296). */
   beats?: number[];
+  /** How hard the punch-in is (varies by beat, #300). */
+  strength?: number;
 }) {
   const now = useSeconds();
   const t = now - at;
-  const { bump, side } = punch(now, beats);
+  const { bump, side } = punch(now, beats, strength);
   const zoom = 1.04 + 0.08 * Math.min(1, Math.max(0, t) / 3) + bump;
   const fade = interpolate(t, [0, 0.25], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -306,9 +309,12 @@ export function VoteScene({
 }
 
 /** How a caption or title arrives, per the reel's theme (#296). */
-export function entryStyle(entry: Entry, pop: number): CSSProperties {
+export function entryStyle(entry: Entry, pop: number, side = 1): CSSProperties {
   const opacity = Math.min(1, pop * 1.6);
-  if (entry === 'slide') return { transform: `translateX(${(1 - pop) * 160}px)`, opacity };
+  if (entry === 'slide') return { transform: `translateX(${side * (1 - pop) * 160}px)`, opacity };
   if (entry === 'zoom') return { transform: `scale(${1.35 - 0.35 * pop})`, opacity };
+  if (entry === 'drop') return { transform: `translateY(${(pop - 1) * 120}px)`, opacity };
+  if (entry === 'swing')
+    return { transform: `rotate(${side * (1 - pop) * 8}deg) scale(${0.9 + 0.1 * pop})`, opacity };
   return { transform: `scale(${0.88 + 0.12 * pop})`, opacity };
 }

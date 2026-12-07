@@ -1,45 +1,68 @@
 /**
- * How fast a reel moves and how it looks (#296: "too slow", "every video looks the same").
- * The look is picked from the reel's title, so each reel differs but a re-render is identical.
+ * How fast a reel moves and how it looks.
+ * #296: "too slow", "every video looks the same".
+ * #300: "no fixed templates, always a little different; only the overall feel stays the same".
+ *
+ * So there are no presets: every number is drawn from a range around one feel
+ * (dark background, heavy type, one bright accent, quick cuts), per reel and again per beat.
+ * Everything is seeded by the reel's title, so a re-render is identical.
  */
 
 export const PACE = {
   /** Voice speed (Edge TTS rate). */
-  rate: '+28%',
+  rate: '+35%',
   /** Breath between beats, seconds. */
-  gap: 0.04,
+  gap: 0.02,
   /** Silence kept after a beat's last word, seconds. */
-  tail: 0.12,
+  tail: 0.1,
   /** Hold after the last beat, seconds. */
-  end: 0.5,
+  end: 0.45,
   /** Longest a picture stays without a punch-in or cut, seconds. */
-  maxStill: 2,
+  maxStill: 1.5,
 } as const;
 
-export type Layout = 'classic' | 'full' | 'split';
-export type CaptionStyle = 'plain' | 'box' | 'tilt';
-export type Entry = 'pop' | 'slide' | 'zoom';
+export type CaptionStyle = 'plain' | 'box' | 'tilt' | 'under';
+export type Entry = 'pop' | 'slide' | 'zoom' | 'drop' | 'swing';
 
+/** The whole reel's look: continuous values, not a pick from a list. */
 export interface Theme {
   /** Highlight color: marked words, pills, boxes (dark text sits on it). */
   accent: string;
   /** Frame background behind photos and text. */
   background: string;
-  layout: Layout;
+  /** The photo fills the screen and text sits on it (about one reel in three). */
+  full: boolean;
+  photoTop: number;
+  photoHeight: number;
+  titleSize: number;
+  titleAlign: 'center' | 'left';
+  /** Degrees; small. */
+  titleTilt: number;
+  captionTop: number;
+  /** Where one-or-two-word story captions sit. */
+  storyCaptionTop: number;
+  /** Base darkening of the photo. */
+  dim: number;
+  /** The caption style this reel leans to (most beats use it, some do not). */
   caption: CaptionStyle;
-  entry: Entry;
+  /** Seed for per-beat choices. */
+  seed: number;
 }
 
-export const THEMES = {
-  accents: ['#ffe14d', '#5cf2b5', '#ff8fc4', '#7fd8ff', '#ffb15c', '#c9a6ff'],
-  backgrounds: ['#000000', '#0b1726', '#1a0e1d', '#0d1c15', '#1c1309'],
-  layouts: ['classic', 'full', 'split'] as Layout[],
-  captions: ['plain', 'box', 'tilt'] as CaptionStyle[],
-  entries: ['pop', 'slide', 'zoom'] as Entry[],
-} as const;
+/** How one beat arrives: varies inside a reel too. */
+export interface BeatLook {
+  entry: Entry;
+  caption: CaptionStyle;
+  /** Degrees the caption leans. */
+  tilt: number;
+  /** -1 or 1: which side things come from. */
+  side: number;
+  /** How hard the picture punches in at this beat. */
+  punch: number;
+}
 
 /** FNV-1a: a small, stable string hash. */
-function hash(s: string): number {
+export function hash(s: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
     h ^= s.charCodeAt(i);
@@ -48,26 +71,109 @@ function hash(s: string): number {
   return h >>> 0;
 }
 
-export function pickTheme(seed: string): Theme {
-  const h = hash(seed);
-  // Different digits of the hash for each choice, so they do not move together.
-  const at = <T>(list: readonly T[], shift: number) =>
-    list[Math.floor(h / 7 ** shift) % list.length]!;
+/** A tiny seeded generator (mulberry32): the same seed gives the same numbers. */
+export function rng(seed: number) {
+  let a = seed >>> 0;
+  const next = () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
   return {
-    accent: at(THEMES.accents, 0),
-    background: at(THEMES.backgrounds, 1),
-    layout: at(THEMES.layouts, 2),
-    caption: at(THEMES.captions, 3),
-    entry: at(THEMES.entries, 4),
+    next,
+    range: (lo: number, hi: number) => lo + (hi - lo) * next(),
+    pick: <T>(list: readonly T[]) => list[Math.floor(next() * list.length)]!,
+  };
+}
+
+function hslHex(h: number, s: number, l: number): string {
+  const a = s * Math.min(l, 1 - l);
+  const f = (n: number) => {
+    const k = (n + h / 30) % 12;
+    const c = l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+    return Math.round(c * 255)
+      .toString(16)
+      .padStart(2, '0');
+  };
+  return `#${f(0)}${f(8)}${f(4)}`;
+}
+
+function luminance(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+}
+
+export function contrast(a: string, b: string): number {
+  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
+  return (x! + 0.05) / (y! + 0.05);
+}
+
+/** Dark text that sits on the accent. */
+export const ON_ACCENT = '#15151a';
+
+/** Any hue, lightened until it reads (≥ 7:1) with dark text on it and on the dark background. */
+function accentFor(hue: number, sat: number, background: string): string {
+  for (let l = 0.66; l <= 0.92; l += 0.02) {
+    const c = hslHex(hue, sat, l);
+    if (contrast(c, ON_ACCENT) >= 7 && contrast(c, background) >= 7) return c;
+  }
+  return '#ffe14d';
+}
+
+export function pickTheme(seed: string): Theme {
+  const s = hash(seed);
+  const r = rng(s);
+  const background = hslHex(r.range(0, 360), r.range(0.2, 0.5), r.range(0.03, 0.09));
+  const accent = accentFor(r.range(0, 360), r.range(0.75, 1), background);
+  const full = r.next() < 0.33;
+  const photoTop = full ? 0 : Math.round(r.range(420, 560));
+  const photoHeight = full ? 1920 : Math.round(r.range(720, 960));
+  return {
+    accent,
+    background,
+    full,
+    photoTop,
+    photoHeight,
+    titleSize: Math.round(r.range(80, 104)),
+    titleAlign: r.next() < 0.6 ? 'center' : 'left',
+    titleTilt: Math.round(r.range(-2, 2) * 10) / 10,
+    captionTop: full
+      ? Math.round(r.range(1120, 1300))
+      : Math.min(1420, photoTop + photoHeight + 40),
+    storyCaptionTop: Math.round(r.range(920, 1280)),
+    dim: full ? r.range(0.35, 0.5) : 0,
+    caption: r.pick(['plain', 'box', 'tilt', 'under'] as const),
+    seed: s,
+  };
+}
+
+/** Per-beat variation: mostly the reel's caption style, entries and leans change beat to beat. */
+export function beatLook(theme: Theme, key: string): BeatLook {
+  const r = rng(theme.seed ^ hash(key));
+  return {
+    entry: r.pick(['pop', 'slide', 'zoom', 'drop', 'swing'] as const),
+    caption: r.next() < 0.7 ? theme.caption : r.pick(['plain', 'box', 'tilt', 'under'] as const),
+    tilt: Math.round(r.range(-3, 3) * 10) / 10,
+    side: r.next() < 0.5 ? -1 : 1,
+    punch: r.range(0.05, 0.11),
   };
 }
 
 /** How hard the picture punches in now: a quick 0.3 s bump at each beat and every PACE.maxStill seconds. */
-export function punch(now: number, beats: number[]): { bump: number; side: number } {
+export function punch(
+  now: number,
+  beats: number[],
+  strength = 0.07,
+): { bump: number; side: number } {
   const last = beats.filter((b) => b <= now).at(-1);
   if (last === undefined) return { bump: 0, side: 0 };
   const k = Math.floor((now - last) / PACE.maxStill);
   const since = now - last - k * PACE.maxStill;
   const n = beats.indexOf(last) + k;
-  return { bump: 0.07 * Math.max(0, 1 - since / 0.3), side: n % 2 ? 1 : -1 };
+  return { bump: strength * Math.max(0, 1 - since / 0.3), side: n % 2 ? 1 : -1 };
 }

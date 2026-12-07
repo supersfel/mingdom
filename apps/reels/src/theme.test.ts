@@ -1,58 +1,82 @@
 import { describe, expect, it } from 'vitest';
-import { PACE, pickTheme, punch, THEMES } from './theme.ts';
+import { beatLook, contrast, ON_ACCENT, PACE, pickTheme, punch } from './theme.ts';
 
-const lum = (hex: string) => {
-  const [r, g, b] = [1, 3, 5].map((i) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-};
-const contrast = (a: string, b: string) => {
-  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
-  return (x! + 0.05) / (y! + 0.05);
-};
+const titles = Array.from({ length: 200 }, (_, i) => `오늘의 논쟁 ${i} 회사 점심 더치페이`);
 
-describe('pickTheme (#296: every reel looks a little different)', () => {
+describe('pickTheme (#300: no presets, always a little different)', () => {
   it('is the same for the same reel, so a re-render matches', () => {
     expect(pickTheme('축의금 5만원 vs 10만원')).toEqual(pickTheme('축의금 5만원 vs 10만원'));
   });
 
-  it('spreads different reels over different looks', () => {
-    const titles = Array.from({ length: 12 }, (_, i) => `오늘의 논쟁 ${i}번 회사 점심 더치페이`);
+  it('never repeats a look across many reels (continuous values, not a list)', () => {
     const looks = titles.map(pickTheme);
-    expect(new Set(looks.map((t) => t.layout)).size).toBeGreaterThanOrEqual(3);
-    expect(new Set(looks.map((t) => t.accent)).size).toBeGreaterThanOrEqual(4);
-    expect(new Set(looks.map((t) => t.caption)).size).toBeGreaterThanOrEqual(2);
+    const keys = new Set(
+      looks.map((t) => `${t.accent}|${t.background}|${t.photoTop}|${t.titleSize}`),
+    );
+    expect(keys.size).toBe(titles.length);
+    expect(new Set(looks.map((t) => t.accent)).size).toBeGreaterThan(100);
   });
 
-  it('keeps every accent readable: dark text on it, and it on the dark background', () => {
-    for (const t of THEMES.accents) {
-      expect(contrast(t, '#15151a'), t).toBeGreaterThanOrEqual(7);
-      for (const bg of THEMES.backgrounds)
-        expect(contrast(t, bg), `${t} on ${bg}`).toBeGreaterThanOrEqual(7);
+  it('keeps the same feel: dark background, readable bright accent, sizes in range', () => {
+    for (const t of titles.map(pickTheme)) {
+      expect(contrast(t.accent, ON_ACCENT), t.accent).toBeGreaterThanOrEqual(7);
+      expect(
+        contrast(t.accent, t.background),
+        `${t.accent} on ${t.background}`,
+      ).toBeGreaterThanOrEqual(7);
+      expect(contrast('#ffffff', t.background)).toBeGreaterThanOrEqual(15);
+      expect(t.titleSize).toBeGreaterThanOrEqual(80);
+      expect(t.titleSize).toBeLessThanOrEqual(104);
+      expect(Math.abs(t.titleTilt)).toBeLessThanOrEqual(2);
+      // Captions stay out of the bottom safe area (420 px).
+      expect(t.captionTop).toBeLessThanOrEqual(1920 - 420 - 60);
+      expect(t.storyCaptionTop).toBeLessThanOrEqual(1920 - 420 - 60);
     }
   });
-});
 
-describe('PACE (#296: faster reels)', () => {
-  it('talks faster and leaves almost no gap between beats', () => {
-    expect(parseInt(PACE.rate, 10)).toBeGreaterThanOrEqual(25);
-    expect(PACE.gap).toBeLessThanOrEqual(0.06);
-    expect(PACE.tail).toBeLessThanOrEqual(0.15);
-  });
-  it('changes the picture at least every ~2 seconds', () => {
-    expect(PACE.maxStill).toBeLessThanOrEqual(2.2);
+  it('fills the screen with the photo in some reels, not all', () => {
+    const full = titles.map(pickTheme).filter((t) => t.full).length;
+    expect(full).toBeGreaterThan(30);
+    expect(full).toBeLessThan(110);
   });
 });
 
-describe('punch (#296: the picture never sits still)', () => {
+describe('beatLook (#300: beats inside one reel differ too)', () => {
+  it('changes entry and lean from beat to beat, the same on every render', () => {
+    const t = pickTheme('지하철 백팩');
+    const looks = ['hook', 'line0', 'line1', 'line2', 'line3', 'vote', 'outro'].map((k) =>
+      beatLook(t, k),
+    );
+    expect(new Set(looks.map((l) => l.entry)).size).toBeGreaterThanOrEqual(3);
+    expect(new Set(looks.map((l) => l.tilt)).size).toBeGreaterThanOrEqual(5);
+    expect(beatLook(t, 'line1')).toEqual(beatLook(t, 'line1'));
+  });
+  it('keeps the reel leaning to one caption style', () => {
+    const t = pickTheme('시댁 김장');
+    const keys = Array.from({ length: 40 }, (_, i) => `line${i}`);
+    const same = keys.filter((k) => beatLook(t, k).caption === t.caption).length;
+    expect(same).toBeGreaterThan(24);
+  });
+});
+
+describe('PACE (#296, #300: faster reels)', () => {
+  it('talks fast and leaves almost no gap between beats', () => {
+    expect(parseInt(PACE.rate, 10)).toBeGreaterThanOrEqual(33);
+    expect(PACE.gap).toBeLessThanOrEqual(0.03);
+    expect(PACE.tail).toBeLessThanOrEqual(0.12);
+  });
+  it('changes the picture at least every 1.5 seconds', () => {
+    expect(PACE.maxStill).toBeLessThanOrEqual(1.5);
+  });
+});
+
+describe('punch', () => {
   it('bumps in at each beat, settles in 0.3 s, and bumps again every PACE.maxStill seconds', () => {
     const beats = [0, 5];
     expect(punch(0, beats).bump).toBeCloseTo(0.07);
     expect(punch(0.35, beats).bump).toBe(0);
     expect(punch(PACE.maxStill, beats).bump).toBeCloseTo(0.07);
-    expect(punch(5, beats).bump).toBeCloseTo(0.07);
+    expect(punch(5, beats, 0.1).bump).toBeCloseTo(0.1);
     expect(punch(PACE.maxStill, beats).side).not.toBe(punch(0, beats).side);
   });
   it('stays still before the first beat', () => {
