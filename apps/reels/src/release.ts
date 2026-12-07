@@ -1,0 +1,47 @@
+import type { Format, Script } from './script.ts';
+
+/**
+ * How a finished reel is stored as a GitHub release (prerelease, tag `reels/…`):
+ * name = title, assets = reel.mp4 + thumb.jpg, body = the post caption + photo credits + a hidden
+ * meta comment. hq's 릴스 tab reads the same format (apps/hq/src/shared/reels.ts).
+ */
+export interface ReelMeta {
+  format: Format;
+  /** Length in seconds, one decimal. */
+  seconds: number;
+}
+
+const META = /<!-- reel (\{.*?\}) -->/;
+const BASE_TAGS = ['#논쟁', '#댓글토론', '#오늘의이슈'];
+
+/** `reels/20261207-0930-card`, in Korean time. */
+export function releaseTag(at: Date, format: Format): string {
+  const k = new Date(at.getTime() + 9 * 3600_000).toISOString();
+  return `reels/${k.slice(0, 10).replace(/-/g, '')}-${k.slice(11, 16).replace(':', '')}-${format}`;
+}
+
+/** The text to paste under the reel when posting. */
+export function caption(s: Script): string {
+  const ask = s.vote
+    ? `${s.vote.question}\n1) ${s.vote.a}\n2) ${s.vote.b}\n댓글로 1 또는 2 남겨 주세요!`
+    : s.outro.show;
+  return `${s.title}\n\n${ask}\n\n${BASE_TAGS.join(' ')}`;
+}
+
+export function releaseBody(s: Script, seconds: number, credits: string[]): string {
+  const meta: ReelMeta = { format: s.format, seconds: Math.round(seconds * 10) / 10 };
+  const photo = credits.length ? `\n\n${[...new Set(credits)].join('\n')}` : '';
+  return `${caption(s)}${photo}\n\n<!-- reel ${JSON.stringify(meta)} -->\n`;
+}
+
+export function readMeta(body: string): ReelMeta | null {
+  const m = META.exec(body);
+  if (!m) return null;
+  try {
+    const x = JSON.parse(m[1]!) as Partial<ReelMeta>;
+    if (typeof x.format !== 'string' || typeof x.seconds !== 'number') return null;
+    return { format: x.format, seconds: x.seconds };
+  } catch {
+    return null;
+  }
+}

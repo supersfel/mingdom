@@ -165,3 +165,48 @@ describe('GET /api/overview', () => {
     ]);
   });
 });
+
+describe('GET /api/reels', () => {
+  const rel = (tag: string, created: string) => ({
+    tag_name: tag,
+    name: tag,
+    body: '<!-- reel {"format":"card","seconds":20} -->',
+    created_at: created,
+    html_url: `https://github.com/o/r/releases/tag/${tag}`,
+    assets: [{ name: 'reel.mp4', browser_download_url: `https://github.com/${tag}.mp4`, size: 1 }],
+  });
+
+  it('lists only reels, newest first', async () => {
+    const loadReleases = vi.fn(async () => [
+      rel('reels/a', '2026-12-06T00:00:00Z'),
+      rel('v1.0.0', '2026-12-08T00:00:00Z'),
+      rel('reels/b', '2026-12-07T00:00:00Z'),
+    ]);
+    const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, loadReleases, now });
+    const res = await app.request('/api/reels');
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { reels: { tag: string }[] };
+    expect(body.reels.map((r) => r.tag)).toEqual(['reels/b', 'reels/a']);
+  });
+
+  it('needs sign-in', async () => {
+    const loadReleases = vi.fn(async () => []);
+    const app = createApp({
+      repo: 'o/r',
+      loadSnapshot: async () => snapshot,
+      loadReleases,
+      getToken: async () => null,
+      now,
+    });
+    expect((await app.request('/api/reels')).status).toBe(401);
+    expect(loadReleases).not.toHaveBeenCalled();
+  });
+
+  it('reuses the list for a short while instead of asking GitHub every time', async () => {
+    const loadReleases = vi.fn(async () => [rel('reels/a', '2026-12-06T00:00:00Z')]);
+    const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, loadReleases, now });
+    await app.request('/api/reels');
+    await app.request('/api/reels');
+    expect(loadReleases).toHaveBeenCalledTimes(1);
+  });
+});

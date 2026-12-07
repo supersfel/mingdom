@@ -6,6 +6,7 @@ import {
   TasksScreen,
   type ScreenProps,
 } from './screens.tsx';
+import { ReelsScreen } from './reels.tsx';
 
 export interface TabDefinition {
   id: string;
@@ -55,5 +56,13 @@ export const TABS: TabDefinition[] = [
     label: '프로젝트',
     icon: icon('M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z'),
     Screen: ProjectsScreen,
+  },
+  {
+    id: 'reels',
+    label: '릴스',
+    icon: icon(
+      'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM10 9v6l5-3z',
+    ),
+    Screen: ReelsScreen,
   },
 ];

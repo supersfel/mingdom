@@ -3,6 +3,7 @@ import { secureHeaders } from 'hono/secure-headers';
 import { summarize, toIssue, toPullRequest } from '../shared/issues.ts';
 import { groupCategories } from '../shared/work.ts';
 import { parseProjectCard } from '../shared/project-card.ts';
+import { toReel, type RawRelease, type Reel } from '../shared/reels.ts';
 import type { Overview } from '../shared/types.ts';
 import { GitHubAuthError, type RepoSnapshot } from './github.ts';
 import { createTripRoutes, type D1Like } from './trip-data.ts';
@@ -10,6 +11,8 @@ import { createTripRoutes, type D1Like } from './trip-data.ts';
 export interface AppOptions {
   repo: string;
   loadSnapshot: (token: string) => Promise<RepoSnapshot>;
+  /** GitHub releases, where apps/reels uploads finished reels. Missing = empty list. */
+  loadReleases?: (token: string) => Promise<RawRelease[]>;
   /**
    * Resolves the GitHub token for a request, or null when the visitor is not signed in.
    * Defaults to "no auth" (empty token) for tests and the local-only server, which supplies its own.
@@ -25,9 +28,17 @@ export interface AppOptions {
   db?: D1Like;
 }
 
+/** Where GitHub release downloads are served from (download link → redirect). */
+const GITHUB_ASSETS = [
+  'https://github.com',
+  'https://objects.githubusercontent.com',
+  'https://release-assets.githubusercontent.com',
+];
+
 export function createApp({
   repo,
   loadSnapshot,
+  loadReleases = async () => [],
   getToken = async () => '',
   now = () => new Date(),
   cacheMs = 10_000,
@@ -64,6 +75,18 @@ export function createApp({
     return overview;
   }
 
+  // Reels change a few times a day; a longer reuse window is fine.
+  let reelsCache: { at: number; reels: Reel[] } | null = null;
+  async function getReels(token: string): Promise<Reel[]> {
+    if (reelsCache && now().getTime() - reelsCache.at < cacheMs * 3) return reelsCache.reels;
+    const reels = (await loadReleases(token))
+      .map(toReel)
+      .filter((r): r is Reel => r !== null)
+      .sort((x, y) => y.createdAt.localeCompare(x.createdAt));
+    reelsCache = { at: now().getTime(), reels };
+    return reels;
+  }
+
   const app = new Hono();
   app.use(
     '*',
@@ -73,7 +96,15 @@ export function createApp({
         scriptSrc: ["'self'"],
         styleSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net'],
         fontSrc: ["'self'", 'https://cdn.jsdelivr.net'],
-        imgSrc: ["'self'", 'data:', 'https://thumb.wikimedia.org', 'https://upload.wikimedia.org'],
+        imgSrc: [
+          "'self'",
+          'data:',
+          'https://thumb.wikimedia.org',
+          'https://upload.wikimedia.org',
+          ...GITHUB_ASSETS,
+        ],
+        // Reel videos: GitHub release downloads redirect to its asset hosts.
+        mediaSrc: ["'self'", ...GITHUB_ASSETS],
         connectSrc: ["'self'"],
         manifestSrc: ["'self'"],
         workerSrc: ["'self'"],
@@ -107,6 +138,21 @@ export function createApp({
       }
       logError(error);
       return c.json({ error: 'GitHub 데이터를 불러오지 못했어요.' }, 502);
+    }
+  });
+
+  app.get('/api/reels', async (c) => {
+    const token = await getToken(c);
+    if (token === null) return c.json({ error: '로그인이 필요해요.' }, 401);
+    try {
+      return c.json({ reels: await getReels(token) });
+    } catch (error) {
+      if (error instanceof GitHubAuthError) {
+        onTokenRejected(c);
+        return c.json({ error: '다시 로그인해 주세요.' }, 401);
+      }
+      logError(error);
+      return c.json({ error: '릴스를 불러오지 못했어요.' }, 502);
     }
   });
 

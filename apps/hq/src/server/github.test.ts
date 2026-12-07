@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fetchRepoSnapshot, GitHubAuthError } from './github.ts';
+import { fetchReleases, fetchRepoSnapshot, GitHubAuthError } from './github.ts';
 
 const graphqlResponse = {
   data: {
@@ -89,6 +89,28 @@ describe('fetchRepoSnapshot with a revoked token', () => {
       async () => new Response('Bad credentials', { status: 401 }),
     );
     await expect(fetchRepoSnapshot({ token: 't', repo: 'a/b', fetchImpl })).rejects.toBeInstanceOf(
+      GitHubAuthError,
+    );
+  });
+});
+
+describe('fetchReleases', () => {
+  it('reads the repo releases with the user token', async () => {
+    const fetchImpl = vi.fn(async (_url: string | URL | Request, _init?: RequestInit) =>
+      Response.json([{ tag_name: 'reels/a' }]),
+    );
+    const list = await fetchReleases({ token: 't', repo: 'o/r', fetchImpl });
+    expect(list).toEqual([{ tag_name: 'reels/a' }]);
+    expect(String(fetchImpl.mock.calls[0]![0])).toBe(
+      'https://api.github.com/repos/o/r/releases?per_page=50',
+    );
+    const headers = fetchImpl.mock.calls[0]![1]!.headers as Record<string, string>;
+    expect(headers.authorization).toBe('Bearer t');
+  });
+
+  it('throws GitHubAuthError on 401', async () => {
+    const fetchImpl = vi.fn(async () => new Response('', { status: 401 }));
+    await expect(fetchReleases({ token: 't', repo: 'o/r', fetchImpl })).rejects.toThrow(
       GitHubAuthError,
     );
   });

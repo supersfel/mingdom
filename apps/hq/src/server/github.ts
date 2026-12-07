@@ -1,3 +1,4 @@
+import type { RawRelease } from '../shared/reels.ts';
 import type { RawIssue, RawPullRequest } from '../shared/types.ts';
 
 export interface RepoSnapshot {
@@ -154,4 +155,24 @@ export async function fetchRepoSnapshot({
     pullRequests: repository.pullRequests.nodes,
     projectFiles,
   };
+}
+
+/** The repo's latest releases (REST), where finished reels are stored. */
+export async function fetchReleases({
+  token,
+  repo,
+  fetchImpl = fetch,
+}: FetchSnapshotOptions): Promise<RawRelease[]> {
+  if (!REPO_PATTERN.test(repo)) throw new Error(`Invalid repo "${repo}", expected owner/name`);
+  const res = await fetchImpl(`https://api.github.com/repos/${repo}/releases?per_page=50`, {
+    headers: {
+      authorization: `Bearer ${token}`,
+      accept: 'application/vnd.github+json',
+      'user-agent': 'mingdom-hq',
+    },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (res.status === 401) throw new GitHubAuthError();
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  return (await res.json()) as RawRelease[];
 }
