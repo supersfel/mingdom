@@ -9,6 +9,48 @@ export interface Topic {
   posts: Post[];
   /** 0–100: more places and more likes = hotter. */
   heat: number;
+  /** 0–1: how much its posts ask people to take a side (the reels concept, #277). */
+  debate: number;
+}
+
+/**
+ * Signs that a title asks readers to pick a side: the comments then argue, which is what the
+ * reels want (a 1 vs 2 vote). Each pattern counts once.
+ */
+const DEBATE_SIGNALS = [
+  /\bvs\b|대\s?결/i,
+  /논쟁|갈림|갈리|호불호|찬반|의견/,
+  /맞나요|맞냐|맞음\?|맞는\s?건가|정상인가|정상임\?/,
+  /어떻게\s?생각|여러분(이라면|은|들은)|어느\s?쪽|누가\s?맞/,
+  /예민한\s?건가|민폐|선\s?넘|오바|에바|이해\s?(가|돼|됨|안)|무례/,
+  /(인가요|일까요|할까요|실래요|하나요|건가요|아님)\s?\??$|\?\s*$/,
+  // A fight already happening somewhere (SNS threads, comment wars).
+  /불타는|난리|갑론을박|싸움|싸우|댓글\s?[\d,]+개/,
+  // Everyday conflicts everyone has an opinion on.
+  /시댁|시어머니|장모|처가|처남|남편|아내|와이프|남친|여친|상사|신입|칼퇴|연봉|축의금|더치페이|결혼식|데이트|집안일|육아/,
+  /단점|장단점|냐는|바보\s?(됐|되)/,
+];
+
+export function debateScore(title: string): number {
+  const hits = DEBATE_SIGNALS.filter((r) => r.test(title)).length;
+  return Math.min(1, hits / 3);
+}
+
+/**
+ * Posts that are arguments in themselves, from any single site, strongest signal first (then likes
+ * within the site). Debates rarely trend on two sites at once, so these are kept apart from topics.
+ */
+export function debates(
+  posts: Post[],
+  { avoid = [], limit = 10 }: { avoid?: string[]; limit?: number } = {},
+): Post[] {
+  return posts
+    .filter((p) => !avoid.some((a) => a !== '' && p.title.includes(a)))
+    .map((p) => ({ p, d: debateScore(p.title) }))
+    .filter((x) => x.d > 0)
+    .sort((a, b) => b.d - a.d || b.p.score - a.p.score)
+    .slice(0, limit)
+    .map((x) => x.p);
 }
 
 /** Endings dropped from the end of a word when what is left still has two or more letters. */
@@ -161,7 +203,8 @@ export function rankTopics(
     .map(([keyword, list]) => {
       const sources = [...new Set(list.map((p) => p.source))];
       const avg = list.reduce((s, p) => s + weight(p), 0) / list.length;
-      return { keyword, list, sources, avg, rank: sources.length + avg };
+      const debate = Math.max(...list.map((p) => debateScore(p.title)));
+      return { keyword, list, sources, avg, debate, rank: sources.length + avg + debate };
     })
     .filter((c) => c.sources.length >= 2)
     .sort((a, b) => b.rank - a.rank);
@@ -179,6 +222,7 @@ export function rankTopics(
       sources: c.sources,
       posts: c.list,
       heat: Math.min(100, Math.round(c.sources.length * 22 + c.avg * 20)),
+      debate: Math.round(c.debate * 100) / 100,
     });
   }
   return topics.slice(0, limit);

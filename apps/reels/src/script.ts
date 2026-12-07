@@ -116,6 +116,9 @@ export function checkScript(x: unknown): string[] {
   ].filter((p) => p !== undefined);
   if (pics.some((p) => !isStr(p) || p.length > LIMITS.pic || !/^[ -~]+$/.test(p)))
     errors.push(`사진 검색어는 영어로 ${LIMITS.pic}자 이하`);
+  // The concept (#277): issue and story reels end on a 1 vs 2 vote; TOP3 asks for a rank instead.
+  if (x.vote === undefined && (x.format === 'card' || x.format === 'story'))
+    errors.push('이슈 정리·썰은 1 vs 2 투표가 꼭 있어야 해요');
   if (x.vote !== undefined) {
     const v = x.vote;
     const ok =
