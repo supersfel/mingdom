@@ -217,3 +217,110 @@ export async function createIssue(
   const { number } = (await res.json()) as { number: number };
   return { number };
 }
+
+/**
+ * The "mingdom" Projects board (CLAUDE.md 1-1). Ids are not secrets; the signed-in token has the
+ * `project` scope, so the dashboard moves cards itself (no PROJECT_TOKEN needed).
+ */
+const BOARD = {
+  project: 'PVT_kwHOBODxms4BuPN9',
+  field: 'PVTSSF_lAHOBODxms4BuPN9zhsUqDI',
+  option: { todo: 'f75ad846', in_progress: '47fc9ee4', done: '98236657' },
+} as const;
+
+async function graphql<T>(
+  token: string,
+  fetchImpl: typeof fetch,
+  query: string,
+  variables: Record<string, string>,
+): Promise<T> {
+  const res = await fetchImpl(ENDPOINT, {
+    method: 'POST',
+    headers: { ...restHeaders(token), 'content-type': 'application/json' },
+    body: JSON.stringify({ query, variables }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (res.status === 401) throw new GitHubAuthError();
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  const body = (await res.json()) as { data?: T; errors?: { message: string }[] };
+  if (body.errors?.length || !body.data)
+    throw new Error(`GitHub GraphQL: ${body.errors?.[0]?.message}`);
+  return body.data;
+}
+
+/** Moves a to-do to a board column; done also closes the issue, and leaving done reopens it. */
+export async function moveTask(
+  { token, repo, fetchImpl = fetch }: FetchSnapshotOptions,
+  number: number,
+  status: 'todo' | 'in_progress' | 'done',
+): Promise<void> {
+  if (!REPO_PATTERN.test(repo)) throw new Error(`Invalid repo "${repo}", expected owner/name`);
+  if (!Number.isInteger(number) || number < 1) throw new Error('bad issue number');
+  const url = `https://api.github.com/repos/${repo}/issues/${number}`;
+  const res = await fetchImpl(url, {
+    headers: restHeaders(token),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (res.status === 401) throw new GitHubAuthError();
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  const issue = (await res.json()) as { node_id: string; state: 'open' | 'closed' };
+
+  const patch =
+    status === 'done' && issue.state === 'open'
+      ? { state: 'closed', state_reason: 'completed' }
+      : status !== 'done' && issue.state === 'closed'
+        ? { state: 'open' }
+        : null;
+  if (patch) {
+    const p = await fetchImpl(url, {
+      method: 'PATCH',
+      headers: { ...restHeaders(token), 'content-type': 'application/json' },
+      body: JSON.stringify(patch),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (p.status === 401) throw new GitHubAuthError();
+    if (!p.ok) throw new Error(`GitHub API ${p.status}`);
+  }
+
+  // Adding an issue that is already on the board returns its existing item.
+  const added = await graphql<{ addProjectV2ItemById: { item: { id: string } } }>(
+    token,
+    fetchImpl,
+    `
+      mutation ($project: ID!, $content: ID!) {
+        addProjectV2ItemById(input: { projectId: $project, contentId: $content }) {
+          item {
+            id
+          }
+        }
+      }
+    `,
+    { project: BOARD.project, content: issue.node_id },
+  );
+  await graphql(
+    token,
+    fetchImpl,
+    `
+      mutation ($project: ID!, $item: ID!, $field: ID!, $option: String!) {
+        updateProjectV2ItemFieldValue(
+          input: {
+            projectId: $project
+            itemId: $item
+            fieldId: $field
+            value: { singleSelectOptionId: $option }
+          }
+        ) {
+          projectV2Item {
+            id
+          }
+        }
+      }
+    `,
+    {
+      project: BOARD.project,
+      item: added.addProjectV2ItemById.item.id,
+      field: BOARD.field,
+      option: BOARD.option[status],
+    },
+  );
+}

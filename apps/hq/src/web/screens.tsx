@@ -18,6 +18,7 @@ import {
   spring,
 } from './ui.tsx';
 import { useInstall } from './install.ts';
+import { addTask, moveTask, TaskForm } from './task-edit.tsx';
 import {
   BottomSheet,
   NowCard,
@@ -357,6 +358,23 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
     (wide ? shown[0] : undefined);
   const sheetTicket = openNumber !== null ? tickets.get(openNumber) : undefined;
   const closeSheet = useCallback(() => setOpenNumber(null), []);
+  const [adding, setAdding] = useState(false);
+  const stopAdding = useCallback(() => setAdding(false), []);
+  const onAdd = useCallback(
+    async (task: Parameters<typeof addTask>[0]) => {
+      await addTask(task);
+      setPicked('todo');
+      refresh();
+    },
+    [refresh],
+  );
+  const onMove = useCallback(
+    async (number: number, status: IssueStatus) => {
+      await moveTask(number, status);
+      refresh();
+    },
+    [refresh],
+  );
 
   const options = [{ key: ALL, name: '전체' }, ...data.categories];
 
@@ -373,6 +391,17 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
           {left > 0 ? `남은 일 ${left}개` : '남은 일이 없어요'}
           {columns.done.length > 0 && ` · 끝낸 일 ${columns.done.length}개`}
         </p>
+        <m.button
+          type="button"
+          className="task-add"
+          whileTap={{ scale: 0.97 }}
+          onClick={() => setAdding(true)}
+        >
+          <span aria-hidden>＋</span> 할 일 추가
+        </m.button>
+        <BottomSheet open={adding} onClose={stopAdding}>
+          {(titleId) => <TaskForm titleId={titleId} onAdd={onAdd} onDone={stopAdding} />}
+        </BottomSheet>
 
         <LayoutGroup id="task-category">
           <div className="chips" role="radiogroup" aria-label="분류">
@@ -460,7 +489,7 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
                 exit={{ opacity: 0, y: -8, transition: { duration: 0.12 } }}
                 transition={spring}
               >
-                <TicketDetail ticket={selected} />
+                <TicketDetail ticket={selected} onMove={onMove} />
               </m.div>
             ) : (
               <m.p
@@ -478,7 +507,9 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
 
       {!wide && (
         <BottomSheet open={sheetTicket !== undefined} onClose={closeSheet}>
-          {(titleId) => sheetTicket && <TicketDetail ticket={sheetTicket} titleId={titleId} />}
+          {(titleId) =>
+            sheetTicket && <TicketDetail ticket={sheetTicket} titleId={titleId} onMove={onMove} />
+          }
         </BottomSheet>
       )}
     </div>

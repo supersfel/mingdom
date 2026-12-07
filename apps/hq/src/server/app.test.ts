@@ -308,3 +308,70 @@ describe('push routes in the app (#262)', () => {
     expect((await local.request('/api/push/key')).status).toBe(404);
   });
 });
+
+describe('task editing (#11)', () => {
+  const loadSnapshot = vi.fn(async () => snapshot);
+  const json = (method: string, body: unknown) => ({
+    method,
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+
+  it('adds a to-do as a labelled issue on the board (Todo)', async () => {
+    const createIssue = vi.fn(async () => ({ number: 300 }));
+    const moveTask = vi.fn(async () => {});
+    const app = createApp({
+      repo: 'o/r',
+      loadSnapshot,
+      getToken: async () => 'tok',
+      now,
+      createIssue,
+      moveTask,
+    });
+    const res = await app.request(
+      '/api/tasks',
+      json('POST', { title: '여행 지도 핀', kind: 'feat' }),
+    );
+    expect(res.status).toBe(201);
+    expect(await res.json()).toEqual({ number: 300 });
+    expect(createIssue).toHaveBeenCalledWith(
+      'tok',
+      expect.objectContaining({ title: '여행 지도 핀', labels: ['type:feat', 'priority:normal'] }),
+    );
+    expect(moveTask).toHaveBeenCalledWith('tok', 300, 'todo');
+  });
+
+  it('moves a to-do between columns', async () => {
+    const moveTask = vi.fn(async () => {});
+    const app = createApp({
+      repo: 'o/r',
+      loadSnapshot,
+      getToken: async () => 'tok',
+      now,
+      moveTask,
+    });
+    expect((await app.request('/api/tasks/5', json('PATCH', { status: 'done' }))).status).toBe(204);
+    expect(moveTask).toHaveBeenCalledWith('tok', 5, 'done');
+    expect((await app.request('/api/tasks/5', json('PATCH', { status: 'nope' }))).status).toBe(400);
+    expect((await app.request('/api/tasks/abc', json('PATCH', { status: 'done' }))).status).toBe(
+      400,
+    );
+  });
+
+  it('needs sign-in and JSON', async () => {
+    const moveTask = vi.fn(async () => {});
+    const out = createApp({ repo: 'o/r', loadSnapshot, getToken: async () => null, now, moveTask });
+    expect((await out.request('/api/tasks/5', json('PATCH', { status: 'done' }))).status).toBe(401);
+    const app = createApp({
+      repo: 'o/r',
+      loadSnapshot,
+      getToken: async () => 'tok',
+      now,
+      moveTask,
+    });
+    expect(
+      (await app.request('/api/tasks/5', { method: 'PATCH', body: 'status=done' })).status,
+    ).toBe(415);
+    expect(moveTask).not.toHaveBeenCalled();
+  });
+});

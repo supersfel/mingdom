@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   createIssue,
+  moveTask,
   fetchReelRequests,
   fetchReleases,
   fetchRepoSnapshot,
@@ -150,5 +151,57 @@ describe('reel request issues', () => {
       body: 'b',
       labels: ['reels:request'],
     });
+  });
+});
+
+describe('moveTask (#11)', () => {
+  type Call = [string, RequestInit | undefined];
+  function github(state: 'open' | 'closed') {
+    const calls: Call[] = [];
+    const fetchImpl = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      calls.push([String(url), init]);
+      const u = String(url);
+      if (u.endsWith('/issues/5') && (init?.method ?? 'GET') === 'GET')
+        return Response.json({ node_id: 'I_5', state });
+      if (u.endsWith('/issues/5')) return Response.json({});
+      const q = JSON.parse(String(init?.body)) as { query: string };
+      if (q.query.includes('addProjectV2ItemById'))
+        return Response.json({ data: { addProjectV2ItemById: { item: { id: 'PVTI_1' } } } });
+      return Response.json({
+        data: { updateProjectV2ItemFieldValue: { projectV2Item: { id: 'PVTI_1' } } },
+      });
+    });
+    return { calls, fetchImpl };
+  }
+
+  it('puts the issue on the board column (adding it if needed)', async () => {
+    const { calls, fetchImpl } = github('open');
+    await moveTask({ token: 't', repo: 'o/r', fetchImpl }, 5, 'in_progress');
+    const gql = calls
+      .filter(([u]) => u.endsWith('/graphql'))
+      .map(([, i]) => JSON.parse(String(i!.body)));
+    expect(gql[0].variables).toEqual({ project: 'PVT_kwHOBODxms4BuPN9', content: 'I_5' });
+    expect(gql[1].variables).toEqual({
+      project: 'PVT_kwHOBODxms4BuPN9',
+      item: 'PVTI_1',
+      field: 'PVTSSF_lAHOBODxms4BuPN9zhsUqDI',
+      option: '47fc9ee4',
+    });
+    expect(calls.some(([, i]) => i?.method === 'PATCH')).toBe(false);
+  });
+
+  it('closes the issue as done, and reopens a done one moved back', async () => {
+    const done = github('open');
+    await moveTask({ token: 't', repo: 'o/r', fetchImpl: done.fetchImpl }, 5, 'done');
+    const close = done.calls.find(([, i]) => i?.method === 'PATCH')!;
+    expect(JSON.parse(String(close[1]!.body))).toEqual({
+      state: 'closed',
+      state_reason: 'completed',
+    });
+
+    const back = github('closed');
+    await moveTask({ token: 't', repo: 'o/r', fetchImpl: back.fetchImpl }, 5, 'todo');
+    const reopen = back.calls.find(([, i]) => i?.method === 'PATCH')!;
+    expect(JSON.parse(String(reopen[1]!.body))).toEqual({ state: 'open' });
   });
 });

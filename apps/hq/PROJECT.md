@@ -84,3 +84,4 @@ GitHub 토큰은 `GITHUB_TOKEN` 환경 변수, 없으면 `gh auth token`을 서�
 - 작업 완료 푸시 알림 (#12)
 - 진행 상태를 GitHub Projects 보드와 연동
 - **폰 알림** (#262, #12): 헤더 🔔 한 번 눌러 켜고 끄기(지원 안 되는 브라우저에선 숨김). Web Push를 라이브러리 없이 WebCrypto로(RFC 8291 암호화·VAPID). VAPID 키는 워커가 처음 쓸 때 만들어 D1 `push_state`에 보관(따로 넣을 비밀값 없음), 구독은 D1 `push_subs`(구독 주소는 알려진 푸시 서비스 https만). Worker cron 5분마다 GitHub를 보고 새 릴스·완료된 이슈(`reels:` 레이블 제외)를 알림, 5개 넘으면 한 개로 묶음. 첫 실행은 기준 시각만 잡아 밀린 알림 없음. 로그인 토큰은 세션 쿠키와 같은 방식으로 암호화해 30일 보관(앱 열 때 갱신), 없으면 공개 API. 알림을 누르면 `#projects/reels`로 바로 릴스 화면
+- **할 일 추가·상태 바꾸기** (#11): 할 일 탭 "＋ 할 일 추가" 시트(한 줄 + 기능·고칠 것·기타) → 이슈 템플릿 모양 이슈 + `type:*`·`priority:normal` + 보드 Todo. 상세의 "할 일·진행 중·완료"를 누르면 바로 보드 칸 이동(완료는 이슈 닫기, 완료에서 되돌리면 다시 열기). 로그인 토큰의 `project` 권한으로 GraphQL `addProjectV2ItemById`·`updateProjectV2ItemFieldValue` 직접 호출(PROJECT_TOKEN 불필요). 비활성 버튼은 투명도 대신 흐린 단색(대비 유지)
