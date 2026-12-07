@@ -56,6 +56,21 @@ describe('PLACES data', () => {
       expect(p.slot, p.id).toBeTruthy();
     }
   });
+  it('has a pin for every visitable spot (only tours and bus routes have none) (#162)', () => {
+    const pinless = PLACES.filter(
+      (p) => !p.coord && !p.id.endsWith('-tour') && !p.id.endsWith('-bus'),
+    );
+    // The two climbing gyms are in neither Wikidata nor OpenStreetMap yet: list only, never guessed.
+    expect(pinless.map((p) => p.id)).toEqual(['knot', 'colorful-rock']);
+  });
+
+  it('takes coordinates only from Wikipedia, Wikidata or OpenStreetMap', () => {
+    for (const p of PLACES.filter((x) => x.coord))
+      expect(p.coord!.source, p.id).toMatch(
+        /^https:\/\/(ja\.wikipedia\.org|www\.wikidata\.org|www\.openstreetmap\.org)\//,
+      );
+  });
+
   it('only pins places whose coordinates come with a source', () => {
     for (const p of PLACES.filter((x) => x.coord)) {
       expect(p.coord!.source, p.id).toMatch(/^https:\/\//);
@@ -157,5 +172,21 @@ describe('groupPlaces', () => {
       ['mine', ['u:1']],
     ]);
     expect(groups[0]!.label).toContain('둘러보기');
+  });
+});
+
+describe('more Nagoya candidates (#162)', () => {
+  const byId = (id: string) => PLACES.find((p) => p.id === id);
+  it('adds the zoo, the garden, the art museum and Osu Kannon with sources and pins', () => {
+    for (const id of ['higashiyama', 'shirotori', 'art-museum', 'osu-kannon']) {
+      const p = byId(id);
+      expect(p, id).toBeDefined();
+      expect(p!.coord, id).toBeDefined();
+      expect(p!.sources.length, id).toBeGreaterThan(0);
+    }
+  });
+  it('marks Tue 1/12 closed where the day after the 1/11 holiday is the rest day', () => {
+    for (const id of ['higashiyama', 'shirotori', 'art-museum'])
+      expect(byId(id)!.closedDates?.['2027-01-12'], id).toMatch(/성인의 날/);
   });
 });

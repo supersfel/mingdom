@@ -3,6 +3,10 @@ import { PLACE_PHOTOS } from './places-photos.ts';
 
 const CHECKED = '2026-12-03';
 const wiki = (title: string) => `https://ja.wikipedia.org/wiki/${encodeURIComponent(title)}`;
+/** Wikidata P625, for articles whose page has no machine-readable coordinate. */
+const wd = (id: string) => `https://www.wikidata.org/wiki/${id}`;
+/** OpenStreetMap object, for shops and baths that have no Wikidata item. */
+const osm = (path: string) => `https://www.openstreetmap.org/${path}`;
 const nagoyaInfo = (path: string): { label: string; url: string } => ({
   label: '나고야 관광 공식',
   url: `https://www.nagoya-info.jp/${path}`,
@@ -11,7 +15,8 @@ const TBD = '시간·요금 아직 확인 못 함 — 출처 사이트에서 확
 
 /**
  * Candidates for the Nagoya + Gero trip (2027-01-12 ~ 01-16).
- * Facts come from the cited pages on `checked`; coordinates only from Wikipedia articles.
+ * Facts come from the cited pages on `checked`; coordinates only from Wikipedia, Wikidata or
+ * OpenStreetMap (checked 2026-12-07), never guessed.
  * Where sources disagree or 2027 info is not out yet, `note` / `checkDates` say so.
  */
 const BASE: Place[] = [
@@ -84,11 +89,102 @@ const BASE: Place[] = [
     },
     note: '2027년 1월 5일~31일 기획전 예정(전시명 미확인).',
     map: '徳川美術館',
+    coord: { lat: 35.18369, lng: 136.93319, source: wd('Q3077236') },
     sources: [
       { label: '공식 이용안내', url: 'https://www.tokugawa-art-museum.jp/visitor-information/' },
       { label: '공식 소식', url: 'https://tokugawa-art-museum.jp/news/20241212102032' },
     ],
     checked: CHECKED,
+  },
+  {
+    id: 'higashiyama',
+    name: '히가시야마 동식물원',
+    ja: '東山動植物園',
+    area: 'nagoya',
+    category: 'sight',
+    blurb: '동물원·식물원·전망탑이 한곳에. 반나절 넉넉히 걷는 곳.',
+    stay: 180,
+    slot: 'morning',
+    hours: '9:00–16:50 (입원 16:30까지)',
+    price: '800엔 (중학생 이하 무료)',
+    closedWeekdays: [1],
+    closedDates: {
+      '2027-01-12': '월요일이 공휴일(1/11 성인의 날)이면 다음 평일이 휴원 — 공식 휴원 규칙 기준',
+    },
+    note: '연말연시 12/29~1/1 휴원. 지하철 히가시야마선 히가시야마코엔역 3번 출구 도보 3분(식물원은 호시가오카역이 편함).',
+    map: '東山動植物園',
+    coord: { lat: 35.15452, lng: 136.98138, source: wiki('東山動植物園') },
+    sources: [
+      {
+        label: '공식 이용 안내',
+        url: 'https://www.higashiyama.city.nagoya.jp/01_annai/01_01kaien/',
+      },
+      { label: '공식 교통', url: 'https://www.higashiyama.city.nagoya.jp/01_annai/01_02koutsu/' },
+    ],
+    checked: '2026-12-07',
+  },
+  {
+    id: 'shirotori',
+    name: '시로토리 정원',
+    ja: '白鳥庭園',
+    area: 'nagoya',
+    category: 'sight',
+    blurb: '아쓰타 신궁 근처 일본식 회유 정원. 겨울엔 조용하게 산책.',
+    stay: 60,
+    slot: 'afternoon',
+    hours: '9:00–17:00 (입원 16:30까지)',
+    price: '300엔 (중학생 이하 무료) · 도쿠가와엔 공통권 480엔',
+    closedWeekdays: [1],
+    closedDates: {
+      '2027-01-12': '월요일이 공휴일(1/11 성인의 날)이면 다음 평일이 휴원 — 공식 휴원 규칙 기준',
+    },
+    note: '연말연시 12/29~1/3 휴원. 가는 길은 공식 접근 페이지 미확인 — 아쓰타 신궁에서 가까움.',
+    map: '白鳥庭園',
+    coord: { lat: 35.12588, lng: 136.9009, source: wd('Q11580565') },
+    sources: [
+      { label: '공식 이용 안내', url: 'https://www.shirotori-garden.jp/guidance/index.html' },
+    ],
+    checked: '2026-12-07',
+  },
+  {
+    id: 'art-museum',
+    name: '나고야시 미술관',
+    ja: '名古屋市美術館',
+    area: 'nagoya',
+    category: 'indoor',
+    blurb: '시라카와 공원 안 미술관. 비·추위 피하기 좋은 실내 코스.',
+    stay: 90,
+    slot: 'afternoon',
+    hours: '9:30–17:00 · 공휴일 아닌 금요일은 20:00까지',
+    price: '상설전 450엔 (특별전은 전시마다 다름)',
+    closedWeekdays: [1],
+    closedDates: {
+      '2027-01-12': '월요일 공휴일(1/11 성인의 날)엔 열고 다음 평일 휴관 — 2026년도 공식 달력 기준',
+    },
+    note: '연말연시 12/29~1/2 휴관, 1/23~2/5 전시 교체 휴관(여행 뒤라 영향 없음). 후시미역 5번 출구 도보 8분, 오스칸논역 2번 출구 도보 7분.',
+    map: '名古屋市美術館',
+    coord: { lat: 35.16384, lng: 136.90102, source: wd('Q469573') },
+    sources: [
+      { label: '공식 달력', url: 'https://art-museum.city.nagoya.jp/guide/calendar/' },
+      { label: '공식 요금', url: 'https://art-museum.city.nagoya.jp/guide/fee/' },
+      { label: '공식 교통', url: 'https://art-museum.city.nagoya.jp/guide/access/' },
+    ],
+    checked: '2026-12-07',
+  },
+  {
+    id: 'osu-kannon',
+    name: '오스 관음',
+    ja: '大須観音',
+    area: 'nagoya',
+    category: 'sight',
+    blurb: '오스 상점가 입구의 큰 절. 상점가 구경과 묶으면 좋음.',
+    stay: 30,
+    slot: 'afternoon',
+    note: '참배 시간·요금은 공식 사이트에서 못 찾음(경내는 보통 무료로 알려짐, 미확인). 지하철 쓰루마이선 오스칸논역 2번 출구 바로 앞. 주차장 없음.',
+    map: '大須観音',
+    coord: { lat: 35.1598, lng: 136.9, source: wd('Q3594052') },
+    sources: [{ label: '공식 접근', url: 'https://www.osu-kannon.jp/access/index.html' }],
+    checked: '2026-12-07',
   },
   {
     id: 'noritake',
@@ -125,6 +221,7 @@ const BASE: Place[] = [
     closedWeekdays: [1],
     note: '아이치 관광 사이트의 중고생·대학생 요금이 다른 곳과 달라 가기 전 확인(052-551-6115).',
     map: 'トヨタ産業技術記念館',
+    coord: { lat: 35.18322, lng: 136.87603, source: wiki('トヨタ産業技術記念館') },
     sources: [
       { label: '아이치 관광', url: 'https://aichinow.pref.aichi.jp/spots/detail/11/' },
       { label: '박물관 협회', url: 'https://www.museum.or.jp/museum/4704' },
@@ -167,6 +264,7 @@ const BASE: Place[] = [
     closedWeekdays: [2],
     note: '화요일 휴관(공휴일이면 다음 날). 마지막 입관이 17:00 / 폐관 30분 전으로 출처마다 다름. 2026.4~2027.3 개관 달력은 공식 PDF에서 확인.',
     map: 'リニア・鉄道館',
+    coord: { lat: 35.04735, lng: 136.84932, source: wd('Q5362576') },
     sources: [
       nagoyaInfo('spot/detail/16/'),
       {
@@ -189,6 +287,7 @@ const BASE: Place[] = [
     closedWeekdays: [1],
     note: '겨울에 정비 휴관이 있음. 박물관 협회 정보에 1/17~2/20 휴관 표기가 있으나 연도 불명 — 2027년 1월 일정은 못 찾음, 052-654-7080 확인.',
     map: '名古屋港水族館',
+    coord: { lat: 35.09069, lng: 136.87824, source: wiki('名古屋港水族館') },
     sources: [{ label: '박물관 협회', url: 'https://www.museum.or.jp/museum/4792' }],
     checked: CHECKED,
   },
@@ -222,6 +321,7 @@ const BASE: Place[] = [
     hours: '9:00–16:30 (입관 16:00, 공통권 15:30)',
     note: '휴관일 표기가 사이트마다 다름(매월 마지막 목요일 2일 전 화요일 등). 12/25~31은 모두 휴관. 2027년 1월 기준 해당일은 1/26으로 여행 기간 밖.',
     map: '熱田神宮 草薙館',
+    coord: { lat: 35.1246, lng: 136.90832, source: wd('Q110259947') },
     sources: [{ label: '아이치 관광', url: 'https://aichinow.pref.aichi.jp/spots/detail/3484/' }],
     checked: CHECKED,
   },
@@ -334,6 +434,7 @@ const BASE: Place[] = [
     },
     note: '공휴일이면 영업. 1/2~1/5는 시간이 다름. 052-671-8686.',
     map: 'あつた蓬莱軒 本店',
+    coord: { lat: 35.12225, lng: 136.90861, source: wd('Q11257724') },
     sources: [
       { label: '구루나비·co-trip 요약', url: 'https://www.nagoya-info.jp/gourmet/detail/13/' },
     ],
@@ -351,6 +452,7 @@ const BASE: Place[] = [
     hours: '9:00–16:30 (L.O.)',
     note: '연중무휴로 표기. 12/31·1/4 특별 영업.',
     map: '宮きしめん 神宮店',
+    coord: { lat: 35.12455, lng: 136.90866, source: osm('node/2610454493') },
     sources: [{ label: '아이치 관광', url: 'https://aichinow.pref.aichi.jp/spots/detail/10/' }],
     checked: CHECKED,
   },
@@ -393,6 +495,7 @@ const BASE: Place[] = [
     },
     note: '예약은 공식 사이트에서. 설비 점검일·연말연시도 휴무, 2027년 1월 견학 달력은 못 찾음 — 예약 화면에서 날짜 확인. 문의 052-408-2000 (9:30~16:00). 주소 기요스시 데라노 하나가사 100. 시음 구성은 제조 사정으로 바뀔 수 있음. 미성년자·운전자는 소프트드링크.',
     map: 'キリンビール名古屋工場',
+    coord: { lat: 35.20987, lng: 136.85136, source: wd('Q134620253') },
     sources: [
       { label: '아이치 관광', url: 'https://www.aichinow.pref.aichi.jp/spots/detail/2684/' },
       {
@@ -491,6 +594,7 @@ const BASE: Place[] = [
     price: '성인 300엔 · 어린이 150엔',
     note: '휴관일 표기가 사이트마다 다름(불정기/기재 없음). 겨울 임시휴업 가능 — 시라카와무라 관광진흥과 05769-6-1311.',
     map: '和田家 白川郷',
+    coord: { lat: 36.26007, lng: 136.90763, source: wd('Q11417969') },
     sources: [
       { label: '국토교통성 다국어', url: 'https://www.mlit.go.jp/tagengo-db/en/R2-00118.html' },
     ],
@@ -508,6 +612,7 @@ const BASE: Place[] = [
     price: '무료',
     note: '겨울 운영 정보가 엇갈림("동계 폐쇄" vs 24시간). 라이트업 때는 예약 필요. 눈길 도보 약 20분, 셔틀(편도 200엔은 2021년 정보).',
     map: '荻町城跡展望台',
+    coord: { lat: 36.263, lng: 136.90856, source: wd('Q131275563') },
     sources: [{ label: '기후 관광', url: 'https://www.kankou-gifu.jp/spot/detail_4861.html' }],
     checked: CHECKED,
   },
@@ -525,6 +630,7 @@ const BASE: Place[] = [
     price: '성인 800엔 · 초중생 400엔',
     note: '연중무휴이나 일부 시설 임시휴업. 12/31·1/1~2는 9–16시. 야간 라이트업(18:00–21:00)은 개최 기간 미확인. 0576-25-2239.',
     map: '下呂温泉合掌村',
+    coord: { lat: 35.8087, lng: 137.25025, source: wd('Q11360703') },
     sources: [{ label: '공식', url: 'https://www.gero-gassho.jp/info/' }],
     checked: CHECKED,
   },
@@ -542,6 +648,7 @@ const BASE: Place[] = [
     closedWeekdays: [4],
     note: '매주 목요일 휴관(공휴일이면 다음 날). 0576-25-3400.',
     map: '下呂発温泉博物館',
+    coord: { lat: 35.81011, lng: 137.24147, source: osm('node/1420976072') },
     sources: [{ label: '기후 관광', url: 'https://www.kankou-gifu.jp/spot/detail_1200.html' }],
     checked: CHECKED,
   },
@@ -560,6 +667,7 @@ const BASE: Place[] = [
     closedWeekdays: [3],
     note: '영업시간이 사이트마다 다름(10:00–22:00 표기도 있음, 오래된 개인 사이트). 요금도 300엔 표기는 옛 정보로 보임. 휴무 수요일(1/13)이니 게로에 머무는 날과 겹치지 않는지 확인.',
     map: '下呂温泉 白鷺の湯',
+    coord: { lat: 35.80932, lng: 137.24143, source: osm('way/714665465') },
     sources: [
       {
         label: '시라사기노유 소개',
