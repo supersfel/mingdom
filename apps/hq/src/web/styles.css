@@ -2690,6 +2690,11 @@ h2 {
   background: var(--green-soft);
   color: var(--green-text);
 }
+/* Shared to that app already (#338) */
+.reel-chip.is-done {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
 .reel-card__title {
   font-size: 16px;
   font-weight: 800;

@@ -25,6 +25,7 @@ const reel = (over: Partial<Reel> = {}): Reel => ({
 const now = new Date('2026-12-07T05:00:00Z');
 
 afterEach(() => {
+  localStorage.clear();
   cleanup();
   vi.restoreAllMocks();
 });
@@ -81,6 +82,9 @@ describe('ReelsView', () => {
     expect(writeText).toHaveBeenCalledWith(`${reel().title} #shorts`);
     expect(click).toHaveBeenCalled();
     await waitFor(() => expect(screen.getByText(/문구를 복사하고 영상을 저장했어요/)).toBeTruthy());
+    // #338: remembers it, on the button and on the list card.
+    expect(screen.getByRole('button', { name: /유튜브 ✓/ })).toBeTruthy();
+    expect(screen.getByText('유튜브 ✓', { selector: '.reel-chip' })).toBeTruthy();
   });
 
   it('says so when there is nothing yet', () => {
