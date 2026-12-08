@@ -6,6 +6,8 @@ import {
   PLATFORM_NAMES,
   PLATFORMS,
   postText,
+  totalViews,
+  viewsLabel,
   REQUEST_FORMATS,
   type Platform,
   TOPIC_MAX,
@@ -233,6 +235,9 @@ export function ReelsView({
                       {isToday(r.createdAt, now) && <span className="reel-chip is-new">오늘</span>}
                       <span className="reel-chip">{length(r)}</span>
                       <PostedChips tag={r.tag} />
+                      {r.stats && (
+                        <span className="reel-chip is-views">조회 {viewsLabel(totalViews(r))}</span>
+                      )}
                     </span>
                     <span className="reel-card__title">{r.title}</span>
                     <span className="reel-card__when">{relativeTimeKo(r.createdAt, now)}</span>

@@ -2690,6 +2690,11 @@ h2 {
   background: var(--green-soft);
   color: var(--green-text);
 }
+/* Recorded views (#321) */
+.reel-chip.is-views {
+  background: var(--text);
+  color: var(--on-text);
+}
 /* Shared to that app already (#338) */
 .reel-chip.is-done {
   background: var(--primary-soft);
