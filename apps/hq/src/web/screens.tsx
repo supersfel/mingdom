@@ -76,6 +76,14 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
         .slice(0, 5),
     [data],
   );
+  // Things only the user can do, kept by Claude in needs:user issues (#325).
+  const asks = useMemo(
+    () =>
+      data.issues.flatMap((i) =>
+        i.status === 'done' ? [] : (i.asks ?? []).map((text) => ({ number: i.number, text })),
+      ),
+    [data.issues],
+  );
   const remaining = stats.inProgress + stats.todo;
   const weekTotal = stats.doneThisWeek + remaining;
   const progress = weekTotal === 0 ? 0 : stats.doneThisWeek / weekTotal;
@@ -93,6 +101,30 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
           onRefresh={refresh}
         />
         <m.div className="stack" variants={listVariants} initial="hidden" animate="show">
+          {asks.length > 0 && (
+            <m.section
+              variants={itemVariants}
+              className="section asks"
+              aria-labelledby="asks-title"
+            >
+              <h2 id="asks-title">확인해 주세요</h2>
+              <ul className="asks__list">
+                {asks.map(({ number, text }) => (
+                  <li key={`${number}-${text}`}>
+                    <m.button
+                      type="button"
+                      className="asks__item"
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() => setOpenNumber(number)}
+                    >
+                      <span className="asks__dot" aria-hidden />
+                      <span>{text}</span>
+                    </m.button>
+                  </li>
+                ))}
+              </ul>
+            </m.section>
+          )}
           <MyApps projects={data.projects} />
 
           <div className="overview">

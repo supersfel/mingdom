@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { categoryOf, groupCategories, issueSummary } from './work.ts';
+import { categoryOf, groupCategories, issueSummary, userAsks } from './work.ts';
 import { toIssue } from './issues.ts';
 import type { Issue, ProjectCard, RawIssue } from './types.ts';
 
@@ -147,5 +147,30 @@ describe('groupCategories', () => {
     );
     expect(cats.map((c) => c.key)).toEqual(['app:web', 'area:repo']);
     expect(cats[0]?.name).toBe('web');
+  });
+});
+
+describe('userAsks (#325: questions Claude keeps for the user)', () => {
+  const body = `## 목표
+물어볼 것
+
+## 지금 쌓인 질문·부탁
+- [ ] 예약 작업 \`reels-auto\` 권한 모드 변경
+- [x] 이미 한 일
+- [ ] 유튜브 계정 만들기 (#321)
+`;
+  it('lists the unchecked items of an issue marked needs:user', () => {
+    expect(userAsks(body, ['needs:user'])).toEqual([
+      '예약 작업 reels-auto 권한 모드 변경',
+      '유튜브 계정 만들기 (#321)',
+    ]);
+  });
+  it('ignores issues without the label, and keeps the list short', () => {
+    expect(userAsks(body, ['type:chore'])).toEqual([]);
+    const many = Array.from({ length: 20 }, (_, i) => `- [ ] 일 ${i}`).join('\n');
+    expect(userAsks(many, ['needs:user'])).toHaveLength(8);
+    expect(userAsks(`- [ ] ${'가'.repeat(300)}`, ['needs:user'])[0]!.length).toBeLessThanOrEqual(
+      120,
+    );
   });
 });

@@ -1,5 +1,5 @@
 import type { Issue, IssueStatus, PullRequest, RawIssue, RawPullRequest, Stats } from './types.ts';
-import { categoryOf, issueSummary } from './work.ts';
+import { categoryOf, issueSummary, userAsks } from './work.ts';
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const BLOCKED_LABEL = 'blocked';
@@ -20,6 +20,15 @@ function statusOf(raw: RawIssue): IssueStatus {
   return hasOpenPr ? 'in_progress' : 'todo';
 }
 
+function asksOf(raw: RawIssue): { asks?: string[] } {
+  if (raw.closedAt) return {};
+  const asks = userAsks(
+    raw.body,
+    raw.labels.nodes.map((l) => l.name),
+  );
+  return asks.length ? { asks } : {};
+}
+
 export function toIssue(raw: RawIssue): Issue {
   const labels = raw.labels.nodes;
   return {
@@ -34,6 +43,7 @@ export function toIssue(raw: RawIssue): Issue {
     closedAt: raw.closedAt,
     summary: issueSummary(raw.body),
     category: categoryOf(labels.map((label) => label.name)),
+    ...asksOf(raw),
   };
 }
 
