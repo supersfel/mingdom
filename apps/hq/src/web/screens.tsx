@@ -6,7 +6,7 @@ import { launcherApps } from '../shared/apps.ts';
 import { retryAfterDeploy } from './reload-on-stale.ts';
 import { ProjectsHome } from './projects.tsx';
 import { displayLabels } from '../shared/labels.ts';
-import { doneRecently } from '../shared/ticket.ts';
+import { doneRecently, prTitle } from '../shared/ticket.ts';
 import { relativeTimeKo } from '../shared/time.ts';
 import type { Category, Issue, IssueStatus, Overview, PullRequest } from '../shared/types.ts';
 import {
@@ -265,7 +265,7 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
                   <LinkRow key={`p${a.item.number}`} href={a.item.url}>
                     <PrIcon state={a.item.state} />
                     <RowText
-                      title={a.item.title}
+                      title={prTitle(a.item.title).title}
                       meta={`PR #${a.item.number} · ${relativeTimeKo(a.at)}`}
                     />
                   </LinkRow>
@@ -566,22 +566,26 @@ export function PullsScreen({ data, loading, refresh }: ScreenProps) {
         <Empty emoji="📭" title="아직 PR이 없어요" />
       ) : (
         <m.div className="list list--pulls" variants={listVariants} initial="hidden" animate="show">
-          {data.pullRequests.map((pr) => (
-            <LinkRow key={pr.number} href={pr.url}>
-              <PrIcon state={pr.state} />
-              <div className="row__text">
-                <p className="row__title">{pr.title}</p>
-                <p className="row__meta">
-                  <span className={`badge badge--${pr.state}`}>{PR_STATE_LABEL[pr.state]}</span>#
-                  {pr.number} · {relativeTimeKo(pr.mergedAt ?? pr.updatedAt)}
-                  <span className="diff">
-                    <span className="diff__add">+{pr.additions}</span>
-                    <span className="diff__del">−{pr.deletions}</span>
-                  </span>
-                </p>
-              </div>
-            </LinkRow>
-          ))}
+          {data.pullRequests.map((pr) => {
+            const { title, tag } = prTitle(pr.title);
+            return (
+              <LinkRow key={pr.number} href={pr.url}>
+                <PrIcon state={pr.state} />
+                <div className="row__text">
+                  <p className="row__title">{title}</p>
+                  <p className="row__meta">
+                    <span className={`badge badge--${pr.state}`}>{PR_STATE_LABEL[pr.state]}</span>
+                    {tag && <span className="row__tag">{tag}</span>}#{pr.number} ·{' '}
+                    {relativeTimeKo(pr.mergedAt ?? pr.updatedAt)}
+                    <span className="diff">
+                      <span className="diff__add">+{pr.additions}</span>
+                      <span className="diff__del">−{pr.deletions}</span>
+                    </span>
+                  </p>
+                </div>
+              </LinkRow>
+            );
+          })}
         </m.div>
       )}
     </>

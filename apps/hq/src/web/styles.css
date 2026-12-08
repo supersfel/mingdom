@@ -3339,3 +3339,10 @@ h2 {
   font-weight: 700;
   color: var(--primary-text);
 }
+
+/* PR tab: "기능 · hq" tag instead of "feat(hq):" in the title */
+.row__tag {
+  margin-right: 6px;
+  font-weight: 700;
+  color: var(--sub);
+}
