@@ -9,6 +9,7 @@ const KNOWN: Record<string, string | null> = {
   'priority:normal': null,
   'priority:low': null,
   'area:repo': '레포',
+  'area:trips': '여행',
   blocked: null, // rendered as a dedicated badge
 };
 

@@ -18,6 +18,7 @@ export function ticketIcon(
     if (icon) return icon;
   }
   if (category === 'area:repo') return '🛠️';
+  if (category === 'area:trips') return '✈️';
   return '📌';
 }
 
