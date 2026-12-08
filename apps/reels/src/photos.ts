@@ -86,10 +86,28 @@ export function photoAt(photos: Photos, order: string[], key: string): Photo | u
 export function simplerQueries(query: string): string[] {
   const words = query.trim().split(/\s+/).filter(Boolean);
   const out = [words.join(' ')];
+  // Shorter tries never keep a filler word: "on table" finds random tables, not the topic (#313).
   for (let n = words.length - 1; n >= 1; n--)
-    for (let i = words.length - n; i >= 0; i--) out.push(words.slice(i, i + n).join(' '));
+    for (let i = words.length - n; i >= 0; i--) {
+      const part = words.slice(i, i + n);
+      if (!part.some((w) => FILLER.has(w.toLowerCase()))) out.push(part.join(' '));
+    }
   return [...new Set(out)];
 }
+const FILLER = new Set([
+  'a',
+  'an',
+  'the',
+  'on',
+  'in',
+  'at',
+  'of',
+  'to',
+  'for',
+  'with',
+  'and',
+  'by',
+]);
 
 /** A reel must not open on an empty frame (#309): lend the first photo found to the hook. */
 export function fillHook(photos: Photos, order: string[]): Photos {

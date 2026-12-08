@@ -62,6 +62,7 @@ describe('what gets read out', () => {
       'reaction0',
       'reaction1',
       'reaction2',
+      'reaction3',
       'vote',
       'outro',
     ]);

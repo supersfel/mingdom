@@ -90,7 +90,10 @@ export function PhotoView({
   dim = 0,
   beats = [],
   strength = 0.07,
+  blur = 0,
 }: {
+  /** Blur in px: a soft backdrop behind the thread panel (#313). */
+  blur?: number;
   photo: Photo | undefined;
   at: number;
   style?: CSSProperties;
@@ -119,7 +122,10 @@ export function PhotoView({
             objectFit: 'cover',
             transform: `scale(${zoom}) translateX(${side * bump * 120}px)`,
             opacity: fade,
-            filter: dim > 0 ? `brightness(${1 - dim})` : undefined,
+            filter:
+              [dim > 0 ? `brightness(${1 - dim})` : '', blur > 0 ? `blur(${blur}px)` : '']
+                .join(' ')
+                .trim() || undefined,
           }}
         />
       )}
@@ -204,110 +210,6 @@ export function CommentPill({ at, accent = INK.yellow }: { at: number; accent?: 
   );
 }
 
-/** "1 or 2 in the comments": two big choices that pop in one after the other. */
-export function VoteScene({
-  question,
-  a,
-  b,
-  at,
-  style,
-  accent = INK.yellow,
-}: {
-  question: string;
-  a: string;
-  b: string;
-  at: number;
-  style?: CSSProperties;
-  accent?: string;
-}) {
-  const q = usePop(at, 12);
-  const one = usePop(at + 0.7, 11);
-  const two = usePop(at + 1.4, 11);
-  const t = useSeconds();
-  if (t < at - 0.05) return null;
-  const choice = (n: 1 | 2, text: string, pop: number, color: string) => (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 28,
-        width: '100%',
-        padding: '26px 34px',
-        borderRadius: 30,
-        background: '#ffffff',
-        color: '#15151a',
-        boxShadow: '0 18px 40px rgba(0,0,0,0.45)',
-        transform: `translateX(${(1 - pop) * (n === 1 ? -140 : 140)}px)`,
-        opacity: pop,
-      }}
-    >
-      <div
-        style={{
-          ...HOOK,
-          width: 96,
-          height: 96,
-          flex: 'none',
-          borderRadius: '50%',
-          background: color,
-          color: '#ffffff',
-          fontSize: 64,
-          display: 'grid',
-          placeItems: 'center',
-        }}
-      >
-        {n}
-      </div>
-      <div style={{ ...HOOK, fontSize: 64, lineHeight: 1.15, wordBreak: 'keep-all' }}>{text}</div>
-    </div>
-  );
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 30,
-        ...style,
-      }}
-    >
-      <div
-        style={{
-          ...HOOK,
-          ...STROKE,
-          fontSize: 88,
-          lineHeight: 1.15,
-          textAlign: 'center',
-          wordBreak: 'keep-all',
-          marginBottom: 10,
-          transform: `scale(${0.85 + 0.15 * q})`,
-          opacity: q,
-        }}
-      >
-        {question}
-      </div>
-      {choice(1, a, one, '#2f6bff')}
-      {choice(2, b, two, '#ff3b5c')}
-      <div
-        style={{
-          marginTop: 10,
-          padding: '16px 32px',
-          borderRadius: 99,
-          background: accent,
-          color: '#15151a',
-          ...HOOK,
-          fontSize: 46,
-          opacity: two,
-          transform: `translateY(${Math.sin((t - at) * 5) * 8}px)`,
-        }}
-      >
-        댓글에 1 또는 2 👇
-      </div>
-    </div>
-  );
-}
-
 /** How a caption or title arrives, per the reel's theme (#296). */
 export function entryStyle(entry: Entry, pop: number, side = 1): CSSProperties {
   const opacity = Math.min(1, pop * 1.6);
@@ -317,96 +219,4 @@ export function entryStyle(entry: Entry, pop: number, side = 1): CSSProperties {
   if (entry === 'swing')
     return { transform: `rotate(${side * (1 - pop) * 8}deg) scale(${0.9 + 0.1 * pop})`, opacity };
   return { transform: `scale(${0.88 + 0.12 * pop})`, opacity };
-}
-
-/**
- * The community post, drawn like a capture (#303). Only the site, the real title and the listed
- * comment count are real; the author is hidden and the body is our own summary.
- */
-export function PostCapture({
-  post,
-  at,
-  tilt = -1,
-  style,
-}: {
-  post: { site: string; title: string; summary: string; comments?: number };
-  at: number;
-  tilt?: number;
-  style?: CSSProperties;
-}) {
-  const pop = usePop(at, 13);
-  const gray = '#5f5f6b';
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        padding: '28px 34px 24px',
-        borderRadius: 28,
-        background: '#ffffff',
-        color: '#15151a',
-        boxShadow: '0 26px 60px rgba(0,0,0,0.55)',
-        transform: `rotate(${tilt}deg) translateY(${(1 - pop) * 80}px) scale(${0.94 + 0.06 * pop})`,
-        opacity: Math.min(1, pop * 1.5),
-        ...style,
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 28 }}>
-        <span
-          style={{
-            padding: '6px 16px',
-            borderRadius: 99,
-            background: '#ececf1',
-            fontWeight: 800,
-          }}
-        >
-          {post.site}
-        </span>
-        <span style={{ color: gray, fontWeight: 600 }}>인기글</span>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 20 }}>
-        <div style={{ width: 52, height: 52, borderRadius: '50%', background: '#d6d6de' }} />
-        {/* The author's name is hidden, like a careful capture. */}
-        <div style={{ width: 150, height: 26, borderRadius: 8, background: '#d6d6de' }} />
-        <span style={{ fontSize: 26, color: gray }}>오늘</span>
-      </div>
-      <div
-        style={{
-          marginTop: 18,
-          fontSize: 54,
-          fontWeight: 900,
-          lineHeight: 1.25,
-          letterSpacing: '-0.02em',
-          wordBreak: 'keep-all',
-        }}
-      >
-        {post.title}
-      </div>
-      <div
-        style={{
-          marginTop: 14,
-          fontSize: 38,
-          fontWeight: 500,
-          lineHeight: 1.45,
-          color: '#33333d',
-          wordBreak: 'keep-all',
-        }}
-      >
-        {post.summary}
-      </div>
-      {post.comments !== undefined && (
-        <div
-          style={{
-            marginTop: 18,
-            paddingTop: 16,
-            borderTop: '2px solid #ececf0',
-            fontSize: 28,
-            fontWeight: 700,
-            color: gray,
-          }}
-        >
-          💬 댓글 {post.comments.toLocaleString('ko-KR')}
-        </div>
-      )}
-    </div>
-  );
 }

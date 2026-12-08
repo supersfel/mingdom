@@ -1,0 +1,469 @@
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { AbsoluteFill, interpolate } from 'remotion';
+import { commentThread } from '../comments.ts';
+import {
+  feedItems,
+  ITEM_STYLE,
+  itemHeight,
+  PANELS,
+  scrollTo,
+  shownUpTo,
+  type FeedItem,
+} from '../feed.ts';
+import type { Script } from '../script.ts';
+import { beatLook, ON_ACCENT, pickTheme, punch, type Theme } from '../theme.ts';
+import { clipOf, type Track } from '../track.ts';
+import { SAFE } from '../video.ts';
+import type { ReelProps } from './Card.tsx';
+import {
+  FONT,
+  HOOK,
+  INK,
+  Marked,
+  PhotoView,
+  STROKE,
+  beatsOf,
+  entryStyle,
+  useBeat,
+  usePhoto,
+  usePop,
+  useSeconds,
+  Voice,
+} from './common.tsx';
+
+/** The thread panel: under the title, above the bottom safe area, wide like a phone capture. */
+const PANEL = { top: 410, left: 40, width: 920, bottom: 1920 - SAFE.bottom + 20 } as const;
+const PANEL_HEIGHT = PANEL.bottom - PANEL.top;
+const PAD = 36;
+const INNER = PANEL.width - PAD * 2;
+/** Room kept under the newest item (estimates are rough; never cut the line being read). */
+const SLACK = 60;
+
+/**
+ * Card and story reels as one scrolling community thread (#313): a big hook first, then the post,
+ * its body read line by line, the comments piling up, the vote and the question. Blurred photo
+ * behind so the screen is always full. Colors, tilt and entries come from the reel's theme (#300).
+ */
+export function Feed({ script, track, photos }: ReelProps) {
+  const theme = pickTheme(script.title);
+  const { key, order } = useBeat(script, track);
+  const { photo, at } = usePhoto(script, track, photos);
+  const now = useSeconds();
+  const items = feedItems(script);
+  const startOf = (beat: string) => clipOf(track, beat)?.start ?? 0;
+  const threadAt = startOf(items[0]!.beat === 'hook' ? (order[1] ?? 'hook') : 'post');
+  const inHook = now < threadAt - 0.05;
+
+  // Real heights of the items on screen, measured after layout (transforms do not change offsetHeight);
+  // the estimate only stands in before the first measure.
+  const list = useRef<HTMLDivElement>(null);
+  const [measured, setMeasured] = useState<number[]>([]);
+  useLayoutEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const hs = [...el.children].map((c) => (c as HTMLElement).offsetHeight);
+    if (hs.join() !== measured.join()) setMeasured(hs);
+  });
+  const heights = items.map((it, i) => measured[i] ?? itemHeight(it, INNER));
+  const shown = shownUpTo(items, order, key);
+  const prevKey = order[order.indexOf(key) - 1] ?? key;
+  const from = scrollTo(heights, shownUpTo(items, order, prevKey), PANEL_HEIGHT - SLACK);
+  const to = scrollTo(heights, shown, PANEL_HEIGHT - SLACK);
+  const scroll = interpolate(now, [startOf(key), startOf(key) + 0.35], [from, to], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const { bump } = punch(now, beatsOf(track), 0.04);
+  const tone = PANELS[theme.panel];
+  const comments = commentThread(script.reactions ?? [], script.title);
+  let c = 0;
+
+  return (
+    <AbsoluteFill style={{ fontFamily: FONT, color: INK.white, background: theme.background }}>
+      <PhotoView
+        photo={photo}
+        at={at}
+        beats={beatsOf(track)}
+        dim={inHook ? 0.25 : 0.55}
+        blur={inHook ? 0 : 14}
+        style={{ inset: 0 }}
+      />
+      <Header script={script} theme={theme} at={threadAt} inHook={inHook} />
+      {!inHook && (
+        <Panel at={threadAt} theme={theme} bump={bump} tone={tone}>
+          <div ref={list} style={{ transform: `translateY(${-scroll}px)` }}>
+            {items.slice(0, shown).map((it, i) => {
+              const comment = it.kind === 'comment' ? comments[c++] : undefined;
+              return (
+                <div key={i} style={{ display: 'flow-root' }}>
+                  <Item
+                    item={it}
+                    script={script}
+                    theme={theme}
+                    tone={tone}
+                    at={startOf(it.beat)}
+                    current={it.beat === key}
+                    comment={comment}
+                    count={script.post?.comments ?? script.reactions?.length ?? 0}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </Panel>
+      )}
+      <Voice track={track} />
+    </AbsoluteFill>
+  );
+}
+
+/** The hook: huge in the middle first, then it shrinks up into the title bar when the thread comes in. */
+function Header({
+  script,
+  theme,
+  at,
+  inHook,
+}: {
+  script: Script;
+  theme: Theme;
+  at: number;
+  inHook: boolean;
+}) {
+  const now = useSeconds();
+  const pop = usePop(0, 11);
+  const look = beatLook(theme, 'hook');
+  const move = interpolate(now, [at - 0.05, at + 0.3], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const size = interpolate(move, [0, 1], [124, 68]);
+  const top = interpolate(move, [0, 1], [760, SAFE.top - 10]);
+  const site = script.post?.site;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top,
+        left: SAFE.left,
+        width: 1080 - SAFE.left - SAFE.right + 60,
+        textAlign: inHook ? 'center' : theme.titleAlign,
+        rotate: `${theme.titleTilt * (1 - move * 0.5)}deg`,
+        ...(inHook ? entryStyle(look.entry, pop, look.side) : {}),
+      }}
+    >
+      {site && move > 0.5 && (
+        <span
+          style={{
+            display: 'inline-block',
+            marginBottom: 10,
+            padding: '6px 18px',
+            borderRadius: 99,
+            background: theme.accent,
+            color: ON_ACCENT,
+            fontWeight: 800,
+            fontSize: 30,
+          }}
+        >
+          {site} 인기글
+        </span>
+      )}
+      <div
+        style={{
+          ...HOOK,
+          ...STROKE,
+          fontSize: size,
+          lineHeight: 1.15,
+          wordBreak: 'keep-all',
+        }}
+      >
+        <Marked text={script.hook.text} mark={script.hook.highlight} accent={theme.accent} />
+      </div>
+    </div>
+  );
+}
+
+function Panel({
+  at,
+  theme,
+  bump,
+  tone,
+  children,
+}: {
+  at: number;
+  theme: Theme;
+  bump: number;
+  tone: (typeof PANELS)[keyof typeof PANELS];
+  children: ReactNode;
+}) {
+  const pop = usePop(at, 14);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: PANEL.top,
+        left: PANEL.left,
+        width: PANEL.width,
+        height: PANEL_HEIGHT,
+        overflow: 'hidden',
+        borderRadius: 34,
+        background: tone.bg,
+        color: tone.text,
+        padding: `${PAD - 8}px ${PAD}px 0`,
+        boxSizing: 'border-box',
+        boxShadow: '0 30px 80px rgba(0,0,0,0.6)',
+        transform: `translateY(${(1 - pop) * 260}px) rotate(${theme.titleTilt / 3}deg) scale(${1 + bump * 0.5})`,
+        opacity: Math.min(1, pop * 1.6),
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function Item({
+  item,
+  script,
+  theme,
+  tone,
+  at,
+  current,
+  comment,
+  count,
+}: {
+  item: FeedItem;
+  script: Script;
+  theme: Theme;
+  tone: (typeof PANELS)[keyof typeof PANELS];
+  at: number;
+  current: boolean;
+  comment: ReturnType<typeof commentThread>[number] | undefined;
+  count: number;
+}) {
+  const pop = usePop(at, 13);
+  const t = useSeconds();
+  const look = beatLook(theme, item.beat);
+  const st = ITEM_STYLE[item.kind];
+  // Inside the list only sideways or scaling entries: a vertical drop would overlap the item above.
+  const entry = look.entry === 'drop' ? 'slide' : look.entry;
+  const enter: CSSProperties = item.kind === 'post' ? {} : entryStyle(entry, pop, look.side);
+  // The comment being read gets an accent bar on its left.
+  const bar: CSSProperties = current
+    ? { boxShadow: `inset 10px 0 0 ${theme.accent}`, paddingLeft: 26 }
+    : {};
+
+  if (item.kind === 'post')
+    return (
+      <div style={{ paddingBottom: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 28 }}>
+          <span
+            style={{
+              padding: '6px 16px',
+              borderRadius: 99,
+              background: tone.chip,
+              fontWeight: 800,
+            }}
+          >
+            {script.post?.site ?? '커뮤니티'}
+          </span>
+          {/* The author's name is hidden, like a careful capture. */}
+          <span style={{ width: 140, height: 24, borderRadius: 8, background: tone.line }} />
+          <span style={{ color: tone.sub }}>오늘</span>
+        </div>
+        <div
+          style={{
+            marginTop: 18,
+            fontSize: st.font,
+            fontWeight: 900,
+            lineHeight: 1.25,
+            letterSpacing: '-0.02em',
+            wordBreak: 'keep-all',
+          }}
+        >
+          {item.text}
+        </div>
+      </div>
+    );
+
+  if (item.kind === 'line') {
+    const line = script.lines[Number(item.beat.slice(4))];
+    return (
+      <div
+        style={{
+          padding: '6px 0 14px',
+          fontSize: st.font,
+          fontWeight: current ? 700 : 500,
+          lineHeight: 1.38,
+          color: current ? tone.text : tone.sub,
+          wordBreak: 'keep-all',
+          ...enter,
+        }}
+      >
+        <Marked
+          text={item.text}
+          mark={line?.mark ?? ''}
+          accent={theme.accent}
+          markStyle={{
+            background: theme.accent,
+            color: ON_ACCENT,
+            borderRadius: 8,
+            padding: '0 6px',
+          }}
+        />
+      </div>
+    );
+  }
+
+  if (item.kind === 'comment' && comment) {
+    const first = item.beat === 'reaction0';
+    return (
+      <>
+        {first && (
+          <div
+            style={{
+              marginTop: 10,
+              padding: '18px 0 6px',
+              borderTop: `2px solid ${tone.line}`,
+              fontSize: 30,
+              fontWeight: 800,
+            }}
+          >
+            댓글 {count.toLocaleString('ko-KR')}
+          </div>
+        )}
+        <div
+          style={{
+            display: 'flex',
+            gap: 20,
+            padding: '18px 0',
+            marginLeft: item.reply ? 70 : 0,
+            borderBottom: `2px solid ${tone.line}`,
+            ...bar,
+            ...enter,
+          }}
+        >
+          {item.reply && <div style={{ fontSize: 40, color: tone.sub, marginLeft: -50 }}>ㄴ</div>}
+          <div
+            style={{
+              width: 72,
+              height: 72,
+              flex: 'none',
+              borderRadius: '50%',
+              background: comment.avatar,
+              color: '#ffffff',
+              display: 'grid',
+              placeItems: 'center',
+              fontSize: 32,
+              fontWeight: 800,
+            }}
+          >
+            {comment.nick.slice(0, 1)}
+          </div>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontSize: 28 }}>
+              <span style={{ fontWeight: 800 }}>{comment.nick}</span>
+              <span style={{ color: tone.sub, marginLeft: 12 }}>{comment.ago}</span>
+            </div>
+            <div
+              style={{
+                marginTop: 4,
+                fontSize: st.font,
+                fontWeight: 700,
+                lineHeight: 1.35,
+                wordBreak: 'keep-all',
+              }}
+            >
+              {item.text}
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (item.kind === 'vote' && script.vote) {
+    const choice = (n: 1 | 2, text: string, color: string, delay: number) => (
+      <Choice key={n} n={n} at={at + delay} border={tone.line}>
+        <div
+          style={{
+            ...HOOK,
+            width: 74,
+            height: 74,
+            flex: 'none',
+            borderRadius: '50%',
+            background: color,
+            color: '#ffffff',
+            fontSize: 48,
+            display: 'grid',
+            placeItems: 'center',
+          }}
+        >
+          {n}
+        </div>
+        <div style={{ ...HOOK, fontSize: 52, lineHeight: 1.15, wordBreak: 'keep-all' }}>{text}</div>
+      </Choice>
+    );
+    return (
+      <div style={{ padding: '26px 0 20px', ...enter }}>
+        <div style={{ ...HOOK, fontSize: st.font, lineHeight: 1.2 }}>🗳️ {script.vote.question}</div>
+        {choice(1, script.vote.a, '#2f6bff', 0.5)}
+        {choice(2, script.vote.b, '#d6294a', 1)}
+      </div>
+    );
+  }
+
+  // The question that ends the reel, with the "comment below" call.
+  return (
+    <div style={{ padding: '30px 0 40px', textAlign: 'center', ...enter }}>
+      <div style={{ ...HOOK, fontSize: st.font, lineHeight: 1.2, wordBreak: 'keep-all' }}>
+        {item.text}
+      </div>
+      <div
+        style={{
+          display: 'inline-block',
+          marginTop: 26,
+          padding: '16px 32px',
+          borderRadius: 99,
+          background: theme.accent,
+          color: ON_ACCENT,
+          ...HOOK,
+          fontSize: 42,
+          transform: `translateY(${Math.sin((t - at) * 5) * 6}px)`,
+        }}
+      >
+        댓글로 알려 주세요 👇
+      </div>
+    </div>
+  );
+}
+
+/** A vote choice row that slides in from its side. */
+function Choice({
+  n,
+  at,
+  border,
+  children,
+}: {
+  n: 1 | 2;
+  at: number;
+  border: string;
+  children: ReactNode;
+}) {
+  const p = usePop(at, 11);
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 22,
+        marginTop: 16,
+        padding: '18px 24px',
+        borderRadius: 22,
+        border: '3px solid ' + border,
+        transform: 'translateX(' + (1 - p) * (n === 1 ? -120 : 120) + 'px)',
+        opacity: p,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
