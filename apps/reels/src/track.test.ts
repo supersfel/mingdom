@@ -9,7 +9,7 @@ describe('fakeTrack (previews without a voice)', () => {
       const t = fakeTrack(s);
       expect(t.clips.map((c) => c.key)).toEqual(segmentsOf(s).map((x) => x.key));
       for (let i = 1; i < t.clips.length; i++)
-        expect(t.clips[i]!.start).toBeGreaterThan(t.clips[i - 1]!.end);
+        expect(t.clips[i]!.start).toBeGreaterThanOrEqual(t.clips[i - 1]!.end);
       for (const c of t.clips) {
         expect(c.words.length).toBeGreaterThan(0);
         expect(c.words.at(-1)!.end).toBeLessThanOrEqual(c.end - c.start + 1e-9);

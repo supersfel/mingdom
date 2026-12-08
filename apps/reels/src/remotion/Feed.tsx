@@ -69,7 +69,7 @@ export function Feed({ script, track, photos }: ReelProps) {
   const prevKey = order[order.indexOf(key) - 1] ?? key;
   const from = scrollTo(heights, shownUpTo(items, order, prevKey), PANEL_HEIGHT - SLACK);
   const to = scrollTo(heights, shown, PANEL_HEIGHT - SLACK);
-  const scroll = interpolate(now, [startOf(key), startOf(key) + 0.35], [from, to], {
+  const scroll = interpolate(now, [startOf(key), startOf(key) + 0.22], [from, to], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -132,7 +132,7 @@ function Header({
   const now = useSeconds();
   const pop = usePop(0, 11);
   const look = beatLook(theme, 'hook');
-  const move = interpolate(now, [at - 0.05, at + 0.3], [0, 1], {
+  const move = interpolate(now, [at - 0.05, at + 0.22], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -195,7 +195,7 @@ function Panel({
   tone: (typeof PANELS)[keyof typeof PANELS];
   children: ReactNode;
 }) {
-  const pop = usePop(at, 14);
+  const pop = usePop(at, 16, 240);
   return (
     <div
       style={{
@@ -239,7 +239,7 @@ function Item({
   comment: ReturnType<typeof commentThread>[number] | undefined;
   count: number;
 }) {
-  const pop = usePop(at, 13);
+  const pop = usePop(at, 16, 260);
   const t = useSeconds();
   const look = beatLook(theme, item.beat);
   const st = ITEM_STYLE[item.kind];
@@ -405,8 +405,8 @@ function Item({
     return (
       <div style={{ padding: '26px 0 20px', ...enter }}>
         <div style={{ ...HOOK, fontSize: st.font, lineHeight: 1.2 }}>🗳️ {script.vote.question}</div>
-        {choice(1, script.vote.a, '#2f6bff', 0.5)}
-        {choice(2, script.vote.b, '#d6294a', 1)}
+        {choice(1, script.vote.a, '#2f6bff', 0.25)}
+        {choice(2, script.vote.b, '#d6294a', 0.5)}
       </div>
     );
   }
@@ -448,7 +448,7 @@ function Choice({
   border: string;
   children: ReactNode;
 }) {
-  const p = usePop(at, 11);
+  const p = usePop(at, 14, 240);
   return (
     <div
       style={{
