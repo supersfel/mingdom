@@ -4,6 +4,7 @@
 
 - 모든 개발은 Claude Code가 바이브 코딩으로 진행합니다. 지시는 폰에서 합니다.
 - 작업 규칙은 [CLAUDE.md](CLAUDE.md)에, 반복 작업 절차는 [.claude/skills](.claude/skills)에 있습니다.
+- **이 환경을 내 것으로 세팅하려면** → [docs/setup/README.md](docs/setup/README.md) (사람이 할 일 + Claude에게 붙여넣을 프롬프트)
 
 ## 구조
 
