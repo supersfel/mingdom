@@ -65,7 +65,7 @@ describe('ReelsView', () => {
     expect(screen.getByText('지난 릴스')).toBeTruthy();
   });
 
-  it('opens a reel with a player, a download link and caption copy', async () => {
+  it('opens a reel with a player, a download link and one button per app (#319)', async () => {
     const writeText = vi.fn(async () => {});
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     show(<ReelsView requests={[]} onRequest={async () => {}} reels={[reel()]} now={now} />);
@@ -73,9 +73,14 @@ describe('ReelsView', () => {
     const save = await screen.findByRole('link', { name: /저장/ });
     expect(save.getAttribute('href')).toBe(reel().video);
     expect(document.querySelector('video')?.getAttribute('src')).toBe(reel().video);
-    await userEvent.click(screen.getByRole('button', { name: /캡션 복사/ }));
-    expect(writeText).toHaveBeenCalledWith(reel().caption);
-    await waitFor(() => expect(screen.getByText(/복사했어요/)).toBeTruthy());
+    for (const name of ['유튜브', '인스타', '틱톡'])
+      expect(screen.getByRole('button', { name: new RegExp(name) })).toBeTruthy();
+    // No file sharing here (like a PC): copies the YouTube title and saves the video instead.
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    await userEvent.click(screen.getByRole('button', { name: /유튜브/ }));
+    expect(writeText).toHaveBeenCalledWith(`${reel().title} #shorts`);
+    expect(click).toHaveBeenCalled();
+    await waitFor(() => expect(screen.getByText(/문구를 복사하고 영상을 저장했어요/)).toBeTruthy());
   });
 
   it('says so when there is nothing yet', () => {

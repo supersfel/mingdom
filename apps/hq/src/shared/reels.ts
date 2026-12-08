@@ -51,9 +51,10 @@ export function toReel(r: RawRelease): Reel | null {
   const body = r.body ?? '';
   const m = meta(body);
   const lines = body.replace(META, '').split('\n');
-  const credits = lines.filter((l) => l.startsWith('사진:')).map((l) => l.trim());
+  const isCredit = (l: string) => /^(사진|일러스트):/.test(l);
+  const credits = lines.filter(isCredit).map((l) => l.trim());
   const caption = lines
-    .filter((l) => !l.startsWith('사진:'))
+    .filter((l) => !isCredit(l))
     .join('\n')
     .trim();
   return {
@@ -70,6 +71,45 @@ export function toReel(r: RawRelease): Reel | null {
     sizeMb: Math.round(video.size / 1_000_000),
   };
 }
+
+/* ───────────── Posting (#319) ───────────── */
+
+export const PLATFORMS = ['youtube', 'instagram', 'tiktok'] as const;
+export type Platform = (typeof PLATFORMS)[number];
+export const PLATFORM_NAMES: Record<Platform, string> = {
+  youtube: '유튜브',
+  instagram: '인스타',
+  tiktok: '틱톡',
+};
+const PLATFORM_TAGS: Record<Platform, string> = {
+  youtube: '#shorts',
+  instagram: '#릴스 #썰',
+  tiktok: '#틱톡 #썰',
+};
+/** YouTube's title limit. */
+const YT_TITLE_MAX = 100;
+
+/**
+ * The text to paste when posting on each app. YouTube's Shorts upload only asks for a title
+ * (one line, ≤ 100 chars); Instagram and TikTok take the whole caption plus the photo credits
+ * (CC BY photos must be credited where they are shown).
+ */
+export function postText(reel: Reel, platform: Platform): string {
+  const tags = PLATFORM_TAGS[platform];
+  if (platform === 'youtube') {
+    const room = YT_TITLE_MAX - tags.length - 1;
+    const title = reel.title.replace(/\s+/g, ' ').trim();
+    const cut = title.length > room ? `${title.slice(0, room - 1)}…` : title;
+    return `${cut} ${tags}`;
+  }
+  const credits = reel.credits.length ? `\n\n${reel.credits.join('\n')}` : '';
+  return `${reel.caption} ${tags}${credits}`;
+}
+
+const REEL_TAG = /^reels\/[0-9]{8}-[0-9]{4}-[a-z0-9]+$/;
+export const isReelTag = (tag: string) => REEL_TAG.test(tag);
+/** Same-origin copy of a reel's video (GitHub downloads send no CORS headers, so share needs it). */
+export const videoPath = (tag: string) => `/api/reels/video?tag=${encodeURIComponent(tag)}`;
 
 export function formatLabel(format: string): string {
   return (

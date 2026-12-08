@@ -2750,6 +2750,43 @@ h2 {
   background: var(--text);
   color: var(--on-text);
 }
+.reel-post__apps .reel-action {
+  white-space: nowrap;
+}
+.reel-action:disabled {
+  cursor: progress;
+}
+/* 올리기: one button per app (#319) */
+.reel-post {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reel-post__label {
+  margin: 4px 0 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+.reel-post__apps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.reel-post__note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sub);
+}
+.reel-post__save {
+  align-self: flex-start;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+  text-decoration: none;
+}
 /* 릴스 요청 (#272) */
 .reel-ask {
   display: flex;
@@ -2902,6 +2939,10 @@ h2 {
   }
   .reels__side .reel-player__credits {
     text-align: left;
+  }
+  /* Narrow side column: one app per row, never a word broken across lines (#319). */
+  .reels__side .reel-post__apps {
+    grid-template-columns: 1fr;
   }
 }
 
