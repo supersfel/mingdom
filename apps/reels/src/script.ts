@@ -29,7 +29,7 @@ export interface Script {
    */
   post?: { site: string; title: string; summary: string; comments?: number };
   /** Card reels: what people said, summarized in our own words (never quoted). */
-  reactions?: { text: string }[];
+  reactions?: { text: string; reply?: boolean }[];
   /** TOP3 reels: rank 1..3, the third is revealed last. */
   items?: { rank: 1 | 2 | 3; title: string; note: string; pic?: string }[];
   /** A 1-or-2 poll before the outro (card/story): the easiest comment anyone can leave. */
@@ -162,11 +162,23 @@ export function checkScript(x: unknown): string[] {
   }
   if (x.mood !== 'calm' && x.mood !== 'fun') errors.push('말투는 calm·fun 중 하나예요');
 
-  if (x.format === 'card') {
+  // Comments carry the reel (#313): a card has 2~6, a story 2~4. Any of them can be a reply.
+  if (x.format === 'card' || x.format === 'story') {
     const r = x.reactions;
-    if (!Array.isArray(r) || r.length < 2 || r.length > 3) errors.push('카드형은 반응 2~3개');
-    else if (!r.every((t) => isObj(t) && isStr(t.text) && t.text.length <= LIMITS.reaction))
-      errors.push(`반응은 ${LIMITS.reaction}자 이하`);
+    const [min, max] = x.format === 'card' ? [2, 6] : [2, 4];
+    const name = x.format === 'card' ? '카드형' : '사연형';
+    if (!Array.isArray(r) || r.length < min || r.length > max)
+      errors.push(`${name}은 반응 ${min}~${max}개`);
+    else if (
+      !r.every(
+        (t) =>
+          isObj(t) &&
+          isStr(t.text) &&
+          t.text.length <= LIMITS.reaction &&
+          (t.reply === undefined || typeof t.reply === 'boolean'),
+      )
+    )
+      errors.push(`반응은 ${LIMITS.reaction}자 이하, reply는 true/false`);
   }
   if (x.format === 'top3') {
     const items = x.items;
@@ -221,6 +233,7 @@ export const SAMPLES: Record<Format, Script> = {
     ],
     reactions: [
       { text: '앞으로 메면 앞사람 등 찌르는 건 똑같지 않음?' },
+      { text: '그래도 뒤로 메면 모르고 치잖아', reply: true },
       { text: '그냥 손에 들면 다 해결됨ㅋㅋ' },
       { text: '출근길 2호선 타보면 이 말 나옴' },
     ],
@@ -252,6 +265,10 @@ export const SAMPLES: Record<Format, Script> = {
         show: '다음 주 물량 2배',
         pic: 'delivery boxes',
       },
+    ],
+    reactions: [
+      { text: '세 배 주고 사는 사람이 더 신기함' },
+      { text: '맛있으면 그럴 수도 있지', reply: true },
     ],
     vote: { question: '여러분이라면?', a: '줄 서서 먹는다', b: '안 먹는다' },
     outro: { say: '먹어 본 사람 후기 댓글로 부탁해요.', show: '먹어 본 사람 후기 좀' },

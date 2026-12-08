@@ -130,3 +130,13 @@ describe('fillHook (#309: never open a reel on an empty frame)', () => {
     expect(fillHook({}, ['hook'])).toEqual({});
   });
 });
+
+describe('simplerQueries skips filler words (#313)', () => {
+  it('never searches for "on table" or a lone "on"', () => {
+    const q = simplerQueries('house keys on table');
+    expect(q[0]).toBe('house keys on table');
+    expect(q.slice(1)).not.toContain('on table');
+    expect(q.slice(1)).not.toContain('on');
+    expect(q[1]).toBe('house keys');
+  });
+});

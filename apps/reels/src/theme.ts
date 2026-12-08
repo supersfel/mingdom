@@ -47,6 +47,8 @@ export interface Theme {
   caption: CaptionStyle;
   /** Seed for per-beat choices. */
   seed: number;
+  /** The thread capture looks like a light or a dark app (#313). */
+  panel: 'light' | 'dark';
 }
 
 /** How one beat arrives: varies inside a reel too. */
@@ -149,6 +151,8 @@ export function pickTheme(seed: string): Theme {
     dim: full ? r.range(0.35, 0.5) : 0,
     caption: r.pick(['plain', 'box', 'tilt', 'under'] as const),
     seed: s,
+    // Own stream so older looks stay the same.
+    panel: rng(s ^ 0x9e3779b9).next() < 0.5 ? 'light' : 'dark',
   };
 }
 

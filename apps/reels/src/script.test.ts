@@ -19,8 +19,26 @@ describe('reel script', () => {
     expect(errors.some((e) => e.includes('강조'))).toBe(true);
   });
 
-  it('keeps a card reel to two or three reactions', () => {
+  it('keeps a card reel to two to six comments (#313: comments carry the reel)', () => {
     expect(checkScript({ ...SAMPLES.card, reactions: [] }).join()).toMatch(/반응/);
+    const r = (n: number) => Array.from({ length: n }, (_, i) => ({ text: `댓글 ${i}` }));
+    expect(
+      checkScript({ ...SAMPLES.card, lines: SAMPLES.card.lines.slice(0, 1), reactions: r(6) }),
+    ).toEqual([]);
+    expect(checkScript({ ...SAMPLES.card, reactions: r(7) }).join()).toMatch(/반응/);
+  });
+
+  it('wants two to four comments in a story too, and any comment can be a reply', () => {
+    const reactions = [{ text: '맞는 말' }, { text: '그건 아니지', reply: true }];
+    expect(checkScript({ ...SAMPLES.story, reactions })).toEqual([]);
+    const { reactions: _none, ...bare } = SAMPLES.story;
+    expect(checkScript(bare).join()).toMatch(/사연형은 반응 2~4개/);
+    expect(
+      checkScript({
+        ...SAMPLES.story,
+        reactions: [{ text: 'x', reply: 'yes' as unknown as boolean }],
+      }).join(),
+    ).toMatch(/반응/);
   });
 
   it('a top 3 has exactly ranks 1, 2, 3', () => {
