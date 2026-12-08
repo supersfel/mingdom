@@ -701,9 +701,16 @@ const BASE: Place[] = [
     hours: '8:30–17:00 (입장 16:30까지)',
     price: '성인 800엔 · 초중생 400엔',
     note: '연중무휴이나 일부 시설 임시휴업. 12/31·1/1~2는 9–16시. 야간 라이트업(18:00–21:00)은 개최 기간 미확인. 0576-25-2239.',
+    access: {
+      text: 'JR 게로역 앞 노히버스 약 6분 → 갓쇼무라 정류장 하차 바로 (역에서 도보 약 20분)',
+      source: 'https://www.gero-gassho.jp/access/',
+    },
     map: '下呂温泉合掌村',
     coord: { lat: 35.8087, lng: 137.25025, source: wd('Q11360703') },
-    sources: [{ label: '공식', url: 'https://www.gero-gassho.jp/info/' }],
+    sources: [
+      { label: '공식', url: 'https://www.gero-gassho.jp/info/' },
+      { label: '공식 교통(2023.10 기준)', url: 'https://www.gero-gassho.jp/access/' },
+    ],
     checked: CHECKED,
   },
   {
