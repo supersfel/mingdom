@@ -95,6 +95,10 @@ const BASE: Place[] = [
         '월요일이 공휴일(1/11 성인의 날)이면 다음 화요일 휴관 — 2026년 1월은 이 패턴이었음. 2027은 미확인',
     },
     note: '2027년 1월 5일~31일 기획전 예정(전시명 미확인).',
+    access: {
+      text: '나고야역 10번 승강장 시영버스 → 도쿠가와엔신데키 하차 도보 3분',
+      source: 'https://www.tokugawa-art-museum.jp/visitor-information/',
+    },
     map: '徳川美術館',
     coord: { lat: 35.18369, lng: 136.93319, source: wd('Q3077236') },
     sources: [
@@ -196,6 +200,10 @@ const BASE: Place[] = [
     stay: 30,
     slot: 'afternoon',
     note: '참배 시간·요금은 공식 사이트에서 못 찾음(경내는 보통 무료로 알려짐, 미확인). 지하철 쓰루마이선 오스칸논역 2번 출구 바로 앞. 주차장 없음.',
+    access: {
+      text: '지하철 쓰루마이선 오스칸논역 2번 출구 바로 앞',
+      source: 'https://www.osu-kannon.jp/access/index.html',
+    },
     map: '大須観音',
     coord: { lat: 35.1598, lng: 136.9, source: wd('Q3594052') },
     sources: [{ label: '공식 접근', url: 'https://www.osu-kannon.jp/access/index.html' }],
