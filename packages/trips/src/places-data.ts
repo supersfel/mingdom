@@ -7,6 +7,9 @@ const wiki = (title: string) => `https://ja.wikipedia.org/wiki/${encodeURICompon
 const wd = (id: string) => `https://www.wikidata.org/wiki/${id}`;
 /** OpenStreetMap object, for shops and baths that have no Wikidata item. */
 const osm = (path: string) => `https://www.openstreetmap.org/${path}`;
+/** Japan's GSI address search, for a shop's official address that no map database has yet. */
+const gsi = (address: string) =>
+  `https://msearch.gsi.go.jp/address-search/AddressSearch?q=${encodeURIComponent(address)}`;
 const nagoyaInfo = (path: string): { label: string; url: string } => ({
   label: '나고야 관광 공식',
   url: `https://www.nagoya-info.jp/${path}`,
@@ -16,7 +19,7 @@ const TBD = '시간·요금 아직 확인 못 함 — 출처 사이트에서 확
 /**
  * Candidates for the Nagoya + Gero trip (2027-01-12 ~ 01-16).
  * Facts come from the cited pages on `checked`; coordinates only from Wikipedia, Wikidata or
- * OpenStreetMap (checked 2026-12-07), never guessed.
+ * OpenStreetMap (checked 2026-12-07), or GSI geocoding of an official address (2026-12-08), never guessed.
  * Where sources disagree or 2027 info is not out yet, `note` / `checkDates` say so.
  */
 const BASE: Place[] = [
@@ -471,6 +474,8 @@ const BASE: Place[] = [
     closedWeekdays: [1],
     note: '여름·연말연시 임시휴업 있음 — 가기 전 공식 사이트 확인. 마루노우치역 8번 출구 도보 7분, 나고야역 도보 20분. 신발 대여 여부는 미확인.',
     map: 'ボルダリングハウスノット 名古屋',
+    // Address from climbing-net (名古屋市西区那古野1-35-13), geocoded by GSI on 2026-12-08.
+    coord: { lat: 35.176144, lng: 136.89209, source: gsi('愛知県名古屋市西区那古野一丁目35-13') },
     sources: [
       { label: '공식', url: 'https://www.bouldering-knot.com/' },
       { label: '클라이밍넷', url: 'https://www.climbing-net.com/gym_detail/knot/' },
@@ -516,8 +521,10 @@ const BASE: Place[] = [
     stay: 120,
     slot: 'night',
     hours: '평일 10:00–22:30 · 주말·공휴일 10:00–21:00',
-    note: '시내에서 멀 수 있음(항구구). 휴무일 미확인.',
+    note: '주소 나고야시 미나토구 스나리초 3-14 (공식). 나고야역에서 남쪽으로 직선 약 6km라 시내에서 멂. 휴무일 미확인.',
     map: 'カラフルロック 名古屋',
+    // Address from the official page (名古屋市港区須成町3-14), geocoded by GSI on 2026-12-08.
+    coord: { lat: 35.11515, lng: 136.872711, source: gsi('愛知県名古屋市港区須成町三丁目14') },
     sources: [{ label: '공식', url: 'https://colorfulrock.com/am/' }],
     checked: CHECKED,
   },
