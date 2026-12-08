@@ -41,7 +41,9 @@ describe('reelsLive', () => {
     });
   });
   it('says what is coming when nothing is going on', () => {
-    expect(reelsLive({ reels: [], requests: [] }, new Date()).line).toBe('하루 3번 새로 만들어요');
+    expect(reelsLive({ reels: [], requests: [] }, new Date()).line).toBe(
+      '매일 아침 하나씩 새로 만들어요',
+    );
   });
 });
 

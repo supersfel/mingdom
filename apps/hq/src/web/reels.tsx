@@ -170,7 +170,7 @@ export function ReelsView({
             <span aria-hidden>🎬</span>
             아직 만든 릴스가 없어요.
             <br />
-            하루 3개씩 자동으로 만들어서 여기에 올려 드려요.
+            매일 아침 하나씩 자동으로 만들어서 여기에 올려 드려요.
           </p>
         </div>
       </div>

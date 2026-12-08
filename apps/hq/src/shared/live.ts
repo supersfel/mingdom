@@ -21,7 +21,7 @@ export function reelsLive(
   ];
   return {
     today: today.length,
-    line: parts.length ? parts.join(' · ') : '하루 3번 새로 만들어요',
+    line: parts.length ? parts.join(' · ') : '매일 아침 하나씩 새로 만들어요',
     thumbs: today.flatMap((r) => (r.thumb ? [r.thumb] : [])).slice(0, 3),
   };
 }
