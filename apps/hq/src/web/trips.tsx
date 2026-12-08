@@ -51,6 +51,7 @@ import {
 } from '@mingdom/trips';
 import type { ScreenProps } from './screens.tsx';
 import { useWide } from './tickets.tsx';
+import { retryAfterDeploy } from './reload-on-stale.ts';
 import { CourseList } from './trips-course-item.tsx';
 import { useTripStore, type TripStore } from './trip-store.ts';
 import { AddPlaceForm, NotesPanel, ReviewForm } from './trips-notes.tsx';
@@ -585,7 +586,7 @@ function Candidates({
   );
 }
 
-const TripMap = lazy(() => import('./trip-map.tsx'));
+const TripMap = lazy(() => retryAfterDeploy(() => import('./trip-map.tsx')));
 
 /** The 지도 view: every candidate as a pin; tapping one shows its card under the map (#163). */
 function PinsView({
