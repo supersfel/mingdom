@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { doneRecently, ticketIcon, ticketTitle, ticketTone } from './ticket.ts';
+import { doneRecently, prTitle, ticketIcon, ticketTitle, ticketTone } from './ticket.ts';
 
 describe('ticketTitle', () => {
   it('drops a short "area:" prefix, since the icon already says where it belongs', () => {
@@ -55,5 +55,22 @@ describe('doneRecently', () => {
 describe('trip tickets', () => {
   it('get a plane', () => {
     expect(ticketIcon('area:trips', [])).toBe('✈️');
+  });
+});
+
+describe('prTitle (PR tab in plain words)', () => {
+  it('moves "feat(hq):" into a short tag and drops the trailing issue number', () => {
+    expect(prTitle('feat(hq): 릴스를 올린 앱에 ✓ 표시 (#338)')).toEqual({
+      title: '릴스를 올린 앱에 ✓ 표시',
+      tag: '기능 · hq',
+    });
+    expect(prTitle('fix(trips): 클라이밍장 핀')).toEqual({
+      title: '클라이밍장 핀',
+      tag: '수정 · trips',
+    });
+    expect(prTitle('chore: 정리')).toEqual({ title: '정리', tag: '정리' });
+  });
+  it('leaves other titles alone', () => {
+    expect(prTitle('그냥 제목')).toEqual({ title: '그냥 제목', tag: null });
   });
 });

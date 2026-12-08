@@ -8,6 +8,28 @@ export function ticketTitle(title: string): string {
   return match?.[2]?.trim() || title;
 }
 
+const PR_KIND: Record<string, string> = {
+  feat: '기능',
+  fix: '수정',
+  refactor: '정리',
+  perf: '성능',
+  chore: '정리',
+  docs: '문서',
+  test: '테스트',
+  style: '정리',
+  ci: '자동화',
+};
+const CONVENTIONAL = /^(\w+)(?:\(([^)]{1,20})\))?!?:\s*(.+)$/;
+
+/** "feat(hq): 릴스 ✓ 표시 (#338)" → { title: "릴스 ✓ 표시", tag: "기능 · hq" }: the PR tab in plain words. */
+export function prTitle(raw: string): { title: string; tag: string | null } {
+  const m = CONVENTIONAL.exec(raw.trim());
+  const kind = m && PR_KIND[m[1]!.toLowerCase()];
+  if (!m || !kind) return { title: raw, tag: null };
+  const title = m[3]!.replace(/\s*\(#\d+\)\s*$/, '').trim() || raw;
+  return { title, tag: m[2] ? `${kind} · ${m[2]}` : kind };
+}
+
 export function ticketIcon(
   category: string,
   projects: readonly { slug: string; icon: string }[],

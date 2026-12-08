@@ -153,6 +153,14 @@ describe('App', () => {
     expect(screen.queryByRole('region', { name: '확인해 주세요' })).toBeNull();
   });
 
+  it('shows PR titles in plain words with a small tag', async () => {
+    window.history.replaceState(null, '', '/#pulls');
+    render(<App />);
+    expect(await screen.findByText('대시보드')).toBeInTheDocument();
+    expect(screen.getByText('기능 · hq')).toBeInTheDocument();
+    expect(screen.queryByText('feat(hq): 대시보드')).toBeNull();
+  });
+
   it('opens my apps straight from the home tab', async () => {
     render(<App />);
     const apps = await screen.findByRole('region', { name: '내 앱' });
