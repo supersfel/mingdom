@@ -5,7 +5,10 @@ const GOAL_HEADING = /^#{1,6}\s*목표\s*$/;
 
 const AREA_NAMES: Record<string, { name: string; description: string }> = {
   'area:repo': { name: '레포·작업 방식', description: '개발 규칙, 스킬, 자동화, 공용 설정' },
-  'area:trips': { name: '여행', description: '나고야·게로 여행 일정·후보·코스 (hq 프로젝트 탭 안)' },
+  'area:trips': {
+    name: '여행',
+    description: '나고야·게로 여행 일정·후보·코스 (hq 프로젝트 탭 안)',
+  },
   etc: { name: '기타', description: '아직 분류하지 않은 작업' },
 };
 
