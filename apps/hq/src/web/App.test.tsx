@@ -297,6 +297,22 @@ describe('App', () => {
     window.history.replaceState(null, '', '/');
   });
 
+  it('follows a notification tapped while the app is already open (only the #part changes)', async () => {
+    render(<App />);
+    await screen.findByRole('region', { name: '내 앱' });
+    act(() => {
+      window.history.replaceState(null, '', '/#projects/reels');
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(await screen.findByRole('heading', { name: '릴스' })).toBeInTheDocument();
+    act(() => {
+      window.history.replaceState(null, '', '/#projects/travel');
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+    expect(await screen.findByRole('button', { name: '프로젝트로 돌아가기' })).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole('heading', { name: '릴스' })).toBeNull());
+  });
+
   it('shows what is being worked on, with descriptions and categories', async () => {
     render(<App />);
     const now = await screen.findByRole('region', { name: '지금 하는 일' });

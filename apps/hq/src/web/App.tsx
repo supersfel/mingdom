@@ -1,5 +1,5 @@
 import { AnimatePresence, LayoutGroup, LazyMotion, MotionConfig, m } from 'motion/react';
-import { Suspense, useCallback, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { TABS } from './tabs.tsx';
 import { ErrorState, LoginState, Skeleton, ease, spring } from './ui.tsx';
 import { useOverview } from './useOverview.ts';
@@ -25,6 +25,13 @@ export function App() {
     const address = next === TABS[0]?.id ? window.location.pathname : `#${next}`;
     window.history.replaceState(window.history.state, '', address);
     window.scrollTo({ top: 0 });
+  }, []);
+
+  // A notification tapped while the app is open only changes the #part (no reload): follow it.
+  useEffect(() => {
+    const follow = () => setTabId(tabFromAddress());
+    window.addEventListener('hashchange', follow);
+    return () => window.removeEventListener('hashchange', follow);
   }, []);
 
   const tab = TABS.find((t) => t.id === tabId) ?? TABS[0];
