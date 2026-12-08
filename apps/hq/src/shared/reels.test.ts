@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 import {
   checkRequest,
   formatLabel,
+  isReelTag,
   isToday,
+  postText,
+  videoPath,
   requestIssue,
   toReel,
   toRequest,
@@ -166,6 +169,49 @@ describe('reel requests', () => {
   it('names an empty topic as today’s pick', () => {
     expect(requestIssue({ topic: '', format: 'top3' }).title).toBe(
       '릴스 요청: 오늘 화제에서 (TOP3)',
+    );
+  });
+});
+
+describe('posting a reel (#319)', () => {
+  const reel = toReel(release())!;
+
+  it('counts the いらすとや line as a credit, not part of the caption', () => {
+    const r = toReel(
+      release({ body: body.replace('사진: Kaeru · CC BY', '일러스트: いらすとや') }),
+    )!;
+    expect(r.credits).toEqual(['사진: Annie Mole · CC BY', '일러스트: いらすとや']);
+    expect(r.caption).not.toMatch(/いらすとや/);
+  });
+
+  it('gives YouTube one short title line with #shorts', () => {
+    const t = postText(reel, 'youtube');
+    expect(t).not.toMatch(/\n/);
+    expect(t.length).toBeLessThanOrEqual(100);
+    expect(t).toMatch(/^출근길 지하철 백팩/);
+    expect(t).toMatch(/#shorts/);
+    const long = postText({ ...reel, title: '가'.repeat(120) }, 'youtube');
+    expect(long.length).toBeLessThanOrEqual(100);
+    expect(long).toMatch(/#shorts$/);
+  });
+
+  it('gives Instagram and TikTok the whole caption, credits and their own tags', () => {
+    const ig = postText(reel, 'instagram');
+    expect(ig).toMatch(/댓글로 1 또는 2/);
+    expect(ig).toMatch(/사진: Annie Mole · CC BY/);
+    expect(ig).toMatch(/#릴스/);
+    const tt = postText(reel, 'tiktok');
+    expect(tt).toMatch(/사진: Kaeru · CC BY/);
+    expect(tt).toMatch(/#틱톡/);
+    expect(tt).not.toMatch(/#릴스/);
+  });
+
+  it('serves a reel video only for a real reels tag', () => {
+    expect(isReelTag('reels/20261208-1606-story')).toBe(true);
+    expect(isReelTag('reels/../../x')).toBe(false);
+    expect(isReelTag('v1.0.0')).toBe(false);
+    expect(videoPath('reels/20261208-1606-story')).toBe(
+      '/api/reels/video?tag=reels%2F20261208-1606-story',
     );
   });
 });

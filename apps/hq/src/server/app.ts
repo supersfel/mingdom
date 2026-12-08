@@ -5,6 +5,7 @@ import { groupCategories } from '../shared/work.ts';
 import { parseProjectCard } from '../shared/project-card.ts';
 import {
   checkRequest,
+  isReelTag,
   requestIssue,
   toReel,
   toRequest,
@@ -49,6 +50,8 @@ export interface AppOptions {
   db?: D1Like;
   /** Encrypts the signed-in token for the push cron (worker: sealSession). Missing = not stored. */
   seal?: (token: string) => Promise<string>;
+  /** Downloads a release asset (follows GitHub's redirect). Injected in tests. */
+  fetchAsset?: (url: string) => Promise<Response>;
 }
 
 /** Where GitHub release downloads are served from (download link → redirect). */
@@ -72,6 +75,7 @@ export function createApp({
   onTokenRejected = () => {},
   db,
   seal = async () => '',
+  fetchAsset = (url) => fetch(url, { redirect: 'follow' }),
 }: AppOptions) {
   // Only finished results are shared between requests. Never share a pending promise: on Workers a
   // promise started by one request can never settle in another once the first one ends (client
@@ -192,6 +196,32 @@ export function createApp({
       }
       logError(error);
       return c.json({ error: '릴스를 불러오지 못했어요.' }, 502);
+    }
+  });
+
+  // The phone's share sheet needs the video as a file, and GitHub downloads send no CORS headers,
+  // so the signed-in app gets a same-origin copy. Only videos of our own listed reels (#319).
+  app.get('/api/reels/video', async (c) => {
+    const token = await getToken(c);
+    if (token === null) return c.json({ error: '로그인이 필요해요.' }, 401);
+    const tag = c.req.query('tag') ?? '';
+    if (!isReelTag(tag)) return c.json({ error: '릴스가 아니에요.' }, 400);
+    try {
+      const reel = (await getReels(token)).reels.find((r) => r.tag === tag);
+      if (!reel) return c.json({ error: '없는 릴스예요.' }, 404);
+      const res = await fetchAsset(reel.video);
+      if (!res.ok || !res.body) throw new Error(`asset ${res.status}`);
+      const headers = new Headers({ 'content-type': 'video/mp4' });
+      const length = res.headers.get('content-length');
+      if (length) headers.set('content-length', length);
+      return new Response(res.body, { status: 200, headers });
+    } catch (error) {
+      if (error instanceof GitHubAuthError) {
+        onTokenRejected(c);
+        return c.json({ error: '다시 로그인해 주세요.' }, 401);
+      }
+      logError(error);
+      return c.json({ error: '영상을 받지 못했어요.' }, 502);
     }
   });
 

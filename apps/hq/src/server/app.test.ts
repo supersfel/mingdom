@@ -214,6 +214,49 @@ describe('GET /api/reels', () => {
   });
 });
 
+describe('GET /api/reels/video (#319: phone shares the file to YouTube/Instagram/TikTok)', () => {
+  const tag = 'reels/20261208-1606-story';
+  const loadReleases = async () => [
+    {
+      tag_name: tag,
+      name: '층간소음',
+      body: '',
+      created_at: '2026-12-08T07:06:00Z',
+      html_url: `https://github.com/o/r/releases/tag/${tag}`,
+      assets: [
+        { name: 'reel.mp4', browser_download_url: 'https://github.com/o/r/reel.mp4', size: 3 },
+      ],
+    },
+  ];
+  const base = { repo: 'o/r', loadSnapshot: async () => snapshot, loadReleases, now };
+
+  it('streams the video of a listed reel from the same origin', async () => {
+    const fetchAsset = vi.fn(async () => new Response('mp4', { status: 200 }));
+    const app = createApp({ ...base, fetchAsset });
+    const res = await app.request(`/api/reels/video?tag=${encodeURIComponent(tag)}`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toBe('video/mp4');
+    expect(res.headers.get('cache-control')).not.toMatch(/public/);
+    expect(await res.text()).toBe('mp4');
+    expect(fetchAsset).toHaveBeenCalledWith('https://github.com/o/r/reel.mp4');
+  });
+
+  it('fetches nothing for a tag that is not one of our reels, or without sign-in', async () => {
+    const fetchAsset = vi.fn(async () => new Response('x'));
+    const app = createApp({ ...base, fetchAsset });
+    expect((await app.request('/api/reels/video?tag=..%2Fetc')).status).toBe(400);
+    expect((await app.request('/api/reels/video?tag=reels%2F20261201-0000-card')).status).toBe(404);
+    const out = createApp({ ...base, fetchAsset, getToken: async () => null });
+    expect((await out.request(`/api/reels/video?tag=${encodeURIComponent(tag)}`)).status).toBe(401);
+    expect(fetchAsset).not.toHaveBeenCalled();
+  });
+
+  it('says so when GitHub does not hand the file over', async () => {
+    const app = createApp({ ...base, fetchAsset: async () => new Response('', { status: 500 }) });
+    expect((await app.request(`/api/reels/video?tag=${encodeURIComponent(tag)}`)).status).toBe(502);
+  });
+});
+
 describe('reel requests API', () => {
   const base = { repo: 'o/r', loadSnapshot: async () => snapshot, now };
 

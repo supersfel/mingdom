@@ -3,7 +3,11 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import {
   formatLabel,
   isToday,
+  PLATFORM_NAMES,
+  PLATFORMS,
+  postText,
   REQUEST_FORMATS,
+  type Platform,
   TOPIC_MAX,
   type Reel,
   type ReelRequest,
@@ -12,6 +16,7 @@ import {
   withSent,
 } from '../shared/reels.ts';
 import { relativeTimeKo } from '../shared/time.ts';
+import { browserShareDeps, shareVideo, type ShareResult } from './share.ts';
 import { BottomSheet, useWide } from './tickets.tsx';
 import { ErrorState, ScreenHeader, Skeleton, listVariants, itemVariants, spring } from './ui.tsx';
 
@@ -354,18 +359,61 @@ function RequestForm({
   );
 }
 
-function ReelPlayer({ reel, titleId }: { reel: Reel; titleId?: string }) {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(reel.caption);
-      setCopied(true);
-      navigator.vibrate?.(8);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
+const POST_NOTES: Record<ShareResult | 'idle' | 'busy', string> = {
+  idle: '누르면 문구가 복사되고 공유 창이 떠요. 앱을 고르고 붙여넣기만 하면 돼요.',
+  busy: '영상 준비 중이에요…',
+  shared: '문구는 복사돼 있어요. 앱에서 붙여넣고 올려 주세요.',
+  saved: '문구를 복사하고 영상을 저장했어요. 앱에서 영상을 고르고 붙여넣어 주세요.',
+  again: '영상이 준비됐어요. 한 번만 더 눌러 주세요.',
+  cancelled: '문구는 복사돼 있어요. 다시 누르면 공유 창이 떠요.',
+  failed: '영상을 못 받았어요. 잠시 뒤 다시 눌러 주세요.',
+};
+
+/** One button per app: copies that app's text and opens the share sheet with the video (#319). */
+function PostButtons({ reel }: { reel: Reel }) {
+  const [state, setState] = useState<{ on: Platform | null; note: keyof typeof POST_NOTES }>({
+    on: null,
+    note: 'idle',
+  });
+  const post = async (platform: Platform) => {
+    if (state.note === 'busy') return;
+    setState({ on: platform, note: 'busy' });
+    navigator.vibrate?.(8);
+    const note = await shareVideo(
+      { tag: reel.tag, text: postText(reel, platform) },
+      browserShareDeps(),
+    );
+    setState({ on: platform, note });
   };
+  return (
+    <div className="reel-player__actions reel-post">
+      <p className="reel-post__label">어디에 올릴까요?</p>
+      <div className="reel-post__apps" role="group" aria-label="올리기">
+        {PLATFORMS.map((p) => (
+          <m.button
+            key={p}
+            type="button"
+            className={`reel-action ${state.on === p ? 'is-main' : ''}`}
+            whileTap={{ scale: 0.95 }}
+            disabled={state.note === 'busy'}
+            onClick={() => void post(p)}
+          >
+            {PLATFORM_NAMES[p]}
+            {state.on === p && state.note === 'busy' ? '…' : ''}
+          </m.button>
+        ))}
+      </div>
+      <p className="reel-post__note" role="status">
+        {POST_NOTES[state.note]}
+      </p>
+      <a className="reel-post__save" href={reel.video} download>
+        ⬇ 영상만 저장 <small>{reel.sizeMb}MB</small>
+      </a>
+    </div>
+  );
+}
+
+function ReelPlayer({ reel, titleId }: { reel: Reel; titleId?: string }) {
   return (
     <div className="reel-player">
       <h2 id={titleId} className="reel-player__title">
@@ -379,14 +427,7 @@ function ReelPlayer({ reel, titleId }: { reel: Reel; titleId?: string }) {
         playsInline
         preload="metadata"
       />
-      <div className="reel-player__actions">
-        <a className="reel-action is-main" href={reel.video} download>
-          ⬇ 저장 <small>{reel.sizeMb}MB</small>
-        </a>
-        <button type="button" className="reel-action" onClick={() => void copy()}>
-          {copied ? '복사했어요 ✓' : '캡션 복사'}
-        </button>
-      </div>
+      <PostButtons key={reel.tag} reel={reel} />
       {reel.credits.length > 0 && (
         <p className="reel-player__credits">{reel.credits.join(' · ')}</p>
       )}
