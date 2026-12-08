@@ -153,11 +153,19 @@ const BASE: Place[] = [
     closedDates: {
       '2027-01-12': '월요일이 공휴일(1/11 성인의 날)이면 다음 평일이 휴원 — 공식 휴원 규칙 기준',
     },
-    note: '연말연시 12/29~1/3 휴원. 가는 길은 공식 접근 페이지 미확인 — 아쓰타 신궁에서 가까움.',
+    note: '연말연시 12/29~1/3 휴원. 가나야마역 북쪽 출구에서 시영버스 가나야마25 → 시로토리바시 하차 도보 약 6분도 됨.',
+    access: {
+      text: '지하철 메이조선 아쓰타진구니시역 4번 출구 도보 약 10분',
+      source: 'https://www.shirotori-garden.jp/access/access-22047/index.html',
+    },
     map: '白鳥庭園',
     coord: { lat: 35.12588, lng: 136.9009, source: wd('Q11580565') },
     sources: [
       { label: '공식 이용 안내', url: 'https://www.shirotori-garden.jp/guidance/index.html' },
+      {
+        label: '공식 철도 안내',
+        url: 'https://www.shirotori-garden.jp/access/access-22047/index.html',
+      },
     ],
     checked: '2026-12-07',
   },
