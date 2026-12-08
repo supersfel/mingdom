@@ -12,6 +12,15 @@ import {
   type Photos,
 } from '../photos.ts';
 import type { Script } from '../script.ts';
+import {
+  bigIllustUrl,
+  ILLUST_CREDIT,
+  illustSearchUrl,
+  isJapanese,
+  parseIllustFeed,
+  pickIllust,
+  type Illust,
+} from '../illust.ts';
 
 const UA = 'mingdom-reels/0.1 (+https://github.com/supersfel/mingdom)';
 const MAX_BYTES = 8_000_000;
@@ -42,6 +51,17 @@ async function fetchSearch(query: string): Promise<Response> {
     }
   }
   throw last;
+}
+
+/** いらすとや's own search feed (#316). One request at a time, a short pause between them. */
+async function searchIllust(query: string): Promise<Illust[]> {
+  await new Promise((r) => setTimeout(r, 400));
+  const res = await fetch(illustSearchUrl(query), {
+    headers: { 'user-agent': UA },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!res.ok) throw new Error(`いらすとや 검색 ${res.status}`);
+  return parseIllustFeed(await res.json());
 }
 
 async function search(query: string): Promise<Found[]> {
@@ -90,6 +110,23 @@ export async function findPhotos(script: Script, dir: string): Promise<Photos> {
   const cache = new Map<string, Found[]>();
   const queries = photoQueries(script);
   for (const [i, { key, query }] of queries.entries()) {
+    if (isJapanese(query)) {
+      try {
+        const pick = pickIllust(await searchIllust(query), used);
+        if (!pick) {
+          console.warn(`그림 없음 (${key}: ${query})`);
+          continue;
+        }
+        const { bytes, ext } = await download(bigIllustUrl(pick.url));
+        const file = `img/${String(i).padStart(2, '0')}.${ext}`;
+        await writeFile(join(dir, file), bytes);
+        used.add(pick.url);
+        photos[key] = { file, credit: ILLUST_CREDIT, kind: 'illust' };
+      } catch (e) {
+        console.warn(`그림 건너뜀 (${key}: ${query}): ${(e as Error).message}`);
+      }
+      continue;
+    }
     try {
       let pick: Found | undefined;
       let error: Error | undefined;

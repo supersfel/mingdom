@@ -53,7 +53,7 @@ pnpm -s recent              # 최근 7일에 만든 릴스 제목 + 오늘 개�
 
 - 형식: `src/script.ts`의 `Script`. 예시: `SAMPLES`, `out/jobs/*.json`.
 - 규칙 (`checkScript`가 검사):
-  - 훅 26자, 화면 글자 24자, 사진 검색어는 영어로.
+  - 훅 26자, 화면 글자 24자, 그림 검색어(`pic`)는 **일본어 = いらすとや 일러스트(기본)**, 영어 = 사진 (reels-style 4번).
   - 이슈 정리·썰은 `vote` 필수 (질문 20자, 선택지 12자). 15~50초 분량.
 - 말투: 친구한테 얘기하듯 짧은 구어체. **본문은 1인칭 썰**(reels-style 3번 "썰 쓰는 법"), 양쪽 입장은 댓글(대댓글)이 나눠 맡고 영상은 편을 들지 않는다.
 - `sources`에는 사이트 이름을 넣는다. 원문 링크는 `out/jobs/<id>.md`에 메모한다.
@@ -71,7 +71,7 @@ node --experimental-strip-types -e "import('./src/script.ts').then(async m=>cons
 pnpm -s make out/jobs/<id>.json out/<id> --publish   # 마지막 줄 = 릴리스 URL
 ```
 
-`out/<id>/thumb.jpg`를 열어 본다. 사진이 주제와 안 맞거나 글자가 잘리면 `pic`·문장을 고쳐서 다시 만든다 (최대 2번). 이미 게시했다면 `gh release delete <태그> --repo supersfel/mingdom --yes --cleanup-tag`로 지우고 다시 올린다.
+`out/<id>/thumb.jpg`를 열어 본다. 그림·사진이 주제와 안 맞거나 글자가 잘리면 `pic`·문장을 고쳐서 다시 만든다 (최대 2번). 이미 게시했다면 `gh release delete <태그> --repo supersfel/mingdom --yes --cleanup-tag`로 지우고 다시 올린다.
 
 ## 5. 실패하면
 
