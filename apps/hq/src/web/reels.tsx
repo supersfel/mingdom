@@ -16,6 +16,7 @@ import {
   withSent,
 } from '../shared/reels.ts';
 import { relativeTimeKo } from '../shared/time.ts';
+import { notePosted, usePosted } from './posted.ts';
 import { browserShareDeps, shareVideo, type ShareResult } from './share.ts';
 import { BottomSheet, useWide } from './tickets.tsx';
 import { ErrorState, ScreenHeader, Skeleton, listVariants, itemVariants, spring } from './ui.tsx';
@@ -231,6 +232,7 @@ export function ReelsView({
                     <span className="reel-card__chips">
                       {isToday(r.createdAt, now) && <span className="reel-chip is-new">오늘</span>}
                       <span className="reel-chip">{length(r)}</span>
+                      <PostedChips tag={r.tag} />
                     </span>
                     <span className="reel-card__title">{r.title}</span>
                     <span className="reel-card__when">{relativeTimeKo(r.createdAt, now)}</span>
@@ -384,7 +386,9 @@ function PostButtons({ reel }: { reel: Reel }) {
       browserShareDeps(),
     );
     setState({ on: platform, note });
+    if (note === 'shared' || note === 'saved') notePosted(reel.tag, platform);
   };
+  const posted = usePosted(reel.tag);
   return (
     <div className="reel-player__actions reel-post">
       <p className="reel-post__label">어디에 올릴까요?</p>
@@ -399,7 +403,7 @@ function PostButtons({ reel }: { reel: Reel }) {
             onClick={() => void post(p)}
           >
             {PLATFORM_NAMES[p]}
-            {state.on === p && state.note === 'busy' ? '…' : ''}
+            {state.on === p && state.note === 'busy' ? '…' : posted.includes(p) ? ' ✓' : ''}
           </m.button>
         ))}
       </div>
@@ -410,6 +414,20 @@ function PostButtons({ reel }: { reel: Reel }) {
         ⬇ 영상만 저장 <small>{reel.sizeMb}MB</small>
       </a>
     </div>
+  );
+}
+
+/** "유튜브 ✓" chips on a list card for the apps this reel was shared to (#338). */
+function PostedChips({ tag }: { tag: string }) {
+  const posted = usePosted(tag);
+  return (
+    <>
+      {posted.map((p) => (
+        <span key={p} className="reel-chip is-done">
+          {PLATFORM_NAMES[p]} ✓
+        </span>
+      ))}
+    </>
   );
 }
 
