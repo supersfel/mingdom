@@ -3,6 +3,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react
 import { createPortal } from 'react-dom';
 import { AppViewer, type ViewedApp } from './AppViewer.tsx';
 import { launcherApps } from '../shared/apps.ts';
+import { retryAfterDeploy } from './reload-on-stale.ts';
 import { ProjectsHome } from './projects.tsx';
 import { displayLabels } from '../shared/labels.ts';
 import { doneRecently } from '../shared/ticket.ts';
@@ -32,8 +33,12 @@ import {
 } from './tickets.tsx';
 
 // The trips project (and its trip data) loads only when opened, so home stays light.
-const TripsScreen = lazy(() => import('./trips.tsx').then((mod) => ({ default: mod.TripsScreen })));
-const ReelsScreen = lazy(() => import('./reels.tsx').then((mod) => ({ default: mod.ReelsScreen })));
+const TripsScreen = lazy(() =>
+  retryAfterDeploy(() => import('./trips.tsx')).then((mod) => ({ default: mod.TripsScreen })),
+);
+const ReelsScreen = lazy(() =>
+  retryAfterDeploy(() => import('./reels.tsx')).then((mod) => ({ default: mod.ReelsScreen })),
+);
 
 export interface ScreenProps {
   data: Overview;
