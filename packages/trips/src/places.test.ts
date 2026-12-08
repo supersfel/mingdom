@@ -60,14 +60,15 @@ describe('PLACES data', () => {
     const pinless = PLACES.filter(
       (p) => !p.coord && !p.id.endsWith('-tour') && !p.id.endsWith('-bus'),
     );
-    // The two climbing gyms are in neither Wikidata nor OpenStreetMap yet: list only, never guessed.
-    expect(pinless.map((p) => p.id)).toEqual(['knot', 'colorful-rock']);
+    // The climbing gyms are in neither Wikidata nor OpenStreetMap: their official address is
+    // geocoded by the Japanese government's address search (GSI), never guessed.
+    expect(pinless.map((p) => p.id)).toEqual([]);
   });
 
-  it('takes coordinates only from Wikipedia, Wikidata or OpenStreetMap', () => {
+  it('takes coordinates only from Wikipedia, Wikidata, OpenStreetMap or GSI address search', () => {
     for (const p of PLACES.filter((x) => x.coord))
       expect(p.coord!.source, p.id).toMatch(
-        /^https:\/\/(ja\.wikipedia\.org|www\.wikidata\.org|www\.openstreetmap\.org)\//,
+        /^https:\/\/(ja\.wikipedia\.org|www\.wikidata\.org|www\.openstreetmap\.org|msearch\.gsi\.go\.jp\/address-search)\//,
       );
   });
 
