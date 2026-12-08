@@ -19,7 +19,8 @@ export function App() {
 
   const navigate = useCallback((next: string, options?: { category?: string }) => {
     setTaskCategory(options?.category);
-    setTabId(next);
+    // 'projects/reels' opens a project inside its tab (home's 내 앱 shortcuts).
+    setTabId(next.split('/')[0] ?? next);
     // Replace, not push: switching tabs should not pile up back-button steps.
     const address = next === TABS[0]?.id ? window.location.pathname : `#${next}`;
     window.history.replaceState(window.history.state, '', address);

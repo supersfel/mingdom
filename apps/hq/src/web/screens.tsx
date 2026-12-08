@@ -125,7 +125,7 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
               </ul>
             </m.section>
           )}
-          <MyApps projects={data.projects} />
+          <MyApps projects={data.projects} onOpenProject={(name) => navigate(`projects/${name}`)} />
 
           <div className="overview">
             <Card
@@ -630,7 +630,19 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
 
 /* ───────────── My apps (the super-app launcher) ───────────── */
 
-function MyApps({ projects }: { projects: Overview['projects'] }) {
+const INNER_APPS = [
+  { key: 'reels', name: '릴스', icon: '🎬' },
+  { key: 'travel', name: '여행', icon: '✈️' },
+] as const;
+
+function MyApps({
+  projects,
+  onOpenProject,
+}: {
+  projects: Overview['projects'];
+  /** Projects that live inside hq (릴스, 여행): one tap from home instead of via 프로젝트. */
+  onOpenProject: (name: 'reels' | 'travel') => void;
+}) {
   const apps = useMemo(() => launcherApps(projects), [projects]);
   const install = useInstall();
   const [viewing, setViewing] = useState<ViewedApp | null>(null);
@@ -650,40 +662,45 @@ function MyApps({ projects }: { projects: Overview['projects'] }) {
           </m.button>
         )}
       </div>
-      {apps.length === 0 ? (
-        <div className="list">
-          <Empty
-            emoji="📱"
-            title="아직 열 수 있는 앱이 없어요"
-            body="앱을 배포하면 여기에 생겨요."
-          />
-        </div>
-      ) : (
-        <div className="launcher__grid">
-          {apps.map((app) => (
-            <m.a
-              key={app.slug}
-              className="launcher__app"
-              href={app.url ?? undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${app.name} 열기`}
-              onClick={(e) => {
-                if (!app.url) return;
-                // Open inside mingdom (no browser tab with an address bar).
-                e.preventDefault();
-                setViewing({ name: app.name, url: app.url });
-              }}
-              whileTap={{ scale: 0.92 }}
-            >
-              <span className="launcher__icon" aria-hidden>
-                {app.icon}
-              </span>
-              <span className="launcher__name">{app.name}</span>
-            </m.a>
-          ))}
-        </div>
-      )}
+      <div className="launcher__grid">
+        {INNER_APPS.map((app) => (
+          <m.button
+            key={app.key}
+            type="button"
+            className="launcher__app"
+            aria-label={`${app.name} 열기`}
+            onClick={() => onOpenProject(app.key)}
+            whileTap={{ scale: 0.92 }}
+          >
+            <span className="launcher__icon" aria-hidden>
+              {app.icon}
+            </span>
+            <span className="launcher__name">{app.name}</span>
+          </m.button>
+        ))}
+        {apps.map((app) => (
+          <m.a
+            key={app.slug}
+            className="launcher__app"
+            href={app.url ?? undefined}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${app.name} 열기`}
+            onClick={(e) => {
+              if (!app.url) return;
+              // Open inside mingdom (no browser tab with an address bar).
+              e.preventDefault();
+              setViewing({ name: app.name, url: app.url });
+            }}
+            whileTap={{ scale: 0.92 }}
+          >
+            <span className="launcher__icon" aria-hidden>
+              {app.icon}
+            </span>
+            <span className="launcher__name">{app.name}</span>
+          </m.a>
+        ))}
+      </div>
       {viewing && createPortal(<AppViewer app={viewing} onClose={close} />, document.body)}
     </m.section>
   );
