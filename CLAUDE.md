@@ -73,7 +73,7 @@
 - 이슈 레이블:
   - 종류 1개 필수: `type:feat` `type:fix` `type:refactor` `type:perf` `type:chore` `type:docs`
   - 우선순위 1개: `priority:high` `priority:normal` `priority:low` (모르면 normal)
-  - 영역: `area:repo` 또는 `app:<앱이름>` (새 앱을 만들 때 `app:` 레이블도 만든다)
+  - 영역: `area:repo` 또는 `app:<앱이름>` (새 앱을 만들 때 `app:` 레이블도 만든다). 여행은 hq 안의 프로젝트라 `area:trips` (`app:hq`와 같이 있어도 여행으로 묶임)
 - 이슈 본문은 `.github/ISSUE_TEMPLATE/task.md` 형식 (목표, 완료 기준, 메모).
 - 보드: https://github.com/users/supersfel/projects/2 (번호 `2`, project id `PVT_kwHOBODxms4BuPN9`)
   - Status 필드 id `PVTSSF_lAHOBODxms4BuPN9zhsUqDI`, 옵션 id: Todo `f75ad846` · In Progress `47fc9ee4` · Done `98236657`

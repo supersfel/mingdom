@@ -51,3 +51,9 @@ describe('doneRecently', () => {
     expect(doneRecently(issues, now).map((i) => i.number)).toEqual([4, 1, 9, 8, 7]);
   });
 });
+
+describe('trip tickets', () => {
+  it('get a plane', () => {
+    expect(ticketIcon('area:trips', [])).toBe('✈️');
+  });
+});

@@ -174,3 +174,13 @@ describe('userAsks (#325: questions Claude keeps for the user)', () => {
     );
   });
 });
+
+describe('여행 as its own bucket (trips live inside hq but are their own project)', () => {
+  it('files a trip issue under 여행 even when it also says app:hq', () => {
+    expect(categoryOf(['app:hq', 'area:trips', 'type:feat'])).toBe('area:trips');
+  });
+  it('names the bucket 여행', () => {
+    const cats = groupCategories([issue({ category: 'area:trips', status: 'todo' })], []);
+    expect(cats[0]).toMatchObject({ key: 'area:trips', name: '여행' });
+  });
+});
