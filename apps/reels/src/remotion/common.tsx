@@ -37,11 +37,15 @@ export function useSeconds() {
   return frame / fps;
 }
 
-/** A 0→1 spring that starts at `at` seconds. */
-export function usePop(at: number, damping = 13) {
+/** A 0→1 spring that starts at `at` seconds (higher stiffness = snappier, #315). */
+export function usePop(at: number, damping = 13, stiffness = 100) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  return spring({ frame: frame - Math.round(at * fps), fps, config: { damping, mass: 0.6 } });
+  return spring({
+    frame: frame - Math.round(at * fps),
+    fps,
+    config: { damping, mass: 0.6, stiffness },
+  });
 }
 
 /** Plays each voice clip at its place on the reel's clock. */

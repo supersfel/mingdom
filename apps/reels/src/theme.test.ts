@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beatLook, contrast, ON_ACCENT, PACE, pickTheme, punch } from './theme.ts';
+import { beatLook, contrast, ON_ACCENT, PACE, pickTheme, punch, rateFor } from './theme.ts';
 
 const titles = Array.from({ length: 200 }, (_, i) => `오늘의 논쟁 ${i} 회사 점심 더치페이`);
 
@@ -59,11 +59,16 @@ describe('beatLook (#300: beats inside one reel differ too)', () => {
   });
 });
 
-describe('PACE (#296, #300: faster reels)', () => {
-  it('talks fast and leaves almost no gap between beats', () => {
-    expect(parseInt(PACE.rate, 10)).toBeGreaterThanOrEqual(33);
-    expect(PACE.gap).toBeLessThanOrEqual(0.03);
-    expect(PACE.tail).toBeLessThanOrEqual(0.12);
+describe('PACE (#296, #300, #315: faster reels)', () => {
+  it('talks fast and leaves no gap between beats', () => {
+    expect(parseInt(PACE.rate, 10)).toBeGreaterThanOrEqual(50);
+    expect(PACE.gap).toBeLessThanOrEqual(0.01);
+    expect(PACE.tail).toBeLessThanOrEqual(0.06);
+  });
+  it('reads comments faster still, like scrolling through them (#315)', () => {
+    expect(parseInt(rateFor('reaction0'), 10)).toBeGreaterThan(parseInt(rateFor('line0'), 10));
+    expect(rateFor('line3')).toBe(PACE.rate);
+    expect(rateFor('hook')).toBe(PACE.rate);
   });
   it('changes the picture at least every 1.5 seconds', () => {
     expect(PACE.maxStill).toBeLessThanOrEqual(1.5);

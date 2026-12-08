@@ -9,17 +9,22 @@
  */
 
 export const PACE = {
-  /** Voice speed (Edge TTS rate). */
-  rate: '+35%',
-  /** Breath between beats, seconds. */
-  gap: 0.02,
+  /** Voice speed (Edge TTS rate). #315 "썰이랑 댓글 속도감 좀 더". */
+  rate: '+50%',
+  /** Comments go by faster still, like thumbing through a thread (#315). */
+  commentRate: '+62%',
+  /** Breath between beats, seconds: none, the next beat starts right away. */
+  gap: 0,
   /** Silence kept after a beat's last word, seconds. */
-  tail: 0.1,
+  tail: 0.06,
   /** Hold after the last beat, seconds. */
-  end: 0.45,
+  end: 0.4,
   /** Longest a picture stays without a punch-in or cut, seconds. */
   maxStill: 1.5,
 } as const;
+
+/** Voice speed for one beat: comments faster than the story. */
+export const rateFor = (key: string) => (key.startsWith('reaction') ? PACE.commentRate : PACE.rate);
 
 export type CaptionStyle = 'plain' | 'box' | 'tilt' | 'under';
 export type Entry = 'pop' | 'slide' | 'zoom' | 'drop' | 'swing';

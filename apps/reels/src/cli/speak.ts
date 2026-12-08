@@ -1,5 +1,5 @@
 import { mkdir, readFile, rename, rm } from 'node:fs/promises';
-import { PACE } from '../theme.ts';
+import { PACE, rateFor } from '../theme.ts';
 import { join } from 'node:path';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 import type { Script } from '../script.ts';
@@ -41,7 +41,7 @@ export async function speak(
     for (const [i, seg] of segs.entries()) {
       const tmp = join(out, `tmp-${i}`);
       await mkdir(tmp, { recursive: true });
-      const r = await tts.toFile(tmp, escapeXml(seg.text), { rate: opts.rate ?? PACE.rate });
+      const r = await tts.toFile(tmp, escapeXml(seg.text), { rate: opts.rate ?? rateFor(seg.key) });
       const file = `voice/${String(i).padStart(2, '0')}.mp3`;
       await rename(r.audioFilePath, join(dir, file));
       const words = r.metadataFilePath

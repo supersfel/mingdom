@@ -51,8 +51,8 @@ export interface Vote {
 export const voteSay = (v: Vote) => `${v.question} ${v.a}면 1, ${v.b}면 2. 댓글로 남겨 주세요!`;
 
 const FORMATS: readonly Format[] = ['card', 'story', 'top3'];
-/** Korean neural voices read about 7 syllables a second; reels run them ~28% faster (#296). */
-export const SYLLABLES_PER_SECOND = 9;
+/** Syllables per second of a finished reel, pauses included (measured 2026-12-08 at +50%/+62%, #315). */
+export const SYLLABLES_PER_SECOND = 8;
 export const LIMITS = {
   hook: 26,
   show: 24,
