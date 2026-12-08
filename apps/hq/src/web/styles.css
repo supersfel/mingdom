@@ -3322,3 +3322,10 @@ h2 {
   border-radius: 50%;
   background: var(--orange);
 }
+
+/* "가는 법" source link (#176) */
+.place__cite {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary-text);
+}
