@@ -1,6 +1,7 @@
-import { mkdir, readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { checkScript, SAMPLES, type Script } from '../script.ts';
+import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
 import { findPhotos } from './photos.ts';
 import { publish } from './publish.ts';
 import { render } from './render.ts';
@@ -19,6 +20,9 @@ export async function make(
   await mkdir(dir, { recursive: true });
   const photos = await findPhotos(script, dir);
   const track = await speak(script, dir, opts);
+  // Our own synthesised pops/ticks sit next to the voice clips (the render's public dir).
+  for (const [kind, file] of Object.entries(SFX_FILES))
+    await writeFile(join(dir, file), toneWav(SFX[kind as keyof typeof SFX]));
   const out = join(dir, 'reel.mp4');
   const thumb = join(dir, 'thumb.jpg');
   // Cover frame: after the hook has landed and the first photo is in.
