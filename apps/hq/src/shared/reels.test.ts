@@ -3,6 +3,8 @@ import {
   checkRequest,
   formatLabel,
   isReelTag,
+  totalViews,
+  viewsLabel,
   isToday,
   postText,
   videoPath,
@@ -213,5 +215,24 @@ describe('posting a reel (#319)', () => {
     expect(videoPath('reels/20261208-1606-story')).toBe(
       '/api/reels/video?tag=reels%2F20261208-1606-story',
     );
+  });
+});
+
+describe('view counts (#321)', () => {
+  it('reads the stats line into the reel and adds them up', () => {
+    const b = body.replace(
+      '<!-- reel',
+      '<!-- reel-stats {"youtube":12000,"instagram":800,"at":"2026-12-09"} -->\n<!-- reel',
+    );
+    const r = toReel(release({ body: b }))!;
+    expect(r.stats).toEqual({ youtube: 12000, instagram: 800, at: '2026-12-09' });
+    expect(totalViews(r)).toBe(12800);
+    expect(r.caption).not.toMatch(/reel-stats/);
+  });
+  it('has no stats until someone records them, and says big numbers the Korean way', () => {
+    expect(toReel(release())!.stats).toBeUndefined();
+    expect(viewsLabel(950)).toBe('950');
+    expect(viewsLabel(12800)).toBe('1.3만');
+    expect(viewsLabel(1_250_000)).toBe('125만');
   });
 });

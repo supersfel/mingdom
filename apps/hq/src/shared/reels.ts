@@ -24,6 +24,37 @@ export interface Reel {
   thumb: string | null;
   page: string;
   sizeMb: number;
+  /** Views per app, recorded on the release by apps/reels `stats` (#321). */
+  stats?: { youtube?: number; instagram?: number; tiktok?: number; at: string };
+}
+
+const STATS = /<!-- reel-stats (\{.*?\}) -->\n?/;
+
+function stats(body: string): Reel['stats'] {
+  const m = STATS.exec(body);
+  if (!m) return undefined;
+  try {
+    const x = JSON.parse(m[1]!) as Record<string, unknown>;
+    if (typeof x.at !== 'string') return undefined;
+    const out: NonNullable<Reel['stats']> = { at: x.at };
+    for (const app of PLATFORMS) {
+      const v = x[app];
+      if (typeof v === 'number' && Number.isFinite(v) && v >= 0) out[app] = Math.round(v);
+    }
+    return out;
+  } catch {
+    return undefined;
+  }
+}
+
+export const totalViews = (r: Pick<Reel, 'stats'>) =>
+  PLATFORMS.reduce((sum, p) => sum + (r.stats?.[p] ?? 0), 0);
+
+/** 950 → "950", 12800 → "1.3만", 1250000 → "125만". */
+export function viewsLabel(n: number): string {
+  if (n < 10_000) return n.toLocaleString('ko-KR');
+  const man = n / 10_000;
+  return `${man >= 100 ? Math.round(man) : Math.round(man * 10) / 10}만`;
 }
 
 const META = /<!-- reel (\{.*?\}) -->/;
@@ -50,7 +81,8 @@ export function toReel(r: RawRelease): Reel | null {
   if (!video) return null;
   const body = r.body ?? '';
   const m = meta(body);
-  const lines = body.replace(META, '').split('\n');
+  const lines = body.replace(META, '').replace(STATS, '').split('\n');
+  const seen = stats(body);
   const isCredit = (l: string) => /^(사진|일러스트):/.test(l);
   const credits = lines.filter(isCredit).map((l) => l.trim());
   const caption = lines
@@ -69,6 +101,7 @@ export function toReel(r: RawRelease): Reel | null {
     thumb: r.assets.find((a) => /\.(jpe?g|png|webp)$/.test(a.name))?.browser_download_url ?? null,
     page: r.html_url,
     sizeMb: Math.round(video.size / 1_000_000),
+    ...(seen ? { stats: seen } : {}),
   };
 }
 

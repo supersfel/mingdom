@@ -87,6 +87,18 @@ describe('ReelsView', () => {
     expect(screen.getByText('유튜브 ✓', { selector: '.reel-chip' })).toBeTruthy();
   });
 
+  it('shows recorded views on the card (#321)', () => {
+    show(
+      <ReelsView
+        requests={[]}
+        onRequest={async () => {}}
+        reels={[reel({ stats: { youtube: 12000, tiktok: 800, at: '2026-12-09' } })]}
+        now={now}
+      />,
+    );
+    expect(screen.getByText('조회 1.3만')).toBeTruthy();
+  });
+
   it('says so when there is nothing yet', () => {
     show(<ReelsView requests={[]} onRequest={async () => {}} reels={[]} now={now} />);
     expect(screen.getByText(/아직 만든 릴스가 없어요/)).toBeTruthy();
