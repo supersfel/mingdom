@@ -162,6 +162,16 @@ describe('App', () => {
     expect(within(apps).queryByRole('link', { name: /관리 대시보드/ })).toBeNull();
   });
 
+  it('opens 릴스 and 여행 straight from 내 앱 on home', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const apps = await screen.findByRole('region', { name: '내 앱' });
+    await user.click(within(apps).getByRole('button', { name: '릴스 열기' }));
+    expect(await screen.findByRole('heading', { name: '릴스' })).toBeInTheDocument();
+    expect(window.location.hash).toBe('#projects/reels');
+    expect(screen.getByRole('tab', { name: '프로젝트' })).toHaveAttribute('aria-selected', 'true');
+  });
+
   it('opens an app inside mingdom instead of a browser tab', async () => {
     const user = userEvent.setup();
     render(<App />);
