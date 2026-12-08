@@ -12,6 +12,7 @@ import {
 } from 'remotion';
 import { photoAt, type Photo, type Photos } from '../photos.ts';
 import type { Script } from '../script.ts';
+import { SFX_FILES, sfxCues } from '../sfx.ts';
 import { punch, type Entry } from '../theme.ts';
 import type { Track } from '../track.ts';
 import { segmentsOf } from '../voice.ts';
@@ -48,7 +49,7 @@ export function usePop(at: number, damping = 13, stiffness = 100) {
   });
 }
 
-/** Plays each voice clip at its place on the reel's clock. */
+/** Plays each voice clip at its place on the reel's clock, plus a pop/tick as things appear (#264). */
 export function Voice({ track }: { track: Track }) {
   const { fps } = useVideoConfig();
   return (
@@ -60,6 +61,11 @@ export function Voice({ track }: { track: Track }) {
             <Audio src={staticFile(c.file)} />
           </Sequence>
         ))}
+      {sfxCues(track).map((q) => (
+        <Sequence key={`sfx-${q.at}`} from={Math.round(q.at * fps)}>
+          <Audio src={staticFile(SFX_FILES[q.kind])} />
+        </Sequence>
+      ))}
     </>
   );
 }
