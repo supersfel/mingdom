@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   credit,
+  fillHook,
+  simplerQueries,
   photoAt,
   photoQueries,
   pickPhoto,
@@ -96,5 +98,35 @@ describe('photoAt', () => {
   });
   it('gives nothing when there are no photos', () => {
     expect(photoAt({}, order, 'line1')).toBeUndefined();
+  });
+});
+
+describe('simplerQueries (#309: slow or empty multi-word searches)', () => {
+  it('tries the full query, then shorter ones, ending with single words', () => {
+    expect(simplerQueries('apartment keys handover')).toEqual([
+      'apartment keys handover',
+      'keys handover',
+      'apartment keys',
+      'handover',
+      'keys',
+      'apartment',
+    ]);
+  });
+  it('keeps a one-word query as it is', () => {
+    expect(simplerQueries('couple')).toEqual(['couple']);
+  });
+});
+
+describe('fillHook (#309: never open a reel on an empty frame)', () => {
+  const p = (file: string) => ({ file, credit: 'x' });
+  it('moves the first photo found up to the hook when the hook has none', () => {
+    const out = fillHook({ line1: p('a'), line2: p('b') }, ['hook', 'line0', 'line1', 'line2']);
+    expect(out.hook).toEqual(p('a'));
+    expect(out.line1).toEqual(p('a'));
+  });
+  it('leaves the photos alone when the hook already has one or nothing was found', () => {
+    const has = { hook: p('h'), line1: p('a') };
+    expect(fillHook(has, ['hook', 'line1'])).toEqual(has);
+    expect(fillHook({}, ['hook'])).toEqual({});
   });
 });

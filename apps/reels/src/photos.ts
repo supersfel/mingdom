@@ -78,3 +78,22 @@ export function photoAt(photos: Photos, order: string[], key: string): Photo | u
   }
   return undefined;
 }
+
+/**
+ * Search terms to try in order (#309): Openverse often times out or finds nothing for three-word
+ * queries, so fall back to word pairs, then single words (last words first: they carry the noun).
+ */
+export function simplerQueries(query: string): string[] {
+  const words = query.trim().split(/\s+/).filter(Boolean);
+  const out = [words.join(' ')];
+  for (let n = words.length - 1; n >= 1; n--)
+    for (let i = words.length - n; i >= 0; i--) out.push(words.slice(i, i + n).join(' '));
+  return [...new Set(out)];
+}
+
+/** A reel must not open on an empty frame (#309): lend the first photo found to the hook. */
+export function fillHook(photos: Photos, order: string[]): Photos {
+  if (photos.hook) return photos;
+  const first = order.map((k) => photos[k]).find(Boolean);
+  return first ? { ...photos, hook: first } : photos;
+}
