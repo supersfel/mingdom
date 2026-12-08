@@ -37,6 +37,10 @@ const BASE: Place[] = [
     price: '500엔 (중학생 이하 무료) — 2019년 기준 정보',
     note: '연말연시(12/29~1/1)는 휴원이라 여행 기간에는 열려 있음. 2026~27년 겨울 정확한 시간과 혼마루 고텐·천수각 입장 조건은 못 찾음 — 공식 사이트 확인. 예전 자료상 1월 초(2~8일)에 서남 모퉁이 망루 특별 공개가 있었으나 매년 달라짐.',
     map: '名古屋城',
+    access: {
+      text: '지하철 메이조선 나고야조역 7번 출구 도보 5분',
+      source: 'https://www.nagoyajo.city.nagoya.jp/',
+    },
     coord: { lat: 35.18556, lng: 136.89861, source: wiki('名古屋城') },
     sources: [
       { label: '나고야성 공식', url: 'https://www.nagoyajo.city.nagoya.jp/' },
@@ -116,6 +120,10 @@ const BASE: Place[] = [
     },
     note: '연말연시 12/29~1/1 휴원. 지하철 히가시야마선 히가시야마코엔역 3번 출구 도보 3분(식물원은 호시가오카역이 편함).',
     map: '東山動植物園',
+    access: {
+      text: '지하철 히가시야마선 히가시야마코엔역 3번 출구 도보 3분',
+      source: 'https://www.higashiyama.city.nagoya.jp/01_annai/01_02koutsu/',
+    },
     coord: { lat: 35.15452, lng: 136.98138, source: wiki('東山動植物園') },
     sources: [
       {
@@ -166,6 +174,10 @@ const BASE: Place[] = [
     },
     note: '연말연시 12/29~1/2 휴관, 1/23~2/5 전시 교체 휴관(여행 뒤라 영향 없음). 후시미역 5번 출구 도보 8분, 오스칸논역 2번 출구 도보 7분.',
     map: '名古屋市美術館',
+    access: {
+      text: '지하철 메이조선 야바초역 4번 출구 도보 10분',
+      source: 'https://art-museum.city.nagoya.jp/guide/access/',
+    },
     coord: { lat: 35.16384, lng: 136.90102, source: wd('Q469573') },
     sources: [
       { label: '공식 달력', url: 'https://art-museum.city.nagoya.jp/guide/calendar/' },
@@ -203,6 +215,10 @@ const BASE: Place[] = [
     closedWeekdays: [1],
     note: '사이트마다 휴관일 표기가 다름(월요일 / 월요일이 공휴일이면 다음 평일). 가기 전 확인.',
     map: 'ノリタケの森',
+    access: {
+      text: '지하철 가메지마역 도보 5분',
+      source: 'https://aichinow.pref.aichi.jp/spots/detail/12/',
+    },
     coord: { lat: 35.17954, lng: 136.88126, source: wiki('ノリタケの森') },
     sources: [
       nagoyaInfo('spot/detail/172/'),
@@ -224,6 +240,10 @@ const BASE: Place[] = [
     closedWeekdays: [1],
     note: '아이치 관광 사이트의 중고생·대학생 요금이 다른 곳과 달라 가기 전 확인(052-551-6115).',
     map: 'トヨタ産業技術記念館',
+    access: {
+      text: '메이테쓰 나고야본선 사코역 도보 3분',
+      source: 'https://www.museum.or.jp/museum/4704',
+    },
     coord: { lat: 35.18322, lng: 136.87603, source: wiki('トヨタ産業技術記念館') },
     sources: [
       { label: '아이치 관광', url: 'https://aichinow.pref.aichi.jp/spots/detail/11/' },
@@ -267,6 +287,10 @@ const BASE: Place[] = [
     closedWeekdays: [2],
     note: '화요일 휴관(공휴일이면 다음 날). 마지막 입관이 17:00 / 폐관 30분 전으로 출처마다 다름. 2026.4~2027.3 개관 달력은 공식 PDF에서 확인.',
     map: 'リニア・鉄道館',
+    access: {
+      text: '아오나미선 긴조후토역 도보 약 2분',
+      source: 'https://www.nagoya-info.jp/spot/detail/16/',
+    },
     coord: { lat: 35.04735, lng: 136.84932, source: wd('Q5362576') },
     sources: [
       nagoyaInfo('spot/detail/16/'),
@@ -290,6 +314,10 @@ const BASE: Place[] = [
     closedWeekdays: [1],
     note: '겨울에 정비 휴관이 있음. 박물관 협회 정보에 1/17~2/20 휴관 표기가 있으나 연도 불명 — 2027년 1월 일정은 못 찾음, 052-654-7080 확인.',
     map: '名古屋港水族館',
+    access: {
+      text: '지하철 메이코선 나고야코역 3번 출구 도보 5분',
+      source: 'https://www.museum.or.jp/museum/4792',
+    },
     coord: { lat: 35.09069, lng: 136.87824, source: wiki('名古屋港水族館') },
     sources: [{ label: '박물관 협회', url: 'https://www.museum.or.jp/museum/4792' }],
     checked: CHECKED,
@@ -305,6 +333,10 @@ const BASE: Place[] = [
     slot: 'morning',
     note: '보물관·쿠사나기관은 연말(12/25~31) 휴관. 쿠사나기관 9:00–16:30(입관 16:00). ' + TBD,
     map: '熱田神宮',
+    access: {
+      text: '지하철 메이조선 진구니시역 도보 7분',
+      source: 'https://aichinow.pref.aichi.jp/spots/detail/10/',
+    },
     coord: { lat: 35.12736, lng: 136.90867, source: wiki('熱田神宮') },
     sources: [
       nagoyaInfo('spot/detail/66/'),
@@ -324,6 +356,10 @@ const BASE: Place[] = [
     hours: '9:00–16:30 (입관 16:00, 공통권 15:30)',
     note: '휴관일 표기가 사이트마다 다름(매월 마지막 목요일 2일 전 화요일 등). 12/25~31은 모두 휴관. 2027년 1월 기준 해당일은 1/26으로 여행 기간 밖.',
     map: '熱田神宮 草薙館',
+    access: {
+      text: '메이테쓰 진구마에역 도보 3분',
+      source: 'https://aichinow.pref.aichi.jp/spots/detail/3484/',
+    },
     coord: { lat: 35.1246, lng: 136.90832, source: wd('Q110259947') },
     sources: [{ label: '아이치 관광', url: 'https://aichinow.pref.aichi.jp/spots/detail/3484/' }],
     checked: CHECKED,
@@ -342,6 +378,10 @@ const BASE: Place[] = [
     price: '성인 1,300엔 · 초중생 800엔',
     note: '연 2일 점검 휴관. 이벤트 때 시간·요금이 달라짐.',
     map: '中部電力 MIRAI TOWER',
+    access: {
+      text: '지하철 사카에역 3·4번 출구 도보 3분',
+      source: 'https://www.nagoya-info.jp/spot/detail/9/',
+    },
     coord: { lat: 35.17234, lng: 136.90834, source: wiki('名古屋テレビ塔') },
     sources: [
       nagoyaInfo('spot/detail/9/'),
@@ -437,6 +477,10 @@ const BASE: Place[] = [
     },
     note: '공휴일이면 영업. 1/2~1/5는 시간이 다름. 052-671-8686.',
     map: 'あつた蓬莱軒 本店',
+    access: {
+      text: '지하철 메이조선 아쓰타진구덴마초역 4번 출구 도보 7분',
+      source: 'https://www.nagoya-info.jp/gourmet/detail/13/',
+    },
     coord: { lat: 35.12225, lng: 136.90861, source: wd('Q11257724') },
     sources: [
       { label: '구루나비·co-trip 요약', url: 'https://www.nagoya-info.jp/gourmet/detail/13/' },
@@ -455,6 +499,10 @@ const BASE: Place[] = [
     hours: '9:00–16:30 (L.O.)',
     note: '연중무휴로 표기. 12/31·1/4 특별 영업.',
     map: '宮きしめん 神宮店',
+    access: {
+      text: '아쓰타 신궁 안 · 메이조선 진구니시역 도보 7분',
+      source: 'https://aichinow.pref.aichi.jp/spots/detail/10/',
+    },
     coord: { lat: 35.12455, lng: 136.90866, source: osm('node/2610454493') },
     sources: [{ label: '아이치 관광', url: 'https://aichinow.pref.aichi.jp/spots/detail/10/' }],
     checked: CHECKED,
@@ -474,6 +522,7 @@ const BASE: Place[] = [
     closedWeekdays: [1],
     note: '여름·연말연시 임시휴업 있음 — 가기 전 공식 사이트 확인. 마루노우치역 8번 출구 도보 7분, 나고야역 도보 20분. 신발 대여 여부는 미확인.',
     map: 'ボルダリングハウスノット 名古屋',
+    access: { text: '나고야역 도보 20분', source: 'https://www.climbing-net.com/gym_detail/knot/' },
     // Address from climbing-net (名古屋市西区那古野1-35-13), geocoded by GSI on 2026-12-08.
     coord: { lat: 35.176144, lng: 136.89209, source: gsi('愛知県名古屋市西区那古野一丁目35-13') },
     sources: [
@@ -500,6 +549,10 @@ const BASE: Place[] = [
     },
     note: '예약은 공식 사이트에서. 설비 점검일·연말연시도 휴무, 2027년 1월 견학 달력은 못 찾음 — 예약 화면에서 날짜 확인. 문의 052-408-2000 (9:30~16:00). 주소 기요스시 데라노 하나가사 100. 시음 구성은 제조 사정으로 바뀔 수 있음. 미성년자·운전자는 소프트드링크.',
     map: 'キリンビール名古屋工場',
+    access: {
+      text: '조호쿠선 오와리호시노미야역 도보 약 5분',
+      source: 'https://www.aichinow.pref.aichi.jp/spots/detail/2684/',
+    },
     coord: { lat: 35.20987, lng: 136.85136, source: wd('Q134620253') },
     sources: [
       { label: '아이치 관광', url: 'https://www.aichinow.pref.aichi.jp/spots/detail/2684/' },
@@ -619,6 +672,10 @@ const BASE: Place[] = [
     price: '무료',
     note: '겨울 운영 정보가 엇갈림("동계 폐쇄" vs 24시간). 라이트업 때는 예약 필요. 눈길 도보 약 20분, 셔틀(편도 200엔은 2021년 정보).',
     map: '荻町城跡展望台',
+    access: {
+      text: '오기마치 마을에서 도보 약 30분',
+      source: 'https://www.kankou-gifu.jp/spot/detail_4861.html',
+    },
     coord: { lat: 36.263, lng: 136.90856, source: wd('Q131275563') },
     sources: [{ label: '기후 관광', url: 'https://www.kankou-gifu.jp/spot/detail_4861.html' }],
     checked: CHECKED,
@@ -655,6 +712,10 @@ const BASE: Place[] = [
     closedWeekdays: [4],
     note: '매주 목요일 휴관(공휴일이면 다음 날). 0576-25-3400.',
     map: '下呂発温泉博物館',
+    access: {
+      text: 'JR 게로역 도보 20분 · 노히버스 갓쇼무라선 6분',
+      source: 'https://www.kankou-gifu.jp/spot/detail_1200.html',
+    },
     coord: { lat: 35.81011, lng: 137.24147, source: osm('node/1420976072') },
     sources: [{ label: '기후 관광', url: 'https://www.kankou-gifu.jp/spot/detail_1200.html' }],
     checked: CHECKED,
@@ -674,6 +735,10 @@ const BASE: Place[] = [
     closedWeekdays: [3],
     note: '영업시간이 사이트마다 다름(10:00–22:00 표기도 있음, 오래된 개인 사이트). 요금도 300엔 표기는 옛 정보로 보임. 휴무 수요일(1/13)이니 게로에 머무는 날과 겹치지 않는지 확인.',
     map: '下呂温泉 白鷺の湯',
+    access: {
+      text: 'JR 게로역 도보 약 10분',
+      source: 'https://sp.jorudan.co.jp/onsen/details/1781/',
+    },
     coord: { lat: 35.80932, lng: 137.24143, source: osm('way/714665465') },
     sources: [
       {

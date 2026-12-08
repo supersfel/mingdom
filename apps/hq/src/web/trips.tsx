@@ -710,6 +710,7 @@ function PlaceCard({
             <dd>{place.price}</dd>
           </>
         )}
+        <PlaceTrip place={place} />
       </dl>
       <div className="place__links">
         <a href={mapUrl(place.map)} target="_blank" rel="noreferrer">
@@ -785,6 +786,33 @@ function PlaceCard({
 const VIEW_LABEL = { plan: '일정', places: '후보', notes: '메모' } as const;
 
 /** A free-licensed photo with the credit its license asks for (nothing when there is none). */
+/** "가는 법" (sourced, #176) and the estimated stay, as rows of a place's facts list. */
+function PlaceTrip({ place }: { place: Place }) {
+  return (
+    <>
+      <dt>가는 법</dt>
+      <dd>
+        {place.access ? (
+          <>
+            {place.access.text}{' '}
+            <a className="place__cite" href={place.access.source} target="_blank" rel="noreferrer">
+              출처
+            </a>
+          </>
+        ) : (
+          '아직 확인 못 함 — 구글맵 길찾기로'
+        )}
+      </dd>
+      {place.stay && (
+        <>
+          <dt>머무는 시간</dt>
+          <dd>약 {place.stay}분 (예상)</dd>
+        </>
+      )}
+    </>
+  );
+}
+
 function PlacePhoto({ place }: { place: Place }) {
   if (!place.photo) return null;
   const { photo } = place;
@@ -852,12 +880,7 @@ function StopDetail({
               <dd>{place.price}</dd>
             </>
           )}
-          {place.stay && (
-            <>
-              <dt>머무는 시간</dt>
-              <dd>약 {place.stay}분 (예상)</dd>
-            </>
-          )}
+          <PlaceTrip place={place} />
         </dl>
       )}
       {place?.note && <p className="place__note">{place.note}</p>}

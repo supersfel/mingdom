@@ -33,6 +33,8 @@ export interface Place {
   checkDates?: Record<string, string>;
   /** Anything that differs between sources or needs a phone call. */
   note?: string;
+  /** How to get there (nearest station, walk), as one of `sources` states it (#176). */
+  access?: { text: string; source: string };
   /** Google Maps search text. */
   map: string;
   /** Only filled from a cited source (Wikipedia, Wikidata or OpenStreetMap), never guessed. */

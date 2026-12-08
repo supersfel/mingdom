@@ -191,3 +191,21 @@ describe('more Nagoya candidates (#162)', () => {
       expect(byId(id)!.closedDates?.['2027-01-12'], id).toMatch(/성인의 날/);
   });
 });
+
+describe('how to get there (#176)', () => {
+  it('cites one of the place’s own sources for every access line', () => {
+    for (const p of PLACES.filter((x) => x.access)) {
+      expect(
+        p.sources.map((s) => s.url),
+        p.id,
+      ).toContain(p.access!.source);
+      expect(p.access!.text.length, p.id).toBeLessThanOrEqual(60);
+    }
+  });
+  it('knows the way to the main Nagoya sights', () => {
+    const access = (id: string) => PLACES.find((p) => p.id === id)?.access?.text ?? '';
+    expect(access('nagoya-castle')).toMatch(/나고야조/);
+    expect(access('atsuta')).toMatch(/진구니시/);
+    expect(PLACES.filter((p) => p.access).length).toBeGreaterThanOrEqual(15);
+  });
+});

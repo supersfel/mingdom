@@ -570,6 +570,17 @@ describe('trips tab', () => {
       expect(within(card).getByRole('link', { name: '나고야성 공식' })).toBeInTheDocument();
     });
 
+    it('says how to get there and how long to stay, on the card (#176)', async () => {
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      const card = screen.getByRole('article', { name: /나고야성/ });
+      expect(card).toHaveTextContent('가는 법');
+      expect(card).toHaveTextContent('나고야조역 7번 출구 도보 5분');
+      expect(card).toHaveTextContent(/머무는 시간\s*약 120분/);
+    });
+
     it('shows each course stop with an estimated start–end time', async () => {
       const user = userEvent.setup();
       show();
