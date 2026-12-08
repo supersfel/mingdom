@@ -120,6 +120,39 @@ describe('App', () => {
     expect(screen.getByLabelText('이번 주 진행률 50%')).toBeInTheDocument();
   });
 
+  it('puts what only I can do at the top of home (#325)', async () => {
+    const asking = {
+      ...overview,
+      issues: [
+        ...overview.issues,
+        {
+          ...overview.issues[1]!,
+          number: 325,
+          title: '사용자에게 물어볼 것 모음',
+          labels: [{ name: 'needs:user', color: 'D93F0B' }],
+          asks: ['예약 작업 권한 모드 변경', '유튜브 계정 만들기'],
+        },
+      ],
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify(asking), { status: 200 })),
+    );
+    const user = userEvent.setup();
+    render(<App />);
+    const box = await screen.findByRole('region', { name: '확인해 주세요' });
+    expect(within(box).getByText('예약 작업 권한 모드 변경')).toBeInTheDocument();
+    expect(within(box).getByText('유튜브 계정 만들기')).toBeInTheDocument();
+    await user.click(within(box).getByRole('button', { name: /예약 작업 권한 모드 변경/ }));
+    expect(await screen.findByRole('dialog')).toHaveTextContent('사용자에게 물어볼 것 모음');
+  });
+
+  it('shows no ask box when nothing is waiting on me', async () => {
+    render(<App />);
+    await screen.findByRole('region', { name: '내 앱' });
+    expect(screen.queryByRole('region', { name: '확인해 주세요' })).toBeNull();
+  });
+
   it('opens my apps straight from the home tab', async () => {
     render(<App />);
     const apps = await screen.findByRole('region', { name: '내 앱' });

@@ -19,6 +19,8 @@ export interface Issue {
   summary: string;
   /** Big bucket: "app:<name>", "area:<name>" or "etc". */
   category: string;
+  /** Open items only the user can do (unchecked boxes of a needs:user issue, #325). */
+  asks?: string[];
 }
 
 export interface Category {

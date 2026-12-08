@@ -26,6 +26,25 @@ function cap(text: string): string {
   return chars.length <= SUMMARY_MAX ? text : chars.slice(0, SUMMARY_MAX - 1).join('') + '…';
 }
 
+/** Issues where Claude keeps things only the user can do or decide (#325). */
+export const ASK_LABEL = 'needs:user';
+const ASK_MAX = 120;
+const ASKS_SHOWN = 8;
+
+/** The unchecked "- [ ]" items of a needs:user issue, as short plain lines. */
+export function userAsks(body: string | undefined, labelNames: string[]): string[] {
+  if (!body || !labelNames.includes(ASK_LABEL)) return [];
+  return body
+    .slice(0, 8000)
+    .split(/\r?\n/)
+    .filter((line) => /^\s*[-*]\s+\[ \]\s+\S/.test(line))
+    .slice(0, ASKS_SHOWN)
+    .map((line) => {
+      const chars = [...plain(line)];
+      return chars.length <= ASK_MAX ? chars.join('') : chars.slice(0, ASK_MAX - 1).join('') + '…';
+    });
+}
+
 /** A short description for a card: the "## 목표" section, else the first paragraph. */
 export function issueSummary(body: string | undefined): string {
   if (!body) return '';
