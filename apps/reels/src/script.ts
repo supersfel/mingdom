@@ -1,4 +1,5 @@
 import { SOURCES, stale } from './collect/sources.ts';
+import { isJapanese, MAX_PICS } from './illust.ts';
 /**
  * The script Claude writes for one reel. The renderer only ever draws what is in here,
  * so the checks below are what keeps a reel short, readable and on time.
@@ -123,8 +124,13 @@ export function checkScript(x: unknown): string[] {
     ...(Array.isArray(x.lines) ? x.lines : []).map((l: unknown) => (isObj(l) ? l.pic : undefined)),
     ...(Array.isArray(x.items) ? x.items : []).map((i: unknown) => (isObj(i) ? i.pic : undefined)),
   ].filter((p) => p !== undefined);
-  if (pics.some((p) => !isStr(p) || p.length > LIMITS.pic || !/^[ -~]+$/.test(p)))
-    errors.push(`사진 검색어는 영어로 ${LIMITS.pic}자 이하`);
+  // English → photo search, Japanese → いらすとや (#316). No Korean: neither site understands it.
+  if (
+    pics.some((p) => !isStr(p) || p.length > LIMITS.pic || !(/^[ -~]+$/.test(p) || isJapanese(p)))
+  )
+    errors.push(`그림 검색어는 영어(사진) 또는 일본어(いらすとや)로 ${LIMITS.pic}자 이하`);
+  // いらすとや allows 20 illustrations per video; stay well under (#316).
+  if (new Set(pics).size > MAX_PICS) errors.push(`그림은 한 영상에 ${MAX_PICS}개까지예요`);
   // The concept (#277): issue and story reels end on a 1 vs 2 vote; TOP3 asks for a rank instead.
   if (x.vote === undefined && (x.format === 'card' || x.format === 'story'))
     errors.push('이슈 정리·썰은 1 vs 2 투표가 꼭 있어야 해요');

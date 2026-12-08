@@ -59,11 +59,13 @@ describe('reel script', () => {
     expect(checkScript(s).join()).toMatch(/화면 글자/);
   });
 
-  it('wants photo search words short and in English (the photo library is English)', () => {
+  it('wants picture search words short, in English (photos) or Japanese (いらすとや), never Korean', () => {
     const bad = { ...SAMPLES.card, hook: { ...SAMPLES.card.hook, pic: '지하철 출근길' } };
-    expect(checkScript(bad).join()).toMatch(/사진 검색어/);
+    expect(checkScript(bad).join()).toMatch(/그림 검색어/);
     const long = { ...SAMPLES.card, hook: { ...SAMPLES.card.hook, pic: 'x'.repeat(41) } };
-    expect(checkScript(long).join()).toMatch(/사진 검색어/);
+    expect(checkScript(long).join()).toMatch(/그림 검색어/);
+    const jp = { ...SAMPLES.card, hook: { ...SAMPLES.card.hook, pic: '満員電車' } };
+    expect(checkScript(jp)).toEqual([]);
   });
 
   it('every sample asks for a photo on its first beat', () => {

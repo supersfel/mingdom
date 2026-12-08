@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { AbsoluteFill, interpolate } from 'remotion';
+import { AbsoluteFill, Img, interpolate, staticFile } from 'remotion';
+import type { Photo } from '../photos.ts';
 import { commentThread } from '../comments.ts';
 import {
   feedItems,
@@ -80,15 +81,31 @@ export function Feed({ script, track, photos }: ReelProps) {
 
   return (
     <AbsoluteFill style={{ fontFamily: FONT, color: INK.white, background: theme.background }}>
-      <PhotoView
-        photo={photo}
-        at={at}
-        beats={beatsOf(track)}
-        dim={inHook ? 0.25 : 0.55}
-        blur={inHook ? 0 : 14}
-        style={{ inset: 0 }}
+      {photo?.kind === 'illust' ? (
+        // いらすとや drawings are never blurred into a backdrop: a soft glow of the accent instead (#316).
+        <AbsoluteFill
+          style={{
+            background: `radial-gradient(circle at 50% 38%, ${theme.accent}33, transparent 62%)`,
+          }}
+        />
+      ) : (
+        <PhotoView
+          photo={photo}
+          at={at}
+          beats={beatsOf(track)}
+          dim={inHook ? 0.25 : 0.55}
+          blur={inHook ? 0 : 14}
+          style={{ inset: 0 }}
+        />
+      )}
+      {inHook && photos.hook?.kind === 'illust' && <HookArt photo={photos.hook} theme={theme} />}
+      <Header
+        script={script}
+        theme={theme}
+        at={threadAt}
+        inHook={inHook}
+        hookTop={photos.hook?.kind === 'illust' ? 1010 : 760}
       />
-      <Header script={script} theme={theme} at={threadAt} inHook={inHook} />
       {!inHook && (
         <Panel at={threadAt} theme={theme} bump={bump} tone={tone}>
           <div ref={list} style={{ transform: `translateY(${-scroll}px)` }}>
@@ -105,12 +122,35 @@ export function Feed({ script, track, photos }: ReelProps) {
                     current={it.beat === key}
                     comment={comment}
                     count={script.post?.comments ?? script.reactions?.length ?? 0}
+                    pic={
+                      it.kind === 'post'
+                        ? photos.hook
+                        : it.kind === 'line'
+                          ? photos[it.beat]
+                          : undefined
+                    }
                   />
                 </div>
               );
             })}
           </div>
         </Panel>
+      )}
+      {photo?.kind === 'illust' && (
+        <div
+          style={{
+            position: 'absolute',
+            right: 14,
+            bottom: 10,
+            padding: '4px 10px',
+            borderRadius: 8,
+            background: 'rgba(0,0,0,0.55)',
+            color: INK.dim,
+            fontSize: 20,
+          }}
+        >
+          {photo.credit}
+        </div>
       )}
       <Voice track={track} />
     </AbsoluteFill>
@@ -123,11 +163,14 @@ function Header({
   theme,
   at,
   inHook,
+  hookTop,
 }: {
   script: Script;
   theme: Theme;
   at: number;
   inHook: boolean;
+  /** Where the big hook sits before it shrinks (lower when a drawing stands above it). */
+  hookTop: number;
 }) {
   const now = useSeconds();
   const pop = usePop(0, 11);
@@ -137,7 +180,7 @@ function Header({
     extrapolateRight: 'clamp',
   });
   const size = interpolate(move, [0, 1], [124, 68]);
-  const top = interpolate(move, [0, 1], [760, SAFE.top - 10]);
+  const top = interpolate(move, [0, 1], [hookTop, SAFE.top - 10]);
   const site = script.post?.site;
   return (
     <div
@@ -229,7 +272,10 @@ function Item({
   current,
   comment,
   count,
+  pic,
 }: {
+  /** The drawing or photo attached under this post title or story line (#316). */
+  pic?: Photo | undefined;
   item: FeedItem;
   script: Script;
   theme: Theme;
@@ -281,6 +327,7 @@ function Item({
         >
           {item.text}
         </div>
+        {pic && <Attached photo={pic} at={at} />}
       </div>
     );
 
@@ -309,6 +356,7 @@ function Item({
             padding: '0 6px',
           }}
         />
+        {pic && <Attached photo={pic} at={at} />}
       </div>
     );
   }
@@ -464,6 +512,68 @@ function Choice({
       }}
     >
       {children}
+    </div>
+  );
+}
+
+/**
+ * A picture attached to the post, like an image in a community post (#316). いらすとや drawings sit
+ * whole on white (they are drawn for white paper); photos fill a rounded frame.
+ */
+function Attached({ photo, at }: { photo: Photo; at: number }) {
+  const pop = usePop(at + 0.08, 14, 220);
+  const illust = photo.kind === 'illust';
+  return (
+    <div
+      style={{
+        marginTop: 14,
+        height: 360,
+        borderRadius: 22,
+        overflow: 'hidden',
+        background: illust ? '#ffffff' : '#000000',
+        display: 'grid',
+        placeItems: 'center',
+        transform: `scale(${0.9 + 0.1 * pop})`,
+        opacity: Math.min(1, pop * 1.5),
+      }}
+    >
+      <Img
+        src={staticFile(photo.file)}
+        style={
+          illust
+            ? { maxHeight: 330, maxWidth: '86%', objectFit: 'contain' }
+            : { width: '100%', height: '100%', objectFit: 'cover' }
+        }
+      />
+    </div>
+  );
+}
+
+/** The hook's drawing, big above the hook line, bobbing a little (#316). */
+function HookArt({ photo, theme }: { photo: Photo; theme: Theme }) {
+  const pop = usePop(0, 12, 200);
+  const t = useSeconds();
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        top: 300,
+        left: 140,
+        width: 800,
+        height: 660,
+        borderRadius: 48,
+        background: '#ffffff',
+        display: 'grid',
+        placeItems: 'center',
+        boxShadow: `0 0 0 10px ${theme.accent}, 0 30px 80px rgba(0,0,0,0.55)`,
+        transform: `rotate(${theme.titleTilt}deg) translateY(${Math.sin(t * 4) * 8}px) scale(${0.7 + 0.3 * pop})`,
+        opacity: Math.min(1, pop * 1.5),
+      }}
+    >
+      <Img
+        src={staticFile(photo.file)}
+        style={{ maxWidth: '84%', maxHeight: '84%', objectFit: 'contain' }}
+      />
     </div>
   );
 }

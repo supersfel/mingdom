@@ -27,7 +27,8 @@ export async function make(
     at: 1.5,
   });
   if (opts.publish) {
-    const credits = Object.values(photos).map((p) => p.credit);
+    // One line per source: いらすとや appears once however many drawings are used.
+    const credits = [...new Set(Object.values(photos).map((p) => p.credit))];
     console.log(await publish(script, track.duration, credits, out, thumb));
   }
   return out;
