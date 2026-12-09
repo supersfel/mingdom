@@ -43,21 +43,38 @@ function useReelsLive(): ReelsLive | null {
   return live;
 }
 
-function useTripLive(): TripLive | null {
-  const [live, setLive] = useState<TripLive | null>(null);
+type TripCard = TripLive & { id: string };
+
+function useTripLive(): TripCard | null {
+  const [live, setLive] = useState<TripCard | null>(null);
   useEffect(() => {
-    let alive = true;
+    const ctrl = new AbortController();
     // Trip data is big: load it only when the projects tab is open.
-    void import('@mingdom/trips').then(({ TRIPS, toLocalDate }) => {
-      const today = toLocalDate(new Date());
-      const next = TRIPS.map((t) => tripLive(t, today))
-        .filter((t): t is TripLive => t !== null)
-        .at(0);
-      if (alive) setLive(next ?? null);
+    void import('@mingdom/trips').then(async (t) => {
+      const today = t.toLocalDate(new Date());
+      const trip = t.TRIPS.find((x) => tripLive(x, today) !== null);
+      if (!trip || ctrl.signal.aborted) return;
+      setLive({ id: trip.id, ...tripLive(trip, today)! });
+      // Then how much is packed (#349); the card just keeps its first line if this fails.
+      if (!trip.packing?.length) return;
+      try {
+        const res = await fetch(`/api/trips/${trip.id}`, { signal: ctrl.signal });
+        if (!res.ok) return;
+        const saved = (await res.json()) as {
+          entries?: { id: string; kind: string; title: string }[];
+          course?: Record<string, string[]>;
+        };
+        const rows = t.packList(
+          trip.packing,
+          (saved.entries ?? []).filter((e) => e.kind === 'pack'),
+        );
+        const packed = t.packProgress(rows, saved.course ?? {});
+        if (!ctrl.signal.aborted) setLive({ id: trip.id, ...tripLive(trip, today, packed)! });
+      } catch {
+        // Offline or aborted: keep the D-day line.
+      }
     });
-    return () => {
-      alive = false;
-    };
+    return () => ctrl.abort();
   }, []);
   return live;
 }
@@ -67,7 +84,7 @@ export function ProjectsHome({
   onOpen,
 }: {
   projects: Overview['projects'];
-  onOpen: (name: InApp) => void;
+  onOpen: (name: InApp, sub?: string) => void;
 }) {
   const apps = useMemo(() => launcherApps(projects), [projects]);
   const [viewing, setViewing] = useState<ViewedApp | null>(null);
@@ -124,7 +141,11 @@ export function ProjectsHome({
               </Card>
             )}
             {trip && (
-              <Card className="live" label="여행 일정 보기" onClick={() => onOpen('travel')}>
+              <Card
+                className="live"
+                label="여행 일정 보기"
+                onClick={() => onOpen('travel', trip.id)}
+              >
                 <p className="live__kicker">✈️ {trip.title}</p>
                 <p className="live__big">
                   {trip.big} <span className="live__small">{trip.small}</span>
