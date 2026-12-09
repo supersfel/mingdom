@@ -20,7 +20,9 @@ const cache = new Map<PlaceArea, { at: number; data: Promise<Record<string, DayW
 
 function forecastFor(area: PlaceArea): Promise<Record<string, DayWeather>> {
   const hit = cache.get(area);
-  if (hit && Date.now() - hit.at < KEEP_MS) return hit.data;
+  // A clock that moved back (phone time zone or date change) also counts as stale.
+  const age = hit ? Date.now() - hit.at : -1;
+  if (hit && age >= 0 && age < KEEP_MS) return hit.data;
   const data = fetch(forecastUrl(weatherSpot(area)))
     .then((res) => (res.ok ? res.json() : null))
     .then(parseForecast)

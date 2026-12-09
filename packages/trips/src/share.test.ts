@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Place } from './places.ts';
 import type { Day } from './plan.ts';
-import { dayShareText, nextUp } from './share.ts';
+import { dayShareText, nextUp, nowIndex } from './share.ts';
 
 const day: Day = {
   date: '2027-01-12',
@@ -61,5 +61,17 @@ describe('nextUp (#379)', () => {
       title: '인천 → 나고야',
     });
     expect(nextUp(timeline, [castle], 960)).toBeNull();
+  });
+});
+
+describe('nowIndex (#390)', () => {
+  const timeline = [
+    { kind: 'anchor' as const, time: 480, item: day.plan[0]! },
+    { kind: 'place' as const, row: { id: 'castle', start: 780, end: 900 } },
+  ];
+  it('points at the row that is on now, or the next one', () => {
+    expect(nowIndex(timeline, [castle], 800)).toEqual({ index: 1, label: '지금' });
+    expect(nowIndex(timeline, [castle], 470)).toEqual({ index: 0, label: '다음' });
+    expect(nowIndex(timeline, [castle], 960)).toBeNull();
   });
 });
