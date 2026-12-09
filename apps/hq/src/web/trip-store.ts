@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export interface Entry {
   id: string;
-  kind: 'note' | 'link' | 'place' | 'review' | 'pack';
+  kind: 'note' | 'link' | 'place' | 'review' | 'pack' | 'spend';
   /** 'trip', a date (YYYY-MM-DD), or a place id. */
   scope: string;
   title: string;

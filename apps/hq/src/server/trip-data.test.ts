@@ -125,6 +125,21 @@ describe('trip data API', () => {
     expect(empty.status).toBe(400);
   });
 
+  it('saves spending in whole yen on a date (#355)', async () => {
+    const ok = await t.call('POST', '/entries', {
+      kind: 'spend',
+      scope: '2027-01-12',
+      title: '식사',
+      body: '3200',
+    });
+    expect(ok.status).toBe(201);
+    expect(await ok.json()).toMatchObject({ kind: 'spend', body: '3200', title: '식사' });
+    for (const body of ['', '0', '12.5', 'abc', '123456789'])
+      expect(
+        (await t.call('POST', '/entries', { kind: 'spend', scope: '2027-01-12', body })).status,
+      ).toBe(400);
+  });
+
   it('saves a review with a 1-5 rating and a short comment', async () => {
     const res = await t.call('POST', '/entries', {
       kind: 'review',
