@@ -1,3 +1,4 @@
+import type { PackItem } from './packing.ts';
 import type { PlaceArea } from './places.ts';
 
 /** One stop on a day's main plan. `time` is local Japan time ("HH:MM"), empty when flexible. */
@@ -52,6 +53,8 @@ export interface Trip {
   title: string;
   subtitle: string;
   days: Day[];
+  /** Starter packing list for this trip (#349). */
+  packing?: PackItem[];
 }
 
 export type Status =

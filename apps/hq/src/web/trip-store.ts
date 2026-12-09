@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export interface Entry {
   id: string;
-  kind: 'note' | 'link' | 'place' | 'review';
+  kind: 'note' | 'link' | 'place' | 'review' | 'pack';
   /** 'trip', a date (YYYY-MM-DD), or a place id. */
   scope: string;
   title: string;
@@ -35,7 +35,8 @@ export interface TripStore {
 const OFFLINE = '저장소에 연결하지 못해 저장할 수 없어요. 잠시 뒤 다시 시도해 주세요.';
 const customId = (entry: Entry) => `u:${entry.id}`;
 const localKey = (tripId: string) => `mingdom.trips.course.${tripId}`;
-const isKnownId = (id: string) => id.startsWith('u:') || PLACES.some((p) => p.id === id);
+const isKnownId = (id: string) =>
+  id.startsWith('u:') || id.startsWith('pack:') || PLACES.some((p) => p.id === id);
 
 /** A place the user added by hand, shaped like a candidate so cards and courses can reuse it. */
 export function entryToPlace(entry: Entry): Place {

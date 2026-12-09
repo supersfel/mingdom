@@ -75,6 +75,10 @@ const trip: Trip = {
   emoji: '🗻',
   title: '테스트 여행',
   subtitle: '두 곳 2박 3일',
+  packing: [
+    { id: 'passport', text: '여권', why: '유효기간 확인' },
+    { id: 'yen', text: '엔화' },
+  ],
   days: [
     {
       date: '2027-01-12',
@@ -171,6 +175,34 @@ describe('trips tab', () => {
     } finally {
       window.history.replaceState(null, '', '#');
     }
+  });
+
+  it('ticks the packing list in one tap and keeps my own items (#349)', async () => {
+    const api = stubApi({ course: { packed: ['pack:yen'] } });
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    await user.click(screen.getByRole('tab', { name: '메모' }));
+
+    const list = await screen.findByRole('region', { name: '준비물' });
+    expect(within(list).getByText('1/2 챙김')).toBeInTheDocument();
+    expect(within(list).getByRole('checkbox', { name: /엔화/ })).toBeChecked();
+    expect(within(list).getByText('유효기간 확인')).toBeInTheDocument();
+
+    await user.click(within(list).getByRole('checkbox', { name: /여권/ }));
+    expect(within(list).getByRole('checkbox', { name: /여권/ })).toBeChecked();
+    expect(within(list).getByText('다 챙겼어요 2/2')).toBeInTheDocument();
+    expect(api.db.course.packed).toEqual(['pack:yen', 'pack:passport']);
+
+    await user.type(within(list).getByRole('textbox', { name: '챙길 것 추가' }), '우산{Enter}');
+    expect(api.db.entries.at(-1)).toMatchObject({ kind: 'pack', scope: 'trip', title: '우산' });
+    expect(await within(list).findByRole('checkbox', { name: /우산/ })).not.toBeChecked();
+    expect(within(list).getByText('2/3 챙김')).toBeInTheDocument();
+
+    await user.click(within(list).getByRole('button', { name: '우산 지우기' }));
+    expect(within(list).queryByRole('checkbox', { name: /우산/ })).toBeNull();
+    // Not mixed into the free notes.
+    expect(screen.queryByText('우산')).toBeNull();
   });
 
   it('opens on the time slot that has options, with its map inside the app', async () => {

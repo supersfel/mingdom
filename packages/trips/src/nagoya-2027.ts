@@ -10,6 +10,20 @@ export const NAGOYA_2027: Trip = {
   emoji: '♨️',
   title: '나고야',
   subtitle: '나고야 · 게로 온천 4박 5일',
+  packing: [
+    { id: 'passport', text: '여권', why: '남은 유효기간도 확인' },
+    { id: 'booking', text: '항공권·숙소 예약 화면 캡처', why: '데이터가 안 될 때 대비' },
+    { id: 'yen', text: '엔화 현금 조금', why: '카드가 안 되는 곳 대비' },
+    { id: 'card', text: '해외 결제 되는 카드' },
+    { id: 'data', text: '일본 데이터 (eSIM·유심·포켓와이파이)' },
+    { id: 'plug', text: '콘센트 어댑터(돼지코)·보조배터리', why: '일본은 11자 콘센트' },
+    { id: 'warm', text: '두꺼운 외투·장갑·목도리', why: '1월 여행' },
+    { id: 'shoes', text: '미끄럽지 않은 신발', why: '시라카와고 눈길' },
+    { id: 'meds', text: '상비약 · 평소 드시는 약' },
+    { id: 'onsen', text: '온천용 작은 수건·갈아입을 옷', why: '게로 온천' },
+    { id: 'coins', text: '동전 지갑' },
+    { id: 'bag', text: '접는 장바구니', why: '쇼핑 봉투는 대부분 유료' },
+  ],
   days: [
     {
       date: '2027-01-12',
