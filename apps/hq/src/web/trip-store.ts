@@ -54,6 +54,31 @@ export function entryToPlace(entry: Entry): Place {
   };
 }
 
+/** The last notes/spending/packing/my places from the server, to read when offline (#382). */
+const entriesKey = (tripId: string) => `mingdom.trips.entries.${tripId}`;
+/** Set while the course on this phone has changes the server has not got yet (#382). */
+const dirtyKey = (tripId: string) => `mingdom.trips.dirty.${tripId}`;
+
+function store(key: string, value: string | null) {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch {
+    // Private mode or full storage: works until the tab closes.
+  }
+}
+
+function readEntries(tripId: string): Entry[] {
+  try {
+    const list: unknown = JSON.parse(localStorage.getItem(entriesKey(tripId)) ?? '[]');
+    return Array.isArray(list)
+      ? (list.filter((e) => e && typeof e === 'object' && typeof e.id === 'string') as Entry[])
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 function readLocal(tripId: string): Course {
   try {
     return parseCourse(localStorage.getItem(localKey(tripId)), isKnownId);
@@ -102,15 +127,41 @@ export function useTripStore(tripId: string): TripStore {
     }
   };
 
+  // Sends the course; if that fails, remembers to send it on the next connection (#382).
+  const pushCourse = (next: Course) => {
+    store(dirtyKey(tripId), '1');
+    void call(tripId, '/course', { method: 'PUT', body: JSON.stringify({ course: next }) }).then(
+      (res) => {
+        if (res.ok) store(dirtyKey(tripId), null);
+      },
+    );
+  };
+
+  // Back online (a subway exit, hotel Wi-Fi): load again by itself.
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const again = () => setAttempt((n) => n + 1);
+    window.addEventListener('online', again);
+    return () => window.removeEventListener('online', again);
+  }, []);
+
   useEffect(() => {
     let stale = false;
     void call(tripId, '').then((res) => {
       if (stale) return;
-      if (!res.ok) return setStatus('offline');
+      if (!res.ok) {
+        // Offline: show what this phone kept from last time.
+        setEntries((now) => (now.length ? now : readEntries(tripId)));
+        return setStatus('offline');
+      }
       const body = res.data as { entries?: Entry[]; course?: Course };
       setEntries(body.entries ?? []);
+      store(entriesKey(tripId), JSON.stringify(body.entries ?? []));
       const remote = body.course ?? {};
-      if (Object.keys(remote).length) {
+      if (localStorage.getItem(dirtyKey(tripId))) {
+        // Changed while offline: this phone's course is the newer one, send it up.
+        pushCourse(readLocal(tripId));
+      } else if (Object.keys(remote).length) {
         setCourseState(remote);
         saveLocal(remote);
       } else {
@@ -125,14 +176,14 @@ export function useTripStore(tripId: string): TripStore {
       stale = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tripId]);
+  }, [tripId, attempt]);
 
   const setCourse = useCallback(
     (next: Course) => {
       setCourseState(next);
       saveLocal(next);
-      if (live.current !== 'offline')
-        void call(tripId, '/course', { method: 'PUT', body: JSON.stringify({ course: next }) });
+      if (live.current === 'offline') store(dirtyKey(tripId), '1');
+      else pushCourse(next);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [tripId],
@@ -179,7 +230,7 @@ export function useTripStore(tripId: string): TripStore {
             .filter(([, ids]) => ids.length),
         );
         saveLocal(next);
-        void call(tripId, '/course', { method: 'PUT', body: JSON.stringify({ course: next }) });
+        pushCourse(next);
         return next;
       });
       return null;
