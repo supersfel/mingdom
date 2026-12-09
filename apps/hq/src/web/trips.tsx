@@ -58,6 +58,7 @@ import { CourseList } from './trips-course-item.tsx';
 import { useTripStore, type TripStore } from './trip-store.ts';
 import { AddPlaceForm, NotesPanel, ReviewForm } from './trips-notes.tsx';
 import { PackingList } from './trips-packing.tsx';
+import { DayWeatherLine } from './trips-weather.tsx';
 import { Card, ScreenHeader, itemVariants, listVariants } from './ui.tsx';
 
 const KIND_ICON: Record<NonNullable<PlanItem['kind']>, string> = {
@@ -252,6 +253,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           store={store}
           budgets={budgets}
           days={trip.days}
+          today={today}
         />
       ) : view === 'places' ? (
         <Candidates date={day.date} store={store} budgets={budgets} />
@@ -947,12 +949,14 @@ function ScheduleView({
   store,
   budgets,
   days,
+  today,
 }: {
   day: Day;
   index: number;
   store: TripStore;
   budgets: DayBudget[];
   days: Day[];
+  today: string;
 }) {
   const { course, setCourse: onChange } = store;
   const date = day.date;
@@ -1172,6 +1176,7 @@ function ScheduleView({
             {index + 1}일 차 · {formatDay(date)}
           </p>
           <h2>{day.title}</h2>
+          <DayWeatherLine date={date} area={theme} today={today} />
         </header>
 
         {!travelDay && (
