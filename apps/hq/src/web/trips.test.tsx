@@ -282,6 +282,35 @@ describe('trips tab', () => {
     expect(await within(box).findByText('¥800')).toBeInTheDocument();
   });
 
+  it('writes spending down offline and sends it once back (#384)', async () => {
+    localStorage.clear();
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('{}', { status: 503 })),
+    );
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    await user.click(screen.getByRole('tab', { name: '지출' }));
+    let box = await screen.findByRole('region', { name: '지출' });
+    await user.type(within(box).getByRole('textbox', { name: '금액 (엔)' }), '1500{Enter}');
+    expect(await within(box).findByText('¥1,500')).toBeInTheDocument();
+    expect(within(box).queryByRole('alert')).toBeNull();
+    expect(within(box).getByText(/연결되면 보낼게요/)).toBeInTheDocument();
+
+    cleanup();
+    const api = stubApi();
+    show();
+    await openTrip(userEvent.setup());
+    await vi.waitFor(() =>
+      expect(api.db.entries).toEqual([expect.objectContaining({ kind: 'spend', body: '1500' })]),
+    );
+    await userEvent.setup().click(screen.getByRole('tab', { name: '지출' }));
+    box = await screen.findByRole('region', { name: '지출' });
+    expect(await within(box).findByText('¥1,500')).toBeInTheDocument();
+    expect(within(box).queryByText(/연결되면 보낼게요/)).toBeNull();
+  });
+
   it('shows a Japanese line full screen to hand to staff (#358)', async () => {
     stubApi();
     const user = userEvent.setup();
@@ -690,14 +719,14 @@ describe('trips tab', () => {
       await vi.waitFor(() => expect(api.db.course).toEqual({ '2027-01-12': ['osu'] }));
     });
 
-    it('still works offline: shows why notes cannot be saved', async () => {
+    it('still works offline: says notes wait on this phone', async () => {
       vi.stubGlobal(
         'fetch',
         vi.fn(async () => new Response('{}', { status: 503 })),
       );
       const user = userEvent.setup();
       await open(user, '메모');
-      expect(await screen.findByText(/저장소에 연결하지 못해/)).toBeInTheDocument();
+      expect(await screen.findByText(/연결되면 보낼게요/)).toBeInTheDocument();
     });
 
     it('keeps the last notes on this phone, so they can be read offline (#382)', async () => {

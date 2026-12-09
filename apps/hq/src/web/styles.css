@@ -3778,3 +3778,8 @@ h2 {
 .places__bar > form {
   flex-basis: 100%;
 }
+.spend__pending {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+}
