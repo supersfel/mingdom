@@ -15,20 +15,27 @@ export function parseYen(input: string): number | null {
   return n > 0 && n <= SPEND_MAX ? n : null;
 }
 
-export function spendTotals(entries: readonly { kind: string; scope: string; body: string }[]): {
+export function spendTotals(
+  entries: readonly { kind: string; scope: string; body: string; title?: string }[],
+): {
   byDay: Record<string, number>;
+  /** By what it was for (식사, 교통 …); untitled is 기타 (#388). */
+  byKind: Record<string, number>;
   total: number;
 } {
   const byDay: Record<string, number> = {};
+  const byKind: Record<string, number> = {};
   let total = 0;
   for (const e of entries) {
     if (e.kind !== 'spend') continue;
     const yen = parseYen(e.body);
     if (yen === null) continue;
     byDay[e.scope] = (byDay[e.scope] ?? 0) + yen;
+    const kind = e.title || '기타';
+    byKind[kind] = (byKind[kind] ?? 0) + yen;
     total += yen;
   }
-  return { byDay, total };
+  return { byDay, byKind, total };
 }
 
 export const yenText = (yen: number) => `¥${yen.toLocaleString('en-US')}`;

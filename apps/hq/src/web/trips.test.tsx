@@ -278,6 +278,11 @@ describe('trips tab', () => {
     expect(within(box).getByRole('alert')).toHaveTextContent('금액');
     expect(api.db.entries).toHaveLength(2);
 
+    const whole = screen.getByRole('region', { name: '여행 전체 지출' });
+    expect(within(whole).getByText('식사')).toBeInTheDocument();
+    expect(within(whole).getAllByText('¥1,200').length).toBeGreaterThan(0);
+    expect(within(whole).getByText('교통')).toBeInTheDocument();
+
     await user.click(within(box).getByRole('button', { name: '식사 ¥1,200 지우기' }));
     expect(await within(box).findByText('¥800')).toBeInTheDocument();
   });
