@@ -3,7 +3,7 @@ import type { Day, PlanItem } from './plan.ts';
 import { scheduleDay, toMinutes, type Row } from './timeline.ts';
 
 /** How long a fixed thing blocks the day when its end is unknown (boarding, check-in). */
-const ANCHOR_MINUTES = 30;
+export const ANCHOR_MINUTES = 30;
 
 /**
  * Transport, lodging, booked things and anything that is not a place to visit (lunch, dropping

@@ -55,8 +55,10 @@ function useTripLive(): TripCard | null {
       const trip = t.TRIPS.find((x) => tripLive(x, today) !== null);
       if (!trip || ctrl.signal.aborted) return;
       setLive({ id: trip.id, ...tripLive(trip, today)! });
-      // Then how much is packed (#349); the card just keeps its first line if this fails.
-      if (!trip.packing?.length) return;
+      // Then how much is packed (#349) before leaving, or what is next today while travelling
+      // (#379); the card just keeps its first line if this fails.
+      const day = trip.days.find((d) => d.date === today);
+      if (!day && !trip.packing?.length) return;
       try {
         const res = await fetch(`/api/trips/${trip.id}`, { signal: ctrl.signal });
         if (!res.ok) return;
@@ -64,12 +66,21 @@ function useTripLive(): TripCard | null {
           entries?: { id: string; kind: string; title: string }[];
           course?: Record<string, string[]>;
         };
+        const course = saved.course ?? {};
         const rows = t.packList(
-          trip.packing,
+          trip.packing ?? [],
           (saved.entries ?? []).filter((e) => e.kind === 'pack'),
         );
-        const packed = t.packProgress(rows, saved.course ?? {});
-        if (!ctrl.signal.aborted) setLive({ id: trip.id, ...tripLive(trip, today, packed)! });
+        const packed = t.packProgress(rows, course);
+        const at = new Date();
+        const next = day
+          ? t.nextUp(
+              t.dayTimeline(day, course[day.date] ?? [], t.PLACES),
+              t.PLACES,
+              at.getHours() * 60 + at.getMinutes(),
+            )
+          : undefined;
+        if (!ctrl.signal.aborted) setLive({ id: trip.id, ...tripLive(trip, today, packed, next)! });
       } catch {
         // Offline or aborted: keep the D-day line.
       }

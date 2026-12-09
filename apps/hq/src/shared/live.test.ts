@@ -71,6 +71,12 @@ describe('tripLive', () => {
     expect(tripLive(trip, '2026-12-07', { done: 0, total: 0 })?.line).toBe(trip.subtitle);
     expect(tripLive(trip, '2027-01-13', { done: 2, total: 12 })?.line).toBe(trip.subtitle);
   });
+  it('shows what is now or next while travelling (#379)', () => {
+    const next = { label: '다음' as const, time: '13:00', title: '나고야성' };
+    expect(tripLive(trip, '2027-01-13', undefined, next)?.line).toBe('다음 · 13:00 나고야성');
+    expect(tripLive(trip, '2027-01-13', undefined, null)?.line).toBe('오늘 일정 끝, 푹 쉬어요');
+    expect(tripLive(trip, '2027-01-13')?.line).toBe(trip.subtitle);
+  });
   it('shows the day number while travelling, and nothing after', () => {
     expect(tripLive(trip, '2027-01-13')?.big).toBe('2일째');
     expect(tripLive(trip, '2027-01-20')).toBeNull();

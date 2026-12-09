@@ -42,6 +42,8 @@ export function tripLive(
   today: string,
   /** Packing ticks (#349), shown only before leaving. */
   packed?: { done: number; total: number },
+  /** While travelling (#379): what is on now or next today; null = the day is done. */
+  next?: { label: string; time: string; title: string } | null,
 ): TripLive | null {
   const first = trip.days[0]?.date;
   const last = trip.days.at(-1)?.date;
@@ -60,6 +62,8 @@ export function tripLive(
     };
   return {
     ...base,
+    ...(next ? { line: `${next.label} · ${next.time} ${next.title}` } : {}),
+    ...(next === null ? { line: '오늘 일정 끝, 푹 쉬어요' } : {}),
     big: `${Math.round((utc(today) - utc(first)) / DAY_MS) + 1}일째`,
     small: '여행 중',
   };
