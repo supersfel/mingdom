@@ -5,18 +5,22 @@ description: 오늘의 릴스 자동 실행 절차. 예약 작업(하루 3번 �
 
 # reels-daily: 릴스 자동 실행
 
-예약 작업이 이 레포(`C:\dev\mingdom`)에서 실행한다. **사람에게 묻지 않고 끝까지 한다.** 코드는 바꾸지 않는다 (고칠 게 보이면 이슈만 만든다). 모든 명령은 `apps/reels`에서.
+예약 작업이 이 레포의 전용 작업 폴더(`C:\dev\mingdom-reels`, 아래 0번)에서 실행한다. **사람에게 묻지 않고 끝까지 한다.** 코드는 바꾸지 않는다 (고칠 게 보이면 이슈만 만든다). 모든 명령은 `apps/reels`에서.
 
 인자: `auto` = 자동 릴스 1개 + 요청 처리, `requests` = 요청만.
 
 ## 0. 준비
 
+**사람(과 대화 중인 Claude)이 쓰는 `C:\dev\mingdom`의 브랜치는 절대 바꾸지 않는다.** 그 폴더에서 `git checkout`/`pull`을 하면 진행 중인 브랜치 작업이 끊긴다 (2026-12-09 19:07, ship 중이던 #359가 끊김 → #361). 예약 작업은 전용 작업 폴더 `C:\dev\mingdom-reels`(git worktree, 최신 `origin/main`)에서만 돈다:
+
 ```bash
-cd /c/dev/mingdom && git checkout -q main && git pull -q && pnpm install --frozen-lockfile >/dev/null
+cd /c/dev/mingdom && git fetch -q origin main
+[ -d /c/dev/mingdom-reels ] || git worktree add -q --detach /c/dev/mingdom-reels origin/main
+cd /c/dev/mingdom-reels && git reset -q --hard origin/main && pnpm install --frozen-lockfile >/dev/null
 cd apps/reels
 ```
 
-`main`이 아닌 브랜치에 바뀐 파일이 있으면(사람이 작업 중) `git` 명령은 건너뛰고 그대로 진행한다.
+이후 모든 명령은 `C:\dev\mingdom-reels\apps\reels`에서. 이 폴더는 예약 작업 전용이라 위의 `reset --hard`로 매번 최신으로 맞춘다 (렌더 결과 `out/`은 git이 무시해서 남는다).
 
 ## 1. 앱 요청 처리 (auto·requests 둘 다)
 
