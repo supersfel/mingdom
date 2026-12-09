@@ -7,6 +7,32 @@ const AUTO_REFRESH_MS = 20_000;
 /** After a failed load, try again by itself (a phone waking up often has no network for a moment). */
 const RETRY_MS = [3_000, 10_000, 30_000];
 
+/** The last overview, so the app opens offline (on the road, the trip is one tap away) (#386). */
+const KEPT = 'mingdom.hq.overview';
+
+function readKept(): Overview | null {
+  try {
+    const o = JSON.parse(localStorage.getItem(KEPT) ?? 'null') as Partial<Overview> | null;
+    return o &&
+      typeof o.fetchedAt === 'string' &&
+      Array.isArray(o.issues) &&
+      Array.isArray(o.projects)
+      ? (o as Overview)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function keep(o: Overview | null) {
+  try {
+    if (o) localStorage.setItem(KEPT, JSON.stringify(o));
+    else localStorage.removeItem(KEPT);
+  } catch {
+    // Full or private storage: just no offline copy.
+  }
+}
+
 export interface OverviewState {
   data: Overview | null;
   error: boolean;
@@ -19,7 +45,7 @@ export interface OverviewState {
 }
 
 export function useOverview(): OverviewState {
-  const [data, setData] = useState<Overview | null>(null);
+  const [data, setData] = useState<Overview | null>(readKept);
   const [error, setError] = useState(false);
   const [errorReason, setErrorReason] = useState('');
   const [needsLogin, setNeedsLogin] = useState(false);
@@ -41,6 +67,7 @@ export function useOverview(): OverviewState {
         if (res.status === 401) {
           setNeedsLogin(true);
           setData(null);
+          keep(null);
           return;
         }
         if (!res.ok) {
@@ -48,7 +75,9 @@ export function useOverview(): OverviewState {
           const detail = typeof body?.error === 'string' ? ` · ${body.error.slice(0, 80)}` : '';
           throw new Error(`서버 응답 ${res.status}${detail}`);
         }
-        setData((await res.json()) as Overview);
+        const next = (await res.json()) as Overview;
+        setData(next);
+        keep(next);
         setNeedsLogin(false);
         setError(false);
         retry.current.count = 0;
