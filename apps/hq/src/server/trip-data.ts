@@ -45,7 +45,7 @@ const LIMITS = {
 const TRIP_ID = /^[a-z0-9-]{1,40}$/;
 const SCOPE = /^(trip|\d{4}-\d{2}-\d{2}|[a-z0-9:_-]{1,80})$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
-const KINDS = ['note', 'link', 'place', 'review', 'pack'] as const;
+const KINDS = ['note', 'link', 'place', 'review', 'pack', 'spend'] as const;
 type Kind = (typeof KINDS)[number];
 
 interface Row {
@@ -120,6 +120,11 @@ function parseEntry(input: unknown, partial: boolean): Parsed<Partial<Row>> {
     out.kind = kind as Kind;
     if (out.rating !== undefined && kind !== 'review') return bad('별점은 후기에만 쓸 수 있어요.');
     if (kind === 'review') return { ok: true, value: out };
+    // Spending (#355): whole yen in the body, 1 to 99,999,999.
+    if (kind === 'spend')
+      return /^[1-9]\d{0,7}$/.test(out.body ?? '')
+        ? { ok: true, value: out }
+        : bad('금액은 1엔 이상 숫자로 적어 주세요.');
     if (kind === 'place' || kind === 'pack' ? !out.title : !out.body && !out.title && !out.url)
       return bad(
         kind === 'place'

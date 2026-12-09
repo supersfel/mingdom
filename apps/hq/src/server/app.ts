@@ -148,7 +148,8 @@ export function createApp({
         ],
         // Reel videos: GitHub release downloads redirect to its asset hosts.
         mediaSrc: ["'self'", ...GITHUB_ASSETS],
-        connectSrc: ["'self'"],
+        // Trip weather (#353) and the yen→won rate (#355): free, keyless, read-only GETs.
+        connectSrc: ["'self'", 'https://api.open-meteo.com', 'https://api.frankfurter.dev'],
         manifestSrc: ["'self'"],
         workerSrc: ["'self'"],
         // Our own apps ("내 앱" viewer) and the trip map (keyless Google Maps embed). Nothing else.

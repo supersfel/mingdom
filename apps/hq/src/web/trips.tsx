@@ -59,6 +59,7 @@ import { useTripStore, type TripStore } from './trip-store.ts';
 import { AddPlaceForm, NotesPanel, ReviewForm } from './trips-notes.tsx';
 import { PackingList } from './trips-packing.tsx';
 import { DayWeatherLine } from './trips-weather.tsx';
+import { SpendView } from './trips-spend.tsx';
 import { Card, ScreenHeader, itemVariants, listVariants } from './ui.tsx';
 
 const KIND_ICON: Record<NonNullable<PlanItem['kind']>, string> = {
@@ -206,7 +207,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       </header>
 
       <div className="trip-views" role="tablist" aria-label="보기">
-        {(['plan', 'places', 'notes'] as const).map((v) => (
+        {(['plan', 'places', 'notes', 'spend'] as const).map((v) => (
           <button
             key={v}
             type="button"
@@ -257,6 +258,8 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
         />
       ) : view === 'places' ? (
         <Candidates date={day.date} store={store} budgets={budgets} />
+      ) : view === 'spend' ? (
+        <SpendView date={day.date} store={store} />
       ) : (
         <TripNotes store={store} days={trip.days} packing={trip.packing ?? []} />
       )}
@@ -807,7 +810,7 @@ function PlaceCard({
   );
 }
 
-const VIEW_LABEL = { plan: '일정', places: '후보', notes: '메모' } as const;
+const VIEW_LABEL = { plan: '일정', places: '후보', notes: '메모', spend: '지출' } as const;
 
 /** A free-licensed photo with the credit its license asks for (nothing when there is none). */
 /** "가는 법" (sourced, #176) and the estimated stay, as rows of a place's facts list. */

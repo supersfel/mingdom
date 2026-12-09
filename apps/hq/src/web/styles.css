@@ -3512,3 +3512,101 @@ h2 {
   color: var(--sub);
   font-weight: 500;
 }
+
+/* ───────────── 지출 (#355) ───────────── */
+.spend {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.spend__sum {
+  display: grid;
+  gap: 2px;
+}
+.spend__sum .eyebrow {
+  margin: 0;
+}
+.spend__big {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.spend__won {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.spend__trip {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+.spend__form {
+  display: grid;
+  gap: 10px;
+}
+.spend__row {
+  display: flex;
+  gap: 8px;
+}
+.spend__row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.spend__row button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  font-weight: 800;
+  transition: transform 0.12s ease;
+}
+.spend__row button:active {
+  transform: scale(0.96);
+}
+.spend__row button:disabled {
+  opacity: 0.45;
+}
+.spend__list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.spend__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-left: 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+.spend__rate {
+  margin: 0;
+  font-size: 12px;
+  color: var(--sub);
+}
+@media (prefers-reduced-motion: reduce) {
+  .spend__row button {
+    transition: none;
+  }
+}

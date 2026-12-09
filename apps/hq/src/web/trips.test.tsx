@@ -211,6 +211,55 @@ describe('trips tab', () => {
     expect(screen.getByText(/날씨 예보는 12월 28일/)).toBeInTheDocument();
   });
 
+  it('keeps a yen spending log per day with a won estimate (#355)', async () => {
+    const api = stubApi({
+      entries: [
+        {
+          id: 's1',
+          kind: 'spend',
+          scope: '2027-01-12',
+          title: '식사',
+          body: '1200',
+          url: '',
+          time: '',
+        },
+      ],
+    });
+    vi.stubGlobal('fetch', (url: string, init?: RequestInit) =>
+      url.startsWith('https://api.frankfurter.dev/')
+        ? Promise.resolve(
+            new Response(
+              JSON.stringify({ base: 'JPY', date: '2026-12-08', rates: { KRW: 8.2097 } }),
+            ),
+          )
+        : api.fetchStub(url, init),
+    );
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    await user.click(screen.getByRole('tab', { name: '지출' }));
+    const box = await screen.findByRole('region', { name: '지출' });
+    expect(await within(box).findByText('¥1,200')).toBeInTheDocument();
+    expect(await within(box).findByText('약 9,900원')).toBeInTheDocument();
+
+    await user.click(within(box).getByRole('button', { name: '교통' }));
+    await user.type(within(box).getByRole('textbox', { name: '금액 (엔)' }), '800{Enter}');
+    expect(api.db.entries.at(-1)).toMatchObject({
+      kind: 'spend',
+      scope: '2027-01-12',
+      title: '교통',
+      body: '800',
+    });
+    expect(await within(box).findByText('¥2,000')).toBeInTheDocument();
+
+    await user.type(within(box).getByRole('textbox', { name: '금액 (엔)' }), '0{Enter}');
+    expect(within(box).getByRole('alert')).toHaveTextContent('금액');
+    expect(api.db.entries).toHaveLength(2);
+
+    await user.click(within(box).getByRole('button', { name: '식사 ¥1,200 지우기' }));
+    expect(await within(box).findByText('¥800')).toBeInTheDocument();
+  });
+
   it('ticks the packing list in one tap and keeps my own items (#349)', async () => {
     const api = stubApi({ course: { packed: ['pack:yen'] } });
     const user = userEvent.setup();

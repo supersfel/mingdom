@@ -157,6 +157,17 @@ describe('GET /api/overview', () => {
     expect(img).not.toContain('*');
   });
 
+  it('lets the page call only itself plus the keyless weather and exchange-rate APIs (#353, #355)', async () => {
+    const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, now });
+    const csp = (await app.request('/anything')).headers.get('content-security-policy') ?? '';
+    const connect = csp.split(';').find((d) => d.trim().startsWith('connect-src')) ?? '';
+    expect(connect.trim().split(/\s+/).slice(1).sort()).toEqual([
+      "'self'",
+      'https://api.frankfurter.dev',
+      'https://api.open-meteo.com',
+    ]);
+  });
+
   it('lets only our own apps and Google Maps (the trip map) load inside a frame', async () => {
     const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, now });
     const csp = (await app.request('/anything')).headers.get('content-security-policy') ?? '';
