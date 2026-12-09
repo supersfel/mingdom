@@ -1,5 +1,5 @@
 import { m } from 'motion/react';
-import { Suspense, lazy, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   SITUATIONS,
   addToDay,
@@ -52,6 +52,7 @@ import {
 import type { ScreenProps } from './screens.tsx';
 import { useWide } from './tickets.tsx';
 import { retryAfterDeploy } from './reload-on-stale.ts';
+import { showTripAddress, tripFromAddress, type TripViewName } from './trip-address.ts';
 import { CourseList } from './trips-course-item.tsx';
 import { useTripStore, type TripStore } from './trip-store.ts';
 import { AddPlaceForm, NotesPanel, ReviewForm } from './trips-notes.tsx';
@@ -120,10 +121,16 @@ export function TripsView({
   header: ReactNode;
 }) {
   const sorted = useMemo(() => sortTrips(trips, today), [trips, today]);
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openId, setOpenId] = useState<string | null>(
+    () => tripFromAddress(window.location.hash)?.id ?? null,
+  );
   const open = sorted.find((t) => t.id === openId);
+  const back = () => {
+    setOpenId(null);
+    showTripAddress(null);
+  };
 
-  if (open) return <TripDetail trip={open} today={today} onBack={() => setOpenId(null)} />;
+  if (open) return <TripDetail trip={open} today={today} onBack={back} />;
 
   return (
     <>
@@ -159,8 +166,20 @@ export function TripsView({
 
 function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack: () => void }) {
   const status = tripStatus(today, trip.days);
-  const [dayIndex, setDayIndex] = useState(status.kind === 'during' ? status.dayIndex : 0);
-  const [view, setView] = useState<'plan' | 'places' | 'notes'>('plan');
+  // A refreshed page comes back to the same view and day (#347).
+  const [spot] = useState(() => {
+    const at = tripFromAddress(window.location.hash);
+    return at?.id === trip.id ? at : null;
+  });
+  const [dayIndex, setDayIndex] = useState(() =>
+    spot?.day !== null && spot?.day !== undefined && spot.day < trip.days.length
+      ? spot.day
+      : status.kind === 'during'
+        ? status.dayIndex
+        : 0,
+  );
+  const [view, setView] = useState<TripViewName>(spot?.view ?? 'plan');
+  useEffect(() => showTripAddress({ id: trip.id, view, day: dayIndex }), [trip.id, view, dayIndex]);
   const store = useTripStore(trip.id);
   const budgets = useMemo(() => dayBudgets(trip.days), [trip.days]);
   const day = trip.days[dayIndex] ?? trip.days[0];
