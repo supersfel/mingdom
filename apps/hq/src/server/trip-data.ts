@@ -45,7 +45,7 @@ const LIMITS = {
 const TRIP_ID = /^[a-z0-9-]{1,40}$/;
 const SCOPE = /^(trip|\d{4}-\d{2}-\d{2}|[a-z0-9:_-]{1,80})$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
-const KINDS = ['note', 'link', 'place', 'review'] as const;
+const KINDS = ['note', 'link', 'place', 'review', 'pack'] as const;
 type Kind = (typeof KINDS)[number];
 
 interface Row {
@@ -120,8 +120,14 @@ function parseEntry(input: unknown, partial: boolean): Parsed<Partial<Row>> {
     out.kind = kind as Kind;
     if (out.rating !== undefined && kind !== 'review') return bad('별점은 후기에만 쓸 수 있어요.');
     if (kind === 'review') return { ok: true, value: out };
-    if (kind === 'place' ? !out.title : !out.body && !out.title && !out.url)
-      return bad(kind === 'place' ? '장소 이름이 필요해요.' : '저장할 내용이 없어요.');
+    if (kind === 'place' || kind === 'pack' ? !out.title : !out.body && !out.title && !out.url)
+      return bad(
+        kind === 'place'
+          ? '장소 이름이 필요해요.'
+          : kind === 'pack'
+            ? '챙길 것을 적어 주세요.'
+            : '저장할 내용이 없어요.',
+      );
   }
   return { ok: true, value: out };
 }
@@ -130,15 +136,16 @@ function parseCourse(input: unknown): Parsed<Record<string, string[]>> {
   if (!input || typeof input !== 'object' || Array.isArray(input))
     return bad('코스가 올바르지 않아요.');
   const entries = Object.entries(input);
-  if (entries.length > LIMITS.days * 2 + 1) return bad('코스 날짜가 너무 많아요.');
+  if (entries.length > LIMITS.days * 2 + 2) return bad('코스 날짜가 너무 많아요.');
   const course: Record<string, string[]> = {};
   for (const [date, ids] of entries) {
-    // Day lists are keyed by date; "picks" (♥) and "theme:<date>" (where that day goes) sit beside them.
-    if (!/^(\d{4}-\d{2}-\d{2}|picks|theme:\d{4}-\d{2}-\d{2})$/.test(date))
+    // Day lists are keyed by date; "picks" (♥), "packed" (packing ticks, #349) and
+    // "theme:<date>" (where that day goes) sit beside them.
+    if (!/^(\d{4}-\d{2}-\d{2}|picks|packed|theme:\d{4}-\d{2}-\d{2})$/.test(date))
       return bad('코스 날짜가 올바르지 않아요.');
     if (
       !Array.isArray(ids) ||
-      ids.length > (date === 'picks' ? 200 : LIMITS.perDay) ||
+      ids.length > (date === 'picks' || date === 'packed' ? 200 : LIMITS.perDay) ||
       !ids.every((id) => typeof id === 'string' && id.length > 0 && id.length <= LIMITS.idLen)
     )
       return bad('코스 장소가 올바르지 않아요.');

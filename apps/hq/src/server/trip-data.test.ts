@@ -112,6 +112,19 @@ describe('trip data API', () => {
     );
   });
 
+  it('keeps packing ticks and my own packing items (#349)', async () => {
+    const course = { packed: ['pack:passport', 'u:abc'], '2027-01-13': ['osu'] };
+    expect((await t.call('PUT', '/course', { course })).status).toBe(200);
+    expect(((await (await t.call('GET', '')).json()) as { course: unknown }).course).toEqual(
+      course,
+    );
+    const item = await t.call('POST', '/entries', { kind: 'pack', scope: 'trip', title: '우산' });
+    expect(item.status).toBe(201);
+    expect(await item.json()).toMatchObject({ kind: 'pack', title: '우산' });
+    const empty = await t.call('POST', '/entries', { kind: 'pack', scope: 'trip', title: ' ' });
+    expect(empty.status).toBe(400);
+  });
+
   it('saves a review with a 1-5 rating and a short comment', async () => {
     const res = await t.call('POST', '/entries', {
       kind: 'review',

@@ -40,6 +40,7 @@ import {
   tripRange,
   tripStatus,
   type DayBudget,
+  type PackItem,
   type Day,
   type Place,
   type PlaceArea,
@@ -56,6 +57,7 @@ import { showTripAddress, tripFromAddress, type TripViewName } from './trip-addr
 import { CourseList } from './trips-course-item.tsx';
 import { useTripStore, type TripStore } from './trip-store.ts';
 import { AddPlaceForm, NotesPanel, ReviewForm } from './trips-notes.tsx';
+import { PackingList } from './trips-packing.tsx';
 import { Card, ScreenHeader, itemVariants, listVariants } from './ui.tsx';
 
 const KIND_ICON: Record<NonNullable<PlanItem['kind']>, string> = {
@@ -254,7 +256,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       ) : view === 'places' ? (
         <Candidates date={day.date} store={store} budgets={budgets} />
       ) : (
-        <TripNotes store={store} days={trip.days} />
+        <TripNotes store={store} days={trip.days} packing={trip.packing ?? []} />
       )}
 
       <p className="trip__foot">
@@ -1359,7 +1361,15 @@ function ScheduleView({
 }
 
 /** Free notes and links: for the whole trip and for the picked day. */
-function TripNotes({ store, days }: { store: TripStore; days: Day[] }) {
+function TripNotes({
+  store,
+  days,
+  packing,
+}: {
+  store: TripStore;
+  days: Day[];
+  packing: readonly PackItem[];
+}) {
   const noted = (scope: string) =>
     store.entries.some((e) => e.scope === scope && (e.kind === 'note' || e.kind === 'link'));
   const reviewOf = (id: string) => store.entries.find((e) => e.kind === 'review' && e.scope === id);
@@ -1372,6 +1382,7 @@ function TripNotes({ store, days }: { store: TripStore; days: Day[] }) {
           저장소에 연결하지 못해 메모를 저장할 수 없어요. 새로고침하거나 잠시 뒤 다시 열어 보세요.
         </p>
       )}
+      <PackingList items={packing} store={store} />
       <NotesPanel store={store} scope="trip" name="여행 전체 메모" heading="여행 전체" />
       {datedDays.length > 0 && <h2 className="notes-view__title">📅 날짜별 메모</h2>}
       {datedDays.map((d) => (
