@@ -28,6 +28,7 @@ description: mingdom 레포에서 구현이 테스트를 통과한 직후, PR을
 - [ ] 새 의존성: 유지보수 여부, 다운로드 수, 라이선스, 알려진 취약점 (`pnpm audit`)
 - [ ] 에러가 내부 정보를 노출하지 않나?
 - [ ] CORS, 쿠키(HttpOnly, Secure, SameSite), CSP 등 웹 기본 헤더 (웹 앱일 때)
+- [ ] 브라우저에서 **외부 주소를 새로 부르거나(fetch) 새 이미지·프레임 출처를 쓰면** hq CSP(`apps/hq/src/server/app.ts`의 `connectSrc`·`imgSrc`·`frameSrc`)에 그 호스트만 정확히 추가하고 `app.test.ts`로 고정한다. 단위 테스트는 fetch를 바꿔 끼워서 CSP 차단을 못 잡으니, **미리보기 브라우저에서 실제 호출이 되는지 꼭 본다** (2026-12-09: 날씨 #354가 CSP에 막힌 채 배포됨 → #356에서 고침).
 
 ## 기록 예시 (PR 본문)
 
