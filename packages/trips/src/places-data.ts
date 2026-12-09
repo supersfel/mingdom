@@ -604,10 +604,17 @@ const BASE: Place[] = [
     slot: 'night',
     hours: '평일 10:00–22:30 · 주말·공휴일 10:00–21:00',
     note: '주소 나고야시 미나토구 스나리초 3-14 (공식). 나고야역에서 남쪽으로 직선 약 6km라 시내에서 멂. 휴무일 미확인.',
+    access: {
+      text: '나고야역에서 아오나미선 약 12분 → 고호쿠역 도보 약 10분',
+      source: 'https://colorfulrock.com/access',
+    },
     map: 'カラフルロック 名古屋',
     // Address from the official page (名古屋市港区須成町3-14), geocoded by GSI on 2026-12-08.
     coord: { lat: 35.11515, lng: 136.872711, source: gsi('愛知県名古屋市港区須成町三丁目14') },
-    sources: [{ label: '공식', url: 'https://colorfulrock.com/am/' }],
+    sources: [
+      { label: '공식 접근', url: 'https://colorfulrock.com/access' },
+      { label: '공식', url: 'https://colorfulrock.com/am/' },
+    ],
     checked: CHECKED,
   },
   // ── 시라카와고 ──
