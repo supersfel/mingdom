@@ -260,6 +260,26 @@ describe('trips tab', () => {
     expect(await within(box).findByText('¥800')).toBeInTheDocument();
   });
 
+  it('shows a Japanese line full screen to hand to staff (#358)', async () => {
+    stubApi();
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    await user.click(screen.getByRole('tab', { name: '메모' }));
+    const cards = await screen.findByRole('region', { name: '보여주기' });
+    await user.click(within(cards).getByRole('button', { name: /계산해 주세요/ }));
+
+    const big = screen.getByRole('dialog', { name: '계산해 주세요' });
+    expect(within(big).getByText('お会計をお願いします')).toBeInTheDocument();
+    await user.click(big);
+    expect(screen.queryByRole('dialog')).toBeNull();
+
+    await user.click(within(cards).getByRole('button', { name: /화장실/ }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('ticks the packing list in one tap and keeps my own items (#349)', async () => {
     const api = stubApi({ course: { packed: ['pack:yen'] } });
     const user = userEvent.setup();

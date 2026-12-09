@@ -60,6 +60,7 @@ import { AddPlaceForm, NotesPanel, ReviewForm } from './trips-notes.tsx';
 import { PackingList } from './trips-packing.tsx';
 import { DayWeatherLine } from './trips-weather.tsx';
 import { SpendView } from './trips-spend.tsx';
+import { PhraseCards } from './trips-phrases.tsx';
 import { Card, ScreenHeader, itemVariants, listVariants } from './ui.tsx';
 
 const KIND_ICON: Record<NonNullable<PlanItem['kind']>, string> = {
@@ -1391,6 +1392,7 @@ function TripNotes({
         </p>
       )}
       <PackingList items={packing} store={store} />
+      <PhraseCards />
       <NotesPanel store={store} scope="trip" name="여행 전체 메모" heading="여행 전체" />
       {datedDays.length > 0 && <h2 className="notes-view__title">📅 날짜별 메모</h2>}
       {datedDays.map((d) => (
