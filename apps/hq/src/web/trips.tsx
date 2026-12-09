@@ -613,10 +613,12 @@ function Candidates({
         />
       ) : (
         <>
-          <AddPlaceForm store={store} date={date} />
-          <p className="places__count">
-            {places.length}곳 · {formatDay(date)} 기준
-          </p>
+          <div className="places__bar">
+            <p className="places__count">
+              {places.length}곳 · {formatDay(date)} 기준
+            </p>
+            <AddPlaceForm store={store} date={date} />
+          </div>
           {onlyPicked && !places.length && (
             <p className="trip-empty">아직 고른 곳이 없어요. ♡ 고르기를 눌러 보세요.</p>
           )}
