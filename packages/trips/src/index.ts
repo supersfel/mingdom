@@ -3,6 +3,7 @@ import type { Trip } from './plan.ts';
 
 export * from './course.ts';
 export * from './packing.ts';
+export * from './phrases.ts';
 export * from './pins.ts';
 export * from './places.ts';
 export { PLACES } from './places-data.ts';
