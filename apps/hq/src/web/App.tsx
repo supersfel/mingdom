@@ -3,12 +3,31 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import { TABS } from './tabs.tsx';
 import { ErrorState, LoginState, Skeleton, ease, spring } from './ui.tsx';
 import { useOverview } from './useOverview.ts';
+import type { Overview } from '../shared/types.ts';
 
 /** The tab named in the address (#tasks, or #projects/reels from a notification). */
 function tabFromAddress(): string {
   const id = window.location.hash.slice(1).split('/')[0] ?? '';
   return TABS.some((t) => t.id === id) ? id : (TABS[0]?.id ?? 'home');
 }
+
+/** Stands in for GitHub data on screens that work without it (the trip screen). */
+const PENDING_OVERVIEW: Overview = {
+  repo: '',
+  fetchedAt: '',
+  stats: {
+    todo: 0,
+    inProgress: 0,
+    blocked: 0,
+    doneThisWeek: 0,
+    openPullRequests: 0,
+    mergedThisWeek: 0,
+  },
+  issues: [],
+  categories: [],
+  pullRequests: [],
+  projects: [],
+};
 
 const loadMotionFeatures = () => import('./motion-features.ts').then((mod) => mod.default);
 
@@ -38,14 +57,19 @@ export function App() {
   if (!tab) return null;
   const { Screen } = tab;
 
+  // The trip screen needs no GitHub data: open it at once, even when GitHub is slow or down;
+  // on the road in Japan the network is the weak part (#373).
+  const tripFirst = !data && /^#projects\/travel(\/|$)/.test(window.location.hash);
+  const ready = !!data || tripFirst;
+
   let content;
   if (needsLogin) {
     content = <LoginState />;
-  } else if (data) {
+  } else if (ready) {
     content = (
       <Suspense fallback={<Skeleton />}>
         <Screen
-          data={data}
+          data={data ?? PENDING_OVERVIEW}
           loading={loading}
           refresh={refresh}
           navigate={navigate}
@@ -66,7 +90,7 @@ export function App() {
           <main className="screen">
             <AnimatePresence mode="wait" initial={false}>
               <m.div
-                key={`${tab.id}-${needsLogin ? 'login' : data ? 'ready' : error ? 'error' : 'loading'}`}
+                key={`${tab.id}-${needsLogin ? 'login' : ready ? 'ready' : error ? 'error' : 'loading'}`}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -6 }}

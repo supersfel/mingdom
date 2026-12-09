@@ -353,6 +353,20 @@ describe('App', () => {
     await waitFor(() => expect(screen.queryByRole('heading', { name: '릴스' })).toBeNull());
   });
 
+  it('opens the trip screen without waiting for GitHub, even when it is down (#373)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) =>
+        String(url).includes('/api/overview')
+          ? new Response('down', { status: 502 })
+          : new Response(JSON.stringify({ entries: [], course: {} }), { status: 200 }),
+      ),
+    );
+    window.history.replaceState(null, '', '/#projects/travel');
+    render(<App />);
+    expect(await screen.findByRole('button', { name: '프로젝트로 돌아가기' })).toBeInTheDocument();
+  });
+
   it('shows what is being worked on, with descriptions and categories', async () => {
     render(<App />);
     const now = await screen.findByRole('region', { name: '지금 하는 일' });
