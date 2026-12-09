@@ -37,8 +37,19 @@ describe('isAnchor', () => {
     expect(isAnchor({ time: '1', title: 'x', kind: 'flight' })).toBe(true);
     expect(isAnchor({ time: '1', title: 'x', kind: 'stay' })).toBe(true);
     expect(isAnchor({ time: '1', title: 'x', kind: 'sight', fixed: true })).toBe(true);
-    expect(isAnchor({ time: '1', title: 'x', kind: 'sight' })).toBe(false);
-    expect(isAnchor({ time: '1', title: 'x', kind: 'food' })).toBe(false);
+    expect(isAnchor({ time: '1', title: 'x', kind: 'sight', place: 'p' })).toBe(false);
+    expect(isAnchor({ time: '1', title: 'x', kind: 'food', place: 'p' })).toBe(false);
+  });
+});
+
+describe('plan items without a place (#373)', () => {
+  it('keeps lunch and check-in in the day instead of dropping them', () => {
+    expect(isAnchor({ time: '12:00', title: '숙소에 짐 맡기고 점심', kind: 'food' })).toBe(true);
+    expect(
+      isAnchor({ time: '13:30', title: '나고야성', kind: 'sight', place: 'nagoya-castle' }),
+    ).toBe(false);
+    const day1 = dayTimeline(NAGOYA_2027.days[0]!, [], PLACES);
+    expect(day1.some((e) => e.kind === 'anchor' && e.item.title.includes('점심'))).toBe(true);
   });
 });
 
