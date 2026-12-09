@@ -280,9 +280,17 @@ const BASE: Place[] = [
     closedWeekdays: [1],
     closedDates: { '2027-01-15': '매월 셋째 금요일 휴관 (1/15)' },
     note: '2026년 1월 20일~3월 18일은 기기 교체로 플라네타륨 휴연(2027년 일정은 미확인). 2027년판 안내는 4월쯤 공개 — 전화 052-201-4486.',
+    access: {
+      text: '지하철 히가시야마선·쓰루마이선 후시미역 4·5번 출구 남쪽 도보 5분',
+      source: 'https://www.ncsm.city.nagoya.jp/visit/visitors_guide/access.html',
+    },
     map: '名古屋市科学館',
     coord: { lat: 35.16502, lng: 136.89962, source: wiki('名古屋市科学館') },
     sources: [
+      {
+        label: '공식 교통',
+        url: 'https://www.ncsm.city.nagoya.jp/visit/visitors_guide/access.html',
+      },
       {
         label: '공식 안내 PDF',
         url: 'https://www.ncsm.city.nagoya.jp/visit/visitors_guide/guide_japanese_2026nov.pdf',
@@ -415,9 +423,14 @@ const BASE: Place[] = [
     stay: 40,
     slot: 'evening',
     note: TBD,
+    access: {
+      text: '지하철 히가시야마선·메이조선 사카에역 동쪽 개찰구 바로 (역 직결)',
+      source: 'https://www.sakaepark.co.jp/access/',
+    },
     map: 'オアシス21',
     coord: { lat: 35.17083, lng: 136.90944, source: wiki('オアシス21') },
     sources: [
+      { label: '공식 교통', url: 'https://www.sakaepark.co.jp/access/' },
       {
         label: '나고야시 안내 PDF',
         url: 'https://www.city.nagoya.jp/jutakutoshi/cmsfiles/contents/0000179/179433/241015_oasis21.pdf',
@@ -608,9 +621,14 @@ const BASE: Place[] = [
     stay: 240,
     slot: 'morning',
     note: '라이트업은 1/11·1/17·1/24·1/31 예약제 — 1/12~16 여행 기간에는 열리지 않음. 눈 오는 겨울이라 버스 시간 여유 필요.',
+    access: {
+      text: '메이테쓰 버스센터에서 고속버스 약 2시간 30분 → 시라카와고 버스터미널',
+      source: 'https://shirakawa-go.gr.jp/access/',
+    },
     map: '白川郷 荻町',
     coord: { lat: 36.25833, lng: 136.90556, source: wiki('白川郷') },
     sources: [
+      { label: '관광협회 교통', url: 'https://shirakawa-go.gr.jp/access/' },
       { label: '노히버스 라이트업', url: 'https://www.nouhibus.co.jp/shirakawa_lightup_2027/' },
       { label: '오야도 하치베에', url: 'https://oyadohachibei.com/area/shirakawago-lightup-2027/' },
     ],
