@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createApp } from './app.ts';
-import { fakeD1 } from './test-d1.ts';
+import { fakeD1 } from './sqlite-d1.ts';
 import type { RepoSnapshot } from './github.ts';
 import type { Overview } from '../shared/types.ts';
 

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from './app.ts';
-import { fakeD1 } from './test-d1.ts';
+import { fakeD1 } from './sqlite-d1.ts';
 
 const base = {
   repo: 'o/r',
