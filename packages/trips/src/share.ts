@@ -43,13 +43,25 @@ export function nextUp(
   places: readonly Place[],
   now: number,
 ): { label: '지금' | '다음'; time: string; title: string } | null {
-  const byId = new Map(places.map((p) => [p.id, p]));
-  for (const e of timeline) {
+  const at = nowIndex(timeline, places, now);
+  const e = at && timeline[at.index];
+  if (!at || !e) return null;
+  const title = e.kind === 'anchor' ? e.item.title : places.find((p) => p.id === e.row.id)!.name;
+  return { label: at.label, time: timeText(e.kind === 'anchor' ? e.time : e.row.start), title };
+}
+
+/** Which row of the day is on now, or comes next (#390); null once the day is over. */
+export function nowIndex(
+  timeline: readonly TimelineEntry[],
+  places: readonly Place[],
+  now: number,
+): { index: number; label: '지금' | '다음' } | null {
+  const known = new Set(places.map((p) => p.id));
+  for (const [index, e] of timeline.entries()) {
     const start = e.kind === 'anchor' ? e.time : e.row.start;
     const end = e.kind === 'anchor' ? e.time + ANCHOR_MINUTES : e.row.end;
-    const title = e.kind === 'anchor' ? e.item.title : byId.get(e.row.id)?.name;
-    if (!title || end <= now) continue;
-    return { label: start <= now ? '지금' : '다음', time: timeText(start), title };
+    if ((e.kind === 'place' && !known.has(e.row.id)) || end <= now) continue;
+    return { index, label: start <= now ? '지금' : '다음' };
   }
   return null;
 }

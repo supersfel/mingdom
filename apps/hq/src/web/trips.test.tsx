@@ -177,6 +177,23 @@ describe('trips tab', () => {
     }
   });
 
+  it('marks what is on now in today’s schedule while travelling (#390)', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 0, 12, 8, 10));
+    try {
+      stubApi();
+      show('2027-01-12');
+      await openTrip(userEvent.setup());
+      const list = await screen.findByRole('list', { name: '이 날 일정' });
+      const now = within(list).getByText('지금');
+      expect(now.closest('li')).toHaveTextContent('비행기');
+      await userEvent.setup().click(screen.getByRole('tab', { name: /^2일/ }));
+      expect(screen.queryByText('지금')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('follows a link that changes only the address (#370)', async () => {
     stubApi();
     window.history.replaceState(null, '', '#projects/travel/test-trip/plan/1');

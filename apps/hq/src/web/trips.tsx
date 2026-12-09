@@ -8,6 +8,7 @@ import {
   autoPlace,
   dayBudgets,
   dayShareText,
+  nowIndex,
   groupPlaces,
   picksOf,
   pickPlace,
@@ -64,6 +65,11 @@ import { SpendView } from './trips-spend.tsx';
 import { PhraseCards } from './trips-phrases.tsx';
 import { ShareDayButton } from './trips-share.tsx';
 import { Card, ScreenHeader, itemVariants, listVariants } from './ui.tsx';
+
+const minutesNow = () => {
+  const d = new Date();
+  return d.getHours() * 60 + d.getMinutes();
+};
 
 const KIND_ICON: Record<NonNullable<PlanItem['kind']>, string> = {
   flight: '✈️',
@@ -1006,6 +1012,15 @@ function ScheduleView({
   const warnings = courseWarnings(course, store.places, date);
   const left = unplaced(course, budgets, store.places);
   const timeline = dayTimeline(day, ids, store.places);
+  // While travelling, today's row that is on now (or next) gets a badge, updated each minute (#390).
+  const [clock, setClock] = useState(minutesNow);
+  useEffect(() => {
+    if (date !== today) return;
+    setClock(minutesNow());
+    const timer = setInterval(() => setClock(minutesNow()), 60_000);
+    return () => clearInterval(timer);
+  }, [date, today]);
+  const now = date === today ? nowIndex(timeline, store.places, clock) : null;
   const theme = themeOf(course, date, day.area);
   const order = timeline.flatMap((e) => (e.kind === 'place' ? [e.row.id] : []));
   const ideas = recommendedPlaces(day).filter((id) => byId.has(id) && !ids.includes(id));
@@ -1054,6 +1069,7 @@ function ScheduleView({
               </span>
             </strong>,
           )}
+          {nowBadge(id)}
           {row?.warn && <span className="course-item__warn">{row.warn}</span>}
           <span>{place.hours ?? '영업시간 아직 확인 못 함'}</span>
           {memos[0] && !open && (
@@ -1127,6 +1143,10 @@ function ScheduleView({
 
   const keyOf = (e: (typeof timeline)[number]) =>
     e.kind === 'anchor' ? `a:${e.item.time}:${e.item.title}` : e.row.id;
+  const nowEntry = now ? timeline[now.index] : undefined;
+  const nowKey = nowEntry ? keyOf(nowEntry) : null;
+  const nowBadge = (key: string) =>
+    now && key === nowKey ? <span className="trip-badge trip-now">{now.label}</span> : null;
   const fallback =
     timeline.find((e) => e.kind === 'place') ??
     timeline.find((e) => e.kind === 'anchor' && e.item.map);
@@ -1299,6 +1319,7 @@ function ScheduleView({
                       </span>
                     </strong>,
                   )}
+                  {nowBadge(item.key)}
                   {e.item.note && <span>{e.item.note}</span>}
                   {e.item.fixed && <span className="trip-badge trip-fixed">확정</span>}
                 </div>

@@ -3846,3 +3846,7 @@ h2 {
     transition: none;
   }
 }
+.trip-now {
+  background: var(--accent);
+  color: var(--on-accent);
+}
