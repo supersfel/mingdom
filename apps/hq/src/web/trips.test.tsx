@@ -154,6 +154,25 @@ describe('trips tab', () => {
     expect(card).toHaveTextContent('D-40');
   });
 
+  it('keeps the open trip, view and day in the address, so a refresh lands back there (#347)', async () => {
+    stubApi();
+    window.history.replaceState(null, '', '#projects/travel/test-trip/places/2');
+    try {
+      const user = userEvent.setup();
+      show();
+      expect(screen.getByRole('heading', { name: '테스트 여행' })).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: '후보' })).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByRole('tab', { name: /^2일/ })).toHaveAttribute('aria-selected', 'true');
+
+      await user.click(screen.getByRole('tab', { name: '메모' }));
+      expect(window.location.hash).toBe('#projects/travel/test-trip/notes/2');
+      await user.click(screen.getByRole('button', { name: '여행 목록' }));
+      expect(window.location.hash).toBe('#projects/travel');
+    } finally {
+      window.history.replaceState(null, '', '#');
+    }
+  });
+
   it('opens on the time slot that has options, with its map inside the app', async () => {
     const user = userEvent.setup();
     show();
