@@ -296,6 +296,17 @@ describe('trips tab', () => {
     expect(within(packing).getAllByRole('checkbox')).toHaveLength(2);
   });
 
+  it('copies the day plan as text when the phone cannot share (#368)', async () => {
+    stubApi();
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    await user.click(screen.getByRole('button', { name: '이 날 일정 보내기' }));
+    expect(await screen.findByText('복사했어요')).toBeInTheDocument();
+    const text = await navigator.clipboard.readText();
+    expect(text).toMatch(/^\[테스트 여행\] 1일 차 · 1월 12일 \(화\)/);
+  });
+
   it('ticks the packing list in one tap and keeps my own items (#349)', async () => {
     const api = stubApi({ course: { packed: ['pack:yen'] } });
     const user = userEvent.setup();
