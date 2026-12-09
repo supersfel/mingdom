@@ -52,7 +52,17 @@ for _ in $(seq 1 30); do
   grep -qE $'\t(pass|fail|pending)' <<<"$out" && break
   sleep 4
 done
-gh pr checks "$url" --watch --interval 10 >/dev/null || die "CI failed: $url"
+if ! gh pr checks "$url" --watch --interval 10 >/dev/null; then
+  # The watch can end early on a network hiccup (2026-12-09, #359): trust only the final state.
+  sleep 5
+  final=$(gh pr checks "$url" 2>&1 || true)
+  if grep -qE $'\t(fail|pending)' <<<"$final" || ! grep -qE $'\tpass' <<<"$final"; then
+    die "CI failed: $url"
+  fi
+fi
+# Something else (a scheduled task) must not have moved this checkout meanwhile (#361).
+[ "$(git branch --show-current)" = "$branch" ] ||
+  die "checkout moved off $branch while waiting; switch back and ship again"
 
 echo "== 5/6 머지"
 base=$(git rev-parse origin/main)
