@@ -5,9 +5,12 @@ import { scheduleDay, toMinutes, type Row } from './timeline.ts';
 /** How long a fixed thing blocks the day when its end is unknown (boarding, check-in). */
 const ANCHOR_MINUTES = 30;
 
-/** Transport, lodging and booked things stay put; sightseeing ideas come from my picks instead. */
+/**
+ * Transport, lodging, booked things and anything that is not a place to visit (lunch, dropping
+ * the bags) stay put; sightseeing ideas come from my picks instead (#373: lunch used to vanish).
+ */
 export const isAnchor = (item: PlanItem): boolean =>
-  !!item.fixed || ['flight', 'train', 'bus', 'stay'].includes(item.kind ?? '');
+  !!item.fixed || !item.place || ['flight', 'train', 'bus', 'stay'].includes(item.kind ?? '');
 
 export type TimelineEntry =
   { kind: 'anchor'; time: number; item: PlanItem } | { kind: 'place'; row: Row };
