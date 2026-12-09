@@ -1205,18 +1205,23 @@ function ScheduleView({
     <div className={wide ? 'schedule-layout' : 'schedule-layout is-folded'}>
       <section className="places schedule" aria-label="하루 일정">
         <header className="schedule__head">
-          <p className="eyebrow">
-            {index + 1}일 차 · {formatDay(date)}
-          </p>
+          <div className="schedule__eyebrow-row">
+            <p className="eyebrow">
+              {index + 1}일 차 · {formatDay(date)}
+            </p>
+            <ShareDayButton
+              text={() => dayShareText(tripTitle, day, index, timeline, store.places)}
+            />
+          </div>
           <h2>{day.title}</h2>
           <DayWeatherLine date={date} area={theme} today={today} />
-          <ShareDayButton
-            text={() => dayShareText(tripTitle, day, index, timeline, store.places)}
-          />
         </header>
 
         {!travelDay && (
           <div className="trip-chips" role="group" aria-label="이 날 행선지">
+            <span className="trip-chips__label" aria-hidden>
+              행선지
+            </span>
             {(['nagoya', 'shirakawa', 'gero'] as const).map((area) => (
               <button
                 key={area}

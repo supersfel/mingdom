@@ -3716,11 +3716,18 @@ h2 {
 }
 
 /* ───────────── 일정 보내기 (#368) ───────────── */
+.schedule__eyebrow-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 .share-day {
   display: inline-flex;
+  flex-direction: row-reverse;
   align-items: center;
   gap: 8px;
-  margin: 6px 0 0 8px;
+  flex-shrink: 0;
 }
 .share-day__button {
   min-height: 32px;
@@ -3745,4 +3752,11 @@ h2 {
   .share-day__button {
     transition: none;
   }
+}
+.trip-chips__label {
+  align-self: center;
+  margin-right: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
 }
