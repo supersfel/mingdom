@@ -61,6 +61,16 @@ describe('tripLive', () => {
       small: '출발까지',
     });
   });
+  it('adds how much is packed before leaving (#349)', () => {
+    expect(tripLive(trip, '2026-12-07', { done: 2, total: 12 })?.line).toBe(
+      '나고야 · 게로 온천 4박 5일 · 준비물 2/12',
+    );
+    expect(tripLive(trip, '2026-12-07', { done: 12, total: 12 })?.line).toBe(
+      '나고야 · 게로 온천 4박 5일 · 준비물 다 챙겼어요',
+    );
+    expect(tripLive(trip, '2026-12-07', { done: 0, total: 0 })?.line).toBe(trip.subtitle);
+    expect(tripLive(trip, '2027-01-13', { done: 2, total: 12 })?.line).toBe(trip.subtitle);
+  });
   it('shows the day number while travelling, and nothing after', () => {
     expect(tripLive(trip, '2027-01-13')?.big).toBe('2일째');
     expect(tripLive(trip, '2027-01-20')).toBeNull();

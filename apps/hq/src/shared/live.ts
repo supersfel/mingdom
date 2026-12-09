@@ -40,6 +40,8 @@ const utc = (d: string) => Date.parse(`${d}T00:00:00Z`);
 export function tripLive(
   trip: { title: string; subtitle: string; days: { date: string }[] },
   today: string,
+  /** Packing ticks (#349), shown only before leaving. */
+  packed?: { done: number; total: number },
 ): TripLive | null {
   const first = trip.days[0]?.date;
   const last = trip.days.at(-1)?.date;
@@ -48,6 +50,11 @@ export function tripLive(
   if (today < first)
     return {
       ...base,
+      ...(packed && packed.total > 0
+        ? {
+            line: `${trip.subtitle} · 준비물 ${packed.done >= packed.total ? '다 챙겼어요' : `${packed.done}/${packed.total}`}`,
+          }
+        : {}),
       big: `D-${Math.round((utc(first) - utc(today)) / DAY_MS)}`,
       small: '출발까지',
     };

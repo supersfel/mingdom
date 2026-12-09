@@ -246,6 +246,38 @@ describe('App', () => {
     expect(await screen.findByRole('button', { name: '여행 열기' })).toBeInTheDocument();
   });
 
+  it('shows packing on the trip card and opens that trip straight away (#349)', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-09T12:00:00+09:00'));
+    try {
+      const user = userEvent.setup();
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async (url: string) =>
+          url === '/api/trips/nagoya-2027'
+            ? new Response(JSON.stringify({ entries: [], course: { packed: ['pack:passport'] } }))
+            : url === '/api/reels'
+              ? new Response(JSON.stringify({ reels: [], requests: [] }))
+              : new Response(JSON.stringify(overview), { status: 200 }),
+        ),
+      );
+      render(<App />);
+      await screen.findByLabelText('진행 중 1개');
+      await user.click(
+        within(screen.getByRole('navigation', { name: '메인 탭' })).getByRole('tab', {
+          name: '프로젝트',
+        }),
+      );
+      const card = await screen.findByRole('button', { name: '여행 일정 보기' });
+      expect(await within(card).findByText(/준비물 1\/12/)).toBeInTheDocument();
+      await user.click(card);
+      expect(await screen.findByRole('heading', { name: '나고야' })).toBeInTheDocument();
+      expect(window.location.hash).toMatch(/^#projects\/travel\/nagoya-2027\//);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('keeps reels inside the projects tab too: the bottom bar stays 홈·할 일·PR·프로젝트', async () => {
     const user = userEvent.setup();
     render(<App />);

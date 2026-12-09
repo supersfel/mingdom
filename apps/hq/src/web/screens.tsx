@@ -605,9 +605,11 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
     projectFromAddress(window.location.hash),
   );
   // The address follows the open project, so a refresh (or a notification) lands in the same place.
-  const open = useCallback((name: 'travel' | 'reels' | null) => {
+  // `sub` opens a page inside the project, e.g. the trip a live card points to.
+  const open = useCallback((name: 'travel' | 'reels' | null, sub?: string) => {
     setOpened(name);
-    window.history.replaceState(window.history.state, '', name ? `#projects/${name}` : '#projects');
+    const address = name ? `#projects/${name}${sub ? `/${sub}` : ''}` : '#projects';
+    window.history.replaceState(window.history.state, '', address);
   }, []);
   const exit = useCallback(() => open(null), [open]);
   // Same for a project named by a notification while this tab is already showing.
