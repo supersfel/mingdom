@@ -7,6 +7,7 @@ import {
   autoCourse,
   autoPlace,
   dayBudgets,
+  dayShareText,
   groupPlaces,
   picksOf,
   pickPlace,
@@ -61,6 +62,7 @@ import { PackingList } from './trips-packing.tsx';
 import { DayWeatherLine } from './trips-weather.tsx';
 import { SpendView } from './trips-spend.tsx';
 import { PhraseCards } from './trips-phrases.tsx';
+import { ShareDayButton } from './trips-share.tsx';
 import { Card, ScreenHeader, itemVariants, listVariants } from './ui.tsx';
 
 const KIND_ICON: Record<NonNullable<PlanItem['kind']>, string> = {
@@ -256,6 +258,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           budgets={budgets}
           days={trip.days}
           today={today}
+          tripTitle={trip.title}
         />
       ) : view === 'places' ? (
         <Candidates date={day.date} store={store} budgets={budgets} />
@@ -959,6 +962,7 @@ function ScheduleView({
   budgets,
   days,
   today,
+  tripTitle,
 }: {
   day: Day;
   index: number;
@@ -966,6 +970,7 @@ function ScheduleView({
   budgets: DayBudget[];
   days: Day[];
   today: string;
+  tripTitle: string;
 }) {
   const { course, setCourse: onChange } = store;
   const date = day.date;
@@ -1186,6 +1191,9 @@ function ScheduleView({
           </p>
           <h2>{day.title}</h2>
           <DayWeatherLine date={date} area={theme} today={today} />
+          <ShareDayButton
+            text={() => dayShareText(tripTitle, day, index, timeline, store.places)}
+          />
         </header>
 
         {!travelDay && (

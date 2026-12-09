@@ -3714,3 +3714,35 @@ h2 {
   font-weight: 700;
   text-align: left;
 }
+
+/* ───────────── 일정 보내기 (#368) ───────────── */
+.share-day {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 0 8px;
+}
+.share-day__button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--press);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 0.12s ease;
+}
+.share-day__button:active {
+  transform: scale(0.95);
+}
+.share-day__note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green-text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .share-day__button {
+    transition: none;
+  }
+}
