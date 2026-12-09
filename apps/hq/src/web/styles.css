@@ -3491,3 +3491,24 @@ h2 {
     transition: none;
   }
 }
+
+/* ───────────── 날씨 (#353) ───────────── */
+.day-weather {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.day-weather.is-later {
+  background: transparent;
+  padding: 0;
+  color: var(--sub);
+  font-weight: 500;
+}

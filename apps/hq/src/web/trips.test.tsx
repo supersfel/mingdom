@@ -177,6 +177,40 @@ describe('trips tab', () => {
     }
   });
 
+  it('shows the day weather once it is in forecast range, and when it will be before (#353)', async () => {
+    const api = stubApi();
+    const forecast = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            daily: {
+              time: ['2027-01-12'],
+              weather_code: [73],
+              temperature_2m_max: [1.6],
+              temperature_2m_min: [-4.2],
+              precipitation_probability_max: [80],
+            },
+          }),
+        ),
+    );
+    vi.stubGlobal('fetch', (url: string, init?: RequestInit) =>
+      url.startsWith('https://api.open-meteo.com/') ? forecast() : api.fetchStub(url, init),
+    );
+    const user = userEvent.setup();
+    show('2027-01-05');
+    await openTrip(user);
+    expect(await screen.findByText(/🌨️ 눈 2° \/ -4° · 비·눈 80%/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open-Meteo' })).toHaveAttribute(
+      'href',
+      'https://open-meteo.com/',
+    );
+    cleanup();
+
+    show('2026-12-03');
+    await openTrip(user);
+    expect(screen.getByText(/날씨 예보는 12월 28일/)).toBeInTheDocument();
+  });
+
   it('ticks the packing list in one tap and keeps my own items (#349)', async () => {
     const api = stubApi({ course: { packed: ['pack:yen'] } });
     const user = userEvent.setup();

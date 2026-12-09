@@ -9,6 +9,7 @@ export { PLACES } from './places-data.ts';
 export * from './plan.ts';
 export * from './schedule.ts';
 export * from './timeline.ts';
+export * from './weather.ts';
 
 /** Every trip, shown in the hq "여행" tab. Add a new trip file and list it here. */
 export const TRIPS: Trip[] = [NAGOYA_2027];
