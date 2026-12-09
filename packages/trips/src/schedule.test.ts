@@ -140,4 +140,22 @@ describe('fillersFor', () => {
     const ids = fillersFor(places, ['picked'], 'nagoya', '2027-01-13', 120).map((p) => p.id);
     expect(ids).toEqual(['fits']);
   });
+
+  it('puts places that may be closed that day after the sure ones (#366)', () => {
+    const places = [
+      place('unsure', { stay: 30, checkDates: { '2027-01-13': '겨울 폐쇄 안내' } }),
+      place('sure', { stay: 30 }),
+    ];
+    expect(fillersFor(places, [], 'nagoya', '2027-01-13', 120).map((p) => p.id)).toEqual([
+      'sure',
+      'unsure',
+    ]);
+  });
+});
+
+describe('winter at the Ogimachi observatory (#366)', () => {
+  it('is marked unsure on every trip day', () => {
+    const ogi = PLACES.find((p) => p.id === 'ogimachi-view')!;
+    for (const d of NAGOYA_2027.days) expect(ogi.checkDates?.[d.date]).toMatch(/겨울/);
+  });
 });

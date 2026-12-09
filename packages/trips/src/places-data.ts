@@ -1,6 +1,10 @@
 import type { Place } from './places.ts';
 import { PLACE_PHOTOS } from './places-photos.ts';
 
+/** #366: kankou-gifu.jp/spot/detail_4861.html says 冬期は閉鎖 (read 2026-12-09). */
+const WINTER_OGIMACHI =
+  '기후현 관광 공식 페이지에 "겨울엔 닫힘"(冬期は閉鎖). 라이트업 날 예약제로 여는지는 확인 못 함';
+
 const CHECKED = '2026-12-03';
 const wiki = (title: string) => `https://ja.wikipedia.org/wiki/${encodeURIComponent(title)}`;
 /** Wikidata P625, for articles whose page has no machine-readable coordinate. */
@@ -462,10 +466,14 @@ const BASE: Place[] = [
     blurb: '비 와도 걷는 쇼핑·식사. 도착 직후 짐 맡기고 먹기.',
     stay: 90,
     slot: 'afternoon',
-    note: TBD,
+    hours: 'ESCA 지하상가 10:00–20:30 (식당 ~22:30, 카페 7:00~) · 가게마다 다름',
+    note: '미들랜드 스퀘어 등 다른 건물 영업시간은 아직 확인 못 함.',
     map: '名古屋駅',
     coord: { lat: 35.17069, lng: 136.88164, source: wiki('名古屋駅') },
-    sources: [{ label: '위키백과', url: wiki('名古屋駅') }],
+    sources: [
+      { label: '위키백과', url: wiki('名古屋駅') },
+      { label: 'ESCA 공식', url: 'https://www.esca-sc.com/' },
+    ],
     checked: CHECKED,
   },
   {
@@ -712,6 +720,13 @@ const BASE: Place[] = [
     slot: 'afternoon',
     price: '무료',
     note: '겨울 운영 정보가 엇갈림("동계 폐쇄" vs 24시간). 라이트업 때는 예약 필요. 눈길 도보 약 20분, 셔틀(편도 200엔은 2021년 정보).',
+    checkDates: {
+      '2027-01-12': WINTER_OGIMACHI,
+      '2027-01-13': WINTER_OGIMACHI,
+      '2027-01-14': WINTER_OGIMACHI,
+      '2027-01-15': WINTER_OGIMACHI,
+      '2027-01-16': WINTER_OGIMACHI,
+    },
     map: '荻町城跡展望台',
     access: {
       text: '오기마치 마을에서 도보 약 30분',

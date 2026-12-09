@@ -63,14 +63,20 @@ export function fillersFor(
   minutes: number,
   limit = 3,
 ): Place[] {
-  return places
-    .filter(
-      (p) =>
-        p.area === area &&
-        !picked.includes(p.id) &&
-        !p.id.startsWith('u:') &&
-        (p.stay ?? 90) <= minutes &&
-        placeStatus(p, date).kind !== 'closed',
-    )
-    .slice(0, limit);
+  return (
+    places
+      .filter(
+        (p) =>
+          p.area === area &&
+          !picked.includes(p.id) &&
+          !p.id.startsWith('u:') &&
+          (p.stay ?? 90) <= minutes &&
+          placeStatus(p, date).kind !== 'closed',
+      )
+      // Sure-open places first; ones that may be closed that day ("확인 필요") after (#366).
+      .map((p, i) => ({ p, i, unsure: placeStatus(p, date).kind === 'check' ? 1 : 0 }))
+      .sort((a, b) => a.unsure - b.unsure || a.i - b.i)
+      .map(({ p }) => p)
+      .slice(0, limit)
+  );
 }
