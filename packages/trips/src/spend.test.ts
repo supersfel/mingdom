@@ -1,6 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { parseRate, parseYen, rateUrl, spendTotals, wonText, yenText } from './spend.ts';
 
+describe('spending by kind (#388)', () => {
+  it('adds up each kind, untitled ones as 기타', () => {
+    const t = spendTotals([
+      { kind: 'spend', scope: '2027-01-12', title: '식사', body: '1200' },
+      { kind: 'spend', scope: '2027-01-13', title: '식사', body: '800' },
+      { kind: 'spend', scope: '2027-01-13', title: '', body: '300' },
+    ]);
+    expect(t.byKind).toEqual({ 식사: 2000, 기타: 300 });
+  });
+});
+
 describe('trip spending (#355)', () => {
   it('reads amounts the way people type them', () => {
     expect(parseYen('1200')).toBe(1200);
@@ -21,7 +32,11 @@ describe('trip spending (#355)', () => {
       { kind: 'spend', scope: '2027-01-13', body: 'x' },
       { kind: 'note', scope: '2027-01-13', body: '999' },
     ]);
-    expect(t).toEqual({ byDay: { '2027-01-12': 2000, '2027-01-13': 5000 }, total: 7000 });
+    expect(t).toEqual({
+      byDay: { '2027-01-12': 2000, '2027-01-13': 5000 },
+      byKind: { 기타: 7000 },
+      total: 7000,
+    });
   });
 
   it('writes yen and an approximate won amount', () => {
