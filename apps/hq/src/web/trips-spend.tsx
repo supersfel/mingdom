@@ -19,9 +19,11 @@ const loadRate = () =>
   (ratePromise ??= fetch(rateUrl)
     .then((res) => (res.ok ? res.json() : null))
     .then(parseRate)
-    .catch(() => {
-      ratePromise = null;
-      return null;
+    .catch(() => null)
+    .then((rate) => {
+      // A failed or odd answer is not kept: the next visit tries again (#370).
+      if (!rate) ratePromise = null;
+      return rate;
     }));
 
 /**

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LazyMotion, domAnimation } from 'motion/react';
 import type { Trip } from '@mingdom/trips';
@@ -172,6 +172,28 @@ describe('trips tab', () => {
       expect(window.location.hash).toBe('#projects/travel/test-trip/notes/2');
       await user.click(screen.getByRole('button', { name: '여행 목록' }));
       expect(window.location.hash).toBe('#projects/travel');
+    } finally {
+      window.history.replaceState(null, '', '#');
+    }
+  });
+
+  it('follows a link that changes only the address (#370)', async () => {
+    stubApi();
+    window.history.replaceState(null, '', '#projects/travel/test-trip/plan/1');
+    try {
+      show();
+      expect(screen.getByRole('tab', { name: '일정' })).toHaveAttribute('aria-selected', 'true');
+      act(() => {
+        window.history.replaceState(null, '', '#projects/travel/test-trip/spend/2');
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      });
+      expect(screen.getByRole('tab', { name: '지출' })).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByRole('tab', { name: /^2일/ })).toHaveAttribute('aria-selected', 'true');
+      act(() => {
+        window.history.replaceState(null, '', '#projects/travel');
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      });
+      expect(screen.queryByRole('heading', { name: '테스트 여행' })).toBeNull();
     } finally {
       window.history.replaceState(null, '', '#');
     }
