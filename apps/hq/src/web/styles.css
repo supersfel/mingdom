@@ -3760,3 +3760,21 @@ h2 {
   font-weight: 600;
   color: var(--sub);
 }
+/* Count and "+ 내 장소 추가" share one row, so the list starts higher on the cover screen (#373). */
+.places__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.places__bar .places__count {
+  margin: 0;
+}
+.places__bar .places__add {
+  min-height: 40px;
+  padding: 0 14px;
+}
+.places__bar > form {
+  flex-basis: 100%;
+}
