@@ -34,12 +34,12 @@ const BASE: Place[] = [
     ja: '名古屋城',
     area: 'nagoya',
     category: 'sight',
-    blurb: '금 샤치호코가 올라간 천수각. 혼마루 어전 구경.',
+    blurb: '금 샤치호코 천수각은 밖에서, 안은 화려한 혼마루 어전 구경.',
     stay: 120,
     slot: 'morning',
     hours: '9:00–16:30 (폐문 17:00) · 봄 축제 기간 기준 일반 시간',
-    price: '500엔 (중학생 이하 무료) — 2019년 기준 정보',
-    note: '연말연시(12/29~1/1)는 휴원이라 여행 기간에는 열려 있음. 2026~27년 겨울 정확한 시간과 혼마루 고텐·천수각 입장 조건은 못 찾음 — 공식 사이트 확인. 예전 자료상 1월 초(2~8일)에 서남 모퉁이 망루 특별 공개가 있었으나 매년 달라짐.',
+    price: '1,000엔 (중학생 이하 무료) · 2026-10-01부터',
+    note: '천수각은 내진 문제로 닫혀 있어 안에 못 들어감(공식 사이트). 연말연시(12/29~1/1)는 휴원이라 여행 기간에는 열려 있음. 2026~27년 겨울 정확한 개원 시간은 못 찾음 — 공식 사이트 확인. 예전 자료상 1월 초(2~8일)에 서남 모퉁이 망루 특별 공개가 있었으나 매년 달라짐.',
     map: '名古屋城',
     access: {
       text: '지하철 메이조선 나고야조역 7번 출구 도보 5분',
@@ -48,6 +48,8 @@ const BASE: Place[] = [
     coord: { lat: 35.18556, lng: 136.89861, source: wiki('名古屋城') },
     sources: [
       { label: '나고야성 공식', url: 'https://www.nagoyajo.city.nagoya.jp/' },
+      { label: '관람료(공식)', url: 'https://www.nagoyajo.city.nagoya.jp/info/fee/' },
+      { label: '천수각 폐관(공식)', url: 'https://www.nagoyajo.city.nagoya.jp/guide/tenshu/' },
       {
         label: '시 발표 자료 PDF',
         url: 'https://www.nagoyajo.city.nagoya.jp/event/uploads/d77910a508f233b3285100d2a2a4e2de.pdf',
