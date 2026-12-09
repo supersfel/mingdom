@@ -353,6 +353,31 @@ describe('App', () => {
     await waitFor(() => expect(screen.queryByRole('heading', { name: '릴스' })).toBeNull());
   });
 
+  it('shows the last overview kept on this phone when offline, and drops it on logout (#386)', async () => {
+    localStorage.clear();
+    render(<App />);
+    expect(await screen.findByLabelText('진행 중 1개')).toBeInTheDocument();
+    cleanup();
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new TypeError('Failed to fetch');
+      }),
+    );
+    render(<App />);
+    expect(await screen.findByLabelText('진행 중 1개')).toBeInTheDocument();
+    cleanup();
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('{}', { status: 401 })),
+    );
+    render(<App />);
+    await screen.findByText('GitHub로 로그인');
+    expect(localStorage.getItem('mingdom.hq.overview')).toBeNull();
+  });
+
   it('opens the trip screen without waiting for GitHub, even when it is down (#373)', async () => {
     vi.stubGlobal(
       'fetch',
