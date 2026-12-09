@@ -699,6 +699,51 @@ describe('trips tab', () => {
       await open(user, '메모');
       expect(await screen.findByText(/저장소에 연결하지 못해/)).toBeInTheDocument();
     });
+
+    it('keeps the last notes on this phone, so they can be read offline (#382)', async () => {
+      stubApi({
+        entries: [
+          {
+            id: 'e1',
+            kind: 'note',
+            title: '',
+            body: 'JR 바우처 번호 메모',
+            url: '',
+            time: '',
+            scope: 'trip',
+          } as Entry,
+        ],
+      });
+      const user = userEvent.setup();
+      await open(user, '메모');
+      expect(await screen.findByText('JR 바우처 번호 메모')).toBeInTheDocument();
+      cleanup();
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => new Response('{}', { status: 503 })),
+      );
+      await open(userEvent.setup(), '메모');
+      expect(await screen.findByText('JR 바우처 번호 메모')).toBeInTheDocument();
+    });
+
+    it('sends picks changed offline once back, instead of losing them (#382)', async () => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => new Response('{}', { status: 503 })),
+      );
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      await user.click(await screen.findByRole('button', { name: '나고야성 고르기' }));
+      cleanup();
+      const api = stubApi({ course: { '2027-01-13': ['osu'] } });
+      await open(userEvent.setup(), '일정');
+      await vi.waitFor(() =>
+        expect(api.db.course).toMatchObject({ '2027-01-12': ['nagoya-castle'] }),
+      );
+      expect(api.db.course['2027-01-13']).toBeUndefined();
+    });
   });
   describe('picking builds the course automatically', () => {
     beforeEach(() => localStorage.clear());
