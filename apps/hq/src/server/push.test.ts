@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fakeD1 } from './test-d1.ts';
+import { fakeD1 } from './sqlite-d1.ts';
 import { checkSubscription, createPushRoutes, newsSince, runNotify } from './push.ts';
 import { b64url } from './webpush.ts';
 

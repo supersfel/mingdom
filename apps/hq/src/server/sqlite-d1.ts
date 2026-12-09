@@ -1,9 +1,9 @@
-// A D1-shaped wrapper over node:sqlite, so the trip routes are tested against real SQL.
+// A D1-shaped wrapper over node:sqlite: tests use it in memory, the local server on a file (#373).
 import { DatabaseSync } from 'node:sqlite';
 import type { D1Like, D1Stmt } from './trip-data.ts';
 
-export function fakeD1(): D1Like {
-  const sqlite = new DatabaseSync(':memory:');
+export function fakeD1(file = ':memory:'): D1Like {
+  const sqlite = new DatabaseSync(file);
   const stmt = (sql: string, values: unknown[] = []): D1Stmt => ({
     bind: (...v) => stmt(sql, v),
     all: async <T>() => ({ results: sqlite.prepare(sql).all(...(values as never[])) as T[] }),

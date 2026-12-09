@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import { promisify } from 'node:util';
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
@@ -11,6 +11,7 @@ import {
   fetchRepoSnapshot,
   moveTask,
 } from './github.ts';
+import { fakeD1 } from './sqlite-d1.ts';
 
 const run = promisify(execFile);
 
@@ -18,6 +19,9 @@ const REPO = process.env.HQ_REPO ?? 'supersfel/mingdom';
 const HOST = process.env.HQ_HOST ?? '127.0.0.1'; // local only unless explicitly opened up
 const PORT = Number(process.env.HQ_API_PORT ?? process.env.PORT ?? 8787);
 const DIST = 'dist';
+// Trip notes, picks and spending on this PC (production uses D1). Gitignored.
+mkdirSync('.local', { recursive: true });
+const db = fakeD1(process.env.HQ_DB ?? '.local/hq.sqlite');
 
 let tokenPromise: Promise<string> | null = null;
 
@@ -42,6 +46,7 @@ const app = createApp({
   loadRequests: (token) => fetchReelRequests({ token, repo: REPO }),
   createIssue: (token, issue) => createIssue({ token, repo: REPO }, issue),
   moveTask: (token, number, status) => moveTask({ token, repo: REPO }, number, status),
+  db,
 });
 
 if (existsSync(DIST)) {
