@@ -12,6 +12,8 @@ export interface Entry {
   time: string;
   /** 1–5, only on reviews. */
   rating?: number;
+  /** Written offline, waiting on this phone to be sent (#384). */
+  pending?: boolean;
 }
 
 export type NewEntry = Partial<Omit<Entry, 'id'>> & Pick<Entry, 'scope'>;
@@ -67,6 +69,37 @@ function store(key: string, value: string | null) {
     // Private mode or full storage: works until the tab closes.
   }
 }
+
+/** Entries written offline, sent in order on the next connection (#384). */
+const queueKey = (tripId: string) => `mingdom.trips.queue.${tripId}`;
+interface Queued {
+  id: string;
+  input: NewEntry;
+}
+function readQueue(tripId: string): Queued[] {
+  try {
+    const list: unknown = JSON.parse(localStorage.getItem(queueKey(tripId)) ?? '[]');
+    return Array.isArray(list)
+      ? (list.filter(
+          (q) => q && typeof q.id === 'string' && q.input && typeof q.input === 'object',
+        ) as Queued[])
+      : [];
+  } catch {
+    return [];
+  }
+}
+const writeQueue = (tripId: string, queue: Queued[]) =>
+  store(queueKey(tripId), queue.length ? JSON.stringify(queue) : null);
+const pendingEntry = ({ id, input }: Queued): Entry => ({
+  kind: 'note',
+  title: '',
+  body: '',
+  url: '',
+  time: '',
+  ...input,
+  id,
+  pending: true,
+});
 
 function readEntries(tripId: string): Entry[] {
   try {
@@ -147,16 +180,32 @@ export function useTripStore(tripId: string): TripStore {
 
   useEffect(() => {
     let stale = false;
-    void call(tripId, '').then((res) => {
+    void call(tripId, '').then(async (res) => {
       if (stale) return;
       if (!res.ok) {
-        // Offline: show what this phone kept from last time.
-        setEntries((now) => (now.length ? now : readEntries(tripId)));
+        // Offline: show what this phone kept from last time, plus what waits to be sent.
+        setEntries((now) =>
+          now.length ? now : [...readEntries(tripId), ...readQueue(tripId).map(pendingEntry)],
+        );
         return setStatus('offline');
       }
       const body = res.data as { entries?: Entry[]; course?: Course };
-      setEntries(body.entries ?? []);
-      store(entriesKey(tripId), JSON.stringify(body.entries ?? []));
+      // Send what was written offline, in order; keep what still cannot go (#384).
+      let saved = body.entries ?? [];
+      const left: Queued[] = [];
+      for (const q of readQueue(tripId)) {
+        const sent = await call(tripId, '/entries', {
+          method: 'POST',
+          body: JSON.stringify(q.input),
+        });
+        if (sent.ok) saved = [...saved, sent.data as Entry];
+        else if (sent.error === OFFLINE) left.push(q);
+        // Anything the server refuses (it checks every field) is dropped, not retried forever.
+      }
+      writeQueue(tripId, left);
+      if (stale) return;
+      setEntries([...saved, ...left.map(pendingEntry)]);
+      store(entriesKey(tripId), JSON.stringify(saved));
       const remote = body.course ?? {};
       if (localStorage.getItem(dirtyKey(tripId))) {
         // Changed while offline: this phone's course is the newer one, send it up.
@@ -192,7 +241,18 @@ export function useTripStore(tripId: string): TripStore {
   const add = useCallback(
     async (input: NewEntry) => {
       const res = await call(tripId, '/entries', { method: 'POST', body: JSON.stringify(input) });
-      if (!res.ok) return res.error ?? OFFLINE;
+      if (!res.ok) {
+        // Offline: keep it on this phone and send it later (#384). Not my own places: the course
+        // points at their server id, which they do not have yet.
+        if (res.error !== OFFLINE || input.kind === 'place') return res.error ?? OFFLINE;
+        const q = {
+          id: 'q:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          input,
+        };
+        writeQueue(tripId, [...readQueue(tripId), q]);
+        setEntries((list) => [...list, pendingEntry(q)]);
+        return null;
+      }
       setEntries((list) => [...list, res.data as Entry]);
       return null;
     },
@@ -204,6 +264,16 @@ export function useTripStore(tripId: string): TripStore {
       id: string,
       patch: Partial<Pick<Entry, 'title' | 'body' | 'url' | 'time' | 'rating'>>,
     ) => {
+      if (id.startsWith('q:')) {
+        writeQueue(
+          tripId,
+          readQueue(tripId).map((q) =>
+            q.id === id ? { ...q, input: { ...q.input, ...patch } } : q,
+          ),
+        );
+        setEntries((list) => list.map((e) => (e.id === id ? { ...e, ...patch } : e)));
+        return null;
+      }
       const res = await call(tripId, `/entries/${id}`, {
         method: 'PATCH',
         body: JSON.stringify(patch),
@@ -217,6 +287,15 @@ export function useTripStore(tripId: string): TripStore {
 
   const remove = useCallback(
     async (id: string) => {
+      if (id.startsWith('q:')) {
+        // Not sent yet: only this phone has it.
+        writeQueue(
+          tripId,
+          readQueue(tripId).filter((q) => q.id !== id),
+        );
+        setEntries((list) => list.filter((e) => e.id !== id));
+        return null;
+      }
       const res = await call(tripId, `/entries/${id}`, { method: 'DELETE' });
       if (!res.ok) return res.error ?? OFFLINE;
       setEntries((list) => list.filter((e) => e.id !== id));

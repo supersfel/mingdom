@@ -1432,7 +1432,7 @@ function TripNotes({
     <div className="notes-view">
       {store.status === 'offline' && (
         <p className="trip-empty" role="status">
-          저장소에 연결하지 못해 메모를 저장할 수 없어요. 새로고침하거나 잠시 뒤 다시 열어 보세요.
+          지금은 저장소에 연결하지 못했어요. 적은 메모·지출은 이 폰에 두었다가 연결되면 보낼게요.
         </p>
       )}
       {started ? (

@@ -122,7 +122,10 @@ export function SpendView({ date, store }: { date: string; store: TripStore }) {
             const label = `${e.title || '기타'} · ${yenText(parseYen(e.body) ?? 0)}`;
             return (
               <li key={e.id} className="spend__item">
-                <span>{label}</span>
+                <span>
+                  {label}
+                  {e.pending && <span className="spend__pending"> · 연결되면 보낼게요</span>}
+                </span>
                 <button
                   type="button"
                   className="pack__del"
