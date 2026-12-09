@@ -280,6 +280,22 @@ describe('trips tab', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('puts the phrase cards first during the trip and folds the packing list (#364)', async () => {
+    stubApi();
+    const user = userEvent.setup();
+    show('2027-01-13');
+    await openTrip(user);
+    await user.click(screen.getByRole('tab', { name: '메모' }));
+    const phrases = await screen.findByRole('region', { name: '보여주기' });
+    const packing = screen.getByRole('region', { name: '준비물' });
+    expect(
+      phrases.compareDocumentPosition(packing) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(within(packing).queryByRole('checkbox')).toBeNull();
+    await user.click(within(packing).getByRole('button', { name: /준비물 0\/2/ }));
+    expect(within(packing).getAllByRole('checkbox')).toHaveLength(2);
+  });
+
   it('ticks the packing list in one tap and keeps my own items (#349)', async () => {
     const api = stubApi({ course: { packed: ['pack:yen'] } });
     const user = userEvent.setup();

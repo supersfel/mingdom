@@ -6,7 +6,17 @@ import type { TripStore } from './trip-store.ts';
  * 준비물 (#349): the trip's starter list plus my own items. One tap ticks (saved with the course,
  * so phone and PC agree); my items can be added and removed.
  */
-export function PackingList({ items, store }: { items: readonly PackItem[]; store: TripStore }) {
+export function PackingList({
+  items,
+  store,
+  folded = false,
+}: {
+  items: readonly PackItem[];
+  store: TripStore;
+  /** Starts folded to one line (during the trip, #364). */
+  folded?: boolean;
+}) {
+  const [open, setOpen] = useState(!folded);
   const rows = useMemo(
     () =>
       packList(
@@ -36,6 +46,24 @@ export function PackingList({ items, store }: { items: readonly PackItem[]; stor
   const drop = async (entryId: string) => {
     setError(await store.remove(entryId));
   };
+
+  if (!open)
+    return (
+      <section className="pack" aria-label="준비물">
+        <button
+          type="button"
+          className="pack__fold"
+          aria-expanded={false}
+          aria-label={`준비물 ${done}/${total} 펼치기`}
+          onClick={() => setOpen(true)}
+        >
+          <span>🧳 준비물</span>
+          <span className={`pack__count ${all ? 'is-done' : ''}`}>
+            {all ? `다 챙겼어요 ${done}/${total}` : `${done}/${total} 챙김`} ▾
+          </span>
+        </button>
+      </section>
+    );
 
   return (
     <section className="pack" aria-label="준비물">

@@ -3702,3 +3702,15 @@ h2 {
     transition: none;
   }
 }
+.pack__fold {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}

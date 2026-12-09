@@ -262,7 +262,12 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       ) : view === 'spend' ? (
         <SpendView date={day.date} store={store} />
       ) : (
-        <TripNotes store={store} days={trip.days} packing={trip.packing ?? []} />
+        <TripNotes
+          store={store}
+          days={trip.days}
+          packing={trip.packing ?? []}
+          started={status.kind !== 'before'}
+        />
       )}
 
       <p className="trip__foot">
@@ -1374,10 +1379,13 @@ function TripNotes({
   store,
   days,
   packing,
+  started,
 }: {
   store: TripStore;
   days: Day[];
   packing: readonly PackItem[];
+  /** Once the trip has begun the phrases matter more than packing (#364). */
+  started: boolean;
 }) {
   const noted = (scope: string) =>
     store.entries.some((e) => e.scope === scope && (e.kind === 'note' || e.kind === 'link'));
@@ -1391,8 +1399,17 @@ function TripNotes({
           저장소에 연결하지 못해 메모를 저장할 수 없어요. 새로고침하거나 잠시 뒤 다시 열어 보세요.
         </p>
       )}
-      <PackingList items={packing} store={store} />
-      <PhraseCards />
+      {started ? (
+        <>
+          <PhraseCards />
+          <PackingList items={packing} store={store} folded />
+        </>
+      ) : (
+        <>
+          <PackingList items={packing} store={store} />
+          <PhraseCards />
+        </>
+      )}
       <NotesPanel store={store} scope="trip" name="여행 전체 메모" heading="여행 전체" />
       {datedDays.length > 0 && <h2 className="notes-view__title">📅 날짜별 메모</h2>}
       {datedDays.map((d) => (
