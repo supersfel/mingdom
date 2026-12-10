@@ -1134,6 +1134,24 @@ describe('trips tab', () => {
       );
     });
 
+    it('Fold open: 후보 also fills the right panel with the first place, then the tapped one', async () => {
+      vi.stubGlobal('matchMedia', (q: string) => ({
+        matches: true,
+        media: q,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      }));
+      stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      const side = screen.getByRole('complementary', { name: '자세히 보기' });
+      expect(within(side).getByRole('article')).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: /오스 상점가 자세히 보기/ }));
+      expect(within(side).getByRole('article', { name: '오스 상점가' })).toBeInTheDocument();
+    });
+
     it('Fold open: shows the first place on the right without a tap, and follows taps', async () => {
       vi.stubGlobal('matchMedia', (q: string) => ({
         matches: true,

@@ -330,7 +330,9 @@ function Candidates({
       (!area || p.area === area || p.id.startsWith('u:')) && (!onlyPicked || picks.includes(p.id)),
   );
   const groups = groupPlaces(places, date);
-  const opened = store.places.find((p) => p.id === openId);
+  const wide = useWide();
+  // Fold open: the right panel always shows something, the first place until one is tapped.
+  const opened = places.find((p) => p.id === openId) ?? (wide ? groups[0]?.places[0] : undefined);
   return (
     <div className="trip-split">
       <section className="places" aria-label="후보 장소">
