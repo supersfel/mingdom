@@ -44,5 +44,15 @@ export const PLACE_RANKS: Record<string, { n: number; why: string }> = {
   'science-museum': { n: 19, why: '세계 최대급 플라네타리움. 예약제라 시간 맞추면 만족도 높아요.' },
   'komeda-unimall': { n: 20, why: '나고야식 모닝(커피 시키면 토스트 무료). 아침 한 끼로 가볍게.' },
   'gero-gassho': { n: 21, why: '게로에서 갓쇼 가옥을 가볍게. 시라카와고 못 가면 대신.' },
+  'maruya-jr': {
+    n: 23,
+    why: '나고야역 안 히쓰마부시. 마지막 날 저녁이나 짐 들고 이동할 때 좋아요.',
+  },
+  'torigin-honten': { n: 24, why: '나고야 코친 닭요리로 저녁 한잔. 사카에역 바로 앞.' },
+  'torikai-esca': { n: 25, why: '진한 코친 오야코동. 나고야역에서 빠르게 한 끼.' },
+  'yokoi-sumiyoshi': {
+    n: 26,
+    why: '나고야에서만 먹는 앙카케 스파게티. 호불호는 있지만 경험 삼아.',
+  },
   aquarium: { n: 22, why: '범고래·돌고래가 있는 큰 수족관. 실내라 날씨 상관없어요.' },
 };
