@@ -49,3 +49,16 @@ describe('the Nagoya trip', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 });
+
+describe('히쓰마부시 (사용자 2026-12-10 "장어덮밥도 먹어야 하는데")', () => {
+  it('is in the first plan for 1/15 lunch, on a day the shop is open, before 오스', async () => {
+    const { NAGOYA_2027 } = await import('./nagoya-2027.ts');
+    const { recommendedPlaces } = await import('./schedule.ts');
+    const { PLACES } = await import('./places-data.ts');
+    const { placeStatus } = await import('./places.ts');
+    const day = NAGOYA_2027.days.find((d) => d.date === '2027-01-15')!;
+    expect(recommendedPlaces(day).slice(0, 2)).toEqual(['houraiken-matsuzakaya', 'osu']);
+    const shop = PLACES.find((p) => p.id === 'houraiken-matsuzakaya')!;
+    expect(placeStatus(shop, day.date).kind).toBe('open');
+  });
+});
