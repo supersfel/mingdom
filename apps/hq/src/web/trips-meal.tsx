@@ -38,7 +38,7 @@ export function MealPicks({
         onClick={() => setShown(!shown)}
       >
         <span>
-          🍴 여기서 먹어 볼까요? · 근처 {ideas.length}곳{' '}
+          여기서 먹어 볼까요? 근처 {ideas.length}곳{' '}
           <small>{ideas.map((p) => mealFacts(p, date, nextStop).short).join(' · ')}</small>
         </span>
         <span className="meal-picks__chev" aria-hidden>
