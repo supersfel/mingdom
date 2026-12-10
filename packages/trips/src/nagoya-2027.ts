@@ -1,4 +1,5 @@
 import type { Trip } from './plan.ts';
+import { STAYS, STAY_NIGHTS } from './stays.ts';
 
 /**
  * The Nagoya trip with mom. This repo is public: never put booking numbers, names or
@@ -10,6 +11,7 @@ export const NAGOYA_2027: Trip = {
   emoji: '♨️',
   title: '나고야',
   subtitle: '나고야 · 게로 온천 4박 5일',
+  stays: { nights: STAY_NIGHTS, list: STAYS },
   packing: [
     { id: 'passport', text: '여권', why: '남은 유효기간도 확인' },
     { id: 'booking', text: '항공권·숙소 예약 화면 캡처', why: '데이터가 안 될 때 대비' },

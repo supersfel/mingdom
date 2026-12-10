@@ -1,0 +1,219 @@
+import type { Course } from './course.ts';
+
+/** Where a group of nights is spent. */
+export interface StayNight {
+  id: 'nagoya' | 'gero';
+  label: string;
+  nights: string[];
+  /** Why this area (from the plan: buses, trains, the airport). */
+  advice: string;
+}
+
+export interface Stay {
+  id: string;
+  night: StayNight['id'];
+  name: string;
+  ja: string;
+  near: string;
+  kind: 'hotel' | 'ryokan';
+  /** Price as a booking site showed it, with what it covers. A reference, not a quote. */
+  price: string;
+  why: string;
+  access?: string;
+  /** My first choice for that night group. */
+  best?: boolean;
+  map: string;
+  links: { label: string; url: string }[];
+  checked: string;
+}
+
+export const STAY_NIGHTS: StayNight[] = [
+  {
+    id: 'nagoya',
+    label: '나고야 3박 · 1/12 · 1/13 · 1/15',
+    nights: ['2027-01-12', '2027-01-13', '2027-01-15'],
+    advice:
+      '나고야역 근처 한 곳에 3박을 추천해요. 1/13 시라카와고 버스(메이테쓰 버스센터), 1/14 게로행 특급, 1/16 공항행 메이테쓰가 모두 나고야역에서 출발해요. 게로 1박 동안 큰 짐을 맡아 줄 수 있는지 예약할 때 물어보세요.',
+  },
+  {
+    id: 'gero',
+    label: '게로 1박 · 1/14',
+    nights: ['2027-01-14'],
+    advice:
+      '1박 2식 료칸이 좋아요(저녁 가이세키 + 온천). 게로역에서 걸어갈 수 있거나 역 송영 버스가 있는 곳을 고르세요.',
+  },
+];
+
+const CHECKED = '2026-12-10';
+
+/** Candidates found 2026-12-10 (prices shown by the linked sites, no date set: check yours). */
+export const STAYS: Stay[] = [
+  {
+    id: 'daiwa-taiko',
+    night: 'nagoya',
+    name: '다이와 로이넷 호텔 나고야 다이코도리구치',
+    ja: 'ダイワロイネットホテル名古屋太閤通口',
+    near: '나고야역 신칸센 출구 쪽',
+    kind: 'hotel',
+    price: '1인 1실 약 12,000엔~ · 2인 1실 약 16,000엔~',
+    why: '역에서 가깝고 방이 넓은 편(더블 21㎡~). 값과 위치의 균형이 가장 좋아요.',
+    best: true,
+    map: 'ダイワロイネットホテル名古屋太閤通口',
+    links: [
+      { label: '나고야시 관광 사이트', url: 'https://www.nagoya-info.jp/accommodation/detail/26/' },
+      { label: '자란 (가격·예약)', url: 'https://www.jalan.net/yad341332' },
+    ],
+    checked: CHECKED,
+  },
+  {
+    id: 'jr-gate-tower',
+    night: 'nagoya',
+    name: '나고야 JR 게이트타워 호텔',
+    ja: '名古屋JRゲートタワーホテル',
+    near: 'JR 나고야역 바로 위',
+    kind: 'hotel',
+    price: '2인 1실 1인당 약 13,000엔 (2박 합계 기준 표시)',
+    why: '역 건물 안이라 비 오거나 짐 많을 때 가장 편해요. 전망 좋은 고층.',
+    map: '名古屋JRゲートタワーホテル',
+    links: [
+      {
+        label: 'KNT (가격·예약)',
+        url: 'https://www.knt.co.jp/highclass/yado/planlist/S230321/?StayCount=1',
+      },
+    ],
+    checked: CHECKED,
+  },
+  {
+    id: 'mitsui-premier',
+    night: 'nagoya',
+    name: '미쓰이 가든 호텔 나고야 프리미어',
+    ja: '三井ガーデンホテル名古屋プレミア',
+    near: '나고야역 사사시마 쪽',
+    kind: 'hotel',
+    price: '가격 자료를 못 찾았어요 (예약 사이트에서 날짜로 확인)',
+    why: '고층 대욕장이 있는 중상급 호텔. 저녁에 몸 녹이기 좋아요.',
+    map: '三井ガーデンホテル名古屋プレミア',
+    links: [{ label: '자란 (가격·예약)', url: 'https://www.jalan.net/yad328255/' }],
+    checked: CHECKED,
+  },
+  {
+    id: 'toyoko-sakuradori',
+    night: 'nagoya',
+    name: '도요코인 나고야역 사쿠라도리구치 신관',
+    ja: '東横INN名古屋駅桜通口新館',
+    near: '나고야역 사쿠라도리 출구',
+    kind: 'hotel',
+    price: '싱글 약 9,900엔 (12월 하루 표시)',
+    why: '가장 저렴한 쪽. 무료 조식, 방은 작아요.',
+    map: '東横INN名古屋駅桜通口新館',
+    links: [
+      {
+        label: '호텔스닷컴 (가격·예약)',
+        url: 'https://jp.hotels.com/ho484823424/dong-heng-inn-ming-gu-wu-yi-ying-tong-kou-xin-guan-ming-gu-wu-shi-ri-ben',
+      },
+      { label: '자란', url: 'https://www.jalan.net/yad336621/' },
+    ],
+    checked: CHECKED,
+  },
+  {
+    id: 'dormy-sakae',
+    night: 'nagoya',
+    name: '도미인 PREMIUM 나고야 사카에 (천연온천)',
+    ja: '天然温泉 錦鯱の湯 ドーミーインPREMIUM名古屋栄',
+    near: '사카에·후시미',
+    kind: 'hotel',
+    price: '1실 19,600~21,900엔 · 조식 +약 3,000엔',
+    why: '천연온천 대욕장. 사카에 저녁 동선은 좋지만 나고야역까지 지하철을 타야 해요.',
+    access: '지하철 후시미역 2번 출구 도보 4분, 사카에역 8번 출구 도보 8분',
+    map: 'ドーミーインPREMIUM名古屋栄',
+    links: [{ label: '자란 (가격·예약)', url: 'https://www.jalan.net/yad301996/' }],
+    checked: CHECKED,
+  },
+  {
+    id: 'suimeikan',
+    night: 'gero',
+    name: '스이메이칸',
+    ja: '下呂温泉 水明館',
+    near: '게로역 도보 3분',
+    kind: 'ryokan',
+    price: '1박 2식 19,800엔~',
+    why: '역에서 가깝고 대욕장이 3곳. 처음 가는 게로에 무난해요.',
+    best: true,
+    access: 'JR 다카야마본선 게로역 도보 3분 · 체크인 14:00 / 체크아웃 11:00',
+    map: '下呂温泉 水明館',
+    links: [{ label: 'KNT (가격·예약)', url: 'https://www.knt.co.jp/yado/sp/suimeikan/' }],
+    checked: CHECKED,
+  },
+  {
+    id: 'yunoshimakan',
+    night: 'gero',
+    name: '유노시마칸',
+    ja: '湯之島館',
+    near: '게로 온천가 위쪽 숲',
+    kind: 'ryokan',
+    price: '1박 2식 18,360~29,160엔',
+    why: '국가 등록 유형문화재 건물, 식사 평이 좋아요. 역에서 걸어 20분이라 송영 확인.',
+    access: '게로역 도보 20분 (송영 여부는 예약 때 확인)',
+    map: '湯之島館',
+    links: [{ label: '잇큐 (가격·예약)', url: 'https://www.ikyu.com/theme/h210020/' }],
+    checked: CHECKED,
+  },
+  {
+    id: 'ogawaya',
+    night: 'gero',
+    name: '오가와야',
+    ja: '下呂温泉 小川屋',
+    near: '히다강 앞',
+    kind: 'ryokan',
+    price: '자료마다 달라요 (예약 사이트에서 날짜로 확인)',
+    why: '강이 보이는 노천탕과 100첩 다다미 목욕탕이 이야깃거리.',
+    map: '下呂温泉 小川屋',
+    links: [{ label: 'aumo 소개', url: 'https://aumo.jp/articles/136242' }],
+    checked: CHECKED,
+  },
+  {
+    id: 'mutsumikan',
+    night: 'gero',
+    name: '무쓰미칸',
+    ja: '睦館',
+    near: '게로역 도보 2분',
+    kind: 'ryokan',
+    price: '1인 16,500엔~',
+    why: '역 바로 앞, 료칸 중 저렴한 편.',
+    map: '下呂温泉 睦館',
+    links: [{ label: '자란 소개', url: 'https://www.jalan.net/220000/spt_guide000000188097/' }],
+    checked: CHECKED,
+  },
+];
+
+/** How to book, step by step (the same for every candidate). */
+export const BOOKING_STEPS: string[] = [
+  '날짜(체크인~체크아웃)와 인원을 넣고 공식 사이트와 예약 사이트(자란·라쿠텐·아고다·부킹닷컴) 가격을 비교해요.',
+  '"무료 취소" 플랜을 고르면 일정이 바뀌어도 안심이에요. 취소 마감일을 메모해 두세요.',
+  '료칸은 "1박 2식"을 고르고, 저녁 시작 시간(보통 18:00 전후)과 게로역 송영 버스를 요청란에 적어요.',
+  '나고야 호텔엔 "게로 1박 동안 큰 짐 보관"을 요청란에 적어요 (아래 일본어 문장).',
+  '확인 메일을 캡처해 두고(준비물에 있어요), 예약번호를 이 화면 메모에 남겨요.',
+];
+
+/** A line to paste in the request box of the Nagoya hotel. */
+export const LUGGAGE_REQUEST =
+  '下呂温泉に1泊する間（1月14日〜15日）、大きい荷物を預かっていただけますか。';
+
+const STAY_KEY = (night: StayNight['id']) => `stay:${night}`;
+
+/** The chosen stay of a night group and whether it is booked, kept with the course. */
+export function stayChoice(course: Course, night: StayNight['id']) {
+  const [id, booked] = course[STAY_KEY(night)] ?? [];
+  return { id: id ?? null, booked: booked === 'booked' };
+}
+
+export function chooseStay(course: Course, night: StayNight['id'], id: string | null): Course {
+  const { [STAY_KEY(night)]: _old, ...rest } = course;
+  return id ? { ...rest, [STAY_KEY(night)]: [id] } : rest;
+}
+
+export function markBooked(course: Course, night: StayNight['id'], booked: boolean): Course {
+  const { id } = stayChoice(course, night);
+  if (!id) return course;
+  return { ...course, [STAY_KEY(night)]: booked ? [id, 'booked'] : [id] };
+}

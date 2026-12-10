@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LazyMotion, domAnimation } from 'motion/react';
-import type { Trip } from '@mingdom/trips';
+import { STAYS, STAY_NIGHTS, type Trip } from '@mingdom/trips';
 import { TripsView } from './trips.tsx';
 import { dropIndex } from './trips-course-item.tsx';
 
@@ -75,6 +75,7 @@ const trip: Trip = {
   emoji: '🗻',
   title: '테스트 여행',
   subtitle: '두 곳 2박 3일',
+  stays: { nights: STAY_NIGHTS, list: STAYS },
   packing: [
     { id: 'passport', text: '여권', why: '유효기간 확인' },
     { id: 'yen', text: '엔화' },
@@ -1196,6 +1197,35 @@ describe('trips tab', () => {
       await user.click(screen.getByRole('button', { name: '비행기 자세히 보기' }));
       expect(within(side).getByRole('heading', { name: /비행기/ })).toBeInTheDocument();
       expect(screen.queryByRole('dialog')).toBeNull();
+    });
+  });
+
+  describe('숙소 (사용자 2026-12-10)', () => {
+    it('shows candidates with price, how to book, and keeps my choice and booking', async () => {
+      const { db } = stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '숙소' }));
+      expect(screen.queryByRole('tablist', { name: '여행 날짜' })).toBeNull();
+      const gero = screen.getByRole('region', { name: /게로 1박/ });
+      const row = within(gero).getByRole('button', { name: '스이메이칸 자세히 보기' });
+      expect(row).toHaveTextContent('19,800엔');
+      await user.click(row);
+      expect(within(gero).getByRole('link', { name: /KNT/ })).toHaveAttribute(
+        'href',
+        expect.stringMatching(/^https:\/\/www\.knt\.co\.jp\//),
+      );
+      await user.click(within(gero).getByRole('button', { name: '여기로 할래요' }));
+      expect(db.course['stay:gero']).toEqual(['suimeikan']);
+      expect(within(gero).getByRole('status')).toHaveTextContent('예약 전');
+      await user.click(within(gero).getByRole('button', { name: '예약했어요' }));
+      expect(db.course['stay:gero']).toEqual(['suimeikan', 'booked']);
+      expect(within(gero).getByRole('status')).toHaveTextContent('예약 완료');
+      const how = screen.getByRole('region', { name: '예약하는 법' });
+      expect(within(how).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4);
+      await user.click(within(how).getByRole('button', { name: /짐 보관 요청/ }));
+      expect(within(how).getByText(/大きい荷物を預かって/)).toBeInTheDocument();
     });
   });
 

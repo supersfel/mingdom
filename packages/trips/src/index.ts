@@ -13,6 +13,7 @@ export * from './plan.ts';
 export * from './schedule.ts';
 export * from './share.ts';
 export * from './spend.ts';
+export * from './stays.ts';
 export * from './timeline.ts';
 export * from './weather.ts';
 
