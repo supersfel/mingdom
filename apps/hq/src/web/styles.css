@@ -4764,3 +4764,100 @@ button.meal-picks__label[aria-expanded='true'] {
   flex: none;
   min-height: 36px;
 }
+
+/* 우아하게: 이모지·밑줄 줄이고, 숫자는 굵게, 나머지는 차분하게 */
+.tool-chip,
+.pd__links a,
+.schedule .course-item__travel--link {
+  text-decoration: none;
+}
+.schedule__head {
+  gap: 6px;
+}
+.schedule__head h2 {
+  font-size: 21px;
+  line-height: 1.3;
+}
+.schedule__sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sub);
+}
+.schedule__sum > span + span::before {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 10px;
+  margin: 0 10px;
+  background: var(--line);
+  vertical-align: 0;
+}
+.schedule__sum b {
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.schedule .course-list {
+  padding: 10px 14px;
+}
+.schedule .course-item,
+.schedule .course-item--fixed {
+  padding: 10px 0;
+}
+.schedule .course-item__open strong {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.schedule .course-item__travel {
+  font-weight: 600;
+  color: var(--sub);
+}
+.schedule .course-item__travel--link {
+  color: var(--sub);
+}
+.tl-go {
+  margin-left: 6px;
+  color: var(--primary-text);
+  font-weight: 700;
+}
+.tl-dot--fixed {
+  width: 24px;
+  height: 24px;
+  justify-self: center;
+  border-width: 1.5px;
+  font-size: 12px;
+}
+.schedule .course-handle {
+  font-size: 18px;
+  opacity: 1;
+}
+.schedule button.meal-picks__label {
+  font-weight: 700;
+}
+.area-seg__label {
+  font-weight: 600;
+}
+.tool-chip {
+  box-shadow: none;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.schedule .course-item__travel,
+.schedule .course-item__travel--link {
+  display: block;
+}
+.schedule ~ * .notes__title,
+.schedule .notes__title {
+  font-size: 15px;
+}
+.pd__head {
+  align-items: center;
+}
+.pd__facts {
+  grid-template-columns: 72px 1fr;
+}

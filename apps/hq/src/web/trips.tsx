@@ -537,10 +537,10 @@ function ScheduleView({
               rel="noreferrer"
               aria-label={`${prev.name} → ${place.name} 대중교통 길찾기, 약 ${row.travel}분`}
             >
-              🚇 이동 약 {row.travel}분 (예상) · 길찾기 ›
+              이동 약 {row.travel}분 (예상) <span className="tl-go">길찾기 ›</span>
             </a>
           ) : (
-            <span className="course-item__travel">🚇 이동 약 {row.travel}분 (예상)</span>
+            <span className="course-item__travel">이동 약 {row.travel}분 (예상)</span>
           )
         ) : null}
         <span className="course-item__time-col">
@@ -789,9 +789,17 @@ function ScheduleView({
           </div>
           {placesIn.length > 0 && (
             <p className="schedule__sum">
-              📍 {placesIn.length}곳 · {timeText(placesIn[0]!.start)}–
-              {timeText(placesIn.at(-1)!.end)} · 🚇 이동 약{' '}
-              {placesIn.reduce((t, r) => t + (r.travel ?? 0), 0)}분
+              <span>
+                <b>{placesIn.length}</b>곳
+              </span>
+              <span>
+                <b>
+                  {timeText(placesIn[0]!.start)}–{timeText(placesIn.at(-1)!.end)}
+                </b>
+              </span>
+              <span>
+                이동 약 <b>{placesIn.reduce((t, r) => t + (r.travel ?? 0), 0)}</b>분
+              </span>
             </p>
           )}
           <DayWeatherLine date={date} area={theme} today={today} />
@@ -800,7 +808,7 @@ function ScheduleView({
         {!travelDay && (
           <div className="area-seg" role="group" aria-label="이 날 행선지">
             <span className="area-seg__label" aria-hidden>
-              📍 행선지
+              행선지
             </span>
             {(['nagoya', 'shirakawa', 'gero'] as const).map((area) => (
               <button
@@ -913,7 +921,7 @@ function ScheduleView({
               target="_blank"
               rel="noreferrer"
             >
-              🗺️ 하루 경로
+              하루 경로 지도
             </a>
           )}
           {picksOf(course).length > 0 && (
@@ -923,7 +931,7 @@ function ScheduleView({
               aria-label="고른 곳 전체 다시 자동 배치"
               onClick={() => onChange(autoCourse(course, budgets, store.places).course)}
             >
-              ↻ 다시 배치
+              다시 배치
             </button>
           )}
         </div>
@@ -938,11 +946,11 @@ function ScheduleView({
 
         <div className="schedule__more">
           {day.plan.length > 0 && (
-            <Disclosure label="💡 처음 짠 추천 계획 · 갈아탈 옵션">
+            <Disclosure label="처음 짠 추천 계획 · 갈아탈 옵션">
               <DayView day={day} index={index} />
             </Disclosure>
           )}
-          <Disclosure label="🗓️ 전체 일정 한눈에">
+          <Disclosure label="전체 일정 한눈에">
             <ol className="course-overview__days" aria-label="전체 일정">
               {days.map((d) => {
                 const rows = dayTimeline(d, course[d.date] ?? [], store.places);
