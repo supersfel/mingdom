@@ -4861,3 +4861,22 @@ button.meal-picks__label[aria-expanded='true'] {
 .pd__facts {
   grid-template-columns: 72px 1fr;
 }
+.tag--rank {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+.pd__rank {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pd__rank b {
+  margin-right: 4px;
+  color: var(--primary-text);
+}
+.places__view {
+  grid-template-columns: repeat(3, 1fr);
+}

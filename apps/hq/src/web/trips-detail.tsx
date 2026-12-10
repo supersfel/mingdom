@@ -482,6 +482,11 @@ export function PlaceDetail({
         </p>
       )}
       {place.blurb && <p className="pd__blurb">{place.blurb}</p>}
+      {place.rank && (
+        <p className="pd__rank">
+          <b>추천 {place.rank.n}위</b> {place.rank.why}
+        </p>
+      )}
       {status.kind !== 'open' && <p className="pd__why">{status.why}</p>}
       {review && (
         <p className="place__review">
@@ -721,6 +726,7 @@ export function PlaceRow({
             {place.name}
             {status.kind === 'closed' && <span className="tag tag--red">휴관</span>}
             {status.kind === 'check' && <span className="tag tag--warn">확인</span>}
+            {place.rank && <span className="tag tag--rank">추천 {place.rank.n}</span>}
             {review && <span className="cand__star">★{review.rating}</span>}
           </span>
           <span className={`cand__meta ${note && !note.ok ? 'is-warn' : ''}`}>
