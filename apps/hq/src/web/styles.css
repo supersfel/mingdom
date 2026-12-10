@@ -3478,7 +3478,9 @@ h2 {
   font-weight: 700;
 }
 .pack__add button:disabled {
-  opacity: 0.5;
+  opacity: 1;
+  background: var(--press);
+  color: var(--sub);
 }
 .pack__error {
   margin: 0;
@@ -4037,4 +4039,416 @@ h2 {
   object-fit: cover;
   border-radius: 16px 16px 0 0;
   background: var(--line);
+}
+
+/* #408 여행 화면 개편: 목록은 한 줄씩, 자세한 건 오른쪽 패널(펼침)·아래 시트(커버) */
+.trip-split {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+@media (min-width: 600px) {
+  .trip-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.trip-split > * {
+  min-width: 0;
+}
+.trip-side {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.trip-sheet {
+  display: grid;
+  gap: 12px;
+}
+.trip-sheet__close {
+  min-height: 48px;
+  border-radius: 14px;
+  background: var(--press);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* 후보 한 줄 */
+.cand-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.cand-list > li + li {
+  border-top: 1px solid var(--line);
+}
+.cand {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 8px;
+}
+.cand.is-active {
+  background: var(--primary-soft);
+}
+.cand__open {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 6px 10px 14px;
+  text-align: left;
+  background: none;
+}
+.cand__icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--press);
+  font-size: 20px;
+}
+.cand__text {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.cand__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.cand__name > :first-child {
+  flex: none;
+}
+.cand__star {
+  font-size: 12px;
+  color: var(--sub);
+}
+.cand__meta {
+  font-size: 13px;
+  color: var(--sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cand__meta.is-warn {
+  color: var(--red-text);
+}
+.cand.is-closed .cand__icon {
+  opacity: 0.5;
+}
+.tag--red {
+  background: var(--red-soft);
+  color: var(--red-text);
+}
+.tag--warn {
+  background: var(--purple-soft);
+  color: var(--purple-text);
+}
+.tag--green {
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+.cand__name .tag {
+  padding: 1px 7px;
+  font-size: 11px;
+}
+.pick {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 20px;
+  color: var(--sub);
+  background: none;
+}
+.pick.is-picked {
+  color: var(--red-text);
+}
+.pick--big {
+  width: auto;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 800;
+  background: var(--press);
+  color: var(--text);
+}
+.pick--big.is-picked {
+  background: var(--red-soft);
+  color: var(--red-text);
+}
+
+/* 자세히 */
+.pd {
+  display: grid;
+  gap: 12px;
+}
+.pd .place__photo {
+  margin: 0;
+}
+.pd__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pd__name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.pd__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.pd__tags .tag {
+  font-size: 12px;
+  padding: 3px 9px;
+}
+.pd__note {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green-text);
+}
+.pd__note.is-warn {
+  color: var(--red-text);
+}
+.pd__blurb {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.pd__why {
+  font-size: 14px;
+  color: var(--red-text);
+}
+.pd__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--bg);
+  font-size: 14px;
+}
+.pd__facts dt {
+  color: var(--sub);
+  font-weight: 600;
+}
+.pd__facts dd {
+  margin: 0;
+  color: var(--text);
+}
+.pd__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pd__links a,
+.pd__add {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: var(--press);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pd__add.is-chosen {
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+.pd__edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--bg);
+}
+.pd__edit button,
+.pd__edit select {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pd__edit button:disabled {
+  color: var(--sub);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+.pd__edit .pd__remove {
+  margin-left: auto;
+  color: var(--red-text);
+}
+.disclosure {
+  border-top: 1px solid var(--line);
+}
+.disclosure__toggle {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+  background: none;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+.disclosure__chev {
+  color: var(--sub);
+  font-size: 20px;
+  transition: transform 0.2s;
+}
+.disclosure.is-open .disclosure__chev {
+  transform: rotate(90deg);
+}
+.disclosure__body {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .disclosure__chev {
+    transition: none;
+  }
+}
+
+/* 일정 한 줄: 시각 · 이름 · 한 줄 정보 */
+.schedule .course-item {
+  padding: 10px 12px;
+  gap: 10px;
+}
+.course-item__open {
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+}
+.course-item__open strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.course-item__meta,
+.course-item__open .course-item__memo,
+.course-item__open .course-item__warn {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.course-item__meta {
+  color: var(--sub);
+}
+.course-item__open .course-item__memo {
+  background: none;
+  padding: 0;
+  color: var(--primary-text);
+}
+.course-item__open .trip-fixed {
+  font-size: 11px;
+}
+.course-item__travel {
+  flex: 1 0 100%;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.schedule__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tool-chip {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+.schedule__more {
+  padding: 0 14px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.schedule__more > .disclosure:first-child {
+  border-top: 0;
+}
+.cand__thumb {
+  object-fit: cover;
+  padding: 0;
+}
+.schedule .course-item__thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.pd .place__photo img {
+  height: 180px;
+}
+.pd__head > div {
+  flex: 1;
+  min-width: 0;
+}
+.pd__edit {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+}
+.pd__edit .pd__remove {
+  grid-column: 1 / -1;
+  margin-left: 0;
+}
+/* 맛집 카드: 정보는 그대로, 키는 낮게 */
+.meal-card__pic img {
+  height: 84px;
+}
+.meal-card__blurb {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
