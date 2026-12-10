@@ -4585,3 +4585,30 @@ button.meal-picks__label[aria-expanded='true'] {
     transition: none;
   }
 }
+/* 접힌 한 줄 (보여주기 등) */
+.fold-row {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 800;
+  text-align: left;
+}
+.fold-row small {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.fold-row > span:last-child {
+  color: var(--sub);
+  font-size: 20px;
+}

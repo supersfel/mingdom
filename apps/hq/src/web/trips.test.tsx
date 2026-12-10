@@ -365,6 +365,8 @@ describe('trips tab', () => {
     await openTrip(user);
     await user.click(screen.getByRole('tab', { name: '메모' }));
     const cards = await screen.findByRole('region', { name: '보여주기' });
+    // Folded to one line before the trip.
+    await user.click(within(cards).getByRole('button', { name: /보여주기/ }));
     await user.click(within(cards).getByRole('button', { name: /계산해 주세요/ }));
 
     const big = screen.getByRole('dialog', { name: '계산해 주세요' });
@@ -636,6 +638,7 @@ describe('trips tab', () => {
       const user = userEvent.setup();
       await open(user, '메모');
       const panel = await screen.findByRole('region', { name: '여행 전체 메모' });
+      await user.click(within(panel).getByRole('button', { name: /메모·링크 쓰기/ }));
       await user.type(within(panel).getByLabelText('메모'), '여권 챙기기');
       await user.click(within(panel).getByRole('button', { name: '저장' }));
       expect(await within(panel).findByText('여권 챙기기')).toBeInTheDocument();
