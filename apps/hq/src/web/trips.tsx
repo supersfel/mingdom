@@ -11,6 +11,7 @@ import {
   groupPlaces,
   picksOf,
   setTheme,
+  tidyDay,
   timeText,
   themeOf,
   unplaced,
@@ -532,15 +533,18 @@ function ScheduleView({
           prev ? (
             <a
               className="course-item__travel course-item__travel--link"
-              href={routeUrl([prev, place])}
+              href={routeUrl([prev, place], row.travelMode === 'walk' ? 'walking' : 'transit')}
               target="_blank"
               rel="noreferrer"
-              aria-label={`${prev.name} → ${place.name} 대중교통 길찾기, 약 ${row.travel}분`}
+              aria-label={`${prev.name} → ${place.name} ${row.travelMode === 'walk' ? '걸어서' : '대중교통'} 길찾기, 약 ${row.travel}분`}
             >
-              이동 약 {row.travel}분 (예상) <span className="tl-go">길찾기 ›</span>
+              {row.travelMode === 'walk' ? '걸어서' : '이동'} 약 {row.travel}분 (예상){' '}
+              <span className="tl-go">길찾기 ›</span>
             </a>
           ) : (
-            <span className="course-item__travel">이동 약 {row.travel}분 (예상)</span>
+            <span className="course-item__travel">
+              {row.travelMode === 'walk' ? '걸어서' : '이동'} 약 {row.travel}분 (예상)
+            </span>
           )
         ) : null}
         <span className="course-item__time-col">
@@ -610,7 +614,7 @@ function ScheduleView({
           value=""
           onChange={(e) => {
             if (e.target.value) {
-              onChange(moveToDay(course, date, e.target.value, id));
+              onChange(moveToDay(course, date, e.target.value, id, store.places));
               setPicked(null);
             }
           }}
@@ -923,6 +927,16 @@ function ScheduleView({
             >
               하루 경로 지도
             </a>
+          )}
+          {ids.length >= 3 && (
+            <button
+              type="button"
+              className="tool-chip"
+              aria-label="가까운 순서로 동선 정리"
+              onClick={() => onChange(tidyDay(course, date, store.places))}
+            >
+              동선 정리
+            </button>
           )}
           {picksOf(course).length > 0 && (
             <button

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hoursOn, hoursText, scheduleDay, timeText } from './timeline.ts';
+import { hoursOn, hoursText, scheduleDay, timeText, travelLeg } from './timeline.ts';
 import type { Place } from './places.ts';
 
 const place = (id: string, extra: Partial<Place> = {}): Place => ({
@@ -109,5 +109,25 @@ describe('travelMinutes', () => {
     const rows = scheduleDay(['a', 'b'], [a, b], '2027-01-13', '09:00');
     expect(rows[1]).toMatchObject({ start: 10 * 60 + 25, travel: 25 });
     expect(rows[0]?.travel).toBeUndefined();
+  });
+});
+
+describe('travelLeg: walk when close, subway when far (사용자 2026-12-10 "이동거리 잘 정해주고")', () => {
+  const at = (id: string, lat: number, lng: number) =>
+    ({ id, name: id, coord: { lat, lng, source: 'test' } }) as unknown as Place;
+  it('walks under about 1 km and says so', () => {
+    // ~0.5 km apart
+    const leg = travelLeg(at('a', 35.17, 136.9), at('b', 35.1745, 136.9));
+    expect(leg.mode).toBe('walk');
+    expect(leg.minutes).toBeGreaterThanOrEqual(5);
+    expect(leg.minutes).toBeLessThanOrEqual(12);
+  });
+  it('takes the subway when far, with the old estimate', () => {
+    const leg = travelLeg(at('a', 35.17, 136.9), at('b', 35.12, 136.9));
+    expect(leg.mode).toBe('transit');
+    expect(leg.minutes).toBe(travelMinutes(at('a', 35.17, 136.9), at('b', 35.12, 136.9)));
+  });
+  it('is unknown without positions', () => {
+    expect(travelLeg({ id: 'x' } as Place, { id: 'y' } as Place).mode).toBe('unknown');
   });
 });

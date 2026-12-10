@@ -6,6 +6,31 @@ const GAP = 20; // minutes to get from one place to the next when we don't know 
  * Rough door-to-door minutes between two places (walk + subway + waiting), from their cited
  * positions: 8 min + 6 min per km, rounded to 5, kept between 10 and 60. Flat 20 when unknown.
  */
+export function distanceKm(from: Place, to: Place): number | null {
+  if (!from.coord || !to.coord) return null;
+  const rad = Math.PI / 180;
+  const dLat = (to.coord.lat - from.coord.lat) * rad;
+  const dLng = (to.coord.lng - from.coord.lng) * rad;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(from.coord.lat * rad) * Math.cos(to.coord.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+export type TravelMode = 'walk' | 'transit' | 'unknown';
+
+/**
+ * How to get from one place to the next: on foot under 1 km (straight line × 1.3 at 80 m a
+ * minute, plus a few minutes, rounded to 5), otherwise the subway estimate below.
+ */
+export function travelLeg(from: Place, to: Place): { minutes: number; mode: TravelMode } {
+  const km = distanceKm(from, to);
+  if (km === null) return { minutes: GAP, mode: 'unknown' };
+  if (km <= 1)
+    return { minutes: Math.max(5, Math.round((3 + (km * 1300) / 80) / 5) * 5), mode: 'walk' };
+  return { minutes: travelMinutes(from, to), mode: 'transit' };
+}
+
 export function travelMinutes(from: Place, to: Place): number {
   if (!from.coord || !to.coord) return GAP;
   const rad = Math.PI / 180;
@@ -88,6 +113,8 @@ export interface Row {
   warn?: string;
   /** Estimated minutes to get here from the previous place (absent for the first). */
   travel?: number;
+  /** How that leg goes: on foot, by subway, or unknown (no positions). */
+  travelMode?: TravelMode;
 }
 
 /** A day's visiting order as a timetable: stays, time-of-day, opening hours, and a gap to move. */
@@ -105,7 +132,8 @@ export function scheduleDay(
   for (const id of ids) {
     const place = byId.get(id);
     if (!place) continue;
-    const travel = prev ? travelMinutes(prev, place) : 0;
+    const leg = prev ? travelLeg(prev, place) : null;
+    const travel = leg?.minutes ?? 0;
     cursor += travel;
     const hours = hoursOn(place.hours, date);
     let start = Math.max(cursor, SLOT_EARLIEST[place.slot ?? 'afternoon'], hours?.open ?? 0);
@@ -115,7 +143,10 @@ export function scheduleDay(
       if (start < block.end && start + stay > block.start) start = block.end + GAP;
     const end = start + stay;
     const row: Row = { id, start, end };
-    if (prev) row.travel = travel;
+    if (leg) {
+      row.travel = travel;
+      row.travelMode = leg.mode;
+    }
     if (hours && end > hours.close)
       row.warn = `${timeText(hours.close)}에 문을 닫아요 — 시간이 모자랄 수 있어요`;
     rows.push(row);
