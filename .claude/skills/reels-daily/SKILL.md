@@ -81,6 +81,17 @@ pnpm -s make out/jobs/<id>.json out/<id> --publish   # 마지막 줄 = 릴리스
 
 `out/<id>/thumb.jpg`를 열어 본다. 그림·사진이 주제와 안 맞거나 글자가 잘리면 `pic`·문장을 고쳐서 다시 만든다 (최대 2번). 이미 게시했다면 `gh release delete <태그> --repo supersfel/mingdom --yes --cleanup-tag`로 지우고 다시 올린다.
 
+## 4-1. 내 유튜브에 올리기 (연결돼 있을 때만, #394)
+
+`~/.mingdom/youtube-token.json`이 있으면 방금 게시한 릴스를 **비공개**로 올린다. 없으면 건너뛴다 (사용자가 아직 연결 안 함, `apps/reels/YOUTUBE.md`).
+
+```bash
+test -f "$USERPROFILE/.mingdom/youtube-token.json" && pnpm -s --filter reels upload   # 안 올린 최신 릴스, 마지막 줄 = youtu.be 링크
+```
+
+- 공개로 바꾸지 않는다. 공개는 사용자가 누른다 (ADR 0009).
+- `not connected`·`token request failed: 400 invalid_grant`이면 토큰이 만료된 것: 5번처럼 이슈를 남기고 #325에 "유튜브 다시 연결"을 추가한다. 영상 만들기 자체는 실패가 아니다.
+
 ## 5. 실패하면
 
 어느 단계든 2번 다시 해도 안 되면 이슈로 남기고 멈춘다 (폰 보드에 보임):
@@ -94,4 +105,4 @@ gh api repos/supersfel/mingdom/issues -f title="릴스 자동 실행 실패: <�
 
 ## 6. 끝
 
-마지막 메시지에 한국어로 한두 줄 남긴다: 만든 릴스 제목, URL, 처리한 요청 번호.
+마지막 메시지에 한국어로 한두 줄 남긴다: 만든 릴스 제목, URL, (올렸으면) 유튜브 링크, 처리한 요청 번호.
