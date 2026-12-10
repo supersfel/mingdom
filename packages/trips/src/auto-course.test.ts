@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   autoCourse,
   autoPlace,
+  moveToDay,
   pickPlace,
   picksOf,
   setTheme,
   themeOf,
+  tidyDay,
   togglePick,
   unpickPlace,
   unplaced,
@@ -134,5 +136,47 @@ describe('pickPlace / unpickPlace / unplaced', () => {
   it('lists nothing once every pick is on a day', () => {
     const c = pickPlace({}, a, days, [a]).course;
     expect(unplaced(c, days, [a])).toEqual([]);
+  });
+});
+
+describe('places go where the walk is shortest (사용자 2026-12-10)', () => {
+  const at = (id: string, lat: number, extra: Partial<Place> = {}) =>
+    place(id, { coord: { lat, lng: 136.9, source: 't' }, stay: 60, ...extra });
+  const one: DayBudget[] = [{ date: '2027-01-13', minutes: 600 }];
+  it('slots a new pick between the two places it sits between, not at the end', () => {
+    const north = at('north', 35.2);
+    const south = at('south', 35.1);
+    const middle = at('middle', 35.15);
+    const all = [north, south, middle];
+    const c = autoPlace({ '2027-01-13': ['north', 'south'] }, middle, one, all).course;
+    expect(c['2027-01-13']).toEqual(['north', 'middle', 'south']);
+  });
+  it('still keeps slot order (an evening place after an afternoon one)', () => {
+    const lunch = at('lunch', 35.1, { slot: 'midday' });
+    const night = at('night', 35.1, { slot: 'night' });
+    const far = at('far', 35.3, { slot: 'afternoon' });
+    const c = autoPlace({ '2027-01-13': ['lunch', 'night'] }, far, one, [lunch, night, far]).course;
+    expect(c['2027-01-13']).toEqual(['lunch', 'far', 'night']);
+  });
+  it('moving to another day lands between the nearest places there too', () => {
+    const north = at('north', 35.2);
+    const south = at('south', 35.1);
+    const middle = at('middle', 35.15);
+    const c = moveToDay(
+      { '2027-01-12': ['middle'], '2027-01-13': ['north', 'south'] },
+      '2027-01-12',
+      '2027-01-13',
+      'middle',
+      [north, south, middle],
+    );
+    expect(c['2027-01-13']).toEqual(['north', 'middle', 'south']);
+    expect(c['2027-01-12'] ?? []).toEqual([]);
+  });
+  it('tidyDay orders each slot by the nearest next place', () => {
+    const a = at('a', 35.1);
+    const b = at('b', 35.3);
+    const c2 = at('c', 35.12);
+    const out = tidyDay({ '2027-01-13': ['a', 'b', 'c'] }, '2027-01-13', [a, b, c2]);
+    expect(out['2027-01-13']).toEqual(['a', 'c', 'b']);
   });
 });

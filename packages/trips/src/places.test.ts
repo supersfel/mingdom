@@ -219,3 +219,11 @@ describe('how to get there (#176)', () => {
     expect(PLACES.filter((p) => p.access).length).toBeGreaterThanOrEqual(15);
   });
 });
+
+describe('routeUrl walking (사용자 2026-12-10)', () => {
+  it('asks Google Maps for walking directions on a short leg', async () => {
+    const { routeUrl } = await import('./places.ts');
+    const url = new URL(routeUrl([{ map: 'A' }, { map: 'B' }], 'walking'));
+    expect(url.searchParams.get('travelmode')).toBe('walking');
+  });
+});

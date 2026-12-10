@@ -82,14 +82,17 @@ export function reviewUrl(place: Pick<Place, 'name'>): string {
 export const placeMapUrl = (place: Pick<Place, 'map'>) => mapUrl(place.map);
 
 /** A Google Maps route through the places in order (origin → waypoints → destination). Needs no key. */
-export function routeUrl(places: readonly Pick<Place, 'map'>[]): string {
+export function routeUrl(
+  places: readonly Pick<Place, 'map'>[],
+  mode: 'transit' | 'walking' = 'transit',
+): string {
   if (!places.length) return '';
   if (places.length === 1) return placeMapUrl(places[0]!);
   const q = new URLSearchParams({
     api: '1',
     origin: places[0]!.map,
     destination: places.at(-1)!.map,
-    travelmode: 'transit',
+    travelmode: mode,
   });
   const middle = places.slice(1, -1).map((p) => p.map);
   if (middle.length) q.set('waypoints', middle.join('|'));

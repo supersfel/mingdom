@@ -1,4 +1,5 @@
 import { placeStatus, type Place, type PlaceArea, type PlaceSlot } from './places.ts';
+import { distanceKm } from './timeline.ts';
 
 /** The user's chosen course: for each date (YYYY-MM-DD), place ids in visiting order. */
 export type Course = Record<string, string[]>;
@@ -43,9 +44,16 @@ export function moveToIndex(course: Course, date: string, id: string, index: num
 }
 
 /** Move a place to the end of another day (keeps ♥ picks and everything else). */
-export function moveToDay(course: Course, from: string, to: string, id: string): Course {
+export function moveToDay(
+  course: Course,
+  from: string,
+  to: string,
+  id: string,
+  places?: readonly Place[],
+): Course {
   if (from === to) return course;
-  return addToDay(removeFromDay(course, from, id), to, id);
+  const without = removeFromDay(course, from, id);
+  return places ? placeInDay(without, to, id, places) : addToDay(without, to, id);
 }
 
 export function daysUsing(course: Course, id: string): string[] {
@@ -139,11 +147,83 @@ export function autoPlace(
   if (!fits.length)
     return { course, reason: '그날들 시간이 모자라요. 다른 곳을 빼거나 날을 늘려 주세요.' };
   const best = fits.reduce((a, b) => (used(b.date) < used(a.date) ? b : a));
-  const ids = [...(course[best.date] ?? [])];
-  let at = ids.length;
-  while (at > 0 && slotOf(byId.get(ids[at - 1]!) ?? place) > slotOf(place)) at--;
-  ids.splice(at, 0, place.id);
-  return { course: { ...course, [best.date]: ids }, reason: null };
+  return { course: placeInDay(course, best.date, place.id, places), reason: null };
+}
+
+/**
+ * Put a place into a day where it fits: after earlier times of day, before later ones, and
+ * within its own time of day at the spot that adds the least walking (사용자 2026-12-10).
+ */
+export function placeInDay(
+  course: Course,
+  date: string,
+  id: string,
+  places: readonly Place[],
+): Course {
+  const byId = new Map(places.map((p) => [p.id, p]));
+  const place = byId.get(id);
+  const ids = (course[date] ?? []).filter((x) => x !== id);
+  if (!place) return { ...course, [date]: [...ids, id] };
+  let last = ids.length;
+  while (last > 0 && slotOf(byId.get(ids[last - 1]!) ?? place) > slotOf(place)) last--;
+  let first = last;
+  while (first > 0 && slotOf(byId.get(ids[first - 1]!) ?? place) === slotOf(place)) first--;
+  ids.splice(cheapestSpot(ids, place, first, last, byId), 0, id);
+  return { ...course, [date]: ids };
+}
+
+const legKm = (a: Place | undefined, b: Place | undefined) =>
+  (a && b ? distanceKm(a, b) : null) ?? 0;
+
+/** Index in [first, last] where adding `place` lengthens the route least. Ties keep it later. */
+function cheapestSpot(
+  ids: readonly string[],
+  place: Place,
+  first: number,
+  last: number,
+  byId: ReadonlyMap<string, Place>,
+): number {
+  let best = last;
+  let bestCost = Infinity;
+  for (let i = first; i <= last; i++) {
+    const before = byId.get(ids[i - 1] ?? '');
+    const after = byId.get(ids[i] ?? '');
+    const cost = legKm(before, place) + legKm(place, after) - legKm(before, after);
+    if (cost < bestCost - 1e-9 || (Math.abs(cost - bestCost) < 1e-9 && i > best)) {
+      best = i;
+      bestCost = cost;
+    }
+  }
+  return best;
+}
+
+/**
+ * "동선 정리": keep each time of day together (morning → night) and, inside one, go to the
+ * nearest next place each time, starting from where the day already starts.
+ */
+export function tidyDay(course: Course, date: string, places: readonly Place[]): Course {
+  const byId = new Map(places.map((p) => [p.id, p]));
+  const ids = course[date] ?? [];
+  const known = ids.filter((id) => byId.has(id));
+  const bySlot = new Map<number, string[]>();
+  for (const id of known) {
+    const s = slotOf(byId.get(id)!);
+    bySlot.set(s, [...(bySlot.get(s) ?? []), id]);
+  }
+  const out: string[] = [];
+  for (const slot of [...bySlot.keys()].sort((a, b) => a - b)) {
+    const left = [...bySlot.get(slot)!];
+    let here = out.length ? byId.get(out.at(-1)!) : undefined;
+    if (!here) ((here = byId.get(left.shift()!)!), out.push(here.id));
+    while (left.length) {
+      const from: Place = here;
+      left.sort((a, b) => legKm(from, byId.get(a)) - legKm(from, byId.get(b)));
+      here = byId.get(left.shift()!)!;
+      out.push(here.id);
+    }
+  }
+  const unknown = ids.filter((id) => !byId.has(id));
+  return { ...course, [date]: [...out, ...unknown] };
 }
 
 /** ♥ a place: remember the pick and drop it on the best day right away. */
