@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LazyMotion, domAnimation } from 'motion/react';
 import type { Trip } from '@mingdom/trips';
@@ -995,6 +995,34 @@ describe('trips tab', () => {
       await user.click(screen.getByRole('button', { name: /^오스 상점가 고르기$/ }));
       await user.click(screen.getByRole('tab', { name: '일정' }));
     };
+
+    it('keeps the stop numbers while a row is held and dragged (numbers ran up, 2026-12-10)', async () => {
+      localStorage.clear();
+      stubApi({
+        course: {
+          '2027-01-12': ['nagoya-castle', 'mirai-tower'],
+          picks: ['nagoya-castle', 'mirai-tower'],
+        },
+      });
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await screen.findByRole('button', { name: /미라이 타워.* 자세히 보기/ });
+      const nums = () => placeRows().map((r) => r.querySelector('.course-item__num')?.textContent);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      await details(user, '오스 상점가');
+      await user.click(screen.getByRole('button', { name: '오스 상점가 일정에 담기' }));
+      await user.click(screen.getByRole('tab', { name: '일정' }));
+      const first = nums();
+      expect(first.length).toBeGreaterThan(1);
+      expect(first).toEqual(first.map((_, i) => String(i + 1)));
+      const handle = screen.getByRole('button', { name: '나고야성 끌어서 순서 바꾸기' });
+      fireEvent.pointerDown(handle, { clientY: 10, pointerId: 1 });
+      for (const y of [12, 14, 16, 18]) fireEvent.pointerMove(handle, { clientY: y, pointerId: 1 });
+      expect(nums()).toEqual(first);
+      fireEvent.pointerUp(handle, { clientY: 18, pointerId: 1 });
+      expect(nums()).toEqual(first);
+    });
 
     it('drops where the dragged row is let go', () => {
       expect(dropIndex([10, 50, 90], 0, 95)).toBe(2);
