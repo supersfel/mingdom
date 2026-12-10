@@ -500,6 +500,7 @@ function ScheduleView({
   const now = date === today ? nowIndex(timeline, store.places, clock) : null;
   const theme = themeOf(course, date, day.area);
   const order = timeline.flatMap((e) => (e.kind === 'place' ? [e.row.id] : []));
+  const placesIn = timeline.flatMap((e) => (e.kind === 'place' ? [e.row] : []));
   const ideas = recommendedPlaces(day).filter((id) => byId.has(id) && !ids.includes(id));
   const travelDay = (day.minutes ?? 600) === 0;
 
@@ -512,7 +513,9 @@ function ScheduleView({
     onChange(next);
   };
 
-  const placeRow = (id: string, n: number, handle: ReactNode) => {
+  const placeRow = (id: string, handle: ReactNode) => {
+    // From the order, not a counter: CourseList re-renders rows on its own while dragging.
+    const n = order.indexOf(id) + 1;
     const place = byId.get(id);
     const entry = timeline.find((e) => e.kind === 'place' && e.row.id === id);
     const row = entry?.kind === 'place' ? entry.row : undefined;
@@ -540,11 +543,30 @@ function ScheduleView({
             <span className="course-item__travel">🚇 이동 약 {row.travel}분 (예상)</span>
           )
         ) : null}
-        {handle}
         <span className="course-item__time-col">
           {row ? timeText(row.start) : ''}
           <small>{row ? `~${timeText(row.end)}` : ''}</small>
         </span>
+        <span className="tl-dot course-item__num" aria-hidden="true">
+          {n}
+        </span>
+        <div className="course-item__body">
+          {openButton(
+            id,
+            place.name,
+            <>
+              <strong>{place.name}</strong>
+              {nowBadge(id)}
+              {row?.warn ? (
+                <span className="course-item__warn">{row.warn}</span>
+              ) : memo ? (
+                <span className="course-item__memo">📝 {memo.body || memo.title || memo.url}</span>
+              ) : (
+                <span className="course-item__meta">{place.hours ?? '영업시간 확인 전'}</span>
+              )}
+            </>,
+          )}
+        </div>
         {place.photo && (
           <img
             className="course-item__thumb"
@@ -557,28 +579,7 @@ function ScheduleView({
             referrerPolicy="no-referrer"
           />
         )}
-        <div className="course-item__body">
-          {openButton(
-            id,
-            place.name,
-            <>
-              <strong>
-                <span className="course-item__num" aria-hidden="true">
-                  {n}
-                </span>{' '}
-                {place.name}
-              </strong>
-              {nowBadge(id)}
-              {row?.warn ? (
-                <span className="course-item__warn">{row.warn}</span>
-              ) : memo ? (
-                <span className="course-item__memo">📝 {memo.body || memo.title || memo.url}</span>
-              ) : (
-                <span className="course-item__meta">{place.hours ?? '영업시간 확인 전'}</span>
-              )}
-            </>,
-          )}
-        </div>
+        {handle}
       </>
     );
   };
@@ -702,7 +703,6 @@ function ScheduleView({
     </button>
   );
 
-  let n = 0;
   const gaps = freeGaps(timeline, 90, toMinutes(day.start ?? '09:30'));
   const items = timeline.flatMap((e, i) => {
     const row =
@@ -755,8 +755,9 @@ function ScheduleView({
     return (
       <div className="course-gap">
         <p>
-          ⏳ 빈 시간 {timeText(gap.start)}–{timeText(gap.end)} (약{' '}
-          {length >= 60 ? `${Math.round(length / 30) / 2}시간` : `${length}분`})
+          빈 시간 {timeText(gap.start)}–{timeText(gap.end)} · 약{' '}
+          {length >= 60 ? `${Math.round(length / 30) / 2}시간` : `${length}분`}
+          {ideasForGap.length > 0 && ' · 이런 곳 어때요?'}
         </p>
         {ideasForGap.length > 0 && (
           <div className="course-gap__ideas">
@@ -786,6 +787,13 @@ function ScheduleView({
               text={() => dayShareText(tripTitle, day, index, timeline, store.places)}
             />
           </div>
+          {placesIn.length > 0 && (
+            <p className="schedule__sum">
+              📍 {placesIn.length}곳 · {timeText(placesIn[0]!.start)}–
+              {timeText(placesIn.at(-1)!.end)} · 🚇 이동 약{' '}
+              {placesIn.reduce((t, r) => t + (r.travel ?? 0), 0)}분
+            </p>
+          )}
           <DayWeatherLine date={date} area={theme} today={today} />
         </header>
 
@@ -846,7 +854,7 @@ function ScheduleView({
             onChange(moveToIndex(course, date, id, target ? ids.indexOf(target) : to));
           }}
           renderRow={(item, handle) => {
-            if (item.dragId) return placeRow(item.dragId, ++n, handle);
+            if (item.dragId) return placeRow(item.dragId, handle);
             if (item.key.startsWith('gap:')) return gapRow(Number(item.key.slice(4)));
             const e = timeline.find(
               (t) => t.kind === 'anchor' && `a:${t.item.time}:${t.item.title}` === item.key,
@@ -855,13 +863,15 @@ function ScheduleView({
             return (
               <>
                 <span className="course-item__time-col">{e.item.time}</span>
+                <span className="tl-dot tl-dot--fixed" aria-hidden="true">
+                  {KIND_ICON[e.item.kind ?? 'sight']}
+                </span>
                 <div className="course-item__body">
                   {openButton(
                     item.key,
                     e.item.title,
                     <>
                       <strong>
-                        <span aria-hidden="true">{KIND_ICON[e.item.kind ?? 'sight']}</span>{' '}
                         {e.item.title}
                         {e.item.fixed && <span className="trip-badge trip-fixed">확정</span>}
                       </strong>
