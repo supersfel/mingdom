@@ -209,7 +209,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
 
   return (
     <div className="trip">
-      <header className="trip__top">
+      <header className="trip__top trip__top--bar">
         <m.button
           type="button"
           className="pill-button"
@@ -217,10 +217,12 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           whileTap={{ scale: 0.94 }}
           onClick={onBack}
         >
-          ← 목록
+          <span aria-hidden>←</span>
         </m.button>
-        <p className="eyebrow">{tripRange(trip.days)}</p>
-        <h1>{trip.title}</h1>
+        <div className="trip__title">
+          <h1>{trip.title}</h1>
+          <p className="trip__range">{tripRange(trip.days)}</p>
+        </div>
         <p className="trip__status">{statusText(status)}</p>
       </header>
 
@@ -777,28 +779,25 @@ function ScheduleView({
       <section className="places schedule" aria-label="하루 일정">
         <header className="schedule__head">
           <div className="schedule__eyebrow-row">
-            <p className="eyebrow">
-              {index + 1}일 차 · {formatDay(date)}
-            </p>
+            <h2>{day.title}</h2>
             <ShareDayButton
               text={() => dayShareText(tripTitle, day, index, timeline, store.places)}
             />
           </div>
-          <h2>{day.title}</h2>
           <DayWeatherLine date={date} area={theme} today={today} />
         </header>
 
         {!travelDay && (
-          <div className="trip-chips" role="group" aria-label="이 날 행선지">
-            <span className="trip-chips__label" aria-hidden>
-              행선지
+          <div className="area-seg" role="group" aria-label="이 날 행선지">
+            <span className="area-seg__label" aria-hidden>
+              📍 행선지
             </span>
             {(['nagoya', 'shirakawa', 'gero'] as const).map((area) => (
               <button
                 key={area}
                 type="button"
                 aria-pressed={theme === area}
-                className={`trip-chip ${theme === area ? 'is-active' : ''}`}
+                className={`area-seg__item ${theme === area ? 'is-active' : ''}`}
                 onClick={() => {
                   let next = setTheme(course, date, area);
                   // Picks that had no day yet may fit now.

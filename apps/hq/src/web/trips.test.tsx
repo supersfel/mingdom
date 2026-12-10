@@ -1235,6 +1235,9 @@ describe('trips tab', () => {
     await openTrip(user);
     await user.click(await screen.findByRole('tab', { name: /13일/ }));
     const meal = await screen.findByRole('group', { name: '근처 맛집' });
+    // Folded to one line until tapped (#408).
+    expect(meal).not.toHaveTextContent(/영업/);
+    await user.click(within(meal).getByRole('button', { name: /여기서 먹어 볼까요/ }));
     // Each card says what it is before you add it (#401).
     expect(meal).toHaveTextContent(/영업/);
     const more = within(meal).getAllByRole('button', { name: / 자세히$/ })[0]!;
