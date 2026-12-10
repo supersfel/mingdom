@@ -227,3 +227,21 @@ describe('routeUrl walking (사용자 2026-12-10)', () => {
     expect(url.searchParams.get('travelmode')).toBe('walking');
   });
 });
+
+describe('추천 순위 (사용자 2026-12-10)', () => {
+  it('ranks known places only, each number once, each with a reason', async () => {
+    const { PLACE_RANKS } = await import('./places-rank.ts');
+    const ids = new Set(PLACES.map((p) => p.id));
+    const ns = Object.values(PLACE_RANKS).map((r) => r.n);
+    expect(new Set(ns).size).toBe(ns.length);
+    for (const [id, r] of Object.entries(PLACE_RANKS)) {
+      expect(ids.has(id), id).toBe(true);
+      expect(r.why.length).toBeGreaterThan(10);
+    }
+  });
+  it('lists the top picks in order', async () => {
+    const { topPicks } = await import('./places.ts');
+    const top = topPicks(PLACES, 3);
+    expect(top.map((p) => p.rank!.n)).toEqual([1, 2, 3]);
+  });
+});

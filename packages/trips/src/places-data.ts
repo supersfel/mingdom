@@ -1,3 +1,4 @@
+import { PLACE_RANKS } from './places-rank.ts';
 import type { Place } from './places.ts';
 import { PLACE_PHOTOS } from './places-photos.ts';
 
@@ -1143,5 +1144,6 @@ const BASE: Place[] = [
 
 export const PLACES: Place[] = BASE.map((p) => {
   const photo = PLACE_PHOTOS[p.id];
-  return photo ? { ...p, photo } : p;
+  const rank = PLACE_RANKS[p.id];
+  return { ...p, ...(photo ? { photo } : {}), ...(rank ? { rank } : {}) };
 });

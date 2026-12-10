@@ -41,6 +41,11 @@ export interface Place {
   map: string;
   /** Only filled from a cited source (Wikipedia, Wikidata or OpenStreetMap), never guessed. */
   coord?: { lat: number; lng: number; source: string };
+  /**
+   * My recommendation for this trip (1 = best), with the one-line reason. An opinion, shown as
+   * "추천", not a fact from a source (`places-rank.ts`, 사용자 2026-12-10 "추천순위").
+   */
+  rank?: { n: number; why: string };
   /** Free-licensed photo (Wikimedia Commons) with the credit its license requires. */
   photo?: {
     src: string;
@@ -123,7 +128,18 @@ export function groupPlaces(
         g.key === 'mine' ? p.id.startsWith('u:') : !p.id.startsWith('u:') && p.category === g.key,
       )
       .map((p, i) => ({ p, i }))
-      .sort((a, b) => rank(a.p) - rank(b.p) || a.i - b.i)
+      // Open first, then my recommendation order, then as listed.
+      .sort(
+        (a, b) => rank(a.p) - rank(b.p) || (a.p.rank?.n ?? 999) - (b.p.rank?.n ?? 999) || a.i - b.i,
+      )
       .map(({ p }) => p),
   })).filter((g) => g.places.length > 0);
+}
+
+/** The recommended places in order (1 = best), the top `limit`. */
+export function topPicks(places: readonly Place[], limit = 10): Place[] {
+  return places
+    .filter((p) => p.rank)
+    .sort((a, b) => a.rank!.n - b.rank!.n)
+    .slice(0, limit);
 }

@@ -29,6 +29,7 @@ import {
   TRIPS,
   formatDay,
   routeUrl,
+  placeStatus,
   sortTrips,
   toLocalDate,
   tripRange,
@@ -323,7 +324,7 @@ function Candidates({
 }) {
   const [area, setArea] = useState<PlaceArea | null>(null);
   const [onlyPicked, setOnlyPicked] = useState(false);
-  const [view, setView] = useState<'list' | 'map'>('list');
+  const [view, setView] = useState<'rank' | 'kind' | 'map'>('rank');
   const [openId, setOpenId] = useState<string | null>(null);
   const picks = picksOf(store.course);
   const places = store.places.filter(
@@ -331,9 +332,15 @@ function Candidates({
       (!area || p.area === area || p.id.startsWith('u:')) && (!onlyPicked || picks.includes(p.id)),
   );
   const groups = groupPlaces(places, date);
+  // 추천순: my ranking first, the rest after; closed that day goes last (사용자 2026-12-10).
+  const ranked = [...places].sort(
+    (a, b) =>
+      Number(placeStatus(a, date).kind === 'closed') -
+        Number(placeStatus(b, date).kind === 'closed') || (a.rank?.n ?? 999) - (b.rank?.n ?? 999),
+  );
   const wide = useWide();
   // Fold open: the right panel always shows something, the first place until one is tapped.
-  const opened = places.find((p) => p.id === openId) ?? (wide ? groups[0]?.places[0] : undefined);
+  const opened = places.find((p) => p.id === openId) ?? (wide ? ranked[0] : undefined);
   return (
     <div className="trip-split">
       <section className="places" aria-label="후보 장소">
@@ -359,7 +366,7 @@ function Candidates({
           </button>
         </div>
         <div className="segments places__view" role="radiogroup" aria-label="보기">
-          {(['list', 'map'] as const).map((v) => (
+          {(['rank', 'kind', 'map'] as const).map((v) => (
             <button
               key={v}
               type="button"
@@ -369,7 +376,9 @@ function Candidates({
               onClick={() => setView(v)}
             >
               {view === v && <m.span layoutId="places-view-pill" className="segments__pill" />}
-              <span className="segments__text">{v === 'list' ? '☰ 목록' : '🗺️ 지도'}</span>
+              <span className="segments__text">
+                {v === 'rank' ? '추천순' : v === 'kind' ? '종류별' : '지도'}
+              </span>
             </button>
           ))}
         </div>
@@ -386,27 +395,44 @@ function Candidates({
             {onlyPicked && !places.length && (
               <p className="trip-empty">아직 고른 곳이 없어요. ♡ 고르기를 눌러 보세요.</p>
             )}
-            {groups.map((g) => (
-              <section key={g.key} className="places__group" aria-label={g.label}>
-                <h2 className="places__group-title">
-                  {g.label} <span>{g.places.length}</span>
-                </h2>
-                <ul className="cand-list">
-                  {g.places.map((p) => (
-                    <li key={p.id}>
-                      <PlaceRow
-                        place={p}
-                        date={date}
-                        store={store}
-                        budgets={budgets}
-                        active={openId === p.id}
-                        onOpen={() => setOpenId(openId === p.id ? null : p.id)}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            {view === 'rank' && (
+              <ol className="cand-list" aria-label="추천순">
+                {ranked.map((p) => (
+                  <li key={p.id}>
+                    <PlaceRow
+                      place={p}
+                      date={date}
+                      store={store}
+                      budgets={budgets}
+                      active={openId === p.id}
+                      onOpen={() => setOpenId(openId === p.id ? null : p.id)}
+                    />
+                  </li>
+                ))}
+              </ol>
+            )}
+            {view === 'kind' &&
+              groups.map((g) => (
+                <section key={g.key} className="places__group" aria-label={g.label}>
+                  <h2 className="places__group-title">
+                    {g.label} <span>{g.places.length}</span>
+                  </h2>
+                  <ul className="cand-list">
+                    {g.places.map((p) => (
+                      <li key={p.id}>
+                        <PlaceRow
+                          place={p}
+                          date={date}
+                          store={store}
+                          budgets={budgets}
+                          active={openId === p.id}
+                          onOpen={() => setOpenId(openId === p.id ? null : p.id)}
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
           </>
         )}
       </section>

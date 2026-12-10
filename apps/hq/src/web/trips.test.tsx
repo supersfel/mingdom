@@ -691,7 +691,7 @@ describe('trips tab', () => {
       stubApi();
       const user = userEvent.setup();
       await open(user, '후보');
-      await user.click(screen.getByRole('radio', { name: '🗺️ 지도' }));
+      await user.click(screen.getByRole('radio', { name: '지도' }));
       const map = await screen.findByRole('region', { name: '후보 장소 지도' });
       expect(screen.getByText(/좌표 확인 전이라 목록에만/)).toBeInTheDocument();
       // jsdom has no layout for Leaflet's click position; Enter on a focused pin is the same select.
@@ -1200,6 +1200,20 @@ describe('trips tab', () => {
   });
 
   describe('candidates grouped by kind', () => {
+    it('lists by my ranking first, with the reason in the detail (사용자 2026-12-10)', async () => {
+      stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      const list = screen.getByRole('list', { name: '추천순' });
+      const first = within(list).getAllByRole('listitem')[0]!;
+      expect(first).toHaveTextContent('추천 1');
+      expect(first).toHaveTextContent('시라카와고');
+      const card = await openCard(user, /나고야성/);
+      expect(card).toHaveTextContent(/추천 2위/);
+    });
+
     beforeEach(() => localStorage.clear());
     it('groups by kind and can show only my picks', async () => {
       stubApi();
@@ -1207,6 +1221,7 @@ describe('trips tab', () => {
       show();
       await openTrip(user);
       await user.click(screen.getByRole('tab', { name: '후보' }));
+      await user.click(screen.getByRole('radio', { name: '종류별' }));
       const food = screen.getByRole('region', { name: /먹거리/ });
       expect(
         within(food).getByRole('button', { name: /아쓰타 호라이켄.* 자세히 보기/ }),
