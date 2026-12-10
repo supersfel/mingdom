@@ -1,0 +1,105 @@
+// Network and file side of the YouTube upload (#394). Secrets stay outside the repo and are
+// never printed: %USERPROFILE%\.mingdom\secrets.env (client) and youtube-token.json (refresh token).
+import { readFile, stat, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+import type { UploadMetadata } from '../youtube.ts';
+
+const DIR = join(homedir(), '.mingdom');
+const TOKEN = join(DIR, 'youtube-token.json');
+
+export async function loadSecrets(): Promise<{ clientId: string; clientSecret: string }> {
+  const text = await readFile(join(DIR, 'secrets.env'), 'utf8').catch(() => '');
+  const get = (key: string) =>
+    new RegExp(`^${key}=(.*)$`, 'm')
+      .exec(text)?.[1]
+      ?.trim()
+      .replace(/^["']|["']$/g, '') ?? '';
+  const clientId = get('YOUTUBE_CLIENT_ID');
+  const clientSecret = get('YOUTUBE_CLIENT_SECRET');
+  if (!clientId || !clientSecret)
+    throw new Error('YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET missing in ~/.mingdom/secrets.env');
+  return { clientId, clientSecret };
+}
+
+async function tokenCall(params: Record<string, string>): Promise<Record<string, unknown>> {
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(params),
+  });
+  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  // Only the error code, never the response (it may hold tokens).
+  if (!res.ok) throw new Error(`token request failed: ${res.status} ${String(data.error ?? '')}`);
+  return data;
+}
+
+export async function exchangeCode(p: {
+  clientId: string;
+  clientSecret: string;
+  code: string;
+  redirect: string;
+}): Promise<string> {
+  const data = await tokenCall({
+    client_id: p.clientId,
+    client_secret: p.clientSecret,
+    code: p.code,
+    redirect_uri: p.redirect,
+    grant_type: 'authorization_code',
+  });
+  if (typeof data.refresh_token !== 'string') throw new Error('no refresh token returned');
+  return data.refresh_token;
+}
+
+export async function saveToken(refreshToken: string): Promise<void> {
+  await writeFile(TOKEN, JSON.stringify({ refresh_token: refreshToken }), { mode: 0o600 });
+}
+
+/** A short-lived access token from the saved refresh token. */
+export async function accessToken(): Promise<string> {
+  const { clientId, clientSecret } = await loadSecrets();
+  const saved = JSON.parse(await readFile(TOKEN, 'utf8').catch(() => '{}')) as {
+    refresh_token?: string;
+  };
+  if (!saved.refresh_token) throw new Error('not connected: run youtube:auth first');
+  const data = await tokenCall({
+    client_id: clientId,
+    client_secret: clientSecret,
+    refresh_token: saved.refresh_token,
+    grant_type: 'refresh_token',
+  });
+  if (typeof data.access_token !== 'string') throw new Error('no access token returned');
+  return data.access_token;
+}
+
+/** Resumable upload (videos.insert, 1 quota unit). Returns the new video id. */
+export async function uploadVideo(
+  token: string,
+  meta: UploadMetadata,
+  file: string,
+): Promise<string> {
+  const size = (await stat(file)).size;
+  const start = await fetch(
+    'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+    {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${token}`,
+        'content-type': 'application/json; charset=UTF-8',
+        'x-upload-content-type': 'video/mp4',
+        'x-upload-content-length': String(size),
+      },
+      body: JSON.stringify(meta),
+    },
+  );
+  const session = start.headers.get('location');
+  if (!start.ok || !session) throw new Error(`upload start failed: ${start.status}`);
+  const done = await fetch(session, {
+    method: 'PUT',
+    headers: { 'content-type': 'video/mp4', 'content-length': String(size) },
+    body: await readFile(file),
+  });
+  const video = (await done.json().catch(() => ({}))) as { id?: unknown };
+  if (!done.ok || typeof video.id !== 'string') throw new Error(`upload failed: ${done.status}`);
+  return video.id;
+}

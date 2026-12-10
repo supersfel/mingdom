@@ -23,6 +23,8 @@ icon: 🎬
 - 2026-12-07: robots.txt가 AI 봇·모든 봇을 막는 출처(디시, 에펨, 인스티즈, 네이트판)는 쓰지 않음 ([ADR 0008](../../docs/decisions/0008-reels-pipeline.md))
 - 2026-12-07: 대본은 Claude 예약 작업으로 (추가 비용 없음), 음성은 무료 신경망 음성
 
+- 2026-12-10: 내 유튜브 채널 업로드는 공식 Data API로, 항상 비공개로 올리고 공개는 사용자가 누름. 결과는 릴리스 숨은 줄 reel-upload ([ADR 0009](../../docs/decisions/0009-reels-youtube-upload.md), 연결 방법 [YOUTUBE.md](YOUTUBE.md))
+
 ## 다음 할 일
 
 - SPEC 7번 단계 이슈들
