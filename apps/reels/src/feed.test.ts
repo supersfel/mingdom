@@ -19,6 +19,7 @@ describe('feedItems (#313: the reel reads like a scrolling community thread)', (
       'comment',
       'comment',
       'comment',
+      'take',
       'vote',
       'question',
     ]);
@@ -31,6 +32,7 @@ describe('feedItems (#313: the reel reads like a scrolling community thread)', (
       'reaction0',
       'reaction1',
       'reaction2',
+      'take',
       'vote',
       'outro',
     ]);

@@ -73,6 +73,7 @@ export function segmentsOf(s: Script): Segment[] {
     .forEach((it) =>
       out.push({ key: `item${it.rank}`, text: `${it.rank}위, ${it.title}. ${it.note}` }),
     );
+  if (s.take) out.push({ key: 'take', text: s.take.say });
   if (s.vote) out.push({ key: 'vote', text: voteSay(s.vote) });
   out.push({ key: 'outro', text: s.outro.say });
   return out;

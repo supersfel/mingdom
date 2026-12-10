@@ -35,6 +35,11 @@ export interface Script {
   items?: { rank: 1 | 2 | 3; title: string; note: string; pic?: string }[];
   /** A 1-or-2 poll before the outro (card/story): the easiest comment anyone can leave. */
   vote?: Vote;
+  /**
+   * Our own view in one line (#395), read after the comments: YouTube does not pay for templated
+   * stories without the creator's own perspective. Required for card and story.
+   */
+  take?: { say: string; show: string };
   /** Last beat: a question that invites comments. */
   outro: { say: string; show: string };
   /** Where the topic came from (site names only). */
@@ -74,6 +79,7 @@ const spoken = (s: Script) => [
   ...s.lines.map((l) => l.say),
   ...(s.reactions ?? []).map((r) => r.text),
   ...(s.items ?? []).map((i) => `${i.title} ${i.note}`),
+  ...(s.take ? [s.take.say] : []),
   ...(s.vote ? [voteSay(s.vote)] : []),
   s.outro.say,
 ];
@@ -116,6 +122,11 @@ export function checkScript(x: unknown): string[] {
       )
         errors.push(`${i + 1}번째 줄 강조할 말은 그 줄 화면 글자 안에 있어야 해요`);
     }
+  if (x.format === 'card' || x.format === 'story') {
+    const t = x.take;
+    if (!isObj(t) || !isStr(t.say) || !isStr(t.show) || t.show.length > LIMITS.show)
+      errors.push(`내 생각 한 줄(take)이 필요해요: 화면 글자 ${LIMITS.show}자 이하`);
+  }
   if (!isObj(x.outro) || !isStr(x.outro.say) || !isStr(x.outro.show))
     errors.push('마무리가 없어요');
   if (!Array.isArray(x.sources) || !x.sources.every(isStr)) errors.push('출처 목록이 없어요');
@@ -243,6 +254,10 @@ export const SAMPLES: Record<Format, Script> = {
       { text: '그냥 손에 들면 다 해결됨ㅋㅋ' },
       { text: '출근길 2호선 타보면 이 말 나옴' },
     ],
+    take: {
+      say: '저는 지하철에선 앞으로 메는 게 그나마 배려라고 봐요.',
+      show: '저는 앞으로 메기 편',
+    },
     vote: { question: '여러분은 어떻게 메요?', a: '앞으로 메기', b: '손에 들기' },
     outro: { say: '다른 생각 있으면 댓글로 싸워 주세요.', show: '다른 의견은 댓글로' },
     sources: ['루리웹', '클리앙', '보배드림'],
@@ -276,6 +291,10 @@ export const SAMPLES: Record<Format, Script> = {
       { text: '세 배 주고 사는 사람이 더 신기함' },
       { text: '맛있으면 그럴 수도 있지', reply: true },
     ],
+    take: {
+      say: '솔직히 정가 세 배면 다음 주까지 기다리는 게 맞죠.',
+      show: '세 배면 기다리는 게 맞죠',
+    },
     vote: { question: '여러분이라면?', a: '줄 서서 먹는다', b: '안 먹는다' },
     outro: { say: '먹어 본 사람 후기 댓글로 부탁해요.', show: '먹어 본 사람 후기 좀' },
     sources: ['루리웹', '구글 트렌드'],

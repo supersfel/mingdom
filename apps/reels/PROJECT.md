@@ -25,6 +25,8 @@ icon: 🎬
 
 - 2026-12-10: 내 유튜브 채널 업로드는 공식 Data API로, 항상 비공개로 올리고 공개는 사용자가 누름. 결과는 릴리스 숨은 줄 reel-upload ([ADR 0009](../../docs/decisions/0009-reels-youtube-upload.md), 연결 방법 [YOUTUBE.md](YOUTUBE.md))
 
+- 2026-12-10: 수익화 기준(#395): 영상마다 '🎙️ 내 생각' 한 줄(take, card·story 필수), 캡처 머리 '오늘 · 재구성'과 설명란 재구성 안내. 음악 없음 (reels-style 7번)
+
 ## 다음 할 일
 
 - SPEC 7번 단계 이슈들
