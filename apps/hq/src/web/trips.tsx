@@ -57,6 +57,7 @@ import {
   PlaceRow,
 } from './trips-detail.tsx';
 import { retryAfterDeploy } from './reload-on-stale.ts';
+import { StaysView } from './trips-stays.tsx';
 import { showTripAddress, tripFromAddress, type TripViewName } from './trip-address.ts';
 import { CourseList } from './trips-course-item.tsx';
 import { useTripStore, type TripStore } from './trip-store.ts';
@@ -231,21 +232,23 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       </header>
 
       <div className="trip-views" role="tablist" aria-label="보기">
-        {(['plan', 'places', 'notes', 'spend'] as const).map((v) => (
-          <button
-            key={v}
-            type="button"
-            role="tab"
-            aria-selected={view === v}
-            className={`trip-view ${view === v ? 'is-active' : ''}`}
-            onClick={() => setView(v)}
-          >
-            {VIEW_LABEL[v]}
-          </button>
-        ))}
+        {(['plan', 'places', 'stay', 'notes', 'spend'] as const)
+          .filter((v) => v !== 'stay' || trip.stays)
+          .map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="tab"
+              aria-selected={view === v}
+              className={`trip-view ${view === v ? 'is-active' : ''}`}
+              onClick={() => setView(v)}
+            >
+              {VIEW_LABEL[v]}
+            </button>
+          ))}
       </div>
 
-      {view !== 'notes' && (
+      {view !== 'notes' && view !== 'stay' && (
         <div className="trip-days" role="tablist" aria-label="여행 날짜">
           {trip.days.map((d, i) => {
             const isToday = status.kind === 'during' && status.dayIndex === i;
@@ -283,6 +286,8 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
         />
       ) : view === 'places' ? (
         <Candidates date={day.date} store={store} budgets={budgets} />
+      ) : view === 'stay' && trip.stays ? (
+        <StaysView store={store} stays={trip.stays} />
       ) : view === 'spend' ? (
         <SpendView date={day.date} store={store} />
       ) : (
@@ -299,9 +304,11 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           ? '시각은 예상이에요(머무는 시간은 대략). 고른 곳·메모는 서버에 저장돼 폰·노트북 어디서든 같아요.'
           : view === 'places'
             ? '♡를 누르면 일정에 알아서 들어가요. 시간·휴관일은 출처 페이지 기준이라 가기 전 한 번 더 확인하세요.'
-            : view === 'spend'
-              ? '원화는 유럽중앙은행 하루 기준 환율로 어림한 값이라 카드 청구액과 조금 달라요. 나만 볼 수 있어요.'
-              : '메모와 링크는 서버에 저장돼요. 나만 볼 수 있어요.'}
+            : view === 'stay'
+              ? '숙소 고르기·예약 여부는 서버에 저장돼요. 가격은 참고값이라 예약 사이트에서 날짜로 꼭 확인하세요.'
+              : view === 'spend'
+                ? '원화는 유럽중앙은행 하루 기준 환율로 어림한 값이라 카드 청구액과 조금 달라요. 나만 볼 수 있어요.'
+                : '메모와 링크는 서버에 저장돼요. 나만 볼 수 있어요.'}
       </p>
     </div>
   );
@@ -605,7 +612,13 @@ function PinsView({
   );
 }
 
-const VIEW_LABEL = { plan: '일정', places: '후보', notes: '메모', spend: '지출' } as const;
+const VIEW_LABEL = {
+  plan: '일정',
+  places: '후보',
+  stay: '숙소',
+  notes: '메모',
+  spend: '지출',
+} as const;
 
 /** One day as a single timetable: fixed things (flights, trains, the inn) and my picked places. */
 function ScheduleView({

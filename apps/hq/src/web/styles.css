@@ -4897,3 +4897,128 @@ button.meal-picks__label[aria-expanded='true'] {
 .places__view {
   grid-template-columns: repeat(4, 1fr);
 }
+
+/* 펼친 화면에서 "처음 짠 추천 계획"은 왼쪽 칸 안에 있으니 한 줄로 쌓는다 (오른쪽 패널 밑으로 잘리던 버그) */
+.trip-split .trip__board {
+  grid-template-columns: minmax(0, 1fr);
+}
+.trip-split .trip__board > * {
+  min-width: 0;
+}
+.trip-split .trip-plan {
+  position: static;
+}
+
+/* 숙소 */
+.stays {
+  display: grid;
+  gap: 16px;
+}
+.stays__group,
+.stays__how {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.stays__title {
+  font-size: 17px;
+  font-weight: 800;
+}
+.stays__advice,
+.stay__note {
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.stays__chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+.stays__chosen .tool-chip {
+  margin-left: auto;
+}
+.stays__list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.stay {
+  border-top: 1px solid var(--line);
+}
+.stay:first-child {
+  border-top: 0;
+}
+.stay__head {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 0;
+  text-align: left;
+}
+.stay__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  word-break: keep-all;
+}
+.stay__meta {
+  color: var(--sub);
+  font-size: 14px;
+}
+.stay__meta b {
+  color: var(--text);
+  font-weight: 700;
+}
+.stay__body {
+  display: grid;
+  gap: 8px;
+  padding: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.stay__access {
+  color: var(--sub);
+  font-size: 14px;
+}
+.stay__ja {
+  font-size: 14px;
+  color: var(--sub);
+}
+.stay__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.stay__links a {
+  color: var(--primary-text);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.stay__choose {
+  justify-self: start;
+}
+.stays__steps {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+@media (min-width: 600px) {
+  .stays {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

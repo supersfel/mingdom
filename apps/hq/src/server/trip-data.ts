@@ -141,12 +141,12 @@ function parseCourse(input: unknown): Parsed<Record<string, string[]>> {
   if (!input || typeof input !== 'object' || Array.isArray(input))
     return bad('코스가 올바르지 않아요.');
   const entries = Object.entries(input);
-  if (entries.length > LIMITS.days * 2 + 2) return bad('코스 날짜가 너무 많아요.');
+  if (entries.length > LIMITS.days * 2 + 6) return bad('코스 날짜가 너무 많아요.');
   const course: Record<string, string[]> = {};
   for (const [date, ids] of entries) {
     // Day lists are keyed by date; "picks" (♥), "packed" (packing ticks, #349) and
-    // "theme:<date>" (where that day goes) sit beside them.
-    if (!/^(\d{4}-\d{2}-\d{2}|picks|packed|theme:\d{4}-\d{2}-\d{2})$/.test(date))
+    // "theme:<date>" (where that day goes) and "stay:<night group>" (chosen hotel) sit beside them.
+    if (!/^(\d{4}-\d{2}-\d{2}|picks|packed|theme:\d{4}-\d{2}-\d{2}|stay:[a-z]{1,20})$/.test(date))
       return bad('코스 날짜가 올바르지 않아요.');
     if (
       !Array.isArray(ids) ||

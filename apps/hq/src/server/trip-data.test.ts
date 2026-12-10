@@ -112,6 +112,15 @@ describe('trip data API', () => {
     );
   });
 
+  it('keeps the chosen stay and its booking next to the course', async () => {
+    const course = { 'stay:gero': ['suimeikan', 'booked'], 'stay:nagoya': ['daiwa-taiko'] };
+    expect((await t.call('PUT', '/course', { course })).status).toBe(200);
+    expect(((await (await t.call('GET', '')).json()) as { course: unknown }).course).toEqual(
+      course,
+    );
+    expect((await t.call('PUT', '/course', { course: { 'stay:../x': ['a'] } })).status).toBe(400);
+  });
+
   it('keeps packing ticks and my own packing items (#349)', async () => {
     const course = { packed: ['pack:passport', 'u:abc'], '2027-01-13': ['osu'] };
     expect((await t.call('PUT', '/course', { course })).status).toBe(200);
