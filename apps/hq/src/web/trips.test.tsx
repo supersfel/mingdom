@@ -1200,6 +1200,46 @@ describe('trips tab', () => {
   });
 
   describe('candidates grouped by kind', () => {
+    it('근처: nearest open places from my position, asked only on tap (사용자 2026-12-10)', async () => {
+      stubApi();
+      const getCurrentPosition = vi.fn((ok: PositionCallback) =>
+        ok({ coords: { latitude: 35.1709, longitude: 136.8815 } } as GeolocationPosition),
+      );
+      vi.stubGlobal('navigator', { ...navigator, geolocation: { getCurrentPosition } });
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      await user.click(screen.getByRole('radio', { name: '근처' }));
+      expect(getCurrentPosition).not.toHaveBeenCalled();
+      await user.click(screen.getByRole('button', { name: '내 위치로 찾기' }));
+      expect(getCurrentPosition).toHaveBeenCalledOnce();
+      const list = screen.getByRole('list', { name: '가까운 순' });
+      const rows = within(list).getAllByRole('listitem');
+      expect(rows.length).toBeGreaterThan(0);
+      expect(rows[0]).toHaveTextContent(/걸어서 \d+분|이동 약 \d+분/);
+    });
+
+    it('근처: far from Japan says so, and 나고야역 can stand in', async () => {
+      stubApi();
+      vi.stubGlobal('navigator', {
+        ...navigator,
+        geolocation: {
+          getCurrentPosition: (ok: PositionCallback) =>
+            ok({ coords: { latitude: 37.5665, longitude: 126.978 } } as GeolocationPosition),
+        },
+      });
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      await user.click(screen.getByRole('radio', { name: '근처' }));
+      await user.click(screen.getByRole('button', { name: '내 위치로 찾기' }));
+      expect(screen.getByText(/50km 안에 없어요/)).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: '나고야역 기준' }));
+      expect(screen.getByRole('list', { name: '가까운 순' })).toBeInTheDocument();
+    });
+
     it('lists by my ranking first, with the reason in the detail (사용자 2026-12-10)', async () => {
       stubApi();
       const user = userEvent.setup();
