@@ -6,10 +6,28 @@ import { createPortal } from 'react-dom';
  * 보여주기 (#358): everyday Japanese lines; tap one and it fills the screen in big type so the
  * phone can be turned to staff. Any tap, Back-style Escape, closes it.
  */
-export function PhraseCards() {
+export function PhraseCards({ folded = false }: { folded?: boolean }) {
   const [open, setOpen] = useState<Phrase | null>(null);
+  // Before the trip they are one line, so the page reads short (#408).
+  const [shown, setShown] = useState(!folded);
   const opener = useRef<HTMLButtonElement | null>(null);
 
+  if (!shown)
+    return (
+      <section className="phrases" aria-label="보여주기">
+        <button
+          type="button"
+          className="fold-row"
+          aria-expanded={false}
+          onClick={() => setShown(true)}
+        >
+          <span>
+            🗣️ 보여주기 <small>일본어 한마디 {PHRASES.length}개 · 직원에게 크게 보여 줘요</small>
+          </span>
+          <span aria-hidden>›</span>
+        </button>
+      </section>
+    );
   return (
     <section className="phrases" aria-label="보여주기">
       <h2 className="notes-view__title">🗣️ 보여주기</h2>

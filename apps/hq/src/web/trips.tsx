@@ -1004,10 +1004,16 @@ function TripNotes({
       ) : (
         <>
           <PackingList items={packing} store={store} />
-          <PhraseCards />
+          <PhraseCards folded />
         </>
       )}
-      <NotesPanel store={store} scope="trip" name="여행 전체 메모" heading="여행 전체" />
+      <NotesPanel
+        store={store}
+        scope="trip"
+        name="여행 전체 메모"
+        heading="📝 여행 전체 메모"
+        compact
+      />
       {datedDays.length > 0 && <h2 className="notes-view__title">📅 날짜별 메모</h2>}
       {datedDays.map((d) => (
         <NotesPanel
@@ -1042,9 +1048,7 @@ function TripNotes({
         );
       })}
       {!datedDays.length && !places.length && (
-        <p className="trip-empty">
-          일정의 각 장소(📝 메모)나 날짜 아래에서 남긴 메모, 후보의 별점·후기가 여기 모여요.
-        </p>
+        <p className="trip-empty">장소를 눌러 남긴 📝 메모·★ 별점, 날짜 메모가 여기 모여요.</p>
       )}
     </div>
   );
