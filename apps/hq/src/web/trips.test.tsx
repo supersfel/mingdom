@@ -1147,6 +1147,25 @@ describe('trips tab', () => {
     expect(placeRows()[0]).not.toHaveTextContent('이동 약');
   });
 
+  it('shows a photo on each stop and opens transit directions from the stop before (#406)', async () => {
+    localStorage.clear();
+    stubApi({
+      course: {
+        '2027-01-12': ['nagoya-castle', 'mirai-tower'],
+        picks: ['nagoya-castle', 'mirai-tower'],
+      },
+    });
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    await screen.findByRole('button', { name: /미라이 타워.* 자세히 보기/ });
+    expect(placeRows()[0]!.querySelector('img.course-item__thumb')).not.toBeNull();
+    const leg = screen.getByRole('link', { name: /나고야성 → 미라이 타워.*대중교통/ });
+    const url = new URL(leg.getAttribute('href')!);
+    expect(url.searchParams.get('travelmode')).toBe('transit');
+    expect(url.searchParams.get('destination')).toMatch(/MIRAI TOWER/);
+  });
+
   it('points out free time in the day and fills it in one tap', async () => {
     localStorage.clear();
     const api = stubApi({

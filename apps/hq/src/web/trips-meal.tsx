@@ -36,6 +36,20 @@ export function MealPicks({
           const status = placeStatus(p, date);
           return (
             <li key={p.id} className="meal-card">
+              {p.photo && (
+                <div className="meal-card__pic">
+                  <img
+                    src={p.photo.src}
+                    width={p.photo.w}
+                    height={p.photo.h}
+                    alt={`${f.short} ${p.photo.subject ?? ''} 사진`.replace(/  +/g, ' ')}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                  />
+                  {p.photo.subject && <span>{p.photo.subject}</span>}
+                </div>
+              )}
               <div className="meal-card__top">
                 {f.near && <span className="meal-card__near">{f.near}</span>}
                 {status.kind === 'check' && <span className="meal-card__check">확인 필요</span>}

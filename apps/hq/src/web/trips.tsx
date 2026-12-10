@@ -886,6 +886,7 @@ function PlacePhoto({ place }: { place: Place }) {
   const { photo } = place;
   return (
     <figure className="place__photo">
+      {photo.subject && <span className="place__photo-subject">{photo.subject}</span>}
       <img
         src={photo.src}
         width={photo.w}
@@ -1043,6 +1044,9 @@ function ScheduleView({
     const entry = timeline.find((e) => e.kind === 'place' && e.row.id === id);
     const row = entry?.kind === 'place' ? entry.row : undefined;
     if (!place) return null;
+    const before = entry ? timeline.slice(0, timeline.indexOf(entry)).reverse() : [];
+    const prevEntry = before.find((e) => e.kind === 'place');
+    const prev = prevEntry?.kind === 'place' ? byId.get(prevEntry.row.id) : undefined;
     const memos = store.entries.filter(
       (e) => e.scope === id && (e.kind === 'note' || e.kind === 'link'),
     );
@@ -1050,7 +1054,18 @@ function ScheduleView({
     const at = order.indexOf(id);
     return (
       <>
-        {row?.travel ? (
+        {row?.travel && prev ? (
+          <a
+            className="course-item__travel course-item__travel--link"
+            href={routeUrl([prev, place])}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${prev.name} → ${place.name} 대중교통 길찾기, 약 ${row.travel}분`}
+          >
+            <span>🚇 이동 약 {row.travel}분 (예상) · 대중교통 길찾기 ›</span>
+            {place.access && <small>{place.access.text}</small>}
+          </a>
+        ) : row?.travel ? (
           <span className="course-item__travel">🚇 이동 약 {row.travel}분 (예상)</span>
         ) : null}
         {handle}
@@ -1058,6 +1073,18 @@ function ScheduleView({
           {row ? timeText(row.start) : ''}
           <small>{row ? `~${timeText(row.end)}` : ''}</small>
         </span>
+        {place.photo && (
+          <img
+            className="course-item__thumb"
+            src={place.photo.src}
+            width={56}
+            height={56}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+          />
+        )}
         <div className="course-item__body">
           {openButton(
             id,

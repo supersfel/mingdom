@@ -132,8 +132,18 @@ describe('routeUrl', () => {
 
 describe('place photos', () => {
   const withPhoto = PLACES.filter((p) => p.photo);
-  it('has photos for most places', () => {
-    expect(withPhoto.length).toBeGreaterThanOrEqual(15);
+  it('has a photo for almost every place, restaurants included (#406)', () => {
+    expect(withPhoto.length).toBeGreaterThanOrEqual(35);
+    const food = PLACES.filter((p) => p.category === 'food');
+    expect(food.filter((p) => !p.photo).length).toBeLessThanOrEqual(1);
+  });
+  it('says when a photo is not of the place itself (dish, other branch, example)', () => {
+    for (const { photo, id } of withPhoto) {
+      if (photo!.subject === undefined) continue;
+      expect(photo!.subject.length, id).toBeGreaterThan(0);
+      expect(photo!.subject.length, id).toBeLessThanOrEqual(24);
+    }
+    expect(PLACES.find((p) => p.id === 'horaiken')!.photo!.subject).toMatch(/대표 음식/);
   });
   it('only uses Wikimedia https images with a credit and a license', () => {
     for (const { photo, id } of withPhoto) {
