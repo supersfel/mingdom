@@ -103,3 +103,15 @@ export async function uploadVideo(
   if (!done.ok || typeof video.id !== 'string') throw new Error(`upload failed: ${done.status}`);
   return video.id;
 }
+
+/** videos.list statistics for up to 50 ids (1 quota unit). */
+export async function videoStats(token: string, ids: string[]): Promise<unknown> {
+  const url = new URL('https://www.googleapis.com/youtube/v3/videos');
+  url.search = new URLSearchParams({
+    part: 'statistics',
+    id: ids.slice(0, 50).join(','),
+  }).toString();
+  const res = await fetch(url, { headers: { authorization: `Bearer ${token}` } });
+  if (!res.ok) throw new Error(`stats failed: ${res.status}`);
+  return res.json();
+}

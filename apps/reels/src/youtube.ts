@@ -1,10 +1,12 @@
 /**
  * Uploading a finished reel to my YouTube channel as a Short (#394), with the official Data API.
- * Uploads are always PRIVATE: making a video public stays my own one tap (in hq or YouTube
- * Studio). Pure helpers here; the network calls live in cli/upload.ts.
+ * Autopilot (#403, 사용자 2026-12-10 "관리까지 다 자동화"): reels that passed the self-check go up
+ * PUBLIC; `private` stays available. Pure helpers here; the network calls live in cli/.
  */
 
-export const UPLOAD_SCOPE = 'https://www.googleapis.com/auth/youtube.upload';
+/** Channel management: upload, change privacy, read stats and comments, with one consent. */
+export const UPLOAD_SCOPE = 'https://www.googleapis.com/auth/youtube';
+export type Privacy = 'public' | 'private' | 'unlisted';
 
 export interface UploadMetadata {
   snippet: {
@@ -15,7 +17,7 @@ export interface UploadMetadata {
     categoryId: string;
     defaultLanguage: string;
   };
-  status: { privacyStatus: 'private'; selfDeclaredMadeForKids: false };
+  status: { privacyStatus: Privacy; selfDeclaredMadeForKids: false };
 }
 
 const HIDDEN = /<!--[\s\S]*?-->\n?/g;
@@ -23,7 +25,11 @@ const TITLE_MAX = 100;
 const SHORTS = ' #Shorts';
 
 /** Title and description from the GitHub release (name + body). */
-export function uploadMetadata(name: string, body: string): UploadMetadata {
+export function uploadMetadata(
+  name: string,
+  body: string,
+  privacy: Privacy = 'public',
+): UploadMetadata {
   // YouTube rejects < and > in titles and descriptions.
   const clean = (s: string) => s.replace(/[<>]/g, '').trim();
   const base = clean(name)
@@ -39,7 +45,7 @@ export function uploadMetadata(name: string, body: string): UploadMetadata {
       categoryId: '22',
       defaultLanguage: 'ko',
     },
-    status: { privacyStatus: 'private', selfDeclaredMadeForKids: false },
+    status: { privacyStatus: privacy, selfDeclaredMadeForKids: false },
   };
 }
 
@@ -85,4 +91,23 @@ export function authUrl(clientId: string, redirect: string, state: string): stri
     state,
   }).toString();
   return url.toString();
+}
+
+export interface VideoStats {
+  views: number;
+  likes: number;
+  comments: number;
+}
+
+/** videos.list?part=statistics → numbers by video id (missing counts are 0). */
+export function statsFromApi(json: unknown): Record<string, VideoStats> {
+  const items = (json as { items?: unknown[] }).items ?? [];
+  const out: Record<string, VideoStats> = {};
+  const n = (x: unknown) => (typeof x === 'string' && /^\d+$/.test(x) ? Number(x) : 0);
+  for (const it of items as { id?: unknown; statistics?: Record<string, unknown> }[]) {
+    if (typeof it.id !== 'string') continue;
+    const s = it.statistics ?? {};
+    out[it.id] = { views: n(s.viewCount), likes: n(s.likeCount), comments: n(s.commentCount) };
+  }
+  return out;
 }

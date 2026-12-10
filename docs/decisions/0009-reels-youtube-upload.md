@@ -9,8 +9,8 @@
 ## 결정
 
 - **공식 YouTube Data API**(`videos.insert`, 재개 가능 업로드)로 올린다. 브라우저 클릭 자동화는 쓰지 않는다 (화면이 바뀌면 깨지고, 계정 보안 경고 위험).
-- 권한은 **업로드만**(`youtube.upload`). 사용자가 한 번 Google 동의 화면에서 허락하고, refresh token은 레포 밖 `%USERPROFILE%\.mingdom\youtube-token.json`에 둔다. 클라이언트 ID·시크릿은 `secrets.env`(`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`).
-- **항상 비공개로 올린다.** 공개 전환은 사용자가 한 번 누른다(YouTube Studio, 이후 hq 버튼). 공개 게시는 되돌리기 어렵고 채널 전체 평판에 걸린 일이라, 영상마다 사람이 마지막으로 본다.
+- 권한은 **채널 관리**(`youtube`, 2026-12-10 #403에서 업로드만 → 관리로 넓힘: 한 번 동의로 올리기·공개 전환·통계·댓글 읽기). 사용자가 한 번 Google 동의 화면에서 허락하고, refresh token은 레포 밖 `%USERPROFILE%\.mingdom\youtube-token.json`에 둔다. 클라이언트 ID·시크릿은 `secrets.env`(`YOUTUBE_CLIENT_ID`, `YOUTUBE_CLIENT_SECRET`).
+- ~~항상 비공개로 올린다~~ → **2026-12-10 갱신 (#403, 사용자 "올리고 관리까지 채널 다 자동화")**: 자동 릴스 절차의 자체 점검(대본 검사·썸네일 확인·reels-style 7번 수익화 기준)을 통과한 릴스는 **바로 공개**로 올린다. 이상하면 `--private`로 올리고 이슈로 알린다. 조회수는 매 실행 `youtube:stats`로 릴리스 숨은 줄에 기록.
 - 올린 결과는 GitHub 릴리스 본문 숨은 줄 `<!-- reel-upload {"youtube":"id","at":"…"} -->`에 남긴다 (DB 없음, 조회수 줄 #321과 같은 방식). 이미 올린 릴스는 다시 안 올린다.
 
 ## 비용·한도

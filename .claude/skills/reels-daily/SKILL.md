@@ -83,13 +83,14 @@ pnpm -s make out/jobs/<id>.json out/<id> --publish   # 마지막 줄 = 릴리스
 
 ## 4-1. 내 유튜브에 올리기 (연결돼 있을 때만, #394)
 
-`~/.mingdom/youtube-token.json`이 있으면 방금 게시한 릴스를 **비공개**로 올린다. 없으면 건너뛴다 (사용자가 아직 연결 안 함, `apps/reels/YOUTUBE.md`).
+`~/.mingdom/youtube-token.json`이 있으면 방금 게시한 릴스를 **공개**로 올리고(#403 자동 관리), 올린 릴스 전체 조회수를 갱신한다. 없으면 건너뛴다 (사용자가 아직 연결 안 함, `apps/reels/YOUTUBE.md`).
 
 ```bash
-test -f "$USERPROFILE/.mingdom/youtube-token.json" && pnpm -s --filter reels upload   # 안 올린 최신 릴스, 마지막 줄 = youtu.be 링크
+test -f "$USERPROFILE/.mingdom/youtube-token.json" && pnpm -s --filter reels upload && pnpm -s --filter reels youtube:stats
+# upload: 안 올린 최신 릴스, 마지막 줄 = youtu.be 링크. 썸네일·대본이 찜찜하면 upload --private 후 이슈로 알림
 ```
 
-- 공개로 바꾸지 않는다. 공개는 사용자가 누른다 (ADR 0009).
+- 공개는 자체 점검(3·4번, reels-style 7번)을 통과했을 때만. 하루 1개 넘게 올리지 않는다 (ADR 0009).
 - `not connected`·`token request failed: 400 invalid_grant`이면 토큰이 만료된 것: 5번처럼 이슈를 남기고 #325에 "유튜브 다시 연결"을 추가한다. 영상 만들기 자체는 실패가 아니다.
 
 ## 5. 실패하면
