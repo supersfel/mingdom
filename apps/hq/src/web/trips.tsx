@@ -30,6 +30,8 @@ import {
   formatDay,
   routeUrl,
   placeStatus,
+  nearby,
+  nearestKm,
   sortTrips,
   toLocalDate,
   tripRange,
@@ -324,7 +326,7 @@ function Candidates({
 }) {
   const [area, setArea] = useState<PlaceArea | null>(null);
   const [onlyPicked, setOnlyPicked] = useState(false);
-  const [view, setView] = useState<'rank' | 'kind' | 'map'>('rank');
+  const [view, setView] = useState<'rank' | 'kind' | 'near' | 'map'>('rank');
   const [openId, setOpenId] = useState<string | null>(null);
   const picks = picksOf(store.course);
   const places = store.places.filter(
@@ -366,7 +368,7 @@ function Candidates({
           </button>
         </div>
         <div className="segments places__view" role="radiogroup" aria-label="보기">
-          {(['rank', 'kind', 'map'] as const).map((v) => (
+          {(['rank', 'kind', 'near', 'map'] as const).map((v) => (
             <button
               key={v}
               type="button"
@@ -377,12 +379,21 @@ function Candidates({
             >
               {view === v && <m.span layoutId="places-view-pill" className="segments__pill" />}
               <span className="segments__text">
-                {v === 'rank' ? '추천순' : v === 'kind' ? '종류별' : '지도'}
+                {v === 'rank' ? '추천순' : v === 'kind' ? '종류별' : v === 'near' ? '근처' : '지도'}
               </span>
             </button>
           ))}
         </div>
-        {view === 'map' ? (
+        {view === 'near' ? (
+          <NearbyView
+            places={places}
+            date={date}
+            store={store}
+            budgets={budgets}
+            openId={openId}
+            onOpen={(id) => setOpenId(openId === id ? null : id)}
+          />
+        ) : view === 'map' ? (
           <PinsView places={places} picks={picks} selected={openId} onSelect={setOpenId} />
         ) : (
           <>
@@ -454,6 +465,113 @@ function Candidates({
         }
       />
     </div>
+  );
+}
+
+/**
+ * 근처: what is close to where I am now and open, nearest first (사용자 2026-12-10). Asks for the
+ * position only when tapped; before the trip, 나고야역 can stand in to see how it works.
+ */
+function NearbyView({
+  places,
+  date,
+  store,
+  budgets,
+  openId,
+  onOpen,
+}: {
+  places: Place[];
+  date: string;
+  store: TripStore;
+  budgets: DayBudget[];
+  openId: string | null;
+  onOpen: (id: string) => void;
+}) {
+  type Where = { lat: number; lng: number; label: string };
+  const [where, setWhere] = useState<Where | null>(null);
+  const [state, setState] = useState<'idle' | 'finding' | 'error'>('idle');
+  const station = store.places.find((p) => p.id === 'nagoya-station')?.coord;
+  const locate = () => {
+    if (!navigator.geolocation) return setState('error');
+    setState('finding');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setWhere({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: '지금 위치' });
+        setState('idle');
+      },
+      () => setState('error'),
+      { enableHighAccuracy: false, timeout: 15_000, maximumAge: 120_000 },
+    );
+  };
+  const now = minutesNow();
+  const list = where ? nearby(places, where, date, now) : [];
+  const far = where ? nearestKm(places, where) > 50 : false;
+  return (
+    <section className="nearby" aria-label="근처">
+      <div className="nearby__bar">
+        <p className="places__count">
+          {where
+            ? `${where.label} 기준 · ${formatDay(date)} ${timeText(now)} · 지금 열었거나 곧 여는 곳`
+            : '지금 있는 곳에서 가깝고 열려 있는 곳을 찾아요.'}
+        </p>
+        <div className="nearby__actions">
+          <button type="button" className="tool-chip" onClick={locate}>
+            {state === 'finding'
+              ? '위치 찾는 중…'
+              : where?.label === '지금 위치'
+                ? '위치 다시 찾기'
+                : '내 위치로 찾기'}
+          </button>
+          {station && (
+            <button
+              type="button"
+              className="tool-chip"
+              onClick={() => setWhere({ ...station, label: '나고야역' })}
+            >
+              나고야역 기준
+            </button>
+          )}
+        </div>
+      </div>
+      {state === 'error' && (
+        <p className="trip-empty" role="alert">
+          위치를 못 받았어요. 폰 설정에서 이 사이트의 위치 권한을 켜 주세요.
+        </p>
+      )}
+      {where && far && (
+        <p className="trip-empty">
+          가까운 후보가 50km 안에 없어요. 여행지에서 열면 근처 곳들이 나와요. 미리 보려면 "나고야역
+          기준"을 눌러 보세요.
+        </p>
+      )}
+      {where && !far && !list.length && (
+        <p className="trip-empty">지금 열려 있는 가까운 후보가 없어요.</p>
+      )}
+      {where && !far && list.length > 0 && (
+        <ol className="cand-list" aria-label="가까운 순">
+          {list.map((n) => (
+            <li key={n.place.id}>
+              <PlaceRow
+                place={n.place}
+                date={date}
+                store={store}
+                budgets={budgets}
+                active={openId === n.place.id}
+                onOpen={() => onOpen(n.place.id)}
+                meta={[
+                  n.mode === 'walk' ? `걸어서 ${n.minutes}분` : `이동 약 ${n.minutes}분`,
+                  n.open === null
+                    ? '영업시간 확인 전'
+                    : n.open.now
+                      ? `영업 중 · ${timeText(n.open.until)}까지`
+                      : `${timeText(n.open.from)}에 열어요`,
+                ].join(' · ')}
+              />
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
   );
 }
 

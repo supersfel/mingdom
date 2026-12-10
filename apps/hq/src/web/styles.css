@@ -4880,3 +4880,20 @@ button.meal-picks__label[aria-expanded='true'] {
 .places__view {
   grid-template-columns: repeat(3, 1fr);
 }
+/* 근처 */
+.nearby {
+  display: grid;
+  gap: 12px;
+}
+.nearby__bar {
+  display: grid;
+  gap: 8px;
+}
+.nearby__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.places__view {
+  grid-template-columns: repeat(4, 1fr);
+}

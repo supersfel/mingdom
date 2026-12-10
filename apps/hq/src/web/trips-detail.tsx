@@ -677,6 +677,7 @@ export function PlaceRow({
   budgets,
   active,
   onOpen,
+  meta: metaOverride,
 }: {
   place: Place;
   date: string;
@@ -684,6 +685,8 @@ export function PlaceRow({
   budgets: DayBudget[];
   active: boolean;
   onOpen: () => void;
+  /** Replaces the hours line, e.g. "걸어서 8분 · 지금 영업 중" in 근처. */
+  meta?: string;
 }) {
   const status = placeStatus(place, date);
   const review = store.entries.find((e) => e.kind === 'review' && e.scope === place.id);
@@ -730,7 +733,7 @@ export function PlaceRow({
             {review && <span className="cand__star">★{review.rating}</span>}
           </span>
           <span className={`cand__meta ${note && !note.ok ? 'is-warn' : ''}`}>
-            {note ? note.text : meta}
+            {metaOverride ?? (note ? note.text : meta)}
           </span>
         </span>
       </button>

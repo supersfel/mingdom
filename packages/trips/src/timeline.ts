@@ -68,6 +68,14 @@ export function hoursOn(
   return { open: toMinutes(ranges[0]![0]), close: toMinutes(ranges.at(-1)![1]) };
 }
 
+/** That day's open–close ranges in minutes (lunch and dinner apart), empty if unknown. */
+export function rangesOn(
+  text: string | undefined,
+  date: string,
+): { open: number; close: number }[] {
+  return dayRanges(text, date).map(([o, c]) => ({ open: toMinutes(o), close: toMinutes(c) }));
+}
+
 /** That day's ranges as text, e.g. "11:00–14:30 · 16:30–20:30" (lunch and dinner), or null. */
 export function hoursText(text: string | undefined, date: string): string | null {
   const ranges = dayRanges(text, date);
