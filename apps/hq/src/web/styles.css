@@ -3850,3 +3850,7 @@ h2 {
   background: var(--accent);
   color: var(--on-accent);
 }
+/* 점심·저녁 줄 아래 맛집 후보 (#399) */
+.course-meal {
+  margin-top: 6px;
+}

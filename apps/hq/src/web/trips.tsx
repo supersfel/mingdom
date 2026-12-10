@@ -20,6 +20,7 @@ import {
   courseWarnings,
   dayTimeline,
   fillersFor,
+  mealIdeas,
   freeGaps,
   toMinutes,
   recommendedPlaces,
@@ -51,6 +52,7 @@ import {
   type SwapOption,
   type Tag,
   type Trip,
+  type TimelineEntry,
 } from '@mingdom/trips';
 import type { ScreenProps } from './screens.tsx';
 import { useWide } from './tickets.tsx';
@@ -1196,6 +1198,35 @@ function ScheduleView({
     if (!picksOf(next).includes(id)) next = togglePick(next, id);
     onChange(next);
   };
+  // Restaurants under a lunch or dinner (#399), until one is picked right after it.
+  const mealRow = (e: TimelineEntry) => {
+    const at = timeline.indexOf(e);
+    if (e.kind !== 'anchor') return null;
+    // A restaurant already picked around this meal (±90 min) means the meal is decided.
+    const decided = timeline.some(
+      (t) =>
+        t.kind === 'place' &&
+        byId.get(t.row.id)?.category === 'food' &&
+        Math.abs(t.row.start - e.time) <= 90,
+    );
+    if (decided) return null;
+    const ideas = mealIdeas(store.places, picksOf(course), theme, date, e.item.title);
+    if (!ideas.length) return null;
+    return (
+      <div className="course-gap__ideas course-meal" role="group" aria-label="근처 맛집">
+        {ideas.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            aria-label={`${e.item.title}에 ${p.name} 넣기`}
+            onClick={() => fillGap(at, p.id)}
+          >
+            🍴 {p.name.split(' (')[0]}
+          </button>
+        ))}
+      </div>
+    );
+  };
   const gapRow = (after: number) => {
     const gap = gaps.find((g) => g.after === after);
     if (!gap) return null;
@@ -1322,6 +1353,7 @@ function ScheduleView({
                   {nowBadge(item.key)}
                   {e.item.note && <span>{e.item.note}</span>}
                   {e.item.fixed && <span className="trip-badge trip-fixed">확정</span>}
+                  {mealRow(e)}
                 </div>
                 {inline(item.key)}
               </>

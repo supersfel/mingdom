@@ -83,3 +83,34 @@ export function fillersFor(
       .slice(0, limit)
   );
 }
+
+const MEALS: { word: RegExp; slots: Place['slot'][] }[] = [
+  { word: /아침|모닝|조식/, slots: ['morning'] },
+  { word: /점심|브런치/, slots: ['midday', 'afternoon'] },
+  { word: /저녁|야식|석식/, slots: ['evening', 'night'] },
+];
+
+/**
+ * Restaurants to show under a meal in the day plan (#399): the day's area, open that date, not
+ * picked yet, and fitting the meal. None for meals the inn already serves (료칸·숙소 식사).
+ */
+export function mealIdeas(
+  places: readonly Place[],
+  picked: readonly string[],
+  area: Place['area'],
+  date: string,
+  title: string,
+  limit = 3,
+): Place[] {
+  if (/료칸|숙소 (저녁|아침|식사)/.test(title)) return [];
+  const meal = MEALS.find((m) => m.word.test(title));
+  if (!meal) return [];
+  return fillersFor(
+    places.filter((p) => p.category === 'food' && meal.slots.includes(p.slot ?? 'afternoon')),
+    picked,
+    area,
+    date,
+    Infinity,
+    limit,
+  );
+}
