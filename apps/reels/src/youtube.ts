@@ -1,0 +1,88 @@
+/**
+ * Uploading a finished reel to my YouTube channel as a Short (#394), with the official Data API.
+ * Uploads are always PRIVATE: making a video public stays my own one tap (in hq or YouTube
+ * Studio). Pure helpers here; the network calls live in cli/upload.ts.
+ */
+
+export const UPLOAD_SCOPE = 'https://www.googleapis.com/auth/youtube.upload';
+
+export interface UploadMetadata {
+  snippet: {
+    title: string;
+    description: string;
+    tags: string[];
+    /** 22 = People & Blogs. */
+    categoryId: string;
+    defaultLanguage: string;
+  };
+  status: { privacyStatus: 'private'; selfDeclaredMadeForKids: false };
+}
+
+const HIDDEN = /<!--[\s\S]*?-->\n?/g;
+const TITLE_MAX = 100;
+const SHORTS = ' #Shorts';
+
+/** Title and description from the GitHub release (name + body). */
+export function uploadMetadata(name: string, body: string): UploadMetadata {
+  // YouTube rejects < and > in titles and descriptions.
+  const clean = (s: string) => s.replace(/[<>]/g, '').trim();
+  const base = clean(name)
+    .slice(0, TITLE_MAX - SHORTS.length)
+    .trim();
+  const description = clean(body.replace(HIDDEN, '')).slice(0, 4900);
+  const tags = [...description.matchAll(/#([\p{L}\p{N}_]+)/gu)].map((m) => m[1]!);
+  return {
+    snippet: {
+      title: `${base}${SHORTS}`,
+      description,
+      tags: [...new Set(tags)].slice(0, 15),
+      categoryId: '22',
+      defaultLanguage: 'ko',
+    },
+    status: { privacyStatus: 'private', selfDeclaredMadeForKids: false },
+  };
+}
+
+export interface UploadRecord {
+  youtube: string;
+  at: string;
+}
+
+const LINE = /<!-- reel-upload (\{.*?\}) -->\n?/;
+
+/** Reads the hidden upload line hq and the next run use to know a reel is already up. */
+export function readUpload(body: string): UploadRecord | null {
+  const m = LINE.exec(body);
+  if (!m) return null;
+  try {
+    const x = JSON.parse(m[1]!) as Partial<UploadRecord>;
+    return typeof x.youtube === 'string' && typeof x.at === 'string'
+      ? { youtube: x.youtube, at: x.at }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Puts (or replaces) the upload line just before the reel meta line. */
+export function withUpload(body: string, record: UploadRecord): string {
+  const line = `<!-- reel-upload ${JSON.stringify({ youtube: record.youtube, at: record.at })} -->\n`;
+  const rest = body.replace(LINE, '');
+  const meta = rest.indexOf('<!-- reel {');
+  return meta < 0 ? `${rest}${line}` : `${rest.slice(0, meta)}${line}${rest.slice(meta)}`;
+}
+
+/** Google's consent page for a desktop app (loopback redirect), upload access only. */
+export function authUrl(clientId: string, redirect: string, state: string): string {
+  const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
+  url.search = new URLSearchParams({
+    client_id: clientId,
+    redirect_uri: redirect,
+    response_type: 'code',
+    scope: UPLOAD_SCOPE,
+    access_type: 'offline',
+    prompt: 'consent',
+    state,
+  }).toString();
+  return url.toString();
+}

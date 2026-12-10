@@ -12,7 +12,9 @@
     "collect": "node --experimental-strip-types src/cli/collect.ts",
     "requests": "node --experimental-strip-types src/cli/requests.ts",
     "recent": "node --experimental-strip-types src/cli/recent.ts",
-    "stats": "node --experimental-strip-types src/cli/stats.ts"
+    "stats": "node --experimental-strip-types src/cli/stats.ts",
+    "youtube:auth": "node --experimental-strip-types src/cli/youtube-auth.ts",
+    "upload": "node --experimental-strip-types src/cli/upload.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
