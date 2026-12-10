@@ -16,6 +16,8 @@ export interface Place {
   /** Japanese name, what Google Maps and signs use. */
   ja: string;
   area: PlaceArea;
+  /** Neighborhood inside the area (나고야역, 사카에, 오스…), for choosing where to eat (#401). */
+  near?: string;
   category: PlaceCategory;
   blurb: string;
   /** Rough minutes to spend there (an estimate, not an official figure). Default 90. */

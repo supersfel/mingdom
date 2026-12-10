@@ -38,14 +38,47 @@ export function hoursOn(
   text: string | undefined,
   date: string,
 ): { open: number; close: number } | null {
-  if (!text) return null;
-  const ranges = [...text.matchAll(/(\d{1,2}:\d{2})\s*[–~-]\s*(\d{1,2}:\d{2})/g)];
+  const ranges = dayRanges(text, date);
   if (!ranges.length) return null;
-  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
-  const weekend = weekday === 0 || weekday === 6;
-  const pick = weekend && text.includes('주말') && ranges[1] ? ranges[1] : ranges[0]!;
-  return { open: toMinutes(pick[1]!), close: toMinutes(pick[2]!) };
+  return { open: toMinutes(ranges[0]![0]), close: toMinutes(ranges.at(-1)![1]) };
 }
+
+/** That day's ranges as text, e.g. "11:00–14:30 · 16:30–20:30" (lunch and dinner), or null. */
+export function hoursText(text: string | undefined, date: string): string | null {
+  const ranges = dayRanges(text, date);
+  return ranges.length ? ranges.map(([o, c]) => `${o}–${c}`).join(' · ') : null;
+}
+
+/**
+ * The open–close pairs that apply on a date. With "…주말 …" in the text, ranges before 주말 are
+ * the weekday ones and ranges after it the weekend ones (#401: split lunch/dinner hours).
+ */
+function dayRanges(text: string | undefined, date: string): [string, string][] {
+  if (!text) return [];
+  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
+  // Segments split by " · "; one starting with a day label applies to those days, and segments
+  // without a label follow the label before them ("평일 11:00–14:30 · 16:30–20:30").
+  let days: number[] | null = null;
+  const all: [string, string, number[] | null][] = [];
+  for (const seg of text.split(' · ')) {
+    const label = DAY_LABELS.find(([re]) => re.test(seg.trim()));
+    if (label) days = label[1];
+    for (const m of seg.matchAll(/(\d{1,2}:\d{2})\s*[–~-]\s*(\d{1,2}:\d{2})/g))
+      all.push([pad(m[1]!), pad(m[2]!), days]);
+  }
+  const today = all.filter(([, , d]) => d?.includes(weekday));
+  const plain = all.filter(([, , d]) => !d);
+  const use = today.length ? today : plain.length ? plain : all;
+  return use.map(([o, c]) => [o, c]);
+}
+/** Day labels in published hours, most specific first. 0 = Sunday. */
+const DAY_LABELS: [RegExp, number[]][] = [
+  [/^평일/, [1, 2, 3, 4, 5]],
+  [/^(주말|토·일|토일)/, [0, 6]],
+  [/^토/, [6]],
+  [/^일/, [0]],
+];
+const pad = (clock: string) => clock.padStart(5, '0');
 
 export interface Row {
   id: string;

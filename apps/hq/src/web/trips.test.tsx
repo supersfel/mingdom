@@ -1178,7 +1178,13 @@ describe('trips tab', () => {
     await openTrip(user);
     await user.click(await screen.findByRole('tab', { name: /13일/ }));
     const meal = await screen.findByRole('group', { name: '근처 맛집' });
-    const add = within(meal).getAllByRole('button')[0]!;
+    // Each card says what it is before you add it (#401).
+    expect(meal).toHaveTextContent(/영업/);
+    const more = within(meal).getAllByRole('button', { name: / 자세히$/ })[0]!;
+    await user.click(more);
+    const shop = more.getAttribute('aria-label')!.replace(/ 자세히$/, '');
+    expect(within(meal).getByRole('article', { name: shop })).toBeInTheDocument();
+    const add = within(meal).getAllByRole('button', { name: /넣기$/ })[0]!;
     const name = add
       .getAttribute('aria-label')!
       .replace(/^.*점심에 /, '')
