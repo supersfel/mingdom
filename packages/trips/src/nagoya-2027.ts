@@ -108,6 +108,12 @@ export const NAGOYA_2027: Trip = {
           kind: 'sight',
           map: 'Chubu Electric Power MIRAI TOWER',
         },
+        {
+          time: '18:30',
+          title: '저녁 (사카에)',
+          note: '데바사키·미소니코미 같은 나고야 명물로 (#399)',
+          kind: 'food',
+        },
       ],
     },
     {
@@ -173,6 +179,12 @@ export const NAGOYA_2027: Trip = {
               tags: ['walk'],
             },
           ],
+        },
+        {
+          time: '18:30',
+          title: '저녁 (나고야역)',
+          note: '역 지하·역 안 가게라 투어 끝나고 바로 (#399)',
+          kind: 'food',
         },
       ],
     },
@@ -304,6 +316,12 @@ export const NAGOYA_2027: Trip = {
               tags: ['indoor'],
             },
           ],
+        },
+        {
+          time: '18:30',
+          title: '저녁',
+          note: '오스·사카에 쪽 나고야 명물로 (#399)',
+          kind: 'food',
         },
       ],
     },

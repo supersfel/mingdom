@@ -3,7 +3,7 @@ import { NAGOYA_2027 } from './nagoya-2027.ts';
 import { PLACES } from './places-data.ts';
 import type { Place } from './places.ts';
 import type { Day } from './plan.ts';
-import { dayTimeline, isAnchor, recommendedPlaces } from './schedule.ts';
+import { dayTimeline, isAnchor, mealIdeas, recommendedPlaces } from './schedule.ts';
 import { scheduleDay } from './timeline.ts';
 
 const place = (id: string, extra: Partial<Place> = {}): Place => ({
@@ -168,5 +168,37 @@ describe('winter at the Ogimachi observatory (#366)', () => {
   it('is marked unsure on every trip day', () => {
     const ogi = PLACES.find((p) => p.id === 'ogimachi-view')!;
     for (const d of NAGOYA_2027.days) expect(ogi.checkDates?.[d.date]).toMatch(/겨울/);
+  });
+});
+
+describe('mealIdeas (#399: restaurants right under a lunch or dinner)', () => {
+  const food = (id: string, slot: NonNullable<Place['slot']>, extra: Partial<Place> = {}) =>
+    place(id, { category: 'food', slot, ...extra });
+  const places = [
+    food('katsu', 'midday'),
+    food('wings', 'evening'),
+    food('cafe', 'morning'),
+    food('shut', 'midday', { closedWeekdays: [2] }),
+    food('far', 'midday', { area: 'gero' }),
+    place('castle', { slot: 'midday' }),
+    food('ramen', 'night'),
+  ];
+  const tue = '2027-01-12';
+
+  it('suggests open restaurants of the day’s area that fit the meal', () => {
+    expect(mealIdeas(places, [], 'nagoya', tue, '숙소에 짐 맡기고 점심').map((p) => p.id)).toEqual([
+      'katsu',
+    ]);
+    expect(mealIdeas(places, [], 'nagoya', tue, '저녁 먹기').map((p) => p.id)).toEqual([
+      'wings',
+      'ramen',
+    ]);
+    expect(mealIdeas(places, [], 'nagoya', tue, '아침').map((p) => p.id)).toEqual(['cafe']);
+  });
+
+  it('skips picked ones, meals already arranged at the inn, and non-meals', () => {
+    expect(mealIdeas(places, ['wings'], 'nagoya', tue, '저녁').map((p) => p.id)).toEqual(['ramen']);
+    expect(mealIdeas(places, [], 'gero', tue, '료칸 저녁 식사와 온천')).toEqual([]);
+    expect(mealIdeas(places, [], 'nagoya', tue, '나고야성')).toEqual([]);
   });
 });

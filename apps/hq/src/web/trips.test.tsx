@@ -118,7 +118,10 @@ const trip: Trip = {
     {
       date: '2027-01-13',
       title: '둘째 날',
-      plan: [{ time: '10:00', title: '시장', map: 'Market' }],
+      plan: [
+        { time: '10:00', title: '시장', map: 'Market' },
+        { time: '12:00', title: '점심', kind: 'food' },
+      ],
     },
   ],
 };
@@ -1165,6 +1168,26 @@ describe('trips tab', () => {
         .join(),
     ).toContain(name.split(' (')[0]);
     await vi.waitFor(() => expect(api.db.course['2027-01-12']).toHaveLength(3));
+  });
+
+  it('suggests restaurants under a lunch and puts one right after it in one tap (#399)', async () => {
+    localStorage.clear();
+    const api = stubApi({ course: { '2027-01-12': [], picks: [] } });
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    await user.click(await screen.findByRole('tab', { name: /13일/ }));
+    const meal = await screen.findByRole('group', { name: '근처 맛집' });
+    const add = within(meal).getAllByRole('button')[0]!;
+    const name = add
+      .getAttribute('aria-label')!
+      .replace(/^.*점심에 /, '')
+      .replace(' 넣기', '');
+    await user.click(add);
+    await vi.waitFor(() => expect(api.db.course['2027-01-13']).toHaveLength(1));
+    expect(placeRows()[0]).toHaveTextContent(name.split(' (')[0]!);
+    // Once a restaurant follows the lunch, the suggestions step aside.
+    expect(screen.queryByRole('group', { name: '근처 맛집' })).toBeNull();
   });
 
   it('collects every note and my reviews in the 메모 tab', async () => {
