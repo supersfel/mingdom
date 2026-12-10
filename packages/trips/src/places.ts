@@ -50,6 +50,8 @@ export interface Place {
     license: string;
     licenseUrl: string;
     page: string;
+    /** Set when the photo is not of this place itself: "대표 음식 · 히쓰마부시", "같은 체인 다른 지점". */
+    subject?: string;
   };
   sources: Source[];
   /** YYYY-MM-DD the facts were last checked. */
