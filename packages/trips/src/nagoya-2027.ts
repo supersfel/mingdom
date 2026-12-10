@@ -270,8 +270,11 @@ export const NAGOYA_2027: Trip = {
         },
         {
           time: '12:00',
-          title: '나고야 도착, 점심',
+          title: '점심 · 히쓰마부시 (장어덮밥)',
+          place: 'houraiken-matsuzakaya',
+          note: '사용자 요청(2026-12-10). 금요일이라 사카에 마쓰자카야점이 열고(화요일만 휴무), 오스 상점가까지 한 정거장이라 동선이 짧아요.',
           kind: 'food',
+          map: 'あつた蓬莱軒 松坂屋店',
         },
         {
           time: '13:30',
