@@ -313,7 +313,7 @@ function Item({
           </span>
           {/* The author's name is hidden, like a careful capture. */}
           <span style={{ width: 140, height: 24, borderRadius: 8, background: tone.line }} />
-          <span style={{ color: tone.sub }}>오늘</span>
+          <span style={{ color: tone.sub }}>오늘 · 재구성</span>
         </div>
         <div
           style={{
@@ -427,6 +427,33 @@ function Item({
       </>
     );
   }
+
+  // Our own view (#395): set apart from the comments so it reads as the channel talking.
+  if (item.kind === 'take')
+    return (
+      <div
+        style={{
+          margin: '18px 0 8px',
+          padding: '18px 24px 22px',
+          borderRadius: 22,
+          border: `4px solid ${theme.accent}`,
+          ...enter,
+        }}
+      >
+        <div style={{ fontSize: 28, fontWeight: 800, color: tone.sub }}>🎙️ 내 생각</div>
+        <div
+          style={{
+            marginTop: 8,
+            fontSize: st.font,
+            fontWeight: 900,
+            lineHeight: 1.25,
+            wordBreak: 'keep-all',
+          }}
+        >
+          {item.text}
+        </div>
+      </div>
+    );
 
   if (item.kind === 'vote' && script.vote) {
     const choice = (n: 1 | 2, text: string, color: string, delay: number) => (

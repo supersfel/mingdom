@@ -5,7 +5,7 @@ import type { Script } from './script.ts';
  * 보여주는 게 좋잖아"): the post, its body read line by line, then comments piling up one by one.
  * Each item shows up when its voice beat starts; the panel scrolls so the newest one is in view.
  */
-export type FeedKind = 'post' | 'line' | 'comment' | 'vote' | 'question';
+export type FeedKind = 'post' | 'line' | 'comment' | 'take' | 'vote' | 'question';
 
 export interface FeedItem {
   kind: FeedKind;
@@ -25,6 +25,7 @@ export function feedItems(s: Script): FeedItem[] {
   (s.reactions ?? []).forEach((r, i) =>
     items.push({ kind: 'comment', beat: `reaction${i}`, text: r.text, reply: r.reply === true }),
   );
+  if (s.take) items.push({ kind: 'take', beat: 'take', text: s.take.show });
   if (s.vote) items.push({ kind: 'vote', beat: 'vote', text: s.vote.question });
   items.push({ kind: 'question', beat: 'outro', text: s.outro.show });
   return items;
@@ -44,6 +45,7 @@ export const ITEM_STYLE: Record<FeedKind, { font: number; fixed: number; indent:
   post: { font: 58, fixed: 150, indent: 0 },
   line: { font: 44, fixed: 26, indent: 0 },
   comment: { font: 46, fixed: 110, indent: 92 },
+  take: { font: 50, fixed: 120, indent: 0 },
   vote: { font: 50, fixed: 330, indent: 0 },
   question: { font: 64, fixed: 80, indent: 0 },
 };
