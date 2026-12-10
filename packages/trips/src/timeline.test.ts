@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { hoursOn, scheduleDay, timeText } from './timeline.ts';
+import { hoursOn, hoursText, scheduleDay, timeText } from './timeline.ts';
 import type { Place } from './places.ts';
 
 const place = (id: string, extra: Partial<Place> = {}): Place => ({
@@ -34,6 +34,21 @@ describe('hoursOn', () => {
     const text = '평일 14:00–24:00 · 주말·공휴일 10:00–22:00';
     expect(hoursOn(text, '2027-01-13')).toEqual({ open: 840, close: 1440 }); // Wed
     expect(hoursOn(text, '2027-01-16')).toEqual({ open: 600, close: 1320 }); // Sat
+  });
+  it('reads split weekday hours (lunch, dinner) and the weekend part after 주말 (#401)', () => {
+    const text = '평일 11:00–14:30 · 16:30–20:30 (L.O.) · 주말 11:00–20:30 (L.O.)';
+    expect(hoursOn(text, '2027-01-12')).toEqual({ open: 660, close: 1230 }); // Tue
+    expect(hoursOn(text, '2027-01-16')).toEqual({ open: 660, close: 1230 }); // Sat, not the weekday dinner
+    expect(hoursText(text, '2027-01-12')).toBe('11:00–14:30 · 16:30–20:30');
+    expect(hoursText(text, '2027-01-16')).toBe('11:00–20:30');
+    expect(hoursText('점심 11:00–14:00 (L.O.) · 저녁 17:00–20:00 (L.O.)', '2027-01-14')).toBe(
+      '11:00–14:00 · 17:00–20:00',
+    );
+    expect(hoursText(undefined, '2027-01-14')).toBeNull();
+    const yamachan = '평일 16:00–23:15 · 토 15:00–0:15 · 일·공휴일 15:00–23:15';
+    expect(hoursText(yamachan, '2027-01-12')).toBe('16:00–23:15'); // Tue
+    expect(hoursText(yamachan, '2027-01-16')).toBe('15:00–00:15'); // Sat
+    expect(hoursText(yamachan, '2027-01-17')).toBe('15:00–23:15'); // Sun
   });
   it('returns null when there is no clock range', () => {
     expect(hoursOn('가게마다 다름', '2027-01-13')).toBeNull();

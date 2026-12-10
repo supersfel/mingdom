@@ -65,6 +65,7 @@ import { PackingList } from './trips-packing.tsx';
 import { DayWeatherLine } from './trips-weather.tsx';
 import { SpendView } from './trips-spend.tsx';
 import { PhraseCards } from './trips-phrases.tsx';
+import { MealPicks } from './trips-meal.tsx';
 import { ShareDayButton } from './trips-share.tsx';
 import { Card, ScreenHeader, itemVariants, listVariants } from './ui.tsx';
 
@@ -1149,17 +1150,22 @@ function ScheduleView({
   const nowKey = nowEntry ? keyOf(nowEntry) : null;
   const nowBadge = (key: string) =>
     now && key === nowKey ? <span className="trip-badge trip-now">{now.label}</span> : null;
+  /** `meal:<id>` is a restaurant card opened under a lunch or dinner. */
+  const mealOpen = (key: string) => (key.startsWith('meal:') ? byId.get(key.slice(5)) : undefined);
   const fallback =
     timeline.find((e) => e.kind === 'place') ??
     timeline.find((e) => e.kind === 'anchor' && e.item.map);
   // Wide (Fold open): something is always shown on the right. Folded: only what was tapped.
   const selected =
-    picked && timeline.some((e) => keyOf(e) === picked)
+    picked && (timeline.some((e) => keyOf(e) === picked) || mealOpen(picked))
       ? picked
       : wide && fallback
         ? keyOf(fallback)
         : null;
   const detailOf = (key: string) => {
+    // A restaurant opened from the cards under a meal (#401).
+    const meal = mealOpen(key);
+    if (meal) return <PlaceCard place={meal} date={date} store={store} budgets={budgets} />;
     const e = timeline.find((t) => keyOf(t) === key);
     if (!e) return null;
     return e.kind === 'place' ? (
@@ -1212,19 +1218,21 @@ function ScheduleView({
     if (decided) return null;
     const ideas = mealIdeas(store.places, picksOf(course), theme, date, e.item.title);
     if (!ideas.length) return null;
+    const after = timeline.slice(at + 1).find((t) => t.kind === 'place');
     return (
-      <div className="course-gap__ideas course-meal" role="group" aria-label="근처 맛집">
-        {ideas.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            aria-label={`${e.item.title}에 ${p.name} 넣기`}
-            onClick={() => fillGap(at, p.id)}
-          >
-            🍴 {p.name.split(' (')[0]}
-          </button>
-        ))}
-      </div>
+      <MealPicks
+        meal={e.item.title}
+        ideas={ideas}
+        date={date}
+        nextStop={after?.kind === 'place' ? byId.get(after.row.id) : undefined}
+        onAdd={(id) => fillGap(at, id)}
+        open={picked?.startsWith('meal:') ? picked.slice(5) : null}
+        onOpen={(id) => setPicked(id ? `meal:${id}` : null)}
+        // Fold open shows it in the right panel like every other row.
+        detail={
+          wide ? null : (p) => <PlaceCard place={p} date={date} store={store} budgets={budgets} />
+        }
+      />
     );
   };
   const gapRow = (after: number) => {
@@ -1353,8 +1361,8 @@ function ScheduleView({
                   {nowBadge(item.key)}
                   {e.item.note && <span>{e.item.note}</span>}
                   {e.item.fixed && <span className="trip-badge trip-fixed">확정</span>}
-                  {mealRow(e)}
                 </div>
+                {mealRow(e)}
                 {inline(item.key)}
               </>
             );
