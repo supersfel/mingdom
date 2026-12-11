@@ -8,6 +8,8 @@ import { promisify } from 'node:util';
 import {
   analyzeVideos,
   appendHistory,
+  liveChannel,
+  withLive,
   reportMarkdown,
   rowsFromReport,
   yppGates,
@@ -17,9 +19,9 @@ import {
   type VideoPerf,
 } from '../ops.ts';
 import { readMeta } from '../release.ts';
-import { readUpload } from '../youtube.ts';
+import { readUpload, statsFromApi } from '../youtube.ts';
 import { loadStrategy, readAsset, REPO, writeAsset } from './ops-store.ts';
-import { accessToken, analyticsReport, channelStats } from './youtube-io.ts';
+import { accessToken, analyticsReport, channelStats, videoStats } from './youtube-io.ts';
 
 const run = promisify(execFile);
 const REEL = /^reels\/[0-9]{8}-[0-9]{4}-[a-z0-9]+$/;
@@ -65,40 +67,55 @@ const reels = (JSON.parse(releasesOut.stdout) as Release[])
     return up ? [{ r, up, meta: readMeta(r.body ?? '') }] : [];
   });
 const byId = new Map(rowsFromReport(perVideo).map((row) => [String(row.video), row]));
+// Near-real-time counts (Analytics lags 2-3 days, #430). 1 quota unit per 50 videos.
+const live = reels.length
+  ? statsFromApi(
+      await videoStats(
+        token,
+        reels.slice(0, 50).map((x) => x.up.youtube),
+      ),
+    )
+  : {};
 
 const videos: VideoPerf[] = reels.map(({ r, up, meta }) => {
   const row = byId.get(up.youtube) ?? {};
-  return {
-    id: up.youtube,
-    tag: r.tag_name,
-    title: r.name ?? '',
-    format: meta?.format ?? 'card',
-    publishedAt: up.at.slice(0, 10),
-    ageDays: Math.floor((now.getTime() - Date.parse(up.at)) / DAY),
-    views: num(row.views),
-    likes: num(row.likes),
-    comments: num(row.comments),
-    shares: num(row.shares),
-    avgViewPct: num(row.averageViewPercentage),
-    avgViewSec: num(row.averageViewDuration),
-    subsGained: num(row.subscribersGained),
-  };
+  return withLive(
+    {
+      id: up.youtube,
+      tag: r.tag_name,
+      title: r.name ?? '',
+      format: meta?.format ?? 'card',
+      publishedAt: up.at.slice(0, 10),
+      ageDays: Math.floor((now.getTime() - Date.parse(up.at)) / DAY),
+      views: num(row.views),
+      likes: num(row.likes),
+      comments: num(row.comments),
+      shares: num(row.shares),
+      avgViewPct: num(row.averageViewPercentage),
+      avgViewSec: num(row.averageViewDuration),
+      subsGained: num(row.subscribersGained),
+    },
+    live[up.youtube],
+  );
 });
 
-const channel: ChannelMetrics = {
-  date: today,
-  subs: chan.subs,
-  uploads90: videos.filter((v) => v.publishedAt >= ago(90)).length,
-  // Every upload here is a Short, so channel views ≈ Shorts views (YouTube's "qualified" count
-  // can be a little lower).
-  views90: num(d90.views),
-  watchHours365: Math.round(num(d365.estimatedMinutesWatched) / 60),
-  pace: {
-    subsPerDay: (num(d28.subscribersGained) - num(d28.subscribersLost)) / 28,
-    viewsPerDay: num(d28.views) / 28,
-    hoursPerDay: num(d28.estimatedMinutesWatched) / 60 / 28,
+const channel: ChannelMetrics = liveChannel(
+  {
+    date: today,
+    subs: chan.subs,
+    uploads90: videos.filter((v) => v.publishedAt >= ago(90)).length,
+    // Every upload here is a Short, so channel views ≈ Shorts views (YouTube's "qualified" count
+    // can be a little lower).
+    views90: num(d90.views),
+    watchHours365: Math.round(num(d365.estimatedMinutesWatched) / 60),
+    pace: {
+      subsPerDay: (num(d28.subscribersGained) - num(d28.subscribersLost)) / 28,
+      viewsPerDay: num(d28.views) / 28,
+      hoursPerDay: num(d28.estimatedMinutesWatched) / 60 / 28,
+    },
   },
-};
+  videos,
+);
 
 const analysis = analyzeVideos(videos);
 const ypp = yppGates(today).map((g) => yppProgress(channel, g));
@@ -110,7 +127,10 @@ let history: HistoryEntry[] = Array.isArray(prev?.history) ? (prev.history as Hi
 history = appendHistory(history, {
   date: today,
   subs: channel.subs,
-  views: chan.views,
+  views: Math.max(
+    chan.views,
+    videos.reduce((t, v) => t + v.views, 0),
+  ),
   views90: channel.views90,
 });
 

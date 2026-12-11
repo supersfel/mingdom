@@ -359,3 +359,42 @@ export function applyDecision(s: Strategy, d: Decision, date: string): Strategy 
     log: [...s.log, { date, decision: d.decision, why: d.why }].slice(-100),
   }).strategy;
 }
+
+/* ───────────── Live counts (#430) ───────────── */
+
+/**
+ * Analytics lags 2-3 days; the Data API's videos.list counts are near real time. Each count is the
+ * larger of the two, so a fresh hit never shows as 0.
+ */
+export function withLive<T extends { views: number; likes: number; comments: number }>(
+  analytics: T,
+  live: { views: number; likes: number; comments: number } | undefined,
+): T {
+  if (!live) return analytics;
+  return {
+    ...analytics,
+    views: Math.max(analytics.views, live.views),
+    likes: Math.max(analytics.likes, live.likes),
+    comments: Math.max(analytics.comments, live.comments),
+  };
+}
+
+const dayNum = (d: string) => Math.floor(Date.parse(`${d}T00:00:00Z`) / 86_400_000);
+
+/** Channel views and pace, lifted to the live video totals while Analytics catches up. */
+export function liveChannel(
+  m: ChannelMetrics,
+  videos: { views: number; publishedAt: string }[],
+): ChannelMetrics {
+  const today = dayNum(m.date);
+  const within = (days: number) =>
+    videos.filter((v) => today - dayNum(v.publishedAt) < days).reduce((s, v) => s + v.views, 0);
+  const first = Math.min(...videos.map((v) => dayNum(v.publishedAt)), today);
+  const span = Math.min(28, today - first + 1);
+  const livePace = within(28) / span;
+  return {
+    ...m,
+    views90: Math.max(m.views90, within(90)),
+    pace: { ...m.pace, viewsPerDay: Math.max(m.pace.viewsPerDay, livePace) },
+  };
+}

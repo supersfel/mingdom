@@ -212,3 +212,55 @@ describe('decide (#423)', () => {
     expect(two.perDay).toBe(3);
   });
 });
+
+describe('live counts (#430: hq showed 0 while YouTube said 580)', () => {
+  it('takes the larger of Analytics (2-3 days late) and Data API live counts per video', async () => {
+    const { withLive } = await import('./ops.ts');
+    const v = withLive(
+      { views: 0, likes: 0, comments: 0, avgViewPct: 0 },
+      { views: 580, likes: 2, comments: 0 },
+    );
+    expect(v).toEqual({ views: 580, likes: 2, comments: 0, avgViewPct: 0 });
+    expect(
+      withLive({ views: 900, likes: 5, comments: 1 }, { views: 880, likes: 6, comments: 1 }),
+    ).toEqual({
+      views: 900,
+      likes: 6,
+      comments: 1,
+    });
+  });
+
+  it('fills channel views and pace from live video totals when Analytics is still empty', async () => {
+    const { liveChannel } = await import('./ops.ts');
+    const c = liveChannel(
+      {
+        date: '2026-12-11',
+        subs: 0,
+        uploads90: 2,
+        views90: 0,
+        watchHours365: 0,
+        pace: { subsPerDay: 0, viewsPerDay: 0, hoursPerDay: 0 },
+      },
+      [
+        { views: 580, publishedAt: '2026-12-10' },
+        { views: 2, publishedAt: '2026-12-10' },
+      ],
+    );
+    expect(c.views90).toBe(582);
+    // Channel is 2 days old (12-10..12-11): 582 / 2.
+    expect(c.pace.viewsPerDay).toBe(291);
+  });
+
+  it('keeps Analytics numbers when they are already larger', async () => {
+    const { liveChannel } = await import('./ops.ts');
+    const base = {
+      date: '2027-03-01',
+      subs: 10,
+      uploads90: 30,
+      views90: 50_000,
+      watchHours365: 3,
+      pace: { subsPerDay: 1, viewsPerDay: 600, hoursPerDay: 0.1 },
+    };
+    expect(liveChannel(base, [{ views: 100, publishedAt: '2027-02-28' }])).toEqual(base);
+  });
+});

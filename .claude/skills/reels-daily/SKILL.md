@@ -40,7 +40,7 @@ pnpm -s requests take <번호> # 앱에 "만드는 중"
 ## 1-1. 성과·전략 먼저 (auto, 하루 첫 실행)
 
 ```bash
-pnpm -s ops:report          # 채널 지표 스냅샷(reels-ops 릴리스 ops.json) + 요약
+pnpm -s youtube:stats; pnpm -s ops:report   # 릴스별 조회 갱신 + 채널 지표 스냅샷(ops.json, 실시간 조회 반영 #430)
 cat out/ops/strategy.json   # 하루 개수(perDay)·형식 비중(formats)·실험 (#423, 주간 회고 reels-ops가 정함)
 ```
 
