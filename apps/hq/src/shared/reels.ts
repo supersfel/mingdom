@@ -7,6 +7,8 @@ export interface RawRelease {
   name: string | null;
   body: string | null;
   created_at: string;
+  /** Publish time; created_at is the tagged commit's (#360). */
+  published_at?: string | null;
   html_url: string;
   assets: { name: string; browser_download_url: string; size: number }[];
 }
@@ -26,6 +28,22 @@ export interface Reel {
   sizeMb: number;
   /** Views per app, recorded on the release by apps/reels `stats` (#321). */
   stats?: { youtube?: number; instagram?: number; tiktok?: number; at: string };
+  /** YouTube video id once uploaded (apps/reels `upload`, #403). */
+  youtube?: string;
+}
+
+const UPLOAD = /<!-- reel-upload (\{.*?\}) -->/;
+const VIDEO_ID = /^[\w-]{6,20}$/;
+
+function youtubeId(body: string): string | undefined {
+  const m = UPLOAD.exec(body);
+  if (!m) return undefined;
+  try {
+    const id = (JSON.parse(m[1]!) as { youtube?: unknown }).youtube;
+    return typeof id === 'string' && VIDEO_ID.test(id) ? id : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 const STATS = /<!-- reel-stats (\{.*?\}) -->\n?/;
@@ -83,6 +101,7 @@ export function toReel(r: RawRelease): Reel | null {
   const m = meta(body);
   const lines = body.replace(META, '').replace(STATS, '').split('\n');
   const seen = stats(body);
+  const yt = youtubeId(body);
   const isCredit = (l: string) => /^(사진|일러스트):/.test(l);
   const credits = lines.filter(isCredit).map((l) => l.trim());
   const caption = lines
@@ -96,12 +115,13 @@ export function toReel(r: RawRelease): Reel | null {
     seconds: m.seconds ?? null,
     caption,
     credits,
-    createdAt: r.created_at,
+    createdAt: r.published_at ?? r.created_at,
     video: video.browser_download_url,
     thumb: r.assets.find((a) => /\.(jpe?g|png|webp)$/.test(a.name))?.browser_download_url ?? null,
     page: r.html_url,
     sizeMb: Math.round(video.size / 1_000_000),
     ...(seen ? { stats: seen } : {}),
+    ...(yt ? { youtube: yt } : {}),
   };
 }
 

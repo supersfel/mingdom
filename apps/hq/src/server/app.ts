@@ -14,7 +14,14 @@ import {
   type Reel,
   type ReelRequest,
 } from '../shared/reels.ts';
-import { opsAssetUrl, toChannelOps, type ChannelOps } from '../shared/reels-ops.ts';
+import {
+  opsAssetUrl,
+  strategyAssetUrl,
+  toChannelOps,
+  withStrategy,
+  type ChannelOps,
+} from '../shared/reels-ops.ts';
+import { reelAlerts, type AlertIssue, type ReelAlert } from '../shared/reels-report.ts';
 import type { Overview } from '../shared/types.ts';
 import { GitHubAuthError, type RepoSnapshot } from './github.ts';
 import { createTripRoutes, type D1Like } from './trip-data.ts';
@@ -29,6 +36,8 @@ export interface AppOptions {
   loadReleases?: (token: string) => Promise<RawRelease[]>;
   /** Open "릴스 요청" issues (label reels:request). Missing = none. */
   loadRequests?: (token: string) => Promise<RawRequestIssue[]>;
+  /** Open issues, for what is stuck in the reels project (#321). */
+  loadOpenIssues?: (token: string) => Promise<AlertIssue[]>;
   /** Files an issue (a reel request from the app). Missing = the API answers 503. */
   /** Moves an issue to a board column (done closes it). Missing = the task API answers 503. */
   moveTask?: (token: string, number: number, status: IssueStatus) => Promise<void>;
@@ -67,6 +76,7 @@ export function createApp({
   loadSnapshot,
   loadReleases = async () => [],
   loadRequests = async () => [],
+  loadOpenIssues = async () => [],
   createIssue,
   moveTask,
   getToken = async () => '',
@@ -108,22 +118,40 @@ export function createApp({
   }
 
   // Reels change a few times a day; a longer reuse window is fine.
-  type ReelsPayload = { reels: Reel[]; requests: ReelRequest[]; ops: ChannelOps | null };
+  type ReelsPayload = {
+    reels: Reel[];
+    requests: ReelRequest[];
+    ops: ChannelOps | null;
+    alerts: ReelAlert[];
+  };
   /** The channel's daily numbers (#423); never fails the reels list. */
   async function loadOps(releases: RawRelease[]): Promise<ChannelOps | null> {
     const url = opsAssetUrl(releases);
     if (!url) return null;
-    try {
-      const res = await fetchAsset(url);
-      return res.ok ? toChannelOps(await res.json()) : null;
-    } catch {
-      return null;
-    }
+    const json = async (u: string | null) => {
+      if (!u) return null;
+      try {
+        const res = await fetchAsset(u);
+        return res.ok ? ((await res.json()) as unknown) : null;
+      } catch {
+        return null;
+      }
+    };
+    const [raw, strategy] = await Promise.all([json(url), json(strategyAssetUrl(releases))]);
+    const ops = toChannelOps(raw);
+    return ops ? withStrategy(ops, strategy) : null;
   }
+  /** Never fails the reels list either. */
+  const loadAlerts = (token: string) =>
+    loadOpenIssues(token).then(reelAlerts, () => [] as ReelAlert[]);
   let reelsCache: { at: number; payload: ReelsPayload } | null = null;
   async function getReels(token: string): Promise<ReelsPayload> {
     if (reelsCache && now().getTime() - reelsCache.at < cacheMs * 3) return reelsCache.payload;
-    const [releases, issues] = await Promise.all([loadReleases(token), loadRequests(token)]);
+    const [releases, issues, alerts] = await Promise.all([
+      loadReleases(token),
+      loadRequests(token),
+      loadAlerts(token),
+    ]);
     const newest = <T extends { createdAt: string }>(x: T, y: T) =>
       y.createdAt.localeCompare(x.createdAt) || 0;
     const payload: ReelsPayload = {
@@ -136,6 +164,7 @@ export function createApp({
         .filter((r): r is ReelRequest => r !== null)
         .sort((x, y) => newest(x, y) || y.number - x.number),
       ops: await loadOps(releases),
+      alerts,
     };
     reelsCache = { at: now().getTime(), payload };
     return payload;

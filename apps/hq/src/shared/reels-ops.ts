@@ -17,6 +17,24 @@ export interface OpsGate {
   etaDays: number | null;
 }
 
+export interface OpsVideo {
+  id: string;
+  tag: string;
+  title: string;
+  format: string;
+  publishedAt: string;
+  views: number;
+  likes: number;
+  comments: number;
+  /** Average share of the video watched, 0-100+ (Analytics, 2-3 days late). */
+  avgViewPct: number;
+}
+export interface OpsDecision {
+  date: string;
+  decision: string;
+  why: string;
+}
+
 export interface ChannelOps {
   updatedAt: string;
   subs: number;
@@ -29,7 +47,48 @@ export interface ChannelOps {
   perDay: number;
   formats: { format: string; share: number }[];
   experiments: string[];
-  last: { date: string; decision: string; why: string } | null;
+  last: OpsDecision | null;
+  /** Per uploaded video, most viewed first (#321). */
+  videos: OpsVideo[];
+  /** Decisions, newest first (strategy.json log). */
+  log: OpsDecision[];
+}
+
+const VIDEO_ID = /^[\w-]{6,20}$/;
+const text = (x: unknown, max = 200) => (typeof x === 'string' ? x.slice(0, max) : '');
+
+function decision(x: unknown): OpsDecision | null {
+  const d = obj(x);
+  return d &&
+    typeof d.date === 'string' &&
+    typeof d.decision === 'string' &&
+    typeof d.why === 'string'
+    ? { date: d.date.slice(0, 10), decision: text(d.decision), why: text(d.why, 400) }
+    : null;
+}
+
+function videos(x: unknown): OpsVideo[] {
+  if (!Array.isArray(x)) return [];
+  return x
+    .flatMap((v) => {
+      const o = obj(v);
+      if (!o || typeof o.id !== 'string' || !VIDEO_ID.test(o.id)) return [];
+      return [
+        {
+          id: o.id,
+          tag: text(o.tag),
+          title: text(o.title),
+          format: text(o.format, 20),
+          publishedAt: text(o.publishedAt, 10),
+          views: num(o.views),
+          likes: num(o.likes),
+          comments: num(o.comments),
+          avgViewPct: num(o.avgViewPct),
+        },
+      ];
+    })
+    .sort((a, b) => b.views - a.views)
+    .slice(0, 100);
 }
 
 type Obj = Record<string, unknown>;
@@ -82,7 +141,46 @@ export function toChannelOps(raw: unknown): ChannelOps | null {
       typeof last.why === 'string'
         ? { date: last.date, decision: last.decision, why: last.why }
         : null,
+    videos: videos(r.videos),
+    log: [decision(s.last)].filter((d): d is OpsDecision => d !== null),
   };
+}
+
+/**
+ * strategy.json is written by every decision while ops.json only by the daily report, so the plan
+ * and decision log come from strategy.json when it reads well.
+ */
+export function withStrategy(ops: ChannelOps, raw: unknown): ChannelOps {
+  const s = obj(raw);
+  if (!s) return ops;
+  const out = { ...ops };
+  if (typeof s.perDay === 'number' && Number.isFinite(s.perDay))
+    out.perDay = Math.min(3, Math.max(1, Math.round(s.perDay)));
+  const formats = obj(s.formats);
+  if (formats)
+    out.formats = Object.entries(formats)
+      .map(([format, v]) => ({ format, share: share(v) }))
+      .filter((f) => f.share > 0)
+      .sort((a, b) => b.share - a.share);
+  if (Array.isArray(s.experiments)) out.experiments = strs(s.experiments);
+  if (Array.isArray(s.log)) {
+    const log = s.log
+      .map(decision)
+      .filter((d): d is OpsDecision => d !== null)
+      .reverse()
+      .slice(0, 10);
+    if (log.length) {
+      out.log = log;
+      out.last = log[0]!;
+    }
+  }
+  return out;
+}
+
+/** Download address of strategy.json on the same release. */
+export function strategyAssetUrl(releases: RawRelease[]): string | null {
+  const rel = releases.find((r) => r.tag_name === OPS_TAG);
+  return rel?.assets.find((a) => a.name === 'strategy.json')?.browser_download_url ?? null;
 }
 
 /** Download address of ops.json among the releases hq already loads. */

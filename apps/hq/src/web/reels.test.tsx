@@ -6,7 +6,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Reel } from '../shared/reels.ts';
 import type { ChannelOps } from '../shared/reels-ops.ts';
-import { ChannelOpsCard, ReelsView } from './reels.tsx';
+import { ChannelOpsCard, ReelsProject, ReelsView } from './reels.tsx';
 
 const reel = (over: Partial<Reel> = {}): Reel => ({
   tag: 'reels/20261207-0930-card',
@@ -177,6 +177,8 @@ describe('ChannelOpsCard (#423)', () => {
     ],
     experiments: ['훅을 질문형으로'],
     last: { date: '2026-12-11', decision: '썰 비중 50%', why: '데이터 0' },
+    videos: [],
+    log: [],
   };
 
   it('shows subscribers, monetization progress, the strategy and the latest decision', () => {
@@ -208,5 +210,89 @@ describe('ChannelOpsCard (#423)', () => {
       <ReelsView requests={[]} onRequest={async () => {}} reels={[reel()]} now={now} ops={ops} />,
     );
     expect(screen.getByRole('region', { name: '채널 현황' })).toBeTruthy();
+  });
+});
+
+describe('ReelsProject report (#321)', () => {
+  const at = new Date('2026-12-11T04:30:00Z'); // 13:30 KST
+  const base: ChannelOps = {
+    updatedAt: '2026-12-11',
+    subs: 0,
+    views90: 582,
+    watchHours365: 0,
+    subsPerDay: 0,
+    viewsPerDay: 291,
+    gates: [],
+    findings: [],
+    perDay: 3,
+    formats: [{ format: 'story', share: 0.45 }],
+    experiments: [],
+    last: { date: '2026-12-11', decision: '하루 3개로', why: '너무 느림' },
+    videos: [
+      {
+        id: '1f5Plv8-VAw',
+        tag: 'reels/20261211-0811-card',
+        title: '생굴 먹고 탈 났는데',
+        format: 'card',
+        publishedAt: '2026-12-10',
+        views: 580,
+        likes: 2,
+        comments: 1,
+        avgViewPct: 0,
+      },
+    ],
+    log: [
+      { date: '2026-12-11', decision: '하루 3개로', why: '너무 느림' },
+      { date: '2026-12-11', decision: '하루 1개, 썰 중심', why: '데이터 0' },
+    ],
+  };
+  const props = {
+    reels: [
+      reel({
+        tag: 'reels/20261211-0811-card',
+        title: '생굴 먹고 탈 났는데',
+        createdAt: '2026-12-10T23:11:10Z',
+      }),
+    ],
+    requests: [],
+    onRequest: vi.fn(async () => {}),
+    now: at,
+    ops: base,
+    alerts: [
+      { kind: 'ask' as const, text: '유튜브 댓글 권한 허용', url: 'https://github.com/x/325' },
+    ],
+  };
+
+  it('opens on the report: next video time, today’s runs, what is stuck', () => {
+    show(<ReelsProject {...props} />);
+    expect(screen.getByRole('tab', { name: '현황' }).getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByText('오늘 오후 7시쯤')).toBeTruthy();
+    expect(screen.getByText('오늘 1/3개 올렸어요')).toBeTruthy();
+    expect(screen.getByText('안 만들었어요')).toBeTruthy();
+    expect(screen.getByText('유튜브 댓글 권한 허용')).toBeTruthy();
+  });
+
+  it('shows live reactions and each video, linked to YouTube', () => {
+    show(<ReelsProject {...props} />);
+    expect(screen.getByText('조회 1,000회당 댓글 1.7개', { exact: false })).toBeTruthy();
+    const link = screen.getByRole('link', { name: /생굴 먹고 탈 났는데 유튜브에서 보기/ });
+    expect(link.getAttribute('href')).toBe('https://www.youtube.com/shorts/1f5Plv8-VAw');
+    expect(screen.getByText('하루 1개, 썰 중심')).toBeTruthy();
+  });
+
+  it('switches to the videos and requests tabs', async () => {
+    show(<ReelsProject {...props} />);
+    await userEvent.click(screen.getByRole('tab', { name: '영상' }));
+    expect(screen.getByRole('button', { name: '생굴 먹고 탈 났는데' })).toBeTruthy();
+    expect(screen.queryByText('오늘 오후 7시쯤')).toBeNull();
+    await userEvent.click(screen.getByRole('tab', { name: '요청' }));
+    expect(screen.getByRole('button', { name: /새로 만들어 줘/ })).toBeTruthy();
+  });
+
+  it('still says when the next video comes before the first daily report', () => {
+    show(<ReelsProject {...props} ops={null} alerts={[]} />);
+    // Without a plan, 1 a day: today's one is up, so tomorrow morning.
+    expect(screen.getByText('내일 오전 8시쯤')).toBeTruthy();
+    expect(screen.getByText(/유튜브에 올린 영상이 생기면/)).toBeTruthy();
   });
 });

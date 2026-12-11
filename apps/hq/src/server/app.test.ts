@@ -268,6 +268,65 @@ describe('GET /api/reels channel ops (#423)', () => {
     expect(res.status).toBe(200);
     expect(((await res.json()) as { ops: unknown }).ops).toBeNull();
   });
+
+  it('takes the plan from strategy.json and lists what is stuck (#321)', async () => {
+    const rel = {
+      ...opsRel,
+      assets: [
+        ...opsRel.assets,
+        {
+          name: 'strategy.json',
+          browser_download_url: 'https://github.com/o/r/strategy.json',
+          size: 9,
+        },
+      ],
+    };
+    const app = createApp({
+      repo: 'o/r',
+      loadSnapshot: async () => snapshot,
+      loadReleases: async () => [rel],
+      loadOpenIssues: async () => [
+        {
+          number: 9,
+          title: '릴스 자동 실행 실패',
+          html_url: 'u9',
+          body: '',
+          labels: [{ name: 'app:reels' }, { name: 'blocked' }],
+        },
+      ],
+      fetchAsset: async (u) =>
+        new Response(
+          JSON.stringify(
+            u.endsWith('strategy.json')
+              ? { perDay: 3, log: [{ date: '2026-12-11', decision: '하루 3개', why: '느림' }] }
+              : ops,
+          ),
+        ),
+      now,
+    });
+    const body = (await (await app.request('/api/reels')).json()) as {
+      ops: { perDay: number; last: { decision: string } };
+      alerts: { text: string }[];
+    };
+    expect(body.ops.perDay).toBe(3);
+    expect(body.ops.last.decision).toBe('하루 3개');
+    expect(body.alerts.map((a) => a.text)).toEqual(['#9 릴스 자동 실행 실패']);
+  });
+
+  it('an issues hiccup leaves the list and numbers alone', async () => {
+    const app = createApp({
+      repo: 'o/r',
+      loadSnapshot: async () => snapshot,
+      loadReleases: async () => [opsRel],
+      loadOpenIssues: async () => {
+        throw new Error('boom');
+      },
+      fetchAsset: async () => new Response(JSON.stringify(ops)),
+      now,
+    });
+    const body = (await (await app.request('/api/reels')).json()) as { alerts: unknown[] };
+    expect(body.alerts).toEqual([]);
+  });
 });
 
 describe('GET /api/reels/video (#319: phone shares the file to YouTube/Instagram/TikTok)', () => {

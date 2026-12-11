@@ -236,3 +236,29 @@ describe('view counts (#321)', () => {
     expect(viewsLabel(1_250_000)).toBe('125만');
   });
 });
+
+describe('toReel publish time and YouTube link (#321)', () => {
+  it('dates a reel by when it was published, not when its commit was made (#360)', () => {
+    const r = toReel(
+      release({ created_at: '2026-12-08T10:35:17Z', published_at: '2026-12-09T09:10:34Z' }),
+    );
+    expect(r?.createdAt).toBe('2026-12-09T09:10:34Z');
+  });
+
+  it('reads the YouTube video id from the upload line', () => {
+    const r = toReel(
+      release({
+        body: `${body}\n<!-- reel-upload {"youtube":"MZFiAlIUhAM","at":"2026-12-10T11:46:23Z"} -->\n`,
+      }),
+    );
+    expect(r?.youtube).toBe('MZFiAlIUhAM');
+    expect(toReel(release())?.youtube).toBeUndefined();
+  });
+
+  it('ignores an odd video id', () => {
+    const r = toReel(
+      release({ body: `${body}\n<!-- reel-upload {"youtube":"x\\"><script>","at":"a"} -->\n` }),
+    );
+    expect(r?.youtube).toBeUndefined();
+  });
+});

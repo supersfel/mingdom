@@ -1,3 +1,4 @@
+import type { AlertIssue } from '../shared/reels-report.ts';
 import type { RawRelease, RawRequestIssue } from '../shared/reels.ts';
 import type { RawIssue, RawPullRequest } from '../shared/types.ts';
 
@@ -323,4 +324,23 @@ export async function moveTask(
       option: BOARD.option[status],
     },
   );
+}
+
+/** Open issues (REST, PRs included; callers drop them). For reels blockers and asks (#321). */
+export async function fetchOpenIssues({
+  token,
+  repo,
+  fetchImpl = fetch,
+}: FetchSnapshotOptions): Promise<AlertIssue[]> {
+  if (!REPO_PATTERN.test(repo)) throw new Error(`Invalid repo "${repo}", expected owner/name`);
+  const res = await fetchImpl(
+    `https://api.github.com/repos/${repo}/issues?state=open&per_page=100`,
+    {
+      headers: restHeaders(token),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    },
+  );
+  if (res.status === 401) throw new GitHubAuthError();
+  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+  return (await res.json()) as AlertIssue[];
 }
