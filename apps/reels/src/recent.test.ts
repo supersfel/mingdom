@@ -36,3 +36,41 @@ describe('recentReels', () => {
     expect(madeToday(list, new Date('2026-12-08T03:00:00Z'))).toBe(1);
   });
 });
+
+describe('published time (#360)', () => {
+  it('uses published_at, not the tag commit time, so a reel committed yesterday but published today counts as today', async () => {
+    const { madeToday } = await import('./recent.ts');
+    const now = new Date('2026-12-09T12:00:00Z');
+    const list = recentReels(
+      [
+        {
+          tag_name: 'reels/20261209-1810-story',
+          name: '빈소 없이',
+          created_at: '2026-12-08T10:35:17Z',
+          published_at: '2026-12-09T09:10:34Z',
+        },
+      ],
+      now,
+      7,
+    );
+    expect(list[0]?.at).toBe('2026-12-09T09:10:34Z');
+    expect(madeToday(list, now)).toBe(1);
+  });
+
+  it('falls back to created_at when published_at is missing (draft)', () => {
+    const now = new Date('2026-12-09T12:00:00Z');
+    const list = recentReels(
+      [
+        {
+          tag_name: 'reels/x-card',
+          name: 'a',
+          created_at: '2026-12-09T01:00:00Z',
+          published_at: null,
+        },
+      ],
+      now,
+      7,
+    );
+    expect(list[0]?.at).toBe('2026-12-09T01:00:00Z');
+  });
+});
