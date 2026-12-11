@@ -14,7 +14,7 @@ import {
 import type { Script } from '../script.ts';
 import { beatLook, ON_ACCENT, pickTheme, punch, type Theme } from '../theme.ts';
 import { clipOf, type Track } from '../track.ts';
-import { SAFE } from '../video.ts';
+import { SAFE, titleFontSize } from '../video.ts';
 import type { ReelProps } from './Card.tsx';
 import {
   FONT,
@@ -179,7 +179,8 @@ function Header({
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const size = interpolate(move, [0, 1], [124, 68]);
+  const width = 1080 - SAFE.left - SAFE.right + 60;
+  const size = interpolate(move, [0, 1], [124, titleFontSize(script.hook.text, width)]);
   const top = interpolate(move, [0, 1], [hookTop, SAFE.top - 10]);
   const site = script.post?.site;
   return (
@@ -188,7 +189,7 @@ function Header({
         position: 'absolute',
         top,
         left: SAFE.left,
-        width: 1080 - SAFE.left - SAFE.right + 60,
+        width,
         textAlign: inHook ? 'center' : theme.titleAlign,
         rotate: `${theme.titleTilt * (1 - move * 0.5)}deg`,
         ...(inHook ? entryStyle(look.entry, pop, look.side) : {}),

@@ -5,6 +5,14 @@ import { fileURLToPath } from 'node:url';
 const entryPoint = fileURLToPath(new URL('../remotion/index.ts', import.meta.url));
 
 /** Bundles the reels once; `publicDir` holds the voice clips the reel plays. */
+/**
+ * A browser already on the machine (cloud sessions cannot download Remotion's own one), e.g.
+ * REMOTION_BROWSER=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
+ */
+const browser = process.env.REMOTION_BROWSER
+  ? { browserExecutable: process.env.REMOTION_BROWSER }
+  : {};
+
 export const bundleReels = (publicDir?: string) =>
   bundle({ entryPoint, ...(publicDir ? { publicDir } : {}) });
 
@@ -20,10 +28,11 @@ export async function render(
   thumb?: { file: string; at: number },
 ) {
   const serveUrl = await bundleReels(publicDir);
-  const composition = await selectComposition({ serveUrl, id, inputProps });
+  const composition = await selectComposition({ serveUrl, id, inputProps, ...browser });
   await renderMedia({
     composition,
     serveUrl,
+    ...browser,
     codec: 'h264',
     outputLocation: out,
     inputProps,
@@ -31,6 +40,7 @@ export async function render(
   });
   if (thumb)
     await renderStill({
+      ...browser,
       composition,
       serveUrl,
       output: thumb.file,
@@ -52,11 +62,12 @@ export async function stills(
   publicDir?: string,
 ) {
   const serveUrl = await bundleReels(publicDir);
-  const composition = await selectComposition({ serveUrl, id, inputProps });
+  const composition = await selectComposition({ serveUrl, id, inputProps, ...browser });
   const files: string[] = [];
   for (const s of seconds) {
     const output = `${dir}/${id}-${String(s).replace('.', '_')}s.png`;
     await renderStill({
+      ...browser,
       composition,
       serveUrl,
       output,

@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { checkScript, SAMPLES, type Script } from '../script.ts';
+import { checkScript, lengthError, SAMPLES, type Script } from '../script.ts';
 import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
 import { findPhotos } from './photos.ts';
 import { publish } from './publish.ts';
@@ -20,6 +20,9 @@ export async function make(
   await mkdir(dir, { recursive: true });
   const photos = await findPhotos(script, dir);
   const track = await speak(script, dir, opts);
+  // The estimate is rough; the real voice decides. Too long → no render, shorten the script.
+  const tooLong = lengthError(track.duration);
+  if (tooLong) throw new Error(`대본 오류: ${tooLong}`);
   // Our own synthesised pops/ticks sit next to the voice clips (the render's public dir).
   for (const [kind, file] of Object.entries(SFX_FILES))
     await writeFile(join(dir, file), toneWav(SFX[kind as keyof typeof SFX]));
