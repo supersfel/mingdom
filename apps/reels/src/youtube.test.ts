@@ -50,6 +50,7 @@ describe('authUrl (#394)', () => {
       'https://www.googleapis.com/auth/youtube',
       'https://www.googleapis.com/auth/yt-analytics.readonly',
       'https://www.googleapis.com/auth/yt-analytics-monetary.readonly',
+      'https://www.googleapis.com/auth/youtube.force-ssl',
     ]);
     expect(url.searchParams.get('access_type')).toBe('offline');
     expect(url.searchParams.get('redirect_uri')).toBe('http://127.0.0.1:8765');
@@ -70,5 +71,49 @@ describe('statsFromApi (#403)', () => {
       b: { views: 9, likes: 0, comments: 0 },
     });
     expect(statsFromApi({})).toEqual({});
+  });
+});
+
+describe('seed comment (#432: start the thread so people join)', () => {
+  const body = `동네 모임 나갔더니 단톡방이 300개
+
+모임 단톡방, 어디까지 들어가야 할까?
+1) 다 들어간다
+2) 필요한 것만
+댓글로 1 또는 2 남겨 주세요!
+
+※ 화제가 된 상황을 바탕으로 재구성한 이야기예요. 댓글도 예시예요.
+
+#논쟁
+
+<!-- reel {"format":"story","seconds":38} -->
+<!-- reel-upload {"youtube":"MZFiAlIUhAM","at":"2026-12-10T11:46:23.685Z"} -->
+`;
+
+  it('takes the vote block from the release body as the channel’s first comment', async () => {
+    const { seedCommentText } = await import('./youtube.ts');
+    expect(seedCommentText(body)).toBe(
+      '모임 단톡방, 어디까지 들어가야 할까?\n1) 다 들어간다\n2) 필요한 것만\n댓글로 1 또는 2 남겨 주세요!',
+    );
+  });
+
+  it('gives null when there is no question to ask', async () => {
+    const { seedCommentText } = await import('./youtube.ts');
+    expect(seedCommentText('제목만\n\n<!-- reel {} -->')).toBeNull();
+  });
+
+  it('remembers a seeded video in the body so it is never commented twice', async () => {
+    const { readSeeded, withSeeded } = await import('./youtube.ts');
+    expect(readSeeded(body)).toBe(false);
+    const next = withSeeded(body, { youtube: 'MZFiAlIUhAM', at: '2026-12-11T10:00:00Z' });
+    expect(readSeeded(next)).toBe(true);
+    expect(withSeeded(next, { youtube: 'MZFiAlIUhAM', at: 'x' })).toBe(next);
+  });
+
+  it('builds the commentThreads.insert body', async () => {
+    const { commentThreadBody } = await import('./youtube.ts');
+    expect(commentThreadBody('vid', 'hi')).toEqual({
+      snippet: { videoId: 'vid', topLevelComment: { snippet: { textOriginal: 'hi' } } },
+    });
   });
 });

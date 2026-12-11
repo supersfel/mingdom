@@ -93,7 +93,7 @@ pnpm -s make out/jobs/<id>.json out/<id> --publish   # 마지막 줄 = 릴리스
 `~/.mingdom/youtube-token.json`이 있으면 방금 게시한 릴스를 **공개**로 올리고(#403 자동 관리), 올린 릴스 전체 조회수를 갱신한다. 없으면 건너뛴다 (사용자가 아직 연결 안 함, `apps/reels/YOUTUBE.md`).
 
 ```bash
-test -f "$USERPROFILE/.mingdom/youtube-token.json" && pnpm -s upload && pnpm -s youtube:stats && pnpm -s ops:report
+test -f "$USERPROFILE/.mingdom/youtube-token.json" && pnpm -s upload && { pnpm -s youtube:comment; pnpm -s youtube:stats && pnpm -s ops:report; }
 # upload: 안 올린 최신 릴스, 마지막 줄 = youtu.be 링크. 썸네일·대본이 찜찜하면 upload --private 후 이슈로 알림
 ```
 
