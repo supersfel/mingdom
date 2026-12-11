@@ -19,6 +19,8 @@ icon: 🎬
 
 ## 주요 결정
 
+- **조회수는 실시간 수치 우선** (#430): YouTube Analytics는 2~3일 늦어서, 영상별 조회·좋아요·댓글과 채널 90일 조회·하루 평균은 Data API `videos.list`와 큰 쪽을 쓴다. 지속률만 Analytics. 갱신: 자동 실행 때마다 + (사용자가 등록하면) `scripts/reels/refresh.cmd` 1시간마다.
+
 - 2026-12-07: 릴스 형식 A(카드)·B(자막 썰)·C(TOP3) 셋 다 (시안 `docs/mockups/reels-v1.html`)
 - 2026-12-07: robots.txt가 AI 봇·모든 봇을 막는 출처(디시, 에펨, 인스티즈, 네이트판)는 쓰지 않음 ([ADR 0008](../../docs/decisions/0008-reels-pipeline.md))
 - 2026-12-07: 대본은 Claude 예약 작업으로 (추가 비용 없음), 음성은 무료 신경망 음성
