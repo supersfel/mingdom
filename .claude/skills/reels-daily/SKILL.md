@@ -102,11 +102,11 @@ test -f "$USERPROFILE/.mingdom/youtube-token.json" && pnpm -s upload && pnpm -s 
 
 ## 5. 실패하면
 
-어느 단계든 2번 다시 해도 안 되면 이슈로 남기고 멈춘다 (폰 보드에 보임):
+어느 단계든 2번 다시 해도 안 되면 이슈로 남기고 멈춘다. `blocked` 레이블을 붙이면 hq가 5분 안에 폰으로 "막혔어요" 알림을 보낸다 (#428):
 
 ```bash
 gh api repos/supersfel/mingdom/issues -f title="릴스 자동 실행 실패: <단계> (<날짜>)" \
-  -f body="<무슨 명령이 어떤 오류로>" -f "labels[]=type:fix" -f "labels[]=app:reels" -f "labels[]=priority:high"
+  -f body="<무슨 명령이 어떤 오류로>" -f "labels[]=type:fix" -f "labels[]=app:reels" -f "labels[]=priority:high" -f "labels[]=blocked"
 ```
 
 맡았던 요청이 있으면 `reels:making` 레이블을 떼서(`gh api -X DELETE repos/supersfel/mingdom/issues/<번호>/labels/reels:making`) 다음 실행이 다시 잡게 한다.

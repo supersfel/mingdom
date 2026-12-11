@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fakeD1 } from './sqlite-d1.ts';
-import { checkSubscription, createPushRoutes, newsSince, runNotify } from './push.ts';
+import { alertsFor, checkSubscription, createPushRoutes, newsSince, runNotify } from './push.ts';
 import { b64url } from './webpush.ts';
 
 // A real P-256 point, so encryption works in runNotify.
@@ -203,5 +203,87 @@ describe('runNotify', () => {
       sent: 0,
       gone: 0,
     });
+  });
+});
+
+describe('alertsFor (#428: blocked work reaches the phone at once)', () => {
+  const ask = (body: string) => ({
+    number: 325,
+    title: '사용자에게 물어볼 것 모음',
+    body,
+    labels: [{ name: 'needs:user' }],
+  });
+  const blocked = (number: number, title: string) => ({
+    number,
+    title,
+    body: '',
+    labels: [{ name: 'blocked' }, { name: 'app:reels' }],
+  });
+
+  it('first look only remembers what is there, so an old backlog never floods the phone', () => {
+    const r = alertsFor([ask('- [ ] 인스타 계정 만들기'), blocked(58, '광고')], null);
+    expect(r.messages).toEqual([]);
+    expect(r.seen.sort()).toEqual(['ask:인스타 계정 만들기', 'blocked:58']);
+  });
+
+  it('tells about a new ask item and a newly blocked issue, once', () => {
+    const seen = ['ask:인스타 계정 만들기'];
+    const issues = [
+      ask('- [ ] 인스타 계정 만들기\n- [ ] 유튜브 다시 연결\n- [x] 끝난 일'),
+      blocked(431, '릴스 자동 실행 실패: 업로드'),
+      { number: 9, title: '그냥 이슈', body: '- [ ] x', labels: [{ name: 'type:feat' }] },
+    ];
+    const r = alertsFor(issues, seen);
+    expect(r.messages).toEqual([
+      { title: '확인해 주세요 🙋', body: '유튜브 다시 연결', url: '/' },
+      { title: '막혔어요 ⛔', body: '#431 릴스 자동 실행 실패: 업로드', url: '/' },
+    ]);
+    expect(alertsFor(issues, r.seen).messages).toEqual([]);
+  });
+
+  it('skips pull requests labelled blocked', () => {
+    const r = alertsFor([{ ...blocked(5, 'pr'), pull_request: {} }], []);
+    expect(r.messages).toEqual([]);
+  });
+});
+
+describe('runNotify alerts', () => {
+  it('pushes a new ask item even when there is no other news', async () => {
+    const db = fakeD1();
+    await createPushRoutes({ db, getToken: async () => 'tok', seal: async (t) => t }).request(
+      '/subscription',
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(sub()),
+      },
+    );
+    let body = '- [ ] 옛 항목';
+    const gh = vi.fn(async (url: string) => {
+      if (url.includes('/releases')) return Response.json([]);
+      if (url.includes('state=open'))
+        return Response.json([
+          { number: 325, title: 'asks', body, labels: [{ name: 'needs:user' }] },
+        ]);
+      if (url.includes('/issues')) return Response.json([]);
+      return new Response(null, { status: 201 });
+    });
+    const deps = {
+      db,
+      repo: 'supersfel/mingdom',
+      unseal: async () => 'tok',
+      fetchImpl: gh as never,
+    };
+    await runNotify({ ...deps, now: () => new Date('2026-12-11T00:00:00Z') });
+    expect((await runNotify({ ...deps, now: () => new Date('2026-12-11T00:05:00Z') })).sent).toBe(
+      0,
+    );
+    body = '- [ ] 옛 항목\n- [ ] 새 항목';
+    expect((await runNotify({ ...deps, now: () => new Date('2026-12-11T00:10:00Z') })).sent).toBe(
+      1,
+    );
+    expect((await runNotify({ ...deps, now: () => new Date('2026-12-11T00:15:00Z') })).sent).toBe(
+      0,
+    );
   });
 });
