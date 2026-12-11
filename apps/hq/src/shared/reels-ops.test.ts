@@ -1,0 +1,94 @@
+import { describe, expect, it } from 'vitest';
+import { etaLabel, OPS_TAG, opsAssetUrl, toChannelOps } from './reels-ops.ts';
+
+const raw = {
+  updatedAt: '2026-12-11',
+  channel: {
+    date: '2026-12-11',
+    subs: 120,
+    uploads90: 4,
+    views90: 250000,
+    watchHours365: 300,
+    pace: { subsPerDay: 2.5, viewsPerDay: 9000, hoursPerDay: 1 },
+  },
+  ypp: [
+    {
+      gate: 'expanded',
+      label: '팬 후원·쇼핑',
+      subs: 0.24,
+      views: 0.08,
+      hours: 0.1,
+      met: false,
+      etaDays: 152,
+    },
+    {
+      gate: 'full',
+      label: '광고 수익',
+      subs: 0.12,
+      views: 0.025,
+      hours: 0.075,
+      met: false,
+      etaDays: null,
+    },
+  ],
+  findings: ['아직 판단하기 일러요', 42],
+  byFormat: [{ format: 'story', count: 3, medianViews: 900, medianViewPct: 81 }],
+  videos: [],
+  strategy: {
+    perDay: 1,
+    formats: { story: 0.5, card: 0.35, top3: 0.15 },
+    experiments: ['썰 위주'],
+    last: { date: '2026-12-11', decision: '하루 1개', why: '데이터 0' },
+  },
+  history: [{ date: '2026-12-11', subs: 120, views: 1, views90: 1 }],
+};
+
+describe('toChannelOps (#423)', () => {
+  it('keeps the parts hq shows', () => {
+    const ops = toChannelOps(raw)!;
+    expect(ops.subs).toBe(120);
+    expect(ops.views90).toBe(250000);
+    expect(ops.gates.map((g) => g.label)).toEqual(['팬 후원·쇼핑', '광고 수익']);
+    expect(ops.gates[1]!.etaDays).toBeNull();
+    expect(ops.findings).toEqual(['아직 판단하기 일러요']);
+    expect(ops.perDay).toBe(1);
+    expect(ops.formats).toEqual([
+      { format: 'story', share: 0.5 },
+      { format: 'card', share: 0.35 },
+      { format: 'top3', share: 0.15 },
+    ]);
+    expect(ops.last?.decision).toBe('하루 1개');
+  });
+  it('clamps shares and rejects junk', () => {
+    const bad = { ...raw, ypp: [{ ...raw.ypp[0], subs: 7 }] };
+    expect(toChannelOps(bad)!.gates[0]!.subs).toBe(1);
+    expect(toChannelOps(null)).toBeNull();
+    expect(toChannelOps({ channel: 'x' })).toBeNull();
+  });
+});
+
+describe('opsAssetUrl', () => {
+  it('finds ops.json on the reels-ops release', () => {
+    const rel = (tag: string, name: string) => ({
+      tag_name: tag,
+      name: null,
+      body: null,
+      created_at: '',
+      html_url: '',
+      assets: [{ name, browser_download_url: `https://github.com/${tag}/${name}`, size: 1 }],
+    });
+    expect(opsAssetUrl([rel('reels/a', 'ops.json'), rel(OPS_TAG, 'ops.json')])).toBe(
+      'https://github.com/reels-ops/ops.json',
+    );
+    expect(opsAssetUrl([rel('reels/a', 'reel.mp4')])).toBeNull();
+  });
+});
+
+describe('etaLabel', () => {
+  it('says how far monetization is in plain words', () => {
+    expect(etaLabel({ met: true, etaDays: 0 })).toBe('조건 충족');
+    expect(etaLabel({ met: false, etaDays: null })).toBe('지금 속도로는 아직 멀어요');
+    expect(etaLabel({ met: false, etaDays: 12 })).toBe('약 12일 뒤');
+    expect(etaLabel({ met: false, etaDays: 400 })).toBe('약 13개월 뒤');
+  });
+});

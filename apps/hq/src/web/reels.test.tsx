@@ -5,7 +5,8 @@ import type { ReactNode } from 'react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Reel } from '../shared/reels.ts';
-import { ReelsView } from './reels.tsx';
+import type { ChannelOps } from '../shared/reels-ops.ts';
+import { ChannelOpsCard, ReelsView } from './reels.tsx';
 
 const reel = (over: Partial<Reel> = {}): Reel => ({
   tag: 'reels/20261207-0930-card',
@@ -152,5 +153,60 @@ describe('ReelsView', () => {
     expect(screen.getByText('만드는 중')).toBeTruthy();
     expect(screen.getByText('오늘 화제에서 골라요')).toBeTruthy();
     expect(screen.getByText('대기 중')).toBeTruthy();
+  });
+});
+
+describe('ChannelOpsCard (#423)', () => {
+  const ops: ChannelOps = {
+    updatedAt: '2026-12-11',
+    subs: 1234,
+    views90: 250_000,
+    watchHours365: 300,
+    subsPerDay: 2.5,
+    viewsPerDay: 9000,
+    gates: [
+      { label: '팬 후원·쇼핑', subs: 1, views: 0.08, hours: 0.1, met: false, etaDays: 40 },
+      { label: '광고 수익', subs: 1, views: 0.025, hours: 0.075, met: false, etaDays: null },
+    ],
+    findings: ['썰이 이슈 정리보다 조회 2.1배예요. 비중을 늘려요.'],
+    perDay: 1,
+    formats: [
+      { format: 'story', share: 0.5 },
+      { format: 'card', share: 0.35 },
+      { format: 'top3', share: 0.15 },
+    ],
+    experiments: ['훅을 질문형으로'],
+    last: { date: '2026-12-11', decision: '썰 비중 50%', why: '데이터 0' },
+  };
+
+  it('shows subscribers, monetization progress, the strategy and the latest decision', () => {
+    show(<ChannelOpsCard ops={ops} />);
+    expect(screen.getByText('1,234')).toBeTruthy();
+    expect(screen.getByText('25만')).toBeTruthy();
+    expect(screen.getByText('약 40일 뒤')).toBeTruthy();
+    expect(screen.getByText('지금 속도로는 아직 멀어요')).toBeTruthy();
+    expect(screen.getByRole('progressbar', { name: '광고 수익 쇼츠 조회 3%' })).toBeTruthy();
+    expect(screen.getByText(/하루 1개 · 썰 50% · 이슈 정리 35% · TOP3 15%/)).toBeTruthy();
+    expect(screen.getByText(/썰 비중 50%/)).toBeTruthy();
+    expect(screen.getByText(/2\.1배/)).toBeTruthy();
+    expect(screen.getByRole('link', { name: /운영 일지/ }).getAttribute('href')).toContain(
+      '/issues/424',
+    );
+  });
+
+  it('folds to one line on the cover screen and opens on tap', async () => {
+    show(<ChannelOpsCard ops={ops} folded />);
+    expect(screen.queryByRole('progressbar')).toBeNull();
+    await userEvent.click(
+      screen.getByRole('button', { name: /광고 수익까지 지금 속도로는 아직 멀어요/ }),
+    );
+    expect(screen.getAllByRole('progressbar')).toHaveLength(4);
+  });
+
+  it('is shown above the reels when the channel numbers arrived', () => {
+    show(
+      <ReelsView requests={[]} onRequest={async () => {}} reels={[reel()]} now={now} ops={ops} />,
+    );
+    expect(screen.getByRole('region', { name: '채널 현황' })).toBeTruthy();
   });
 });

@@ -14,6 +14,7 @@ import {
   type Reel,
   type ReelRequest,
 } from '../shared/reels.ts';
+import { opsAssetUrl, toChannelOps, type ChannelOps } from '../shared/reels-ops.ts';
 import type { Overview } from '../shared/types.ts';
 import { GitHubAuthError, type RepoSnapshot } from './github.ts';
 import { createTripRoutes, type D1Like } from './trip-data.ts';
@@ -107,7 +108,18 @@ export function createApp({
   }
 
   // Reels change a few times a day; a longer reuse window is fine.
-  type ReelsPayload = { reels: Reel[]; requests: ReelRequest[] };
+  type ReelsPayload = { reels: Reel[]; requests: ReelRequest[]; ops: ChannelOps | null };
+  /** The channel's daily numbers (#423); never fails the reels list. */
+  async function loadOps(releases: RawRelease[]): Promise<ChannelOps | null> {
+    const url = opsAssetUrl(releases);
+    if (!url) return null;
+    try {
+      const res = await fetchAsset(url);
+      return res.ok ? toChannelOps(await res.json()) : null;
+    } catch {
+      return null;
+    }
+  }
   let reelsCache: { at: number; payload: ReelsPayload } | null = null;
   async function getReels(token: string): Promise<ReelsPayload> {
     if (reelsCache && now().getTime() - reelsCache.at < cacheMs * 3) return reelsCache.payload;
@@ -123,6 +135,7 @@ export function createApp({
         .map(toRequest)
         .filter((r): r is ReelRequest => r !== null)
         .sort((x, y) => newest(x, y) || y.number - x.number),
+      ops: await loadOps(releases),
     };
     reelsCache = { at: now().getTime(), payload };
     return payload;
