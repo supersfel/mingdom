@@ -7,6 +7,7 @@ import { createApp } from './app.ts';
 import {
   createIssue,
   fetchReelRequests,
+  fetchOpenIssues,
   fetchReleases,
   fetchRepoSnapshot,
   moveTask,
@@ -44,6 +45,7 @@ const app = createApp({
   loadSnapshot: (token) => fetchRepoSnapshot({ token, repo: REPO }),
   loadReleases: (token) => fetchReleases({ token, repo: REPO }),
   loadRequests: (token) => fetchReelRequests({ token, repo: REPO }),
+  loadOpenIssues: (token) => fetchOpenIssues({ token, repo: REPO }),
   createIssue: (token, issue) => createIssue({ token, repo: REPO }, issue),
   moveTask: (token, number, status) => moveTask({ token, repo: REPO }, number, status),
   db,

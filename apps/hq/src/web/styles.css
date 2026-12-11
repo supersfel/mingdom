@@ -5160,3 +5160,246 @@ button.meal-picks__label[aria-expanded='true'] {
   color: var(--primary-text);
   white-space: nowrap;
 }
+
+/* ───────────── Reels report (#321) ───────────── */
+.rr {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+}
+@media (min-width: 600px) {
+  .rr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rr-wide {
+    grid-row: span 3;
+  }
+}
+.rr .ops {
+  margin: 0;
+}
+.rr-card {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.rr-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+.rr-label {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 600;
+}
+.rr-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sub);
+  word-break: keep-all;
+}
+.rr-big {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.rr-next__when {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.rr-next__count {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+.rr-slots {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.rr-slot {
+  display: grid;
+  grid-template-columns: 12px 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.rr-slot__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  box-sizing: border-box;
+}
+.rr-slot__hour {
+  color: var(--sub);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rr-slot__what {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.rr-slot.is-done .rr-slot__dot {
+  background: var(--green);
+  border-color: var(--green);
+}
+.rr-slot.is-making .rr-slot__dot,
+.rr-slot.is-next .rr-slot__dot {
+  border-color: var(--primary);
+}
+.rr-slot.is-making .rr-slot__dot {
+  background: var(--primary);
+  animation: rr-pulse 1.2s ease-in-out infinite;
+}
+.rr-slot.is-next .rr-slot__what {
+  color: var(--primary-text);
+}
+.rr-slot.is-missed .rr-slot__what,
+.rr-slot.is-later .rr-slot__what,
+.rr-slot.is-rest .rr-slot__what {
+  color: var(--sub);
+  font-weight: 500;
+}
+@keyframes rr-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rr-slot.is-making .rr-slot__dot {
+    animation: none;
+  }
+}
+.rr-alerts ul,
+.rr-log,
+.rr-links,
+.rr-videos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.rr-alerts {
+  background: var(--red-soft);
+}
+.rr-alert {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.rr-nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.rr-video {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  margin: 0 -8px;
+  border-radius: 14px;
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.12s ease;
+}
+.rr-video:active {
+  transform: scale(0.98);
+  background: var(--press);
+}
+.rr-video.is-top {
+  background: var(--primary-soft);
+}
+.rr-video__thumb {
+  width: 48px;
+  aspect-ratio: 9 / 16;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--press);
+}
+.rr-video__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rr-video__meta {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.rr-video__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rr-video__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.rr-video__date {
+  font-size: 12px;
+  color: var(--sub);
+}
+.rr-video__nums {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+}
+.rr-video__nums strong {
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.rr-video__nums span {
+  font-size: 12px;
+  color: var(--sub);
+  white-space: nowrap;
+}
+.rr-log li {
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+.rr-why {
+  font-size: 13px;
+  color: var(--sub);
+  line-height: 1.45;
+}
+.rr-links li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+}

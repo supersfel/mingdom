@@ -18,7 +18,9 @@ import {
   withSent,
 } from '../shared/reels.ts';
 import { etaLabel, JOURNAL_URL, type ChannelOps } from '../shared/reels-ops.ts';
+import type { ReelAlert } from '../shared/reels-report.ts';
 import { relativeTimeKo } from '../shared/time.ts';
+import { ReelsReport } from './reels-report.tsx';
 import { notePosted, usePosted } from './posted.ts';
 import { browserShareDeps, shareVideo, type ShareResult } from './share.ts';
 import { BottomSheet, useWide } from './tickets.tsx';
@@ -30,6 +32,7 @@ function useReels() {
   const [reels, setReels] = useState<Reel[] | null>(null);
   const [requests, setRequests] = useState<ReelRequest[]>([]);
   const [ops, setOps] = useState<ChannelOps | null>(null);
+  const [alerts, setAlerts] = useState<ReelAlert[]>([]);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -43,10 +46,12 @@ function useReels() {
           reels: Reel[];
           requests?: ReelRequest[];
           ops?: ChannelOps | null;
+          alerts?: ReelAlert[];
         };
         setReels(Array.isArray(body.reels) ? body.reels : []);
         setRequests(Array.isArray(body.requests) ? body.requests : []);
         setOps(body.ops ?? null);
+        setAlerts(Array.isArray(body.alerts) ? body.alerts : []);
         setFailed(false);
       })
       .catch((e: unknown) => {
@@ -57,7 +62,7 @@ function useReels() {
   }, []);
 
   useEffect(() => load(), [load]);
-  return { reels, requests, ops, failed, loading, reload: load };
+  return { reels, requests, ops, alerts, failed, loading, reload: load };
 }
 
 /** Files a request (an issue the PC picks up). Throws so the sheet can say it failed. */
@@ -175,7 +180,7 @@ export function ChannelOpsCard({ ops, folded = false }: { ops: ChannelOps; folde
 
 /** Opened from the projects tab (like 여행), not a bottom tab of its own. */
 export function ReelsScreen({ onExit }: { onExit: () => void }) {
-  const { reels, requests, ops, failed, loading, reload } = useReels();
+  const { reels, requests, ops, alerts, failed, loading, reload } = useReels();
   const [sent, setSent] = useState<ReelRequest[]>([]);
   const onRequest = useCallback(
     async (input: ReelRequestInput) => {
@@ -198,14 +203,15 @@ export function ReelsScreen({ onExit }: { onExit: () => void }) {
       >
         ← 프로젝트
       </m.button>
-      <ScreenHeader eyebrow="오늘의 릴스" title="릴스" loading={loading} onRefresh={reload} />
+      <ScreenHeader eyebrow="릴스·쇼츠 채널" title="릴스" loading={loading} onRefresh={reload} />
       {reels ? (
-        <ReelsView
+        <ReelsProject
           reels={reels}
           requests={shownRequests}
           onRequest={onRequest}
           now={new Date()}
           ops={ops}
+          alerts={alerts}
         />
       ) : failed ? (
         <ErrorState onRetry={reload} reason="릴스를 불러오지 못했어요" />
@@ -220,6 +226,119 @@ const length = (r: Reel) =>
   `${formatLabel(r.format)}${r.seconds !== null ? ` · ${Math.round(r.seconds)}초` : ''}`;
 
 type View = 'today' | 'all';
+type Tab = 'report' | 'videos' | 'requests';
+const TABS: [Tab, string][] = [
+  ['report', '현황'],
+  ['videos', '영상'],
+  ['requests', '요청'],
+];
+
+/** The reels project: report first (#321), then the videos, then requests. */
+export function ReelsProject({
+  reels,
+  requests,
+  onRequest,
+  now,
+  ops,
+  alerts,
+}: {
+  reels: Reel[];
+  requests: ReelRequest[];
+  onRequest: (input: ReelRequestInput) => Promise<void>;
+  now: Date;
+  ops: ChannelOps | null;
+  alerts: ReelAlert[];
+}) {
+  const [tab, setTab] = useState<Tab>('report');
+  return (
+    <>
+      <LayoutGroup id="reels-tabs">
+        <div className="segments" role="tablist" aria-label="릴스 보기">
+          {TABS.map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              aria-selected={tab === key}
+              className={`segments__item ${tab === key ? 'is-active' : ''}`}
+              onClick={() => setTab(key)}
+            >
+              {tab === key && (
+                <m.span layoutId="reels-tab-pill" className="segments__pill" transition={spring} />
+              )}
+              <span className="segments__text">
+                {label}
+                {key === 'requests' && requests.length > 0 && (
+                  <span className="segments__count"> {requests.length}</span>
+                )}
+              </span>
+            </button>
+          ))}
+        </div>
+      </LayoutGroup>
+      {tab === 'report' && <ReelsReport reels={reels} ops={ops} alerts={alerts} now={now} />}
+      {tab === 'videos' && (
+        <ReelsView reels={reels} requests={[]} onRequest={onRequest} now={now} listOnly />
+      )}
+      {tab === 'requests' && (
+        <div className="reels">
+          <div className="reels__main">
+            <RequestsPanel requests={requests} onRequest={onRequest} />
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** The ask button and the waiting requests. */
+function RequestsPanel({
+  requests,
+  onRequest,
+}: {
+  requests: ReelRequest[];
+  onRequest: (input: ReelRequestInput) => Promise<void>;
+}) {
+  const [asking, setAsking] = useState(false);
+  const stopAsking = useCallback(() => setAsking(false), []);
+  return (
+    <>
+      <m.button
+        type="button"
+        className="reel-ask"
+        whileTap={{ scale: 0.97 }}
+        onClick={() => setAsking(true)}
+      >
+        <span aria-hidden>✨</span> 새로 만들어 줘
+      </m.button>
+      {requests.length > 0 ? (
+        <ul className="reel-requests" aria-label="요청한 릴스">
+          {requests.map((q) => (
+            <li key={q.number} className="reel-request">
+              <span className="reel-request__topic">{q.topic || '오늘 화제에서 골라요'}</span>
+              <span className="reel-request__meta">
+                {q.format !== 'auto' && <span className="reel-chip">{formatLabel(q.format)}</span>}
+                <span className={`reel-chip ${q.making ? 'is-new' : ''}`}>
+                  {q.making ? '만드는 중' : '대기 중'}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="reels__none">
+          <span aria-hidden>💡</span>
+          만들고 싶은 주제가 있으면 요청해 주세요.
+          <br />
+          다음 자동 실행 때 먼저 만들어요.
+        </p>
+      )}
+      <BottomSheet open={asking} onClose={stopAsking}>
+        {(titleId) => <RequestForm titleId={titleId} onRequest={onRequest} onDone={stopAsking} />}
+      </BottomSheet>
+    </>
+  );
+}
 
 /** List + player. Unfolded: list left of the fold, player right. Cover: tap opens a sheet. */
 export function ReelsView({
@@ -228,6 +347,7 @@ export function ReelsView({
   onRequest,
   now,
   ops = null,
+  listOnly = false,
 }: {
   reels: Reel[];
   requests: ReelRequest[];
@@ -235,11 +355,13 @@ export function ReelsView({
   now: Date;
   /** The channel's running numbers (#423); hidden until the first daily report. */
   ops?: ChannelOps | null;
+  /** Inside the project tabs: the report and requests live in their own tabs. */
+  listOnly?: boolean;
 }) {
   const wide = useWide();
   const [asking, setAsking] = useState(false);
   const stopAsking = useCallback(() => setAsking(false), []);
-  const ask = (
+  const ask = listOnly ? null : (
     <>
       {ops && <ChannelOpsCard ops={ops} folded={!wide} />}
       <m.button

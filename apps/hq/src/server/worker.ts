@@ -13,6 +13,7 @@ import { runNotify } from './push.ts';
 import {
   createIssue,
   fetchReelRequests,
+  fetchOpenIssues,
   fetchReleases,
   fetchRepoSnapshot,
   moveTask,
@@ -45,6 +46,7 @@ export function createWorkerApp(env: Env, fetchImpl: typeof fetch = fetch): Hono
     loadSnapshot: (token) => fetchRepoSnapshot({ token, repo: env.HQ_REPO, fetchImpl }),
     loadReleases: (token) => fetchReleases({ token, repo: env.HQ_REPO, fetchImpl }),
     loadRequests: (token) => fetchReelRequests({ token, repo: env.HQ_REPO, fetchImpl }),
+    loadOpenIssues: (token) => fetchOpenIssues({ token, repo: env.HQ_REPO, fetchImpl }),
     createIssue: (token, issue) => createIssue({ token, repo: env.HQ_REPO, fetchImpl }, issue),
     moveTask: (token, number, status) =>
       moveTask({ token, repo: env.HQ_REPO, fetchImpl }, number, status),
