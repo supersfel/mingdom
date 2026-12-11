@@ -5403,3 +5403,13 @@ button.meal-picks__label[aria-expanded='true'] {
   font-size: 14px;
   font-weight: 600;
 }
+.pin--cafe {
+  border-color: #a0522d;
+}
+.pin--stay {
+  border-color: #14161b;
+  border-radius: 10px;
+}
+.stays__map .trip-pins__map {
+  height: 240px;
+}

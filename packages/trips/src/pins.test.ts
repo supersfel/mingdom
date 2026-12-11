@@ -60,3 +60,26 @@ describe('mapPins', () => {
     expect(mapPins([place('a')], []).bounds).toBeNull();
   });
 });
+
+describe('stay pins (사용자 2026-12-11 "숙소 찾을 때 도움될 듯")', () => {
+  it('adds hotels as 🏨 pins inside the bounds, the chosen one marked', () => {
+    const { pins, bounds } = mapPins(
+      [place('a', { lat: 35.1, lng: 136.9 })],
+      [],
+      [
+        { id: 'h1', name: '호텔', coord: { lat: 35.2, lng: 137.0 } },
+        { id: 'h2', name: '좌표 없음' },
+      ],
+      'h1',
+    );
+    const hotel = pins.find((p) => p.id === 'h1')!;
+    expect(hotel.category).toBe('stay');
+    expect(hotel.picked).toBe(true);
+    expect(pins.some((p) => p.id === 'h2')).toBe(false);
+    // Framed on the hotels, not on every sight.
+    expect(bounds).toEqual([
+      [35.2, 137.0],
+      [35.2, 137.0],
+    ]);
+  });
+});

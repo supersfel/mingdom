@@ -5,13 +5,19 @@ import {
   mapUrl,
   markBooked,
   stayChoice,
+  picksOf,
+  type Place,
   type Stay,
   type StayNight,
 } from '@mingdom/trips';
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
+import { retryAfterDeploy } from './reload-on-stale.ts';
 import { Disclosure } from './trips-detail.tsx';
 import { NotesPanel } from './trips-notes.tsx';
 import type { TripStore } from './trip-store.ts';
+
+const TripMap = lazy(() => retryAfterDeploy(() => import('./trip-map.tsx')));
+const AREA_OF: Record<StayNight['id'], Place['area']> = { nagoya: 'nagoya', gero: 'gero' };
 
 /** Where to sleep: candidates per night group, my choice, booked or not, and how to book. */
 export function StaysView({
@@ -76,9 +82,17 @@ function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; st
       ) : (
         <p className="stays__advice">{night.advice}</p>
       )}
+      <StayMap
+        night={night}
+        list={list}
+        store={store}
+        chosen={choice.id}
+        onSelect={(id) => setOpen(id)}
+      />
       <ul className="stays__list">
         {list.map((s) => (
           <StayRow
+            pinned={!!s.coord}
             key={s.id}
             stay={s}
             chosen={s.id === choice.id}
@@ -94,13 +108,62 @@ function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; st
   );
 }
 
+/** The night's hotels (🏨) with that area's candidates around them, to see what is close (사용자 2026-12-11). */
+function StayMap({
+  night,
+  list,
+  store,
+  chosen,
+  onSelect,
+}: {
+  night: StayNight;
+  list: Stay[];
+  store: TripStore;
+  chosen: string | null;
+  onSelect: (id: string) => void;
+}) {
+  const picks = picksOf(store.course);
+  const places = store.places.filter((p) => p.area === AREA_OF[night.id] && p.coord);
+  const ids = new Set(list.map((s) => s.id));
+  const [picked, setPicked] = useState<string | null>(null);
+  const near = places.find((p) => p.id === picked);
+  return (
+    <div className="stays__map">
+      <Suspense
+        fallback={<div className="trip-pins__map trip-pins__loading">지도 불러오는 중…</div>}
+      >
+        <TripMap
+          places={places}
+          picks={picks}
+          stays={list}
+          chosenStay={chosen}
+          selected={picked}
+          label={`${night.label} 숙소 지도`}
+          onSelect={(id) => {
+            setPicked(id);
+            if (ids.has(id)) onSelect(id);
+          }}
+        />
+      </Suspense>
+      <p className="places__count">
+        {near
+          ? `${near.name} · 핀을 누르면 이름이 보여요`
+          : `🏨 숙소 ${list.filter((s) => s.coord).length}곳과 주변 후보 ${places.length}곳 · ♥ 고른 곳·내 선택은 빨간 테두리`}
+        {list.some((s) => !s.coord) && ' · 위치를 확인 못 한 숙소는 목록에만 있어요'}
+      </p>
+    </div>
+  );
+}
+
 function StayRow({
+  pinned,
   stay,
   chosen,
   open,
   onToggle,
   onChoose,
 }: {
+  pinned: boolean;
   stay: Stay;
   chosen: boolean;
   open: boolean;
@@ -120,6 +183,7 @@ function StayRow({
           {stay.name}
           {stay.best && <span className="tag tag--rank">추천</span>}
           {chosen && <span className="tag tag--green">내 선택</span>}
+          {!pinned && <span className="tag">지도 핀 없음</span>}
         </span>
         <span className="stay__meta">
           {stay.near} · <b>{stay.price}</b>
