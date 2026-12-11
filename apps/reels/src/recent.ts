@@ -3,6 +3,8 @@ export interface RawRelease {
   tag_name: string;
   name: string | null;
   created_at: string;
+  /** When the release was published; created_at is the tagged commit's time (#360). */
+  published_at?: string | null;
 }
 
 export interface RecentReel {
@@ -18,12 +20,13 @@ const kstDay = (t: number) => new Date(t + 9 * 3_600_000).toISOString().slice(0,
 export function recentReels(releases: RawRelease[], now: Date, days: number): RecentReel[] {
   const since = now.getTime() - days * DAY;
   return releases
-    .filter((r) => r.tag_name.startsWith('reels/') && Date.parse(r.created_at) >= since)
+    .filter((r) => r.tag_name.startsWith('reels/'))
     .map((r) => ({
       title: r.name ?? r.tag_name,
-      at: r.created_at,
+      at: r.published_at ?? r.created_at,
       format: r.tag_name.split('-').pop() ?? '',
     }))
+    .filter((r) => Date.parse(r.at) >= since)
     .sort((a, b) => b.at.localeCompare(a.at));
 }
 
