@@ -3,7 +3,7 @@
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import type { UploadMetadata } from '../youtube.ts';
+import { commentThreadBody, type UploadMetadata } from '../youtube.ts';
 
 const DIR = join(homedir(), '.mingdom');
 const TOKEN = join(DIR, 'youtube-token.json');
@@ -142,4 +142,15 @@ export async function channelStats(
       ?.statistics ?? {};
   const num = (x?: string) => (x && /^\d+$/.test(x) ? Number(x) : 0);
   return { subs: num(s.subscriberCount), views: num(s.viewCount), videos: num(s.videoCount) };
+}
+
+/** Posts the channel's own top-level comment (commentThreads.insert, 50 quota units, #432). */
+export async function postComment(token: string, videoId: string, text: string): Promise<string> {
+  const res = await fetch('https://www.googleapis.com/youtube/v3/commentThreads?part=snippet', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+    body: JSON.stringify(commentThreadBody(videoId, text)),
+  });
+  if (!res.ok) throw new Error(`comment failed: ${res.status}`);
+  return ((await res.json()) as { id?: string }).id ?? '';
 }

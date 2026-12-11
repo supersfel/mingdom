@@ -14,6 +14,8 @@ export const SCOPES = [
   UPLOAD_SCOPE,
   'https://www.googleapis.com/auth/yt-analytics.readonly',
   'https://www.googleapis.com/auth/yt-analytics-monetary.readonly',
+  // Comments (#432): the channel starts each thread with its vote question.
+  'https://www.googleapis.com/auth/youtube.force-ssl',
 ];
 export type Privacy = 'public' | 'private' | 'unlisted';
 
@@ -120,3 +122,30 @@ export function statsFromApi(json: unknown): Record<string, VideoStats> {
   }
   return out;
 }
+
+/* ───────────── Seed comment (#432) ───────────── */
+
+const SEEDED = /<!-- reel-comment (\{.*?\}) -->/;
+
+/**
+ * The channel's own first comment: the vote block of the caption (between the title and the
+ * "재구성" note). An empty thread makes people hesitate; a question to answer starts it.
+ */
+export function seedCommentText(body: string): string | null {
+  const blocks = body.split(/\r?\n\r?\n/).map((b) => b.trim());
+  const ask = blocks[1];
+  if (!ask || ask.startsWith('※') || ask.startsWith('<!--') || ask.startsWith('#')) return null;
+  return ask.slice(0, 500);
+}
+
+export const readSeeded = (body: string) => SEEDED.test(body);
+
+export function withSeeded(body: string, rec: { youtube: string; at: string }): string {
+  if (readSeeded(body)) return body;
+  const line = `<!-- reel-comment ${JSON.stringify({ youtube: rec.youtube, at: rec.at })} -->\n`;
+  return body.endsWith('\n') ? body + line : `${body}\n${line}`;
+}
+
+export const commentThreadBody = (videoId: string, text: string) => ({
+  snippet: { videoId, topLevelComment: { snippet: { textOriginal: text } } },
+});
