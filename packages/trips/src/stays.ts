@@ -23,6 +23,8 @@ export interface Stay {
   /** My first choice for that night group. */
   best?: boolean;
   map: string;
+  /** From OpenStreetMap only, never guessed; missing = no pin. */
+  coord?: { lat: number; lng: number; source: string };
   links: { label: string; url: string }[];
   checked: string;
 }
@@ -75,6 +77,11 @@ export const STAYS: Stay[] = [
     price: '2인 1실 1인당 약 13,000엔 (2박 합계 기준 표시)',
     why: '역 건물 안이라 비 오거나 짐 많을 때 가장 편해요. 전망 좋은 고층.',
     map: '名古屋JRゲートタワーホテル',
+    coord: {
+      lat: 35.1722678,
+      lng: 136.8827586,
+      source: 'https://www.openstreetmap.org/way/51080885',
+    },
     links: [
       {
         label: 'KNT (가격·예약)',
@@ -93,6 +100,11 @@ export const STAYS: Stay[] = [
     price: '가격 자료를 못 찾았어요 (예약 사이트에서 날짜로 확인)',
     why: '고층 대욕장이 있는 중상급 호텔. 저녁에 몸 녹이기 좋아요.',
     map: '三井ガーデンホテル名古屋プレミア',
+    coord: {
+      lat: 35.169905,
+      lng: 136.8867198,
+      source: 'https://www.openstreetmap.org/node/9480399658',
+    },
     links: [{ label: '자란 (가격·예약)', url: 'https://www.jalan.net/yad328255/' }],
     checked: CHECKED,
   },
@@ -126,6 +138,11 @@ export const STAYS: Stay[] = [
     why: '천연온천 대욕장. 사카에 저녁 동선은 좋지만 나고야역까지 지하철을 타야 해요.',
     access: '지하철 후시미역 2번 출구 도보 4분, 사카에역 8번 출구 도보 8분',
     map: 'ドーミーインPREMIUM名古屋栄',
+    coord: {
+      lat: 35.1692388,
+      lng: 136.9011339,
+      source: 'https://www.openstreetmap.org/node/4461543790',
+    },
     links: [{ label: '자란 (가격·예약)', url: 'https://www.jalan.net/yad301996/' }],
     checked: CHECKED,
   },
@@ -141,6 +158,11 @@ export const STAYS: Stay[] = [
     best: true,
     access: 'JR 다카야마본선 게로역 도보 3분 · 체크인 14:00 / 체크아웃 11:00',
     map: '下呂温泉 水明館',
+    coord: {
+      lat: 35.8051407,
+      lng: 137.2413245,
+      source: 'https://www.openstreetmap.org/node/5038001190',
+    },
     links: [{ label: 'KNT (가격·예약)', url: 'https://www.knt.co.jp/yado/sp/suimeikan/' }],
     checked: CHECKED,
   },
@@ -155,6 +177,11 @@ export const STAYS: Stay[] = [
     why: '국가 등록 유형문화재 건물, 식사 평이 좋아요. 역에서 걸어 20분이라 송영 확인.',
     access: '게로역 도보 20분 (송영 여부는 예약 때 확인)',
     map: '湯之島館',
+    coord: {
+      lat: 35.8120652,
+      lng: 137.2416892,
+      source: 'https://www.openstreetmap.org/node/4199694891',
+    },
     links: [{ label: '잇큐 (가격·예약)', url: 'https://www.ikyu.com/theme/h210020/' }],
     checked: CHECKED,
   },

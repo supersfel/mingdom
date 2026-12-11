@@ -1,4 +1,6 @@
-import { mapPins, type Place, type PlaceCategory } from '@mingdom/trips';
+import { mapPins, type Place, type PlaceCategory, type Stay } from '@mingdom/trips';
+
+const NO_STAYS: readonly Stay[] = [];
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useMemo, useRef } from 'react';
@@ -8,7 +10,8 @@ import { useEffect, useMemo, useRef } from 'react';
  * when the 지도 view opens. Tiles: keyless OpenStreetMap, with the attribution its policy asks for.
  */
 
-export const PIN_ICON: Record<PlaceCategory, string> = {
+export const PIN_ICON: Record<PlaceCategory | 'stay', string> = {
+  stay: '🏨',
   sight: '🏯',
   indoor: '🏛️',
   food: '🍜',
@@ -26,16 +29,26 @@ export default function TripMap({
   picks,
   selected,
   onSelect,
+  stays = NO_STAYS,
+  chosenStay = null,
+  label = '후보 장소 지도',
 }: {
   places: Place[];
   picks: string[];
   selected: string | null;
   onSelect: (id: string) => void;
+  /** Hotels as 🏨 pins (숙소 탭). */
+  stays?: readonly Stay[];
+  chosenStay?: string | null;
+  label?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const layer = useRef<L.LayerGroup | null>(null);
-  const { pins, bounds } = useMemo(() => mapPins(places, picks), [places, picks]);
+  const { pins, bounds } = useMemo(
+    () => mapPins(places, picks, stays, chosenStay),
+    [places, picks, stays, chosenStay],
+  );
   const select = useRef(onSelect);
   select.current = onSelect;
 
@@ -124,5 +137,5 @@ export default function TripMap({
     return () => ro.disconnect();
   }, [fitKey]);
 
-  return <div ref={box} className="trip-pins__map" role="region" aria-label="후보 장소 지도" />;
+  return <div ref={box} className="trip-pins__map" role="region" aria-label={label} />;
 }

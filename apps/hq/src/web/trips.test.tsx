@@ -1221,6 +1221,23 @@ describe('trips tab', () => {
   });
 
   describe('숙소 (사용자 2026-12-10)', () => {
+    it('shows the hotels on a map with the area places; a hotel pin opens that hotel', async () => {
+      stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '숙소' }));
+      const map = await screen.findByRole('region', { name: '게로 1박 · 1/14 숙소 지도' });
+      (await within(map).findByTitle('스이메이칸')).focus();
+      await user.keyboard('{Enter}');
+      const gero = screen.getByRole('region', { name: '게로 1박 · 1/14' });
+      expect(within(gero).getByRole('button', { name: '스이메이칸 자세히 보기' })).toHaveAttribute(
+        'aria-expanded',
+        'true',
+      );
+      expect(within(gero).getAllByText('지도 핀 없음').length).toBeGreaterThan(0);
+    });
+
     it('shows candidates with price, how to book, and keeps my choice and booking', async () => {
       const { db } = stubApi();
       const user = userEvent.setup();
@@ -1228,7 +1245,7 @@ describe('trips tab', () => {
       await openTrip(user);
       await user.click(screen.getByRole('tab', { name: '숙소' }));
       expect(screen.queryByRole('tablist', { name: '여행 날짜' })).toBeNull();
-      const gero = screen.getByRole('region', { name: /게로 1박/ });
+      const gero = screen.getByRole('region', { name: '게로 1박 · 1/14' });
       const row = within(gero).getByRole('button', { name: '스이메이칸 자세히 보기' });
       expect(row).toHaveTextContent('19,800엔');
       await user.click(row);

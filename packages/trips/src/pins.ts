@@ -7,7 +7,7 @@ export interface Pin {
   name: string;
   lat: number;
   lng: number;
-  category: PlaceCategory;
+  category: PlaceCategory | 'stay';
   picked: boolean;
 }
 
@@ -16,8 +16,21 @@ export type Bounds = [[number, number], [number, number]];
 export function mapPins(
   places: readonly Place[],
   picks: readonly string[],
+  /** Hotels to show too (숙소 탭), the chosen one marked like a pick. */
+  stays: readonly { id: string; name: string; coord?: { lat: number; lng: number } }[] = [],
+  chosenStay: string | null = null,
 ): { pins: Pin[]; missing: number; bounds: Bounds | null } {
   const pins: Pin[] = [];
+  for (const s of stays) {
+    if (!s.coord) continue;
+    pins.push({
+      ...s.coord,
+      id: s.id,
+      name: s.name,
+      category: 'stay',
+      picked: s.id === chosenStay,
+    });
+  }
   for (const p of places) {
     if (!p.coord) continue;
     pins.push({
@@ -31,11 +44,16 @@ export function mapPins(
   }
   // Picked pins last, so they are drawn on top of the rest.
   pins.sort((a, b) => Number(a.picked) - Number(b.picked));
-  const bounds: Bounds | null = pins.length
+  // With hotels on the map, frame the hotels: the sights around them stay visible but far ones
+  // (Toyota, the zoo) would zoom the map out until the hotels overlap.
+  const framed = pins.some((p) => p.category === 'stay')
+    ? pins.filter((p) => p.category === 'stay')
+    : pins;
+  const bounds: Bounds | null = framed.length
     ? [
-        [Math.min(...pins.map((p) => p.lat)), Math.min(...pins.map((p) => p.lng))],
-        [Math.max(...pins.map((p) => p.lat)), Math.max(...pins.map((p) => p.lng))],
+        [Math.min(...framed.map((p) => p.lat)), Math.min(...framed.map((p) => p.lng))],
+        [Math.max(...framed.map((p) => p.lat)), Math.max(...framed.map((p) => p.lng))],
       ]
     : null;
-  return { pins, missing: places.length - pins.length, bounds };
+  return { pins, missing: places.filter((p) => !p.coord).length, bounds };
 }
