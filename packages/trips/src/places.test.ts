@@ -61,7 +61,8 @@ describe('PLACES data', () => {
       (p) => !p.coord && !p.id.endsWith('-tour') && !p.id.endsWith('-bus'),
     );
     // Added 2026-12-10; their exact address is not confirmed from a source yet, so no pin.
-    const waiting = ['yokoi-sumiyoshi', 'torigin-honten'];
+    // yuamiya (2026-12-11): no map database has it yet.
+    const waiting = ['yokoi-sumiyoshi', 'torigin-honten', 'yuamiya'];
     // The climbing gyms are in neither Wikidata nor OpenStreetMap: their official address is
     // geocoded by the Japanese government's address search (GSI), never guessed.
     expect(pinless.map((p) => p.id)).toEqual(waiting);
@@ -177,15 +178,19 @@ describe('groupPlaces', () => {
         p('ramen', 'food'),
         p('shut', 'sight', { closedWeekdays: [2] }),
         p('castle', 'sight'),
+        p('tower', 'view'),
+        p('coffee', 'cafe'),
       ],
       '2027-01-12', // Tuesday
     );
+    // Rest and shopping first, sights together (사용자 2026-12-11 "관광만 위주").
     expect(groups.map((g) => [g.key, g.places.map((x) => x.id)])).toEqual([
-      ['sight', ['castle', 'shut']],
+      ['cafe', ['coffee']],
       ['food', ['ramen']],
+      ['sight', ['castle', 'tower', 'shut']],
       ['mine', ['u:1']],
     ]);
-    expect(groups[0]!.label).toContain('둘러보기');
+    expect(groups[0]!.label).toContain('쉬어가기');
   });
 });
 
@@ -246,5 +251,41 @@ describe('추천 순위 (사용자 2026-12-10)', () => {
     const { topPicks } = await import('./places.ts');
     const top = topPicks(PLACES, 3);
     expect(top.map((p) => p.rank!.n)).toEqual([1, 2, 3]);
+  });
+});
+
+describe('카페·쇼핑·걷기 (사용자 2026-12-11)', () => {
+  const byId = (id: string) => PLACES.find((p) => p.id === id)!;
+  it('has cafes and shopping in Nagoya and Gero, with sources and hours', () => {
+    for (const id of ['donki-sakae', 'jr-takashimaya', 'matsuzakaya-nagoya', 'bonbon', 'yuamiya']) {
+      const p = byId(id);
+      expect(p, id).toBeDefined();
+      expect(p.hours, id).toBeTruthy();
+      expect(p.sources.length, id).toBeGreaterThan(0);
+    }
+    expect(byId('donki-sakae').category).toBe('shop');
+    expect(byId('yuamiya').category).toBe('cafe');
+    expect(byId('komeda-unimall').category).toBe('cafe');
+    expect(PLACES.filter((p) => p.category === 'cafe' && p.area === 'gero').length).toBeGreaterThan(
+      0,
+    );
+  });
+  it('marks how much walking each place takes, for every listed place', () => {
+    for (const p of PLACES) expect(p.walk, p.id).toMatch(/^(easy|some|much)$/);
+    expect(byId('yuamiya').walk).toBe('easy');
+    expect(byId('higashiyama').walk).toBe('much');
+  });
+});
+
+describe('나고야 모닝 (사용자 2026-12-11)', () => {
+  it('suggests morning cafes in Nagoya for breakfast on the Gero day, before the train', async () => {
+    const { mealIdeas } = await import('./schedule.ts');
+    const { NAGOYA_2027 } = await import('./nagoya-2027.ts');
+    const day = NAGOYA_2027.days.find((d) => d.date === '2027-01-14')!;
+    const breakfast = day.plan.find((i) => /모닝/.test(i.title))!;
+    expect(breakfast.area).toBe('nagoya');
+    const ideas = mealIdeas(PLACES, [], breakfast.area!, day.date, breakfast.title);
+    expect(ideas.map((p) => p.id)).toContain('komeda-unimall');
+    expect(ideas.every((p) => p.area === 'nagoya' && p.slot === 'morning')).toBe(true);
   });
 });

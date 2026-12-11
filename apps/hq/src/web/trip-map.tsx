@@ -12,6 +12,7 @@ export const PIN_ICON: Record<PlaceCategory, string> = {
   sight: '🏯',
   indoor: '🏛️',
   food: '🍜',
+  cafe: '☕',
   shop: '🛍️',
   view: '🌃',
   onsen: '♨️',
