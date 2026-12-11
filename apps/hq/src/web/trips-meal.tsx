@@ -20,7 +20,8 @@ export function MealPicks({
   ideas: Place[];
   date: string;
   nextStop?: Place | undefined;
-  onAdd: (id: string) => void;
+  /** Missing when the meal is before the day's plan starts (breakfast before the train): info only. */
+  onAdd?: ((id: string) => void) | undefined;
   /** Full place card shown under the cards (folded); null when it opens elsewhere (Fold open). */
   detail: ((place: Place) => ReactNode) | null;
   open: string | null;
@@ -101,14 +102,16 @@ export function MealPicks({
                   >
                     {open === p.id ? '접기' : '자세히'}
                   </button>
-                  <button
-                    type="button"
-                    className="meal-card__add"
-                    aria-label={`${meal}에 ${p.name} 넣기`}
-                    onClick={() => onAdd(p.id)}
-                  >
-                    + 넣기
-                  </button>
+                  {onAdd && (
+                    <button
+                      type="button"
+                      className="meal-card__add"
+                      aria-label={`${meal}에 ${p.name} 넣기`}
+                      onClick={() => onAdd(p.id)}
+                    >
+                      + 넣기
+                    </button>
+                  )}
                 </div>
               </li>
             );

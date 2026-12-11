@@ -18,6 +18,8 @@ export interface PlanItem {
   optionsWhen?: string;
   /** The candidate place (id in PLACES) this idea is about, so it can be picked in one tap. */
   place?: string;
+  /** Where this stop is when it is not the day's area (Nagoya breakfast on the Gero day). */
+  area?: 'nagoya' | 'gero' | 'shirakawa';
 }
 
 /** Situations to filter swap options by. */

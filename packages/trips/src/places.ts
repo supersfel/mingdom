@@ -2,7 +2,10 @@ import { mapUrl } from './plan.ts';
 
 export type PlaceArea = 'nagoya' | 'gero' | 'shirakawa';
 export type PlaceSlot = 'morning' | 'midday' | 'afternoon' | 'evening' | 'night';
-export type PlaceCategory = 'sight' | 'indoor' | 'food' | 'shop' | 'view' | 'onsen' | 'activity';
+export type PlaceCategory =
+  'sight' | 'indoor' | 'food' | 'cafe' | 'shop' | 'view' | 'onsen' | 'activity';
+/** How much walking it takes, my estimate for going with mom (사용자 2026-12-11 "엄마 나이도 있으셔"). */
+export type WalkLoad = 'easy' | 'some' | 'much';
 
 export interface Source {
   label: string;
@@ -46,6 +49,8 @@ export interface Place {
    * "추천", not a fact from a source (`places-rank.ts`, 사용자 2026-12-10 "추천순위").
    */
   rank?: { n: number; why: string };
+  /** Walking load, my estimate (`places-walk.ts`), not a sourced fact. */
+  walk?: WalkLoad;
   /** Free-licensed photo (Wikimedia Commons) with the credit its license requires. */
   photo?: {
     src: string;
@@ -104,36 +109,49 @@ export function routeUrl(
   return `https://www.google.com/maps/dir/?${q}`;
 }
 
-const GROUPS: { key: PlaceCategory | 'mine'; label: string }[] = [
-  { key: 'sight', label: '🏯 둘러보기' },
-  { key: 'view', label: '🌇 전망·야경' },
-  { key: 'indoor', label: '🏛️ 실내 (박물관·체험관)' },
-  { key: 'activity', label: '🧗 체험' },
-  { key: 'food', label: '🍜 먹거리' },
-  { key: 'shop', label: '🛍️ 쇼핑' },
-  { key: 'onsen', label: '♨️ 온천' },
-  { key: 'mine', label: '📌 내가 추가한 곳' },
+/** Softer groups (사용자 2026-12-11: "분류가 너무 하드하고 관광 위주"): how you'd spend the time. */
+const GROUPS: { key: string; label: string; has: (c: PlaceCategory) => boolean }[] = [
+  { key: 'cafe', label: '☕ 쉬어가기 (카페·족욕)', has: (c) => c === 'cafe' },
+  { key: 'shop', label: '🛍️ 쇼핑 (백화점·돈키호테·상점가)', has: (c) => c === 'shop' },
+  { key: 'food', label: '🍜 맛집', has: (c) => c === 'food' },
+  { key: 'sight', label: '🏯 구경하기', has: (c) => c === 'sight' || c === 'view' },
+  {
+    key: 'indoor',
+    label: '🏛️ 실내 구경 (박물관·체험)',
+    has: (c) => c === 'indoor' || c === 'activity',
+  },
+  { key: 'onsen', label: '♨️ 온천', has: (c) => c === 'onsen' },
 ];
+
+export const WALK_LABEL: Record<WalkLoad, string> = {
+  easy: '걷기 적음',
+  some: '걷기 보통',
+  much: '많이 걸어요',
+};
 
 /** Candidates by kind for scanning: fixed order, my places last, places closed that day sink. */
 export function groupPlaces(
   places: readonly Place[],
   date: string,
-): { key: PlaceCategory | 'mine'; label: string; places: Place[] }[] {
+): { key: string; label: string; places: Place[] }[] {
   const rank = (p: Place) => (placeStatus(p, date).kind === 'closed' ? 1 : 0);
-  return GROUPS.map((g) => ({
-    ...g,
-    places: places
-      .filter((p) =>
-        g.key === 'mine' ? p.id.startsWith('u:') : !p.id.startsWith('u:') && p.category === g.key,
-      )
-      .map((p, i) => ({ p, i }))
-      // Open first, then my recommendation order, then as listed.
-      .sort(
-        (a, b) => rank(a.p) - rank(b.p) || (a.p.rank?.n ?? 999) - (b.p.rank?.n ?? 999) || a.i - b.i,
-      )
-      .map(({ p }) => p),
-  })).filter((g) => g.places.length > 0);
+  return [...GROUPS, { key: 'mine', label: '📌 내가 추가한 곳', has: () => false }]
+    .map(({ key, label, has }) => ({
+      key,
+      label,
+      places: places
+        .filter((p) =>
+          key === 'mine' ? p.id.startsWith('u:') : !p.id.startsWith('u:') && has(p.category),
+        )
+        .map((p, i) => ({ p, i }))
+        // Open first, then my recommendation order, then as listed.
+        .sort(
+          (a, b) =>
+            rank(a.p) - rank(b.p) || (a.p.rank?.n ?? 999) - (b.p.rank?.n ?? 999) || a.i - b.i,
+        )
+        .map(({ p }) => p),
+    }))
+    .filter((g) => g.places.length > 0);
 }
 
 /** The recommended places in order (1 = best), the top `limit`. */

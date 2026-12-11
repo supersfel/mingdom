@@ -24,6 +24,7 @@ import {
   type SwapOption,
   type Tag,
 } from '@mingdom/trips';
+import { WALK_LABEL } from '@mingdom/trips';
 import { BottomSheet, useWide } from './tickets.tsx';
 import type { TripStore } from './trip-store.ts';
 import { NotesPanel, ReviewForm } from './trips-notes.tsx';
@@ -43,7 +44,8 @@ export const CATEGORY_LABEL: Record<PlaceCategory, string> = {
   view: '🌇 전망·야경',
   indoor: '🏛️ 실내',
   activity: '🧗 체험',
-  food: '🍜 먹거리',
+  food: '🍜 맛집',
+  cafe: '☕ 카페·쉬기',
   shop: '🛍️ 쇼핑',
   onsen: '♨️ 온천',
 };
@@ -470,6 +472,14 @@ export function PlaceDetail({
           <div className="pd__tags">
             {!mine && <span className="tag">{CATEGORY_LABEL[place.category]}</span>}
             {place.stay && <span className="tag">약 {place.stay}분</span>}
+            {place.walk && (
+              <span
+                className={`tag ${place.walk === 'easy' ? 'tag--green' : place.walk === 'much' ? 'tag--warn' : ''}`}
+                title="엄마랑 갈 때 기준, 제 어림이에요"
+              >
+                {WALK_LABEL[place.walk]}
+              </span>
+            )}
             {status.kind === 'closed' && <span className="tag tag--red">이날 휴관</span>}
             {status.kind === 'check' && <span className="tag tag--warn">확인 필요</span>}
           </div>
@@ -662,6 +672,7 @@ const CATEGORY_ICON: Record<PlaceCategory, string> = {
   indoor: '🏛️',
   activity: '🧗',
   food: '🍜',
+  cafe: '☕',
   shop: '🛍️',
   onsen: '♨️',
 };
@@ -730,6 +741,8 @@ export function PlaceRow({
             {status.kind === 'closed' && <span className="tag tag--red">휴관</span>}
             {status.kind === 'check' && <span className="tag tag--warn">확인</span>}
             {place.rank && <span className="tag tag--rank">추천 {place.rank.n}</span>}
+            {place.walk === 'easy' && <span className="tag tag--green">걷기 적음</span>}
+            {place.walk === 'much' && <span className="tag tag--warn">많이 걸어요</span>}
             {review && <span className="cand__star">★{review.rating}</span>}
           </span>
           <span className={`cand__meta ${note && !note.ok ? 'is-warn' : ''}`}>

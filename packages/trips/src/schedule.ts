@@ -106,7 +106,11 @@ export function mealIdeas(
   const meal = MEALS.find((m) => m.word.test(title));
   if (!meal) return [];
   return fillersFor(
-    places.filter((p) => p.category === 'food' && meal.slots.includes(p.slot ?? 'afternoon')),
+    places.filter(
+      (p) =>
+        (p.category === 'food' || p.category === 'cafe') &&
+        meal.slots.includes(p.slot ?? 'afternoon'),
+    ),
     picked,
     area,
     date,

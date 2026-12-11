@@ -333,12 +333,16 @@ function Candidates({
 }) {
   const [area, setArea] = useState<PlaceArea | null>(null);
   const [onlyPicked, setOnlyPicked] = useState(false);
+  // 엄마랑 편한 곳만 (사용자 2026-12-11 "엄마 나이도 있으셔").
+  const [easyOnly, setEasyOnly] = useState(false);
   const [view, setView] = useState<'rank' | 'kind' | 'near' | 'map'>('rank');
   const [openId, setOpenId] = useState<string | null>(null);
   const picks = picksOf(store.course);
   const places = store.places.filter(
     (p) =>
-      (!area || p.area === area || p.id.startsWith('u:')) && (!onlyPicked || picks.includes(p.id)),
+      (!area || p.area === area || p.id.startsWith('u:')) &&
+      (!onlyPicked || picks.includes(p.id)) &&
+      (!easyOnly || p.walk === 'easy'),
   );
   const groups = groupPlaces(places, date);
   // 추천순: my ranking first, the rest after; closed that day goes last (사용자 2026-12-10).
@@ -372,6 +376,14 @@ function Candidates({
             onClick={() => setOnlyPicked(!onlyPicked)}
           >
             ♥ 고른 곳 {picks.length}
+          </button>
+          <button
+            type="button"
+            aria-pressed={easyOnly}
+            className={`trip-chip ${easyOnly ? 'is-active' : ''}`}
+            onClick={() => setEasyOnly(!easyOnly)}
+          >
+            🪑 걷기 적은 곳
           </button>
         </div>
         <div className="segments places__view" role="radiogroup" aria-label="보기">
@@ -887,11 +899,17 @@ function ScheduleView({
     const decided = timeline.some(
       (t) =>
         t.kind === 'place' &&
-        byId.get(t.row.id)?.category === 'food' &&
+        ['food', 'cafe'].includes(byId.get(t.row.id)?.category ?? '') &&
         Math.abs(t.row.start - e.time) <= 90,
     );
     if (decided) return null;
-    const ideas = mealIdeas(store.places, picksOf(course), theme, date, e.item.title);
+    const ideas = mealIdeas(
+      store.places,
+      picksOf(course),
+      e.item.area ?? theme,
+      date,
+      e.item.title,
+    );
     if (!ideas.length) return null;
     const after = timeline.slice(at + 1).find((t) => t.kind === 'place');
     return (
@@ -900,7 +918,7 @@ function ScheduleView({
         ideas={ideas}
         date={date}
         nextStop={after?.kind === 'place' ? byId.get(after.row.id) : undefined}
-        onAdd={(id) => fillGap(at, id)}
+        onAdd={e.time < toMinutes(day.start ?? '09:30') ? undefined : (id) => fillGap(at, id)}
         open={picked?.startsWith('meal:') ? picked.slice(5) : null}
         onOpen={(id) => setPicked(id ? `meal:${id}` : null)}
         // Fold open shows it in the right panel like every other row.

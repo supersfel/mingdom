@@ -1,4 +1,5 @@
 import { PLACE_RANKS } from './places-rank.ts';
+import { PLACE_WALK } from './places-walk.ts';
 import type { Place } from './places.ts';
 import { PLACE_PHOTOS } from './places-photos.ts';
 
@@ -789,8 +790,9 @@ const BASE: Place[] = [
     ja: 'コメダ珈琲店 ユニモール店',
     area: 'nagoya',
     near: '나고야역',
-    category: 'food',
-    blurb: '음료만 시켜도 오전 11시까지 토스트 무료. 나고야식 아침.',
+    category: 'cafe',
+    blurb:
+      '나고야 "모닝" 문화: 음료만 시켜도 오전 11시까지 토스트·삶은 달걀이 따라와요. 푹신한 소파라 쉬어 가기 좋아요.',
     stay: 40,
     slot: 'morning',
     hours: '7:30–22:00 (모닝은 개점–11:00)',
@@ -813,7 +815,7 @@ const BASE: Place[] = [
     ja: 'コンパル 大須本店',
     area: 'nagoya',
     near: '오스',
-    category: 'food',
+    category: 'cafe',
     blurb: '새우튀김 샌드위치 + 얼음 컵에 직접 붓는 아이스커피. 오스 산책 전에.',
     stay: 40,
     slot: 'morning',
@@ -827,6 +829,111 @@ const BASE: Place[] = [
     coord: { lat: 35.15937, lng: 136.904755, source: gsi('愛知県名古屋市中区大須三丁目20-19') },
     sources: [nagoyaInfo('gourmet/detail/23/'), nagoyaInfo('course/detail/1/')],
     checked: '2026-12-10',
+  },
+  // ── 카페·쉬어가기·쇼핑 (사용자 2026-12-11) ──
+  {
+    id: 'bonbon',
+    name: '찻집 봉봉 (쇼와 레트로 다방)',
+    ja: '洋菓子・喫茶ボンボン',
+    area: 'nagoya',
+    near: '사카에 북쪽 (다카오카)',
+    category: 'cafe',
+    blurb: '1949년부터 이어진 쇼와 분위기 다방. 싼 케이크와 커피로 쉬어 가기 좋아요.',
+    stay: 45,
+    slot: 'morning',
+    hours: '8:00–21:00 (L.O. 20:40)',
+    note: '휴무는 자료마다 "연중무휴"·"부정기"로 달라요. 052-931-0442.',
+    map: '洋菓子・喫茶ボンボン',
+    access: {
+      text: '지하철 사쿠라도리선 다카오카역 도보 5분',
+      source: 'https://www.gltjp.com/ja/directory/item/13486/',
+    },
+    coord: { lat: 35.1776164, lng: 136.914439, source: osm('node/2398078471') },
+    sources: [
+      { label: 'GLTjp (가게 정보)', url: 'https://www.gltjp.com/ja/directory/item/13486/' },
+      { label: '워커플러스 소개', url: 'https://www.walkerplus.com/article/116304/' },
+    ],
+    checked: '2026-12-11',
+  },
+  {
+    id: 'yuamiya',
+    name: '유아미야 (무료 족욕 + 온천 달걀 소프트)',
+    ja: '下呂温泉足湯の里 ゆあみ屋',
+    area: 'gero',
+    category: 'cafe',
+    blurb: '가게 앞 무료 족욕에 앉아 온천 달걀 소프트크림. 걷다가 쉬기 딱 좋아요.',
+    stay: 30,
+    slot: 'afternoon',
+    hours: '9:30–18:00 (기후 관광 사이트는 9:00–21:00, 계절마다 바뀜)',
+    price: '온천 달걀 소프트 약 470~500엔 · 족욕 무료',
+    checkDates: { '2027-01-14': '정기휴일 없이 부정기 휴무라 당일 확인' },
+    note: '0576-25-6040. 영업시간이 자료마다 달라요.',
+    map: 'ゆあみ屋 下呂',
+    access: { text: 'JR 게로역 도보 약 7분', source: 'https://rurubu.jp/andmore/spot/80021390' },
+    sources: [
+      { label: '기후 관광', url: 'https://www.kankou-gifu.jp/gourmet/detail_965.html' },
+      { label: '루루부', url: 'https://rurubu.jp/andmore/spot/80021390' },
+    ],
+    checked: '2026-12-11',
+  },
+  {
+    id: 'donki-sakae',
+    name: '돈키호테 사카에 본점 (24시간)',
+    ja: 'ドン・キホーテ栄本店',
+    area: 'nagoya',
+    near: '사카에',
+    category: 'shop',
+    blurb: '과자·화장품·약·기념품 한 번에. 24시간이라 저녁 먹고 들르기 좋아요. 면세 가능.',
+    stay: 60,
+    slot: 'night',
+    hours: '24시간 · 휴무 없음',
+    note: '0570-060-211. 저녁엔 붐벼요.',
+    map: 'ドン・キホーテ栄本店',
+    access: {
+      text: '지하철 사카에역 1번 출구 바로',
+      source: 'https://www.nagoya-info.jp/souvenir/detail/105/',
+    },
+    coord: { lat: 35.1701176, lng: 136.9064503, source: osm('node/4238538991') },
+    sources: [nagoyaInfo('souvenir/detail/105/')],
+    checked: '2026-12-11',
+  },
+  {
+    id: 'jr-takashimaya',
+    name: 'JR 나고야 다카시마야 (백화점·지하 식품관)',
+    ja: 'ジェイアール名古屋タカシマヤ',
+    area: 'nagoya',
+    near: '나고야역',
+    category: 'shop',
+    blurb: '역과 바로 이어진 백화점. 지하 식품관에서 선물·도시락, 엘리베이터·쉴 곳이 많아요.',
+    stay: 60,
+    slot: 'afternoon',
+    hours: '10:00–20:00 (가게마다 다름) · 부정기 휴무',
+    note: '052-566-1101.',
+    map: 'ジェイアール名古屋タカシマヤ',
+    coord: { lat: 35.1712293, lng: 136.8827244, source: osm('node/3184945624') },
+    sources: [
+      nagoyaInfo('souvenir/detail/78/'),
+      { label: '워커플러스', url: 'https://www.walkerplus.com/spot/ar0623s03455/data.html' },
+    ],
+    checked: '2026-12-11',
+  },
+  {
+    id: 'matsuzakaya-nagoya',
+    name: '마쓰자카야 나고야점 (사카에 백화점)',
+    ja: '松坂屋名古屋店',
+    area: 'nagoya',
+    near: '사카에',
+    category: 'shop',
+    blurb:
+      '사카에 대표 백화점. 지하 식품관에 나고야 명물 과자가 모여 있고 야바초역과 지하로 이어져요.',
+    stay: 60,
+    slot: 'afternoon',
+    hours: '10:00–20:00 (층·가게마다 다름) · 부정기 휴무',
+    note: '남관 일부는 2027년 봄 재개장 공사 중일 수 있어요.',
+    map: '松坂屋名古屋店',
+    coord: { lat: 35.165289, lng: 136.9079101, source: osm('way/51558138') },
+    sources: [{ label: '워커플러스', url: 'https://www.walkerplus.com/spot/ar0623s4581/' }],
+    checked: '2026-12-11',
   },
   // ── 나고야 · 액티비티 ──
   {
@@ -1220,5 +1327,11 @@ const BASE: Place[] = [
 export const PLACES: Place[] = BASE.map((p) => {
   const photo = PLACE_PHOTOS[p.id];
   const rank = PLACE_RANKS[p.id];
-  return { ...p, ...(photo ? { photo } : {}), ...(rank ? { rank } : {}) };
+  const walk = PLACE_WALK[p.id];
+  return {
+    ...p,
+    ...(photo ? { photo } : {}),
+    ...(rank ? { rank } : {}),
+    ...(walk ? { walk } : {}),
+  };
 });

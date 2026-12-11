@@ -1200,6 +1200,26 @@ describe('trips tab', () => {
     });
   });
 
+  describe('엄마랑 편하게 (사용자 2026-12-11)', () => {
+    it('shows cafes and shopping groups, walking tags and a 걷기 적은 곳 filter', async () => {
+      stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      await user.click(screen.getByRole('radio', { name: '종류별' }));
+      expect(screen.getByRole('region', { name: /쉬어가기/ })).toBeInTheDocument();
+      expect(screen.getByRole('region', { name: /쇼핑/ })).toHaveTextContent('돈키호테');
+      await user.click(screen.getByRole('radio', { name: '추천순' }));
+      await user.click(screen.getByRole('button', { name: '🪑 걷기 적은 곳' }));
+      const list = screen.getByRole('list', { name: '추천순' });
+      const rows = within(list).getAllByRole('listitem');
+      expect(rows.length).toBeGreaterThan(3);
+      for (const r of rows) expect(r).toHaveTextContent('걷기 적음');
+      expect(within(list).queryByText(/시라카와고 마을/)).toBeNull();
+    });
+  });
+
   describe('숙소 (사용자 2026-12-10)', () => {
     it('shows candidates with price, how to book, and keeps my choice and booking', async () => {
       const { db } = stubApi();
@@ -1292,7 +1312,7 @@ describe('trips tab', () => {
       await openTrip(user);
       await user.click(screen.getByRole('tab', { name: '후보' }));
       await user.click(screen.getByRole('radio', { name: '종류별' }));
-      const food = screen.getByRole('region', { name: /먹거리/ });
+      const food = screen.getByRole('region', { name: /맛집/ });
       expect(
         within(food).getByRole('button', { name: /아쓰타 호라이켄.* 자세히 보기/ }),
       ).toBeInTheDocument();
