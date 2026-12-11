@@ -225,6 +225,51 @@ describe('GET /api/reels', () => {
   });
 });
 
+describe('GET /api/reels channel ops (#423)', () => {
+  const opsRel = {
+    tag_name: 'reels-ops',
+    name: '릴스 운영 지표',
+    body: '',
+    created_at: '2026-12-11T00:00:00Z',
+    html_url: 'https://github.com/o/r/releases/tag/reels-ops',
+    assets: [
+      { name: 'ops.json', browser_download_url: 'https://github.com/o/r/ops.json', size: 9 },
+    ],
+  };
+  const ops = { updatedAt: '2026-12-11', channel: { subs: 7, views90: 10, pace: {} }, ypp: [] };
+
+  it('adds the channel numbers from ops.json, without listing the release as a reel', async () => {
+    const fetchAsset = vi.fn(async () => new Response(JSON.stringify(ops)));
+    const app = createApp({
+      repo: 'o/r',
+      loadSnapshot: async () => snapshot,
+      loadReleases: async () => [opsRel],
+      fetchAsset,
+      now,
+    });
+    const body = (await (await app.request('/api/reels')).json()) as {
+      reels: unknown[];
+      ops: { subs: number } | null;
+    };
+    expect(body.reels).toEqual([]);
+    expect(body.ops?.subs).toBe(7);
+    expect(fetchAsset).toHaveBeenCalledWith('https://github.com/o/r/ops.json');
+  });
+
+  it('still lists reels when ops.json is missing or broken', async () => {
+    const app = createApp({
+      repo: 'o/r',
+      loadSnapshot: async () => snapshot,
+      loadReleases: async () => [opsRel],
+      fetchAsset: async () => new Response('nope', { status: 500 }),
+      now,
+    });
+    const res = await app.request('/api/reels');
+    expect(res.status).toBe(200);
+    expect(((await res.json()) as { ops: unknown }).ops).toBeNull();
+  });
+});
+
 describe('GET /api/reels/video (#319: phone shares the file to YouTube/Instagram/TikTok)', () => {
   const tag = 'reels/20261208-1606-story';
   const loadReleases = async () => [

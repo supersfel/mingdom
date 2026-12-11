@@ -17,6 +17,7 @@ import {
   type RequestFormat,
   withSent,
 } from '../shared/reels.ts';
+import { etaLabel, JOURNAL_URL, type ChannelOps } from '../shared/reels-ops.ts';
 import { relativeTimeKo } from '../shared/time.ts';
 import { notePosted, usePosted } from './posted.ts';
 import { browserShareDeps, shareVideo, type ShareResult } from './share.ts';
@@ -28,6 +29,7 @@ import { ErrorState, ScreenHeader, Skeleton, listVariants, itemVariants, spring 
 function useReels() {
   const [reels, setReels] = useState<Reel[] | null>(null);
   const [requests, setRequests] = useState<ReelRequest[]>([]);
+  const [ops, setOps] = useState<ChannelOps | null>(null);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -37,9 +39,14 @@ function useReels() {
     fetch('/api/reels', { signal: ctrl.signal })
       .then(async (res) => {
         if (!res.ok) throw new Error(String(res.status));
-        const body = (await res.json()) as { reels: Reel[]; requests?: ReelRequest[] };
+        const body = (await res.json()) as {
+          reels: Reel[];
+          requests?: ReelRequest[];
+          ops?: ChannelOps | null;
+        };
         setReels(Array.isArray(body.reels) ? body.reels : []);
         setRequests(Array.isArray(body.requests) ? body.requests : []);
+        setOps(body.ops ?? null);
         setFailed(false);
       })
       .catch((e: unknown) => {
@@ -50,7 +57,7 @@ function useReels() {
   }, []);
 
   useEffect(() => load(), [load]);
-  return { reels, requests, failed, loading, reload: load };
+  return { reels, requests, ops, failed, loading, reload: load };
 }
 
 /** Files a request (an issue the PC picks up). Throws so the sheet can say it failed. */
@@ -65,11 +72,110 @@ async function sendRequest(input: ReelRequestInput): Promise<number> {
   return number;
 }
 
+/* ───────────── Channel ───────────── */
+
+const pctOf = (x: number) => Math.round(x * 100);
+
+function Bar({ label, value }: { label: string; value: number }) {
+  const pct = pctOf(value);
+  return (
+    <div
+      className="ops-bar"
+      role="progressbar"
+      aria-label={`${label} ${pct}%`}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={pct}
+    >
+      {pct > 0 && <span className="ops-bar__fill" style={{ width: `${pct}%` }} />}
+    </div>
+  );
+}
+
+/** Where the channel stands: subscribers, monetization progress, this week's plan (#423). */
+export function ChannelOpsCard({ ops, folded = false }: { ops: ChannelOps; folded?: boolean }) {
+  const [open, setOpen] = useState(!folded);
+  const ad = ops.gates.find((g) => g.label === '광고 수익') ?? ops.gates.at(-1);
+  const mix = ops.formats.map((f) => `${formatLabel(f.format)} ${pctOf(f.share)}%`).join(' · ');
+  return (
+    <section className="ops" aria-label="채널 현황">
+      <div className="ops__stats">
+        <div>
+          <span className="ops__label">구독자</span>
+          <strong className="ops__big">{ops.subs.toLocaleString('ko-KR')}</strong>
+        </div>
+        <div>
+          <span className="ops__label">90일 조회</span>
+          <strong className="ops__big">{viewsLabel(ops.views90)}</strong>
+        </div>
+        <div>
+          <span className="ops__label">하루 평균</span>
+          <span className="ops__mid">
+            +{ops.subsPerDay.toFixed(1)}명 · {viewsLabel(Math.round(ops.viewsPerDay))}회
+          </span>
+        </div>
+      </div>
+      {!open && (
+        <button
+          type="button"
+          className="ops__more"
+          aria-expanded={false}
+          onClick={() => setOpen(true)}
+        >
+          <span>
+            {ad ? `${ad.label}까지 ${etaLabel(ad)}` : '수익화 진행률'} · 하루 {ops.perDay}개
+          </span>
+          <span aria-hidden>자세히 ›</span>
+        </button>
+      )}
+      {open && (
+        <>
+          <ul className="ops__gates">
+            {ops.gates.map((g) => (
+              <li key={g.label} className="ops__gate">
+                <div className="ops__gate-head">
+                  <span>{g.label}</span>
+                  <span className={g.met ? 'ops__eta is-met' : 'ops__eta'}>{etaLabel(g)}</span>
+                </div>
+                <div className="ops__bars">
+                  <span className="ops__bar-label">구독</span>
+                  <Bar label={`${g.label} 구독`} value={g.subs} />
+                  <span className="ops__bar-label">쇼츠 조회</span>
+                  <Bar label={`${g.label} 쇼츠 조회`} value={g.views} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="ops__plan">
+            <span className="ops__label">이번 전략</span> 하루 {ops.perDay}개 · {mix}
+          </p>
+          {ops.findings.length > 0 && (
+            <ul className="ops__findings">
+              {ops.findings.slice(0, 3).map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          )}
+          {ops.last && (
+            <p className="ops__decision">
+              <span className="ops__label">{ops.last.date.slice(5).replace('-', '/')} 결정</span>{' '}
+              {ops.last.decision}
+            </p>
+          )}
+          <a className="ops__link" href={JOURNAL_URL} target="_blank" rel="noreferrer">
+            운영 일지 ›
+          </a>
+        </>
+      )}
+    </section>
+  );
+}
+
 /* ───────────── Screen ───────────── */
 
 /** Opened from the projects tab (like 여행), not a bottom tab of its own. */
 export function ReelsScreen({ onExit }: { onExit: () => void }) {
-  const { reels, requests, failed, loading, reload } = useReels();
+  const { reels, requests, ops, failed, loading, reload } = useReels();
   const [sent, setSent] = useState<ReelRequest[]>([]);
   const onRequest = useCallback(
     async (input: ReelRequestInput) => {
@@ -94,7 +200,13 @@ export function ReelsScreen({ onExit }: { onExit: () => void }) {
       </m.button>
       <ScreenHeader eyebrow="오늘의 릴스" title="릴스" loading={loading} onRefresh={reload} />
       {reels ? (
-        <ReelsView reels={reels} requests={shownRequests} onRequest={onRequest} now={new Date()} />
+        <ReelsView
+          reels={reels}
+          requests={shownRequests}
+          onRequest={onRequest}
+          now={new Date()}
+          ops={ops}
+        />
       ) : failed ? (
         <ErrorState onRetry={reload} reason="릴스를 불러오지 못했어요" />
       ) : (
@@ -115,17 +227,21 @@ export function ReelsView({
   requests,
   onRequest,
   now,
+  ops = null,
 }: {
   reels: Reel[];
   requests: ReelRequest[];
   onRequest: (input: ReelRequestInput) => Promise<void>;
   now: Date;
+  /** The channel's running numbers (#423); hidden until the first daily report. */
+  ops?: ChannelOps | null;
 }) {
   const wide = useWide();
   const [asking, setAsking] = useState(false);
   const stopAsking = useCallback(() => setAsking(false), []);
   const ask = (
     <>
+      {ops && <ChannelOpsCard ops={ops} folded={!wide} />}
       <m.button
         type="button"
         className="reel-ask"
