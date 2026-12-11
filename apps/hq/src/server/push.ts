@@ -1,4 +1,5 @@
 import { Hono, type Context } from 'hono';
+import { userAsks } from '../shared/work.ts';
 import type { D1Like } from './trip-data.ts';
 import {
   createVapidKeys,
@@ -180,6 +181,47 @@ export function newsSince(
   ];
 }
 
+/* ───────────── Alerts (#428) ───────────── */
+
+export interface AlertIssue {
+  number: number;
+  title: string;
+  body?: string | null;
+  labels: { name: string }[];
+  pull_request?: unknown;
+}
+
+const BLOCKED_LABEL = 'blocked';
+
+/**
+ * Things only the user can unblock, told at once: new "- [ ]" items of the ask list (#325) and
+ * issues newly labelled blocked. `seen` is what was there last time; null = first look, which
+ * only remembers (no flood).
+ */
+export function alertsFor(
+  open: AlertIssue[],
+  seen: string[] | null,
+): { messages: PushMessage[]; seen: string[] } {
+  const asks: PushMessage[] = [];
+  const blocks: PushMessage[] = [];
+  const now: string[] = [];
+  const before = new Set(seen ?? []);
+  for (const i of open) {
+    if (i.pull_request) continue;
+    const names = i.labels.map((l) => l.name);
+    for (const a of userAsks(i.body ?? undefined, names)) {
+      now.push(`ask:${a}`);
+      if (!before.has(`ask:${a}`)) asks.push({ title: '확인해 주세요 🙋', body: a, url: '/' });
+    }
+    if (names.includes(BLOCKED_LABEL)) {
+      now.push(`blocked:${i.number}`);
+      if (!before.has(`blocked:${i.number}`))
+        blocks.push({ title: '막혔어요 ⛔', body: `#${i.number} ${i.title}`, url: '/' });
+    }
+  }
+  return { messages: seen === null ? [] : [...asks, ...blocks], seen: now };
+}
+
 /* ───────────── Cron ───────────── */
 
 interface SubRow {
@@ -235,11 +277,15 @@ export async function runNotify({
     return (await res.json()) as T;
   };
   // A failed read leaves `since` alone, so the next tick catches up.
-  const [releases, issues] = await Promise.all([
+  const [releases, issues, open] = await Promise.all([
     get<NewsRelease[]>('releases?per_page=10'),
     get<NewsIssue[]>(`issues?state=closed&per_page=50&since=${encodeURIComponent(since)}`),
+    get<AlertIssue[]>('issues?state=open&per_page=100'),
   ]);
-  const news = newsSince(releases, issues, since);
+  const saved = await getState(db, 'alerts');
+  const alerts = alertsFor(open, saved ? (JSON.parse(saved) as string[]) : null);
+  // Blockers first: they are what the user has to act on.
+  const news = [...alerts.messages, ...newsSince(releases, issues, since)];
 
   let sent = 0;
   let gone = 0;
@@ -257,6 +303,7 @@ export async function runNotify({
       }
     }
   }
+  await setState(db, 'alerts', JSON.stringify(alerts.seen));
   await setState(db, 'since', started);
   return { sent, gone };
 }
