@@ -1,0 +1,361 @@
+/**
+ * Running the reels channel as a business (#423, 사용자 2026-12-11: "스스로 올리고, 반응 보고,
+ * 수익화 되는지 보고, 안 되면 이유 분석하고 주기 같은 것도 스스로 결정"). Pure helpers: the
+ * monetization gates, progress toward them, what works across reels, and the strategy file the
+ * weekly review changes. Network calls live in cli/ops-report.ts.
+ */
+import type { Format } from './script.ts';
+
+export const FORMATS: readonly Format[] = ['card', 'story', 'top3'];
+export const FORMAT_LABEL: Record<Format, string> = {
+  card: '이슈 정리',
+  story: '썰',
+  top3: 'TOP3',
+};
+
+export interface Gate {
+  id: 'expanded' | 'full';
+  label: string;
+  subs: number;
+  /** Public uploads in the last 90 days (expanded gate only). */
+  uploads90: number;
+  shortsViews90: number;
+  watchHours365: number;
+}
+
+/**
+ * YouTube Partner Program gates, either Shorts views (90 days) or watch hours (365 days).
+ * Sources (확인 2026-12-11): support.google.com/youtube/answer/72851 (now),
+ * support.google.com/youtube/answer/13429240 (expanded), blog.youtube "YouTube Partner Program
+ * updates 2027" (2026-08: new applicants from 2027-02-01 need 20M Shorts views or 8,000 hours).
+ */
+export function yppGates(date: string): Gate[] {
+  const doubled = date >= '2027-02-01';
+  return [
+    {
+      id: 'expanded',
+      label: '팬 후원·쇼핑',
+      subs: 500,
+      uploads90: 3,
+      shortsViews90: 3_000_000,
+      watchHours365: 3000,
+    },
+    {
+      id: 'full',
+      label: '광고 수익',
+      subs: 1000,
+      uploads90: 0,
+      shortsViews90: doubled ? 20_000_000 : 10_000_000,
+      watchHours365: doubled ? 8000 : 4000,
+    },
+  ];
+}
+
+export interface ChannelMetrics {
+  date: string;
+  subs: number;
+  uploads90: number;
+  views90: number;
+  watchHours365: number;
+  /** Daily averages over the last 28 days. */
+  pace: { subsPerDay: number; viewsPerDay: number; hoursPerDay: number };
+}
+
+export interface Progress {
+  gate: Gate['id'];
+  label: string;
+  /** Shares of each bar, 0..1. */
+  subs: number;
+  views: number;
+  hours: number;
+  met: boolean;
+  /** Days until the gate at the current pace; null when it never gets there. */
+  etaDays: number | null;
+}
+
+const share = (have: number, need: number) => (need <= 0 ? 1 : Math.min(1, have / need));
+const daysTo = (have: number, need: number, perDay: number) =>
+  have >= need ? 0 : perDay > 0 ? Math.ceil((need - have) / perDay) : Infinity;
+
+export function yppProgress(m: ChannelMetrics, g: Gate): Progress {
+  const viewsOk = m.views90 >= g.shortsViews90;
+  const hoursOk = m.watchHours365 >= g.watchHours365;
+  const met = m.subs >= g.subs && m.uploads90 >= g.uploads90 && (viewsOk || hoursOk);
+  // A rough line: rolling windows also drop old days, so this is optimistic early on.
+  const eta = Math.max(
+    daysTo(m.subs, g.subs, m.pace.subsPerDay),
+    Math.min(
+      daysTo(m.views90, g.shortsViews90, m.pace.viewsPerDay),
+      daysTo(m.watchHours365, g.watchHours365, m.pace.hoursPerDay),
+    ),
+  );
+  return {
+    gate: g.id,
+    label: g.label,
+    subs: share(m.subs, g.subs),
+    views: share(m.views90, g.shortsViews90),
+    hours: share(m.watchHours365, g.watchHours365),
+    met,
+    etaDays: met ? 0 : Number.isFinite(eta) ? eta : null,
+  };
+}
+
+/** A YouTube Analytics result table → one record per row. */
+export function rowsFromReport(json: unknown): Record<string, string | number>[] {
+  const t = json as { columnHeaders?: { name?: unknown }[]; rows?: unknown[][] } | null;
+  if (!t || !Array.isArray(t.columnHeaders) || !Array.isArray(t.rows)) return [];
+  const names = t.columnHeaders.map((h) => String(h.name ?? ''));
+  return t.rows.map((row) =>
+    Object.fromEntries(
+      names.map((n, i) => {
+        const v = row[i];
+        return [n, typeof v === 'number' ? v : String(v ?? '')];
+      }),
+    ),
+  );
+}
+
+export interface VideoPerf {
+  id: string;
+  tag: string;
+  title: string;
+  format: Format;
+  publishedAt: string;
+  ageDays: number;
+  views: number;
+  likes: number;
+  comments: number;
+  shares: number;
+  /** Average share of the reel watched; over 100 means people watched it again. */
+  avgViewPct: number;
+  avgViewSec: number;
+  subsGained: number;
+}
+
+export interface Analysis {
+  byFormat: { format: Format; count: number; medianViews: number; medianViewPct: number }[];
+  best: VideoPerf[];
+  worst: VideoPerf[];
+  findings: string[];
+}
+
+/** Reels younger than this are still being shown to people; judging them is noise. */
+const MATURE_DAYS = 2;
+const MIN_SAMPLE = 5;
+
+const median = (xs: number[]) => {
+  if (!xs.length) return 0;
+  const s = [...xs].sort((a, b) => a - b);
+  const mid = Math.floor(s.length / 2);
+  return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;
+};
+const round1 = (x: number) => Math.round(x * 10) / 10;
+
+export function analyzeVideos(videos: VideoPerf[]): Analysis {
+  const mature = videos.filter((v) => v.ageDays >= MATURE_DAYS);
+  const byFormat = FORMATS.map((format) => {
+    const vs = mature.filter((v) => v.format === format);
+    return {
+      format,
+      count: vs.length,
+      medianViews: median(vs.map((v) => v.views)),
+      medianViewPct: round1(median(vs.map((v) => v.avgViewPct))),
+    };
+  }).filter((f) => f.count > 0);
+  const ranked = [...mature].sort((a, b) => b.views - a.views);
+  const findings: string[] = [];
+
+  if (mature.length < MIN_SAMPLE) {
+    findings.push(
+      `아직 ${MATURE_DAYS}일 지난 영상이 ${mature.length}개라 판단하기 일러요 (최소 ${MIN_SAMPLE}개). 주기·형식은 그대로 두고 데이터를 모아요.`,
+    );
+  }
+  if (mature.length) {
+    const pct = median(mature.map((v) => v.avgViewPct));
+    if (pct < 70)
+      findings.push(
+        `시청 지속률 중앙값 ${round1(pct)}%: 앞부분에서 넘겨요. 첫 2초 훅·첫 장면을 바꿔 봐요.`,
+      );
+    else if (pct >= 100)
+      findings.push(`시청 지속률 중앙값 ${round1(pct)}%: 다시 보는 사람이 많아요. 길이를 지켜요.`);
+    const views = median(mature.map((v) => v.views));
+    if (views < 300)
+      findings.push(
+        `조회수 중앙값 ${Math.round(views)}회: 노출이 거의 안 돼요. 첫 시청자 반응(지속률·좋아요)과 제목을 점검해요.`,
+      );
+    const comments = mature.reduce((n, v) => n + v.comments, 0);
+    const total = mature.reduce((n, v) => n + v.views, 0);
+    if (total >= 1000 && comments / total < 0.002)
+      findings.push('댓글이 적어요 (조회 1,000회당 2개 미만). 투표 질문을 더 갈리게 써 봐요.');
+  }
+  const eligible = byFormat.filter((f) => f.count >= 2 && f.medianViews > 0);
+  if (eligible.length >= 2) {
+    const sorted = [...eligible].sort((a, b) => b.medianViews - a.medianViews);
+    const top = sorted[0]!;
+    const low = sorted.at(-1)!;
+    const ratio = top.medianViews / low.medianViews;
+    if (ratio >= 1.5)
+      findings.push(
+        `${FORMAT_LABEL[top.format]}이 ${FORMAT_LABEL[low.format]}보다 조회 ${ratio.toFixed(1)}배예요. 비중을 늘려요.`,
+      );
+  }
+  return { byFormat, best: ranked.slice(0, 3), worst: ranked.slice(-3).reverse(), findings };
+}
+
+export interface StrategyEntry {
+  date: string;
+  decision: string;
+  why: string;
+}
+
+export interface Strategy {
+  /** Auto reels per day. Capped at 3: YouTube's repetitive/mass-produced policy works per channel. */
+  perDay: number;
+  /** Share of each format, sums to 1. */
+  formats: Record<Format, number>;
+  /** What we are trying now and how we will judge it. */
+  experiments: string[];
+  log: StrategyEntry[];
+}
+
+export const DEFAULT_STRATEGY: Strategy = {
+  perDay: 1,
+  formats: { story: 0.5, card: 0.35, top3: 0.15 },
+  experiments: [],
+  log: [],
+};
+const MAX_PER_DAY = 3;
+
+export function readStrategy(json: unknown): { strategy: Strategy; errors: string[] } {
+  const errors: string[] = [];
+  const x = (json && typeof json === 'object' ? json : {}) as Record<string, unknown>;
+  if (json === null || typeof json !== 'object') errors.push('strategy.json이 객체가 아니에요');
+
+  let perDay = DEFAULT_STRATEGY.perDay;
+  if (
+    Number.isInteger(x.perDay) &&
+    (x.perDay as number) >= 1 &&
+    (x.perDay as number) <= MAX_PER_DAY
+  )
+    perDay = x.perDay as number;
+  else if (x.perDay !== undefined) errors.push(`perDay는 1~${MAX_PER_DAY} 정수예요`);
+
+  let formats = DEFAULT_STRATEGY.formats;
+  const raw = (x.formats ?? {}) as Record<string, unknown>;
+  const weights = FORMATS.map((f) => (typeof raw[f] === 'number' ? (raw[f] as number) : 0));
+  const sum = weights.reduce((a, b) => a + b, 0);
+  if (weights.every((w) => w >= 0) && sum > 0)
+    formats = Object.fromEntries(
+      FORMATS.map((f, i) => [f, weights[i]! / sum]),
+    ) as Strategy['formats'];
+  else if (x.formats !== undefined) errors.push('formats는 0 이상 비중이고 합이 0보다 커야 해요');
+
+  const experiments = Array.isArray(x.experiments)
+    ? x.experiments.filter((e): e is string => typeof e === 'string')
+    : [];
+  const log = Array.isArray(x.log)
+    ? x.log.filter(
+        (e): e is StrategyEntry =>
+          !!e &&
+          typeof (e as StrategyEntry).date === 'string' &&
+          typeof (e as StrategyEntry).decision === 'string' &&
+          typeof (e as StrategyEntry).why === 'string',
+      )
+    : [];
+  return { strategy: { perDay, formats, experiments, log }, errors };
+}
+
+export interface HistoryEntry {
+  date: string;
+  subs: number;
+  views: number;
+  views90: number;
+}
+const HISTORY_MAX = 400;
+
+export function appendHistory(history: HistoryEntry[], entry: HistoryEntry): HistoryEntry[] {
+  return [...history.filter((h) => h.date !== entry.date), entry].slice(-HISTORY_MAX);
+}
+
+export interface OpsSummary {
+  updatedAt: string;
+  channel: ChannelMetrics;
+  ypp: Progress[];
+  findings: string[];
+}
+
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+const n = (x: number) => Math.round(x).toLocaleString('ko-KR');
+
+/** Short Korean summary for the weekly review comment and the daily log. */
+export function reportMarkdown(r: OpsSummary): string {
+  const c = r.channel;
+  const lines = [
+    `### 릴스 채널 ${r.updatedAt}`,
+    `- 구독자 ${n(c.subs)} · 최근 90일 조회 ${n(c.views90)} · 시청 ${n(c.watchHours365)}시간(1년) · 90일 업로드 ${c.uploads90}개`,
+    `- 하루 평균(28일): 구독 +${c.pace.subsPerDay.toFixed(1)} · 조회 ${n(c.pace.viewsPerDay)}`,
+    ...r.ypp.map(
+      (p) =>
+        `- ${p.label}: 구독 ${pct(p.subs)} · 쇼츠 조회 ${pct(p.views)} · 시청시간 ${pct(p.hours)} → ${
+          p.met
+            ? '조건 충족'
+            : p.etaDays === null
+              ? '지금 속도로는 도달 못 해요'
+              : `약 ${p.etaDays}일 뒤`
+        }`,
+    ),
+    '',
+    ...r.findings.map((f) => `- ${f}`),
+  ];
+  return lines.join('\n');
+}
+
+export interface Decision {
+  perDay?: number;
+  formats?: Record<Format, number>;
+  experiments?: string[];
+  decision: string;
+  why: string;
+}
+
+/** `ops:decide --per-day 2 --formats story=0.6,card=0.3,top3=0.1 --experiment … --decision … --why …` */
+export function parseDecide(args: string[]): Decision {
+  const get = (flag: string) => {
+    const vals: string[] = [];
+    args.forEach((a, i) => {
+      if (a === flag && args[i + 1] !== undefined) vals.push(args[i + 1]!);
+    });
+    return vals;
+  };
+  const decision = get('--decision')[0];
+  const why = get('--why')[0];
+  if (!decision || !why) throw new Error('--decision(무엇을)과 --why(근거)가 필요해요');
+  const out: Decision = { decision, why };
+  const perDay = get('--per-day')[0];
+  if (perDay !== undefined) out.perDay = Number(perDay);
+  const formats = get('--formats')[0];
+  if (formats !== undefined) {
+    const f = { card: 0, story: 0, top3: 0 } as Record<Format, number>;
+    for (const part of formats.split(',')) {
+      const [k = '', v = ''] = part.split('=');
+      if (!(FORMATS as readonly string[]).includes(k)) throw new Error(`모르는 형식이에요: ${k}`);
+      f[k as Format] = Number(v);
+    }
+    out.formats = f;
+  }
+  const experiments = get('--experiment');
+  if (experiments.length) out.experiments = experiments;
+  return out;
+}
+
+/** The strategy after a decision: unset parts stay, values are clamped by readStrategy. */
+export function applyDecision(s: Strategy, d: Decision, date: string): Strategy {
+  const perDay =
+    d.perDay === undefined ? s.perDay : Math.min(MAX_PER_DAY, Math.max(1, Math.round(d.perDay)));
+  return readStrategy({
+    perDay,
+    formats: d.formats ?? s.formats,
+    experiments: d.experiments ?? s.experiments,
+    log: [...s.log, { date, decision: d.decision, why: d.why }].slice(-100),
+  }).strategy;
+}

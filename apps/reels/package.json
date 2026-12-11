@@ -15,7 +15,9 @@
     "stats": "node --experimental-strip-types src/cli/stats.ts",
     "youtube:auth": "node --experimental-strip-types src/cli/youtube-auth.ts",
     "upload": "node --experimental-strip-types src/cli/upload.ts",
-    "youtube:stats": "node --experimental-strip-types src/cli/youtube-stats.ts"
+    "youtube:stats": "node --experimental-strip-types src/cli/youtube-stats.ts",
+    "ops:report": "node --experimental-strip-types src/cli/ops-report.ts",
+    "ops:decide": "node --experimental-strip-types src/cli/ops-decide.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",

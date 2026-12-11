@@ -6,6 +6,15 @@
 
 /** Channel management: upload, change privacy, read stats and comments, with one consent. */
 export const UPLOAD_SCOPE = 'https://www.googleapis.com/auth/youtube';
+/**
+ * Read-only analytics (retention, subscribers gained) and, once monetized, revenue (#423).
+ * Asked in the same consent so running the channel never needs another login.
+ */
+export const SCOPES = [
+  UPLOAD_SCOPE,
+  'https://www.googleapis.com/auth/yt-analytics.readonly',
+  'https://www.googleapis.com/auth/yt-analytics-monetary.readonly',
+];
 export type Privacy = 'public' | 'private' | 'unlisted';
 
 export interface UploadMetadata {
@@ -78,14 +87,14 @@ export function withUpload(body: string, record: UploadRecord): string {
   return meta < 0 ? `${rest}${line}` : `${rest.slice(0, meta)}${line}${rest.slice(meta)}`;
 }
 
-/** Google's consent page for a desktop app (loopback redirect), upload access only. */
+/** Google's consent page for a desktop app (loopback redirect): channel management + analytics. */
 export function authUrl(clientId: string, redirect: string, state: string): string {
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
   url.search = new URLSearchParams({
     client_id: clientId,
     redirect_uri: redirect,
     response_type: 'code',
-    scope: UPLOAD_SCOPE,
+    scope: SCOPES.join(' '),
     access_type: 'offline',
     prompt: 'consent',
     state,

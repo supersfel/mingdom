@@ -46,7 +46,11 @@ describe('authUrl (#394)', () => {
   it('asks once for channel management (upload, publish, stats), offline, on the loopback address', () => {
     const url = new URL(authUrl('client-1', 'http://127.0.0.1:8765', 'st'));
     expect(url.origin + url.pathname).toBe('https://accounts.google.com/o/oauth2/v2/auth');
-    expect(url.searchParams.get('scope')).toBe('https://www.googleapis.com/auth/youtube');
+    expect(url.searchParams.get('scope')?.split(' ')).toEqual([
+      'https://www.googleapis.com/auth/youtube',
+      'https://www.googleapis.com/auth/yt-analytics.readonly',
+      'https://www.googleapis.com/auth/yt-analytics-monetary.readonly',
+    ]);
     expect(url.searchParams.get('access_type')).toBe('offline');
     expect(url.searchParams.get('redirect_uri')).toBe('http://127.0.0.1:8765');
     expect(url.searchParams.get('state')).toBe('st');

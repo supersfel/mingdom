@@ -1,0 +1,214 @@
+import { describe, expect, it } from 'vitest';
+import {
+  analyzeVideos,
+  applyDecision,
+  DEFAULT_STRATEGY,
+  parseDecide,
+  appendHistory,
+  readStrategy,
+  reportMarkdown,
+  rowsFromReport,
+  yppGates,
+  yppProgress,
+  type ChannelMetrics,
+  type VideoPerf,
+} from './ops.ts';
+
+const channel = (over: Partial<ChannelMetrics> = {}): ChannelMetrics => ({
+  date: '2026-12-11',
+  subs: 100,
+  uploads90: 10,
+  views90: 1_000_000,
+  watchHours365: 500,
+  pace: { subsPerDay: 10, viewsPerDay: 100_000, hoursPerDay: 5 },
+  ...over,
+});
+
+const video = (over: Partial<VideoPerf> = {}): VideoPerf => ({
+  id: 'v',
+  tag: 'reels/20261201-0800-story',
+  title: 't',
+  format: 'story',
+  publishedAt: '2026-12-01',
+  ageDays: 10,
+  views: 1000,
+  likes: 50,
+  comments: 10,
+  shares: 2,
+  avgViewPct: 80,
+  avgViewSec: 25,
+  subsGained: 1,
+  ...over,
+});
+
+describe('YPP gates (#423, support.google.com/youtube/answer/72851 · blog.youtube 2026-08, 확인 2026-12-11)', () => {
+  it('uses the current thresholds before 2027-02-01', () => {
+    const full = yppGates('2027-01-31').find((g) => g.id === 'full')!;
+    expect(full).toMatchObject({ subs: 1000, shortsViews90: 10_000_000, watchHours365: 4000 });
+    const exp = yppGates('2027-01-31').find((g) => g.id === 'expanded')!;
+    expect(exp).toMatchObject({ subs: 500, uploads90: 3, shortsViews90: 3_000_000 });
+  });
+  it('doubles the ad-revenue gate from 2027-02-01', () => {
+    const full = yppGates('2027-02-01').find((g) => g.id === 'full')!;
+    expect(full).toMatchObject({ subs: 1000, shortsViews90: 20_000_000, watchHours365: 8000 });
+  });
+});
+
+describe('yppProgress', () => {
+  const full = yppGates('2026-12-11').find((g) => g.id === 'full')!;
+  it('gives the share of each bar and the days to reach the gate at the current pace', () => {
+    const p = yppProgress(channel(), full);
+    expect(p.subs).toBeCloseTo(0.1);
+    expect(p.views).toBeCloseTo(0.1);
+    expect(p.met).toBe(false);
+    // subs: 900/10 = 90 days, views: 9M/100k = 90 days, hours path slower → views path counts.
+    expect(p.etaDays).toBe(90);
+  });
+  it('has no ETA when nothing grows', () => {
+    const p = yppProgress(
+      channel({ pace: { subsPerDay: 0, viewsPerDay: 0, hoursPerDay: 0 } }),
+      full,
+    );
+    expect(p.etaDays).toBeNull();
+  });
+  it('is met when every bar is full (either views or hours)', () => {
+    const p = yppProgress(channel({ subs: 1200, views90: 0, watchHours365: 4100 }), full);
+    expect(p.met).toBe(true);
+    expect(p.etaDays).toBe(0);
+  });
+  it('counts recent uploads for the expanded gate', () => {
+    const exp = yppGates('2026-12-11').find((g) => g.id === 'expanded')!;
+    const p = yppProgress(channel({ subs: 600, views90: 4_000_000, uploads90: 2 }), exp);
+    expect(p.met).toBe(false);
+  });
+});
+
+describe('rowsFromReport', () => {
+  it('turns an Analytics result table into records', () => {
+    const json = {
+      columnHeaders: [{ name: 'video' }, { name: 'views' }],
+      rows: [
+        ['a', 10],
+        ['b', 3],
+      ],
+    };
+    expect(rowsFromReport(json)).toEqual([
+      { video: 'a', views: 10 },
+      { video: 'b', views: 3 },
+    ]);
+  });
+  it('is empty for no rows or bad input', () => {
+    expect(rowsFromReport({ columnHeaders: [{ name: 'views' }] })).toEqual([]);
+    expect(rowsFromReport(null)).toEqual([]);
+  });
+});
+
+describe('analyzeVideos', () => {
+  it('says it is too early with few mature videos', () => {
+    const a = analyzeVideos([video(), video({ ageDays: 1 })]);
+    expect(a.findings[0]).toMatch(/아직/);
+  });
+  it('compares formats and flags weak retention', () => {
+    const vids = [
+      ...[1, 2, 3].map((i) => video({ id: `s${i}`, views: 3000, avgViewPct: 50 })),
+      ...[1, 2, 3].map((i) => video({ id: `c${i}`, format: 'card', views: 1000, avgViewPct: 50 })),
+    ];
+    const a = analyzeVideos(vids);
+    expect(a.byFormat.find((f) => f.format === 'story')?.medianViews).toBe(3000);
+    expect(a.findings.join('\n')).toMatch(/썰.*이슈 정리.*3(\.0)?배/);
+    expect(a.findings.join('\n')).toMatch(/지속률/);
+    expect(a.best[0]?.id).toMatch(/^s/);
+  });
+});
+
+describe('readStrategy', () => {
+  it('accepts a valid strategy and normalizes the format mix', () => {
+    const s = readStrategy({ perDay: 2, formats: { story: 2, card: 1, top3: 1 }, log: [] });
+    expect(s.errors).toEqual([]);
+    expect(s.strategy.perDay).toBe(2);
+    expect(s.strategy.formats.story).toBeCloseTo(0.5);
+  });
+  it('caps the cadence (repetitive-content policy) and falls back on bad input', () => {
+    const s = readStrategy({ perDay: 9, formats: { story: -1 } });
+    expect(s.strategy.perDay).toBe(1);
+    expect(s.errors.length).toBeGreaterThan(0);
+    expect(readStrategy('x').strategy.perDay).toBe(1);
+  });
+});
+
+describe('appendHistory', () => {
+  it('keeps one entry per day, newest last, at most 400', () => {
+    const h = appendHistory(
+      [
+        { date: '2026-12-10', subs: 1, views: 1, views90: 1 },
+        { date: '2026-12-11', subs: 2, views: 2, views90: 2 },
+      ],
+      { date: '2026-12-11', subs: 3, views: 3, views90: 3 },
+    );
+    expect(h).toHaveLength(2);
+    expect(h.at(-1)?.subs).toBe(3);
+    const long = Array.from({ length: 450 }, (_, i) => ({
+      date: `d${String(i).padStart(3, '0')}`,
+      subs: i,
+      views: i,
+      views90: i,
+    }));
+    expect(appendHistory(long, { date: 'z', subs: 0, views: 0, views90: 0 })).toHaveLength(400);
+  });
+});
+
+describe('reportMarkdown', () => {
+  it('writes a short Korean summary with progress and findings', () => {
+    const md = reportMarkdown({
+      updatedAt: '2026-12-11',
+      channel: channel(),
+      ypp: yppGates('2026-12-11').map((g) => yppProgress(channel(), g)),
+      findings: ['아직 판단하기 일러요'],
+    });
+    expect(md).toContain('구독자 100');
+    expect(md).toMatch(/광고 수익.*10%/);
+    expect(md).toContain('아직 판단하기 일러요');
+  });
+});
+
+describe('decide (#423)', () => {
+  it('parses a weekly decision from the command line', () => {
+    const d = parseDecide([
+      '--per-day',
+      '2',
+      '--formats',
+      'story=0.6,card=0.3,top3=0.1',
+      '--experiment',
+      '훅을 질문형으로',
+      '--decision',
+      '하루 2개',
+      '--why',
+      '지속률 90%',
+    ]);
+    expect(d).toEqual({
+      perDay: 2,
+      formats: { story: 0.6, card: 0.3, top3: 0.1 },
+      experiments: ['훅을 질문형으로'],
+      decision: '하루 2개',
+      why: '지속률 90%',
+    });
+  });
+  it('needs a decision and a reason, and rejects unknown formats', () => {
+    expect(() => parseDecide(['--per-day', '1'])).toThrow(/decision/);
+    expect(() => parseDecide(['--formats', 'vlog=1', '--decision', 'x', '--why', 'y'])).toThrow(
+      /형식/,
+    );
+  });
+  it('applies it, keeping what was not given and logging the date', () => {
+    const next = applyDecision(
+      DEFAULT_STRATEGY,
+      { decision: '유지', why: '데이터 부족' },
+      '2026-12-14',
+    );
+    expect(next.perDay).toBe(DEFAULT_STRATEGY.perDay);
+    expect(next.formats).toEqual(DEFAULT_STRATEGY.formats);
+    expect(next.log.at(-1)).toEqual({ date: '2026-12-14', decision: '유지', why: '데이터 부족' });
+    const two = applyDecision(DEFAULT_STRATEGY, { perDay: 5, decision: 'a', why: 'b' }, 'd');
+    expect(two.perDay).toBe(3);
+  });
+});

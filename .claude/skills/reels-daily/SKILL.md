@@ -1,6 +1,6 @@
 ---
 name: reels-daily
-description: 오늘의 릴스 자동 실행 절차. 예약 작업(하루 3번 돌지만 자동 릴스는 하루 1개)이 "자동 릴스 + 앱 요청 처리"를 할 때, 또는 요청만 처리할 때 쓴다. 수집 → 주제 고르기 → 대본 → 영상·게시 → 요청 이슈 닫기, 실패하면 이슈로 알림.
+description: 오늘의 릴스 자동 실행 절차. 예약 작업(하루 3번 돌지만 자동 릴스는 strategy.json의 perDay개, 기본 1)이 "자동 릴스 + 앱 요청 처리"를 할 때, 또는 요청만 처리할 때 쓴다. 수집 → 주제 고르기 → 대본 → 영상·게시 → 요청 이슈 닫기, 실패하면 이슈로 알림.
 ---
 
 # reels-daily: 릴스 자동 실행
@@ -37,9 +37,16 @@ pnpm -s requests take <번호> # 앱에 "만드는 중"
 
 > **먼저 `.claude/skills/reels-style/SKILL.md`를 읽는다.** 주제·대본·모양의 기준(빠르게, 매번 다르게, 올드 금지, 캡처 느낌)은 거기 있다.
 
-## 1-1. 성과 먼저 (auto, 하루 첫 실행)
+## 1-1. 성과·전략 먼저 (auto, 하루 첫 실행)
 
-계정이 ego 브라우저에 로그인돼 있으면 `.claude/skills/reels-stats`로 조회수를 기록하고, 잘 된 주제 쪽으로 오늘 주제를 고른다. 로그인이 안 돼 있으면 건너뛴다 (#325에 항목이 있는지만 확인).
+```bash
+pnpm -s ops:report          # 채널 지표 스냅샷(reels-ops 릴리스 ops.json) + 요약
+cat out/ops/strategy.json   # 하루 개수(perDay)·형식 비중(formats)·실험 (#423, 주간 회고 reels-ops가 정함)
+```
+
+- 오늘 만들 개수와 형식은 **strategy.json을 따른다**. 형식은 비중대로 고르되 최근 7일 형식 분포가 비중에서 많이 벗어나 있으면 모자란 형식을 고른다. `experiments`에 적힌 실험이 있으면 오늘 대본에 반영한다.
+- **월요일 첫 실행이면 주간 회고를 먼저 한다**: `.claude/skills/reels-ops` 절차대로 분석하고 `ops:decide`로 결정을 기록한다 (이번 주 일지 #424에 월요일 날짜 결정이 이미 있으면 건너뜀). 그 뒤 새 strategy.json으로 오늘 릴스를 만든다.
+- 유튜브 연결 전(`not connected`)이면 건너뛴다. 인스타·틱톡 수치는 `.claude/skills/reels-stats`.
 
 ## 2. 주제 고르기 (auto)
 
@@ -48,7 +55,7 @@ pnpm -s collect             # out/topics/<시각>.json
 pnpm -s recent              # 최근 7일에 만든 릴스 제목 + 오늘 개수
 ```
 
-- **자동 릴스는 하루 1개** (#320, 2026-12-08 수익 전략: 유튜브 반복 콘텐츠 정책 대비, 반응 큰 주제 하나에 집중). `today`가 1 이상이면 자동 릴스는 만들지 않고 요청만 처리한다. 그래서 하루 첫 실행(보통 08시)이 그날 `talk` 1~3위 중 댓글이 가장 갈리는 글 하나를 고른다.
+- **자동 릴스는 하루 `perDay`개** (strategy.json, 기본 1, 최대 3. #320 반복 콘텐츠 정책 대비). `today`가 `perDay` 이상이면 자동 릴스는 만들지 않고 요청만 처리한다. 그래서 하루 첫 실행(보통 08시)이 그날 `talk` 1~3위 중 댓글이 가장 갈리는 글 하나를 고른다.
 - 콘셉트는 `apps/reels/SPEC.md` 0번 "댓글에서 편 갈리는 오늘의 논쟁"이다. 순서는 `talk`(지금 댓글이 제일 많이 달리는 글, 사이트별 상대값) → `debates` → `topics` → `hot` (#294). 사용자 2026-12-07: "주제가 구리다, 지금 커뮤에서 핫한 걸로" — `talk` 위쪽에서 양쪽 입장이 나오는 글을 먼저 본다.
 - **오늘 수집된 글에서만 고른다.** 오래된 논쟁(부먹찍먹, 민초 등)을 지어내지 않는다.
 - 최근 7일 제목과 겹치는 주제는 고르지 않는다.
@@ -86,11 +93,11 @@ pnpm -s make out/jobs/<id>.json out/<id> --publish   # 마지막 줄 = 릴리스
 `~/.mingdom/youtube-token.json`이 있으면 방금 게시한 릴스를 **공개**로 올리고(#403 자동 관리), 올린 릴스 전체 조회수를 갱신한다. 없으면 건너뛴다 (사용자가 아직 연결 안 함, `apps/reels/YOUTUBE.md`).
 
 ```bash
-test -f "$USERPROFILE/.mingdom/youtube-token.json" && pnpm -s --filter reels upload && pnpm -s --filter reels youtube:stats
+test -f "$USERPROFILE/.mingdom/youtube-token.json" && pnpm -s upload && pnpm -s youtube:stats && pnpm -s ops:report
 # upload: 안 올린 최신 릴스, 마지막 줄 = youtu.be 링크. 썸네일·대본이 찜찜하면 upload --private 후 이슈로 알림
 ```
 
-- 공개는 자체 점검(3·4번, reels-style 7번)을 통과했을 때만. 하루 1개 넘게 올리지 않는다 (ADR 0009).
+- 공개는 자체 점검(3·4번, reels-style 7번)을 통과했을 때만. 하루 `perDay`개 넘게 올리지 않는다 (ADR 0009).
 - `not connected`·`token request failed: 400 invalid_grant`이면 토큰이 만료된 것: 5번처럼 이슈를 남기고 #325에 "유튜브 다시 연결"을 추가한다. 영상 만들기 자체는 실패가 아니다.
 
 ## 5. 실패하면
