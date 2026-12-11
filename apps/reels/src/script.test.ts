@@ -145,3 +145,13 @@ describe('post capture (#303)', () => {
     );
   });
 });
+
+describe('실제 길이 검사 (2026-12-11: 36~38초 영상, 기준은 15~30초)', () => {
+  it('stops a reel whose real voice track runs past 30 seconds, before rendering', async () => {
+    const { lengthError, LIMITS } = await import('./script.ts');
+    expect(LIMITS.maxSeconds).toBe(30);
+    expect(lengthError(29.5)).toBeNull();
+    expect(lengthError(36.4)).toMatch(/36초.*30초/);
+    expect(lengthError(10)).toMatch(/12~30초/);
+  });
+});

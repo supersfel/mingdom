@@ -70,7 +70,8 @@ export const LIMITS = {
   postSummary: 70,
   choice: 12,
   minSeconds: 12,
-  maxSeconds: 50,
+  // Shorts that hold: 15~30s (reels-style 2). 36~38s reels went out on 2026-12-10·11.
+  maxSeconds: 30,
 } as const;
 
 const spoken = (s: Script) => [
@@ -208,13 +209,16 @@ export function checkScript(x: unknown): string[] {
   )
     errors.push('올드한 단골 논쟁이에요. 오늘 커뮤에서 나온 주제로 바꿔 주세요');
   if (errors.length === 0) {
-    const sec = estimateSeconds(x as unknown as Script);
-    if (sec < LIMITS.minSeconds || sec > LIMITS.maxSeconds)
-      errors.push(
-        `길이가 ${Math.round(sec)}초예요. ${LIMITS.minSeconds}~${LIMITS.maxSeconds}초로 맞춰 주세요`,
-      );
+    const e = lengthError(estimateSeconds(x as unknown as Script));
+    if (e) errors.push(e);
   }
   return errors;
+}
+
+/** The length rule, for the estimate and again for the real voice track (make, before rendering). */
+export function lengthError(seconds: number): string | null {
+  if (seconds >= LIMITS.minSeconds && seconds <= LIMITS.maxSeconds) return null;
+  return `길이가 ${Math.round(seconds)}초예요. ${LIMITS.minSeconds}~${LIMITS.maxSeconds}초로 맞춰 주세요 (본문 줄·댓글을 줄이거나 짧게)`;
 }
 
 /** Hand-written examples (made-up topics) for tests and renderer previews. */
