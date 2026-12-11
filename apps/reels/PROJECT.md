@@ -29,6 +29,8 @@ icon: 🎬
 
 - 2026-12-10: 채널 자동 관리(#403): 권한을 채널 관리로, 점검 통과 릴스는 바로 공개, `youtube:stats`로 조회수 자동 기록
 
+- 2026-12-11: 채널 자율 운영(#423): 분석·수익 권한까지 한 번에 동의, 매일 `ops:report`가 채널 지표·수익화(YPP) 진행률·형식별 분석을 릴리스 `reels-ops`의 `ops.json`에, 매주 월요일 회고(`.claude/skills/reels-ops`)가 `ops:decide`로 하루 개수·형식 비중·실험을 정하고 운영 일지 #424에 근거를 남김 ([ADR 0010](../../docs/decisions/0010-reels-autonomous-ops.md))
+
 ## 다음 할 일
 
 - SPEC 7번 단계 이슈들

@@ -72,7 +72,7 @@ export async function accessToken(): Promise<string> {
   return data.access_token;
 }
 
-/** Resumable upload (videos.insert, 1 quota unit). Returns the new video id. */
+/** Resumable upload (videos.insert, the costliest call in the daily quota). Returns the new video id. */
 export async function uploadVideo(
   token: string,
   meta: UploadMetadata,
@@ -114,4 +114,32 @@ export async function videoStats(token: string, ids: string[]): Promise<unknown>
   const res = await fetch(url, { headers: { authorization: `Bearer ${token}` } });
   if (!res.ok) throw new Error(`stats failed: ${res.status}`);
   return res.json();
+}
+
+/** One YouTube Analytics v2 report for my channel (read-only, #423). */
+export async function analyticsReport(
+  token: string,
+  params: Record<string, string>,
+): Promise<unknown> {
+  const url = new URL('https://youtubeanalytics.googleapis.com/v2/reports');
+  url.search = new URLSearchParams({ ids: 'channel==MINE', ...params }).toString();
+  const res = await fetch(url, { headers: { authorization: `Bearer ${token}` } });
+  if (!res.ok) throw new Error(`analytics failed: ${res.status}`);
+  return res.json();
+}
+
+/** channels.list statistics for my channel (1 quota unit). */
+export async function channelStats(
+  token: string,
+): Promise<{ subs: number; views: number; videos: number }> {
+  const res = await fetch(
+    'https://www.googleapis.com/youtube/v3/channels?part=statistics&mine=true',
+    { headers: { authorization: `Bearer ${token}` } },
+  );
+  if (!res.ok) throw new Error(`channel failed: ${res.status}`);
+  const s =
+    ((await res.json()) as { items?: { statistics?: Record<string, string> }[] }).items?.[0]
+      ?.statistics ?? {};
+  const num = (x?: string) => (x && /^\d+$/.test(x) ? Number(x) : 0);
+  return { subs: num(s.subscriberCount), views: num(s.viewCount), videos: num(s.videoCount) };
 }
