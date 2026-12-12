@@ -1,0 +1,62 @@
+---
+name: reels-cloud
+description: PC 없이 클라우드에서 도는 릴스 자동 실행 절차 (2026-12-12~). 클라우드 예약 작업(하루 3번)이 이 절차로 주제를 고르고 대본을 써서 GitHub Actions `Reels` 워크플로에 넘긴다. 음성·렌더·게시·유튜브 업로드는 워크플로가 한다. 클라우드 세션에서 릴스를 만들 때는 reels-daily 대신 이것을 쓴다.
+---
+
+# reels-cloud: 클라우드 릴스 자동 실행
+
+사용자 지시 2026-12-12: "너가 스스로 올리고 관리하기로 한 거잖아" — PC가 꺼져 있어도 매일 올라가야 한다.
+**사람에게 묻지 않고 끝까지 한다.** 클라우드 세션은 커뮤니티 사이트·음성(Edge TTS)·유튜브 API에 직접 못 나가서, 그 일은 GitHub Actions(`.github/workflows/reels.yml`)가 한다. 이 세션은 GitHub REST(`gh api`)만 쓴다 (GraphQL 막힘).
+
+모든 명령은 레포의 `apps/reels`에서. 시작할 때 `git checkout -q main && git pull -q && pnpm install --frozen-lockfile >/dev/null`.
+
+## 1. 기준 읽기
+
+`.claude/skills/reels-style/SKILL.md`를 먼저 읽는다 (주제·대본·길이 30초·take·vote 규칙). 대본 형식은 `src/script.ts`의 `Script`, 예시는 `SAMPLES`.
+
+## 2. 오늘 몇 개, 어떤 형식
+
+```bash
+pnpm -s recent                      # today(오늘 개수) + 최근 7일 제목·형식
+pnpm -s requests                    # 앱 요청 (있으면 그것부터, take/done은 reels-daily 1번과 같음)
+asset() { id=$(gh api repos/supersfel/mingdom/releases/tags/$1 --jq .id); a=$(gh api repos/supersfel/mingdom/releases/$id/assets --jq ".[]|select(.name==\"$2\")|.id"); gh api -H "Accept: application/octet-stream" repos/supersfel/mingdom/releases/assets/$a; }
+asset reels-ops strategy.json       # perDay(하루 개수), formats(형식 비중), experiments
+```
+
+- 요청이 없고 `today >= perDay`면 아무것도 만들지 않고 끝낸다.
+- 형식은 비중대로, 최근 7일에 모자란 형식을 고른다.
+
+## 3. 주제
+
+```bash
+asset reels-topics latest.json > out/latest.json   # Actions가 07:40·11:40·18:40에 수집
+```
+
+- `at`(수집 시각)이 6시간보다 오래됐으면 수집을 다시 돌리고 끝나길 기다린다:
+  `gh api -X POST repos/supersfel/mingdom/actions/workflows/reels.yml/dispatches -f ref=main` → 5번처럼 기다린 뒤 다시 받는다.
+- 고르는 순서·금지 주제는 reels-style 1번, reels-daily 2번과 같다. 최근 7일 제목과 겹치지 않게.
+
+## 4. 대본
+
+- `out/jobs/<YYYYMMDD-HHmm>.json`에 쓴다. 검사:
+  ```bash
+  node --experimental-strip-types -e "import('./src/script.ts').then(m=>{const s=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));console.log(m.checkScript(s), m.estimateSeconds(s).toFixed(1)+'s')})" out/jobs/<id>.json
+  ```
+  `[]`이고 추정 **26초 이하**여야 한다 (실제 목소리가 30초를 넘으면 워크플로가 렌더 전에 멈춘다).
+
+## 5. 워크플로에 넘기고 기다리기
+
+```bash
+gh api -X POST repos/supersfel/mingdom/actions/workflows/reels.yml/dispatches -f ref=main -f "inputs[script]=$(base64 -w0 out/jobs/<id>.json)"
+sleep 20; run=$(gh api "repos/supersfel/mingdom/actions/workflows/reels.yml/runs?per_page=1" --jq '.workflow_runs[0].id')
+until [ "$(gh api repos/supersfel/mingdom/actions/runs/$run --jq .status)" = completed ]; do sleep 30; done
+gh api repos/supersfel/mingdom/actions/runs/$run --jq .conclusion
+```
+
+- 성공이면 `pnpm -s recent`로 새 릴리스를 확인하고, `asset <태그> thumb.jpg > out/thumb.jpg`를 **열어 본다**. 글자가 잘리거나 그림이 엉뚱하면 `gh api -X DELETE repos/supersfel/mingdom/releases/<id>`와 태그 삭제 후 고쳐서 다시 (최대 2번).
+- 실패면 워크플로가 `blocked` 이슈를 만든다 (폰 알림). 로그를 보고(`gh api repos/supersfel/mingdom/actions/runs/$run/jobs`) 대본 문제(길이 등)면 고쳐서 한 번 더, 코드 문제면 이슈에 원인을 적고 끝낸다.
+- 앱 요청이었으면 `pnpm -s requests done <번호> <릴리스 URL>`.
+
+## 6. 끝
+
+한국어 한두 줄: 만든 릴스 제목, 릴리스 URL, 유튜브에 올라갔는지(워크플로 "유튜브 업로드" 단계가 돌았는지). 레포 비밀값 `YOUTUBE_REFRESH_TOKEN`이 없으면 업로드 단계는 건너뛴다 → #325 "유튜브 연결 정보를 레포로 옮기기" 확인.

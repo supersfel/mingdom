@@ -36,6 +36,8 @@ icon: 🎬
 
 - 2026-12-11: 길이 30초 상한(대본 추정 + 실제 목소리 길이 둘 다, 넘으면 렌더 안 함), 제목 글자 크기 자동 조절(두 줄 제목이 패널을 가리던 버그), `REMOTION_BROWSER`로 이미 설치된 브라우저로 렌더(클라우드 세션)
 
+- 2026-12-12: **PC 없이 자동** (사용자: "너가 스스로 올리고 관리하기로 한 거잖아"): 수집·음성·렌더·게시·유튜브 업로드는 GitHub Actions `Reels`(`.github/workflows/reels.yml`, 무료), 주제·대본은 클라우드 예약 세션(`.claude/skills/reels-cloud`, 하루 3번)이 써서 워크플로를 실행. 유튜브 연결 정보는 레포 비밀값 3개(`pnpm --filter reels youtube:secrets`를 PC에서 한 번)
+
 ## 다음 할 일
 
 - SPEC 7번 단계 이슈들

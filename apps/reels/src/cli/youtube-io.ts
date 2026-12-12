@@ -9,6 +9,10 @@ const DIR = join(homedir(), '.mingdom');
 const TOKEN = join(DIR, 'youtube-token.json');
 
 export async function loadSecrets(): Promise<{ clientId: string; clientSecret: string }> {
+  // GitHub Actions (2026-12-12, PC 없이 자동 업로드): repo secrets arrive as env vars.
+  const env = process.env;
+  if (env.YOUTUBE_CLIENT_ID && env.YOUTUBE_CLIENT_SECRET)
+    return { clientId: env.YOUTUBE_CLIENT_ID, clientSecret: env.YOUTUBE_CLIENT_SECRET };
   const text = await readFile(join(DIR, 'secrets.env'), 'utf8').catch(() => '');
   const get = (key: string) =>
     new RegExp(`^${key}=(.*)$`, 'm')
@@ -58,9 +62,11 @@ export async function saveToken(refreshToken: string): Promise<void> {
 /** A short-lived access token from the saved refresh token. */
 export async function accessToken(): Promise<string> {
   const { clientId, clientSecret } = await loadSecrets();
-  const saved = JSON.parse(await readFile(TOKEN, 'utf8').catch(() => '{}')) as {
-    refresh_token?: string;
-  };
+  const saved = (
+    process.env.YOUTUBE_REFRESH_TOKEN
+      ? { refresh_token: process.env.YOUTUBE_REFRESH_TOKEN }
+      : JSON.parse(await readFile(TOKEN, 'utf8').catch(() => '{}'))
+  ) as { refresh_token?: string };
   if (!saved.refresh_token) throw new Error('not connected: run youtube:auth first');
   const data = await tokenCall({
     client_id: clientId,
