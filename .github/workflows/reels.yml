@@ -1,0 +1,87 @@
+# 릴스 자동화 (2026-12-12): PC가 꺼져 있어도 돈다.
+# - 예약(하루 3번): 커뮤니티 화제 수집 → 릴리스 `reels-topics`의 latest.json
+# - 수동 실행(script 입력): 대본 → 음성·렌더 → 릴리스 게시 → (비밀값이 있으면) 유튜브 업로드·첫 댓글·지표
+# 대본은 클라우드 예약 세션의 Claude가 latest.json을 읽고 써서 이 워크플로를 실행한다 (.claude/skills/reels-cloud).
+name: Reels
+
+on:
+  schedule:
+    - cron: '40 22 * * *' # 07:40 KST
+    - cron: '40 2 * * *' # 11:40 KST
+    - cron: '40 9 * * *' # 18:40 KST
+  workflow_dispatch:
+    inputs:
+      script:
+        description: 'base64로 감싼 대본 JSON (비우면 수집만)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: reels
+  cancel-in-progress: false
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SCRIPT_B64: ${{ inputs.script }}
+      HAS_YT: ${{ secrets.YOUTUBE_REFRESH_TOKEN != '' && 'yes' || '' }}
+    defaults:
+      run:
+        working-directory: apps/reels
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+
+      - name: 화제 수집
+        if: env.SCRIPT_B64 == ''
+        run: |
+          pnpm -s collect
+          latest=$(ls -t out/topics/*.json | head -1)
+          cp "$latest" out/latest.json
+          gh release view reels-topics >/dev/null 2>&1 || gh release create reels-topics --prerelease --title "릴스 오늘의 화제" --notes "수집 결과(제목·링크·숫자만). 하루 3번 갱신."
+          gh release upload reels-topics out/latest.json --clobber
+
+      - name: 글꼴 (이모지·일본어 크레딧)
+        if: env.SCRIPT_B64 != ''
+        working-directory: .
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-cjk >/dev/null
+
+      - name: 영상 만들기·게시
+        if: env.SCRIPT_B64 != ''
+        run: |
+          mkdir -p out/jobs
+          printf '%s' "$SCRIPT_B64" | base64 -d > out/jobs/cloud.json
+          pnpm -s make out/jobs/cloud.json out/cloud --publish
+
+      - name: 유튜브 업로드·첫 댓글·지표
+        if: env.SCRIPT_B64 != '' && env.HAS_YT == 'yes'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          pnpm -s upload
+          pnpm -s youtube:comment || echo "첫 댓글 실패(권한 확인)"
+          pnpm -s youtube:stats && pnpm -s ops:report || echo "지표 갱신 실패"
+
+      - name: 실패하면 알림
+        if: failure()
+        working-directory: .
+        run: |
+          gh api repos/${{ github.repository }}/issues \
+            -f title="릴스 자동 실행 실패 ($(TZ=Asia/Seoul date +%m-%d\ %H:%M))" \
+            -f body="워크플로 실행: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            -f "labels[]=type:fix" -f "labels[]=app:reels" -f "labels[]=priority:high" -f "labels[]=blocked"
