@@ -77,6 +77,21 @@ jobs:
           pnpm -s youtube:comment || echo "첫 댓글 실패(권한 확인)"
           pnpm -s youtube:stats && pnpm -s ops:report || echo "지표 갱신 실패"
 
+      - name: 업로드 못 하면 바로 알림 (조용히 넘어가지 않기)
+        if: env.SCRIPT_B64 != '' && env.HAS_YT != 'yes'
+        working-directory: .
+        run: |
+          title="릴스: 유튜브 업로드가 막혀 있어요 (연결 필요)"
+          n=$(gh api "repos/${{ github.repository }}/issues?state=open&labels=blocked&per_page=50" --jq ".[]|select(.title==\"$title\")|.number" | head -1)
+          tag=$(gh api "repos/${{ github.repository }}/releases?per_page=5" --jq '[.[]|select(.tag_name|startswith("reels/2"))][0].html_url')
+          msg="영상은 만들었지만 유튜브 연결 정보가 없어 올리지 못했어요: $tag (#325 맨 위 항목을 한 번 해 주시면 다음부터 자동 업로드)"
+          if [ -z "$n" ]; then
+            gh api repos/${{ github.repository }}/issues -f title="$title" -f body="$msg" \
+              -f "labels[]=type:fix" -f "labels[]=app:reels" -f "labels[]=priority:high" -f "labels[]=blocked" >/dev/null
+          else
+            gh api repos/${{ github.repository }}/issues/$n/comments -f body="$msg" >/dev/null
+          fi
+
       - name: 실패하면 알림
         if: failure()
         working-directory: .
