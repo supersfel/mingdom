@@ -1,0 +1,31 @@
+# Hourly check that the automatic work (autopilot loop, reels) is still going (#444).
+# Runs on GitHub, not the PC, so a stopped PC or Claude app is noticed: it opens a `watchdog`
+# issue labelled `blocked` (hq pushes it to the phone) and closes it when things are back.
+name: Watchdog
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node --experimental-strip-types apps/hq/scripts/watchdog.ts
