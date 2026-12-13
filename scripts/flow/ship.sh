@@ -66,9 +66,11 @@ fi
 
 echo "== 5/6 머지"
 base=$(git rev-parse origin/main)
-gh pr merge "$url" --squash --delete-branch >/dev/null
-git switch -q main
-git pull -q --ff-only
+gh pr merge "$url" --squash --delete-branch >/dev/null || true
+gh pr view "$url" --json state --jq .state | grep -q MERGED || die "merge failed: $url"
+to_main
+git branch -q -D "$branch" 2>/dev/null || true
+git push -q origin --delete "$branch" 2>/dev/null || true
 head=$(git rev-parse HEAD)
 
 echo "== 6/6 배포"

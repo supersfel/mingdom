@@ -12,6 +12,19 @@ cd "$ROOT"
 
 die() { echo "flow: $*" >&2; exit 1; }
 
+# A linked worktree (the autopilot's own folder, #441) cannot check out main while the main
+# folder has it, so there it works on a detached origin/main instead.
+in_worktree() { [ "$(git rev-parse --git-dir)" != "$(git rev-parse --git-common-dir)" ]; }
+to_main() {
+  if in_worktree; then
+    git fetch -q origin main
+    git switch -q --detach origin/main
+  else
+    git switch -q main
+    git pull -q --ff-only
+  fi
+}
+
 # Board item id of an issue (adds the issue to the board when it is not there yet).
 item_id() {
   local n=$1 id
