@@ -23,6 +23,23 @@ pnpm install --frozen-lockfile >/dev/null
 - 폴더가 더러우면(전 바퀴가 중간에 끊김) 그 브랜치의 이슈(`autopilot` 레이블)를 이어서 한다. 이을 수 없으면 `git stash -u -m "autopilot <날짜>"` 후 일지에 적는다.
 - `scripts/flow/*`는 worktree에서도 된다 (main 대신 `origin/main`에서 브랜치를 딴다).
 
+## 0-1. 유튜브 채널 (매 바퀴 0순위, 사용자 지시 2026-12-14: "유튜브가 실제로 수익이 날 수 있게 관리")
+
+목표는 **광고 수익 조건 달성**(구독 1,000 + 쇼츠 조회, 2027-02-01부터 신규는 90일 2,000만 회). 매 바퀴 먼저 본다:
+
+```bash
+cd apps/reels
+pnpm -s recent                       # 오늘 개수 vs strategy.json perDay
+gh run list --workflow reels.yml --limit 5 --json conclusion,createdAt,url   # 클라우드 릴스 실패?
+pnpm -s youtube:stats; pnpm -s youtube:comment; pnpm -s ops:report         # 실시간 조회·첫 댓글·지표
+```
+
+- **영상이 계획보다 적다**(지난 실행 시각이 지났는데 오늘 개수 < perDay, 또는 Reels 워크플로 실패): 원인을 고친다. 바로 못 고치면 reels-daily 절차로 PC에서 직접 1개 만들어 올린다.
+- **업로드 안 된 릴스**(릴리스는 있는데 `reel-upload` 줄이 없음): `pnpm -s upload`.
+- **시청자 댓글**: 새 댓글에는 채널로 짧게 답한다(투표 결과·고마움, 욕설·광고는 답하지 않음). 답글은 YouTube API `comments.insert`(parentId) — 도구가 없으면 이슈로 만들어 이번 바퀴에 만든다.
+- **ops.json findings**가 행동을 요구하면(지속률 낮음, 댓글 적음, 형식 편차) 그 바퀴 안에 대본 규칙(reels-style)이나 코드로 반영하고 근거를 운영 일지 #424에 한 줄 남긴다. 하루 개수·형식 비중 같은 전략 결정은 `ops:decide`(상한 3개)로.
+- 수익화와 무관한 겉치레보다 **조회·구독이 늘 일**을 먼저 한다.
+
 ## 1. 고칠 것 먼저
 
 ```bash
@@ -64,14 +81,19 @@ hq 홈 → 릴스 현황 → 여행 → 붕어빵 → 할 일·PR 화면.
 - PR **최대 2개**, 또는 약 90분. 남은 일은 다음 바퀴로 (`autopilot` 레이블이 이어 준다).
 - 큰 화면 개편·새 게임 화면처럼 시안 확인이 필요한 일은 시안만 만들어 이슈에 붙이고 #325에 "시안 확인" 추가.
 
-## 6. 지킬 것
+## 6. 루프가 끊기지 않게
+
+- PC와 무관한 감시(`.github/workflows/watchdog.yml`, 1시간마다)가 일지 #442가 7시간, 릴스가 15시간 넘게 조용하면 `watchdog`·`blocked` 이슈를 열어 폰으로 알린다. 회복되면 저절로 닫는다. **그래서 매 바퀴 #442에 꼭 한 줄 남긴다** (할 일이 없었어도).
+- 재부팅 대비: Claude 앱은 로그인 때 자동 실행(시작 프로그램 바로가기), Windows는 업데이트 재시작 뒤 자동 로그인, 새 세션은 Remote Control 자동 연결 (2026-12-14 설정).
+
+## 7. 지킬 것
 
 - CLAUDE.md 전부 (무료만, 비밀값 출력 금지, 되돌릴 수 없는 외부 작업 금지, 한국어 보고).
 - `C:\dev\mingdom` 폴더, 내가 띄우지 않은 프로세스, 다른 예약 작업은 건드리지 않는다.
 - 막히면 그 자리에서 `blocked` + 이유 코멘트, 사용자 몫은 #325 (5분 안에 폰 알림).
 - 테스트를 지우거나 건너뛰어 통과시키지 않는다. 검사 실패면 머지하지 않는다.
 
-## 7. 끝
+## 8. 끝
 
 1. `bash scripts/flow/board.sh`
 2. 일지 #442에 코멘트 하나 (폰에서 읽기 좋게):
