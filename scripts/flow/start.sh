@@ -45,8 +45,7 @@ set_status "$issue" progress
 if [ -n "$(git status --porcelain)" ]; then
   die "working tree is not clean; commit or stash the current work first (issue #$issue is In Progress)"
 fi
-git switch -q main
-git pull -q --ff-only
+to_main
 git switch -q -c "$branch"
 echo "flow: on branch $branch"
 echo "$issue"
