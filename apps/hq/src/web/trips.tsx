@@ -1,17 +1,13 @@
 import { m } from 'motion/react';
-import { Suspense, lazy, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   addToDay,
   areaLabel,
-  autoCourse,
-  autoPlace,
   dayBudgets,
   dayShareText,
   nowIndex,
   groupPlaces,
   picksOf,
-  setTheme,
-  tidyDay,
   timeText,
   themeOf,
   unplaced,
@@ -37,9 +33,6 @@ import {
   tripRange,
   tripStatus,
   type DayBudget,
-  type PackItem,
-  type TripBooking,
-  type Stay,
   type Day,
   type Place,
   type PlaceArea,
@@ -51,9 +44,9 @@ import type { ScreenProps } from './screens.tsx';
 import { useWide } from './tickets.tsx';
 import {
   AnchorDetail,
-  DayView,
   DetailHost,
   Disclosure,
+  DayView,
   KIND_ICON,
   PlaceDetail,
   PlaceRow,
@@ -199,6 +192,10 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
         : 0,
   );
   const [view, setView] = useState<TripViewName>(spot?.view ?? 'plan');
+  const group = groupOf(view);
+  // Coming back to a group opens the sub-screen I left it on.
+  const lastSub = useRef<Partial<Record<GroupId, TripViewName>>>({});
+  lastSub.current[group.id] = view;
   useEffect(() => showTripAddress({ id: trip.id, view, day: dayIndex }), [trip.id, view, dayIndex]);
   useEffect(() => {
     const follow = () => {
@@ -235,23 +232,42 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       </header>
 
       <div className="trip-views" role="tablist" aria-label="보기">
-        {(['plan', 'places', 'stay', 'notes', 'spend'] as const)
-          .filter((v) => v !== 'stay' || trip.stays)
-          .map((v) => (
-            <button
-              key={v}
-              type="button"
-              role="tab"
-              aria-selected={view === v}
-              className={`trip-view ${view === v ? 'is-active' : ''}`}
-              onClick={() => setView(v)}
-            >
-              {VIEW_LABEL[v]}
-            </button>
-          ))}
+        {GROUPS.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            role="tab"
+            aria-selected={group.id === g.id}
+            className={`trip-view ${group.id === g.id ? 'is-active' : ''}`}
+            onClick={() =>
+              setView(g.id === group.id ? view : (lastSub.current[g.id] ?? g.subs[0]![0]))
+            }
+          >
+            {g.label}
+          </button>
+        ))}
       </div>
 
-      {view !== 'notes' && view !== 'stay' && (
+      {group.subs.length > 1 && (
+        <div className="trip-subs" role="tablist" aria-label={`${group.label} 보기`}>
+          {group.subs
+            .filter(([v]) => v !== 'stay' || trip.stays)
+            .map(([v, label]) => (
+              <button
+                key={v}
+                type="button"
+                role="tab"
+                aria-selected={view === v}
+                className={`trip-sub ${view === v ? 'is-active' : ''}`}
+                onClick={() => setView(v)}
+              >
+                {label}
+              </button>
+            ))}
+        </div>
+      )}
+
+      {(view === 'plan' || view === 'places' || view === 'spend' || view === 'notes') && (
         <div className="trip-days" role="tablist" aria-label="여행 날짜">
           {trip.days.map((d, i) => {
             const isToday = status.kind === 'during' && status.dayIndex === i;
@@ -287,27 +303,40 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           today={today}
           tripTitle={trip.title}
         />
-      ) : view === 'places' ? (
-        <Candidates date={day.date} store={store} budgets={budgets} />
+      ) : view === 'places' || view === 'near' ? (
+        <Candidates
+          key={view}
+          date={day.date}
+          store={store}
+          budgets={budgets}
+          near={view === 'near'}
+        />
       ) : view === 'stay' && trip.stays ? (
         <StaysView store={store} stays={trip.stays} bookings={trip.bookings ?? []} />
+      ) : view === 'booking' ? (
+        <BookingList
+          store={store}
+          known={trip.bookings ?? []}
+          {...(trip.stays ? { stays: trip.stays.list } : {})}
+        />
       ) : view === 'spend' ? (
         <SpendView date={day.date} store={store} bookings={trip.bookings ?? []} />
+      ) : view === 'pack' ? (
+        <div className="notes-view">
+          {status.kind !== 'before' ? (
+            <>
+              <PhraseCards />
+              <PackingList items={trip.packing ?? []} store={store} folded />
+            </>
+          ) : (
+            <>
+              <PackingList items={trip.packing ?? []} store={store} />
+              <PhraseCards folded />
+            </>
+          )}
+        </div>
       ) : (
-        <TripNotes
-          store={store}
-          days={trip.days}
-          packing={trip.packing ?? []}
-          started={status.kind !== 'before'}
-          bookings={trip.bookings ?? []}
-          stays={trip.stays?.list}
-        />
-      )}
-
-      {view === 'spend' && (
-        <p className="trip__foot">
-          원화는 유럽중앙은행 하루 기준 환율로 어림한 값이라 카드 청구액과 조금 달라요.
-        </p>
+        <TripNotes store={store} days={trip.days} day={day} />
       )}
     </div>
   );
@@ -325,16 +354,19 @@ function Candidates({
   date,
   store,
   budgets,
+  near = false,
 }: {
   date: string;
   store: TripStore;
   budgets: DayBudget[];
+  /** 후보 › 지금 근처: only what is close and open now. */
+  near?: boolean;
 }) {
   const [area, setArea] = useState<PlaceArea | null>(null);
   const [onlyPicked, setOnlyPicked] = useState(false);
   // 엄마랑 편한 곳만 (사용자 2026-12-11 "엄마 나이도 있으셔").
   const [easyOnly, setEasyOnly] = useState(false);
-  const [view, setView] = useState<'rank' | 'kind' | 'near' | 'map'>('rank');
+  const [view, setView] = useState<'rank' | 'kind' | 'near' | 'map'>(near ? 'near' : 'rank');
   const [openId, setOpenId] = useState<string | null>(null);
   const picks = picksOf(store.course);
   const places = store.places.filter(
@@ -356,52 +388,57 @@ function Candidates({
   return (
     <div className="trip-split">
       <section className="places" aria-label="후보 장소">
-        <div className="trip-chips" role="group" aria-label="지역">
-          {AREAS.map((a) => (
+        {!near && <PlacesTop store={store} budgets={budgets} />}
+        {!near && (
+          <div className="trip-chips" role="group" aria-label="지역">
+            {AREAS.map((a) => (
+              <button
+                key={a.label}
+                type="button"
+                aria-pressed={area === a.id}
+                className={`trip-chip ${area === a.id ? 'is-active' : ''}`}
+                onClick={() => setArea(a.id)}
+              >
+                {a.label}
+              </button>
+            ))}
             <button
-              key={a.label}
               type="button"
-              aria-pressed={area === a.id}
-              className={`trip-chip ${area === a.id ? 'is-active' : ''}`}
-              onClick={() => setArea(a.id)}
+              aria-pressed={onlyPicked}
+              className={`trip-chip ${onlyPicked ? 'is-active' : ''}`}
+              onClick={() => setOnlyPicked(!onlyPicked)}
             >
-              {a.label}
+              ♥ 고른 곳 {picks.length}
             </button>
-          ))}
-          <button
-            type="button"
-            aria-pressed={onlyPicked}
-            className={`trip-chip ${onlyPicked ? 'is-active' : ''}`}
-            onClick={() => setOnlyPicked(!onlyPicked)}
-          >
-            ♥ 고른 곳 {picks.length}
-          </button>
-          <button
-            type="button"
-            aria-pressed={easyOnly}
-            className={`trip-chip ${easyOnly ? 'is-active' : ''}`}
-            onClick={() => setEasyOnly(!easyOnly)}
-          >
-            🪑 걷기 적은 곳
-          </button>
-        </div>
-        <div className="segments places__view" role="radiogroup" aria-label="보기">
-          {(['rank', 'kind', 'near', 'map'] as const).map((v) => (
             <button
-              key={v}
               type="button"
-              role="radio"
-              aria-checked={view === v}
-              className={`segments__item ${view === v ? 'is-active' : ''}`}
-              onClick={() => setView(v)}
+              aria-pressed={easyOnly}
+              className={`trip-chip ${easyOnly ? 'is-active' : ''}`}
+              onClick={() => setEasyOnly(!easyOnly)}
             >
-              {view === v && <m.span layoutId="places-view-pill" className="segments__pill" />}
-              <span className="segments__text">
-                {v === 'rank' ? '추천순' : v === 'kind' ? '종류별' : v === 'near' ? '근처' : '지도'}
-              </span>
+              🪑 걷기 적은 곳
             </button>
-          ))}
-        </div>
+          </div>
+        )}
+        {!near && (
+          <div className="segments places__view" role="radiogroup" aria-label="보기">
+            {(['rank', 'kind', 'map'] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                role="radio"
+                aria-checked={view === v}
+                className={`segments__item ${view === v ? 'is-active' : ''}`}
+                onClick={() => setView(v)}
+              >
+                {view === v && <m.span layoutId="places-view-pill" className="segments__pill" />}
+                <span className="segments__text">
+                  {v === 'rank' ? '추천순' : v === 'kind' ? '종류별' : '지도'}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
         {view === 'near' ? (
           <NearbyView
             places={places}
@@ -483,6 +520,25 @@ function Candidates({
         }
       />
     </div>
+  );
+}
+
+/** Picks that found no day yet: said where I pick, not on the day's guide. */
+function PlacesTop({ store, budgets }: { store: TripStore; budgets: DayBudget[] }) {
+  const left = unplaced(store.course, budgets, store.places);
+  if (!left.length) return null;
+  const name = (id: string) => store.places.find((p) => p.id === id)?.name.split(' (')[0] ?? id;
+  return (
+    <section className="course-warn" aria-label="못 넣은 곳">
+      <strong>♥ 했지만 일정에 못 넣은 곳</strong>
+      <ul>
+        {left.map((u) => (
+          <li key={u.id}>
+            {name(u.id)}: {u.why}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -623,13 +679,36 @@ function PinsView({
   );
 }
 
-const VIEW_LABEL = {
-  plan: '일정',
-  places: '후보',
-  stay: '숙소',
-  notes: '메모',
-  spend: '지출',
-} as const;
+/**
+ * Three places, each going one way down (사용자 2026-12-14: "일정 / 후보 / 메모나 기록 자료, 그 안에서
+ * 하위 탭으로 뻗는 단방향 구조"): 일정 is the day's guide; 후보 is where to go and sleep; 기록 is what
+ * I booked, spent, noted and packed.
+ */
+type GroupId = 'plan' | 'find' | 'log';
+const GROUPS: { id: GroupId; label: string; subs: [TripViewName, string][] }[] = [
+  { id: 'plan', label: '일정', subs: [['plan', '일정']] },
+  {
+    id: 'find',
+    label: '후보',
+    subs: [
+      ['places', '장소'],
+      ['stay', '숙소'],
+      ['near', '지금 근처'],
+    ],
+  },
+  {
+    id: 'log',
+    label: '기록',
+    subs: [
+      ['booking', '예약'],
+      ['spend', '지출'],
+      ['notes', '메모'],
+      ['pack', '준비물'],
+    ],
+  },
+];
+const groupOf = (v: TripViewName) =>
+  GROUPS.find((g) => g.subs.some(([s]) => s === v)) ?? GROUPS[0]!;
 
 /** One day as a single timetable: fixed things (flights, trains, the inn) and my picked places. */
 function ScheduleView({
@@ -656,7 +735,6 @@ function ScheduleView({
   const byId = useMemo(() => new Map(store.places.map((p) => [p.id, p])), [store.places]);
   const ids = course[date] ?? [];
   const warnings = courseWarnings(course, store.places, date);
-  const left = unplaced(course, budgets, store.places);
   const timeline = dayTimeline(day, ids, store.places);
   // While travelling, today's row that is on now (or next) gets a badge, updated each minute (#390).
   const [clock, setClock] = useState(minutesNow);
@@ -961,9 +1039,21 @@ function ScheduleView({
         <header className="schedule__head">
           <div className="schedule__eyebrow-row">
             <h2>{day.title}</h2>
-            <ShareDayButton
-              text={() => dayShareText(tripTitle, day, index, timeline, store.places)}
-            />
+            <span className="schedule__acts">
+              {ids.length > 0 && (
+                <a
+                  className="tool-chip"
+                  href={routeUrl(ids.map((id) => byId.get(id)).filter((p): p is Place => !!p))}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  경로 지도
+                </a>
+              )}
+              <ShareDayButton
+                text={() => dayShareText(tripTitle, day, index, timeline, store.places)}
+              />
+            </span>
           </div>
           {placesIn.length > 0 && (
             <p className="schedule__sum">
@@ -983,34 +1073,7 @@ function ScheduleView({
           <DayWeatherLine date={date} area={theme} today={today} />
         </header>
 
-        {!travelDay && (
-          <div className="area-seg" role="group" aria-label="이 날 행선지">
-            <span className="area-seg__label" aria-hidden>
-              행선지
-            </span>
-            {(['nagoya', 'shirakawa', 'gero'] as const).map((area) => (
-              <button
-                key={area}
-                type="button"
-                aria-pressed={theme === area}
-                className={`area-seg__item ${theme === area ? 'is-active' : ''}`}
-                onClick={() => {
-                  let next = setTheme(course, date, area);
-                  // Picks that had no day yet may fit now.
-                  for (const u of unplaced(next, budgets, store.places)) {
-                    const p = byId.get(u.id);
-                    if (p) next = autoPlace(next, p, budgets, store.places).course;
-                  }
-                  onChange(next);
-                }}
-              >
-                {areaLabel(area)}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {ideas.length > 0 && (
+        {ideas.length > 0 && !ids.length && (
           <button type="button" className="schedule__fill" onClick={fillIdeas}>
             ✨ 추천대로 채우기 ({ideas.map((id) => byId.get(id)?.name.split(' (')[0]).join(', ')})
           </button>
@@ -1078,63 +1141,9 @@ function ScheduleView({
           </p>
         )}
 
-        {left.length > 0 && (
-          <section className="course-warn" aria-label="못 넣은 곳">
-            <strong>못 넣은 곳</strong>
-            <ul>
-              {left.map((u) => (
-                <li key={u.id}>
-                  {byId.get(u.id)?.name}: {u.why}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        <div className="schedule__tools">
-          {ids.length > 0 && (
-            <a
-              className="tool-chip"
-              href={routeUrl(ids.map((id) => byId.get(id)).filter((p): p is Place => !!p))}
-              target="_blank"
-              rel="noreferrer"
-            >
-              하루 경로 지도
-            </a>
-          )}
-          {ids.length >= 3 && (
-            <button
-              type="button"
-              className="tool-chip"
-              aria-label="가까운 순서로 동선 정리"
-              onClick={() => onChange(tidyDay(course, date, store.places))}
-            >
-              동선 정리
-            </button>
-          )}
-          {picksOf(course).length > 0 && (
-            <button
-              type="button"
-              className="tool-chip"
-              aria-label="고른 곳 전체 다시 자동 배치"
-              onClick={() => onChange(autoCourse(course, budgets, store.places).course)}
-            >
-              다시 배치
-            </button>
-          )}
-        </div>
-
-        <NotesPanel
-          store={store}
-          scope={date}
-          name={`${formatDay(date)} 메모`}
-          heading={`${formatDay(date)} 메모·링크`}
-          compact
-        />
-
         <div className="schedule__more">
           {day.plan.length > 0 && (
-            <Disclosure label="처음 짠 추천 계획 · 갈아탈 옵션">
+            <Disclosure label="💡 갈아탈 옵션 보기 (처음 짠 계획)">
               <DayView day={day} index={index} />
             </Disclosure>
           )}
@@ -1179,23 +1188,8 @@ function ScheduleView({
   );
 }
 
-/** Free notes and links: for the whole trip and for the picked day. */
-function TripNotes({
-  store,
-  days,
-  packing,
-  started,
-  bookings,
-  stays,
-}: {
-  store: TripStore;
-  days: Day[];
-  packing: readonly PackItem[];
-  bookings: TripBooking[];
-  stays?: Stay[] | undefined;
-  /** Once the trip has begun the phrases matter more than packing (#364). */
-  started: boolean;
-}) {
+/** 기록 › 메모: the whole trip, the picked day (write here), then every note left on a day or place. */
+function TripNotes({ store, days, day }: { store: TripStore; days: Day[]; day: Day }) {
   const noted = (scope: string) =>
     store.entries.some((e) => e.scope === scope && (e.kind === 'note' || e.kind === 'link'));
   const reviewOf = (id: string) => store.entries.find((e) => e.kind === 'review' && e.scope === id);
@@ -1208,18 +1202,6 @@ function TripNotes({
           지금은 저장소에 연결하지 못했어요. 적은 메모·지출은 이 폰에 두었다가 연결되면 보낼게요.
         </p>
       )}
-      <BookingList store={store} known={bookings} {...(stays ? { stays } : {})} />
-      {started ? (
-        <>
-          <PhraseCards />
-          <PackingList items={packing} store={store} folded />
-        </>
-      ) : (
-        <>
-          <PackingList items={packing} store={store} />
-          <PhraseCards folded />
-        </>
-      )}
       <NotesPanel
         store={store}
         scope="trip"
@@ -1227,17 +1209,28 @@ function TripNotes({
         heading="📝 여행 전체 메모"
         compact
       />
-      {datedDays.length > 0 && <h2 className="notes-view__title">📅 날짜별 메모</h2>}
-      {datedDays.map((d) => (
-        <NotesPanel
-          key={d.date}
-          store={store}
-          scope={d.date}
-          name={`${formatDay(d.date)} 메모`}
-          heading={`${formatDay(d.date)} · ${d.title}`}
-          compact
-        />
-      ))}
+      <NotesPanel
+        store={store}
+        scope={day.date}
+        name={`${formatDay(day.date)} 메모`}
+        heading={`📅 ${formatDay(day.date)} 메모`}
+        compact
+      />
+      {datedDays.some((d) => d.date !== day.date) && (
+        <h2 className="notes-view__title">다른 날 메모</h2>
+      )}
+      {datedDays
+        .filter((d) => d.date !== day.date)
+        .map((d) => (
+          <NotesPanel
+            key={d.date}
+            store={store}
+            scope={d.date}
+            name={`${formatDay(d.date)} 메모`}
+            heading={`${formatDay(d.date)} · ${d.title}`}
+            compact
+          />
+        ))}
       {places.length > 0 && <h2 className="notes-view__title">📍 장소 메모·내 후기</h2>}
       {places.map((p) => {
         const review = reviewOf(p.id);

@@ -193,10 +193,24 @@ const sheet = () => screen.getByRole('dialog');
 
 const openTrip = async (user: ReturnType<typeof userEvent.setup>) =>
   user.click(screen.getByRole('button', { name: /테스트 여행/ }));
+/** 큰 탭 → 하위 탭 (사용자 2026-12-14: 일정 / 후보 / 기록 단방향 구조). */
+const SUB_GROUP: Record<string, string> = {
+  장소: '후보',
+  숙소: '후보',
+  '지금 근처': '후보',
+  예약: '기록',
+  지출: '기록',
+  메모: '기록',
+  준비물: '기록',
+};
+const goTo = async (user: ReturnType<typeof userEvent.setup>, name: string) => {
+  if (SUB_GROUP[name]) await user.click(screen.getByRole('tab', { name: SUB_GROUP[name] }));
+  await user.click(screen.getByRole('tab', { name }));
+};
 const panel = () => screen.getByRole('region', { name: '갈아탈 옵션' });
 /** The first plan with swap options and maps sits folded under the day's timetable. */
 const openIdeas = (user: ReturnType<typeof userEvent.setup>) =>
-  user.click(screen.getByRole('button', { name: /처음 짠 추천 계획/ }));
+  user.click(screen.getByRole('button', { name: /갈아탈 옵션 보기/ }));
 /** Rows of my picked places in the day's timetable (fixed things like flights left out). */
 const placeRows = () =>
   within(screen.getByRole('list', { name: '이 날 일정' }))
@@ -212,6 +226,40 @@ describe('trips tab', () => {
     expect(card).toHaveTextContent('D-40');
   });
 
+  it('has three tabs that each go one way down (사용자 2026-12-14)', async () => {
+    stubApi();
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    const top = screen.getByRole('tablist', { name: '보기' });
+    expect(
+      within(top)
+        .getAllByRole('tab')
+        .map((t) => t.textContent),
+    ).toEqual(['일정', '후보', '기록']);
+    // the day's guide has no sub tabs and none of the old extras
+    expect(screen.queryByRole('tablist', { name: /보기$/, hidden: false })).toBe(top);
+    expect(screen.queryByRole('group', { name: '이 날 행선지' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /다시 자동 배치/ })).toBeNull();
+    await user.click(screen.getByRole('tab', { name: '후보' }));
+    expect(
+      within(screen.getByRole('tablist', { name: '후보 보기' }))
+        .getAllByRole('tab')
+        .map((t) => t.textContent),
+    ).toEqual(['장소', '숙소', '지금 근처']);
+    await user.click(screen.getByRole('tab', { name: '기록' }));
+    const log = screen.getByRole('tablist', { name: '기록 보기' });
+    expect(
+      within(log)
+        .getAllByRole('tab')
+        .map((t) => t.textContent),
+    ).toEqual(['예약', '지출', '메모', '준비물']);
+    await user.click(within(log).getByRole('tab', { name: '지출' }));
+    await user.click(screen.getByRole('tab', { name: '일정' }));
+    await user.click(screen.getByRole('tab', { name: '기록' }));
+    expect(screen.getByRole('tab', { name: '지출' })).toHaveAttribute('aria-selected', 'true');
+  });
+
   it('keeps the open trip, view and day in the address, so a refresh lands back there (#347)', async () => {
     stubApi();
     window.history.replaceState(null, '', '#projects/travel/test-trip/places/2');
@@ -222,7 +270,7 @@ describe('trips tab', () => {
       expect(screen.getByRole('tab', { name: '후보' })).toHaveAttribute('aria-selected', 'true');
       expect(screen.getByRole('tab', { name: /^2일/ })).toHaveAttribute('aria-selected', 'true');
 
-      await user.click(screen.getByRole('tab', { name: '메모' }));
+      await goTo(user, '메모');
       expect(window.location.hash).toBe('#projects/travel/test-trip/notes/2');
       await user.click(screen.getByRole('button', { name: '여행 목록' }));
       expect(window.location.hash).toBe('#projects/travel');
@@ -330,7 +378,7 @@ describe('trips tab', () => {
     const user = userEvent.setup();
     show();
     await openTrip(user);
-    await user.click(screen.getByRole('tab', { name: '지출' }));
+    await goTo(user, '지출');
     const box = await screen.findByRole('region', { name: '지출' });
     expect(await within(box).findByText('¥1,200')).toBeInTheDocument();
     expect(await within(box).findByText('약 9,900원')).toBeInTheDocument();
@@ -367,7 +415,7 @@ describe('trips tab', () => {
     const user = userEvent.setup();
     show();
     await openTrip(user);
-    await user.click(screen.getByRole('tab', { name: '지출' }));
+    await goTo(user, '지출');
     let box = await screen.findByRole('region', { name: '지출' });
     await user.type(within(box).getByRole('textbox', { name: '금액' }), '1500{Enter}');
     expect(await within(box).findByText('¥1,500')).toBeInTheDocument();
@@ -381,7 +429,7 @@ describe('trips tab', () => {
     await vi.waitFor(() =>
       expect(api.db.entries).toEqual([expect.objectContaining({ kind: 'spend', body: '1500' })]),
     );
-    await userEvent.setup().click(screen.getByRole('tab', { name: '지출' }));
+    await goTo(userEvent.setup(), '지출');
     box = await screen.findByRole('region', { name: '지출' });
     expect(await within(box).findByText('¥1,500')).toBeInTheDocument();
     expect(within(box).queryByText(/연결되면 보낼게요/)).toBeNull();
@@ -392,7 +440,7 @@ describe('trips tab', () => {
     const user = userEvent.setup();
     show();
     await openTrip(user);
-    await user.click(screen.getByRole('tab', { name: '메모' }));
+    await goTo(user, '준비물');
     const cards = await screen.findByRole('region', { name: '보여주기' });
     // Folded to one line before the trip.
     await user.click(within(cards).getByRole('button', { name: /보여주기/ }));
@@ -414,7 +462,7 @@ describe('trips tab', () => {
     const user = userEvent.setup();
     show('2027-01-13');
     await openTrip(user);
-    await user.click(screen.getByRole('tab', { name: '메모' }));
+    await goTo(user, '준비물');
     const phrases = await screen.findByRole('region', { name: '보여주기' });
     const packing = screen.getByRole('region', { name: '준비물' });
     expect(
@@ -441,7 +489,7 @@ describe('trips tab', () => {
     const user = userEvent.setup();
     show();
     await openTrip(user);
-    await user.click(screen.getByRole('tab', { name: '메모' }));
+    await goTo(user, '준비물');
 
     const list = await screen.findByRole('region', { name: '준비물' });
     expect(within(list).getByText('1/2 챙김')).toBeInTheDocument();
@@ -659,7 +707,7 @@ describe('trips tab', () => {
     const open = async (user: ReturnType<typeof userEvent.setup>, tab: string) => {
       show();
       await openTrip(user);
-      await user.click(screen.getByRole('tab', { name: tab }));
+      await goTo(user, tab);
     };
 
     it('writes a trip note and a link, and they show up', async () => {
@@ -883,20 +931,17 @@ describe('trips tab', () => {
       );
     });
 
-    it('explains why a pick has no day, then fixes it when the day is pointed at Shirakawa-go', async () => {
+    it('explains why a pick has no day, where I pick (후보)', async () => {
       const user = userEvent.setup();
       await toCandidates(user);
       await pick(user, '시라카와고 오기마치 마을');
       const card = await openCard(user, /시라카와고 오기마치 마을/);
       expect(card).toHaveTextContent('시라카와고로 가는 날이 없어요');
-      await user.click(screen.getByRole('tab', { name: '일정' }));
       expect(screen.getByRole('region', { name: '못 넣은 곳' })).toHaveTextContent(
         '시라카와고 오기마치 마을',
       );
-      await user.click(screen.getByRole('tab', { name: /^2일/ }));
-      await user.click(screen.getByRole('button', { name: '시라카와고' }));
-      await user.click(screen.getByRole('button', { name: /다시 자동 배치/ }));
-      expect(courseNames()[0]).toContain('시라카와고 오기마치 마을');
+      // the day's guide stays clean
+      await user.click(screen.getByRole('tab', { name: '일정' }));
       expect(screen.queryByRole('region', { name: '못 넣은 곳' })).not.toBeInTheDocument();
     });
 
@@ -970,7 +1015,7 @@ describe('trips tab', () => {
       expect(within(overview).getByText(/1월 13일/)).toBeInTheDocument();
       expect(overview).toHaveTextContent('나고야성');
       expect(overview).toHaveTextContent('오스 상점가');
-      const route = screen.getByRole('link', { name: /하루 경로/ });
+      const route = screen.getByRole('link', { name: /경로 지도/ });
       expect(route).toHaveAttribute('href', expect.stringContaining('google.com/maps'));
     });
   });
@@ -1015,7 +1060,7 @@ describe('trips tab', () => {
     const open = async (user: ReturnType<typeof userEvent.setup>, tab: string) => {
       show();
       await openTrip(user);
-      await user.click(screen.getByRole('tab', { name: tab }));
+      await goTo(user, tab);
     };
     const pickTwo = async (user: ReturnType<typeof userEvent.setup>) => {
       await open(user, '후보');
@@ -1072,11 +1117,12 @@ describe('trips tab', () => {
       expect(api.db.entries[0]).toMatchObject({ scope: 'nagoya-castle', body: '일찍 가기' });
     });
 
-    it('writes the day memo right on the schedule tab', async () => {
+    it('writes the day memo in 기록 › 메모, for the day I am on', async () => {
       const api = stubApi();
       const user = userEvent.setup();
       show();
       await openTrip(user);
+      await goTo(user, '메모');
       const panel = await screen.findByRole('region', { name: /1월 12일 .* 메모$/ });
       expect(within(panel).queryByLabelText('메모')).not.toBeInTheDocument();
       await user.click(within(panel).getByRole('button', { name: '＋ 메모·링크 쓰기' }));
@@ -1253,7 +1299,7 @@ describe('trips tab', () => {
       const user = userEvent.setup();
       show();
       await openTrip(user);
-      await user.click(screen.getByRole('tab', { name: '숙소' }));
+      await goTo(user, '숙소');
       for (const name of ['첫 2박 · 1/12 · 1/13', '게로 1박 · 1/14', '마지막 1박 · 1/15'])
         expect(screen.getByRole('region', { name })).toBeInTheDocument();
       const first = screen.getByRole('region', { name: '마지막 1박 · 1/15' });
@@ -1285,7 +1331,7 @@ describe('trips tab', () => {
       const user = userEvent.setup();
       show();
       await openTrip(user);
-      await user.click(screen.getByRole('tab', { name: '숙소' }));
+      await goTo(user, '숙소');
       const first = screen.getByRole('region', { name: '첫 2박 · 1/12 · 1/13' });
       const card = within(first).getByRole('article', { name: '아파 호텔 나고야에키마에 예약' });
       expect(card).toHaveTextContent('✓ 예약 완료');
@@ -1307,7 +1353,7 @@ describe('trips tab', () => {
         await within(first).findByRole('button', { name: '예약번호 1810134848 복사' }),
       ).toBeInTheDocument();
 
-      await user.click(screen.getByRole('tab', { name: '메모' }));
+      await goTo(user, '예약');
       const list = screen.getByRole('region', { name: '예약' });
       const cards = within(list).getAllByRole('article');
       expect(cards.map((c) => c.getAttribute('aria-label'))).toEqual([
@@ -1316,7 +1362,7 @@ describe('trips tab', () => {
       ]);
       expect(cards[1]).toHaveTextContent('1/12(화) 08:00 → 1/16(토) 10:55');
 
-      await user.click(screen.getByRole('tab', { name: '지출' }));
+      await goTo(user, '지출');
       const pre = screen.getByRole('region', { name: '미리 낸 돈' });
       expect(pre).toHaveTextContent('항공권');
       await user.click(within(pre).getByRole('button', { name: '숙소 (첫 2박) 금액 넣기' }));
@@ -1336,7 +1382,7 @@ describe('trips tab', () => {
       const user = userEvent.setup();
       show();
       await openTrip(user);
-      await user.click(screen.getByRole('tab', { name: '지출' }));
+      await goTo(user, '지출');
       const day = screen.getByRole('region', { name: '지출' });
       await user.type(within(day).getByRole('textbox', { name: '금액' }), '15000원{Enter}');
       expect(day).toHaveTextContent('15,000원');
@@ -1350,7 +1396,7 @@ describe('trips tab', () => {
       const user = userEvent.setup();
       show();
       await openTrip(user);
-      await user.click(screen.getByRole('tab', { name: '숙소' }));
+      await goTo(user, '숙소');
       const gero = screen.getByRole('region', { name: '게로 1박 · 1/14' });
       await user.click(within(gero).getByRole('button', { name: '예약했어요 · 예약 내용 넣기' }));
       const box = within(gero).getByRole('region', { name: '예약 넣기' });
@@ -1376,7 +1422,7 @@ describe('trips tab', () => {
       const user = userEvent.setup();
       show();
       await openTrip(user);
-      await user.click(screen.getByRole('tab', { name: '숙소' }));
+      await goTo(user, '숙소');
       expect(screen.queryByRole('tablist', { name: '여행 날짜' })).toBeNull();
       const gero = screen.getByRole('region', { name: '게로 1박 · 1/14' });
       const row = within(gero).getByRole('button', { name: '스이메이칸 지도에서 보기' });
@@ -1414,8 +1460,7 @@ describe('trips tab', () => {
       const user = userEvent.setup();
       show();
       await openTrip(user);
-      await user.click(screen.getByRole('tab', { name: '후보' }));
-      await user.click(screen.getByRole('radio', { name: '근처' }));
+      await goTo(user, '지금 근처');
       expect(getCurrentPosition).not.toHaveBeenCalled();
       await user.click(screen.getByRole('button', { name: '내 위치로 찾기' }));
       expect(getCurrentPosition).toHaveBeenCalledOnce();
@@ -1437,8 +1482,7 @@ describe('trips tab', () => {
       const user = userEvent.setup();
       show();
       await openTrip(user);
-      await user.click(screen.getByRole('tab', { name: '후보' }));
-      await user.click(screen.getByRole('radio', { name: '근처' }));
+      await goTo(user, '지금 근처');
       await user.click(screen.getByRole('button', { name: '내 위치로 찾기' }));
       expect(screen.getByText(/50km 안에 없어요/)).toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: '나고야역 기준' }));
@@ -1603,8 +1647,7 @@ describe('trips tab', () => {
     const user = userEvent.setup();
     show();
     await openTrip(user);
-    await user.click(screen.getByRole('tab', { name: '메모' }));
-    expect(screen.queryByRole('tablist', { name: '여행 날짜' })).not.toBeInTheDocument();
+    await goTo(user, '메모');
     expect(
       within(await screen.findByRole('region', { name: '나고야성 메모' })).getByText('아침 일찍'),
     ).toBeInTheDocument();

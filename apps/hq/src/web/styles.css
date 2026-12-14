@@ -1820,6 +1820,43 @@ h2 {
   color: var(--text);
   box-shadow: var(--shadow);
 }
+/* 하위 탭: 큰 탭 아래 글자 탭 (사용자 2026-12-14 단방향 구조) */
+.trip-subs {
+  display: flex;
+  gap: 20px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.trip-sub {
+  position: relative;
+  flex: none;
+  min-height: 44px;
+  padding: 0 2px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.trip-sub.is-active {
+  color: var(--text);
+}
+.trip-sub.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--text);
+}
+.schedule__acts {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
 .trip-chips {
   display: flex;
   gap: 8px;
@@ -3584,7 +3621,8 @@ h2 {
   transform: scale(0.96);
 }
 .spend__row > button:disabled {
-  opacity: 0.45;
+  background: var(--press);
+  color: var(--sub);
 }
 .spend__list {
   display: grid;
@@ -5928,4 +5966,15 @@ button.meal-picks__label[aria-expanded='true'] {
 .booking-paste__head .tool-chip {
   flex: none;
   white-space: nowrap;
+}
+/* 후보 거르기: 한 줄로 밀어서 (사용자 2026-12-14 "부가기능 너무 많다") */
+.places > .trip-chips {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+.places > .trip-chips .trip-chip {
+  flex: none;
 }
