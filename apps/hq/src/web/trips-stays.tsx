@@ -2,7 +2,6 @@ import {
   BOOKING_STEPS,
   LUGGAGE_REQUEST,
   chooseStay,
-  mapStopsEmbedUrl,
   mapUrl,
   markBooked,
   picksOf,
@@ -10,15 +9,21 @@ import {
   stayChoice,
   stayReach,
   staysFor,
+  travelLeg,
+  placeStatus,
   type Place,
   type Stay,
   type StayNight,
   type StayReach,
 } from '@mingdom/trips';
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
+import { retryAfterDeploy } from './reload-on-stale.ts';
+import { PIN_LEGEND } from './trip-map-legend.ts';
 import { Disclosure } from './trips-detail.tsx';
 import { NotesPanel } from './trips-notes.tsx';
 import type { TripStore } from './trip-store.ts';
+
+const TripMap = lazy(() => retryAfterDeploy(() => import('./trip-map.tsx')));
 
 const AREA_OF: Record<StayNight['id'], Place['area']> = {
   nagoya: 'nagoya',
@@ -96,7 +101,17 @@ function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; st
           <p className="stays__advice">{night.advice}</p>
         )}
       </header>
-      {onMap && <StayGoogleMap stay={onMap} mine={mine} reach={reach.get(onMap.id) ?? null} />}
+      {onMap && (
+        <StayAreaMap
+          night={night}
+          list={list}
+          stay={onMap}
+          store={store}
+          mine={mine}
+          reach={reach.get(onMap.id) ?? null}
+          onHotel={setShown}
+        />
+      )}
       <ul className="stays__list">
         {list.map((s) => (
           <StayCard
@@ -118,48 +133,89 @@ function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; st
   );
 }
 
-/** Google Maps in the page: the hotel first, then my ♥ places nearest first (lettered stops). */
-function StayGoogleMap({
+/**
+ * The area on one map (사용자 2026-12-14 "근처 여행지도 다 찍고 한글로, 설명이 있어야 지도만 봐도 분석"):
+ * every hotel for the night group and every nearby place as a Korean-named chip. Tap a place to read
+ * what it is and how far it is from the hotel on the map; tap a hotel to switch to it.
+ */
+function StayAreaMap({
+  night,
+  list,
   stay,
+  store,
   mine,
   reach,
+  onHotel,
 }: {
+  night: StayNight;
+  list: Stay[];
   stay: Stay;
+  store: TripStore;
   mine: Place[];
   reach: StayReach | null;
+  onHotel: (id: string) => void;
 }) {
-  const nearest = reach ? reach.nearest.map((l) => l.place) : mine;
-  const rest = [...nearest, ...mine.filter((p) => !nearest.includes(p))].slice(0, 9);
-  const stops = [stay.map, ...rest.map((p) => p.map)];
+  const picks = picksOf(store.course);
+  const area = store.places.filter((p) => p.area === AREA_OF[night.id] && p.coord);
+  const hotels = new Set(list.map((s) => s.id));
+  const [picked, setPicked] = useState<string | null>(null);
+  const place = area.find((p) => p.id === picked);
+  const from = stay.coord ? ({ coord: stay.coord } as Place) : null;
+  const rest = reach ? reach.nearest.map((l) => l.place).slice(0, 9) : mine.slice(0, 9);
   return (
-    <figure className="stays__gmap">
-      <iframe
-        title={`${stay.name} 구글 지도`}
-        src={mapStopsEmbedUrl(stops)}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-      />
-      <figcaption>
-        <ol className="stays__stops">
-          <li>
-            <b>A</b> {stay.short}
-          </li>
-          {rest.map((p, i) => (
-            <li key={p.id}>
-              <b>{String.fromCharCode(66 + i)}</b> {p.name.replace(/\s*\(.*\)$/, '')}
-            </li>
-          ))}
-        </ol>
-        <a
-          className="tool-chip"
-          href={rest.length ? routeUrl([{ map: stay.map }, ...rest]) : mapUrl(stay.map)}
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          구글맵 앱에서 열기
-        </a>
-      </figcaption>
-    </figure>
+    <div className="stays__map">
+      <Suspense
+        fallback={<div className="trip-pins__map trip-pins__loading">지도 불러오는 중…</div>}
+      >
+        <TripMap
+          places={area}
+          picks={picks}
+          stays={list}
+          chosenStay={stay.id}
+          selected={picked ?? stay.id}
+          label={`${night.label} 지도`}
+          onSelect={(id) => {
+            if (hotels.has(id)) {
+              setPicked(null);
+              onHotel(id);
+            } else setPicked(id);
+          }}
+        />
+      </Suspense>
+      <ul className="map-legend" aria-label="지도 표시">
+        {PIN_LEGEND.map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ul>
+      {place ? (
+        <article className="map-card" aria-label={`${place.name} 설명`}>
+          <h3>
+            {place.name}
+            {picks.includes(place.id) && <span className="tag tag--green">♥ 고른 곳</span>}
+          </h3>
+          <p>{place.blurb}</p>
+          <p className="map-card__meta">
+            {from && `${stay.short}에서 약 ${travelLeg(from, place).minutes}분 · `}
+            {place.hours ?? '영업시간 확인 전'}
+            {placeStatus(place, night.nights[0]!).kind === 'closed' && ' · 그날 휴관'}
+          </p>
+          <a href={mapUrl(place.map)} target="_blank" rel="noreferrer noopener">
+            구글맵에서 보기 ›
+          </a>
+        </article>
+      ) : (
+        <p className="map-card__hint">
+          핀을 누르면 설명이 나와요. 🏨 숙소를 누르면 그 숙소 기준으로 바뀌어요.{' '}
+          <a
+            href={rest.length ? routeUrl([{ map: stay.map }, ...rest]) : mapUrl(stay.map)}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            구글맵 앱에서 열기 ›
+          </a>
+        </p>
+      )}
+    </div>
   );
 }
 

@@ -153,7 +153,7 @@ describe('GET /api/overview', () => {
     const img = csp.split(';').find((d) => d.trim().startsWith('img-src')) ?? '';
     expect(img).toContain('https://thumb.wikimedia.org');
     // Trip map pins (#163): OpenStreetMap tiles only.
-    expect(img).toContain('https://tile.openstreetmap.org');
+    expect(img).toContain('https://cyberjapandata.gsi.go.jp');
     expect(img).not.toContain('*');
   });
 
