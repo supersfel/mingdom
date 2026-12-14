@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { browserPushEnv, pushControl, type PushEnv, type PushState } from './push.ts';
 
 const NOTE: Record<PushState, string> = {
-  on: '알림을 켰어요. 새 릴스, 끝난 일을 알려 드려요.',
+  on: '알림을 켰어요. 확인할 일·막힌 일은 바로, 새 릴스·끝난 일은 모아서 알려 드려요(밤 11시~아침 8시 것은 아침에).',
   off: '알림을 껐어요.',
   denied: '폰 설정에서 이 앱의 알림을 허용해 주세요.',
   unsupported: '',

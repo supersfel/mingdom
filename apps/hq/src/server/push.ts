@@ -148,9 +148,34 @@ export interface NewsIssue {
   pull_request?: unknown;
 }
 
-const MAX_SEPARATE = 4;
+const BODY_MAX = 100;
+/** Labels whose closing is not news: reel requests are told by their reel, the rest are housekeeping. */
+const QUIET_LABELS = ['watchdog', 'needs:user'];
 
-/** What happened after `since`: new reels, and issues closed as done (a reel request is told by its reel). */
+/** "feat(hq)!: 확인할 일 정리 (#448)" → "확인할 일 정리": the phone gets plain words (#463). */
+export function plainTitle(title: string): string {
+  return title
+    .replace(/^[a-z]+(\([^)]*\))?!?:\s*/i, '')
+    .replace(/\s*\(#\d+\)/g, '')
+    .trim();
+}
+
+function joinShort(items: string[]): string {
+  const text = items.join(' · ');
+  const chars = [...text];
+  return chars.length <= BODY_MAX ? text : chars.slice(0, BODY_MAX - 1).join('') + '…';
+}
+
+/** Night in Korea (23:00-08:00): news waits for the morning, alerts still go (#463). */
+export function isQuiet(at: Date): boolean {
+  const h = (at.getUTCHours() + 9) % 24;
+  return h >= 23 || h < 8;
+}
+
+/**
+ * What happened after `since`, at most two messages (#463): new reels (one each, or one for many)
+ * and finished work as one message. A reel request is told by its reel.
+ */
 export function newsSince(
   releases: NewsRelease[],
   issues: NewsIssue[],
@@ -159,7 +184,7 @@ export function newsSince(
   const t = Date.parse(since);
   const reels = releases
     .filter((r) => r.tag_name.startsWith('reels/') && Date.parse(r.created_at) > t)
-    .map((r) => ({ title: '새 릴스가 나왔어요 🎬', body: r.name ?? '', url: '/#projects/reels' }));
+    .map((r) => r.name ?? '');
   const done = issues
     .filter(
       (i) =>
@@ -167,18 +192,26 @@ export function newsSince(
         i.state_reason === 'completed' &&
         i.closed_at !== null &&
         Date.parse(i.closed_at) > t &&
-        !i.labels.some((l) => l.name.startsWith('reels:')),
+        !i.labels.some((l) => l.name.startsWith('reels:') || QUIET_LABELS.includes(l.name)),
     )
-    .map((i) => ({ title: '끝났어요 ✅', body: `#${i.number} ${i.title}`, url: '/' }));
-  const all = [...reels, ...done];
-  if (all.length <= MAX_SEPARATE) return all;
-  return [
-    {
-      title: '새 소식이 있어요',
-      body: `${reels.length ? `새 릴스 ${reels.length}개` : ''}${reels.length && done.length ? ', ' : ''}${done.length ? `끝난 일 ${done.length}개` : ''}`,
+    .map((i) => plainTitle(i.title));
+  const out: PushMessage[] = [];
+  if (reels.length === 1 || reels.length === 2)
+    for (const r of reels)
+      out.push({ title: '새 릴스가 나왔어요 🎬', body: r, url: '/#projects/reels' });
+  else if (reels.length > 2)
+    out.push({
+      title: `새 릴스 ${reels.length}개가 나왔어요 🎬`,
+      body: joinShort(reels),
+      url: '/#projects/reels',
+    });
+  if (done.length)
+    out.push({
+      title: done.length === 1 ? '끝났어요 ✅' : `끝났어요 ✅ ${done.length}개`,
+      body: joinShort(done),
       url: '/',
-    },
-  ];
+    });
+  return out;
 }
 
 /* ───────────── Alerts (#428) ───────────── */
@@ -284,8 +317,9 @@ export async function runNotify({
   ]);
   const saved = await getState(db, 'alerts');
   const alerts = alertsFor(open, saved ? (JSON.parse(saved) as string[]) : null);
-  // Blockers first: they are what the user has to act on.
-  const news = [...alerts.messages, ...newsSince(releases, issues, since)];
+  // Blockers first: they are what the user has to act on. At night news waits (since stays put).
+  const quiet = isQuiet(now());
+  const news = [...alerts.messages, ...(quiet ? [] : newsSince(releases, issues, since))];
 
   let sent = 0;
   let gone = 0;
@@ -304,6 +338,6 @@ export async function runNotify({
     }
   }
   await setState(db, 'alerts', JSON.stringify(alerts.seen));
-  await setState(db, 'since', started);
+  if (!quiet) await setState(db, 'since', started);
   return { sent, gone };
 }
