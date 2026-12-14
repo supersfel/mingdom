@@ -346,3 +346,36 @@ export const dayBudgets = (
     minutes: d.minutes ?? 600,
     ...(d.area ? { area: d.area } : {}),
   }));
+
+/** Lists where order does not matter, so two screens' additions and removals can both stand. */
+const SET_KEYS = new Set(['picks', 'packed']);
+
+/**
+ * The course another screen saved (`server`), with only what this screen changed since it last
+ * agreed with the server (`base` → `mine`) laid on top (#483). Nothing the other screen did is lost
+ * unless this screen changed the same day or hotel; picks and packing ticks merge item by item.
+ */
+export function mergeCourse(server: Course, base: Course, mine: Course): Course {
+  const out: Course = { ...server };
+  const same = (a?: string[], b?: string[]) => JSON.stringify(a ?? []) === JSON.stringify(b ?? []);
+  for (const key of new Set([...Object.keys(base), ...Object.keys(mine)])) {
+    const was = base[key] ?? [];
+    const now = mine[key] ?? [];
+    if (same(was, now)) continue;
+    let next: string[];
+    if (SET_KEYS.has(key)) {
+      const added = now.filter((id) => !was.includes(id));
+      const removed = new Set(was.filter((id) => !now.includes(id)));
+      next = [...new Set([...(server[key] ?? []), ...added])].filter((id) => !removed.has(id));
+      // Same order as mine where I have it, then the other screen's extras.
+      next.sort((a, b) => {
+        const ia = now.indexOf(a);
+        const ib = now.indexOf(b);
+        return (ia < 0 ? Infinity : ia) - (ib < 0 ? Infinity : ib);
+      });
+    } else next = now;
+    if (next.length) out[key] = next;
+    else delete out[key];
+  }
+  return out;
+}

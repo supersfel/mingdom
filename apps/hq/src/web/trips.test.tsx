@@ -26,7 +26,12 @@ interface Entry {
 
 /** An in-memory stand-in for /api/trips/:id so the notes UI is tested end to end. */
 function stubApi(initial: { entries?: Entry[]; course?: Record<string, string[]> } = {}) {
-  const db = { entries: [...(initial.entries ?? [])], course: initial.course ?? {} };
+  const db = {
+    entries: [...(initial.entries ?? [])],
+    course: initial.course ?? {},
+    // Same as the server (#483): a course is saved only over the version the screen last saw.
+    version: 1,
+  };
   let n = 0;
   const fetchStub = vi.fn(async (url: string, init?: RequestInit) => {
     const method = init?.method ?? 'GET';
@@ -38,8 +43,14 @@ function stubApi(initial: { entries?: Entry[]; course?: Record<string, string[]>
       });
     const entry = /\/entries\/([^/]+)$/.exec(url)?.[1];
     if (url.endsWith('/course')) {
+      if (typeof body.base === 'string' && body.base !== `v${db.version}`)
+        return ok(
+          { error: '다른 화면에서 먼저 바뀌었어요.', course: db.course, version: `v${db.version}` },
+          409,
+        );
       db.course = body.course as Record<string, string[]>;
-      return ok({ ok: true });
+      db.version++;
+      return ok({ ok: true, version: `v${db.version}` });
     }
     // Same rule as the server (trip-data.ts): time is '' or HH:MM.
     if (typeof body.time === 'string' && body.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(body.time))
@@ -71,7 +82,7 @@ function stubApi(initial: { entries?: Entry[]; course?: Record<string, string[]>
       db.entries = db.entries.filter((e) => e.id !== entry);
       return ok({ ok: true });
     }
-    return ok({ entries: db.entries, course: db.course });
+    return ok({ entries: db.entries, course: db.course, version: `v${db.version}` });
   });
   vi.stubGlobal('fetch', fetchStub);
   return { db, fetchStub };
@@ -1914,6 +1925,25 @@ describe('trips tab', () => {
         ]),
       );
       expect(api.db.entries[0]!.body).toContain('날짜 2027-01-13');
+    });
+
+    it('does not overwrite what another screen changed in the meantime (#483)', async () => {
+      const api = stubApi({
+        course: { picks: ['nagoya-castle'], '2027-01-12': ['nagoya-castle'] },
+      });
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      await screen.findByRole('button', { name: /^오스 상점가 고르기$/ });
+      // Meanwhile the open Fold screen chose the Gero hotel and saved it.
+      api.db.course = { ...api.db.course, 'stay:gero': ['other-screen-hotel'] };
+      api.db.version++;
+      await user.click(screen.getByRole('button', { name: /^오스 상점가 고르기$/ }));
+      await vi.waitFor(() => {
+        expect(api.db.course['stay:gero']).toEqual(['other-screen-hotel']);
+        expect(api.db.course.picks).toEqual(expect.arrayContaining(['nagoya-castle', 'osu']));
+      });
     });
 
     it('keeps the chosen hotel when the course kept on this phone is sent up', async () => {

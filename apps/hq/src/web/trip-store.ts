@@ -1,4 +1,4 @@
-import { PLACES, parseCourse, type Course, type Place } from '@mingdom/trips';
+import { PLACES, mergeCourse, parseCourse, type Course, type Place } from '@mingdom/trips';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 export interface Entry {
@@ -80,6 +80,32 @@ function store(key: string, value: string | null) {
   } catch {
     // Private mode or full storage: works until the tab closes.
   }
+}
+
+/**
+ * The course as this phone last agreed it with the server, and that version (#483). A save is sent
+ * on top of that version; if another screen saved in between, only what this phone changed since
+ * is laid over the newer course.
+ */
+const syncedKey = (tripId: string) => `mingdom.trips.synced.${tripId}`;
+interface Synced {
+  version?: string;
+  course: Course;
+}
+function readSynced(tripId: string): Synced {
+  try {
+    const v: unknown = JSON.parse(localStorage.getItem(syncedKey(tripId)) ?? 'null');
+    if (v && typeof v === 'object' && 'course' in v) {
+      const { version, course } = v as { version?: unknown; course?: unknown };
+      return {
+        ...(typeof version === 'string' ? { version } : {}),
+        course: parseCourse(JSON.stringify(course ?? {}), () => true),
+      };
+    }
+  } catch {
+    // Unreadable: start without a version (saved as before, over whatever is there).
+  }
+  return { course: {} };
 }
 
 /** Entries written offline, sent in order on the next connection (#384). */
@@ -174,22 +200,69 @@ export function useTripStore(tripId: string): TripStore {
     }
   };
 
-  // Sends the course; if that fails, remembers to send it on the next connection (#382).
+  const synced = useRef<Synced>(readSynced(tripId));
+  const agree = (next: Synced) => {
+    synced.current = next;
+    store(syncedKey(tripId), JSON.stringify(next));
+  };
+  // The newest course waiting to go up, and whether a save is on its way (one at a time).
+  const wanted = useRef<Course | null>(null);
+  const sending = useRef(false);
+
+  // Sends the course on top of the version this phone last saw. If another screen saved first,
+  // merges (#483) and sends again; if it cannot reach the server, remembers to send it (#382).
   const pushCourse = (next: Course) => {
     store(dirtyKey(tripId), '1');
-    void call(tripId, '/course', { method: 'PUT', body: JSON.stringify({ course: next }) }).then(
-      (res) => {
-        if (res.ok) store(dirtyKey(tripId), null);
-      },
-    );
+    wanted.current = next;
+    if (sending.current) return;
+    sending.current = true;
+    void (async () => {
+      let conflicts = 0;
+      while (wanted.current) {
+        const send = wanted.current;
+        wanted.current = null;
+        const base = synced.current.version;
+        const res = await call(tripId, '/course', {
+          method: 'PUT',
+          body: JSON.stringify({ course: send, ...(base !== undefined ? { base } : {}) }),
+        });
+        const data = res.data as { version?: string; course?: Course } | null;
+        if (res.ok) {
+          agree({
+            ...(data?.version !== undefined ? { version: data.version } : {}),
+            course: send,
+          });
+          if (!wanted.current) store(dirtyKey(tripId), null);
+        } else if (data?.course && typeof data.version === 'string' && conflicts++ < 3) {
+          // Another screen saved first: keep its changes, lay only mine on top, try again.
+          const mine = wanted.current ?? send;
+          const merged = mergeCourse(data.course, synced.current.course, mine);
+          agree({ version: data.version, course: data.course });
+          setCourseState(merged);
+          saveLocal(merged);
+          wanted.current = merged;
+        } else {
+          // Offline or refused: stays marked to send; the newest wish is kept for next time.
+          wanted.current = null;
+          break;
+        }
+      }
+      sending.current = false;
+    })();
   };
 
-  // Back online (a subway exit, hotel Wi-Fi) or back to the app: load again, sending what waits.
+  // Back online (a subway exit, hotel Wi-Fi) or back to the app: load again, sending what waits
+  // and picking up what another screen changed meanwhile (#483).
   const [attempt, setAttempt] = useState(0);
+  const loadedAt = useRef(0);
   useEffect(() => {
     const again = () => setAttempt((n) => n + 1);
     const back = () => {
-      if (document.visibilityState === 'visible' && readQueue(tripId).length) again();
+      if (
+        document.visibilityState === 'visible' &&
+        (readQueue(tripId).length || Date.now() - loadedAt.current > 30_000)
+      )
+        again();
     };
     window.addEventListener('online', again);
     document.addEventListener('visibilitychange', back);
@@ -210,7 +283,8 @@ export function useTripStore(tripId: string): TripStore {
         );
         return setStatus('offline');
       }
-      const body = res.data as { entries?: Entry[]; course?: Course };
+      loadedAt.current = Date.now();
+      const body = res.data as { entries?: Entry[]; course?: Course; version?: string };
       // Send what was written offline, in order; keep what still cannot go (#384).
       let saved = body.entries ?? [];
       const left: Queued[] = [];
@@ -230,17 +304,22 @@ export function useTripStore(tripId: string): TripStore {
       setEntries([...saved, ...left.map(pendingEntry)]);
       store(entriesKey(tripId), JSON.stringify(saved));
       const remote = body.course ?? {};
+      const version = typeof body.version === 'string' ? body.version : undefined;
       if (localStorage.getItem(dirtyKey(tripId))) {
-        // Changed while offline: this phone's course is the newer one, send it up.
-        pushCourse(readLocal(tripId));
+        // Changed while offline: send it on top of the version it started from; if another screen
+        // saved since, only this phone's changes are laid over theirs (#483).
+        if (!sending.current) pushCourse(readLocal(tripId));
       } else if (Object.keys(remote).length) {
-        setCourseState(remote);
-        saveLocal(remote);
+        if (!sending.current) {
+          agree({ ...(version !== undefined ? { version } : {}), course: remote });
+          setCourseState(remote);
+          saveLocal(remote);
+        }
       } else {
+        agree({ ...(version !== undefined ? { version } : {}), course: {} });
         // First visit after the server arrived: move the course kept on this phone up.
         const local = readLocal(tripId);
-        if (Object.keys(local).length)
-          void call(tripId, '/course', { method: 'PUT', body: JSON.stringify({ course: local }) });
+        if (Object.keys(local).length) pushCourse(local);
       }
       setStatus('ready');
     });
