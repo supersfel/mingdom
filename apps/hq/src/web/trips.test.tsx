@@ -75,7 +75,20 @@ const trip: Trip = {
   emoji: '🗻',
   title: '테스트 여행',
   subtitle: '두 곳 2박 3일',
-  stays: { nights: STAY_NIGHTS, list: STAYS },
+  stays: {
+    nights: STAY_NIGHTS,
+    list: STAYS,
+    known: [
+      {
+        night: 'nagoya',
+        stayId: 'apa-ekimae',
+        checkIn: '2027-01-12',
+        checkOut: '2027-01-14',
+        room: '트윈룸 (금연)',
+        site: '아고다',
+      },
+    ],
+  },
   packing: [
     { id: 'passport', text: '여권', why: '유효기간 확인' },
     { id: 'yen', text: '엔화' },
@@ -1283,6 +1296,36 @@ describe('trips tab', () => {
       await user.click(screen.getByRole('tab', { name: '메모' }));
       const list = screen.getByRole('region', { name: '예약' });
       expect(within(list).getByRole('article', { name: /아파 호텔.*예약/ })).toBeInTheDocument();
+    });
+
+    it('offers the booking I already told about as one tap (사용자 2026-12-14)', async () => {
+      const { db } = stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '숙소' }));
+      const first = screen.getByRole('region', { name: '첫 2박 · 1/12 · 1/13' });
+      expect(first).toHaveTextContent('아고다로 예약하신 아파 호텔 나고야에키마에');
+      await user.click(within(first).getByRole('button', { name: '내 예약으로 넣기' }));
+      expect(db.course['stay:nagoya']).toEqual(['apa-ekimae', 'booked']);
+      expect(
+        await within(first).findByRole('article', { name: /아파 호텔.*예약/ }),
+      ).toHaveTextContent('1/12(화) → 1/14(목)');
+      await user.click(screen.getByRole('tab', { name: '지출' }));
+      const pre = screen.getByRole('region', { name: '미리 낸 돈' });
+      const hotel = within(pre).getByRole('form', { name: '숙소 · 아파 호텔 나고야에키마에' });
+      await user.type(within(hotel).getByRole('textbox'), '41만 4천');
+      await user.click(within(hotel).getByRole('button', { name: '넣기' }));
+      expect(db.entries.find((e) => e.scope === 'trip')).toMatchObject({
+        kind: 'spend',
+        title: '숙소 · 아파 호텔 나고야에키마에',
+        body: '₩414000',
+      });
+      expect(pre).toHaveTextContent('숙소 · 아파 호텔 나고야에키마에 · 414,000원');
+      const day = screen.getByRole('region', { name: '지출' });
+      await user.click(within(day).getByRole('radio', { name: '원' }));
+      await user.type(within(day).getByRole('textbox', { name: '금액 (원)' }), '15000{Enter}');
+      expect(day).toHaveTextContent('15,000원');
     });
 
     it('keeps my choice and booking per night group, and how to book', async () => {

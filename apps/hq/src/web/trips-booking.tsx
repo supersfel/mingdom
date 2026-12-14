@@ -5,6 +5,7 @@ import {
   chooseStay,
   markBooked,
   parseBooking,
+  type KnownBooking,
   type Stay,
   type StayNight,
 } from '@mingdom/trips';
@@ -25,6 +26,89 @@ const short = (iso: string) => {
   const d = new Date(`${iso}T00:00:00Z`);
   return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${DAY[d.getUTCDay()]})`;
 };
+
+/** Save a booking entry and mark that night group 예약 완료. Resolves to an error or null. */
+export async function saveBooking(
+  store: TripStore,
+  b: {
+    title: string;
+    night: StayNight['id'] | null;
+    stayId?: string;
+    checkIn?: string;
+    checkOut?: string;
+    number?: string;
+    room?: string;
+    site?: string;
+    url?: string;
+  },
+): Promise<string | null> {
+  const body = [
+    b.number && `예약번호 ${b.number}`,
+    b.room && `객실 ${b.room}`,
+    b.site && `예약 ${b.site}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+  const err = await store.add({
+    kind: b.url ? 'link' : 'note',
+    scope: `${BOOKING_PREFIX}${b.stayId && b.night ? b.night : 'other'}`,
+    title: b.title,
+    body,
+    url: b.url ?? '',
+    time: b.checkIn ? `${b.checkIn}~${b.checkOut ?? ''}` : '',
+  });
+  if (!err && b.stayId && b.night)
+    store.setCourse(markBooked(chooseStay(store.course, b.night, b.stayId), b.night, true));
+  return err;
+}
+
+/** A booking I already know about (from the chat), offered as one tap. */
+export function KnownBookingOffer({
+  store,
+  known,
+  stay,
+}: {
+  store: TripStore;
+  known: KnownBooking;
+  stay: Stay;
+}) {
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <div className="booking-offer">
+      <p>
+        <b>
+          {known.site ? `${known.site}로 ` : ''}예약하신 {stay.name}
+        </b>
+        <span>
+          {short(known.checkIn)} → {short(known.checkOut)}
+          {known.room && ` · ${known.room}`}
+        </span>
+      </p>
+      <button
+        type="button"
+        className="notes__save"
+        onClick={() =>
+          void saveBooking(store, {
+            title: stay.name,
+            night: known.night,
+            stayId: stay.id,
+            checkIn: known.checkIn,
+            checkOut: known.checkOut,
+            ...(known.room ? { room: known.room } : {}),
+            ...(known.site ? { site: known.site } : {}),
+          }).then(setError)
+        }
+      >
+        내 예약으로 넣기
+      </button>
+      {error && (
+        <p className="booking-paste__error" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
 
 export function BookingPaste({
   store,
@@ -70,24 +154,18 @@ export function BookingPaste({
   const save = async () => {
     const title = stay?.name ?? form.title.trim();
     if (!title) return setError('숙소나 예약 이름을 골라 주세요.');
-    const body = [
-      form.number && `예약번호 ${form.number}`,
-      form.room && `객실 ${form.room}`,
-      form.site && `예약 ${form.site}`,
-    ]
-      .filter(Boolean)
-      .join('\n');
-    const err = await store.add({
-      kind: form.url ? 'link' : 'note',
-      scope: `${BOOKING_PREFIX}${stay && night ? night : 'other'}`,
+    const err = await saveBooking(store, {
       title,
-      body,
+      night,
+      ...(stay ? { stayId: stay.id } : {}),
+      checkIn: form.checkIn,
+      checkOut: form.checkOut,
+      number: form.number,
+      room: form.room,
+      site: form.site,
       url: form.url,
-      time: form.checkIn ? `${form.checkIn}~${form.checkOut}` : '',
     });
     if (err) return setError(err);
-    if (stay && night)
-      store.setCourse(markBooked(chooseStay(store.course, night, stay.id), night, true));
     setSaved(
       stay && night
         ? `${nights.find((n) => n.id === night)?.label}에 예약 완료로 넣었어요`

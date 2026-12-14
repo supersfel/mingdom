@@ -13,6 +13,7 @@ import {
   placeStatus,
   type Place,
   type Stay,
+  type KnownBooking,
   type StayNight,
   type StayReach,
 } from '@mingdom/trips';
@@ -21,7 +22,7 @@ import { retryAfterDeploy } from './reload-on-stale.ts';
 import { PIN_LEGEND } from './trip-map-legend.ts';
 import { Disclosure } from './trips-detail.tsx';
 import { NotesPanel } from './trips-notes.tsx';
-import { BOOKING_PREFIX, BookingCard, BookingPaste } from './trips-booking.tsx';
+import { BOOKING_PREFIX, BookingCard, BookingPaste, KnownBookingOffer } from './trips-booking.tsx';
 import type { TripStore } from './trip-store.ts';
 
 const TripMap = lazy(() => retryAfterDeploy(() => import('./trip-map.tsx')));
@@ -41,13 +42,19 @@ export function StaysView({
   stays,
 }: {
   store: TripStore;
-  stays: { nights: StayNight[]; list: Stay[] };
+  stays: { nights: StayNight[]; list: Stay[]; known?: KnownBooking[] };
 }) {
   return (
     <div className="stays">
       <BookingPaste store={store} stays={stays.list} nights={stays.nights} />
       {stays.nights.map((n) => (
-        <NightGroup key={n.id} night={n} list={staysFor(stays.list, n.id)} store={store} />
+        <NightGroup
+          key={n.id}
+          night={n}
+          list={staysFor(stays.list, n.id)}
+          store={store}
+          known={stays.known?.find((k) => k.night === n.id)}
+        />
       ))}
       <section className="stays__how" aria-label="예약하는 법">
         <Disclosure label="예약하는 법">
@@ -70,7 +77,17 @@ export function StaysView({
   );
 }
 
-function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; store: TripStore }) {
+function NightGroup({
+  night,
+  list,
+  store,
+  known,
+}: {
+  night: StayNight;
+  list: Stay[];
+  store: TripStore;
+  known: KnownBooking | undefined;
+}) {
   const choice = stayChoice(store.course, night.id);
   const set = (next: typeof store.course) => store.setCourse(next);
   const picks = picksOf(store.course);
@@ -90,6 +107,12 @@ function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; st
         <h2 className="stays__title">{night.label}</h2>
         {booking ? (
           <BookingCard entry={booking} store={store} />
+        ) : known && list.some((s) => s.id === known.stayId) ? (
+          <KnownBookingOffer
+            store={store}
+            known={known}
+            stay={list.find((s) => s.id === known.stayId)!}
+          />
         ) : chosen ? (
           <div className="stays__chosen" role="status">
             <span className={`tag ${choice.booked ? 'tag--green' : 'tag--warn'}`}>

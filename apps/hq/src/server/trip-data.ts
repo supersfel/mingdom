@@ -120,9 +120,10 @@ function parseEntry(input: unknown, partial: boolean): Parsed<Partial<Row>> {
     out.kind = kind as Kind;
     if (out.rating !== undefined && kind !== 'review') return bad('별점은 후기에만 쓸 수 있어요.');
     if (kind === 'review') return { ok: true, value: out };
-    // Spending (#355): whole yen in the body, 1 to 99,999,999.
+    // Spending (#355): whole yen in the body, 1 to 99,999,999; or won as ₩ + 1 to 999,999,999
+    // (사용자 2026-12-14: 원이든 엔이든).
     if (kind === 'spend')
-      return /^[1-9]\d{0,7}$/.test(out.body ?? '')
+      return /^(?:[1-9]\d{0,7}|₩[1-9]\d{0,8})$/.test(out.body ?? '')
         ? { ok: true, value: out }
         : bad('금액은 1엔 이상 숫자로 적어 주세요.');
     if (kind === 'place' || kind === 'pack' ? !out.title : !out.body && !out.title && !out.url)

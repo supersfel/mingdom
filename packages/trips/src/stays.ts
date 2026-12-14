@@ -315,6 +315,19 @@ export const BOOKING_STEPS: string[] = [
 export const LUGGAGE_REQUEST =
   '1月14日にチェックアウトした後、15日の午後まで大きい荷物を預かっていただけますか。';
 
+/**
+ * A booking the user told me about (screenshot in chat), without private details like the
+ * booking number: the app offers it as a one-tap "내 예약으로 넣기" (사용자 2026-12-14).
+ */
+export interface KnownBooking {
+  night: StayNight['id'];
+  stayId: string;
+  checkIn: string;
+  checkOut: string;
+  room?: string;
+  site?: string;
+}
+
 /** Candidates for one night group. */
 export function staysFor(list: readonly Stay[], night: StayNight['id']): Stay[] {
   return list.filter((s) => s.nights.includes(night));
