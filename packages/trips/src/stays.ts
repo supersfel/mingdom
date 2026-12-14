@@ -17,6 +17,8 @@ export interface Stay {
   /** Short name for the map label. */
   short: string;
   ja: string;
+  /** English name as booking sites show it. */
+  en?: string;
   near: string;
   kind: 'hotel' | 'ryokan';
   /** Price as a booking site showed it, with what it covers. A reference, not a quote. */
@@ -175,6 +177,7 @@ export const STAYS: Stay[] = [
     name: '아파 호텔 나고야에키마에',
     short: '아파',
     ja: 'アパホテル〈名古屋駅前〉',
+    en: 'APA Hotel Nagoya Ekimae',
     near: '나고야역 서쪽(다이코도리구치) · 에스카 지하상가 E7 출구 도보 4분',
     kind: 'hotel',
     price: '날짜로 확인 (지난 5월 1박 약 50달러 표시) · 조식 별도',

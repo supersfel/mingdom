@@ -64,6 +64,7 @@ import { useTripStore, type TripStore } from './trip-store.ts';
 import { AddPlaceForm, NotesPanel } from './trips-notes.tsx';
 import { PackingList } from './trips-packing.tsx';
 import { DayWeatherLine } from './trips-weather.tsx';
+import { BookingList } from './trips-booking.tsx';
 import { SpendView } from './trips-spend.tsx';
 import { PhraseCards } from './trips-phrases.tsx';
 import { MealPicks } from './trips-meal.tsx';
@@ -1199,6 +1200,7 @@ function TripNotes({
           지금은 저장소에 연결하지 못했어요. 적은 메모·지출은 이 폰에 두었다가 연결되면 보낼게요.
         </p>
       )}
+      <BookingList store={store} />
       {started ? (
         <>
           <PhraseCards />
