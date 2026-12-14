@@ -1715,6 +1715,35 @@ describe('trips tab', () => {
     expect(screen.queryByRole('group', { name: '근처 맛집' })).toBeNull();
   });
 
+  it('gives a file that puts every candidate on my Google map as pins (사용자 2026-12-14)', async () => {
+    stubApi();
+    const made: Blob[] = [];
+    vi.stubGlobal(
+      'URL',
+      Object.assign(URL, {
+        createObjectURL: (b: Blob) => (made.push(b), 'blob:x'),
+        revokeObjectURL: () => {},
+      }),
+    );
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    await goTo(user, '장소');
+    const card = screen.getByRole('region', { name: '구글 지도에 핀 찍기' });
+    await user.click(within(card).getByRole('button', { name: '파일 받기' }));
+    expect(click).toHaveBeenCalled();
+    const kml = await made[0]!.text();
+    expect(kml).toContain('<name>나고야성</name>');
+    expect(kml).toContain('구글 후기: https://www.google.com/maps/search/');
+    // How to import it, right there.
+    expect(within(card).getByRole('link', { name: '구글 내 지도' })).toHaveAttribute(
+      'href',
+      'https://www.google.com/maps/d/',
+    );
+    click.mockRestore();
+  });
+
   it('collects every note and my reviews in the 메모 tab', async () => {
     localStorage.clear();
     stubApi({

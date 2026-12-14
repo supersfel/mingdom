@@ -53,6 +53,7 @@ import {
 } from './trips-detail.tsx';
 import { retryAfterDeploy } from './reload-on-stale.ts';
 import { StaysView } from './trips-stays.tsx';
+import { GooglePins } from './trips-kml.tsx';
 import { showTripAddress, tripFromAddress, type TripViewName } from './trip-address.ts';
 import { CourseList } from './trips-course-item.tsx';
 import { useTripStore, type TripStore } from './trip-store.ts';
@@ -423,6 +424,7 @@ function Candidates({
             </button>
           </div>
         )}
+        {!near && <GooglePins places={store.places} picks={picks} />}
         {!near && (
           <div className="segments places__view" role="radiogroup" aria-label="보기">
             {(['rank', 'kind', 'map'] as const).map((v) => (
