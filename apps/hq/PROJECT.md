@@ -93,6 +93,7 @@ GitHub 토큰은 `GITHUB_TOKEN` 환경 변수, 없으면 `gh auth token`을 서�
 ## 주요 결정
 
 - **확인할 일 목록 모양 고정** (#448): #325 본문은 `## 지금 해 주실 일` / `## 나중에 해도 되는 일` / `## 끝난 일`(최근 5개)로 `src/shared/asks.ts`가 쓰고 읽는다. 홈 "확인해 주세요"·폰 알림은 "지금"만. 바꿀 때는 `pnpm --filter hq asks add|done|later|now|tidy`(손 편집 금지, 스킬 alerts-tidy).
+- **폰 알림 정리** (#463): 끝난 일은 5분 점검마다 한 알림으로 묶고 `feat(hq):`·`(#123)` 같은 개발 표기를 뺀다(`plainTitle`). 새 릴스는 2개까지 따로, 3개부터 묶음. 감시(watchdog)·확인할 일 목록·릴스 요청이 닫힌 건 알리지 않는다. 밤 23~8시(KST)엔 새 릴스·끝난 일을 모아 두었다가 아침에(`since`를 안 옮김), 확인해 주세요·막혔어요는 바로.
 
 - **자동 작업 감시** (#444): `scripts/watchdog.ts`를 GitHub Actions가 1시간마다 돌림(PC와 무관). 판단은 `src/shared/watchdog.ts`(일지 #442 7시간·릴스 15시간). 멈추면 `watchdog`+`blocked` 이슈 하나 → hq 푸시로 폰 알림, 회복되면 저절로 닫힘.
 

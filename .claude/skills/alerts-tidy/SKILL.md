@@ -45,9 +45,9 @@ gh api "repos/supersfel/mingdom/issues?state=open&labels=blocked&per_page=50" \
 
 ## 3. 폰 알림이 나가는 것 (hq cron 5분, `apps/hq/src/server/push.ts`)
 
-- 새 "지금" 항목 → "확인해 주세요 🙋", 새 `blocked` 이슈 → "막혔어요 ⛔", 새 릴스, 끝난 이슈 → "끝났어요 ✅".
+- 새 "지금" 항목 → "확인해 주세요 🙋", 새 `blocked` 이슈 → "막혔어요 ⛔" (밤에도 바로). 새 릴스, 끝난 이슈 → 5분마다 묶어서 "끝났어요 ✅ N개" (밤 23~8시 것은 아침 8시에, #463).
 - 그러니 **`blocked`는 정말 막혔을 때만** 단다. 기다리는 중·나중 일은 `Todo`로 둔다.
-- 끝난 이슈 알림은 `reels:` 레이블이 붙은 것은 빠진다. 알림이 너무 많다고 하면 push.ts의 묶음 기준(`MAX_SEPARATE`)을 조정한다.
+- 끝난 이슈 알림에서 `reels:`·`watchdog`·`needs:user` 이슈는 빠진다. 이슈 제목이 그대로 폰에 가므로(개발 표기는 `plainTitle`이 뺌) **이슈 제목은 사용자가 읽을 말로** 쓴다. 알림이 많다고 하면 push.ts `newsSince`를 고친다.
 
 ## 4. 언제
 
