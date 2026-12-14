@@ -29,6 +29,7 @@ import { WALK_LABEL } from '@mingdom/trips';
 import { BottomSheet, useWide } from './tickets.tsx';
 import type { TripStore } from './trip-store.ts';
 import { NotesPanel, ReviewForm } from './trips-notes.tsx';
+import { PlaceReviews } from './trips-reviews.tsx';
 import { itemVariants, listVariants } from './ui.tsx';
 
 export const KIND_ICON: Record<NonNullable<PlanItem['kind']>, string> = {
@@ -498,6 +499,7 @@ export function PlaceDetail({
           <b>추천 {place.rank.n}위</b> {place.rank.why}
         </p>
       )}
+      <PlaceReviews place={place} />
       {status.kind !== 'open' && <p className="pd__why">{status.why}</p>}
       {review && (
         <p className="place__review">

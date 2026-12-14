@@ -12,6 +12,15 @@ export interface Source {
   url: string;
 }
 
+/** What visitors say, paraphrased from review pages (#162): good points and things to watch. */
+export interface PlaceReviews {
+  good: string[];
+  watch?: string[];
+  sources: Source[];
+  /** YYYY-MM-DD the review pages were read. */
+  checked: string;
+}
+
 /** A course candidate. Facts carry sources and a checked date; anything unconfirmed says so. */
 export interface Place {
   id: string;
@@ -51,6 +60,8 @@ export interface Place {
   rank?: { n: number; why: string };
   /** Walking load, my estimate (`places-walk.ts`), not a sourced fact. */
   walk?: WalkLoad;
+  /** Visitor review summary (`places-reviews.ts`), paraphrased with sources. */
+  reviews?: PlaceReviews;
   /** Free-licensed photo (Wikimedia Commons) with the credit its license requires. */
   photo?: {
     src: string;

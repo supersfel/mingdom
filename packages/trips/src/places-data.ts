@@ -2,6 +2,7 @@ import { PLACE_RANKS } from './places-rank.ts';
 import { PLACE_WALK } from './places-walk.ts';
 import type { Place } from './places.ts';
 import { PLACE_PHOTOS } from './places-photos.ts';
+import { PLACE_REVIEWS } from './places-reviews.ts';
 
 /** #366: kankou-gifu.jp/spot/detail_4861.html says 冬期は閉鎖 (read 2026-12-09). */
 const WINTER_OGIMACHI =
@@ -1334,10 +1335,12 @@ export const PLACES: Place[] = BASE.map((p) => {
   const photo = PLACE_PHOTOS[p.id];
   const rank = PLACE_RANKS[p.id];
   const walk = PLACE_WALK[p.id];
+  const reviews = PLACE_REVIEWS[p.id];
   return {
     ...p,
     ...(photo ? { photo } : {}),
     ...(rank ? { rank } : {}),
     ...(walk ? { walk } : {}),
+    ...(reviews ? { reviews } : {}),
   };
 });
