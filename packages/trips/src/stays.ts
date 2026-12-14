@@ -2,7 +2,7 @@ import type { Course } from './course.ts';
 
 /** Where a group of nights is spent. */
 export interface StayNight {
-  id: 'nagoya' | 'gero';
+  id: 'nagoya' | 'gero' | 'last';
   label: string;
   nights: string[];
   /** Why this area (from the plan: buses, trains, the airport). */
@@ -11,7 +11,8 @@ export interface StayNight {
 
 export interface Stay {
   id: string;
-  night: StayNight['id'];
+  /** Night groups this place suits (a Nagoya hotel works for the first two nights and the last). */
+  nights: StayNight['id'][];
   name: string;
   /** Short name for the map label. */
   short: string;
@@ -22,8 +23,8 @@ export interface Stay {
   price: string;
   why: string;
   access?: string;
-  /** My first choice for that night group. */
-  best?: boolean;
+  /** The night groups where this is my first choice. */
+  best?: StayNight['id'][];
   map: string;
   /** From OpenStreetMap only, never guessed; missing = no pin. */
   coord?: { lat: number; lng: number; source: string; approx?: true };
@@ -34,10 +35,10 @@ export interface Stay {
 export const STAY_NIGHTS: StayNight[] = [
   {
     id: 'nagoya',
-    label: '나고야 3박 · 1/12 · 1/13 · 1/15',
-    nights: ['2027-01-12', '2027-01-13', '2027-01-15'],
+    label: '첫 2박 · 1/12 · 1/13',
+    nights: ['2027-01-12', '2027-01-13'],
     advice:
-      '나고야역 근처 한 곳에 3박을 추천해요. 1/13 시라카와고 버스(메이테쓰 버스센터), 1/14 게로행 특급, 1/16 공항행 메이테쓰가 모두 나고야역에서 출발해요. 게로 1박 동안 큰 짐을 맡아 줄 수 있는지 예약할 때 물어보세요.',
+      '나고야역 근처가 좋아요. 1/13 시라카와고 버스(메이테쓰 버스센터)와 1/14 게로행 특급이 모두 나고야역에서 출발해요.',
   },
   {
     id: 'gero',
@@ -45,6 +46,13 @@ export const STAY_NIGHTS: StayNight[] = [
     nights: ['2027-01-14'],
     advice:
       '1박 2식 료칸이 좋아요(저녁 가이세키 + 온천). 게로역에서 걸어갈 수 있거나 역 송영 버스가 있는 곳을 고르세요.',
+  },
+  {
+    id: 'last',
+    label: '마지막 1박 · 1/15',
+    nights: ['2027-01-15'],
+    advice:
+      '1/16 아침 07:50 메이테쓰 나고야역에서 공항행 μSKY를 타요. 나고야역 바로 옆이면 아침이 편하고, 첫 2박과 같은 호텔이면 짐을 맡겨 두고 게로에 다녀올 수 있어요.',
   },
 ];
 
@@ -54,7 +62,7 @@ const CHECKED = '2026-12-10';
 export const STAYS: Stay[] = [
   {
     id: 'daiwa-taiko',
-    night: 'nagoya',
+    nights: ['nagoya', 'last'],
     name: '다이와 로이넷 호텔 나고야 다이코도리구치',
     short: '다이와',
     ja: 'ダイワロイネットホテル名古屋太閤通口',
@@ -62,7 +70,7 @@ export const STAYS: Stay[] = [
     kind: 'hotel',
     price: '1인 1실 약 12,000엔~ · 2인 1실 약 16,000엔~',
     why: '역에서 가깝고 방이 넓은 편(더블 21㎡~). 값과 위치의 균형이 가장 좋아요.',
-    best: true,
+    best: ['nagoya'],
     map: 'ダイワロイネットホテル名古屋太閤通口',
     // OSM에 '다이와 로이넷'이 椿町에 두 곳 있어 지점 이름까지는 못 맞췄다: 다이코도리 출구 쪽 것을 대략 위치로.
     coord: {
@@ -79,7 +87,7 @@ export const STAYS: Stay[] = [
   },
   {
     id: 'jr-gate-tower',
-    night: 'nagoya',
+    nights: ['nagoya', 'last'],
     name: '나고야 JR 게이트타워 호텔',
     short: 'JR 게이트',
     ja: '名古屋JRゲートタワーホテル',
@@ -87,6 +95,7 @@ export const STAYS: Stay[] = [
     kind: 'hotel',
     price: '2인 1실 1인당 약 13,000엔 (2박 합계 기준 표시)',
     why: '역 건물 안이라 비 오거나 짐 많을 때 가장 편해요. 전망 좋은 고층.',
+    best: ['last'],
     map: '名古屋JRゲートタワーホテル',
     coord: {
       lat: 35.1722678,
@@ -103,7 +112,7 @@ export const STAYS: Stay[] = [
   },
   {
     id: 'mitsui-premier',
-    night: 'nagoya',
+    nights: ['nagoya', 'last'],
     name: '미쓰이 가든 호텔 나고야 프리미어',
     short: '미쓰이',
     ja: '三井ガーデンホテル名古屋プレミア',
@@ -122,7 +131,7 @@ export const STAYS: Stay[] = [
   },
   {
     id: 'toyoko-sakuradori',
-    night: 'nagoya',
+    nights: ['nagoya', 'last'],
     name: '도요코인 나고야역 사쿠라도리구치 신관',
     short: '도요코인',
     ja: '東横INN名古屋駅桜通口新館',
@@ -142,7 +151,7 @@ export const STAYS: Stay[] = [
   },
   {
     id: 'dormy-sakae',
-    night: 'nagoya',
+    nights: ['nagoya', 'last'],
     name: '도미인 PREMIUM 나고야 사카에 (천연온천)',
     short: '도미인',
     ja: '天然温泉 錦鯱の湯 ドーミーインPREMIUM名古屋栄',
@@ -162,7 +171,7 @@ export const STAYS: Stay[] = [
   },
   {
     id: 'suimeikan',
-    night: 'gero',
+    nights: ['gero'],
     name: '스이메이칸',
     short: '스이메이칸',
     ja: '下呂温泉 水明館',
@@ -170,7 +179,7 @@ export const STAYS: Stay[] = [
     kind: 'ryokan',
     price: '1박 2식 19,800엔~',
     why: '역에서 가깝고 대욕장이 3곳. 처음 가는 게로에 무난해요.',
-    best: true,
+    best: ['gero'],
     access: 'JR 다카야마본선 게로역 도보 3분 · 체크인 14:00 / 체크아웃 11:00',
     map: '下呂温泉 水明館',
     coord: {
@@ -183,7 +192,7 @@ export const STAYS: Stay[] = [
   },
   {
     id: 'yunoshimakan',
-    night: 'gero',
+    nights: ['gero'],
     name: '유노시마칸',
     short: '유노시마칸',
     ja: '湯之島館',
@@ -203,7 +212,7 @@ export const STAYS: Stay[] = [
   },
   {
     id: 'ogawaya',
-    night: 'gero',
+    nights: ['gero'],
     name: '오가와야',
     short: '오가와야',
     ja: '下呂温泉 小川屋',
@@ -222,7 +231,7 @@ export const STAYS: Stay[] = [
   },
   {
     id: 'mutsumikan',
-    night: 'gero',
+    nights: ['gero'],
     name: '무쓰미칸',
     short: '무쓰미칸',
     ja: '睦館',
@@ -247,7 +256,12 @@ export const BOOKING_STEPS: string[] = [
 
 /** A line to paste in the request box of the Nagoya hotel. */
 export const LUGGAGE_REQUEST =
-  '下呂温泉に1泊する間（1月14日〜15日）、大きい荷物を預かっていただけますか。';
+  '1月14日にチェックアウトした後、15日の午後まで大きい荷物を預かっていただけますか。';
+
+/** Candidates for one night group. */
+export function staysFor(list: readonly Stay[], night: StayNight['id']): Stay[] {
+  return list.filter((s) => s.nights.includes(night));
+}
 
 const STAY_KEY = (night: StayNight['id']) => `stay:${night}`;
 

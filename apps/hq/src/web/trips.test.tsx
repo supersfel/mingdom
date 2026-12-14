@@ -1219,45 +1219,37 @@ describe('trips tab', () => {
     });
   });
 
-  describe('숙소 (사용자 2026-12-10)', () => {
-    it('shows the hotels on a map with the area places; a hotel pin opens that hotel', async () => {
-      stubApi();
-      const user = userEvent.setup();
-      show();
-      await openTrip(user);
-      await user.click(screen.getByRole('tab', { name: '숙소' }));
-      const map = await screen.findByRole('region', { name: '게로 1박 · 1/14 숙소 지도' });
-      (await within(map).findByTitle('스이메이칸')).focus();
-      await user.keyboard('{Enter}');
-      const gero = screen.getByRole('region', { name: '게로 1박 · 1/14' });
-      expect(within(gero).getByRole('button', { name: '스이메이칸 자세히 보기' })).toHaveAttribute(
-        'aria-expanded',
-        'true',
-      );
-      expect(within(gero).getAllByText('지도 핀 없음').length).toBeGreaterThan(0);
-    });
-
-    it('compares hotels by how close they are to my ♥ places (사용자 2026-12-14)', async () => {
+  describe('숙소 (사용자 2026-12-10, 2026-12-14)', () => {
+    it('splits the nights and shows a Google map with the hotel and my ♥ places', async () => {
       stubApi({ course: { picks: ['nagoya-castle', 'oasis21', 'osu'] } });
       const user = userEvent.setup();
       show();
       await openTrip(user);
       await user.click(screen.getByRole('tab', { name: '숙소' }));
-      const nagoya = screen.getByRole('region', { name: '나고야 3박 · 1/12 · 1/13 · 1/15' });
-      const rows = within(nagoya)
-        .getAllByRole('button', { name: /자세히 보기/ })
-        .filter((r) => /♥ 고른 곳까지 평균 약 \d+분/.test(r.textContent ?? ''));
-      expect(rows.length).toBeGreaterThanOrEqual(4);
-      expect(within(nagoya).getAllByText('고른 곳과 가장 가까움')).toHaveLength(1);
-      expect(within(nagoya).getByText('위치 대략')).toBeInTheDocument();
-      expect(within(nagoya).getByText(/♥ 고른 곳 3곳/)).toBeInTheDocument();
-      await user.click(within(nagoya).getByRole('button', { name: '모든 후보' }));
-      expect(within(nagoya).queryByText(/♥ 고른 곳 3곳/)).toBeNull();
-      await user.click(screen.getByRole('button', { name: /구글 지도에서 숙소·후보/ }));
-      expect(screen.getByRole('button', { name: '지도 파일 받기' })).toBeInTheDocument();
+      for (const name of ['첫 2박 · 1/12 · 1/13', '게로 1박 · 1/14', '마지막 1박 · 1/15'])
+        expect(screen.getByRole('region', { name })).toBeInTheDocument();
+      const first = screen.getByRole('region', { name: '첫 2박 · 1/12 · 1/13' });
+      const map = within(first).getByTitle(/구글 지도/);
+      expect(map.getAttribute('src')).toMatch(
+        /^https:\/\/www\.google\.com\/maps\?saddr=.+&daddr=.+\+to:.+output=embed/,
+      );
+      expect(map).toHaveAttribute('title', expect.stringMatching(/^다이와/));
+      const cards = within(first)
+        .getAllByRole('button', { name: /지도에서 보기/ })
+        .filter((b) => /♥ 고른 곳까지 평균 약 \d+분/.test(b.textContent ?? ''));
+      expect(cards.length).toBeGreaterThanOrEqual(4);
+      await user.click(within(first).getByRole('button', { name: /도미인.*지도에서 보기/ }));
+      expect(within(first).getByTitle(/구글 지도/)).toHaveAttribute(
+        'title',
+        expect.stringMatching(/^도미인/),
+      );
+      expect(within(first).getByRole('link', { name: '구글맵 앱에서 열기' })).toHaveAttribute(
+        'href',
+        expect.stringMatching(/^https:\/\/www\.google\.com\/maps\/dir\/\?/),
+      );
     });
 
-    it('shows candidates with price, how to book, and keeps my choice and booking', async () => {
+    it('keeps my choice and booking per night group, and how to book', async () => {
       const { db } = stubApi();
       const user = userEvent.setup();
       show();
@@ -1265,9 +1257,8 @@ describe('trips tab', () => {
       await user.click(screen.getByRole('tab', { name: '숙소' }));
       expect(screen.queryByRole('tablist', { name: '여행 날짜' })).toBeNull();
       const gero = screen.getByRole('region', { name: '게로 1박 · 1/14' });
-      const row = within(gero).getByRole('button', { name: '스이메이칸 자세히 보기' });
+      const row = within(gero).getByRole('button', { name: '스이메이칸 지도에서 보기' });
       expect(row).toHaveTextContent('19,800엔');
-      await user.click(row);
       expect(within(gero).getByRole('link', { name: /KNT/ })).toHaveAttribute(
         'href',
         expect.stringMatching(/^https:\/\/www\.knt\.co\.jp\//),
@@ -1278,7 +1269,12 @@ describe('trips tab', () => {
       await user.click(within(gero).getByRole('button', { name: '예약했어요' }));
       expect(db.course['stay:gero']).toEqual(['suimeikan', 'booked']);
       expect(within(gero).getByRole('status')).toHaveTextContent('예약 완료');
+      const last = screen.getByRole('region', { name: '마지막 1박 · 1/15' });
+      await user.click(within(last).getByRole('button', { name: /JR 게이트타워.*지도에서 보기/ }));
+      await user.click(within(last).getByRole('button', { name: '여기로 할래요' }));
+      expect(db.course['stay:last']).toEqual(['jr-gate-tower']);
       const how = screen.getByRole('region', { name: '예약하는 법' });
+      await user.click(within(how).getByRole('button', { name: '예약하는 법' }));
       expect(within(how).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4);
       await user.click(within(how).getByRole('button', { name: /짐 보관 요청/ }));
       expect(within(how).getByText(/大きい荷物を預かって/)).toBeInTheDocument();

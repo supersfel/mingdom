@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stayReach, toKml } from './stay-reach.ts';
+import { stayReach } from './stay-reach.ts';
 import type { Place } from './places.ts';
 
 const place = (id: string, lat: number, lng: number): Place =>
@@ -24,15 +24,16 @@ describe('stayReach', () => {
   });
 });
 
-describe('toKml', () => {
-  it('writes one escaped placemark per pin, lng before lat', () => {
-    const kml = toKml('나고야 & 숙소', [
-      { name: 'A<B', lat: 35.1, lng: 136.9, folder: '숙소', note: '1박' },
-      { name: '성', lat: 35.2, lng: 136.8, folder: '후보' },
-    ]);
-    expect(kml).toContain('<name>나고야 &amp; 숙소</name>');
-    expect(kml).toContain('<name>A&lt;B</name>');
-    expect(kml).toContain('<coordinates>136.9,35.1,0</coordinates>');
-    expect(kml.match(/<Folder>/g)).toHaveLength(2);
+import { mapStopsEmbedUrl } from './plan.ts';
+describe('mapStopsEmbedUrl', () => {
+  it('puts the first place as start and the rest as stops, at most 10 in all', () => {
+    const url = mapStopsEmbedUrl(['호텔 A', '名古屋城', 'オアシス21']);
+    expect(url).toBe(
+      `https://www.google.com/maps?saddr=${encodeURIComponent('호텔 A')}&daddr=${encodeURIComponent('名古屋城')}+to:${encodeURIComponent('オアシス21')}&hl=ko&output=embed`,
+    );
+    const many = mapStopsEmbedUrl(Array.from({ length: 14 }, (_, i) => `p${i}`));
+    expect(many.split('+to:')).toHaveLength(9);
+    expect(mapStopsEmbedUrl(['x'])).toContain('?q=x');
+    expect(mapStopsEmbedUrl([])).toBe('');
   });
 });
