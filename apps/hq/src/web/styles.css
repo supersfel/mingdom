@@ -3819,9 +3819,39 @@ h2 {
 .places__bar > form {
   flex-basis: 100%;
 }
-.spend__pending {
+/* Not on the server yet (#475): never looks saved. Waiting = quiet, refused = red with a fix. */
+.entry-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.entry-status.is-failed {
+  color: var(--red-text);
+}
+.entry-status__retry {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+}
+.entry-status__retry:active {
+  transform: scale(0.96);
+}
+.entry-status__retry:disabled {
+  opacity: 0.6;
+}
+.booking-paste__hint {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--sub);
 }
 
@@ -5747,6 +5777,11 @@ button.meal-picks__label[aria-expanded='true'] {
   padding: 16px;
   border-radius: 16px;
   background: var(--green-soft, var(--press));
+}
+/* Not on the server yet (#475): a plain card, not the green "done" one. */
+.booked.is-unsent {
+  background: var(--card);
+  box-shadow: var(--shadow);
 }
 .booked p,
 .booked h3 {

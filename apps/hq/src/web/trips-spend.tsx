@@ -19,6 +19,7 @@ import {
 import { useBookings } from './trips-booking.tsx';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { TripStore } from './trip-store.ts';
+import { EntryStatus } from './trips-entry-status.tsx';
 
 const KINDS = ['식사', '교통', '간식', '쇼핑', '입장료'] as const;
 
@@ -245,7 +246,7 @@ export function SpendView({
                     <li key={e.id} className="spend__item">
                       <span>
                         {label}
-                        {e.pending && <span className="spend__pending"> · 연결되면 보낼게요</span>}
+                        <EntryStatus entry={e} store={store} />
                       </span>
                       <button
                         type="button"

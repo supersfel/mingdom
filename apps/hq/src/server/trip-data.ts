@@ -34,9 +34,10 @@ const SCHEMA = [
 ];
 
 const LIMITS = {
-  title: 120,
+  title: 200,
   body: 4000,
-  url: 500,
+  // Booking-site links carry long tokens; the booking box takes 2000 (#475).
+  url: 2000,
   entriesPerTrip: 500,
   perDay: 50,
   days: 31,
@@ -66,7 +67,8 @@ const bad = (error: string): { ok: false; error: string } => ({ ok: false, error
 const text = (v: unknown, max: number) =>
   typeof v === 'string' && v.length <= max ? v.trim() : v === undefined ? '' : null;
 
-function cleanUrl(v: unknown): string | null {
+function cleanUrl(v: unknown): string | null | 'long' {
+  if (typeof v === 'string' && v.trim().length > LIMITS.url) return 'long';
   const raw = text(v, LIMITS.url);
   if (raw === null) return null;
   if (!raw) return '';
@@ -100,6 +102,7 @@ function parseEntry(input: unknown, partial: boolean): Parsed<Partial<Row>> {
   }
   if (!partial || i.url !== undefined) {
     const v = cleanUrl(i.url);
+    if (v === 'long') return bad('링크가 너무 길어요.');
     if (v === null) return bad('링크는 http(s) 주소여야 해요.');
     out.url = v;
   }

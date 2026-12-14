@@ -57,6 +57,26 @@ describe('trip data API', () => {
     expect(entries[0]).toMatchObject({ kind: 'note' });
   });
 
+  it('takes a long booking link and a long tour name, and says clearly when a link is too long (#475)', async () => {
+    const url = 'https://www.kkday.com/ko/order/detail?' + 'x=1&'.repeat(300);
+    const res = await t.call('POST', '/entries', {
+      scope: 'booking:other',
+      title:
+        '시라카와고·히다타카야마 당일 버스투어 (나고야역 출발, 한국어 가이드, 점심 포함) '.repeat(
+          2,
+        ),
+      url,
+    });
+    expect(res.status).toBe(201);
+    const long = await t.call('POST', '/entries', {
+      scope: 'booking:other',
+      title: 'x',
+      url: 'https://a.com/?' + 'a'.repeat(2100),
+    });
+    expect(long.status).toBe(400);
+    expect(await long.json()).toEqual({ error: '링크가 너무 길어요.' });
+  });
+
   it('edits and deletes an entry', async () => {
     const { id } = (await (
       await t.call('POST', '/entries', { scope: 'trip', body: 'a' })

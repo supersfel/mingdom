@@ -16,6 +16,8 @@ export interface Entry {
   rating?: number;
   /** Written offline, waiting on this phone to be sent (#384). */
   pending?: boolean;
+  /** The server refused it: why. Kept on this phone until sent or removed, never dropped (#475). */
+  failed?: string;
 }
 
 export type NewEntry = Partial<Omit<Entry, 'id'>> & Pick<Entry, 'scope'>;
@@ -34,6 +36,8 @@ export interface TripStore {
     patch: Partial<Pick<Entry, 'title' | 'body' | 'url' | 'time' | 'rating'>>,
   ) => Promise<string | null>;
   remove: (id: string) => Promise<string | null>;
+  /** Sends one entry kept on this phone again. Resolves to an error or null. */
+  retry: (id: string) => Promise<string | null>;
 }
 
 const OFFLINE = '저장소에 연결하지 못해 저장할 수 없어요. 잠시 뒤 다시 시도해 주세요.';
@@ -77,6 +81,7 @@ const queueKey = (tripId: string) => `mingdom.trips.queue.${tripId}`;
 interface Queued {
   id: string;
   input: NewEntry;
+  failed?: string;
 }
 function readQueue(tripId: string): Queued[] {
   try {
@@ -92,7 +97,7 @@ function readQueue(tripId: string): Queued[] {
 }
 const writeQueue = (tripId: string, queue: Queued[]) =>
   store(queueKey(tripId), queue.length ? JSON.stringify(queue) : null);
-const pendingEntry = ({ id, input }: Queued): Entry => ({
+const pendingEntry = ({ id, input, failed }: Queued): Entry => ({
   kind: 'note',
   title: '',
   body: '',
@@ -101,6 +106,7 @@ const pendingEntry = ({ id, input }: Queued): Entry => ({
   ...input,
   id,
   pending: true,
+  ...(failed ? { failed } : {}),
 });
 
 function readEntries(tripId: string): Entry[] {
@@ -172,13 +178,20 @@ export function useTripStore(tripId: string): TripStore {
     );
   };
 
-  // Back online (a subway exit, hotel Wi-Fi): load again by itself.
+  // Back online (a subway exit, hotel Wi-Fi) or back to the app: load again, sending what waits.
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     const again = () => setAttempt((n) => n + 1);
+    const back = () => {
+      if (document.visibilityState === 'visible' && readQueue(tripId).length) again();
+    };
     window.addEventListener('online', again);
-    return () => window.removeEventListener('online', again);
-  }, []);
+    document.addEventListener('visibilitychange', back);
+    return () => {
+      window.removeEventListener('online', again);
+      document.removeEventListener('visibilitychange', back);
+    };
+  }, [tripId]);
 
   useEffect(() => {
     let stale = false;
@@ -202,7 +215,9 @@ export function useTripStore(tripId: string): TripStore {
         });
         if (sent.ok) saved = [...saved, sent.data as Entry];
         else if (sent.error === OFFLINE) left.push(q);
-        // Anything the server refuses (it checks every field) is dropped, not retried forever.
+        // Refused: kept and shown with the reason, to send again or remove (#475). Never dropped:
+        // it was written by hand and exists nowhere else.
+        else left.push({ ...q, failed: sent.error ?? OFFLINE });
       }
       writeQueue(tripId, left);
       if (stale) return;
@@ -320,10 +335,41 @@ export function useTripStore(tripId: string): TripStore {
     [tripId],
   );
 
+  const retry = useCallback(
+    async (id: string) => {
+      const q = readQueue(tripId).find((x) => x.id === id);
+      if (!q) return null;
+      const sent = await call(tripId, '/entries', {
+        method: 'POST',
+        body: JSON.stringify(q.input),
+      });
+      if (!sent.ok) {
+        const failed = sent.error === OFFLINE ? q.failed : (sent.error ?? OFFLINE);
+        writeQueue(
+          tripId,
+          readQueue(tripId).map((x) => (x.id === id ? { ...x, ...(failed ? { failed } : {}) } : x)),
+        );
+        if (failed) setEntries((list) => list.map((e) => (e.id === id ? { ...e, failed } : e)));
+        return sent.error ?? OFFLINE;
+      }
+      writeQueue(
+        tripId,
+        readQueue(tripId).filter((x) => x.id !== id),
+      );
+      setEntries((list) => {
+        const next = list.map((e) => (e.id === id ? (sent.data as Entry) : e));
+        store(entriesKey(tripId), JSON.stringify(next.filter((e) => !e.pending)));
+        return next;
+      });
+      return null;
+    },
+    [tripId],
+  );
+
   const places = useMemo(
     () => [...PLACES, ...entries.filter((e) => e.kind === 'place').map(entryToPlace)],
     [entries],
   );
 
-  return { status, entries, course, places, setCourse, add, update, remove };
+  return { status, entries, course, places, setCourse, add, update, remove, retry };
 }

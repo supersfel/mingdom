@@ -16,6 +16,7 @@ import {
 } from '@mingdom/trips';
 import { useMemo, useState } from 'react';
 import type { Entry, TripStore } from './trip-store.ts';
+import { EntryStatus } from './trips-entry-status.tsx';
 
 /**
  * Bookings (사용자 2026-12-14: "여행 관련 메모에 이런 거 넣기 편하게", "미리 낸 돈도 너가 알잖아").
@@ -97,6 +98,9 @@ export function BookedCard({
   const [adding, setAdding] = useState(false);
   const [number, setNumber] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const entry = b.entryId ? store.entries.find((e) => e.id === b.entryId) : undefined;
+  // Not on the server yet: never shown as done (#475).
+  const unsent = Boolean(entry?.pending) && !known;
   const when = (iso: string, time?: string) => `${shortDay(iso)}${time ? ` ${time}` : ''}`;
   const saveNumber = async () => {
     const text = number.trim();
@@ -125,12 +129,12 @@ export function BookedCard({
     if (!err) setAdding(false);
   };
   return (
-    <article className="booked" aria-label={`${b.title} 예약`}>
+    <article className={`booked${unsent ? ' is-unsent' : ''}`} aria-label={`${b.title} 예약`}>
       <p className="booked__top">
         <span className="booked__icon" aria-hidden>
           {ICON[b.kind]}
         </span>
-        <span className="tag tag--green">✓ 예약 완료</span>
+        {!unsent && <span className="tag tag--green">✓ 예약 완료</span>}
       </p>
       <h3 className="booked__title">{b.title}</h3>
       {b.from && (
@@ -141,6 +145,7 @@ export function BookedCard({
       )}
       {b.detail && <p className="booked__detail">{b.detail}</p>}
       {stay && <p className="booked__detail">{stay.near}</p>}
+      <EntryStatus entry={entry} store={store} />
       {adding ? (
         <form
           className="booked__number"
@@ -344,28 +349,36 @@ export function BookingPaste({
             <dd>
               {stay ? (
                 <b>{stay.name}</b>
-              ) : pool.length > 0 && (only || night) ? (
-                <span className="booking-paste__pick" role="group" aria-label="어느 숙소예요?">
-                  {pool
-                    .filter((s) => !night || s.nights.includes(night))
-                    .map((s) => (
-                      <button
-                        key={s.id}
-                        type="button"
-                        className="trip-chip"
-                        onClick={() => setForm((f) => ({ ...f, stayId: s.id }))}
-                      >
-                        {s.short}
-                      </button>
-                    ))}
-                </span>
               ) : (
-                <input
-                  aria-label="예약 이름"
-                  value={form.title}
-                  placeholder="예: 시라카와고 버스투어"
-                  onChange={set('title')}
-                />
+                <>
+                  {/* A tour or a ticket on a hotel night is still its own booking: the name field
+                      always stays, hotels are an extra tap (#475). */}
+                  {!only && (
+                    <input
+                      aria-label="예약 이름"
+                      value={form.title}
+                      placeholder="예: 시라카와고 버스투어"
+                      onChange={set('title')}
+                    />
+                  )}
+                  {pool.length > 0 && (only || night) && (
+                    <span className="booking-paste__pick" role="group" aria-label="어느 숙소예요?">
+                      {!only && <span className="booking-paste__hint">숙소 예약이면</span>}
+                      {pool
+                        .filter((s) => !night || s.nights.includes(night))
+                        .map((s) => (
+                          <button
+                            key={s.id}
+                            type="button"
+                            className="trip-chip"
+                            onClick={() => setForm((f) => ({ ...f, stayId: s.id }))}
+                          >
+                            {s.short}
+                          </button>
+                        ))}
+                    </span>
+                  )}
+                </>
               )}
             </dd>
           </div>

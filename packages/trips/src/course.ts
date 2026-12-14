@@ -310,7 +310,12 @@ export function parseCourse(
       if (area) course[date] = [area as string];
       continue;
     }
-    const kept = ids.filter((id): id is string => typeof id === 'string' && isKnown(id));
+    // The chosen hotel ("stay:<night>": [hotel id, 'booked'?]) is not a place: keep it as written,
+    // or the hotel choice is lost when this phone's copy is sent up (#475).
+    const kept = ids.filter(
+      (id): id is string =>
+        typeof id === 'string' && (date.startsWith('stay:') ? id.length <= 80 : isKnown(id)),
+    );
     if (kept.length) course[date] = [...new Set(kept)];
   }
   return course;
