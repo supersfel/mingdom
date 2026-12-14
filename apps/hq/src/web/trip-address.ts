@@ -2,7 +2,9 @@
  * Where the travel screen is, kept in the address (#projects/travel/<trip>/<view>/<day>), so a
  * refresh or reopening the app lands on the same trip, view and day (#347).
  */
-export type TripViewName = 'plan' | 'places' | 'stay' | 'notes' | 'spend';
+/** Leaf screens. 일정 = plan; 후보 = places · stay · near; 기록 = booking · spend · notes · pack. */
+export type TripViewName =
+  'plan' | 'places' | 'stay' | 'near' | 'booking' | 'spend' | 'notes' | 'pack';
 export interface TripSpot {
   id: string;
   view: TripViewName;
@@ -11,7 +13,16 @@ export interface TripSpot {
 }
 
 const BASE = '#projects/travel';
-const VIEWS: readonly TripViewName[] = ['plan', 'places', 'stay', 'notes', 'spend'];
+const VIEWS: readonly TripViewName[] = [
+  'plan',
+  'places',
+  'stay',
+  'near',
+  'booking',
+  'spend',
+  'notes',
+  'pack',
+];
 const SAFE_ID = /^[a-z0-9-]{1,40}$/;
 
 export function tripAddress(spot: TripSpot | null): string {

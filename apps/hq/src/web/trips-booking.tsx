@@ -440,7 +440,6 @@ export function BookingList({
   const list = useBookings(store, known);
   return (
     <section className="booking-list" aria-label="예약">
-      <h2 className="notes-view__title">예약</h2>
       {list.map((b) => (
         <BookedCard
           key={b.key}
