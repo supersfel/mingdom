@@ -170,6 +170,33 @@ export const STAYS: Stay[] = [
     checked: CHECKED,
   },
   {
+    id: 'apa-ekimae',
+    nights: ['nagoya', 'last'],
+    name: '아파 호텔 나고야에키마에',
+    short: '아파',
+    ja: 'アパホテル〈名古屋駅前〉',
+    near: '나고야역 서쪽(다이코도리구치) · 에스카 지하상가 E7 출구 도보 4분',
+    kind: 'hotel',
+    price: '날짜로 확인 (지난 5월 1박 약 50달러 표시) · 조식 별도',
+    why: '역 서쪽이라 값이 싼 편이고 남녀 대욕장(노천탕 포함)이 있어요. 노리타케의 숲까지 가까워요. 다만 방이 작아요: 트윈 14㎡에 침대 폭 110cm 두 개라 큰 캐리어 둘을 펴기 빠듯해요. 메이테쓰 버스센터·메이테쓰 나고야역은 역 반대편(동쪽)이라 아침에 짐 들고 역을 건너야 해요.',
+    access:
+      'JR·신칸센 나고야역 에스카 지하상가 E7 출구 도보 4분, 다이코도리구치 도보 7분, 지하철 나고야역 도보 약 10분',
+    map: 'アパホテル 名古屋駅前',
+    coord: {
+      lat: 35.1724383,
+      lng: 136.8787759,
+      source: 'https://www.openstreetmap.org/node/9733836517',
+    },
+    links: [
+      {
+        label: '아파 공식 (객실·예약)',
+        url: 'https://www3.apahotel.com/hotel/tokai/aichi/nagoyaekimae',
+      },
+      { label: '자란 (가격·예약)', url: 'https://www.jalan.net/yad336798/' },
+    ],
+    checked: '2026-12-14',
+  },
+  {
     id: 'princess-garden',
     nights: ['nagoya', 'last'],
     name: '프린세스 가든 호텔',
