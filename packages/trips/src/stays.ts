@@ -170,6 +170,33 @@ export const STAYS: Stay[] = [
     checked: CHECKED,
   },
   {
+    id: 'princess-garden',
+    nights: ['nagoya', 'last'],
+    name: '프린세스 가든 호텔',
+    short: '프린세스 가든',
+    ja: 'プリンセスガーデンホテル',
+    near: '사카에 3초메 · 야바초역 도보 약 8분 · 오스 상점가 도보 약 15분',
+    kind: 'hotel',
+    price: '1실 약 6,100엔~ (Trip.com 최저가 표시, 날짜 따라 크게 달라요) · 조식 별도',
+    why: '값이 싸고 대욕장·넓은 방이 좋다는 평(Trip.com 8.5/10). 1/15 오후 오스·사카에 일정과 가까워 마지막 1박에 맞아요. 다만 건물·설비가 오래됐고 프런트가 불친절했다는 후기도 있어요. 나고야역까지 지하철로 한 번 가야 해서, 이른 버스·특급이 있는 첫 2박에는 역 앞이 더 편해요.',
+    access:
+      '지하철 사카에역 사카에치카 8번 출구에서 도보 3~8분(사이트마다 달라요), 나고야역에서 지하철 약 5분',
+    map: 'プリンセスガーデンホテル 名古屋',
+    coord: {
+      lat: 35.1663739,
+      lng: 136.9051986,
+      source: 'https://www.openstreetmap.org/node/4275426921',
+    },
+    links: [
+      { label: '자란 (가격·예약)', url: 'https://www.jalan.net/yad332469/' },
+      {
+        label: 'Trip.com (후기)',
+        url: 'https://jp.trip.com/hotels/nagoya-hotel-detail-1676808/princess-garden-hotel/',
+      },
+    ],
+    checked: '2026-12-14',
+  },
+  {
     id: 'suimeikan',
     nights: ['gero'],
     name: '스이메이칸',
