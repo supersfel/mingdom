@@ -6017,3 +6017,47 @@ button.meal-picks__label[aria-expanded='true'] {
   font-size: 13px;
   color: var(--sub);
 }
+
+/* 메모·지출: 올린 날짜별로 쌓이는 목록 (사용자 2026-12-14) */
+.feed__day {
+  display: grid;
+  gap: 8px;
+}
+.feed__date {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sub);
+}
+.note__tag {
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 700;
+}
+.note__tag:empty {
+  display: none;
+}
+.feed .note {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+.feed .note > :not(.note__btns) {
+  grid-column: 1;
+}
+.feed .note__btns {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  gap: 4px;
+}
+.feed .note__btns button {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 12px;
+}

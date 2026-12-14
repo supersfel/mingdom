@@ -56,7 +56,7 @@ import { StaysView } from './trips-stays.tsx';
 import { showTripAddress, tripFromAddress, type TripViewName } from './trip-address.ts';
 import { CourseList } from './trips-course-item.tsx';
 import { useTripStore, type TripStore } from './trip-store.ts';
-import { AddPlaceForm, LinkList, NotesPanel } from './trips-notes.tsx';
+import { AddPlaceForm, LinkList, NoteFeed, NotesPanel } from './trips-notes.tsx';
 import { PackingList } from './trips-packing.tsx';
 import { DayWeatherLine } from './trips-weather.tsx';
 import { BookingList } from './trips-booking.tsx';
@@ -267,7 +267,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
         </div>
       )}
 
-      {(view === 'plan' || view === 'spend' || view === 'notes') && (
+      {view === 'plan' && (
         <div className="trip-days" role="tablist" aria-label="여행 날짜">
           {trip.days.map((d, i) => {
             const isToday = status.kind === 'during' && status.dayIndex === i;
@@ -321,7 +321,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           {...(trip.stays ? { stays: trip.stays.list } : {})}
         />
       ) : view === 'spend' ? (
-        <SpendView date={day.date} store={store} bookings={trip.bookings ?? []} />
+        <SpendView store={store} bookings={trip.bookings ?? []} />
       ) : view === 'pack' ? (
         <div className="notes-view">
           {status.kind !== 'before' ? (
@@ -337,7 +337,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           )}
         </div>
       ) : (
-        <TripNotes store={store} days={trip.days} day={day} />
+        <TripNotes store={store} />
       )}
     </div>
   );
@@ -1192,12 +1192,16 @@ function ScheduleView({
 }
 
 /** 기록 › 메모: the whole trip, the picked day (write here), then every note left on a day or place. */
-function TripNotes({ store, days, day }: { store: TripStore; days: Day[]; day: Day }) {
-  const noted = (scope: string) =>
-    store.entries.some((e) => e.scope === scope && (e.kind === 'note' || e.kind === 'link'));
-  const reviewOf = (id: string) => store.entries.find((e) => e.kind === 'review' && e.scope === id);
-  const datedDays = days.filter((d) => noted(d.date));
-  const places = store.places.filter((p) => noted(p.id) || reviewOf(p.id));
+function TripNotes({ store }: { store: TripStore }) {
+  const reviews = store.entries.filter((e) => e.kind === 'review');
+  const placeName = (id: string) =>
+    store.places.find((p) => p.id === id)?.name.split(' (')[0] ?? '';
+  const whereOf = (scope: string) =>
+    scope === 'stay'
+      ? '숙소'
+      : scope === 'trip' || /^\d{4}-\d{2}-\d{2}$/.test(scope)
+        ? ''
+        : placeName(scope);
   return (
     <div className="notes-view">
       {store.status === 'offline' && (
@@ -1205,76 +1209,23 @@ function TripNotes({ store, days, day }: { store: TripStore; days: Day[]; day: D
           지금은 저장소에 연결하지 못했어요. 적은 메모·지출은 이 폰에 두었다가 연결되면 보낼게요.
         </p>
       )}
-      <LinkList
-        store={store}
-        whereOf={(scope) =>
-          scope === 'trip'
-            ? '여행 메모'
-            : scope === 'stay'
-              ? '숙소 메모'
-              : scope.startsWith('booking:')
-                ? '예약'
-                : /^\d{4}-\d{2}-\d{2}$/.test(scope)
-                  ? formatDay(scope)
-                  : (store.places.find((p) => p.id === scope)?.name.split(' (')[0] ?? '메모')
-        }
-      />
-      <NotesPanel
-        store={store}
-        scope="trip"
-        name="여행 전체 메모"
-        heading="📝 여행 전체 메모"
-        compact
-      />
-      {store.entries.some((e) => e.scope === 'stay') && (
-        <NotesPanel store={store} scope="stay" name="숙소 메모" heading="🏨 숙소 메모" compact />
-      )}
-      <NotesPanel
-        store={store}
-        scope={day.date}
-        name={`${formatDay(day.date)} 메모`}
-        heading={`📅 ${formatDay(day.date)} 메모`}
-        compact
-      />
-      {datedDays.some((d) => d.date !== day.date) && (
-        <h2 className="notes-view__title">다른 날 메모</h2>
-      )}
-      {datedDays
-        .filter((d) => d.date !== day.date)
-        .map((d) => (
-          <NotesPanel
-            key={d.date}
-            store={store}
-            scope={d.date}
-            name={`${formatDay(d.date)} 메모`}
-            heading={`${formatDay(d.date)} · ${d.title}`}
-            compact
-          />
-        ))}
-      {places.length > 0 && <h2 className="notes-view__title">📍 장소 메모·내 후기</h2>}
-      {places.map((p) => {
-        const review = reviewOf(p.id);
-        return (
-          <NotesPanel
-            key={p.id}
-            store={store}
-            scope={p.id}
-            name={`${p.name} 메모`}
-            heading={p.name}
-            compact
-            extra={
-              review && (
-                <p className="place__review">
-                  내 별점 ★{review.rating}
-                  {review.body ? ` · ${review.body}` : ''}
+      <NoteFeed store={store} whereOf={whereOf} />
+      <LinkList store={store} whereOf={() => '예약'} />
+      {reviews.length > 0 && (
+        <section className="notes" aria-label="내 후기">
+          <h2 className="notes__title">⭐ 내 후기</h2>
+          <ul className="notes__list">
+            {reviews.map((r) => (
+              <li key={r.id} className="note">
+                <span className="note__tag">{placeName(r.scope)}</span>
+                <p>
+                  ★{r.rating}
+                  {r.body ? ` · ${r.body}` : ''}
                 </p>
-              )
-            }
-          />
-        );
-      })}
-      {!datedDays.length && !places.length && (
-        <p className="trip-empty">장소를 눌러 남긴 📝 메모·★ 별점, 날짜 메모가 여기 모여요.</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );
