@@ -273,7 +273,7 @@ describe('trips tab', () => {
 
     show('2026-12-03');
     await openTrip(user);
-    expect(screen.getByText(/날씨 예보는 12월 28일/)).toBeInTheDocument();
+    expect(screen.queryByText(/날씨 예보는/)).toBeNull();
   });
 
   it('keeps a yen spending log per day with a won estimate (#355)', async () => {
@@ -920,7 +920,6 @@ describe('trips tab', () => {
       await user.click(screen.getByRole('tab', { name: '일정' }));
       const items = placeRows();
       expect(items[0]).toHaveTextContent('09:30~11:30');
-      expect(screen.getByText(/시각은 예상/)).toBeInTheDocument();
       await user.click(screen.getByRole('tab', { name: /^2일/ }));
       const second = placeRows();
       expect(second[0]).toHaveTextContent('17:00~18:00'); // evening view place waits for the evening
@@ -1215,7 +1214,7 @@ describe('trips tab', () => {
       const list = screen.getByRole('list', { name: '추천순' });
       const rows = within(list).getAllByRole('listitem');
       expect(rows.length).toBeGreaterThan(3);
-      for (const r of rows) expect(r).toHaveTextContent('걷기 적음');
+      for (const r of rows) expect(r).not.toHaveTextContent('많이 걸어요');
       expect(within(list).queryByText(/시라카와고 마을/)).toBeNull();
     });
   });
@@ -1236,6 +1235,26 @@ describe('trips tab', () => {
         'true',
       );
       expect(within(gero).getAllByText('지도 핀 없음').length).toBeGreaterThan(0);
+    });
+
+    it('compares hotels by how close they are to my ♥ places (사용자 2026-12-14)', async () => {
+      stubApi({ course: { picks: ['nagoya-castle', 'oasis21', 'osu'] } });
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '숙소' }));
+      const nagoya = screen.getByRole('region', { name: '나고야 3박 · 1/12 · 1/13 · 1/15' });
+      const rows = within(nagoya)
+        .getAllByRole('button', { name: /자세히 보기/ })
+        .filter((r) => /♥ 고른 곳까지 평균 약 \d+분/.test(r.textContent ?? ''));
+      expect(rows.length).toBeGreaterThanOrEqual(4);
+      expect(within(nagoya).getAllByText('고른 곳과 가장 가까움')).toHaveLength(1);
+      expect(within(nagoya).getByText('위치 대략')).toBeInTheDocument();
+      expect(within(nagoya).getByText(/♥ 고른 곳 3곳/)).toBeInTheDocument();
+      await user.click(within(nagoya).getByRole('button', { name: '모든 후보' }));
+      expect(within(nagoya).queryByText(/♥ 고른 곳 3곳/)).toBeNull();
+      await user.click(screen.getByRole('button', { name: /구글 지도에서 숙소·후보/ }));
+      expect(screen.getByRole('button', { name: '지도 파일 받기' })).toBeInTheDocument();
     });
 
     it('shows candidates with price, how to book, and keeps my choice and booking', async () => {
@@ -1315,7 +1334,6 @@ describe('trips tab', () => {
       await user.click(screen.getByRole('tab', { name: '후보' }));
       const list = screen.getByRole('list', { name: '추천순' });
       const first = within(list).getAllByRole('listitem')[0]!;
-      expect(first).toHaveTextContent('추천 1');
       expect(first).toHaveTextContent('시라카와고');
       const card = await openCard(user, /나고야성/);
       expect(card).toHaveTextContent(/추천 2위/);

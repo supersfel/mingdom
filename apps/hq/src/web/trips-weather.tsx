@@ -62,10 +62,8 @@ export function DayWeatherLine({
   }, [area, date, inRange]);
 
   if (ahead < 0) return null;
-  if (!inRange) {
-    const from = new Date(utc(date) - (FORECAST_DAYS - 1) * DAY_MS).toISOString().slice(0, 10);
-    return <p className="day-weather is-later">🌤️ 날씨 예보는 {formatDay(from)}부터 보여요</p>;
-  }
+  // Until the forecast reaches the day, say nothing: a "보여요 later" line was clutter (사용자 2026-12-14).
+  if (!inRange) return null;
   if (!weather) return null;
   return (
     <p className="day-weather">

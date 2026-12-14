@@ -740,8 +740,6 @@ export function PlaceRow({
             {place.name}
             {status.kind === 'closed' && <span className="tag tag--red">휴관</span>}
             {status.kind === 'check' && <span className="tag tag--warn">확인</span>}
-            {place.rank && <span className="tag tag--rank">추천 {place.rank.n}</span>}
-            {place.walk === 'easy' && <span className="tag tag--green">걷기 적음</span>}
             {place.walk === 'much' && <span className="tag tag--warn">많이 걸어요</span>}
             {review && <span className="cand__star">★{review.rating}</span>}
           </span>

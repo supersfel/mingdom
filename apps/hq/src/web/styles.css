@@ -5021,6 +5021,18 @@ button.meal-picks__label[aria-expanded='true'] {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
   }
+  .stays > .disclosure {
+    grid-column: 1 / -1;
+  }
+}
+.leaflet-tooltip.pin-label {
+  padding: 1px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: none;
 }
 
 /* ───── 릴스 채널 현황 (#423) ───── */
@@ -5412,4 +5424,16 @@ button.meal-picks__label[aria-expanded='true'] {
 }
 .stays__map .trip-pins__map {
   height: 240px;
+}
+.stays__mapbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stay__reach {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--sub);
 }
