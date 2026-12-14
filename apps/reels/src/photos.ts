@@ -36,14 +36,18 @@ export function searchUrl(query: string): string {
   return u.href;
 }
 
+/**
+ * First reusable, safe, big-enough photo in search order. Public-domain marks come last (#494):
+ * on Openverse they are mostly archive scans (old black-and-white street shots) that make a reel
+ * look dated, so one is used only when no CC0/CC BY photo fits.
+ */
 export function pickPhoto(list: Found[], used: Set<string> = new Set()): Found | undefined {
-  return list.find(
-    (f) =>
-      LICENSES.includes(f.license) &&
-      !f.mature &&
-      !used.has(f.url) &&
-      Math.min(f.width ?? 0, f.height ?? 0) >= MIN_SIDE,
-  );
+  const fits = (f: Found) =>
+    LICENSES.includes(f.license) &&
+    !f.mature &&
+    !used.has(f.url) &&
+    Math.min(f.width ?? 0, f.height ?? 0) >= MIN_SIDE;
+  return list.find((f) => f.license !== 'pdm' && fits(f)) ?? list.find(fits);
 }
 
 export function credit(f: Found): string {
