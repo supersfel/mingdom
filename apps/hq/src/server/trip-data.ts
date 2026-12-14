@@ -209,12 +209,14 @@ export function createTripRoutes({ db, getToken, now }: TripRoutesOptions) {
       .bind(trip)
       .all<Row>();
     const saved = await db!
-      .prepare('SELECT data FROM trip_course WHERE trip_id = ?')
+      .prepare('SELECT data, updated_at FROM trip_course WHERE trip_id = ?')
       .bind(trip)
-      .first<{ data: string }>();
+      .first<{ data: string; updated_at: string }>();
     return c.json({
       entries: entries.results,
       course: saved ? (JSON.parse(saved.data) as unknown) : {},
+      // Which course this is, sent back on save so an older screen cannot overwrite it (#483).
+      version: saved?.updated_at ?? '',
     });
   });
 
@@ -299,17 +301,40 @@ export function createTripRoutes({ db, getToken, now }: TripRoutesOptions) {
   });
 
   routes.put('/:tripId/course', async (c) => {
-    const body = (await readBody(c)) as { course?: unknown } | null;
+    const trip = c.req.param('tripId');
+    const body = (await readBody(c)) as { course?: unknown; base?: unknown } | null;
     const parsed = parseCourse(body?.course);
     if (!parsed.ok) return c.json({ error: parsed.error }, 400);
-    await db!
+    if (body?.base !== undefined && typeof body.base !== 'string')
+      return c.json({ error: '코스 버전이 올바르지 않아요.' }, 400);
+    // Time first (readable), then a random tail so two saves in one millisecond still differ.
+    const version = `${now().toISOString()}~${crypto.randomUUID().slice(0, 8)}`;
+    const data = JSON.stringify(parsed.value);
+    // Saved only over the course this screen last saw (or any, from an app without a base).
+    const result = await db!
       .prepare(
-        `INSERT INTO trip_course (trip_id, data, updated_at) VALUES (?, ?, ?)
-         ON CONFLICT(trip_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at`,
+        `INSERT INTO trip_course (trip_id, data, updated_at) VALUES (?1, ?2, ?3)
+         ON CONFLICT(trip_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at
+         WHERE ?4 IS NULL OR trip_course.updated_at = ?4
+         RETURNING updated_at`,
       )
-      .bind(c.req.param('tripId'), JSON.stringify(parsed.value), now().toISOString())
-      .run();
-    return c.json({ ok: true });
+      .bind(trip, data, version, typeof body?.base === 'string' ? body.base : null)
+      .first<{ updated_at: string }>();
+    if (!result) {
+      const newer = await db!
+        .prepare('SELECT data, updated_at FROM trip_course WHERE trip_id = ?')
+        .bind(trip)
+        .first<{ data: string; updated_at: string }>();
+      return c.json(
+        {
+          error: '다른 화면에서 먼저 바뀌었어요.',
+          course: newer ? (JSON.parse(newer.data) as unknown) : {},
+          version: newer?.updated_at ?? '',
+        },
+        409,
+      );
+    }
+    return c.json({ ok: true, version: result.updated_at });
   });
 
   return routes;

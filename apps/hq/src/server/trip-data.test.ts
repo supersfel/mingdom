@@ -33,7 +33,7 @@ describe('trip data API', () => {
   it('starts empty', async () => {
     const res = await t.call('GET', '');
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ entries: [], course: {} });
+    expect(await res.json()).toEqual({ entries: [], course: {}, version: '' });
   });
 
   it('adds a note and a link, newest last, and reads them back', async () => {
@@ -107,6 +107,27 @@ describe('trip data API', () => {
     expect(bad.status).toBe(400);
   });
 
+  it('refuses a course saved over a newer one, and hands back the newer one (#483)', async () => {
+    const read = async () =>
+      (await (await t.call('GET', '')).json()) as { course: unknown; version: string };
+    const v0 = (await read()).version;
+    // Phone A and phone B both read v0. B saves first.
+    const b = await t.call('PUT', '/course', { course: { picks: ['b'] }, base: v0 });
+    expect(b.status).toBe(200);
+    const { version: v1 } = (await b.json()) as { version: string };
+    expect(v1).not.toBe(v0);
+    // A still thinks it is v0: refused, with B's course to merge onto.
+    const a = await t.call('PUT', '/course', { course: { picks: ['a'] }, base: v0 });
+    expect(a.status).toBe(409);
+    expect(await a.json()).toMatchObject({ course: { picks: ['b'] }, version: v1 });
+    expect((await read()).course).toEqual({ picks: ['b'] });
+    // Merged and sent on top of v1: saved.
+    const again = await t.call('PUT', '/course', { course: { picks: ['b', 'a'] }, base: v1 });
+    expect(again.status).toBe(200);
+    // No base (an old app): saved as before.
+    expect((await t.call('PUT', '/course', { course: { picks: ['c'] } })).status).toBe(200);
+  });
+
   it('edits and deletes an entry', async () => {
     const { id } = (await (
       await t.call('POST', '/entries', { scope: 'trip', body: 'a' })
@@ -143,7 +164,7 @@ describe('trip data API', () => {
   it('keeps trips separate', async () => {
     await t.call('POST', '/entries', { scope: 'trip', body: 'x' });
     const other = await t.app.request('/api/trips/other', { headers: json });
-    expect(await other.json()).toEqual({ entries: [], course: {} });
+    expect(await other.json()).toEqual({ entries: [], course: {}, version: '' });
   });
 
   it('saves and returns the course', async () => {

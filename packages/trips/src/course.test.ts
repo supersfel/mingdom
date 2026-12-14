@@ -118,3 +118,40 @@ describe('moveToDay', () => {
     expect(next['2027-01-13']).toEqual(['a']);
   });
 });
+
+import { mergeCourse } from './course.ts';
+
+describe('mergeCourse (#483: two screens, nothing overwritten)', () => {
+  it('keeps what the other screen changed and lays my own changes on top', () => {
+    const base = { '2027-01-12': ['a'], 'stay:nagoya': ['apa'] };
+    const server = {
+      '2027-01-12': ['a'],
+      'stay:nagoya': ['apa', 'booked'],
+      'stay:gero': ['fugaku'],
+    };
+    const mine = { '2027-01-12': ['a', 'b'], 'stay:nagoya': ['apa'] };
+    expect(mergeCourse(server, base, mine)).toEqual({
+      '2027-01-12': ['a', 'b'],
+      'stay:nagoya': ['apa', 'booked'],
+      'stay:gero': ['fugaku'],
+    });
+  });
+  it('removes a day I cleared, keeps one the other screen added', () => {
+    expect(
+      mergeCourse({ '2027-01-12': ['a'], '2027-01-13': ['c'] }, { '2027-01-12': ['a'] }, {}),
+    ).toEqual({ '2027-01-13': ['c'] });
+  });
+  it('merges picks and packing ticks as sets, so both screens keep theirs', () => {
+    const base = { picks: ['a', 'b'], packed: ['pack:x'] };
+    const server = { picks: ['a', 'b', 'c'], packed: ['pack:x', 'pack:y'] };
+    const mine = { picks: ['b', 'd'], packed: ['pack:x'] };
+    expect(mergeCourse(server, base, mine)).toEqual({
+      picks: ['b', 'd', 'c'],
+      packed: ['pack:x', 'pack:y'],
+    });
+  });
+  it('is the server course when I changed nothing', () => {
+    const server = { picks: ['z'] };
+    expect(mergeCourse(server, { picks: ['a'] }, { picks: ['a'] })).toEqual(server);
+  });
+});
