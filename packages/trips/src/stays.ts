@@ -13,6 +13,8 @@ export interface Stay {
   id: string;
   night: StayNight['id'];
   name: string;
+  /** Short name for the map label. */
+  short: string;
   ja: string;
   near: string;
   kind: 'hotel' | 'ryokan';
@@ -24,7 +26,7 @@ export interface Stay {
   best?: boolean;
   map: string;
   /** From OpenStreetMap only, never guessed; missing = no pin. */
-  coord?: { lat: number; lng: number; source: string };
+  coord?: { lat: number; lng: number; source: string; approx?: true };
   links: { label: string; url: string }[];
   checked: string;
 }
@@ -54,6 +56,7 @@ export const STAYS: Stay[] = [
     id: 'daiwa-taiko',
     night: 'nagoya',
     name: '다이와 로이넷 호텔 나고야 다이코도리구치',
+    short: '다이와',
     ja: 'ダイワロイネットホテル名古屋太閤通口',
     near: '나고야역 신칸센 출구 쪽',
     kind: 'hotel',
@@ -61,6 +64,13 @@ export const STAYS: Stay[] = [
     why: '역에서 가깝고 방이 넓은 편(더블 21㎡~). 값과 위치의 균형이 가장 좋아요.',
     best: true,
     map: 'ダイワロイネットホテル名古屋太閤通口',
+    // OSM에 '다이와 로이넷'이 椿町에 두 곳 있어 지점 이름까지는 못 맞췄다: 다이코도리 출구 쪽 것을 대략 위치로.
+    coord: {
+      lat: 35.1719437,
+      lng: 136.8789505,
+      source: 'https://www.openstreetmap.org/node/1872259431',
+      approx: true,
+    },
     links: [
       { label: '나고야시 관광 사이트', url: 'https://www.nagoya-info.jp/accommodation/detail/26/' },
       { label: '자란 (가격·예약)', url: 'https://www.jalan.net/yad341332' },
@@ -71,6 +81,7 @@ export const STAYS: Stay[] = [
     id: 'jr-gate-tower',
     night: 'nagoya',
     name: '나고야 JR 게이트타워 호텔',
+    short: 'JR 게이트',
     ja: '名古屋JRゲートタワーホテル',
     near: 'JR 나고야역 바로 위',
     kind: 'hotel',
@@ -94,6 +105,7 @@ export const STAYS: Stay[] = [
     id: 'mitsui-premier',
     night: 'nagoya',
     name: '미쓰이 가든 호텔 나고야 프리미어',
+    short: '미쓰이',
     ja: '三井ガーデンホテル名古屋プレミア',
     near: '나고야역 사사시마 쪽',
     kind: 'hotel',
@@ -112,6 +124,7 @@ export const STAYS: Stay[] = [
     id: 'toyoko-sakuradori',
     night: 'nagoya',
     name: '도요코인 나고야역 사쿠라도리구치 신관',
+    short: '도요코인',
     ja: '東横INN名古屋駅桜通口新館',
     near: '나고야역 사쿠라도리 출구',
     kind: 'hotel',
@@ -131,6 +144,7 @@ export const STAYS: Stay[] = [
     id: 'dormy-sakae',
     night: 'nagoya',
     name: '도미인 PREMIUM 나고야 사카에 (천연온천)',
+    short: '도미인',
     ja: '天然温泉 錦鯱の湯 ドーミーインPREMIUM名古屋栄',
     near: '사카에·후시미',
     kind: 'hotel',
@@ -150,6 +164,7 @@ export const STAYS: Stay[] = [
     id: 'suimeikan',
     night: 'gero',
     name: '스이메이칸',
+    short: '스이메이칸',
     ja: '下呂温泉 水明館',
     near: '게로역 도보 3분',
     kind: 'ryokan',
@@ -170,6 +185,7 @@ export const STAYS: Stay[] = [
     id: 'yunoshimakan',
     night: 'gero',
     name: '유노시마칸',
+    short: '유노시마칸',
     ja: '湯之島館',
     near: '게로 온천가 위쪽 숲',
     kind: 'ryokan',
@@ -189,12 +205,18 @@ export const STAYS: Stay[] = [
     id: 'ogawaya',
     night: 'gero',
     name: '오가와야',
+    short: '오가와야',
     ja: '下呂温泉 小川屋',
     near: '히다강 앞',
     kind: 'ryokan',
     price: '자료마다 달라요 (예약 사이트에서 날짜로 확인)',
     why: '강이 보이는 노천탕과 100첩 다다미 목욕탕이 이야깃거리.',
     map: '下呂温泉 小川屋',
+    coord: {
+      lat: 35.8086321,
+      lng: 137.2419217,
+      source: 'https://www.openstreetmap.org/node/7194617683',
+    },
     links: [{ label: 'aumo 소개', url: 'https://aumo.jp/articles/136242' }],
     checked: CHECKED,
   },
@@ -202,6 +224,7 @@ export const STAYS: Stay[] = [
     id: 'mutsumikan',
     night: 'gero',
     name: '무쓰미칸',
+    short: '무쓰미칸',
     ja: '睦館',
     near: '게로역 도보 2분',
     kind: 'ryokan',

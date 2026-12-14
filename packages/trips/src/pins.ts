@@ -9,6 +9,8 @@ export interface Pin {
   lng: number;
   category: PlaceCategory | 'stay';
   picked: boolean;
+  /** Always-on label (hotels, to compare them at a glance). */
+  label?: string;
 }
 
 export type Bounds = [[number, number], [number, number]];
@@ -17,15 +19,22 @@ export function mapPins(
   places: readonly Place[],
   picks: readonly string[],
   /** Hotels to show too (숙소 탭), the chosen one marked like a pick. */
-  stays: readonly { id: string; name: string; coord?: { lat: number; lng: number } }[] = [],
+  stays: readonly {
+    id: string;
+    name: string;
+    short?: string;
+    coord?: { lat: number; lng: number };
+  }[] = [],
   chosenStay: string | null = null,
 ): { pins: Pin[]; missing: number; bounds: Bounds | null } {
   const pins: Pin[] = [];
   for (const s of stays) {
     if (!s.coord) continue;
     pins.push({
-      ...s.coord,
+      lat: s.coord.lat,
+      lng: s.coord.lng,
       id: s.id,
+      ...(s.short ? { label: s.short } : {}),
       name: s.name,
       category: 'stay',
       picked: s.id === chosenStay,

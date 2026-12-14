@@ -5,7 +5,9 @@ import {
   mapUrl,
   markBooked,
   stayChoice,
+  stayReach,
   picksOf,
+  type StayReach,
   type Place,
   type Stay,
   type StayNight,
@@ -14,6 +16,7 @@ import { Suspense, lazy, useState } from 'react';
 import { retryAfterDeploy } from './reload-on-stale.ts';
 import { Disclosure } from './trips-detail.tsx';
 import { NotesPanel } from './trips-notes.tsx';
+import { GoogleMapExport } from './trips-kml.tsx';
 import type { TripStore } from './trip-store.ts';
 
 const TripMap = lazy(() => retryAfterDeploy(() => import('./trip-map.tsx')));
@@ -29,6 +32,7 @@ export function StaysView({
 }) {
   return (
     <div className="stays">
+      <GoogleMapExport places={store.places} picks={picksOf(store.course)} stays={stays.list} />
       {stays.nights.map((n) => (
         <NightGroup
           key={n.id}
@@ -62,6 +66,10 @@ function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; st
   const chosen = list.find((s) => s.id === choice.id);
   const [open, setOpen] = useState<string | null>(null);
   const set = (next: typeof store.course) => store.setCourse(next);
+  const picks = picksOf(store.course);
+  const mine = store.places.filter((p) => p.area === AREA_OF[night.id] && picks.includes(p.id));
+  const reach = new Map(list.map((s) => [s.id, stayReach(s, mine)] as const));
+  const handiest = [...reach].filter(([, r]) => r).sort((a, b) => a[1]!.avg - b[1]!.avg)[0]?.[0];
   return (
     <section className="stays__group" aria-label={night.label}>
       <h2 className="stays__title">{night.label}</h2>
@@ -92,6 +100,8 @@ function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; st
       <ul className="stays__list">
         {list.map((s) => (
           <StayRow
+            reach={reach.get(s.id) ?? null}
+            handiest={s.id === handiest && mine.length > 1}
             pinned={!!s.coord}
             key={s.id}
             stay={s}
@@ -123,7 +133,10 @@ function StayMap({
   onSelect: (id: string) => void;
 }) {
   const picks = picksOf(store.course);
-  const places = store.places.filter((p) => p.area === AREA_OF[night.id] && p.coord);
+  const [all, setAll] = useState(false);
+  const area = store.places.filter((p) => p.area === AREA_OF[night.id] && p.coord);
+  const mine = area.filter((p) => picks.includes(p.id));
+  const places = all || !mine.length ? area : mine;
   const ids = new Set(list.map((s) => s.id));
   const [picked, setPicked] = useState<string | null>(null);
   const near = places.find((p) => p.id === picked);
@@ -145,17 +158,30 @@ function StayMap({
           }}
         />
       </Suspense>
-      <p className="places__count">
-        {near
-          ? `${near.name} · 핀을 누르면 이름이 보여요`
-          : `🏨 숙소 ${list.filter((s) => s.coord).length}곳과 주변 후보 ${places.length}곳 · ♥ 고른 곳·내 선택은 빨간 테두리`}
-        {list.some((s) => !s.coord) && ' · 위치를 확인 못 한 숙소는 목록에만 있어요'}
-      </p>
+      <div className="stays__mapbar">
+        <p className="places__count">
+          {near
+            ? near.name
+            : `🏨 숙소 ${list.filter((s) => s.coord).length}곳 · ${places === mine ? `♥ 고른 곳 ${mine.length}곳` : `후보 ${places.length}곳`}`}
+        </p>
+        {mine.length > 0 && (
+          <button
+            type="button"
+            className="tool-chip"
+            aria-pressed={all}
+            onClick={() => setAll(!all)}
+          >
+            {all ? '고른 곳만' : '모든 후보'}
+          </button>
+        )}
+      </div>
     </div>
   );
 }
 
 function StayRow({
+  reach,
+  handiest,
   pinned,
   stay,
   chosen,
@@ -163,6 +189,8 @@ function StayRow({
   onToggle,
   onChoose,
 }: {
+  reach: StayReach | null;
+  handiest: boolean;
   pinned: boolean;
   stay: Stay;
   chosen: boolean;
@@ -183,15 +211,32 @@ function StayRow({
           {stay.name}
           {stay.best && <span className="tag tag--rank">추천</span>}
           {chosen && <span className="tag tag--green">내 선택</span>}
+          {handiest && <span className="tag tag--green">고른 곳과 가장 가까움</span>}
           {!pinned && <span className="tag">지도 핀 없음</span>}
+          {stay.coord?.approx && <span className="tag">위치 대략</span>}
         </span>
         <span className="stay__meta">
           {stay.near} · <b>{stay.price}</b>
         </span>
+        {reach && (
+          <span className="stay__reach">
+            ♥ 고른 곳까지 평균 <b>약 {reach.avg}분</b> · 15분 안 {reach.within15}/{reach.counted}곳
+          </span>
+        )}
       </button>
       {open && (
         <div className="stay__body">
           <p>{stay.why}</p>
+          {reach && (
+            <p className="stay__access">
+              가까운 순:{' '}
+              {reach.nearest
+                .slice(0, 4)
+                .map((l) => `${l.place.name} ${l.minutes}분`)
+                .join(' · ')}{' '}
+              (직선거리로 어림한 값)
+            </p>
+          )}
           {stay.access && <p className="stay__access">{stay.access}</p>}
           <p className="stay__ja" lang="ja">
             {stay.ja}

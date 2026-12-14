@@ -95,7 +95,13 @@ export default function TripMap({
           iconAnchor: [18, 18],
         }),
       })
-        .bindTooltip(escape(p.name), { direction: 'top', offset: [0, -16] })
+        .bindTooltip(escape(p.label ?? p.name), {
+          direction: 'top',
+          offset: [0, -16],
+          // Hotels keep their name on so they can be told apart next to my ♥ places.
+          permanent: !!p.label,
+          className: p.label ? 'pin-label' : '',
+        })
         .on('click', () => select.current(p.id))
         .addTo(g);
       // Enter or Space on a focused pin picks it too (Leaflet only handles Enter, and not everywhere).
