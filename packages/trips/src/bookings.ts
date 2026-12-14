@@ -60,10 +60,13 @@ export interface BookingView {
 export const BOOKING_PREFIX = 'booking:';
 
 const numberOf = (body: string) => /예약번호 (\S+)/.exec(body)?.[1];
+/** "날짜 2027-01-12~2027-01-14" in the body; older entries kept it in time. */
+const datesOf = (e: SavedBooking) =>
+  (/^날짜 (\S*)$/m.exec(e.body)?.[1] ?? (e.time.includes('~') ? e.time : '')).split('~');
 const detailOf = (body: string) =>
   body
     .split('\n')
-    .filter((l) => l && !l.startsWith('예약번호'))
+    .filter((l) => l && !l.startsWith('예약번호') && !l.startsWith('날짜 '))
     .map((l) => l.replace(/^(객실|예약) /, ''))
     .join(' · ');
 
@@ -104,7 +107,7 @@ export function mergeBookings(
   });
   for (const e of saved) {
     if (used.has(e.id)) continue;
-    const [from = '', to = ''] = e.time.split('~');
+    const [from = '', to = ''] = datesOf(e);
     const night = e.scope.slice(BOOKING_PREFIX.length);
     const number = numberOf(e.body);
     const detail = detailOf(e.body);

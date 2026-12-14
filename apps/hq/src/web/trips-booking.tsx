@@ -54,7 +54,9 @@ export async function saveBooking(
     url?: string;
   },
 ): Promise<string | null> {
+  // Dates go in the body: the time column only takes HH:MM (server rule).
   const body = [
+    b.checkIn && `날짜 ${b.checkIn}~${b.checkOut ?? ''}`,
     b.number && `예약번호 ${b.number}`,
     b.room && `객실 ${b.room}`,
     b.site && `예약 ${b.site}`,
@@ -67,7 +69,7 @@ export async function saveBooking(
     title: b.title,
     body,
     url: b.url ?? '',
-    time: b.checkIn ? `${b.checkIn}~${b.checkOut ?? ''}` : '',
+    time: '',
   });
   if (!err && b.stayId && b.night)
     store.setCourse(markBooked(chooseStay(store.course, b.night, b.stayId), b.night, true));

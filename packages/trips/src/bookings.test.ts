@@ -89,3 +89,23 @@ describe('예약은 알아서 (사용자 2026-12-14 "미리 낸 돈도 너가 �
     expect(bookingScope(apa)).toBe('booking:nagoya');
   });
 });
+
+describe('dates live in the body (time only takes HH:MM)', () => {
+  it('reads 날짜 from the body and keeps it out of the detail', () => {
+    const [v] = mergeBookings(
+      [],
+      [
+        {
+          id: 'x',
+          scope: 'booking:gero',
+          title: '스이메이칸',
+          body: '날짜 2027-01-14~2027-01-15\n예약번호 77',
+          url: '',
+          time: '',
+        },
+      ],
+    );
+    expect(v).toMatchObject({ from: '2027-01-14', to: '2027-01-15', number: '77' });
+    expect(v?.detail ?? '').not.toContain('날짜');
+  });
+});
