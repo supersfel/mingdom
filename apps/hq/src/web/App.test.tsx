@@ -105,8 +105,11 @@ beforeEach(() => {
   })) as unknown as typeof window.matchMedia;
 });
 
-afterEach(() => {
+afterEach(async () => {
   cleanup();
+  // A sheet that closes on unmount calls history.back(), which jsdom runs as a later task;
+  // let it land here, or it lands in the next test and undoes that test's starting #hash (#455).
+  await new Promise((resolve) => setTimeout(resolve, 0));
   window.history.replaceState(null, '', '/');
   vi.unstubAllGlobals();
 });
@@ -350,6 +353,8 @@ describe('App', () => {
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
     expect(await screen.findByRole('button', { name: '프로젝트로 돌아가기' })).toBeInTheDocument();
+    // Tests run with animations skipped (test-setup), so the old screen leaves at once instead
+    // of after an exit animation a slow CI machine can stretch past waitFor's deadline (#455).
     await waitFor(() => expect(screen.queryByRole('heading', { name: '릴스' })).toBeNull());
   });
 

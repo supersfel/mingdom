@@ -39,3 +39,6 @@ Thumbs.db
 .dev.vars.*
 .wrangler/
 .wrangler-no-d1.jsonc
+
+# autopilot 바퀴 겹침 방지 락 (#455)
+.autopilot.lock
