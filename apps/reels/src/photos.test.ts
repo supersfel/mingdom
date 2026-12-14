@@ -53,6 +53,18 @@ describe('pickPhoto', () => {
   it('gives nothing when nothing fits', () => {
     expect(pickPhoto([found({ license: 'by-sa' })])).toBeUndefined();
   });
+  // #494: public-domain marks are mostly archive scans (100-year-old black-and-white street
+  // shots) that make a reel look old; a modern CC0/CC BY photo further down wins.
+  it('passes over public-domain archive photos when a modern one fits', () => {
+    const old = found({ license: 'pdm', creator: 'Queensland State Archives' });
+    const modern = found({ license: 'by', creator: 'oatsy40' });
+    expect(pickPhoto([old, modern])).toBe(modern);
+    expect(pickPhoto([old, found({ license: 'cc0', creator: null })])?.license).toBe('cc0');
+  });
+  it('still takes a public-domain photo when it is the only one', () => {
+    const old = found({ license: 'pdm' });
+    expect(pickPhoto([found({ width: 400, height: 300 }), old])).toBe(old);
+  });
 });
 
 describe('credit', () => {
