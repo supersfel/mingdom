@@ -29,6 +29,8 @@ const newId = (): string | undefined =>
     : undefined;
 
 export interface TripStore {
+  /** Which trip (for keys kept on this phone, e.g. drafts). */
+  id: string;
   /** loading → ready (server saves) or offline (server unreachable: course stays on this phone). */
   status: 'loading' | 'ready' | 'offline';
   entries: Entry[];
@@ -459,5 +461,5 @@ export function useTripStore(tripId: string): TripStore {
     [entries],
   );
 
-  return { status, entries, course, places, setCourse, add, update, remove, retry };
+  return { id: tripId, status, entries, course, places, setCourse, add, update, remove, retry };
 }

@@ -1946,6 +1946,54 @@ describe('trips tab', () => {
       });
     });
 
+    it('keeps what I was typing when I switch tabs and come back (#485)', async () => {
+      const api = stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await goTo(user, '예약');
+      let list = screen.getByRole('region', { name: '예약' });
+      await user.click(within(list).getByRole('button', { name: '+ 다른 예약 넣기' }));
+      await user.type(within(list).getByRole('textbox', { name: '예약 내용' }), '버스 예약 완료');
+      await user.type(within(list).getByRole('textbox', { name: '예약 이름' }), '시라카와고 버스');
+      await goTo(user, '메모');
+      await user.type(screen.getByRole('textbox', { name: '메모' }), 'JR 패스 바우처');
+      await goTo(user, '예약');
+      list = screen.getByRole('region', { name: '예약' });
+      expect(within(list).getByRole('textbox', { name: '예약 내용' })).toHaveValue(
+        '버스 예약 완료',
+      );
+      expect(within(list).getByRole('textbox', { name: '예약 이름' })).toHaveValue(
+        '시라카와고 버스',
+      );
+      await user.click(within(list).getByRole('button', { name: '저장' }));
+      await vi.waitFor(() => expect(api.db.entries).toHaveLength(1));
+      await goTo(user, '메모');
+      expect(screen.getByRole('textbox', { name: '메모' })).toHaveValue('JR 패스 바우처');
+      // Saved: the booking box is empty next time.
+      await goTo(user, '예약');
+      list = screen.getByRole('region', { name: '예약' });
+      await user.click(within(list).getByRole('button', { name: '+ 다른 예약 넣기' }));
+      expect(within(list).getByRole('textbox', { name: '예약 내용' })).toHaveValue('');
+    });
+
+    it('lets me write a memo offline, to send once back (#485)', async () => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => {
+          throw new TypeError('Failed to fetch');
+        }),
+      );
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await goTo(user, '메모');
+      await user.type(await screen.findByRole('textbox', { name: '메모' }), '오프라인 메모');
+      await user.click(screen.getByRole('button', { name: '저장' }));
+      expect(await screen.findByText('오프라인 메모')).toBeInTheDocument();
+      expect(screen.getAllByText(/이 폰에만 있어요/).length).toBeGreaterThan(0);
+    });
+
     it('keeps the chosen hotel when the course kept on this phone is sent up', async () => {
       localStorage.setItem(
         'mingdom.trips.course.test-trip',

@@ -1,6 +1,7 @@
 import { packList, packProgress, packedOf, togglePacked, type PackItem } from '@mingdom/trips';
 import { useMemo, useState, type FormEvent } from 'react';
 import type { TripStore } from './trip-store.ts';
+import { useDraft } from './trips-draft.ts';
 
 /**
  * 준비물 (#349): the trip's starter list plus my own items. One tap ticks (saved with the course,
@@ -28,7 +29,7 @@ export function PackingList({
   const ticked = new Set(packedOf(store.course));
   const { done, total } = packProgress(rows, store.course);
   const all = total > 0 && done === total;
-  const [text, setText] = useState('');
+  const [text, setText] = useDraft(`${store.id}:pack`, '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 

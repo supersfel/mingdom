@@ -19,6 +19,7 @@ import {
 import { useBookings } from './trips-booking.tsx';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { TripStore } from './trip-store.ts';
+import { useDraft } from './trips-draft.ts';
 import { EntryStatus } from './trips-entry-status.tsx';
 
 const KINDS = ['식사', '교통', '간식', '쇼핑', '입장료'] as const;
@@ -100,9 +101,9 @@ export function SpendView({
   store: TripStore;
   bookings?: TripBooking[];
 }) {
-  const [amount, setAmount] = useState('');
+  const [amount, setAmount] = useDraft(`${store.id}:spend:amount`, '');
   const [cur, setCur] = useState<Currency>('JPY');
-  const [what, setWhat] = useState('');
+  const [what, setWhat] = useDraft(`${store.id}:spend:what`, '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rate, setRate] = useState<{ rate: number; date: string } | null>(null);
