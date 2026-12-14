@@ -1790,4 +1790,95 @@ describe('trips tab', () => {
       within(screen.getByRole('region', { name: '내 후기' })).getByText(/★5 · 재밌음/),
     ).toBeInTheDocument();
   });
+
+  describe('저장이 안 된 기록은 절대 말없이 사라지지 않음 (#475, 사용자 2026-12-14)', () => {
+    beforeEach(() => localStorage.clear());
+    const unreachable = () =>
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => {
+          throw new TypeError('Failed to fetch');
+        }),
+      );
+    const addOther = async (user: ReturnType<typeof userEvent.setup>, text: string, name: string) => {
+      const list = screen.getByRole('region', { name: '예약' });
+      await user.click(within(list).getByRole('button', { name: '+ 다른 예약 넣기' }));
+      const box = within(list).getByRole('region', { name: '예약 넣기' });
+      await user.type(within(box).getByRole('textbox', { name: '예약 내용' }), text);
+      const title = within(box).getByRole('textbox', { name: '예약 이름' });
+      await user.clear(title);
+      await user.type(title, name);
+      await user.click(within(box).getByRole('button', { name: '저장' }));
+    };
+
+    it('keeps a booking the server refused, says so, and sends it again on one tap', async () => {
+      unreachable();
+      let user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await goTo(user, '예약');
+      await addOther(user, '버스 예약 완료', '시라카와고 버스투어');
+      let card = await screen.findByRole('article', { name: '시라카와고 버스투어 예약' });
+      expect(card).toHaveTextContent('이 폰에만 있어요');
+
+      // Back online, but the server refuses it (a rule it broke, a bug, …): it must stay.
+      cleanup();
+      const api = stubApi();
+      const accept = api.fetchStub.getMockImplementation()!;
+      let refuse = true;
+      api.fetchStub.mockImplementation(async (url: string, init?: RequestInit) =>
+        refuse && init?.method === 'POST'
+          ? new Response(JSON.stringify({ error: '제목이 너무 길어요.' }), {
+              status: 400,
+              headers: { 'content-type': 'application/json' },
+            })
+          : accept(url, init),
+      );
+      user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await goTo(user, '예약');
+      card = await screen.findByRole('article', { name: '시라카와고 버스투어 예약' });
+      expect(await within(card).findByText(/저장 못 했어요/)).toHaveTextContent('제목이 너무 길어요.');
+      expect(api.db.entries).toEqual([]);
+
+      refuse = false;
+      await user.click(within(card).getByRole('button', { name: '다시 보내기' }));
+      await vi.waitFor(() =>
+        expect(api.db.entries).toEqual([
+          expect.objectContaining({ scope: 'booking:other', title: '시라카와고 버스투어' }),
+        ]),
+      );
+      expect(within(card).queryByText(/저장 못 했어요|이 폰에만/)).toBeNull();
+    });
+
+    it('a booking with a date in a hotel night can still be named and saved as its own', async () => {
+      const api = stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await goTo(user, '예약');
+      await addOther(user, '2027-01-13 버스 예약', '시라카와고 버스투어');
+      await vi.waitFor(() =>
+        expect(api.db.entries).toEqual([
+          expect.objectContaining({ scope: 'booking:other', title: '시라카와고 버스투어' }),
+        ]),
+      );
+      expect(api.db.entries[0]!.body).toContain('날짜 2027-01-13');
+    });
+
+    it('keeps the chosen hotel when the course kept on this phone is sent up', async () => {
+      localStorage.setItem(
+        'mingdom.trips.course.test-trip',
+        JSON.stringify({ 'stay:nagoya': ['apa-ekimae', 'booked'], picks: ['nagoya-castle'] }),
+      );
+      localStorage.setItem('mingdom.trips.dirty.test-trip', '1');
+      const api = stubApi();
+      show();
+      await openTrip(userEvent.setup());
+      await vi.waitFor(() =>
+        expect(api.db.course).toMatchObject({ 'stay:nagoya': ['apa-ekimae', 'booked'] }),
+      );
+    });
+  });
 });
