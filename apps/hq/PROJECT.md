@@ -86,6 +86,8 @@ GitHub 토큰은 `GITHUB_TOKEN` 환경 변수, 없으면 `gh auth token`을 서�
 
 ## 주요 결정
 
+- **확인할 일 목록 모양 고정** (#448): #325 본문은 `## 지금 해 주실 일` / `## 나중에 해도 되는 일` / `## 끝난 일`(최근 5개)로 `src/shared/asks.ts`가 쓰고 읽는다. 홈 "확인해 주세요"·폰 알림은 "지금"만. 바꿀 때는 `pnpm --filter hq asks add|done|later|now|tidy`(손 편집 금지, 스킬 alerts-tidy).
+
 - **자동 작업 감시** (#444): `scripts/watchdog.ts`를 GitHub Actions가 1시간마다 돌림(PC와 무관). 판단은 `src/shared/watchdog.ts`(일지 #442 7시간·릴스 15시간). 멈추면 `watchdog`+`blocked` 이슈 하나 → hq 푸시로 폰 알림, 회복되면 저절로 닫힘.
 
 - **릴스 현황 보고** (#321): 릴스 화면은 현황·영상·요청 탭, 현황이 먼저. 다음 영상 시각과 오늘 실행 3번(08·12·19시 KST, `RUN_HOURS`)의 결과는 릴리스 게시 시각(`published_at`)으로 계산. 계획·결정 기록은 `strategy.json`(결정마다 갱신)이 `ops.json`(하루 갱신)보다 우선. 막힌 것은 열린 이슈의 `app:reels`+`blocked`와 #325의 릴스 관련 항목.

@@ -62,7 +62,7 @@ bash scripts/flow/board.sh
 ```
 
 - `Todo` 중에서 고른다. 순서: `priority:high` → `normal` → `low`, 같은 순위면 오래된 것.
-- **고르지 않는 것**: `blocked`·`needs:user` 레이블, 일지(#442)·운영 일지(#424)·#325 같은 모음 이슈, 결제·비밀값·계정 가입·사용자 결정이 있어야 끝나는 일 (→ 그 이유를 이슈 코멘트로 남기고 `bash scripts/flow/status.sh <n> blocked "이유"`, 사용자 몫은 #325에 추가).
+- **고르지 않는 것**: `blocked`·`needs:user` 레이블, 일지(#442)·운영 일지(#424)·#325 같은 모음 이슈, 결제·비밀값·계정 가입·사용자 결정이 있어야 끝나는 일 (→ 그 이유를 이슈 코멘트로 남기고 `bash scripts/flow/status.sh <n> blocked "이유"`, 사용자 몫은 `pnpm --filter hq asks add "…"`).
 - **`In Progress`인데 `autopilot` 레이블이 없는 이슈는 대화 세션이 하는 중**이다. 건드리지 않는다.
 - 고르면 `autopilot` 레이블을 붙이고 `bash scripts/flow/start.sh --issue <n> --branch <type/name>` → dev-flow 그대로 (TDD → 성능·보안 → `ship.sh`). 화면을 바꿨으면 ui-check.
 - 여행 일은 `area:trips`, 릴스는 reels-style을 먼저 읽는다 (CLAUDE.md 8-2).
@@ -95,7 +95,7 @@ hq 홈 → 릴스 현황 → 여행 → 붕어빵 → 할 일·PR 화면.
 
 ## 8. 끝
 
-1. `bash scripts/flow/board.sh`
+1. `bash scripts/flow/board.sh` + 알림 정리 (`.claude/skills/alerts-tidy`: `pnpm --filter hq asks tidy`, blocked 점검)
 2. 일지 #442에 코멘트 하나 (폰에서 읽기 좋게):
 
 ```
