@@ -1532,6 +1532,8 @@ describe('trips tab', () => {
       const gero = screen.getByRole('region', { name: '게로 1박 · 1/14' });
       const row = within(gero).getByRole('button', { name: '스이메이칸 지도에서 보기' });
       expect(row).toHaveTextContent('19,800엔');
+      // 후가쿠 is the booked first choice now (#477), so open 스이메이칸's card first
+      await user.click(row);
       expect(within(gero).getByRole('link', { name: /KNT/ })).toHaveAttribute(
         'href',
         expect.stringMatching(/^https:\/\/www\.knt\.co\.jp\//),

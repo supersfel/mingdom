@@ -50,6 +50,38 @@ describe('the Nagoya trip', () => {
   });
 });
 
+describe('게로 료칸 예약 (사용자 2026-12-14, 아고다 비회원 예약)', () => {
+  it('lists 후가쿠 as a booked stay for the Gero night, with when it is paid and free to cancel', async () => {
+    const { STAYS } = await import('./stays.ts');
+    const b = TRIP.bookings?.find((x) => x.id === 'fugaku');
+    expect(b).toMatchObject({
+      kind: 'stay',
+      night: 'gero',
+      stayId: 'fugaku',
+      from: '2027-01-14',
+      to: '2027-01-15',
+      fromTime: '15:00',
+      toTime: '10:00',
+    });
+    expect(b!.detail).toMatch(/1\/5/);
+    expect(b!.detail).toMatch(/1\/7/);
+    expect(b!.estimate?.krw).toBeGreaterThan(300000);
+    const stay = STAYS.find((s) => s.id === 'fugaku');
+    expect(stay?.nights).toEqual(['gero']);
+    expect(stay?.best).toEqual(['gero']);
+  });
+
+  it('puts the check-in, station shuttle and in-room dinner on 1/14', () => {
+    const day = TRIP.days.find((d) => d.date === '2027-01-14')!;
+    const checkIn = day.plan.find((p) => p.kind === 'stay')!;
+    expect(checkIn.title).toMatch(/후가쿠/);
+    expect(checkIn.note).toMatch(/송영/);
+    const dinner = day.plan.find((p) => p.kind === 'food' && /저녁/.test(p.title))!;
+    expect(dinner.time).toBe('17:30');
+    expect(dinner.note).toMatch(/방/);
+  });
+});
+
 describe('히쓰마부시 (사용자 2026-12-10 "장어덮밥도 먹어야 하는데")', () => {
   it('is in the first plan for 1/15 lunch, on a day the shop is open, before 오스', async () => {
     const { NAGOYA_2027 } = await import('./nagoya-2027.ts');
