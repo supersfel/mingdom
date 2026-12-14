@@ -17,6 +17,7 @@ import {
 import { useMemo, useState } from 'react';
 import type { Entry, TripStore } from './trip-store.ts';
 import { EntryStatus } from './trips-entry-status.tsx';
+import { hasDraft, useDraft } from './trips-draft.ts';
 
 /**
  * Bookings (사용자 2026-12-14: "여행 관련 메모에 이런 거 넣기 편하게", "미리 낸 돈도 너가 알잖아").
@@ -246,12 +247,14 @@ export function BookingPaste({
   preset?: string | undefined;
   label?: string;
 }) {
-  const [open, setOpen] = useState(false);
-  const [text, setText] = useState('');
+  // What I was typing stays until saved or closed (#485), and reopens the box.
+  const draft = `${store.id}:booking:${only ?? 'other'}`;
+  const [open, setOpen] = useState(() => hasDraft(`${draft}:text`) || hasDraft(`${draft}:form`));
+  const [text, setText, clearText] = useDraft(`${draft}:text`, '');
   const [fix, setFix] = useState(false);
   const empty = { stayId: null as string | null, title: '', checkIn: '', checkOut: '', number: '' };
-  const [form, setForm] = useState(empty);
-  const [extra, setExtra] = useState({ room: '', url: '', site: '' });
+  const [form, setForm, clearForm] = useDraft(`${draft}:form`, empty);
+  const [extra, setExtra, clearExtra] = useDraft(`${draft}:extra`, { room: '', url: '', site: '' });
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
   const pool = only ? stays.filter((s) => s.nights.includes(only)) : stays;
@@ -286,10 +289,10 @@ export function BookingPaste({
   const night = only ?? (form.checkIn ? bookingNight(form.checkIn, nights) : null);
   const close = () => {
     setOpen(false);
-    setText('');
+    clearText();
     setFix(false);
-    setForm(empty);
-    setExtra({ room: '', url: '', site: '' });
+    clearForm();
+    clearExtra();
     setError(null);
   };
   const save = async () => {

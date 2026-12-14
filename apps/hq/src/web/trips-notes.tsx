@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { formatDay, localDate, splitNote } from '@mingdom/trips';
 import type { Entry, TripStore } from './trip-store.ts';
 import { EntryStatus } from './trips-entry-status.tsx';
+import { useDraft } from './trips-draft.ts';
 
 const label = (e: Entry) => e.body || e.title || e.url;
 
@@ -50,9 +51,9 @@ export function NotesPanel({
 }
 
 function NoteForm({ store, scope }: { store: TripStore; scope: string }) {
-  const [text, setText] = useState('');
+  // Kept until saved (#485); offline it waits on this phone and goes once back (#384).
+  const [text, setText, clearText] = useDraft(`${store.id}:note:${scope}`, '');
   const [error, setError] = useState<string | null>(null);
-  if (store.status === 'offline') return <p className="notes__error">지금은 저장할 수 없어요.</p>;
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -60,7 +61,7 @@ function NoteForm({ store, scope }: { store: TripStore; scope: string }) {
     if (!body && !url) return;
     const failed = await store.add({ scope, body, url });
     setError(failed);
-    if (!failed) setText('');
+    if (!failed) clearText();
   };
   return (
     <form className="notes__form" onSubmit={submit}>
@@ -158,8 +159,13 @@ function NoteRow({ entry, store, tag }: { entry: Entry; store: TripStore; tag?: 
 
 /** "+ 내 장소 추가": a place of my own, e.g. a ramen shop found on a blog. */
 export function AddPlaceForm({ store, date }: { store: TripStore; date: string }) {
-  const [open, setOpen] = useState(false);
-  const [f, setF] = useState({ title: '', time: '', body: '', url: '' });
+  const [f, setF] = useDraft(`${store.id}:place:${date}`, {
+    title: '',
+    time: '',
+    body: '',
+    url: '',
+  });
+  const [open, setOpen] = useState(() => Boolean(f.title || f.body || f.url || f.time));
   const [error, setError] = useState<string | null>(null);
   const set = (key: keyof typeof f) => (e: { target: { value: string } }) =>
     setF({ ...f, [key]: e.target.value });
