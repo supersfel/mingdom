@@ -197,29 +197,6 @@ export function useInOut(from: number, to: number) {
   return { opacity, transform: `translateY(${rise}px)` };
 }
 
-/** The bouncing "comment below" pill that ends every reel. */
-export function CommentPill({ at, accent = INK.yellow }: { at: number; accent?: string }) {
-  const t = useSeconds();
-  const pop = usePop(at, 11);
-  return (
-    <div
-      style={{
-        display: 'inline-block',
-        padding: '18px 34px',
-        borderRadius: 99,
-        background: accent,
-        color: '#15151a',
-        ...HOOK,
-        fontSize: 46,
-        opacity: pop,
-        transform: `translateY(${Math.sin((t - at) * 5) * 8}px) scale(${0.85 + 0.15 * pop})`,
-      }}
-    >
-      댓글로 알려 주세요 👇
-    </div>
-  );
-}
-
 /** How a caption or title arrives, per the reel's theme (#296). */
 export function entryStyle(entry: Entry, pop: number, side = 1): CSSProperties {
   const opacity = Math.min(1, pop * 1.6);

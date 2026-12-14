@@ -4,7 +4,6 @@ import { fakeTrack } from '../track.ts';
 import { frames, VIDEO } from '../video.ts';
 import type { ReelProps } from './Card.tsx';
 import { Feed } from './Feed.tsx';
-import { Top3 } from './Top3.tsx';
 
 const size = { fps: VIDEO.fps, width: VIDEO.width, height: VIDEO.height };
 const length = ({ props }: { props: ReelProps }) => ({
@@ -32,7 +31,7 @@ export function Root() {
       />
       <Composition
         id="Top3"
-        component={Top3}
+        component={Feed}
         {...size}
         durationInFrames={frames(30)}
         defaultProps={{ script: SAMPLES.top3, track: fakeTrack(SAMPLES.top3), photos: {} }}
