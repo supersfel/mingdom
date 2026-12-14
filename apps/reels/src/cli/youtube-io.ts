@@ -3,6 +3,7 @@
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { replyBody } from '../replies.ts';
 import { commentThreadBody, type UploadMetadata } from '../youtube.ts';
 
 const DIR = join(homedir(), '.mingdom');
@@ -158,5 +159,42 @@ export async function postComment(token: string, videoId: string, text: string):
     body: JSON.stringify(commentThreadBody(videoId, text)),
   });
   if (!res.ok) throw new Error(`comment failed: ${res.status}`);
+  return ((await res.json()) as { id?: string }).id ?? '';
+}
+
+/** My channel's id (channels.list part=id, 1 quota unit): tells our own comments apart (#447). */
+export async function myChannelId(token: string): Promise<string> {
+  const res = await fetch('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true', {
+    headers: { authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error(`channel failed: ${res.status}`);
+  const id = ((await res.json()) as { items?: { id?: string }[] }).items?.[0]?.id;
+  if (!id) throw new Error('channel failed: no channel');
+  return id;
+}
+
+/** Newest comment threads on all my videos, with replies (commentThreads.list, 1 unit, #447). */
+export async function channelThreads(token: string, channelId: string): Promise<unknown> {
+  const url = new URL('https://www.googleapis.com/youtube/v3/commentThreads');
+  url.search = new URLSearchParams({
+    part: 'snippet,replies',
+    allThreadsRelatedToChannelId: channelId,
+    order: 'time',
+    maxResults: '50',
+    textFormat: 'plainText',
+  }).toString();
+  const res = await fetch(url, { headers: { authorization: `Bearer ${token}` } });
+  if (!res.ok) throw new Error(`threads failed: ${res.status}`);
+  return res.json();
+}
+
+/** Replies under a viewer's comment as the channel (comments.insert, 50 units, #447). */
+export async function postReply(token: string, parentId: string, text: string): Promise<string> {
+  const res = await fetch('https://www.googleapis.com/youtube/v3/comments?part=snippet', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+    body: JSON.stringify(replyBody(parentId, text)),
+  });
+  if (!res.ok) throw new Error(`reply failed: ${res.status}`);
   return ((await res.json()) as { id?: string }).id ?? '';
 }
