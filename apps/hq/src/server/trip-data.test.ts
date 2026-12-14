@@ -77,6 +77,36 @@ describe('trip data API', () => {
     expect(await long.json()).toEqual({ error: '링크가 너무 길어요.' });
   });
 
+  it('saves an entry once even when the phone sends it again with the same id (#480)', async () => {
+    const id = '7f0c2a4e-1b2c-4d5e-8f90-123456789abc';
+    const first = await t.call('POST', '/entries', {
+      id,
+      scope: 'trip',
+      kind: 'spend',
+      body: '1500',
+    });
+    expect(first.status).toBe(201);
+    const again = await t.call('POST', '/entries', {
+      id,
+      scope: 'trip',
+      kind: 'spend',
+      body: '1500',
+    });
+    expect(again.status).toBe(200);
+    expect(await again.json()).toMatchObject({ id, body: '1500' });
+    const { entries } = (await (await t.call('GET', '')).json()) as { entries: unknown[] };
+    expect(entries).toHaveLength(1);
+    // Not a way into another trip's entry, and only our own id shape.
+    const other = await t.app.request('/api/trips/other-trip/entries', {
+      method: 'POST',
+      headers: json,
+      body: JSON.stringify({ id, scope: 'trip', body: 'x' }),
+    });
+    expect(other.status).toBe(409);
+    const bad = await t.call('POST', '/entries', { id: 'x; DROP', scope: 'trip', body: 'x' });
+    expect(bad.status).toBe(400);
+  });
+
   it('edits and deletes an entry', async () => {
     const { id } = (await (
       await t.call('POST', '/entries', { scope: 'trip', body: 'a' })
