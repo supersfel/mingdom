@@ -5500,3 +5500,125 @@ button.meal-picks__label[aria-expanded='true'] {
 .stay__body {
   padding-bottom: 14px;
 }
+
+/* 여행 지도 핀: 한글 이름 칩 (사용자 2026-12-14). Fixed light chip in both themes, like the map. */
+.mpin-wrap {
+  overflow: visible;
+}
+.mpin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, calc(-100% - 6px));
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px 3px 4px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #14161b;
+  border: 2px solid #5b6475;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.mpin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border-right: inherit;
+  border-bottom: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+.mpin b {
+  font-size: 14px;
+  font-weight: 400;
+}
+.mpin i {
+  font-style: normal;
+  color: #c8283e;
+}
+.mpin--sight,
+.mpin--view {
+  border-color: #3d6bff;
+}
+.mpin--indoor {
+  border-color: #7a5af8;
+}
+.mpin--food {
+  border-color: #f08c00;
+}
+.mpin--cafe {
+  border-color: #a0522d;
+}
+.mpin--shop {
+  border-color: #d6409f;
+}
+.mpin--onsen {
+  border-color: #0ca678;
+}
+.mpin--activity {
+  border-color: #e8590c;
+}
+.mpin--stay {
+  background: #14161b;
+  color: #ffffff;
+  border-color: #14161b;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.mpin.is-picked {
+  border-color: #c8283e;
+}
+.mpin.is-on {
+  z-index: 2;
+  outline: 3px solid #3d7bff;
+}
+.is-far .mpin:not(.is-strong) {
+  padding: 3px;
+}
+.is-far .mpin:not(.is-strong) .mpin__t {
+  display: none;
+}
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--sub);
+}
+.stays__map .trip-pins__map {
+  height: min(58vh, 440px);
+}
+.map-card {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--press);
+}
+.map-card h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 16px;
+}
+.map-card p {
+  margin: 0;
+}
+.map-card__meta,
+.map-card__hint {
+  color: var(--sub);
+  font-size: 13px;
+}

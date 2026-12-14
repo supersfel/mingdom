@@ -9,8 +9,10 @@ export interface Pin {
   lng: number;
   category: PlaceCategory | 'stay';
   picked: boolean;
-  /** Always-on label (hotels, to compare them at a glance). */
-  label?: string;
+  /** Short Korean name drawn on the map (사용자 2026-12-14: "한글로 찍어 줘야 지도만 봐도 분석"). */
+  label: string;
+  /** Hotels and my ♥ places keep their label at every zoom; the rest only when zoomed in. */
+  strong: boolean;
 }
 
 export type Bounds = [[number, number], [number, number]];
@@ -34,7 +36,8 @@ export function mapPins(
       lat: s.coord.lat,
       lng: s.coord.lng,
       id: s.id,
-      ...(s.short ? { label: s.short } : {}),
+      label: s.short ?? shortName(s.name),
+      strong: true,
       name: s.name,
       category: 'stay',
       picked: s.id === chosenStay,
@@ -49,6 +52,8 @@ export function mapPins(
       lng: p.coord.lng,
       category: p.category,
       picked: picks.includes(p.id),
+      label: shortName(p.name),
+      strong: picks.includes(p.id),
     });
   }
   // Picked pins last, so they are drawn on top of the rest.
@@ -56,7 +61,7 @@ export function mapPins(
   // With hotels on the map, frame the hotels: the sights around them stay visible but far ones
   // (Toyota, the zoo) would zoom the map out until the hotels overlap.
   const framed = pins.some((p) => p.category === 'stay')
-    ? pins.filter((p) => p.category === 'stay')
+    ? pins.filter((p) => p.category === 'stay' || p.picked)
     : pins;
   const bounds: Bounds | null = framed.length
     ? [
@@ -65,4 +70,10 @@ export function mapPins(
       ]
     : null;
   return { pins, missing: places.filter((p) => !p.coord).length, bounds };
+}
+
+/** "나고야성 (혼마루 궁전)" → "나고야성": the name without its explanation, for a map label. */
+export function shortName(name: string): string {
+  const base = name.replace(/\s*[(（].*?[)）]\s*/g, ' ').trim();
+  return base.length > 12 ? `${base.slice(0, 11).trimEnd()}…` : base;
 }

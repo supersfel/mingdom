@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mapPins } from './pins.ts';
+import { mapPins, shortName } from './pins.ts';
 import type { Place } from './places.ts';
 
 const place = (
@@ -31,8 +31,26 @@ describe('mapPins', () => {
       ['c'],
     );
     expect(pins).toEqual([
-      { id: 'a', name: 'a', lat: 35.1, lng: 136.9, category: 'sight', picked: false },
-      { id: 'c', name: 'c', lat: 35.8, lng: 137.2, category: 'onsen', picked: true },
+      {
+        id: 'a',
+        name: 'a',
+        lat: 35.1,
+        lng: 136.9,
+        category: 'sight',
+        picked: false,
+        label: 'a',
+        strong: false,
+      },
+      {
+        id: 'c',
+        name: 'c',
+        lat: 35.8,
+        lng: 137.2,
+        category: 'onsen',
+        picked: true,
+        label: 'c',
+        strong: true,
+      },
     ]);
     expect(missing).toBe(1);
   });
@@ -81,5 +99,13 @@ describe('stay pins (사용자 2026-12-11 "숙소 찾을 때 도움될 듯")', (
       [35.2, 137.0],
       [35.2, 137.0],
     ]);
+  });
+});
+
+describe('shortName', () => {
+  it('drops the explanation in brackets and keeps labels short', () => {
+    expect(shortName('나고야성 (혼마루 궁전)')).toBe('나고야성');
+    expect(shortName('미라이 타워 (나고야 TV탑)')).toBe('미라이 타워');
+    expect(shortName('다이와 로이넷 호텔 나고야 다이코도리구치')).toBe('다이와 로이넷 호텔…');
   });
 });

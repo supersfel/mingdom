@@ -61,13 +61,17 @@ export default function TripMap({
     box.current.addEventListener('wheel', touched, { passive: true });
     box.current.addEventListener('touchstart', touched, { passive: true });
     L.control.zoom({ position: 'bottomright' }).addTo(m);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      // The app sends no referrer by default; OSM's tile policy asks for one (origin only).
-      referrerPolicy: 'strict-origin-when-cross-origin',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    // A pale base map (국토지리원 淡色地図, free, no key) so the Korean labels on top are what you read
+    // (사용자 2026-12-14: "한글로 찍어 주고 설명이 있어야 지도만 봐도 분석").
+    L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>',
     }).addTo(m);
+    // Far out, only my ♥ places and hotels keep their names; the rest show as icons until zoomed in.
+    const far = () => box.current?.classList.toggle('is-far', m.getZoom() < 15);
+    m.on('zoomend', far);
     m.setView([35.17, 136.9], 10);
+    far();
     map.current = m;
     layer.current = L.layerGroup().addTo(m);
     return () => {
@@ -88,20 +92,14 @@ export default function TripMap({
         alt: p.name,
         keyboard: true,
         zIndexOffset: on ? 1000 : p.picked ? 500 : 0,
+        // A labelled chip pointing at the spot, like travel apps: icon + Korean name (+ ♥).
         icon: L.divIcon({
-          className: '',
-          html: `<span class="pin pin--${p.category}${p.picked ? ' is-picked' : ''}${on ? ' is-on' : ''}">${PIN_ICON[p.category]}${p.picked ? '<i>♥</i>' : ''}</span>`,
-          iconSize: [36, 36],
-          iconAnchor: [18, 18],
+          className: 'mpin-wrap',
+          html: `<span class="mpin mpin--${p.category}${p.picked && p.category !== 'stay' ? ' is-picked' : ''}${p.strong ? ' is-strong' : ''}${on ? ' is-on' : ''}"><b aria-hidden="true">${PIN_ICON[p.category]}</b><span class="mpin__t">${escape(p.label)}</span>${p.picked && p.category !== 'stay' ? '<i aria-hidden="true">♥</i>' : ''}</span>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 0],
         }),
       })
-        .bindTooltip(escape(p.label ?? p.name), {
-          direction: 'top',
-          offset: [0, -16],
-          // Hotels keep their name on so they can be told apart next to my ♥ places.
-          permanent: !!p.label,
-          className: p.label ? 'pin-label' : '',
-        })
         .on('click', () => select.current(p.id))
         .addTo(g);
       // Enter or Space on a focused pin picks it too (Leaflet only handles Enter, and not everywhere).

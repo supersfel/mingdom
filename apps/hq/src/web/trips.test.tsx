@@ -1220,7 +1220,7 @@ describe('trips tab', () => {
   });
 
   describe('숙소 (사용자 2026-12-10, 2026-12-14)', () => {
-    it('splits the nights and shows a Google map with the hotel and my ♥ places', async () => {
+    it('splits the nights; one map has every hotel and nearby place, a pin explains itself', async () => {
       stubApi({ course: { picks: ['nagoya-castle', 'oasis21', 'osu'] } });
       const user = userEvent.setup();
       show();
@@ -1229,23 +1229,26 @@ describe('trips tab', () => {
       for (const name of ['첫 2박 · 1/12 · 1/13', '게로 1박 · 1/14', '마지막 1박 · 1/15'])
         expect(screen.getByRole('region', { name })).toBeInTheDocument();
       const first = screen.getByRole('region', { name: '첫 2박 · 1/12 · 1/13' });
-      const map = within(first).getByTitle(/구글 지도/);
-      expect(map.getAttribute('src')).toMatch(
-        /^https:\/\/www\.google\.com\/maps\?saddr=.+&daddr=.+\+to:.+output=embed/,
-      );
-      expect(map).toHaveAttribute('title', expect.stringMatching(/^다이와/));
+      const map = await within(first).findByRole('region', { name: '첫 2박 · 1/12 · 1/13 지도' });
+      expect(await within(map).findByText('나고야성')).toBeInTheDocument();
+      expect(within(map).getByText('다이와')).toBeInTheDocument();
+      expect(within(map).getByText('JR 게이트')).toBeInTheDocument();
       const cards = within(first)
         .getAllByRole('button', { name: /지도에서 보기/ })
         .filter((b) => /♥ 고른 곳까지 평균 약 \d+분/.test(b.textContent ?? ''));
       expect(cards.length).toBeGreaterThanOrEqual(4);
-      await user.click(within(first).getByRole('button', { name: /도미인.*지도에서 보기/ }));
-      expect(within(first).getByTitle(/구글 지도/)).toHaveAttribute(
-        'title',
-        expect.stringMatching(/^도미인/),
-      );
-      expect(within(first).getByRole('link', { name: '구글맵 앱에서 열기' })).toHaveAttribute(
-        'href',
-        expect.stringMatching(/^https:\/\/www\.google\.com\/maps\/dir\/\?/),
+      within(map).getByTitle('오아시스21').focus();
+      await user.keyboard('{Enter}');
+      const card = within(first).getByRole('article', { name: '오아시스21 설명' });
+      expect(card).toHaveTextContent(/다이와에서 약 \d+분/);
+      expect(card).toHaveTextContent('♥ 고른 곳');
+      within(map)
+        .getByTitle(/도미인/)
+        .focus();
+      await user.keyboard('{Enter}');
+      expect(within(first).getByRole('button', { name: /도미인.*지도에서 보기/ })).toHaveAttribute(
+        'aria-pressed',
+        'true',
       );
     });
 

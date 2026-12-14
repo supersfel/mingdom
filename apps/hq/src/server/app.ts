@@ -184,8 +184,8 @@ export function createApp({
           'data:',
           'https://thumb.wikimedia.org',
           'https://upload.wikimedia.org',
-          // Trip map pins (#163): keyless OpenStreetMap tiles.
-          'https://tile.openstreetmap.org',
+          // Trip map (#163): keyless pale base map of 국토지리원 (GSI), labels are ours.
+          'https://cyberjapandata.gsi.go.jp',
           ...GITHUB_ASSETS,
         ],
         // Reel videos: GitHub release downloads redirect to its asset hosts.
