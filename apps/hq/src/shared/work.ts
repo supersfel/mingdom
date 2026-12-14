@@ -1,3 +1,4 @@
+import { parseAsks } from './asks.ts';
 import type { Category, Issue, ProjectCard } from './types.ts';
 
 const SUMMARY_MAX = 140;
@@ -35,15 +36,15 @@ export const ASK_LABEL = 'needs:user';
 const ASK_MAX = 120;
 const ASKS_SHOWN = 8;
 
-/** The unchecked "- [ ]" items of a needs:user issue, as short plain lines. */
+/**
+ * The "지금 해 주실 일" items of a needs:user issue (#448: "나중에" and done ones stay off the
+ * home screen and the phone), as short plain lines.
+ */
 export function userAsks(body: string | undefined, labelNames: string[]): string[] {
   if (!body || !labelNames.includes(ASK_LABEL)) return [];
-  return body
-    .slice(0, 8000)
-    .split(/\r?\n/)
-    .filter((line) => /^\s*[-*]\s+\[ \]\s+\S/.test(line))
-    .slice(0, ASKS_SHOWN)
-    .map((line) => {
+  return parseAsks(body)
+    .now.slice(0, ASKS_SHOWN)
+    .map(({ text: line }) => {
       const chars = [...plain(line)];
       return chars.length <= ASK_MAX ? chars.join('') : chars.slice(0, ASK_MAX - 1).join('') + '…';
     });

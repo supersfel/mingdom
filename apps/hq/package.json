@@ -10,7 +10,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "deploy": "vite build && node scripts/deploy.ts",
-    "dev:worker": "vite build && wrangler dev"
+    "dev:worker": "vite build && wrangler dev",
+    "asks": "node --experimental-strip-types scripts/asks.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
