@@ -13,7 +13,7 @@ import {
 import { photoAt, type Photo, type Photos } from '../photos.ts';
 import type { Script } from '../script.ts';
 import { SFX_FILES, sfxCues } from '../sfx.ts';
-import { punch, type Entry } from '../theme.ts';
+import { photoFade, punch, type Entry } from '../theme.ts';
 import type { Track } from '../track.ts';
 import { segmentsOf } from '../voice.ts';
 
@@ -117,10 +117,7 @@ export function PhotoView({
   const t = now - at;
   const { bump, side } = punch(now, beats, strength);
   const zoom = 1.04 + 0.08 * Math.min(1, Math.max(0, t) / 3) + bump;
-  const fade = interpolate(t, [0, 0.25], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const fade = photoFade(now, at);
   return (
     <div style={{ position: 'absolute', overflow: 'hidden', background: '#16161a', ...style }}>
       {photo && (

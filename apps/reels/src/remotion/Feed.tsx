@@ -12,7 +12,7 @@ import {
   type FeedItem,
 } from '../feed.ts';
 import type { Script } from '../script.ts';
-import { beatLook, ON_ACCENT, pickTheme, punch, type Theme } from '../theme.ts';
+import { beatLook, ON_ACCENT, openingPop, pickTheme, punch, type Theme } from '../theme.ts';
 import { clipOf, type Track } from '../track.ts';
 import { SAFE, titleFontSize } from '../video.ts';
 import type { ReelProps } from './Card.tsx';
@@ -176,7 +176,7 @@ function Header({
   hookTop: number;
 }) {
   const now = useSeconds();
-  const pop = usePop(0, 11);
+  const pop = openingPop(usePop(0, 11));
   const look = beatLook(theme, 'hook');
   const move = interpolate(now, [at - 0.05, at + 0.22], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -654,7 +654,7 @@ function Thumb({ photo, at }: { photo: Photo; at: number }) {
 
 /** The hook's drawing, big above the hook line, bobbing a little (#316). */
 function HookArt({ photo, theme }: { photo: Photo; theme: Theme }) {
-  const pop = usePop(0, 12, 200);
+  const pop = openingPop(usePop(0, 12, 200));
   const t = useSeconds();
   return (
     <div

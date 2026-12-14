@@ -186,3 +186,15 @@ export function punch(
   const n = beats.indexOf(last) + k;
   return { bump: strength * Math.max(0, 1 - since / 0.3), side: n % 2 ? 1 : -1 };
 }
+
+/**
+ * Photo opacity `t` seconds into the reel for a photo that came in at `at` (#492). The opening photo
+ * is there from frame 0: Shorts show the first frame in the feed, and a blank one gets swiped.
+ */
+export function photoFade(t: number, at: number): number {
+  if (at <= 0) return 1;
+  return Math.min(1, Math.max(0, (t - at) / 0.25));
+}
+
+/** How far the hook has come in (0..1 spring → 0.6..1): readable on frame 0, still settling (#492). */
+export const openingPop = (pop: number) => 0.6 + 0.4 * pop;
