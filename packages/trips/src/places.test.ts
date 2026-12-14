@@ -60,9 +60,9 @@ describe('PLACES data', () => {
     const pinless = PLACES.filter(
       (p) => !p.coord && !p.id.endsWith('-tour') && !p.id.endsWith('-bus'),
     );
-    // Added 2026-12-10; their exact address is not confirmed from a source yet, so no pin.
-    // yuamiya (2026-12-11): no map database has it yet.
-    const waiting = ['yokoi-sumiyoshi', 'torigin-honten', 'yuamiya'];
+    // 2026-12-15: the last three (yokoi-sumiyoshi, torigin-honten, yuamiya) got their official
+    // address geocoded by GSI, so nothing is waiting any more.
+    const waiting: string[] = [];
     // The climbing gyms are in neither Wikidata nor OpenStreetMap: their official address is
     // geocoded by the Japanese government's address search (GSI), never guessed.
     expect(pinless.map((p) => p.id)).toEqual(waiting);
