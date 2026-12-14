@@ -289,3 +289,15 @@ describe('나고야 모닝 (사용자 2026-12-11)', () => {
     expect(ideas.every((p) => p.area === 'nagoya' && p.slot === 'morning')).toBe(true);
   });
 });
+
+import { closedText } from './places.ts';
+describe('closedText (후보에 날짜 고르기 없이)', () => {
+  const p = { id: 'x', name: 'x', area: 'nagoya', category: 'sight', closedWeekdays: [3] } as never;
+  it('names the trip days it is closed', () => {
+    expect(closedText(p, ['2027-01-12', '2027-01-13', '2027-01-14'])).toBe('1/13 휴관');
+  });
+  it('says so when it is closed the whole trip, and nothing when always open', () => {
+    expect(closedText(p, ['2027-01-13'])).toBe('여행 내내 휴관');
+    expect(closedText(p, ['2027-01-12'])).toBe('');
+  });
+});

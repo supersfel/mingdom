@@ -2,6 +2,7 @@ import {
   RATE_SOURCE,
   formatDay,
   moneyText,
+  moneyLine,
   parseAmount,
   parseRate,
   parseSpend,
@@ -9,10 +10,10 @@ import {
   spendBody,
   sumTotals,
   sumValue,
-  yenText,
   type Currency,
   type Money,
   type TripBooking,
+  type BookingView,
 } from '@mingdom/trips';
 import { useBookings } from './trips-booking.tsx';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
@@ -37,8 +38,8 @@ const loadRate = () =>
  * 지출 (#355): what we spent that day in yen, the day and trip totals, and a rough won amount.
  * Typing the amount and Enter is the whole job; what it was for is one optional tap.
  */
-const moneyLabel = (m: Money | null) =>
-  !m ? '' : m.cur === 'KRW' ? `${m.n.toLocaleString('en-US')}원` : yenText(m.n);
+/** 원 first, yen in brackets (사용자 2026-12-14: "엔으로 입력해도 눈으로 볼 땐 원으로"). */
+const moneyLabel = (m: Money | null, rate: number | null) => (m ? moneyLine(m, rate) : '');
 
 /**
  * An amount box with its currency at the end (사용자 2026-12-14: "원이랑 엔 어떤 걸 적든 상관없게").
@@ -115,9 +116,26 @@ export function SpendView({
     };
   }, []);
 
-  const spends = useMemo(() => store.entries.filter((e) => e.kind === 'spend'), [store.entries]);
+  // Prepaid bookings not typed yet count at their estimate (사용자 2026-12-14), marked 예상.
+  const views = useBookings(store, bookings);
+  const real = useMemo(() => store.entries.filter((e) => e.kind === 'spend'), [store.entries]);
+  const guessed = views.filter(
+    (b) => b.estimate && !real.some((e) => e.scope === 'trip' && paidFor(b, e.title)),
+  );
+  const spends = useMemo(
+    () => [
+      ...real,
+      ...guessed.map((b) => ({
+        kind: 'spend' as const,
+        scope: 'trip',
+        title: prepaidLabel(b),
+        body: `₩${b.estimate!.krw}`,
+      })),
+    ],
+    [real, guessed],
+  );
   const totals = useMemo(() => sumTotals(spends), [spends]);
-  const today = spends.filter((e) => e.scope === date);
+  const today = real.filter((e) => e.scope === date);
   const dayTotal = totals.byDay[date] ?? { jpy: 0, krw: 0 };
   const r = rate?.rate ?? null;
   const day = moneyText(dayTotal, r);
@@ -208,7 +226,7 @@ export function SpendView({
         {today.length > 0 ? (
           <ul className="spend__list">
             {today.map((e) => {
-              const label = `${e.title || '기타'} · ${moneyLabel(parseSpend(e.body))}`;
+              const label = `${e.title || '기타'} · ${moneyLabel(parseSpend(e.body), r)}`;
               return (
                 <li key={e.id} className="spend__item">
                   <span>
@@ -218,7 +236,7 @@ export function SpendView({
                   <button
                     type="button"
                     className="pack__del"
-                    aria-label={`${e.title || '기타'} ${moneyLabel(parseSpend(e.body))} 지우기`}
+                    aria-label={`${e.title || '기타'} ${moneyLabel(parseSpend(e.body), r)} 지우기`}
                     onClick={() => void store.remove(e.id).then(setError)}
                   >
                     ✕
@@ -240,12 +258,17 @@ export function SpendView({
           </p>
         )}
       </section>
-      <Prepaid store={store} bookings={bookings} />
+      <Prepaid store={store} bookings={bookings} rate={r} />
       {!empty(totals.total) && (
         <section className="spend spend-whole" aria-label="여행 전체 지출">
           <p className="eyebrow">🧾 여행 전체</p>
           <p className="spend__big">{whole.big}</p>
           {whole.small && <p className="spend__won">{whole.small}</p>}
+          {guessed.length > 0 && (
+            <p className="spend__guess">
+              {guessed.map((b) => b.what.replace(/\s*\(.*\)$/, '')).join('·')} 금액은 예상이에요
+            </p>
+          )}
           <ul className="spend-whole__kinds">
             {kinds.map(([kind, sum]) => (
               <li key={kind}>
@@ -277,8 +300,25 @@ export function SpendView({
  * is one more row. Saved as spend entries on scope 'trip'.
  */
 const ICON = { flight: '✈️', stay: '🏨', other: '🎫' } as const;
+const prepaidLabel = (b: BookingView) => (b.kind === 'other' ? b.title : `${b.what} · ${b.title}`);
+/**
+ * Whether a typed prepaid amount is this booking's: today's label, or an older one I typed before the
+ * rows were renamed ("항공권 (인천↔나고야 왕복)", "숙소 · 아파 호텔 …").
+ */
+const paidFor = (b: BookingView, title: string) =>
+  title === prepaidLabel(b) ||
+  (b.kind === 'flight' && /^항공/.test(title)) ||
+  (b.kind !== 'flight' && title.includes(b.title));
 
-function Prepaid({ store, bookings }: { store: TripStore; bookings: TripBooking[] }) {
+function Prepaid({
+  store,
+  bookings,
+  rate,
+}: {
+  store: TripStore;
+  bookings: TripBooking[];
+  rate: number | null;
+}) {
   const list = useBookings(store, bookings);
   const paid = store.entries.filter((e) => e.kind === 'spend' && e.scope === 'trip');
   const rows = list.map((b) => ({
@@ -286,9 +326,11 @@ function Prepaid({ store, bookings }: { store: TripStore; bookings: TripBooking[
     icon: ICON[b.kind],
     what: b.kind === 'other' ? b.title : b.what,
     sub: b.kind === 'other' ? '' : b.title,
-    label: b.kind === 'other' ? b.title : `${b.what} · ${b.title}`,
+    label: prepaidLabel(b),
+    estimate: b.estimate,
+    b,
   }));
-  const extra = paid.filter((e) => !rows.some((r) => r.label === e.title));
+  const extra = paid.filter((e) => !list.some((b) => paidFor(b, e.title)));
   const [adding, setAdding] = useState(false);
   return (
     <section className="spend prepaid" aria-label="미리 낸 돈">
@@ -301,7 +343,9 @@ function Prepaid({ store, bookings }: { store: TripStore; bookings: TripBooking[
             what={r.what}
             sub={r.sub}
             label={r.label}
-            entry={paid.find((e) => e.title === r.label)}
+            estimate={r.estimate}
+            entry={paid.find((e) => paidFor(r.b, e.title))}
+            rate={rate}
             store={store}
           />
         ))}
@@ -314,6 +358,7 @@ function Prepaid({ store, bookings }: { store: TripStore; bookings: TripBooking[
             label={e.title}
             entry={e}
             store={store}
+            rate={rate}
           />
         ))}
       </ul>
@@ -335,11 +380,15 @@ function PrepaidRow({
   label,
   entry,
   store,
+  estimate,
+  rate,
 }: {
+  rate: number | null;
   icon: string;
   what: string;
   sub: string;
   label: string;
+  estimate?: { krw: number; basis: string } | undefined;
   entry: { id: string; body: string } | undefined;
   store: TripStore;
 }) {
@@ -375,7 +424,7 @@ function PrepaidRow({
         </span>
         {entry ? (
           <span className="prepaid__amt">
-            {moneyLabel(parseSpend(entry.body))}
+            {moneyLabel(parseSpend(entry.body), rate)}
             <button
               type="button"
               className="pack__del"
@@ -386,7 +435,20 @@ function PrepaidRow({
             </button>
           </span>
         ) : (
-          !open && (
+          !open &&
+          (estimate ? (
+            <span className="prepaid__amt prepaid__amt--guess">
+              약 {estimate.krw.toLocaleString('en-US')}원
+              <button
+                type="button"
+                className="prepaid__ask"
+                aria-label={`${what} 실제 금액 넣기`}
+                onClick={() => setOpen(true)}
+              >
+                고치기
+              </button>
+            </span>
+          ) : (
             <button
               type="button"
               className="prepaid__ask"
@@ -395,14 +457,15 @@ function PrepaidRow({
             >
               금액 넣기
             </button>
-          )
+          ))
         )}
       </div>
+      {!entry && estimate && <p className="prepaid__basis">예상 · {estimate.basis}</p>}
       {open && !entry && (
         <form className="spend__row" onSubmit={(e) => void save(e)} aria-label={`${what} 금액`}>
           <AmountField
             label={`${what} 금액`}
-            placeholder="얼마였어요?"
+            placeholder={estimate ? '결제한 금액' : '얼마였어요?'}
             value={amount}
             onChange={setAmount}
             cur={cur}

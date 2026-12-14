@@ -55,7 +55,7 @@ describe('trip spending (#355)', () => {
   });
 });
 
-import { parseAmount, parseSpend, spendBody, sumTotals, moneyText } from './spend.ts';
+import { parseAmount, parseSpend, spendBody, sumTotals, moneyText, moneyLine } from './spend.ts';
 describe('원이든 엔이든 (사용자 2026-12-14)', () => {
   it('reads the currency from what was typed, else uses the chosen one', () => {
     expect(parseAmount('1200', 'JPY')).toEqual({ cur: 'JPY', n: 1200 });
@@ -82,8 +82,18 @@ describe('원이든 엔이든 (사용자 2026-12-14)', () => {
     expect(t.total).toEqual({ jpy: 1000, krw: 414000 });
     expect(t.byDay['2027-01-12']).toEqual({ jpy: 1000, krw: 0 });
     expect(moneyText(t.total, 9)).toEqual({ big: '약 423,000원', small: '¥1,000 + 414,000원' });
-    expect(moneyText({ jpy: 1000, krw: 0 }, 9)).toEqual({ big: '¥1,000', small: '약 9,000원' });
+    // 원이 먼저, 엔은 괄호에 (사용자 2026-12-14 "엔으로 입력해도 원으로 보이게")
+    expect(moneyText({ jpy: 1000, krw: 0 }, 9)).toEqual({ big: '약 9,000원', small: '¥1,000' });
+    expect(moneyLine({ cur: 'JPY', n: 1800 }, 9.3)).toBe('약 16,700원 (¥1,800)');
+    expect(moneyLine({ cur: 'KRW', n: 15000 }, 9.3)).toBe('15,000원');
+    expect(moneyLine({ cur: 'JPY', n: 1800 }, null)).toBe('¥1,800');
     expect(moneyText({ jpy: 0, krw: 5000 }, null)).toEqual({ big: '5,000원', small: '' });
     expect(moneyText(t.total, null)).toEqual({ big: '¥1,000 + 414,000원', small: '' });
+  });
+});
+
+describe('nothing spent yet', () => {
+  it('shows 0원, not ¥0', () => {
+    expect(moneyText({ jpy: 0, krw: 0 }, 9)).toEqual({ big: '0원', small: '' });
   });
 });

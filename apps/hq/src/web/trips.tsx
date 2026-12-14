@@ -25,7 +25,7 @@ import {
   TRIPS,
   formatDay,
   routeUrl,
-  placeStatus,
+  closedDays,
   nearby,
   nearestKm,
   sortTrips,
@@ -56,7 +56,7 @@ import { StaysView } from './trips-stays.tsx';
 import { showTripAddress, tripFromAddress, type TripViewName } from './trip-address.ts';
 import { CourseList } from './trips-course-item.tsx';
 import { useTripStore, type TripStore } from './trip-store.ts';
-import { AddPlaceForm, NotesPanel } from './trips-notes.tsx';
+import { AddPlaceForm, LinkList, NotesPanel } from './trips-notes.tsx';
 import { PackingList } from './trips-packing.tsx';
 import { DayWeatherLine } from './trips-weather.tsx';
 import { BookingList } from './trips-booking.tsx';
@@ -267,7 +267,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
         </div>
       )}
 
-      {(view === 'plan' || view === 'places' || view === 'spend' || view === 'notes') && (
+      {(view === 'plan' || view === 'spend' || view === 'notes') && (
         <div className="trip-days" role="tablist" aria-label="여행 날짜">
           {trip.days.map((d, i) => {
             const isToday = status.kind === 'during' && status.dayIndex === i;
@@ -310,6 +310,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           store={store}
           budgets={budgets}
           near={view === 'near'}
+          dates={trip.days.map((d) => d.date)}
         />
       ) : view === 'stay' && trip.stays ? (
         <StaysView store={store} stays={trip.stays} bookings={trip.bookings ?? []} />
@@ -355,8 +356,11 @@ function Candidates({
   store,
   budgets,
   near = false,
+  dates,
 }: {
   date: string;
+  /** Every trip date: rows say which of them a place is closed (no day picker on 후보). */
+  dates: readonly string[];
   store: TripStore;
   budgets: DayBudget[];
   /** 후보 › 지금 근처: only what is close and open now. */
@@ -377,10 +381,9 @@ function Candidates({
   );
   const groups = groupPlaces(places, date);
   // 추천순: my ranking first, the rest after; closed that day goes last (사용자 2026-12-10).
+  const allOff = (p: Place) => closedDays(p, dates).length === dates.length;
   const ranked = [...places].sort(
-    (a, b) =>
-      Number(placeStatus(a, date).kind === 'closed') -
-        Number(placeStatus(b, date).kind === 'closed') || (a.rank?.n ?? 999) - (b.rank?.n ?? 999),
+    (a, b) => Number(allOff(a)) - Number(allOff(b)) || (a.rank?.n ?? 999) - (b.rank?.n ?? 999),
   );
   const wide = useWide();
   // Fold open: the right panel always shows something, the first place until one is tapped.
@@ -453,9 +456,7 @@ function Candidates({
         ) : (
           <>
             <div className="places__bar">
-              <p className="places__count">
-                {places.length}곳 · {formatDay(date)} 기준
-              </p>
+              <p className="places__count">{places.length}곳</p>
               <AddPlaceForm store={store} date={date} />
             </div>
             {onlyPicked && !places.length && (
@@ -468,6 +469,7 @@ function Candidates({
                     <PlaceRow
                       place={p}
                       date={date}
+                      days={dates}
                       store={store}
                       budgets={budgets}
                       active={openId === p.id}
@@ -489,6 +491,7 @@ function Candidates({
                         <PlaceRow
                           place={p}
                           date={date}
+                          days={dates}
                           store={store}
                           budgets={budgets}
                           active={openId === p.id}
@@ -1202,6 +1205,20 @@ function TripNotes({ store, days, day }: { store: TripStore; days: Day[]; day: D
           지금은 저장소에 연결하지 못했어요. 적은 메모·지출은 이 폰에 두었다가 연결되면 보낼게요.
         </p>
       )}
+      <LinkList
+        store={store}
+        whereOf={(scope) =>
+          scope === 'trip'
+            ? '여행 메모'
+            : scope === 'stay'
+              ? '숙소 메모'
+              : scope.startsWith('booking:')
+                ? '예약'
+                : /^\d{4}-\d{2}-\d{2}$/.test(scope)
+                  ? formatDay(scope)
+                  : (store.places.find((p) => p.id === scope)?.name.split(' (')[0] ?? '메모')
+        }
+      />
       <NotesPanel
         store={store}
         scope="trip"
@@ -1209,6 +1226,9 @@ function TripNotes({ store, days, day }: { store: TripStore; days: Day[]; day: D
         heading="📝 여행 전체 메모"
         compact
       />
+      {store.entries.some((e) => e.scope === 'stay') && (
+        <NotesPanel store={store} scope="stay" name="숙소 메모" heading="🏨 숙소 메모" compact />
+      )}
       <NotesPanel
         store={store}
         scope={day.date}

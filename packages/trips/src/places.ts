@@ -161,3 +161,19 @@ export function topPicks(places: readonly Place[], limit = 10): Place[] {
     .sort((a, b) => a.rank!.n - b.rank!.n)
     .slice(0, limit);
 }
+
+/**
+ * Which of the trip's days a place is closed (사용자 2026-12-14: 후보에는 날짜 고르기 없이): "1/13 휴관"
+ * on the row instead of a day picker above the list.
+ */
+export function closedDays(place: Place, dates: readonly string[]): string[] {
+  return dates.filter((d) => placeStatus(place, d).kind === 'closed');
+}
+
+/** "1/13·1/14 휴관", "여행 내내 휴관", or '' when open every day. */
+export function closedText(place: Place, dates: readonly string[]): string {
+  const off = closedDays(place, dates);
+  if (!off.length) return '';
+  if (off.length === dates.length) return '여행 내내 휴관';
+  return `${off.map((d) => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}`).join('·')} 휴관`;
+}

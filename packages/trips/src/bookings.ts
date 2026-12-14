@@ -20,6 +20,11 @@ export interface TripBooking {
   detail?: string;
   night?: StayNight['id'];
   stayId?: string;
+  /**
+   * What it probably cost, until the real amount is typed (사용자 2026-12-14: "이미지랑 숙소에 가격 다
+   * 있잖아"). Always shown as 예상 with where the figure came from.
+   */
+  estimate?: { krw: number; basis: string };
 }
 
 /** A booking saved on our server (scope `booking:<night|id|other>`). */
@@ -49,6 +54,7 @@ export interface BookingView {
   url?: string;
   /** The saved entry behind it, if any (for removing or adding a number). */
   entryId?: string;
+  estimate?: { krw: number; basis: string };
 }
 
 export const BOOKING_PREFIX = 'booking:';
@@ -93,6 +99,7 @@ export function mergeBookings(
       ...(number ? { number } : {}),
       ...(e?.url ? { url: e.url } : {}),
       ...(e ? { entryId: e.id } : {}),
+      ...(k.estimate ? { estimate: k.estimate } : {}),
     };
   });
   for (const e of saved) {

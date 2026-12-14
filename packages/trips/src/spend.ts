@@ -119,11 +119,21 @@ const won = (n: number) => `${n.toLocaleString('en-US')}원`;
 
 /** One figure to read first, and the detail under it. */
 export function moneyText(s: Sum, rate: number | null): { big: string; small: string } {
-  if (!s.krw) return { big: yenText(s.jpy), small: rate && s.jpy ? wonText(s.jpy, rate) : '' };
+  if (!s.krw && !s.jpy) return { big: '0원', small: '' };
+  if (!s.krw)
+    return rate && s.jpy
+      ? { big: wonText(s.jpy, rate), small: yenText(s.jpy) }
+      : { big: yenText(s.jpy), small: '' };
   if (!s.jpy) return { big: won(s.krw), small: '' };
   const both = `${yenText(s.jpy)} + ${won(s.krw)}`;
   if (!rate) return { big: both, small: '' };
   return { big: `약 ${won(Math.round((s.jpy * rate + s.krw) / 1000) * 1000)}`, small: both };
+}
+
+/** One amount on one line, 원 first: "약 16,700원 (¥1,800)"; yen alone until the rate is known. */
+export function moneyLine(m: Money, rate: number | null): string {
+  if (m.cur === 'KRW') return won(m.n);
+  return rate ? `${wonText(m.n, rate)} (${yenText(m.n)})` : yenText(m.n);
 }
 
 /** For bars: a sum as won when the rate is known, else yen-equivalent ordering by yen. */
