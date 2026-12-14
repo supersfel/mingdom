@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { authUrl, readUpload, statsFromApi, uploadMetadata, withUpload } from './youtube.ts';
+import {
+  SUBSCRIBE_LINE,
+  authUrl,
+  readUpload,
+  statsFromApi,
+  uploadMetadata,
+  withUpload,
+} from './youtube.ts';
 
 const body = [
   '인사 안 받는 부서장\n\n여러분이라면?\n1) 계속 인사\n2) 그만\n댓글로 1 또는 2 남겨 주세요!',
@@ -20,6 +27,16 @@ describe('uploadMetadata (#394)', () => {
     expect(m.snippet.description).not.toContain('<!--');
     expect(m.snippet.tags).toEqual(['논쟁', '댓글토론', '오늘의이슈']);
     expect(m.snippet.defaultLanguage).toBe('ko');
+  });
+
+  it('asks viewers to subscribe once, under the vote and above the hashtags (#496)', () => {
+    const d = uploadMetadata('x', body).snippet.description;
+    expect(SUBSCRIBE_LINE).toContain('구독');
+    expect(d.split(SUBSCRIBE_LINE)).toHaveLength(2);
+    expect(d.indexOf('댓글로 1 또는 2')).toBeLessThan(d.indexOf(SUBSCRIBE_LINE));
+    expect(d.indexOf(SUBSCRIBE_LINE)).toBeLessThan(d.indexOf('#논쟁'));
+    expect(uploadMetadata('x', d).snippet.description.split(SUBSCRIBE_LINE)).toHaveLength(2);
+    expect(uploadMetadata('x', '제목만').snippet.description).toBe(`제목만\n\n${SUBSCRIBE_LINE}`);
   });
 
   it('keeps the title within YouTube’s 100 characters and drops angle brackets', () => {
@@ -93,7 +110,8 @@ describe('seed comment (#432: start the thread so people join)', () => {
   it('takes the vote block from the release body as the channel’s first comment', async () => {
     const { seedCommentText } = await import('./youtube.ts');
     expect(seedCommentText(body)).toBe(
-      '모임 단톡방, 어디까지 들어가야 할까?\n1) 다 들어간다\n2) 필요한 것만\n댓글로 1 또는 2 남겨 주세요!',
+      '모임 단톡방, 어디까지 들어가야 할까?\n1) 다 들어간다\n2) 필요한 것만\n댓글로 1 또는 2 남겨 주세요!\n\n' +
+        SUBSCRIBE_LINE,
     );
   });
 

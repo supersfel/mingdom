@@ -35,6 +35,22 @@ const HIDDEN = /<!--[\s\S]*?-->\n?/g;
 const TITLE_MAX = 100;
 const SHORTS = ' #Shorts';
 
+/**
+ * One line asking viewers to subscribe (#496): 3천 조회에 구독 1명, 어디에도 권하는 말이 없었다.
+ * Goes under the vote in the description and at the end of the channel's first comment.
+ */
+export const SUBSCRIBE_LINE =
+  '매일 새 사연이 올라와요. 구독하면 다음 이야기도 바로 볼 수 있어요 🔔';
+
+/** Puts the subscribe line before the hashtag block (or at the end), once. */
+function withSubscribe(description: string): string {
+  if (description.includes(SUBSCRIBE_LINE)) return description;
+  const blocks = description.split(/\n\n/);
+  const at = blocks.findIndex((b, i) => i > 0 && b.trimStart().startsWith('#'));
+  blocks.splice(at < 0 ? blocks.length : at, 0, SUBSCRIBE_LINE);
+  return blocks.join('\n\n');
+}
+
 /** Title and description from the GitHub release (name + body). */
 export function uploadMetadata(
   name: string,
@@ -46,7 +62,7 @@ export function uploadMetadata(
   const base = clean(name)
     .slice(0, TITLE_MAX - SHORTS.length)
     .trim();
-  const description = clean(body.replace(HIDDEN, '')).slice(0, 4900);
+  const description = withSubscribe(clean(body.replace(HIDDEN, '')).slice(0, 4800));
   const tags = [...description.matchAll(/#([\p{L}\p{N}_]+)/gu)].map((m) => m[1]!);
   return {
     snippet: {
@@ -135,7 +151,7 @@ export function seedCommentText(body: string): string | null {
   const blocks = body.split(/\r?\n\r?\n/).map((b) => b.trim());
   const ask = blocks[1];
   if (!ask || ask.startsWith('※') || ask.startsWith('<!--') || ask.startsWith('#')) return null;
-  return ask.slice(0, 500);
+  return `${ask.slice(0, 500 - SUBSCRIBE_LINE.length - 2)}\n\n${SUBSCRIBE_LINE}`;
 }
 
 export const readSeeded = (body: string) => SEEDED.test(body);
