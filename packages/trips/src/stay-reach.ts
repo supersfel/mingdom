@@ -32,32 +32,3 @@ export function stayReach(
     nearest: legs,
   };
 }
-
-export interface KmlPin {
-  name: string;
-  lat: number;
-  lng: number;
-  folder: string;
-  note?: string;
-}
-
-const esc = (s: string) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-/** A KML file for Google My Maps (내 지도 → 가져오기): one layer per folder. */
-export function toKml(title: string, pins: readonly KmlPin[]): string {
-  const folders = new Map<string, KmlPin[]>();
-  for (const p of pins) folders.set(p.folder, [...(folders.get(p.folder) ?? []), p]);
-  const body = [...folders]
-    .map(
-      ([folder, list]) =>
-        `<Folder><name>${esc(folder)}</name>${list
-          .map(
-            (p) =>
-              `<Placemark><name>${esc(p.name)}</name>${p.note ? `<description>${esc(p.note)}</description>` : ''}<Point><coordinates>${p.lng},${p.lat},0</coordinates></Point></Placemark>`,
-          )
-          .join('')}</Folder>`,
-    )
-    .join('');
-  return `<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${esc(title)}</name>${body}</Document></kml>`;
-}

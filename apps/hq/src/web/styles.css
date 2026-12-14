@@ -5437,3 +5437,66 @@ button.meal-picks__label[aria-expanded='true'] {
   font-size: 13px;
   color: var(--sub);
 }
+/* 숙소: 구글 지도 + 읽기 쉬운 카드 (사용자 2026-12-14) */
+.stays__head {
+  display: grid;
+  gap: 6px;
+}
+.stays__title {
+  font-size: 19px;
+}
+.stays__gmap {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.stays__gmap iframe {
+  width: 100%;
+  height: 280px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--bg);
+}
+.stays__gmap figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stays__stops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--sub);
+}
+.stays__stops b {
+  color: var(--text);
+}
+.stays__list {
+  display: grid;
+  gap: 8px;
+}
+.stays__list .stay {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0 14px;
+}
+.stays__list .stay.is-on {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.stay__price {
+  font-size: 15px;
+  font-weight: 700;
+}
+.stay__reach b {
+  color: var(--text);
+}
+.stay__body {
+  padding-bottom: 14px;
+}

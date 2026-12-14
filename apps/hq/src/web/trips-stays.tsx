@@ -2,27 +2,34 @@ import {
   BOOKING_STEPS,
   LUGGAGE_REQUEST,
   chooseStay,
+  mapStopsEmbedUrl,
   mapUrl,
   markBooked,
+  picksOf,
+  routeUrl,
   stayChoice,
   stayReach,
-  picksOf,
-  type StayReach,
+  staysFor,
   type Place,
   type Stay,
   type StayNight,
+  type StayReach,
 } from '@mingdom/trips';
-import { Suspense, lazy, useState } from 'react';
-import { retryAfterDeploy } from './reload-on-stale.ts';
+import { useState } from 'react';
 import { Disclosure } from './trips-detail.tsx';
 import { NotesPanel } from './trips-notes.tsx';
-import { GoogleMapExport } from './trips-kml.tsx';
 import type { TripStore } from './trip-store.ts';
 
-const TripMap = lazy(() => retryAfterDeploy(() => import('./trip-map.tsx')));
-const AREA_OF: Record<StayNight['id'], Place['area']> = { nagoya: 'nagoya', gero: 'gero' };
+const AREA_OF: Record<StayNight['id'], Place['area']> = {
+  nagoya: 'nagoya',
+  gero: 'gero',
+  last: 'nagoya',
+};
 
-/** Where to sleep: candidates per night group, my choice, booked or not, and how to book. */
+/**
+ * Where to sleep (사용자 2026-12-14: "구글 지도에 핀 찍어서", "가독성"): per night group, a real Google
+ * map with the hotel and my ♥ places, then plain hotel cards. Tap a card to see it on the map.
+ */
 export function StaysView({
   store,
   stays,
@@ -32,22 +39,17 @@ export function StaysView({
 }) {
   return (
     <div className="stays">
-      <GoogleMapExport places={store.places} picks={picksOf(store.course)} stays={stays.list} />
       {stays.nights.map((n) => (
-        <NightGroup
-          key={n.id}
-          night={n}
-          list={stays.list.filter((s) => s.night === n.id)}
-          store={store}
-        />
+        <NightGroup key={n.id} night={n} list={staysFor(stays.list, n.id)} store={store} />
       ))}
       <section className="stays__how" aria-label="예약하는 법">
-        <h2 className="stays__title">예약하는 법</h2>
-        <ol className="stays__steps">
-          {BOOKING_STEPS.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ol>
+        <Disclosure label="예약하는 법">
+          <ol className="stays__steps">
+            {BOOKING_STEPS.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        </Disclosure>
         <LuggageLine />
       </section>
       <NotesPanel
@@ -63,51 +65,49 @@ export function StaysView({
 
 function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; store: TripStore }) {
   const choice = stayChoice(store.course, night.id);
-  const chosen = list.find((s) => s.id === choice.id);
-  const [open, setOpen] = useState<string | null>(null);
   const set = (next: typeof store.course) => store.setCourse(next);
   const picks = picksOf(store.course);
   const mine = store.places.filter((p) => p.area === AREA_OF[night.id] && picks.includes(p.id));
   const reach = new Map(list.map((s) => [s.id, stayReach(s, mine)] as const));
   const handiest = [...reach].filter(([, r]) => r).sort((a, b) => a[1]!.avg - b[1]!.avg)[0]?.[0];
+  const best = list.find((s) => s.best?.includes(night.id));
+  const [shown, setShown] = useState<string | null>(null);
+  const onMap = list.find((s) => s.id === shown) ?? list.find((s) => s.id === choice.id) ?? best;
+  const chosen = list.find((s) => s.id === choice.id);
   return (
     <section className="stays__group" aria-label={night.label}>
-      <h2 className="stays__title">{night.label}</h2>
-      {chosen ? (
-        <div className="stays__chosen" role="status">
-          <span className={`tag ${choice.booked ? 'tag--green' : 'tag--warn'}`}>
-            {choice.booked ? '예약 완료' : '예약 전'}
-          </span>
-          <strong>{chosen.name}</strong>
-          <button
-            type="button"
-            className="tool-chip"
-            onClick={() => set(markBooked(store.course, night.id, !choice.booked))}
-          >
-            {choice.booked ? '예약 취소로 표시' : '예약했어요'}
-          </button>
-        </div>
-      ) : (
-        <p className="stays__advice">{night.advice}</p>
-      )}
-      <StayMap
-        night={night}
-        list={list}
-        store={store}
-        chosen={choice.id}
-        onSelect={(id) => setOpen(id)}
-      />
+      <header className="stays__head">
+        <h2 className="stays__title">{night.label}</h2>
+        {chosen ? (
+          <div className="stays__chosen" role="status">
+            <span className={`tag ${choice.booked ? 'tag--green' : 'tag--warn'}`}>
+              {choice.booked ? '예약 완료' : '예약 전'}
+            </span>
+            <strong>{chosen.name}</strong>
+            <button
+              type="button"
+              className="tool-chip"
+              onClick={() => set(markBooked(store.course, night.id, !choice.booked))}
+            >
+              {choice.booked ? '예약 취소로 표시' : '예약했어요'}
+            </button>
+          </div>
+        ) : (
+          <p className="stays__advice">{night.advice}</p>
+        )}
+      </header>
+      {onMap && <StayGoogleMap stay={onMap} mine={mine} reach={reach.get(onMap.id) ?? null} />}
       <ul className="stays__list">
         {list.map((s) => (
-          <StayRow
-            reach={reach.get(s.id) ?? null}
-            handiest={s.id === handiest && mine.length > 1}
-            pinned={!!s.coord}
+          <StayCard
             key={s.id}
             stay={s}
+            reach={reach.get(s.id) ?? null}
+            best={s.id === best?.id}
+            handiest={s.id === handiest && mine.length > 1}
             chosen={s.id === choice.id}
-            open={open === s.id}
-            onToggle={() => setOpen(open === s.id ? null : s.id)}
+            onMap={s.id === onMap?.id}
+            onShow={() => setShown(s.id)}
             onChoose={() =>
               set(chooseStay(store.course, night.id, s.id === choice.id ? null : s.id))
             }
@@ -118,144 +118,112 @@ function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; st
   );
 }
 
-/** The night's hotels (🏨) with that area's candidates around them, to see what is close (사용자 2026-12-11). */
-function StayMap({
-  night,
-  list,
-  store,
-  chosen,
-  onSelect,
+/** Google Maps in the page: the hotel first, then my ♥ places nearest first (lettered stops). */
+function StayGoogleMap({
+  stay,
+  mine,
+  reach,
 }: {
-  night: StayNight;
-  list: Stay[];
-  store: TripStore;
-  chosen: string | null;
-  onSelect: (id: string) => void;
+  stay: Stay;
+  mine: Place[];
+  reach: StayReach | null;
 }) {
-  const picks = picksOf(store.course);
-  const [all, setAll] = useState(false);
-  const area = store.places.filter((p) => p.area === AREA_OF[night.id] && p.coord);
-  const mine = area.filter((p) => picks.includes(p.id));
-  const places = all || !mine.length ? area : mine;
-  const ids = new Set(list.map((s) => s.id));
-  const [picked, setPicked] = useState<string | null>(null);
-  const near = places.find((p) => p.id === picked);
+  const nearest = reach ? reach.nearest.map((l) => l.place) : mine;
+  const rest = [...nearest, ...mine.filter((p) => !nearest.includes(p))].slice(0, 9);
+  const stops = [stay.map, ...rest.map((p) => p.map)];
   return (
-    <div className="stays__map">
-      <Suspense
-        fallback={<div className="trip-pins__map trip-pins__loading">지도 불러오는 중…</div>}
-      >
-        <TripMap
-          places={places}
-          picks={picks}
-          stays={list}
-          chosenStay={chosen}
-          selected={picked}
-          label={`${night.label} 숙소 지도`}
-          onSelect={(id) => {
-            setPicked(id);
-            if (ids.has(id)) onSelect(id);
-          }}
-        />
-      </Suspense>
-      <div className="stays__mapbar">
-        <p className="places__count">
-          {near
-            ? near.name
-            : `🏨 숙소 ${list.filter((s) => s.coord).length}곳 · ${places === mine ? `♥ 고른 곳 ${mine.length}곳` : `후보 ${places.length}곳`}`}
-        </p>
-        {mine.length > 0 && (
-          <button
-            type="button"
-            className="tool-chip"
-            aria-pressed={all}
-            onClick={() => setAll(!all)}
-          >
-            {all ? '고른 곳만' : '모든 후보'}
-          </button>
-        )}
-      </div>
-    </div>
+    <figure className="stays__gmap">
+      <iframe
+        title={`${stay.name} 구글 지도`}
+        src={mapStopsEmbedUrl(stops)}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+      />
+      <figcaption>
+        <ol className="stays__stops">
+          <li>
+            <b>A</b> {stay.short}
+          </li>
+          {rest.map((p, i) => (
+            <li key={p.id}>
+              <b>{String.fromCharCode(66 + i)}</b> {p.name.replace(/\s*\(.*\)$/, '')}
+            </li>
+          ))}
+        </ol>
+        <a
+          className="tool-chip"
+          href={rest.length ? routeUrl([{ map: stay.map }, ...rest]) : mapUrl(stay.map)}
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          구글맵 앱에서 열기
+        </a>
+      </figcaption>
+    </figure>
   );
 }
 
-function StayRow({
-  reach,
-  handiest,
-  pinned,
+function StayCard({
   stay,
+  reach,
+  best,
+  handiest,
   chosen,
-  open,
-  onToggle,
+  onMap,
+  onShow,
   onChoose,
 }: {
-  reach: StayReach | null;
-  handiest: boolean;
-  pinned: boolean;
   stay: Stay;
+  reach: StayReach | null;
+  best: boolean;
+  handiest: boolean;
   chosen: boolean;
-  open: boolean;
-  onToggle: () => void;
+  onMap: boolean;
+  onShow: () => void;
   onChoose: () => void;
 }) {
   return (
-    <li className={`stay ${chosen ? 'is-chosen' : ''}`}>
+    <li className={`stay ${onMap ? 'is-on' : ''} ${chosen ? 'is-chosen' : ''}`}>
       <button
         type="button"
         className="stay__head"
-        aria-expanded={open}
-        aria-label={`${stay.name} 자세히 보기`}
-        onClick={onToggle}
+        aria-pressed={onMap}
+        aria-label={`${stay.name} 지도에서 보기`}
+        onClick={onShow}
       >
         <span className="stay__name">
           {stay.name}
-          {stay.best && <span className="tag tag--rank">추천</span>}
-          {chosen && <span className="tag tag--green">내 선택</span>}
-          {handiest && <span className="tag tag--green">고른 곳과 가장 가까움</span>}
-          {!pinned && <span className="tag">지도 핀 없음</span>}
-          {stay.coord?.approx && <span className="tag">위치 대략</span>}
+          {chosen ? (
+            <span className="tag tag--green">내 선택</span>
+          ) : (
+            best && <span className="tag tag--rank">추천</span>
+          )}
         </span>
-        <span className="stay__meta">
-          {stay.near} · <b>{stay.price}</b>
-        </span>
+        <span className="stay__price">{stay.price}</span>
+        <span className="stay__meta">{stay.near}</span>
         {reach && (
           <span className="stay__reach">
-            ♥ 고른 곳까지 평균 <b>약 {reach.avg}분</b> · 15분 안 {reach.within15}/{reach.counted}곳
+            ♥ 고른 곳까지 평균 <b>약 {reach.avg}분</b>
+            {handiest && ' · 가장 가까워요'}
           </span>
         )}
       </button>
-      {open && (
+      {onMap && (
         <div className="stay__body">
           <p>{stay.why}</p>
-          {reach && (
-            <p className="stay__access">
-              가까운 순:{' '}
-              {reach.nearest
-                .slice(0, 4)
-                .map((l) => `${l.place.name} ${l.minutes}분`)
-                .join(' · ')}{' '}
-              (직선거리로 어림한 값)
-            </p>
-          )}
           {stay.access && <p className="stay__access">{stay.access}</p>}
-          <p className="stay__ja" lang="ja">
-            {stay.ja}
-          </p>
           <div className="stay__links">
             {stay.links.map((l) => (
               <a key={l.url} href={l.url} target="_blank" rel="noreferrer noopener">
                 {l.label} ›
               </a>
             ))}
-            <a href={mapUrl(stay.map)} target="_blank" rel="noreferrer noopener">
-              구글맵 ›
-            </a>
           </div>
           <button type="button" className="tool-chip stay__choose" onClick={onChoose}>
             {chosen ? '선택 취소' : '여기로 할래요'}
           </button>
           <p className="stay__note">
-            가격은 {stay.checked} 날짜 없이 본 참고값이에요. 날짜를 넣으면 달라져요.
+            가격은 {stay.checked} 날짜 없이 본 참고값이에요. 이동시간은 직선거리로 어림했어요.
           </p>
         </div>
       )}
@@ -271,7 +239,7 @@ function LuggageLine() {
         {LUGGAGE_REQUEST}
       </p>
       <p className="stay__note">
-        게로 1박(1/14~15) 동안 나고야 호텔에 큰 짐을 맡아 달라는 뜻이에요.
+        1/14 체크아웃 뒤 1/15 오후까지 큰 짐을 맡아 달라는 뜻이에요. 첫 2박 호텔에 보내세요.
       </p>
       <button
         type="button"

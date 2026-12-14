@@ -105,6 +105,17 @@ export function defaultStop(day: Pick<Day, 'plan'>): number {
   );
 }
 
+/**
+ * Several places on one Google map inside the app (사용자 2026-12-14: "구글 지도에 핀 찍어서").
+ * Keyless directions embed: the first stop is the start, the rest are lettered stops (max 10).
+ */
+export function mapStopsEmbedUrl(stops: readonly string[]): string {
+  const [from, ...rest] = stops.slice(0, 10).map(encodeURIComponent);
+  if (!from) return '';
+  if (!rest.length) return `https://www.google.com/maps?q=${from}&hl=ko&output=embed`;
+  return `https://www.google.com/maps?saddr=${from}&daddr=${rest.join('+to:')}&hl=ko&output=embed`;
+}
+
 /** A map to show inside the app (iframe). Keyless embed: the official Embed API needs billing. */
 export function mapEmbedUrl(query: string): string {
   return `https://www.google.com/maps?q=${encodeURIComponent(query)}&hl=ko&output=embed`;
