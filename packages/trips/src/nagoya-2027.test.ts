@@ -110,3 +110,49 @@ describe('히쓰마부시 (사용자 2026-12-10 "장어덮밥도 먹어야 하�
     expect(placeStatus(shop, day.date).kind).toBe('open');
   });
 });
+
+describe('게로 1박이 빈틈없이 (#487, 사용자 2026-12-14 "게로 온천 당일 플랜이 너무 부실")', () => {
+  const day14 = () => TRIP.days.find((d) => d.date === '2027-01-14')!;
+  const day15 = () => TRIP.days.find((d) => d.date === '2027-01-15')!;
+  const min = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+
+  it('names the real train both ways (히다 5호 09:39 → 11:29, 히다 6호 10:27 → 12:04)', () => {
+    expect(day14().plan.find((p) => p.kind === 'train')).toMatchObject({ time: '09:39' });
+    expect(day14().plan.find((p) => p.kind === 'train')!.title).toMatch(/히다 5호/);
+    expect(day15().plan.find((p) => p.kind === 'train')).toMatchObject({ time: '10:27' });
+    expect(day15().plan.find((p) => p.kind === 'train')!.title).toMatch(/히다 6호/);
+  });
+
+  it('has lunch in Gero after arriving, at a place open on Thursday', async () => {
+    const { PLACES } = await import('./places-data.ts');
+    const lunch = day14().plan.find(
+      (p) => p.kind === 'food' && /점심/.test(p.title) && min(p.time) >= 11 * 60,
+    );
+    expect(lunch?.map).toBeTruthy();
+    const place = PLACES.find((x) => x.map === lunch!.map)!;
+    expect(place).toBeTruthy();
+    expect(place.closedWeekdays ?? []).not.toContain(4);
+  });
+
+  it('fills the evening after dinner and the next morning up to the train', () => {
+    const after = day14().plan.filter((p) => min(p.time) >= 19 * 60);
+    expect(after.length).toBeGreaterThanOrEqual(1);
+    expect(after.map((p) => `${p.title} ${p.note ?? ''}`).join(' ')).toMatch(/족욕/);
+    const morning = day15().plan.filter((p) => min(p.time) < min('10:27'));
+    const text = morning.map((p) => `${p.title} ${p.note ?? ''}`).join(' ');
+    expect(text).toMatch(/조식/);
+    expect(text).toMatch(/체크아웃/);
+    expect(text).toMatch(/온천/);
+  });
+
+  it('never sends us to a place closed that day, and says fireworks are Saturdays only', async () => {
+    const { PLACES } = await import('./places-data.ts');
+    const all = day14().plan.flatMap((p) => [p, ...(p.options ?? [])]);
+    const museum = PLACES.find((x) => x.id === 'gero-museum')!;
+    expect(museum.closedWeekdays).toContain(4);
+    expect(all.some((p) => /온천 박물관/.test(p.title) && !/휴관/.test(JSON.stringify(p)))).toBe(
+      false,
+    );
+    expect(JSON.stringify(day14())).toMatch(/토요일/);
+  });
+});

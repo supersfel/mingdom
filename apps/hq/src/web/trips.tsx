@@ -1012,7 +1012,15 @@ function ScheduleView({
     const gap = gaps.find((g) => g.after === after);
     if (!gap) return null;
     const length = gap.end - gap.start;
-    const ideasForGap = fillersFor(store.places, picksOf(course), theme, date, length);
+    const ideasForGap = fillersFor(
+      store.places,
+      picksOf(course),
+      theme,
+      date,
+      length,
+      3,
+      gap.start,
+    );
     return (
       <div className="course-gap">
         <p>
