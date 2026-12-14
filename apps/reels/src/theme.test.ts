@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { beatLook, contrast, ON_ACCENT, PACE, pickTheme, punch, rateFor } from './theme.ts';
+import {
+  beatLook,
+  contrast,
+  ON_ACCENT,
+  openingPop,
+  PACE,
+  photoFade,
+  pickTheme,
+  punch,
+  rateFor,
+} from './theme.ts';
 
 const titles = Array.from({ length: 200 }, (_, i) => `오늘의 논쟁 ${i} 회사 점심 더치페이`);
 
@@ -86,5 +96,20 @@ describe('punch', () => {
   });
   it('stays still before the first beat', () => {
     expect(punch(1, [2]).bump).toBe(0);
+  });
+});
+
+describe('the first frame is never blank (#492)', () => {
+  it('shows the opening photo at full strength from frame 0', () => {
+    expect(photoFade(0, 0)).toBe(1);
+  });
+  it('still fades in a photo that changes later in the reel', () => {
+    expect(photoFade(5, 5)).toBe(0);
+    expect(photoFade(5.3, 5)).toBe(1);
+  });
+  it('starts the hook already mostly in, then settles with a little motion', () => {
+    expect(openingPop(0)).toBeGreaterThanOrEqual(0.6);
+    expect(openingPop(0)).toBeLessThan(1);
+    expect(openingPop(1)).toBe(1);
   });
 });
