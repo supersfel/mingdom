@@ -53,6 +53,11 @@ describe('editing a course', () => {
 });
 
 describe('parseCourse', () => {
+  it('keeps the chosen hotel, which is not a place (#475)', () => {
+    const raw = JSON.stringify({ 'stay:nagoya': ['apa-ekimae', 'booked'], picks: ['x'] });
+    expect(parseCourse(raw, new Set(['a']))).toEqual({ 'stay:nagoya': ['apa-ekimae', 'booked'] });
+  });
+
   it('reads saved json and keeps only known place ids', () => {
     const raw = JSON.stringify({ '2027-01-12': ['a', 'ghost'], '2027-01-13': ['ghost'] });
     expect(parseCourse(raw, new Set(['a']))).toEqual({ '2027-01-12': ['a'] });

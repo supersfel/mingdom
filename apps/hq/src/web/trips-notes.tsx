@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { formatDay, localDate, splitNote } from '@mingdom/trips';
 import type { Entry, TripStore } from './trip-store.ts';
+import { EntryStatus } from './trips-entry-status.tsx';
 
 const label = (e: Entry) => e.body || e.title || e.url;
 
@@ -131,6 +132,7 @@ function NoteRow({ entry, store, tag }: { entry: Entry; store: TripStore; tag?: 
         <p>{text}</p>
       )}
       {entry.url && entry.body && <span className="note__url">{new URL(entry.url).hostname}</span>}
+      <EntryStatus entry={entry} store={store} />
       <div className="note__btns">
         <button
           type="button"
@@ -320,6 +322,7 @@ export function LinkList({
                 {whereOf(e.scope)} · {host(e.url)}
               </small>
             </a>
+            <EntryStatus entry={e} store={store} />
           </li>
         ))}
       </ul>

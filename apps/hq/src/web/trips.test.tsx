@@ -1346,6 +1346,7 @@ describe('trips tab', () => {
   });
 
   describe('숙소 (사용자 2026-12-10, 2026-12-14)', () => {
+    beforeEach(() => localStorage.clear());
     it('splits the nights; one map has every hotel and nearby place, a pin explains itself', async () => {
       stubApi({ course: { picks: ['nagoya-castle', 'oasis21', 'osu'] } });
       const user = userEvent.setup();
@@ -1800,7 +1801,11 @@ describe('trips tab', () => {
           throw new TypeError('Failed to fetch');
         }),
       );
-    const addOther = async (user: ReturnType<typeof userEvent.setup>, text: string, name: string) => {
+    const addOther = async (
+      user: ReturnType<typeof userEvent.setup>,
+      text: string,
+      name: string,
+    ) => {
       const list = screen.getByRole('region', { name: '예약' });
       await user.click(within(list).getByRole('button', { name: '+ 다른 예약 넣기' }));
       const box = within(list).getByRole('region', { name: '예약 넣기' });
@@ -1839,7 +1844,9 @@ describe('trips tab', () => {
       await openTrip(user);
       await goTo(user, '예약');
       card = await screen.findByRole('article', { name: '시라카와고 버스투어 예약' });
-      expect(await within(card).findByText(/저장 못 했어요/)).toHaveTextContent('제목이 너무 길어요.');
+      expect(await within(card).findByText(/저장 못 했어요/)).toHaveTextContent(
+        '제목이 너무 길어요.',
+      );
       expect(api.db.entries).toEqual([]);
 
       refuse = false;
@@ -1849,7 +1856,16 @@ describe('trips tab', () => {
           expect.objectContaining({ scope: 'booking:other', title: '시라카와고 버스투어' }),
         ]),
       );
-      expect(within(card).queryByText(/저장 못 했어요|이 폰에만/)).toBeNull();
+      await vi.waitFor(() =>
+        expect(
+          within(screen.getByRole('article', { name: '시라카와고 버스투어 예약' })).queryByText(
+            /저장 못 했어요|이 폰에만/,
+          ),
+        ).toBeNull(),
+      );
+      expect(screen.getByRole('article', { name: '시라카와고 버스투어 예약' })).toHaveTextContent(
+        '✓ 예약 완료',
+      );
     });
 
     it('a booking with a date in a hotel night can still be named and saved as its own', async () => {
