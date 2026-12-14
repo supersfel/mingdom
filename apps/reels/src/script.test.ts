@@ -123,8 +123,12 @@ describe('debate concept (#277)', () => {
     expect(checkScript(card).join()).toMatch(/투표/);
     expect(checkScript(story).join()).toMatch(/투표/);
   });
-  it('lets TOP3 ask for a rank in the comments instead', () => {
+  it('needs the vote and our own take in TOP3 too (#476)', () => {
     expect(checkScript(SAMPLES.top3)).toEqual([]);
+    const { vote: _v, ...noVote } = SAMPLES.top3;
+    const { take: _t, ...noTake } = SAMPLES.top3;
+    expect(checkScript(noVote).join()).toMatch(/투표/);
+    expect(checkScript(noTake).join()).toMatch(/내 생각/);
   });
 });
 

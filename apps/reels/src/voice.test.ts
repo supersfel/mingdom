@@ -76,7 +76,7 @@ describe('what gets read out', () => {
   });
   it('reads TOP3 items from first to third', () => {
     const keys = segmentsOf(SAMPLES.top3).map((x) => x.key);
-    expect(keys.slice(-4)).toEqual(['item1', 'item2', 'item3', 'outro']);
+    expect(keys.slice(-6)).toEqual(['item1', 'item2', 'item3', 'take', 'vote', 'outro']);
     expect(segmentsOf(SAMPLES.top3).find((x) => x.key === 'item1')!.text).toMatch(/^1위/);
   });
 });

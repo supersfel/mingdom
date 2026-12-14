@@ -17,7 +17,8 @@ describe('caption', () => {
     expect(c).toMatch(/#논쟁/);
   });
   it('uses the outro question when there is no vote', () => {
-    expect(caption(SAMPLES.top3)).toContain(SAMPLES.top3.outro.show);
+    const { vote: _v, ...noVote } = SAMPLES.top3;
+    expect(caption(noVote)).toContain(SAMPLES.top3.outro.show);
   });
 });
 

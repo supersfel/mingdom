@@ -32,6 +32,9 @@ import {
   Voice,
 } from './common.tsx';
 
+/** TOP3 medal colors (#476); the number on them is dark, ≥ 7:1 on all three. */
+const MEDAL = { 1: '#ffd34d', 2: '#d9e2ec', 3: '#f0a46b' } as const;
+
 /** The thread panel: under the title, above the bottom safe area, wide like a phone capture. */
 const PANEL = { top: 410, left: 40, width: 920, bottom: 1920 - SAFE.bottom + 20 } as const;
 const PANEL_HEIGHT = PANEL.bottom - PANEL.top;
@@ -41,7 +44,7 @@ const INNER = PANEL.width - PAD * 2;
 const SLACK = 60;
 
 /**
- * Card and story reels as one scrolling community thread (#313): a big hook first, then the post,
+ * Card, story and TOP3 (#476) reels as one scrolling community thread (#313): a big hook first, then the post,
  * its body read line by line, the comments piling up, the vote and the question. Blurred photo
  * behind so the screen is always full. Colors, tilt and entries come from the reel's theme (#300).
  */
@@ -125,7 +128,7 @@ export function Feed({ script, track, photos }: ReelProps) {
                     pic={
                       it.kind === 'post'
                         ? photos.hook
-                        : it.kind === 'line'
+                        : it.kind === 'line' || it.kind === 'rank'
                           ? photos[it.beat]
                           : undefined
                     }
@@ -429,6 +432,48 @@ function Item({
     );
   }
 
+  // A TOP3 rank (#476): medal, title and its short note, with a thumbnail of its picture.
+  if (item.kind === 'rank' && item.rank)
+    return (
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 22,
+          padding: '20px 0',
+          borderBottom: `2px solid ${tone.line}`,
+          ...bar,
+          ...enter,
+        }}
+      >
+        <div
+          style={{
+            ...HOOK,
+            width: 88,
+            height: 88,
+            flex: 'none',
+            borderRadius: '50%',
+            background: MEDAL[item.rank],
+            color: '#15151a',
+            fontSize: 54,
+            display: 'grid',
+            placeItems: 'center',
+          }}
+        >
+          {item.rank}
+        </div>
+        <div style={{ flex: 1, minWidth: 0, wordBreak: 'keep-all' }}>
+          <div style={{ fontSize: st.font, fontWeight: 900, lineHeight: 1.2 }}>{item.text}</div>
+          {item.note && (
+            <div style={{ marginTop: 6, fontSize: 36, fontWeight: 600, color: tone.sub }}>
+              {item.note}
+            </div>
+          )}
+        </div>
+        {pic && <Thumb photo={pic} at={at} />}
+      </div>
+    );
+
   // Our own view (#395): set apart from the comments so it reads as the channel talking.
   if (item.kind === 'take')
     return (
@@ -570,6 +615,36 @@ function Attached({ photo, at }: { photo: Photo; at: number }) {
         style={
           illust
             ? { maxHeight: 330, maxWidth: '86%', objectFit: 'contain' }
+            : { width: '100%', height: '100%', objectFit: 'cover' }
+        }
+      />
+    </div>
+  );
+}
+
+/** A small square picture beside a TOP3 rank (#476). */
+function Thumb({ photo, at }: { photo: Photo; at: number }) {
+  const pop = usePop(at + 0.08, 14, 220);
+  return (
+    <div
+      style={{
+        width: 170,
+        height: 170,
+        flex: 'none',
+        borderRadius: 20,
+        overflow: 'hidden',
+        background: photo.kind === 'illust' ? '#ffffff' : '#000000',
+        display: 'grid',
+        placeItems: 'center',
+        transform: `scale(${0.85 + 0.15 * pop})`,
+        opacity: Math.min(1, pop * 1.5),
+      }}
+    >
+      <Img
+        src={staticFile(photo.file)}
+        style={
+          photo.kind === 'illust'
+            ? { maxWidth: '88%', maxHeight: '88%', objectFit: 'contain' }
             : { width: '100%', height: '100%', objectFit: 'cover' }
         }
       />

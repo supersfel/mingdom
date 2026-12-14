@@ -33,11 +33,11 @@ export interface Script {
   reactions?: { text: string; reply?: boolean }[];
   /** TOP3 reels: rank 1..3, the third is revealed last. */
   items?: { rank: 1 | 2 | 3; title: string; note: string; pic?: string }[];
-  /** A 1-or-2 poll before the outro (card/story): the easiest comment anyone can leave. */
+  /** A 1-or-2 poll before the outro (every format, #476): the easiest comment anyone can leave. */
   vote?: Vote;
   /**
    * Our own view in one line (#395), read after the comments: YouTube does not pay for templated
-   * stories without the creator's own perspective. Required for card and story.
+   * stories without the creator's own perspective. Required in every format (#476).
    */
   take?: { say: string; show: string };
   /** Last beat: a question that invites comments. */
@@ -126,7 +126,8 @@ export function checkScript(x: unknown): string[] {
       )
         errors.push(`${i + 1}번째 줄 강조할 말은 그 줄 화면 글자 안에 있어야 해요`);
     }
-  if (x.format === 'card' || x.format === 'story') {
+  // Every format carries our own view (#395), TOP3 included (#476).
+  {
     const t = x.take;
     if (!isObj(t) || !isStr(t.say) || !isStr(t.show) || t.show.length > LIMITS.show)
       errors.push(`내 생각 한 줄(take)이 필요해요: 화면 글자 ${LIMITS.show}자 이하`);
@@ -146,9 +147,8 @@ export function checkScript(x: unknown): string[] {
     errors.push(`그림 검색어는 영어(사진) 또는 일본어(いらすとや)로 ${LIMITS.pic}자 이하`);
   // いらすとや allows 20 illustrations per video; stay well under (#316).
   if (new Set(pics).size > MAX_PICS) errors.push(`그림은 한 영상에 ${MAX_PICS}개까지예요`);
-  // The concept (#277): issue and story reels end on a 1 vs 2 vote; TOP3 asks for a rank instead.
-  if (x.vote === undefined && (x.format === 'card' || x.format === 'story'))
-    errors.push('이슈 정리·썰은 1 vs 2 투표가 꼭 있어야 해요');
+  // The concept (#277): every reel ends on a 1 vs 2 vote; TOP3 too, e.g. "1위 vs 3위" (#476).
+  if (x.vote === undefined) errors.push('1 vs 2 투표가 꼭 있어야 해요');
   if (x.vote !== undefined) {
     const v = x.vote;
     const ok =
@@ -333,7 +333,9 @@ export const SAMPLES: Record<Format, Script> = {
       },
       { rank: 3, title: '첫눈 예보', note: '주말 약속 다 바뀌는 중', pic: 'snow city street' },
     ],
-    outro: { say: '여러분은 어떤 게 제일 공감돼요?', show: '제일 공감되는 건?' },
+    take: { say: '저는 백팩이 1위인 게 제일 납득돼요.', show: '저는 백팩 1위 인정' },
+    vote: { question: '진짜 1위는?', a: '백팩 논쟁', b: '첫눈 예보' },
+    outro: { say: '여러분 순위는 어때요?', show: '여러분 순위는?' },
     sources: ['루리웹', '클리앙', '구글 트렌드'],
     mood: 'fun',
   },

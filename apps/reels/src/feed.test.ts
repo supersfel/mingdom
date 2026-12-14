@@ -37,6 +37,27 @@ describe('feedItems (#313: the reel reads like a scrolling community thread)', (
       'outro',
     ]);
   });
+  it('stacks TOP3 ranks in spoken order, then the take, the vote and the question (#476)', () => {
+    const items = feedItems(SAMPLES.top3);
+    expect(items.map((i) => i.kind)).toEqual([
+      'post',
+      ...SAMPLES.top3.lines.map(() => 'line'),
+      'rank',
+      'rank',
+      'rank',
+      'take',
+      'vote',
+      'question',
+    ]);
+    const ranks = items.filter((i) => i.kind === 'rank');
+    expect(ranks.map((i) => [i.beat, i.rank])).toEqual([
+      ['item1', 1],
+      ['item2', 2],
+      ['item3', 3],
+    ]);
+    expect(ranks[0]!.text).toBe('지하철 백팩 논쟁');
+    expect(ranks[0]!.note).toBe('앞으로 메기 vs 손에 들기');
+  });
   it('keeps replies as replies and reads the full spoken line in the body', () => {
     const items = feedItems(card);
     expect(items.filter((i) => i.kind === 'comment').map((i) => i.reply)).toEqual([
