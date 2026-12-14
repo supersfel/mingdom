@@ -3518,6 +3518,7 @@ h2 {
 /* ───────────── 지출 (#355) ───────────── */
 .spend {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   padding: 16px;
   border-radius: var(--radius);
@@ -3569,7 +3570,7 @@ h2 {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
-.spend__row button {
+.spend__row > button {
   min-height: 48px;
   padding: 0 20px;
   border: 0;
@@ -3579,10 +3580,10 @@ h2 {
   font-weight: 800;
   transition: transform 0.12s ease;
 }
-.spend__row button:active {
+.spend__row > button:active {
   transform: scale(0.96);
 }
-.spend__row button:disabled {
+.spend__row > button:disabled {
   opacity: 0.45;
 }
 .spend__list {
@@ -5734,4 +5735,61 @@ button.meal-picks__label[aria-expanded='true'] {
 }
 .booking-card__remove {
   margin-left: auto;
+}
+.booking-offer {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--press);
+}
+.booking-offer p {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+.booking-offer span {
+  font-size: 14px;
+  color: var(--sub);
+}
+.booking-offer .notes__save {
+  justify-self: start;
+}
+/* 원/엔 (사용자 2026-12-14) */
+.cur-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--press);
+}
+.cur-switch button {
+  min-width: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  min-height: 38px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.cur-switch button.is-on {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+.prepaid {
+  display: grid;
+  gap: 12px;
+}
+.prepaid__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.prepaid__name {
+  font-size: 15px;
+  font-weight: 700;
 }

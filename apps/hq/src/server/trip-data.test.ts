@@ -143,7 +143,9 @@ describe('trip data API', () => {
     });
     expect(ok.status).toBe(201);
     expect(await ok.json()).toMatchObject({ kind: 'spend', body: '3200', title: '식사' });
-    for (const body of ['', '0', '12.5', 'abc', '123456789'])
+    const won = await t.call('POST', '/entries', { kind: 'spend', scope: 'trip', body: '₩414000' });
+    expect(won.status).toBe(201);
+    for (const body of ['', '0', '12.5', 'abc', '123456789', '₩0', '₩1234567890', '₩12.5'])
       expect(
         (await t.call('POST', '/entries', { kind: 'spend', scope: '2027-01-12', body })).status,
       ).toBe(400);

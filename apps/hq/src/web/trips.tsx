@@ -290,7 +290,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       ) : view === 'stay' && trip.stays ? (
         <StaysView store={store} stays={trip.stays} />
       ) : view === 'spend' ? (
-        <SpendView date={day.date} store={store} />
+        <SpendView date={day.date} store={store} stays={trip.stays} />
       ) : (
         <TripNotes
           store={store}

@@ -11,7 +11,21 @@ export const NAGOYA_2027: Trip = {
   emoji: '♨️',
   title: '나고야',
   subtitle: '나고야 · 게로 온천 4박 5일',
-  stays: { nights: STAY_NIGHTS, list: STAYS },
+  stays: {
+    nights: STAY_NIGHTS,
+    list: STAYS,
+    // 아고다로 예약 (사용자 2026-12-14 캡처). 예약번호는 레포에 두지 않는다.
+    known: [
+      {
+        night: 'nagoya',
+        stayId: 'apa-ekimae',
+        checkIn: '2027-01-12',
+        checkOut: '2027-01-14',
+        room: '트윈룸 (금연)',
+        site: '아고다',
+      },
+    ],
+  },
   packing: [
     { id: 'passport', text: '여권', why: '남은 유효기간도 확인' },
     { id: 'booking', text: '항공권·숙소 예약 화면 캡처', why: '데이터가 안 될 때 대비' },
