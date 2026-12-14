@@ -82,6 +82,22 @@ describe('게로 료칸 예약 (사용자 2026-12-14, 아고다 비회원 예약
   });
 });
 
+describe('1/14 방 저녁이 일정에서 빠지던 문제 (#477 배포 후 화면 확인)', () => {
+  it('keeps the 17:30 in-room dinner on the timeline and moves a picked 게로 온천가 out of it', async () => {
+    const { dayTimeline } = await import('./schedule.ts');
+    const { PLACES } = await import('./places-data.ts');
+    const day = TRIP.days.find((d) => d.date === '2027-01-14')!;
+    const rows = dayTimeline(day, ['gero-onsen'], PLACES);
+    const dinner = rows.find((r) => r.kind === 'anchor' && /저녁/.test(r.item.title));
+    expect(dinner && dinner.kind === 'anchor' && dinner.time).toBe(17 * 60 + 30);
+    const walk = rows.find((r) => r.kind === 'place' && r.row.id === 'gero-onsen');
+    expect(walk && walk.kind === 'place').toBe(true);
+    const { start, end } = (walk as { row: { start: number; end: number } }).row;
+    const overlaps = start < 19 * 60 && end > 17 * 60 + 30;
+    expect(overlaps, `${start}-${end}`).toBe(false);
+  });
+});
+
 describe('히쓰마부시 (사용자 2026-12-10 "장어덮밥도 먹어야 하는데")', () => {
   it('is in the first plan for 1/15 lunch, on a day the shop is open, before 오스', async () => {
     const { NAGOYA_2027 } = await import('./nagoya-2027.ts');

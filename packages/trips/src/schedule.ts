@@ -24,7 +24,10 @@ export function dayTimeline(
   const anchors = day.plan
     .filter((item) => isAnchor(item) && /^\d{1,2}:\d{2}$/.test(item.time))
     .map((item) => ({ kind: 'anchor' as const, time: toMinutes(item.time), item }));
-  const busy = anchors.map((a) => ({ start: a.time, end: a.time + ANCHOR_MINUTES }));
+  const busy = anchors.map((a) => ({
+    start: a.time,
+    end: a.time + (a.item.minutes ?? ANCHOR_MINUTES),
+  }));
   const rows = scheduleDay(ids, places, day.date, day.start ?? '09:30', busy).map((row) => ({
     kind: 'place' as const,
     row,
