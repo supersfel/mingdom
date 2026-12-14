@@ -256,7 +256,7 @@ export const NAGOYA_2027: Trip = {
       area: 'gero',
       start: '11:40', // after the Hida express arrives
       minutes: 400,
-      title: '게로 온천 1박 (날짜 후보)',
+      title: '게로 온천 1박 · 후가쿠',
       plan: [
         {
           time: '08:00',
@@ -322,9 +322,16 @@ export const NAGOYA_2027: Trip = {
           map: '下呂温泉 冨岳',
         },
         {
+          time: '15:30',
+          title: '온천 거리 산책 · 족욕',
+          place: 'gero-onsen',
+          kind: 'sight',
+          map: 'Gero Onsen',
+        },
+        {
           time: '17:30',
           title: '료칸 저녁 (방에서) 과 온천',
-          place: 'gero-onsen',
+          minutes: 90,
           note: '저녁은 방에서, 17:30~19:00 사이에 시작해야 해요 (늦으면 저녁이 안 나와요). 히다규는 호바미소 구이나 샤부샤부 중 골라요',
           kind: 'food',
         },

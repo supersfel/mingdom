@@ -11,6 +11,8 @@ export interface PlanItem {
   kind?: 'flight' | 'train' | 'bus' | 'stay' | 'food' | 'sight';
   /** Booked and settled. Everything else is still a course candidate. */
   fixed?: boolean;
+  /** How long it keeps the day busy when known (a ryokan dinner); default ANCHOR_MINUTES. */
+  minutes?: number;
   /** Google Maps search text (English or Japanese names find the right place). */
   map?: string;
   /** Places to switch to around this time, e.g. when the castle visit ends early. */
