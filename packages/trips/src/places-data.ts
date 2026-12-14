@@ -718,6 +718,8 @@ const BASE: Place[] = [
     price: '미라칸 1,190엔 전후 (후기 기준)',
     note: '소스가 떨어지면 일찍 닫아요. 휴무일은 자료마다 달라(무휴/월요일) 가기 전 전화 확인. 052-241-5571. 카드 불가.',
     map: 'スパゲッティハウス ヨコイ 住吉本店',
+    // Official address (nagoya-info): 中区栄3-10-11 サントウビル2F.
+    coord: { lat: 35.167332, lng: 136.903412, source: gsi('愛知県名古屋市中区栄三丁目10-11') },
     sources: [nagoyaInfo('gourmet/detail/10/')],
     checked: '2026-12-10',
   },
@@ -738,6 +740,8 @@ const BASE: Place[] = [
       text: '지하철 사카에역 1번 출구 도보 1분',
       source: 'https://www.nagoya-info.jp/gourmet/detail/2/',
     },
+    // Official address (nagoya-info): 中区錦3-14-22 宮木ビル.
+    coord: { lat: 35.170776, lng: 136.905899, source: gsi('愛知県名古屋市中区錦三丁目14-22') },
     sources: [nagoyaInfo('gourmet/detail/2/')],
     checked: '2026-12-10',
   },
@@ -870,6 +874,8 @@ const BASE: Place[] = [
     note: '0576-25-6040. 영업시간이 자료마다 달라요.',
     map: 'ゆあみ屋 下呂',
     access: { text: 'JR 게로역 도보 약 7분', source: 'https://rurubu.jp/andmore/spot/80021390' },
+    // Address (rurubu): 下呂市湯之島801-2; GSI resolves it to lot 801.
+    coord: { lat: 35.809292, lng: 137.241272, source: gsi('岐阜県下呂市湯之島801-2') },
     sources: [
       { label: '기후 관광', url: 'https://www.kankou-gifu.jp/gourmet/detail_965.html' },
       { label: '루루부', url: 'https://rurubu.jp/andmore/spot/80021390' },
