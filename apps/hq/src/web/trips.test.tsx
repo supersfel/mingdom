@@ -40,6 +40,9 @@ function stubApi(initial: { entries?: Entry[]; course?: Record<string, string[]>
       db.course = body.course as Record<string, string[]>;
       return ok({ ok: true });
     }
+    // Same rule as the server (trip-data.ts): time is '' or HH:MM.
+    if (typeof body.time === 'string' && body.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(body.time))
+      return ok({ error: '시간은 HH:MM 형식이에요.' }, 400);
     if (method === 'POST') {
       const row = {
         id: `e${++n}`,
