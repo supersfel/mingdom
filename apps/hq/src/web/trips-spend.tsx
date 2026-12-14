@@ -12,10 +12,9 @@ import {
   yenText,
   type Currency,
   type Money,
-  type Stay,
-  type KnownBooking,
+  type TripBooking,
 } from '@mingdom/trips';
-import { isBooking } from './trips-booking.tsx';
+import { useBookings } from './trips-booking.tsx';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { TripStore } from './trip-store.ts';
 
@@ -41,22 +40,52 @@ const loadRate = () =>
 const moneyLabel = (m: Money | null) =>
   !m ? '' : m.cur === 'KRW' ? `${m.n.toLocaleString('en-US')}원` : yenText(m.n);
 
-/** 엔/원 switch (사용자 2026-12-14: "원이랑 엔 어떤 걸 적든 상관없게"). Typing 원/엔/만 wins over it. */
-function CurrencySwitch({ cur, onChange }: { cur: Currency; onChange: (c: Currency) => void }) {
+/**
+ * An amount box with its currency at the end (사용자 2026-12-14: "원이랑 엔 어떤 걸 적든 상관없게").
+ * Tap the 엔/원 at the end to switch; typing 원, 만, ₩ or 엔 decides by itself.
+ */
+function AmountField({
+  value,
+  onChange,
+  cur,
+  onCur,
+  label,
+  placeholder,
+  inputRef,
+  autoFocus,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  cur: Currency;
+  onCur: (c: Currency) => void;
+  label: string;
+  placeholder: string;
+  inputRef?: React.Ref<HTMLInputElement>;
+  autoFocus?: boolean;
+}) {
+  const shown = parseAmount(value, cur)?.cur ?? cur;
+  const name = shown === 'JPY' ? '엔' : '원';
   return (
-    <div className="cur-switch" role="radiogroup" aria-label="통화">
-      {(['JPY', 'KRW'] as const).map((c) => (
-        <button
-          key={c}
-          type="button"
-          role="radio"
-          aria-checked={cur === c}
-          className={cur === c ? 'is-on' : ''}
-          onClick={() => onChange(c)}
-        >
-          {c === 'JPY' ? '엔' : '원'}
-        </button>
-      ))}
+    <div className="amount">
+      <input
+        ref={inputRef}
+        aria-label={label}
+        inputMode="text"
+        placeholder={placeholder}
+        value={value}
+        maxLength={16}
+        autoFocus={autoFocus}
+        onChange={(e) => onChange(e.target.value)}
+      />
+      <button
+        type="button"
+        className="amount__cur"
+        aria-label={`${name}로 적는 중, 눌러서 ${name === '엔' ? '원' : '엔'}으로 바꾸기`}
+        onClick={() => onCur(shown === 'JPY' ? 'KRW' : 'JPY')}
+      >
+        {name}
+        <span aria-hidden>⇄</span>
+      </button>
     </div>
   );
 }
@@ -64,11 +93,11 @@ function CurrencySwitch({ cur, onChange }: { cur: Currency; onChange: (c: Curren
 export function SpendView({
   date,
   store,
-  stays,
+  bookings = [],
 }: {
   date: string;
   store: TripStore;
-  stays?: { list: Stay[]; known?: KnownBooking[] } | undefined;
+  bookings?: TripBooking[];
 }) {
   const [amount, setAmount] = useState('');
   const [cur, setCur] = useState<Currency>('JPY');
@@ -156,15 +185,14 @@ export function SpendView({
             ))}
           </div>
           <div className="spend__row">
-            <CurrencySwitch cur={cur} onChange={setCur} />
-            <input
-              ref={input}
-              aria-label={`금액 (${cur === 'JPY' ? '엔' : '원'})`}
-              inputMode="text"
-              placeholder={cur === 'JPY' ? '금액 (엔)' : '금액 (원, 12만도 돼요)'}
+            <AmountField
+              inputRef={input}
+              label="금액"
+              placeholder="얼마 썼어요?"
               value={amount}
-              maxLength={16}
-              onChange={(e) => setAmount(e.target.value)}
+              onChange={setAmount}
+              cur={cur}
+              onCur={setCur}
             />
             <button type="submit" disabled={!amount.trim() || busy}>
               적기
@@ -212,7 +240,7 @@ export function SpendView({
           </p>
         )}
       </section>
-      <Prepaid store={store} stays={stays} />
+      <Prepaid store={store} bookings={bookings} />
       {!empty(totals.total) && (
         <section className="spend spend-whole" aria-label="여행 전체 지출">
           <p className="eyebrow">🧾 여행 전체</p>
@@ -244,83 +272,197 @@ export function SpendView({
 }
 
 /**
- * 미리 낸 돈 (사용자 2026-12-14: "비행기값이랑 숙소 지금 예약한 것 정도는 미리 추가해 줄 수 있지
- * 않아?"): the flight and every booking are already listed, only the amount is typed (원 by default).
- * Saved as spend entries on scope 'trip'.
+ * 미리 낸 돈 (사용자 2026-12-14: "미리 낸 돈도 너가 알잖아"): every booking I know about is already a
+ * row (flight, hotels); only the amount is typed, once, in 원 by default. Anything else (보험, eSIM)
+ * is one more row. Saved as spend entries on scope 'trip'.
  */
-function Prepaid({
-  store,
-  stays,
-}: {
-  store: TripStore;
-  stays?: { list: Stay[]; known?: KnownBooking[] } | undefined;
-}) {
+const ICON = { flight: '✈️', stay: '🏨', other: '🎫' } as const;
+
+function Prepaid({ store, bookings }: { store: TripStore; bookings: TripBooking[] }) {
+  const list = useBookings(store, bookings);
   const paid = store.entries.filter((e) => e.kind === 'spend' && e.scope === 'trip');
-  const labels = [
-    '항공권 (인천↔나고야 왕복)',
-    ...store.entries.filter(isBooking).map((e) => `숙소 · ${e.title}`),
-    ...(stays?.known ?? []).flatMap((k) => {
-      const s = stays?.list.find((x) => x.id === k.stayId);
-      return s ? [`숙소 · ${s.name}`] : [];
-    }),
-  ];
-  const todo = [...new Set(labels)].filter((l) => !paid.some((e) => e.title === l));
+  const rows = list.map((b) => ({
+    key: b.key,
+    icon: ICON[b.kind],
+    what: b.kind === 'other' ? b.title : b.what,
+    sub: b.kind === 'other' ? '' : b.title,
+    label: b.kind === 'other' ? b.title : `${b.what} · ${b.title}`,
+  }));
+  const extra = paid.filter((e) => !rows.some((r) => r.label === e.title));
+  const [adding, setAdding] = useState(false);
   return (
     <section className="spend prepaid" aria-label="미리 낸 돈">
-      <p className="eyebrow">✈️ 미리 낸 돈 (여행 전 결제)</p>
-      {paid.length > 0 && (
-        <ul className="spend__list">
-          {paid.map((e) => (
-            <li key={e.id} className="spend__item">
-              <span>
-                {e.title || '기타'} · {moneyLabel(parseSpend(e.body))}
-              </span>
-              <button
-                type="button"
-                className="pack__del"
-                aria-label={`${e.title || '기타'} 지우기`}
-                onClick={() => void store.remove(e.id)}
-              >
-                ✕
-              </button>
-            </li>
-          ))}
-        </ul>
+      <p className="eyebrow">미리 낸 돈</p>
+      <ul className="prepaid__list">
+        {rows.map((r) => (
+          <PrepaidRow
+            key={r.key}
+            icon={r.icon}
+            what={r.what}
+            sub={r.sub}
+            label={r.label}
+            entry={paid.find((e) => e.title === r.label)}
+            store={store}
+          />
+        ))}
+        {extra.map((e) => (
+          <PrepaidRow
+            key={e.id}
+            icon="🧾"
+            what={e.title || '기타'}
+            sub=""
+            label={e.title}
+            entry={e}
+            store={store}
+          />
+        ))}
+      </ul>
+      {adding ? (
+        <PrepaidNew store={store} onDone={() => setAdding(false)} />
+      ) : (
+        <button type="button" className="prepaid__add" onClick={() => setAdding(true)}>
+          + 다른 것 (보험, 유심 등)
+        </button>
       )}
-      {todo.map((l) => (
-        <PrepaidRow key={l} label={l} store={store} />
-      ))}
     </section>
   );
 }
 
-function PrepaidRow({ label, store }: { label: string; store: TripStore }) {
+function PrepaidRow({
+  icon,
+  what,
+  sub,
+  label,
+  entry,
+  store,
+}: {
+  icon: string;
+  what: string;
+  sub: string;
+  label: string;
+  entry: { id: string; body: string } | undefined;
+  store: TripStore;
+}) {
+  const [open, setOpen] = useState(false);
   const [amount, setAmount] = useState('');
   const [cur, setCur] = useState<Currency>('KRW');
   const [error, setError] = useState<string | null>(null);
   const save = async (e: FormEvent) => {
     e.preventDefault();
     const money = parseAmount(amount, cur);
-    if (!money) return setError('금액을 숫자로 적어 주세요. 예: 41만 4천, 207004');
-    setError(
-      await store.add({ kind: 'spend', scope: 'trip', title: label, body: spendBody(money) }),
-    );
+    if (!money) return setError('숫자로 적어 주세요. 예: 41만 4천, 207004');
+    const err = await store.add({
+      kind: 'spend',
+      scope: 'trip',
+      title: label,
+      body: spendBody(money),
+    });
+    setError(err);
+    if (!err) {
+      setOpen(false);
+      setAmount('');
+    }
   };
   return (
-    <form className="prepaid__row" onSubmit={(e) => void save(e)} aria-label={label}>
-      <span className="prepaid__name">{label}</span>
+    <li className="prepaid__item">
+      <div className="prepaid__line">
+        <span className="prepaid__icon" aria-hidden>
+          {icon}
+        </span>
+        <span className="prepaid__text">
+          <b>{what}</b>
+          {sub && <small>{sub}</small>}
+        </span>
+        {entry ? (
+          <span className="prepaid__amt">
+            {moneyLabel(parseSpend(entry.body))}
+            <button
+              type="button"
+              className="pack__del"
+              aria-label={`${what} 금액 지우기`}
+              onClick={() => void store.remove(entry.id)}
+            >
+              ✕
+            </button>
+          </span>
+        ) : (
+          !open && (
+            <button
+              type="button"
+              className="prepaid__ask"
+              aria-label={`${what} 금액 넣기`}
+              onClick={() => setOpen(true)}
+            >
+              금액 넣기
+            </button>
+          )
+        )}
+      </div>
+      {open && !entry && (
+        <form className="spend__row" onSubmit={(e) => void save(e)} aria-label={`${what} 금액`}>
+          <AmountField
+            label={`${what} 금액`}
+            placeholder="얼마였어요?"
+            value={amount}
+            onChange={setAmount}
+            cur={cur}
+            onCur={setCur}
+            autoFocus
+          />
+          <button type="submit" disabled={!amount.trim()}>
+            저장
+          </button>
+        </form>
+      )}
+      {error && (
+        <p className="pack__error" role="alert">
+          {error}
+        </p>
+      )}
+    </li>
+  );
+}
+
+function PrepaidNew({ store, onDone }: { store: TripStore; onDone: () => void }) {
+  const [name, setName] = useState('');
+  const [amount, setAmount] = useState('');
+  const [cur, setCur] = useState<Currency>('KRW');
+  const [error, setError] = useState<string | null>(null);
+  const save = async (e: FormEvent) => {
+    e.preventDefault();
+    const money = parseAmount(amount, cur);
+    if (!name.trim()) return setError('무엇인지 적어 주세요.');
+    if (!money) return setError('금액을 숫자로 적어 주세요.');
+    const err = await store.add({
+      kind: 'spend',
+      scope: 'trip',
+      title: name.trim().slice(0, 40),
+      body: spendBody(money),
+    });
+    setError(err);
+    if (!err) onDone();
+  };
+  return (
+    <form className="prepaid__new" onSubmit={(e) => void save(e)} aria-label="다른 것 넣기">
+      <input
+        aria-label="무엇"
+        placeholder="무엇 (예: 여행자 보험)"
+        value={name}
+        maxLength={40}
+        autoFocus
+        onChange={(e) => setName(e.target.value)}
+      />
       <div className="spend__row">
-        <CurrencySwitch cur={cur} onChange={setCur} />
-        <input
-          aria-label={`${label} 금액`}
-          inputMode="text"
-          placeholder="얼마였나요?"
+        <AmountField
+          label="금액"
+          placeholder="얼마였어요?"
           value={amount}
-          maxLength={16}
-          onChange={(e) => setAmount(e.target.value)}
+          onChange={setAmount}
+          cur={cur}
+          onCur={setCur}
         />
-        <button type="submit" disabled={!amount.trim()}>
-          넣기
+        <button type="submit" disabled={!amount.trim() || !name.trim()}>
+          저장
         </button>
       </div>
       {error && (

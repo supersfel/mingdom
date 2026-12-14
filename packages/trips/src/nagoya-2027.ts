@@ -14,18 +14,34 @@ export const NAGOYA_2027: Trip = {
   stays: {
     nights: STAY_NIGHTS,
     list: STAYS,
-    // 아고다로 예약 (사용자 2026-12-14 캡처). 예약번호는 레포에 두지 않는다.
-    known: [
-      {
-        night: 'nagoya',
-        stayId: 'apa-ekimae',
-        checkIn: '2027-01-12',
-        checkOut: '2027-01-14',
-        room: '트윈룸 (금연)',
-        site: '아고다',
-      },
-    ],
   },
+  // 예약 (사용자 2026-12-14 채팅·캡처). 예약번호는 레포에 두지 않는다: 사용자가 앱에서 넣는다.
+  bookings: [
+    {
+      id: 'flight',
+      kind: 'flight',
+      title: '트리니티항공 인천 ↔ 나고야 왕복',
+      what: '항공권',
+      from: '2027-01-12',
+      to: '2027-01-16',
+      fromTime: '08:00',
+      toTime: '10:55',
+      detail: '가는 편 1/12 08:00 인천 · 오는 편 1/16 10:55 나고야',
+    },
+    {
+      id: 'apa',
+      kind: 'stay',
+      title: '아파 호텔 나고야에키마에',
+      what: '숙소 (첫 2박)',
+      from: '2027-01-12',
+      to: '2027-01-14',
+      fromTime: '15:00',
+      toTime: '10:00',
+      detail: '트윈룸 (금연) · 아고다',
+      night: 'nagoya',
+      stayId: 'apa-ekimae',
+    },
+  ],
   packing: [
     { id: 'passport', text: '여권', why: '남은 유효기간도 확인' },
     { id: 'booking', text: '항공권·숙소 예약 화면 캡처', why: '데이터가 안 될 때 대비' },
@@ -62,7 +78,8 @@ export const NAGOYA_2027: Trip = {
         },
         {
           time: '12:00',
-          title: '숙소에 짐 맡기고 점심',
+          title: '아파 호텔에 짐 맡기고 점심',
+          note: '체크인은 15:00부터라 프런트에 짐만 먼저 맡겨요',
           kind: 'food',
         },
         {

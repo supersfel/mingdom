@@ -38,6 +38,8 @@ import {
   tripStatus,
   type DayBudget,
   type PackItem,
+  type TripBooking,
+  type Stay,
   type Day,
   type Place,
   type PlaceArea,
@@ -288,15 +290,17 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
       ) : view === 'places' ? (
         <Candidates date={day.date} store={store} budgets={budgets} />
       ) : view === 'stay' && trip.stays ? (
-        <StaysView store={store} stays={trip.stays} />
+        <StaysView store={store} stays={trip.stays} bookings={trip.bookings ?? []} />
       ) : view === 'spend' ? (
-        <SpendView date={day.date} store={store} stays={trip.stays} />
+        <SpendView date={day.date} store={store} bookings={trip.bookings ?? []} />
       ) : (
         <TripNotes
           store={store}
           days={trip.days}
           packing={trip.packing ?? []}
           started={status.kind !== 'before'}
+          bookings={trip.bookings ?? []}
+          stays={trip.stays?.list}
         />
       )}
 
@@ -1181,10 +1185,14 @@ function TripNotes({
   days,
   packing,
   started,
+  bookings,
+  stays,
 }: {
   store: TripStore;
   days: Day[];
   packing: readonly PackItem[];
+  bookings: TripBooking[];
+  stays?: Stay[] | undefined;
   /** Once the trip has begun the phrases matter more than packing (#364). */
   started: boolean;
 }) {
@@ -1200,7 +1208,7 @@ function TripNotes({
           지금은 저장소에 연결하지 못했어요. 적은 메모·지출은 이 폰에 두었다가 연결되면 보낼게요.
         </p>
       )}
-      <BookingList store={store} />
+      <BookingList store={store} known={bookings} {...(stays ? { stays } : {})} />
       {started ? (
         <>
           <PhraseCards />

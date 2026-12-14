@@ -78,17 +78,32 @@ const trip: Trip = {
   stays: {
     nights: STAY_NIGHTS,
     list: STAYS,
-    known: [
-      {
-        night: 'nagoya',
-        stayId: 'apa-ekimae',
-        checkIn: '2027-01-12',
-        checkOut: '2027-01-14',
-        room: '트윈룸 (금연)',
-        site: '아고다',
-      },
-    ],
   },
+  bookings: [
+    {
+      id: 'flight',
+      kind: 'flight',
+      title: '트리니티항공 인천 ↔ 나고야 왕복',
+      what: '항공권',
+      from: '2027-01-12',
+      to: '2027-01-16',
+      fromTime: '08:00',
+      toTime: '10:55',
+    },
+    {
+      id: 'apa',
+      kind: 'stay',
+      title: '아파 호텔 나고야에키마에',
+      what: '숙소 (첫 2박)',
+      from: '2027-01-12',
+      to: '2027-01-14',
+      fromTime: '15:00',
+      toTime: '10:00',
+      detail: '트윈룸 (금연) · 아고다',
+      night: 'nagoya',
+      stayId: 'apa-ekimae',
+    },
+  ],
   packing: [
     { id: 'passport', text: '여권', why: '유효기간 확인' },
     { id: 'yen', text: '엔화' },
@@ -321,7 +336,7 @@ describe('trips tab', () => {
     expect(await within(box).findByText('약 9,900원')).toBeInTheDocument();
 
     await user.click(within(box).getByRole('button', { name: '교통' }));
-    await user.type(within(box).getByRole('textbox', { name: '금액 (엔)' }), '800{Enter}');
+    await user.type(within(box).getByRole('textbox', { name: '금액' }), '800{Enter}');
     expect(api.db.entries.at(-1)).toMatchObject({
       kind: 'spend',
       scope: '2027-01-12',
@@ -330,7 +345,7 @@ describe('trips tab', () => {
     });
     expect(await within(box).findByText('¥2,000')).toBeInTheDocument();
 
-    await user.type(within(box).getByRole('textbox', { name: '금액 (엔)' }), '0{Enter}');
+    await user.type(within(box).getByRole('textbox', { name: '금액' }), '0{Enter}');
     expect(within(box).getByRole('alert')).toHaveTextContent('금액');
     expect(api.db.entries).toHaveLength(2);
 
@@ -354,7 +369,7 @@ describe('trips tab', () => {
     await openTrip(user);
     await user.click(screen.getByRole('tab', { name: '지출' }));
     let box = await screen.findByRole('region', { name: '지출' });
-    await user.type(within(box).getByRole('textbox', { name: '금액 (엔)' }), '1500{Enter}');
+    await user.type(within(box).getByRole('textbox', { name: '금액' }), '1500{Enter}');
     expect(await within(box).findByText('¥1,500')).toBeInTheDocument();
     expect(within(box).queryByRole('alert')).toBeNull();
     expect(within(box).getByText(/연결되면 보낼게요/)).toBeInTheDocument();
@@ -1241,8 +1256,8 @@ describe('trips tab', () => {
       await user.click(screen.getByRole('tab', { name: '숙소' }));
       for (const name of ['첫 2박 · 1/12 · 1/13', '게로 1박 · 1/14', '마지막 1박 · 1/15'])
         expect(screen.getByRole('region', { name })).toBeInTheDocument();
-      const first = screen.getByRole('region', { name: '첫 2박 · 1/12 · 1/13' });
-      const map = await within(first).findByRole('region', { name: '첫 2박 · 1/12 · 1/13 지도' });
+      const first = screen.getByRole('region', { name: '마지막 1박 · 1/15' });
+      const map = await within(first).findByRole('region', { name: '마지막 1박 · 1/15 지도' });
       expect(await within(map).findByText('나고야성')).toBeInTheDocument();
       expect(within(map).getByText('다이와')).toBeInTheDocument();
       expect(within(map).getByText('JR 게이트')).toBeInTheDocument();
@@ -1253,7 +1268,7 @@ describe('trips tab', () => {
       within(map).getByTitle('오아시스21').focus();
       await user.keyboard('{Enter}');
       const card = within(first).getByRole('article', { name: '오아시스21 설명' });
-      expect(card).toHaveTextContent(/다이와에서 약 \d+분/);
+      expect(card).toHaveTextContent(/에서 약 \d+분/);
       expect(card).toHaveTextContent('♥ 고른 곳');
       within(map)
         .getByTitle(/도미인/)
@@ -1265,70 +1280,98 @@ describe('trips tab', () => {
       );
     });
 
-    it('pastes a booking confirmation once: fields filled, saved, night marked booked (사용자 2026-12-14)', async () => {
+    it('shows what I already booked as done, no tap: hotel, flight, and the 미리 낸 돈 rows (사용자 2026-12-14)', async () => {
       const { db } = stubApi();
       const user = userEvent.setup();
       show();
       await openTrip(user);
       await user.click(screen.getByRole('tab', { name: '숙소' }));
-      await user.click(screen.getByRole('button', { name: /예약 넣기/ }));
-      const box = screen.getByRole('region', { name: '예약 넣기' });
-      const paste = within(box).getByRole('textbox', { name: /예약 링크나 확인/ });
-      await user.click(paste);
-      await user.paste(
-        '예약 번호 1810134848\n2027년 1월 12일 (화) 체크인 → 2027년 1월 14일 (목) 체크아웃\nAPA Hotel Nagoya Ekimae 트윈룸 (금연)\nhttps://www.agoda.com/trips/shared/abc',
-      );
-      expect(within(box).getByRole('combobox', { name: '숙소' })).toHaveValue('apa-ekimae');
-      expect(within(box).getByLabelText('체크인·출발')).toHaveValue('2027-01-12');
-      expect(within(box).getByLabelText('예약번호')).toHaveValue('1810134848');
-      expect(within(box).getByText(/첫 2박 · 1\/12 · 1\/13/)).toBeInTheDocument();
-      await user.click(within(box).getByRole('button', { name: '예약 저장' }));
-      expect(db.course['stay:nagoya']).toEqual(['apa-ekimae', 'booked']);
       const first = screen.getByRole('region', { name: '첫 2박 · 1/12 · 1/13' });
-      const card = await within(first).findByRole('article', { name: /아파 호텔.*예약/ });
-      expect(card).toHaveTextContent('1/12(화) → 1/14(목)');
-      expect(card).toHaveTextContent('트윈룸');
-      expect(within(card).getByRole('button', { name: '예약번호 1810134848' })).toBeInTheDocument();
-      expect(within(card).getByRole('link', { name: /예약 보기/ })).toHaveAttribute(
-        'href',
-        'https://www.agoda.com/trips/shared/abc',
+      const card = within(first).getByRole('article', { name: '아파 호텔 나고야에키마에 예약' });
+      expect(card).toHaveTextContent('✓ 예약 완료');
+      expect(card).toHaveTextContent('1/12(화) 15:00 → 1/14(목) 10:00');
+      expect(card).toHaveTextContent('트윈룸 (금연) · 아고다');
+      // the other hotels and the map wait behind one row
+      expect(within(first).queryByRole('region', { name: /지도$/ })).toBeNull();
+      expect(within(first).queryByRole('button', { name: '여기로 할래요' })).toBeNull();
+      await user.click(within(first).getByRole('button', { name: /지도 · 다른 숙소 \d+곳 보기/ }));
+      expect(await within(first).findByRole('region', { name: /지도$/ })).toBeInTheDocument();
+
+      // the booking number is one small field
+      await user.click(within(card).getByRole('button', { name: '+ 예약번호' }));
+      await user.type(within(card).getByRole('textbox', { name: '예약번호' }), '1810134848{Enter}');
+      expect(db.entries.find((e) => e.scope === 'booking:nagoya')?.body).toContain(
+        '예약번호 1810134848',
       );
+      expect(
+        await within(first).findByRole('button', { name: '예약번호 1810134848 복사' }),
+      ).toBeInTheDocument();
+
       await user.click(screen.getByRole('tab', { name: '메모' }));
       const list = screen.getByRole('region', { name: '예약' });
-      expect(within(list).getByRole('article', { name: /아파 호텔.*예약/ })).toBeInTheDocument();
+      const cards = within(list).getAllByRole('article');
+      expect(cards.map((c) => c.getAttribute('aria-label'))).toEqual([
+        '아파 호텔 나고야에키마에 예약',
+        '트리니티항공 인천 ↔ 나고야 왕복 예약',
+      ]);
+      expect(cards[1]).toHaveTextContent('1/12(화) 08:00 → 1/16(토) 10:55');
+
+      await user.click(screen.getByRole('tab', { name: '지출' }));
+      const pre = screen.getByRole('region', { name: '미리 낸 돈' });
+      expect(pre).toHaveTextContent('항공권');
+      await user.click(within(pre).getByRole('button', { name: '숙소 (첫 2박) 금액 넣기' }));
+      await user.type(within(pre).getByRole('textbox', { name: '숙소 (첫 2박) 금액' }), '41만 4천');
+      await user.click(within(pre).getByRole('button', { name: '저장' }));
+      expect(db.entries.find((e) => e.scope === 'trip')).toMatchObject({
+        kind: 'spend',
+        title: '숙소 (첫 2박) · 아파 호텔 나고야에키마에',
+        body: '₩414000',
+      });
+      expect(pre).toHaveTextContent('414,000원');
+      expect(within(pre).getByRole('button', { name: '항공권 금액 넣기' })).toBeInTheDocument();
     });
 
-    it('offers the booking I already told about as one tap (사용자 2026-12-14)', async () => {
+    it('spend: yen or won in one box, the 엔/원 at its end switches (사용자 2026-12-14)', async () => {
+      stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '지출' }));
+      const day = screen.getByRole('region', { name: '지출' });
+      await user.type(within(day).getByRole('textbox', { name: '금액' }), '15000원{Enter}');
+      expect(day).toHaveTextContent('15,000원');
+      await user.click(within(day).getByRole('button', { name: /엔로 적는 중/ }));
+      await user.type(within(day).getByRole('textbox', { name: '금액' }), '2000{Enter}');
+      expect(day).toHaveTextContent('2,000원');
+    });
+
+    it('pastes a booking once: a short summary of what was read, then save (사용자 2026-12-14)', async () => {
       const { db } = stubApi();
       const user = userEvent.setup();
       show();
       await openTrip(user);
       await user.click(screen.getByRole('tab', { name: '숙소' }));
-      const first = screen.getByRole('region', { name: '첫 2박 · 1/12 · 1/13' });
-      expect(first).toHaveTextContent('아고다로 예약하신 아파 호텔 나고야에키마에');
-      await user.click(within(first).getByRole('button', { name: '내 예약으로 넣기' }));
-      expect(db.course['stay:nagoya']).toEqual(['apa-ekimae', 'booked']);
+      const gero = screen.getByRole('region', { name: '게로 1박 · 1/14' });
+      await user.click(within(gero).getByRole('button', { name: '예약했어요 · 예약 내용 넣기' }));
+      const box = within(gero).getByRole('region', { name: '예약 넣기' });
+      // no form wall: one box and the summary
+      expect(within(box).queryByRole('combobox')).toBeNull();
+      expect(within(box).queryByLabelText('시작')).toBeNull();
+      await user.click(within(box).getByRole('textbox', { name: '예약 내용' }));
+      await user.paste(
+        '水明館 予約番号 77123\n2027年1月14日 チェックイン 2027年1月15日 チェックアウト\nhttps://www.jalan.net/yad1/',
+      );
+      expect(box).toHaveTextContent('스이메이칸');
+      expect(box).toHaveTextContent('1/14(목) → 1/15(금)');
+      expect(box).toHaveTextContent('77123');
+      await user.click(within(box).getByRole('button', { name: '저장' }));
+      expect(db.course['stay:gero']).toEqual(['suimeikan', 'booked']);
       expect(
-        await within(first).findByRole('article', { name: /아파 호텔.*예약/ }),
-      ).toHaveTextContent('1/12(화) → 1/14(목)');
-      await user.click(screen.getByRole('tab', { name: '지출' }));
-      const pre = screen.getByRole('region', { name: '미리 낸 돈' });
-      const hotel = within(pre).getByRole('form', { name: '숙소 · 아파 호텔 나고야에키마에' });
-      await user.type(within(hotel).getByRole('textbox'), '41만 4천');
-      await user.click(within(hotel).getByRole('button', { name: '넣기' }));
-      expect(db.entries.find((e) => e.scope === 'trip')).toMatchObject({
-        kind: 'spend',
-        title: '숙소 · 아파 호텔 나고야에키마에',
-        body: '₩414000',
-      });
-      expect(pre).toHaveTextContent('숙소 · 아파 호텔 나고야에키마에 · 414,000원');
-      const day = screen.getByRole('region', { name: '지출' });
-      await user.click(within(day).getByRole('radio', { name: '원' }));
-      await user.type(within(day).getByRole('textbox', { name: '금액 (원)' }), '15000{Enter}');
-      expect(day).toHaveTextContent('15,000원');
+        await within(gero).findByRole('article', { name: '스이메이칸 예약' }),
+      ).toHaveTextContent('1/14(목) → 1/15(금)');
     });
 
-    it('keeps my choice and booking per night group, and how to book', async () => {
+    it('a chosen hotel is preset when I say I booked it; how to book stays folded', async () => {
       const { db } = stubApi();
       const user = userEvent.setup();
       show();
@@ -1344,14 +1387,15 @@ describe('trips tab', () => {
       );
       await user.click(within(gero).getByRole('button', { name: '여기로 할래요' }));
       expect(db.course['stay:gero']).toEqual(['suimeikan']);
-      expect(within(gero).getByRole('status')).toHaveTextContent('예약 전');
-      await user.click(within(gero).getByRole('button', { name: '예약했어요' }));
+      expect(within(gero).getByRole('status')).toHaveTextContent('고른 곳');
+      await user.click(within(gero).getByRole('button', { name: '예약했어요 · 예약 내용 넣기' }));
+      const box = within(gero).getByRole('region', { name: '예약 넣기' });
+      expect(box).toHaveTextContent('스이메이칸');
+      await user.click(within(box).getByRole('button', { name: '저장' }));
       expect(db.course['stay:gero']).toEqual(['suimeikan', 'booked']);
-      expect(within(gero).getByRole('status')).toHaveTextContent('예약 완료');
-      const last = screen.getByRole('region', { name: '마지막 1박 · 1/15' });
-      await user.click(within(last).getByRole('button', { name: /JR 게이트타워.*지도에서 보기/ }));
-      await user.click(within(last).getByRole('button', { name: '여기로 할래요' }));
-      expect(db.course['stay:last']).toEqual(['jr-gate-tower']);
+      expect(
+        await within(gero).findByRole('article', { name: '스이메이칸 예약' }),
+      ).toBeInTheDocument();
       const how = screen.getByRole('region', { name: '예약하는 법' });
       await user.click(within(how).getByRole('button', { name: '예약하는 법' }));
       expect(within(how).getAllByRole('listitem').length).toBeGreaterThanOrEqual(4);

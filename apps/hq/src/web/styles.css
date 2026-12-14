@@ -5702,94 +5702,230 @@ button.meal-picks__label[aria-expanded='true'] {
   justify-content: flex-end;
   gap: 8px;
 }
-.booking-card {
+/* 예약 완료 카드 (사용자 2026-12-14: 예약한 건 알아서) */
+.booked {
   display: grid;
-  gap: 6px;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--card);
+  gap: 4px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--green-soft, var(--press));
 }
-.booking-card p {
+.booked p,
+.booked h3 {
   margin: 0;
 }
-.booking-card__top {
+.booked__top {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  font-size: 16px;
+  gap: 8px;
 }
-.booking-card__when {
+.booked__icon {
+  font-size: 18px;
+}
+.booked__title {
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.booked__when {
   font-size: 15px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
-.booking-card__when span {
-  font-weight: 500;
-  color: var(--sub);
-}
-.booking-card__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.booking-card__remove {
-  margin-left: auto;
-}
-.booking-offer {
-  display: grid;
-  gap: 10px;
-  padding: 14px;
-  border-radius: 14px;
-  background: var(--press);
-}
-.booking-offer p {
-  display: grid;
-  gap: 2px;
-  margin: 0;
-}
-.booking-offer span {
+.booked__detail {
   font-size: 14px;
   color: var(--sub);
+  line-height: 1.45;
 }
-.booking-offer .notes__save {
-  justify-self: start;
+.booked__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
 }
-/* 원/엔 (사용자 2026-12-14) */
-.cur-switch {
-  display: inline-flex;
+.booked__remove {
+  margin-left: auto;
+}
+.booked__number {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.booked__number input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+}
+.stays__more {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--press);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  text-align: left;
+}
+.booking-paste__head {
+  display: flex;
   align-items: center;
-  flex: none;
-  padding: 3px;
+  justify-content: space-between;
+  gap: 8px;
+}
+.booking-paste__ask {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+.booking-paste__read {
+  display: grid;
+  gap: 0;
+  margin: 0;
   border-radius: 12px;
   background: var(--press);
+  padding: 4px 12px;
 }
-.cur-switch button {
-  min-width: 40px;
-  padding: 0 10px;
-  border: 0;
-  background: transparent;
-  min-height: 38px;
-  border-radius: 9px;
-  font-size: 15px;
+.booking-paste__read > div {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 0;
+}
+.booking-paste__read > div + div {
+  border-top: 1px solid var(--line);
+}
+.booking-paste__read dt {
+  font-size: 13px;
   font-weight: 700;
   color: var(--sub);
 }
-.cur-switch button.is-on {
-  background: var(--card);
-  color: var(--text);
-  box-shadow: var(--shadow);
+.booking-paste__read dd {
+  margin: 0;
+  font-size: 15px;
 }
-.prepaid {
-  display: grid;
-  gap: 12px;
-}
-.prepaid__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+.booking-paste__pick {
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
-.prepaid__name {
+/* 금액 칸: 끝의 엔/원을 눌러 바꾼다 (사용자 2026-12-14) */
+.amount {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+.spend__row .amount input {
+  padding-right: 68px;
+}
+.amount__cur {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--press);
+  color: var(--text);
   font-size: 15px;
+  font-weight: 800;
+}
+.amount__cur span {
+  font-size: 12px;
+  color: var(--sub);
+}
+.prepaid {
+  gap: 8px;
+}
+.prepaid__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prepaid__item {
+  display: grid;
+  gap: 8px;
+  padding: 10px 0;
+}
+.prepaid__item + .prepaid__item {
+  border-top: 1px solid var(--line);
+}
+.prepaid__line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.prepaid__icon {
+  font-size: 20px;
+}
+.prepaid__text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.prepaid__text b {
+  font-size: 15px;
+}
+.prepaid__text small {
+  font-size: 13px;
+  color: var(--sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.prepaid__amt {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.prepaid__ask {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--press);
+  color: var(--primary-text, var(--text));
+  font-size: 14px;
+  font-weight: 800;
+}
+.prepaid__add {
+  justify-self: start;
+  min-height: 40px;
+  padding: 0 4px;
+  color: var(--sub);
+  font-size: 14px;
   font-weight: 700;
+}
+.prepaid__new {
+  display: grid;
+  gap: 8px;
+}
+.prepaid__new > input {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
+  font-size: 16px;
+}
+.booking-paste__head .tool-chip {
+  flex: none;
+  white-space: nowrap;
 }

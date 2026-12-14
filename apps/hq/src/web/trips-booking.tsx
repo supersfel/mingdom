@@ -1,38 +1,50 @@
 import {
+  BOOKING_PREFIX,
   STAYS,
   STAY_NIGHTS,
   bookingNight,
+  bookingScope,
   chooseStay,
+  mapUrl,
   markBooked,
+  mergeBookings,
   parseBooking,
-  type KnownBooking,
+  type BookingView,
   type Stay,
   type StayNight,
+  type TripBooking,
 } from '@mingdom/trips';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { Entry, TripStore } from './trip-store.ts';
 
 /**
- * Bookings (사용자 2026-12-14: "여행 관련 메모에 이런 거 넣기 편하게"): paste a confirmation mail,
- * message or booking-site link once; the hotel, dates and booking number are read out for a check,
- * and saving marks that night group 예약 완료. Stored as a trip entry (scope `booking:<night>`),
- * on our server only, never in the repo.
+ * Bookings (사용자 2026-12-14: "여행 관련 메모에 이런 거 넣기 편하게", "미리 낸 돈도 너가 알잖아").
+ * What I already know (the flight, the Agoda hotel) shows as 예약 완료 with no tap. Anything else is
+ * one paste: the text is read and shown back as a short summary to save; fields only on request.
+ * Saved on our server only (scope `booking:<night|id|other>`), never in the repo.
  */
-export const BOOKING_PREFIX = 'booking:';
+export { BOOKING_PREFIX };
 export const isBooking = (e: Entry) => e.scope.startsWith(BOOKING_PREFIX);
 
 const DAY = ['일', '월', '화', '수', '목', '금', '토'];
-const short = (iso: string) => {
+export const shortDay = (iso: string) => {
   const d = new Date(`${iso}T00:00:00Z`);
   return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${DAY[d.getUTCDay()]})`;
 };
 
-/** Save a booking entry and mark that night group 예약 완료. Resolves to an error or null. */
+/** Known and saved bookings as one list. */
+export function useBookings(store: TripStore, known: readonly TripBooking[] = []): BookingView[] {
+  const saved = store.entries;
+  return useMemo(() => mergeBookings(known, saved.filter(isBooking)), [known, saved]);
+}
+
+/** Save a booking entry; a hotel booking also marks its night group. Resolves to an error or null. */
 export async function saveBooking(
   store: TripStore,
   b: {
     title: string;
-    night: StayNight['id'] | null;
+    scope: string;
+    night?: StayNight['id'] | null;
     stayId?: string;
     checkIn?: string;
     checkOut?: string;
@@ -51,7 +63,7 @@ export async function saveBooking(
     .join('\n');
   const err = await store.add({
     kind: b.url ? 'link' : 'note',
-    scope: `${BOOKING_PREFIX}${b.stayId && b.night ? b.night : 'other'}`,
+    scope: b.scope,
     title: b.title,
     body,
     url: b.url ?? '',
@@ -62,134 +74,226 @@ export async function saveBooking(
   return err;
 }
 
-/** A booking I already know about (from the chat), offered as one tap. */
-export function KnownBookingOffer({
+const ICON = { flight: '✈️', stay: '🏨', other: '🎫' } as const;
+
+/**
+ * One booking, ready to show at the counter: what, when, the booking number (copy), the site.
+ * A known booking without a number offers one small field for it.
+ */
+export function BookedCard({
+  b,
   store,
-  known,
   stay,
+  known,
 }: {
+  b: BookingView;
   store: TripStore;
-  known: KnownBooking;
-  stay: Stay;
+  stay?: Stay | undefined;
+  known?: TripBooking | undefined;
 }) {
+  const [copied, setCopied] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const [number, setNumber] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const when = (iso: string, time?: string) => `${shortDay(iso)}${time ? ` ${time}` : ''}`;
+  const saveNumber = async () => {
+    const n = number.trim();
+    if (!n || !known) return;
+    const err = await saveBooking(store, {
+      title: known.title,
+      scope: bookingScope(known),
+      ...(known.from ? { checkIn: known.from, checkOut: known.to } : {}),
+      number: n,
+    });
+    setError(err);
+    if (!err) setAdding(false);
+  };
   return (
-    <div className="booking-offer">
-      <p>
-        <b>
-          {known.site ? `${known.site}로 ` : ''}예약하신 {stay.name}
-        </b>
-        <span>
-          {short(known.checkIn)} → {short(known.checkOut)}
-          {known.room && ` · ${known.room}`}
+    <article className="booked" aria-label={`${b.title} 예약`}>
+      <p className="booked__top">
+        <span className="booked__icon" aria-hidden>
+          {ICON[b.kind]}
         </span>
+        <span className="tag tag--green">✓ 예약 완료</span>
       </p>
-      <button
-        type="button"
-        className="notes__save"
-        onClick={() =>
-          void saveBooking(store, {
-            title: stay.name,
-            night: known.night,
-            stayId: stay.id,
-            checkIn: known.checkIn,
-            checkOut: known.checkOut,
-            ...(known.room ? { room: known.room } : {}),
-            ...(known.site ? { site: known.site } : {}),
-          }).then(setError)
-        }
-      >
-        내 예약으로 넣기
-      </button>
+      <h3 className="booked__title">{b.title}</h3>
+      {b.from && (
+        <p className="booked__when">
+          {when(b.from, b.fromTime)}
+          {b.to && ` → ${when(b.to, b.toTime)}`}
+        </p>
+      )}
+      {b.detail && <p className="booked__detail">{b.detail}</p>}
+      {stay && <p className="booked__detail">{stay.near}</p>}
+      {adding ? (
+        <form
+          className="booked__number"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void saveNumber();
+          }}
+        >
+          <input
+            aria-label="예약번호"
+            placeholder="예약번호"
+            value={number}
+            maxLength={40}
+            autoFocus
+            onChange={(e) => setNumber(e.target.value)}
+          />
+          <button type="submit" className="notes__save" disabled={!number.trim()}>
+            저장
+          </button>
+        </form>
+      ) : (
+        <div className="booked__actions">
+          {b.number ? (
+            <button
+              type="button"
+              className="tool-chip"
+              onClick={() =>
+                void navigator.clipboard?.writeText(b.number!).then(
+                  () => setCopied(true),
+                  () => setCopied(false),
+                )
+              }
+            >
+              {copied ? '복사했어요' : `예약번호 ${b.number} 복사`}
+            </button>
+          ) : (
+            known && (
+              <button type="button" className="tool-chip" onClick={() => setAdding(true)}>
+                + 예약번호
+              </button>
+            )
+          )}
+          {stay && (
+            <a
+              className="tool-chip"
+              href={mapUrl(stay.map)}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              구글맵
+            </a>
+          )}
+          {b.url && (
+            <a className="tool-chip" href={b.url} target="_blank" rel="noreferrer noopener">
+              예약 보기
+            </a>
+          )}
+          {b.entryId && !known && (
+            <button
+              type="button"
+              className="tool-chip booked__remove"
+              onClick={() => {
+                if (confirm('이 예약을 지울까요?')) void store.remove(b.entryId!);
+              }}
+            >
+              지우기
+            </button>
+          )}
+        </div>
+      )}
       {error && (
         <p className="booking-paste__error" role="alert">
           {error}
         </p>
       )}
-    </div>
+    </article>
   );
 }
 
+/**
+ * Paste once (사용자 2026-12-14 "폼이 복잡하면 어떻게 쓰냐"): one box, then a short summary of what
+ * was read to save. The hotel is a tap when it was not recognized; dates and number are only edited
+ * on request.
+ */
 export function BookingPaste({
   store,
   stays = STAYS,
   nights = STAY_NIGHTS,
+  night: only,
+  preset,
+  label = '+ 예약 넣기',
 }: {
   store: TripStore;
   stays?: readonly Stay[];
   nights?: readonly StayNight[];
+  /** Restrict to one night group (the hotel choice shows only its candidates). */
+  night?: StayNight['id'];
+  /** The hotel already chosen for that night. */
+  preset?: string | undefined;
+  label?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState('');
-  const [form, setForm] = useState({
-    stayId: '',
-    title: '',
-    checkIn: '',
-    checkOut: '',
-    number: '',
-    room: '',
-    url: '',
-    site: '',
-  });
+  const [fix, setFix] = useState(false);
+  const empty = { stayId: null as string | null, title: '', checkIn: '', checkOut: '', number: '' };
+  const [form, setForm] = useState(empty);
+  const [extra, setExtra] = useState({ room: '', url: '', site: '' });
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
+  const pool = only ? stays.filter((s) => s.nights.includes(only)) : stays;
   const read = (next: string) => {
     setText(next);
-    const b = parseBooking(next, stays);
+    const b = parseBooking(next, pool);
     setForm((f) => ({
       ...f,
       stayId: b.stayId ?? f.stayId,
       checkIn: b.checkIn ?? f.checkIn,
       checkOut: b.checkOut ?? f.checkOut,
       number: b.number ?? f.number,
-      room: b.room ?? f.room,
-      url: b.url ?? f.url,
-      site: b.site ?? f.site,
     }));
+    setExtra((x) => ({
+      room: b.room ?? x.room,
+      url: b.url ?? x.url,
+      site: b.site ?? x.site,
+    }));
+  };
+  const paste = async () => {
+    try {
+      const t = await navigator.clipboard.readText();
+      if (t) read(t);
+    } catch {
+      setError('붙여넣기가 막혀 있어요. 아래 칸을 길게 눌러 붙여 넣어 주세요.');
+    }
   };
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
-  const stay = stays.find((s) => s.id === form.stayId);
-  const night = form.checkIn ? bookingNight(form.checkIn, nights) : null;
+  // null: the hotel chosen for this night (it can change after this box is first drawn)
+  const stay = pool.find((s) => s.id === (form.stayId ?? preset));
+  const night = only ?? (form.checkIn ? bookingNight(form.checkIn, nights) : null);
+  const close = () => {
+    setOpen(false);
+    setText('');
+    setFix(false);
+    setForm(empty);
+    setExtra({ room: '', url: '', site: '' });
+    setError(null);
+  };
   const save = async () => {
     const title = stay?.name ?? form.title.trim();
-    if (!title) return setError('숙소나 예약 이름을 골라 주세요.');
+    if (!title) return setError(only ? '어느 숙소인지 골라 주세요.' : '무슨 예약인지 적어 주세요.');
     const err = await saveBooking(store, {
       title,
+      scope: `${BOOKING_PREFIX}${stay && night ? night : 'other'}`,
       night,
       ...(stay ? { stayId: stay.id } : {}),
       checkIn: form.checkIn,
       checkOut: form.checkOut,
-      number: form.number,
-      room: form.room,
-      site: form.site,
-      url: form.url,
+      number: form.number.trim(),
+      ...extra,
     });
     if (err) return setError(err);
-    setSaved(
-      stay && night
-        ? `${nights.find((n) => n.id === night)?.label}에 예약 완료로 넣었어요`
-        : '예약을 저장했어요',
-    );
-    setError(null);
-    setText('');
-    setForm({
-      stayId: '',
-      title: '',
-      checkIn: '',
-      checkOut: '',
-      number: '',
-      room: '',
-      url: '',
-      site: '',
-    });
-    setOpen(false);
+    setSaved(`${title} 예약을 넣었어요`);
+    close();
   };
   if (!open)
     return (
       <div className="booking-paste">
         <button type="button" className="booking-paste__open" onClick={() => setOpen(true)}>
-          + 예약 넣기 <span>링크나 확인 메일·문자를 붙여 넣으면 알아서 채워요</span>
+          {label}
         </button>
         {saved && (
           <p className="booking-paste__done" role="status">
@@ -198,65 +302,103 @@ export function BookingPaste({
         )}
       </div>
     );
+  const read1 = Boolean(text.trim());
   return (
     <section className="booking-paste is-open" aria-label="예약 넣기">
-      <label className="booking-paste__field">
-        <span>예약 링크나 확인 메일·문자</span>
-        <textarea
-          rows={4}
-          value={text}
-          placeholder="예: 아고다 '예약 확정' 화면 글자나 공유 링크를 통째로 붙여 넣기"
-          onChange={(e) => read(e.target.value)}
-        />
-      </label>
-      <div className="booking-paste__grid">
-        <label>
-          <span>숙소</span>
-          <select value={form.stayId} onChange={set('stayId')}>
-            <option value="">직접 입력 (항공·투어 등)</option>
-            {stays.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        {!stay && (
-          <label>
-            <span>이름</span>
-            <input
-              value={form.title}
-              onChange={set('title')}
-              placeholder="예: 진에어 LJ 인천→나고야"
-            />
-          </label>
-        )}
-        <label>
-          <span>체크인·출발</span>
-          <input type="date" value={form.checkIn} onChange={set('checkIn')} />
-        </label>
-        <label>
-          <span>체크아웃·도착</span>
-          <input type="date" value={form.checkOut} onChange={set('checkOut')} />
-        </label>
-        <label>
-          <span>예약번호</span>
-          <input value={form.number} onChange={set('number')} inputMode="text" />
-        </label>
-        <label>
-          <span>객실</span>
-          <input value={form.room} onChange={set('room')} placeholder="예: 트윈룸 (금연)" />
-        </label>
-        <label className="booking-paste__wide">
-          <span>링크</span>
-          <input type="url" value={form.url} onChange={set('url')} />
-        </label>
+      <div className="booking-paste__head">
+        <p className="booking-paste__ask">확인 메일·문자나 예약 링크를 붙여 넣어 주세요</p>
+        {typeof navigator !== 'undefined' &&
+          typeof navigator.clipboard?.readText === 'function' && (
+            <button type="button" className="tool-chip" onClick={() => void paste()}>
+              붙여넣기
+            </button>
+          )}
       </div>
-      {stay && night && (
-        <p className="booking-paste__hint">
-          저장하면 <b>{nights.find((n) => n.id === night)?.label}</b>에 “{stay.short} 예약 완료”로
-          표시돼요.
-        </p>
+      <textarea
+        aria-label="예약 내용"
+        rows={3}
+        value={text}
+        placeholder="예약 확정 화면의 글자를 통째로"
+        onChange={(e) => read(e.target.value)}
+      />
+
+      {(read1 || only) && (
+        <dl className="booking-paste__read" aria-label="읽은 내용">
+          <div>
+            <dt>{only ? '숙소' : '예약'}</dt>
+            <dd>
+              {stay ? (
+                <b>{stay.name}</b>
+              ) : pool.length > 0 && (only || night) ? (
+                <span className="booking-paste__pick" role="group" aria-label="어느 숙소예요?">
+                  {pool
+                    .filter((s) => !night || s.nights.includes(night))
+                    .map((s) => (
+                      <button
+                        key={s.id}
+                        type="button"
+                        className="trip-chip"
+                        onClick={() => setForm((f) => ({ ...f, stayId: s.id }))}
+                      >
+                        {s.short}
+                      </button>
+                    ))}
+                </span>
+              ) : (
+                <input
+                  aria-label="예약 이름"
+                  value={form.title}
+                  placeholder="예: 시라카와고 버스투어"
+                  onChange={set('title')}
+                />
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>날짜</dt>
+            <dd>
+              {form.checkIn
+                ? `${shortDay(form.checkIn)}${form.checkOut ? ` → ${shortDay(form.checkOut)}` : ''}`
+                : '못 찾았어요'}
+            </dd>
+          </div>
+          <div>
+            <dt>예약번호</dt>
+            <dd>{form.number || '못 찾았어요'}</dd>
+          </div>
+          {extra.room && (
+            <div>
+              <dt>객실</dt>
+              <dd>{extra.room}</dd>
+            </div>
+          )}
+        </dl>
+      )}
+
+      {fix && (
+        <div className="booking-paste__grid">
+          <label>
+            <span>시작</span>
+            <input type="date" value={form.checkIn} onChange={set('checkIn')} />
+          </label>
+          <label>
+            <span>끝</span>
+            <input type="date" value={form.checkOut} onChange={set('checkOut')} />
+          </label>
+          <label className="booking-paste__wide">
+            <span>예약번호</span>
+            <input value={form.number} onChange={set('number')} />
+          </label>
+          {stay && (
+            <button
+              type="button"
+              className="tool-chip booking-paste__wide"
+              onClick={() => setForm((f) => ({ ...f, stayId: '' }))}
+            >
+              다른 숙소로 바꾸기
+            </button>
+          )}
+        </div>
       )}
       {error && (
         <p className="booking-paste__error" role="alert">
@@ -264,84 +406,51 @@ export function BookingPaste({
         </p>
       )}
       <div className="booking-paste__actions">
-        <button type="button" className="tool-chip" onClick={() => setOpen(false)}>
+        <button type="button" className="tool-chip" onClick={close}>
           닫기
         </button>
-        <button type="button" className="notes__save" onClick={() => void save()}>
-          예약 저장
+        {!fix && (read1 || only) && (
+          <button type="button" className="tool-chip" onClick={() => setFix(true)}>
+            고치기
+          </button>
+        )}
+        <button
+          type="button"
+          className="notes__save"
+          disabled={!stay && !form.title.trim()}
+          onClick={() => void save()}
+        >
+          저장
         </button>
       </div>
     </section>
   );
 }
 
-/** A saved booking: what, when, booking number (copy), and the site link. */
-export function BookingCard({ entry, store }: { entry: Entry; store: TripStore }) {
-  const [copied, setCopied] = useState(false);
-  const [from, to] = entry.time.split('~');
-  const number = /예약번호 (\S+)/.exec(entry.body)?.[1];
-  const rest = entry.body
-    .split('\n')
-    .filter((l) => !l.startsWith('예약번호'))
-    .map((l) => l.replace(/^(객실|예약) /, ''))
-    .join(' · ');
-  return (
-    <article className="booking-card" aria-label={`${entry.title} 예약`}>
-      <p className="booking-card__top">
-        <span className="tag tag--green">✓ 예약 완료</span>
-        <strong>{entry.title}</strong>
-      </p>
-      {from && (
-        <p className="booking-card__when">
-          {short(from)}
-          {to && ` → ${short(to)}`}
-          {rest && <span> · {rest}</span>}
-        </p>
-      )}
-      <div className="booking-card__actions">
-        {number && (
-          <button
-            type="button"
-            className="tool-chip"
-            onClick={() =>
-              void navigator.clipboard?.writeText(number).then(
-                () => setCopied(true),
-                () => setCopied(false),
-              )
-            }
-          >
-            {copied ? '복사했어요' : `예약번호 ${number}`}
-          </button>
-        )}
-        {entry.url && (
-          <a className="tool-chip" href={entry.url} target="_blank" rel="noreferrer noopener">
-            예약 보기 ›
-          </a>
-        )}
-        <button
-          type="button"
-          className="tool-chip booking-card__remove"
-          onClick={() => {
-            if (confirm('이 예약 메모를 지울까요?')) void store.remove(entry.id);
-          }}
-        >
-          지우기
-        </button>
-      </div>
-    </article>
-  );
-}
-
-/** Every booking in one place (메모 탭), with the paste box. */
-export function BookingList({ store }: { store: TripStore }) {
-  const list = store.entries.filter(isBooking).sort((a, b) => a.time.localeCompare(b.time));
+/** Every booking in one place (메모 탭): known ones first by date, then a paste box for the rest. */
+export function BookingList({
+  store,
+  known = [],
+  stays = STAYS,
+}: {
+  store: TripStore;
+  known?: readonly TripBooking[];
+  stays?: readonly Stay[];
+}) {
+  const list = useBookings(store, known);
   return (
     <section className="booking-list" aria-label="예약">
       <h2 className="notes-view__title">예약</h2>
-      {list.map((e) => (
-        <BookingCard key={e.id} entry={e} store={store} />
+      {list.map((b) => (
+        <BookedCard
+          key={b.key}
+          b={b}
+          store={store}
+          stay={stays.find((s) => s.id === b.stayId)}
+          known={known.find((k) => k.id === b.key)}
+        />
       ))}
-      <BookingPaste store={store} />
+      <BookingPaste store={store} stays={stays} label="+ 다른 예약 넣기" />
     </section>
   );
 }
