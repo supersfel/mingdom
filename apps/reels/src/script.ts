@@ -53,6 +53,9 @@ export interface Vote {
   b: string;
 }
 
+/** A choice that starts with its own number: "1. …", "1) …", "1번 …", "① …" (#473). */
+const NUMBERED = /^\s*(?:[0-9]+\s*(?:[.):번]|\s)|[①-⑳])/;
+
 /** What the voice says for a vote. */
 export const voteSay = (v: Vote) => `${v.question} ${v.a}면 1, ${v.b}면 2. 댓글로 남겨 주세요!`;
 
@@ -161,6 +164,9 @@ export function checkScript(x: unknown): string[] {
       errors.push(
         `투표는 질문 ${LIMITS.voteQuestion}자, 선택지 ${LIMITS.choice}자 이하로 서로 다르게`,
       );
+    // The reel draws the 1·2 badges, the caption writes "1)" and the voice says "…면 1" (#473).
+    if (isObj(v) && [v.a, v.b].some((c) => isStr(c) && NUMBERED.test(c)))
+      errors.push('투표 선택지에 번호(1. 2.)를 붙이지 마세요. 번호는 영상이 달아요');
   }
   if (x.post !== undefined) {
     const p = x.post;

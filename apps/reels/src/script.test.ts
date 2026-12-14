@@ -84,6 +84,15 @@ describe('reel script', () => {
     expect(checkScript({ ...SAMPLES.card, vote: long }).join()).toMatch(/투표/);
   });
 
+  it('refuses numbered vote choices, the reel numbers them itself (#473)', () => {
+    for (const a of ['1. 무조건 뗀다', '1) 뗀다', '①뗀다', '1번 뗀다', '1 뗀다']) {
+      const v = { question: '어느 쪽?', a, b: '그냥 먹는다' };
+      expect(checkScript({ ...SAMPLES.card, vote: v }).join(), a).toMatch(/번호/);
+    }
+    const ok = { question: '어느 쪽?', a: '10분 일찍 간다', b: '그냥 먹는다' };
+    expect(checkScript({ ...SAMPLES.card, vote: ok }).join()).not.toMatch(/번호/);
+  });
+
   it('wants the yellow word of a line to really be in that line', () => {
     const lines = [{ say: '요즘 출근길마다 싸움 나요', show: '출근길마다 싸움', mark: '없는말' }];
     expect(checkScript({ ...SAMPLES.card, lines }).join()).toMatch(/강조/);
