@@ -89,6 +89,7 @@ const trip: Trip = {
       to: '2027-01-16',
       fromTime: '08:00',
       toTime: '10:55',
+      estimate: { krw: 840000, basis: '같은 날 다른 항공사 요금으로 어림' },
     },
     {
       id: 'apa',
@@ -262,12 +263,13 @@ describe('trips tab', () => {
 
   it('keeps the open trip, view and day in the address, so a refresh lands back there (#347)', async () => {
     stubApi();
-    window.history.replaceState(null, '', '#projects/travel/test-trip/places/2');
+    window.history.replaceState(null, '', '#projects/travel/test-trip/spend/2');
     try {
       const user = userEvent.setup();
       show();
       expect(screen.getByRole('heading', { name: '테스트 여행' })).toBeInTheDocument();
-      expect(screen.getByRole('tab', { name: '후보' })).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByRole('tab', { name: '기록' })).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByRole('tab', { name: '지출' })).toHaveAttribute('aria-selected', 'true');
       expect(screen.getByRole('tab', { name: /^2일/ })).toHaveAttribute('aria-selected', 'true');
 
       await goTo(user, '메모');
@@ -380,8 +382,10 @@ describe('trips tab', () => {
     await openTrip(user);
     await goTo(user, '지출');
     const box = await screen.findByRole('region', { name: '지출' });
-    expect(await within(box).findByText('¥1,200')).toBeInTheDocument();
+    // 원 first, yen in brackets (사용자 2026-12-14)
     expect(await within(box).findByText('약 9,900원')).toBeInTheDocument();
+    expect(within(box).getByText('¥1,200')).toBeInTheDocument();
+    expect(box).toHaveTextContent('식사 · 약 9,900원 (¥1,200)');
 
     await user.click(within(box).getByRole('button', { name: '교통' }));
     await user.type(within(box).getByRole('textbox', { name: '금액' }), '800{Enter}');
@@ -392,6 +396,7 @@ describe('trips tab', () => {
       body: '800',
     });
     expect(await within(box).findByText('¥2,000')).toBeInTheDocument();
+    expect(box).toHaveTextContent('약 16,400원');
 
     await user.type(within(box).getByRole('textbox', { name: '금액' }), '0{Enter}');
     expect(within(box).getByRole('alert')).toHaveTextContent('금액');
@@ -399,10 +404,10 @@ describe('trips tab', () => {
 
     const whole = screen.getByRole('region', { name: '여행 전체 지출' });
     expect(within(whole).getByText('식사')).toBeInTheDocument();
-    expect(within(whole).getAllByText('¥1,200').length).toBeGreaterThan(0);
+    expect(within(whole).getAllByText('약 9,900원').length).toBeGreaterThan(0);
     expect(within(whole).getByText('교통')).toBeInTheDocument();
 
-    await user.click(within(box).getByRole('button', { name: '식사 ¥1,200 지우기' }));
+    await user.click(within(box).getByRole('button', { name: '식사 약 9,900원 (¥1,200) 지우기' }));
     expect(await within(box).findByText('¥800')).toBeInTheDocument();
   });
 
@@ -616,15 +621,13 @@ describe('trips tab', () => {
       expect(knot.getByText('2026-12-03 확인')).toBeInTheDocument();
     });
 
-    it('flags places closed on the selected day, and updates when the day changes', async () => {
+    it('says which trip days a place is closed, with no day picker (사용자 2026-12-14)', async () => {
       const user = userEvent.setup();
       await openCandidates(user);
-      expect(row(/리니어·철도관/)).toHaveTextContent('휴관');
-      expect(row(/아쓰타 호라이켄/)).not.toHaveTextContent('휴관');
-      await user.click(screen.getByRole('tab', { name: /^2일/ }));
-      expect(row(/아쓰타 호라이켄/)).toHaveTextContent('휴관');
-      expect(row(/리니어·철도관/)).not.toHaveTextContent('휴관');
-      expect((await details(user, /아쓰타 호라이켄/)).getByText('이날 휴관')).toBeInTheDocument();
+      expect(screen.queryByRole('tablist', { name: '여행 날짜' })).toBeNull();
+      expect(row(/리니어·철도관/)).toHaveTextContent('1/12 휴관');
+      expect(row(/아쓰타 호라이켄/)).toHaveTextContent(/1\/13.*휴관/);
+      expect(row(/나고야성/)).not.toHaveTextContent('휴관');
     });
 
     it('filters by area', async () => {
@@ -1344,14 +1347,28 @@ describe('trips tab', () => {
       expect(await within(first).findByRole('region', { name: /지도$/ })).toBeInTheDocument();
 
       // the booking number is one small field
-      await user.click(within(card).getByRole('button', { name: '+ 예약번호' }));
-      await user.type(within(card).getByRole('textbox', { name: '예약번호' }), '1810134848{Enter}');
+      await user.click(within(card).getByRole('button', { name: '+ 예약번호·링크' }));
+      await user.type(
+        within(card).getByRole('textbox', { name: '예약번호나 링크' }),
+        '1810134848{Enter}',
+      );
       expect(db.entries.find((e) => e.scope === 'booking:nagoya')?.body).toContain(
         '예약번호 1810134848',
       );
       expect(
         await within(first).findByRole('button', { name: '예약번호 1810134848 복사' }),
       ).toBeInTheDocument();
+      // then the link goes into the same booking
+      await user.click(within(card).getByRole('button', { name: '+ 예약 링크' }));
+      await user.type(
+        within(card).getByRole('textbox', { name: '예약번호나 링크' }),
+        'https://www.agoda.com/trips/shared/abc{Enter}',
+      );
+      expect(db.entries.filter((e) => e.scope === 'booking:nagoya')).toHaveLength(1);
+      expect(await within(card).findByRole('link', { name: '예약 보기' })).toHaveAttribute(
+        'href',
+        'https://www.agoda.com/trips/shared/abc',
+      );
 
       await goTo(user, '예약');
       const list = screen.getByRole('region', { name: '예약' });
@@ -1361,6 +1378,11 @@ describe('trips tab', () => {
         '트리니티항공 인천 ↔ 나고야 왕복 예약',
       ]);
       expect(cards[1]).toHaveTextContent('1/12(화) 08:00 → 1/16(토) 10:55');
+      await goTo(user, '메모');
+      const links = screen.getByRole('region', { name: '링크 모음' });
+      expect(
+        within(links).getByRole('link', { name: /아파 호텔.*예약 · agoda\.com/ }),
+      ).toHaveAttribute('href', 'https://www.agoda.com/trips/shared/abc');
 
       await goTo(user, '지출');
       const pre = screen.getByRole('region', { name: '미리 낸 돈' });
@@ -1374,7 +1396,41 @@ describe('trips tab', () => {
         body: '₩414000',
       });
       expect(pre).toHaveTextContent('414,000원');
-      expect(within(pre).getByRole('button', { name: '항공권 금액 넣기' })).toBeInTheDocument();
+      // what I could not know is filled with an estimate, marked so, one tap to correct
+      expect(pre).toHaveTextContent('약 840,000원');
+      expect(pre).toHaveTextContent('예상 · 같은 날 다른 항공사 요금으로 어림');
+      const whole = screen.getByRole('region', { name: '여행 전체 지출' });
+      expect(whole).toHaveTextContent('1,254,000원');
+      expect(whole).toHaveTextContent('항공권 금액은 예상이에요');
+      await user.click(within(pre).getByRole('button', { name: '항공권 실제 금액 넣기' }));
+      await user.type(within(pre).getByRole('textbox', { name: '항공권 금액' }), '79만{Enter}');
+      expect(whole).toHaveTextContent('1,204,000원');
+      expect(within(pre).queryByText(/예상 ·/)).toBeNull();
+    });
+
+    it('an amount typed under the old row name still counts as that booking, once', async () => {
+      stubApi({
+        entries: [
+          {
+            id: 'p1',
+            kind: 'spend',
+            scope: 'trip',
+            title: '항공권 (인천↔나고야 왕복)',
+            body: '₩790000',
+            url: '',
+            time: '',
+          },
+        ],
+      });
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await goTo(user, '지출');
+      const pre = screen.getByRole('region', { name: '미리 낸 돈' });
+      expect(within(pre).getAllByRole('listitem')).toHaveLength(2);
+      expect(pre).toHaveTextContent('790,000원');
+      expect(pre).not.toHaveTextContent('약 840,000원');
+      expect(screen.getByRole('region', { name: '여행 전체 지출' })).toHaveTextContent('790,000원');
     });
 
     it('spend: yen or won in one box, the 엔/원 at its end switches (사용자 2026-12-14)', async () => {

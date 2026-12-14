@@ -97,14 +97,28 @@ export function BookedCard({
   const [error, setError] = useState<string | null>(null);
   const when = (iso: string, time?: string) => `${shortDay(iso)}${time ? ` ${time}` : ''}`;
   const saveNumber = async () => {
-    const n = number.trim();
-    if (!n || !known) return;
-    const err = await saveBooking(store, {
-      title: known.title,
-      scope: bookingScope(known),
-      ...(known.from ? { checkIn: known.from, checkOut: known.to } : {}),
-      number: n,
-    });
+    const text = number.trim();
+    if (!text || !known) return;
+    // One box for either (사용자 2026-12-14 "내가 넣은 링크"): a link, a number, or a pasted mail with both.
+    const read = parseBooking(text, []);
+    const url = read.url ?? (/^https?:\/\//.test(text) ? text : undefined);
+    const n = read.number ?? (url ? undefined : text.slice(0, 40));
+    const saved = b.entryId ? store.entries.find((e) => e.id === b.entryId) : undefined;
+    // Already saved one (e.g. the number): add to it instead of a second entry.
+    const err = saved
+      ? await store.update(saved.id, {
+          ...(n && !b.number
+            ? { body: [`예약번호 ${n}`, saved.body].filter(Boolean).join('\n') }
+            : {}),
+          ...(url ? { url } : {}),
+        })
+      : await saveBooking(store, {
+          title: known.title,
+          scope: bookingScope(known),
+          ...(known.from ? { checkIn: known.from, checkOut: known.to } : {}),
+          ...(n ? { number: n } : {}),
+          ...(url ? { url } : {}),
+        });
     setError(err);
     if (!err) setAdding(false);
   };
@@ -134,10 +148,10 @@ export function BookedCard({
           }}
         >
           <input
-            aria-label="예약번호"
-            placeholder="예약번호"
+            aria-label="예약번호나 링크"
+            placeholder="예약번호나 예약 링크"
             value={number}
-            maxLength={40}
+            maxLength={2000}
             autoFocus
             onChange={(e) => setNumber(e.target.value)}
           />
@@ -147,7 +161,7 @@ export function BookedCard({
         </form>
       ) : (
         <div className="booked__actions">
-          {b.number ? (
+          {b.number && (
             <button
               type="button"
               className="tool-chip"
@@ -160,12 +174,11 @@ export function BookedCard({
             >
               {copied ? '복사했어요' : `예약번호 ${b.number} 복사`}
             </button>
-          ) : (
-            known && (
-              <button type="button" className="tool-chip" onClick={() => setAdding(true)}>
-                + 예약번호
-              </button>
-            )
+          )}
+          {known && (!b.number || !b.url) && (
+            <button type="button" className="tool-chip" onClick={() => setAdding(true)}>
+              + {!b.number && !b.url ? '예약번호·링크' : !b.number ? '예약번호' : '예약 링크'}
+            </button>
           )}
           {stay && (
             <a

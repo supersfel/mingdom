@@ -5978,3 +5978,42 @@ button.meal-picks__label[aria-expanded='true'] {
 .places > .trip-chips .trip-chip {
   flex: none;
 }
+/* 링크 모음 */
+.links__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.links__list li + li {
+  border-top: 1px solid var(--line);
+}
+.links__list a {
+  display: grid;
+  gap: 2px;
+  min-height: 52px;
+  padding: 8px 2px;
+  color: var(--text);
+  text-decoration: none;
+}
+.links__list b {
+  font-size: 15px;
+  color: var(--primary-text);
+}
+.links__list small {
+  font-size: 13px;
+  color: var(--sub);
+}
+.prepaid__amt--guess {
+  gap: 8px;
+  color: var(--sub);
+}
+.prepaid__basis {
+  margin: -4px 0 0 30px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.spend__guess {
+  font-size: 13px;
+  color: var(--sub);
+}

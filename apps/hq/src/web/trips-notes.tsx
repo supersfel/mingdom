@@ -299,3 +299,48 @@ export function ReviewForm({ store, scope }: { store: TripStore; scope: string }
     </form>
   );
 }
+
+/**
+ * 🔗 링크 모음 (사용자 2026-12-14: "메모에도 내가 넣은 링크들이 없다"): every link I saved anywhere in the
+ * trip, in one list, each saying where it was saved (예약, 날짜, 장소…). Newest first.
+ */
+export function LinkList({
+  store,
+  whereOf,
+}: {
+  store: TripStore;
+  /** "예약", "1월 12일 (화)", "나고야성" … from an entry's scope. */
+  whereOf: (scope: string) => string;
+}) {
+  const links = store.entries.filter((e) => e.url).reverse();
+  const host = (url: string) => {
+    try {
+      return new URL(url).hostname.replace(/^www\./, '');
+    } catch {
+      return url;
+    }
+  };
+  return (
+    <section className="notes links" aria-label="링크 모음">
+      <h2 className="notes__title">🔗 링크 모음</h2>
+      {links.length ? (
+        <ul className="links__list">
+          {links.map((e) => (
+            <li key={e.id}>
+              <a href={e.url} target="_blank" rel="noreferrer noopener">
+                <b>{e.title || host(e.url)}</b>
+                <small>
+                  {whereOf(e.scope)} · {host(e.url)}
+                </small>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="trip-muted">
+          예약 링크나 아래 메모에 붙인 링크가 여기 모여요. 아직 넣은 링크가 없어요.
+        </p>
+      )}
+    </section>
+  );
+}

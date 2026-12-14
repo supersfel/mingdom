@@ -27,6 +27,12 @@ export const NAGOYA_2027: Trip = {
       fromTime: '08:00',
       toTime: '10:55',
       detail: '가는 편 1/12 08:00 인천 · 오는 편 1/16 10:55 나고야',
+      // 아고다 캡처(2026-12-14)의 1/12 인천→나고야 편도 1인 예상 요금 207,004~216,126원. 트리니티 칸은
+      // 잘려 안 보여서 다른 항공사 값으로 어림: 약 21만 × 2명 × 왕복.
+      estimate: {
+        krw: 840000,
+        basis: '같은 날 다른 항공사 편도 1인 약 21만 원 × 2명 × 왕복으로 어림 (아고다 화면)',
+      },
     },
     {
       id: 'apa',
@@ -38,6 +44,11 @@ export const NAGOYA_2027: Trip = {
       fromTime: '15:00',
       toTime: '10:00',
       detail: '트윈룸 (금연) · 아고다',
+      // Hotels.com 트윈 1박 약 50달러(다른 날짜), Expedia 1월 1박 AU$95 표시 → 2박 약 16만 원으로 어림.
+      estimate: {
+        krw: 160000,
+        basis: '다른 날짜 트윈 1박 약 50~60달러 × 2박으로 어림 (Hotels.com·Expedia)',
+      },
       night: 'nagoya',
       stayId: 'apa-ekimae',
     },

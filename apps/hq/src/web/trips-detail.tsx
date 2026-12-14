@@ -12,6 +12,7 @@ import {
   pickPlace,
   picksOf,
   placeStatus,
+  closedText,
   removeFromDay,
   reviewUrl,
   unpickPlace,
@@ -689,9 +690,12 @@ export function PlaceRow({
   active,
   onOpen,
   meta: metaOverride,
+  days,
 }: {
   place: Place;
   date: string;
+  /** The whole trip's dates: the row says which of them it is closed, no day picker needed. */
+  days?: readonly string[] | undefined;
   store: TripStore;
   budgets: DayBudget[];
   active: boolean;
@@ -700,6 +704,7 @@ export function PlaceRow({
   meta?: string;
 }) {
   const status = placeStatus(place, date);
+  const off = days ? closedText(place, days) : '';
   const review = store.entries.find((e) => e.kind === 'review' && e.scope === place.id);
   const note = pickNoteOf(place, store, budgets);
   const meta = [
@@ -710,7 +715,7 @@ export function PlaceRow({
     .join(' · ');
   return (
     <div
-      className={`cand ${active ? 'is-active' : ''} ${status.kind === 'closed' ? 'is-closed' : ''}`}
+      className={`cand ${active ? 'is-active' : ''} ${(days ? off === '여행 내내 휴관' : status.kind === 'closed') ? 'is-closed' : ''}`}
     >
       <button
         type="button"
@@ -738,8 +743,18 @@ export function PlaceRow({
         <span className="cand__text">
           <span className="cand__name">
             {place.name}
-            {status.kind === 'closed' && <span className="tag tag--red">휴관</span>}
-            {status.kind === 'check' && <span className="tag tag--warn">확인</span>}
+            {days ? (
+              off && (
+                <span className={`tag ${off === '여행 내내 휴관' ? 'tag--red' : 'tag--warn'}`}>
+                  {off}
+                </span>
+              )
+            ) : (
+              <>
+                {status.kind === 'closed' && <span className="tag tag--red">휴관</span>}
+                {status.kind === 'check' && <span className="tag tag--warn">확인</span>}
+              </>
+            )}
             {place.walk === 'much' && <span className="tag tag--warn">많이 걸어요</span>}
             {review && <span className="cand__star">★{review.rating}</span>}
           </span>
