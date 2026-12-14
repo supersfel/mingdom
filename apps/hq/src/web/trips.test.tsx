@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LazyMotion, domAnimation } from 'motion/react';
@@ -21,6 +21,7 @@ interface Entry {
   url: string;
   time: string;
   rating?: number;
+  created_at?: string;
 }
 
 /** An in-memory stand-in for /api/trips/:id so the notes UI is tested end to end. */
@@ -273,6 +274,9 @@ describe('trips tab', () => {
       expect(screen.getByRole('heading', { name: '테스트 여행' })).toBeInTheDocument();
       expect(screen.getByRole('tab', { name: '기록' })).toHaveAttribute('aria-selected', 'true');
       expect(screen.getByRole('tab', { name: '지출' })).toHaveAttribute('aria-selected', 'true');
+      // 지출·메모 have no day tabs (사용자 2026-12-14); the day is kept for 일정.
+      expect(screen.queryByRole('tab', { name: /^2일/ })).toBeNull();
+      await user.click(screen.getByRole('tab', { name: '일정' }));
       expect(screen.getByRole('tab', { name: /^2일/ })).toHaveAttribute('aria-selected', 'true');
 
       await goTo(user, '메모');
@@ -312,6 +316,10 @@ describe('trips tab', () => {
         window.dispatchEvent(new HashChangeEvent('hashchange'));
       });
       expect(screen.getByRole('tab', { name: '지출' })).toHaveAttribute('aria-selected', 'true');
+      act(() => {
+        window.history.replaceState(null, '', '#projects/travel/test-trip/plan/2');
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      });
       expect(screen.getByRole('tab', { name: /^2일/ })).toHaveAttribute('aria-selected', 'true');
       act(() => {
         window.history.replaceState(null, '', '#projects/travel');
@@ -358,8 +366,21 @@ describe('trips tab', () => {
   });
 
   it('keeps a yen spending log per day with a won estimate (#355)', async () => {
+    // No day tabs (사용자 2026-12-14): it goes on the day I write it, older days stack below.
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 0, 12, 19, 0));
+    onTestFinished(() => void vi.useRealTimers());
     const api = stubApi({
       entries: [
+        {
+          id: 's0',
+          kind: 'spend',
+          scope: '2026-12-20',
+          title: '쇼핑',
+          body: '₩30000',
+          url: '',
+          time: '',
+        },
         {
           id: 's1',
           kind: 'spend',
@@ -386,9 +407,15 @@ describe('trips tab', () => {
     await goTo(user, '지출');
     const box = await screen.findByRole('region', { name: '지출' });
     // 원 first, yen in brackets (사용자 2026-12-14)
-    expect(await within(box).findByText('약 9,900원')).toBeInTheDocument();
+    expect((await within(box).findAllByText('약 9,900원')).length).toBeGreaterThan(0);
     expect(within(box).getByText('¥1,200')).toBeInTheDocument();
     expect(box).toHaveTextContent('식사 · 약 9,900원 (¥1,200)');
+    expect(screen.queryByRole('tab', { name: /^1일/ })).toBeNull();
+    const days = within(box).getAllByRole('heading', { level: 3 });
+    expect(days.map((h) => h.textContent)).toEqual([
+      expect.stringMatching(/^오늘 · 1월 12일 \(화\)/),
+      expect.stringMatching(/^12월 20일/),
+    ]);
 
     await user.click(within(box).getByRole('button', { name: '교통' }));
     await user.type(within(box).getByRole('textbox', { name: '금액' }), '800{Enter}');
@@ -403,7 +430,7 @@ describe('trips tab', () => {
 
     await user.type(within(box).getByRole('textbox', { name: '금액' }), '0{Enter}');
     expect(within(box).getByRole('alert')).toHaveTextContent('금액');
-    expect(api.db.entries).toHaveLength(2);
+    expect(api.db.entries).toHaveLength(3);
 
     const whole = screen.getByRole('region', { name: '여행 전체 지출' });
     expect(within(whole).getByText('식사')).toBeInTheDocument();
@@ -716,22 +743,56 @@ describe('trips tab', () => {
       await goTo(user, tab);
     };
 
-    it('writes a trip note and a link, and they show up', async () => {
-      const api = stubApi();
+    it('writes a memo or a link in one box; it stacks under the day I wrote it (사용자 2026-12-14)', async () => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 11, 14, 21, 0));
+      onTestFinished(() => void vi.useRealTimers());
+      const api = stubApi({
+        entries: [
+          {
+            id: 'old',
+            kind: 'note',
+            scope: 'trip',
+            title: '',
+            body: '예전 메모',
+            url: '',
+            time: '',
+            created_at: '2026-12-10T03:00:00.000Z',
+          },
+        ],
+      });
       const user = userEvent.setup();
       await open(user, '메모');
-      const panel = await screen.findByRole('region', { name: '여행 전체 메모' });
-      await user.click(within(panel).getByRole('button', { name: /메모·링크 쓰기/ }));
-      await user.type(within(panel).getByLabelText('메모'), '여권 챙기기');
-      await user.click(within(panel).getByRole('button', { name: '저장' }));
-      expect(await within(panel).findByText('여권 챙기기')).toBeInTheDocument();
+      expect(screen.queryByRole('tab', { name: /^1일/ })).toBeNull();
+      const feed = await screen.findByRole('region', { name: '메모' });
+      await user.type(within(feed).getByLabelText('메모'), '여권 챙기기');
+      await user.click(within(feed).getByRole('button', { name: '저장' }));
+      expect(await within(feed).findByText('여권 챙기기')).toBeInTheDocument();
 
-      await user.type(within(panel).getByLabelText('메모'), '버스 시간표');
-      await user.type(within(panel).getByLabelText('링크 (선택)'), 'https://example.com/bus');
-      await user.click(within(panel).getByRole('button', { name: '저장' }));
-      const link = await within(panel).findByRole('link', { name: /버스 시간표/ });
+      await user.type(within(feed).getByLabelText('메모'), '버스 시간표 https://example.com/bus');
+      await user.click(within(feed).getByRole('button', { name: '저장' }));
+      const link = await within(feed).findByRole('link', { name: /버스 시간표/ });
       expect(link).toHaveAttribute('href', 'https://example.com/bus');
-      expect(api.db.entries.map((e) => e.scope)).toEqual(['trip', 'trip']);
+      expect(api.db.entries.slice(1)).toEqual([
+        expect.objectContaining({ scope: '2026-12-14', body: '여권 챙기기', url: '' }),
+        expect.objectContaining({
+          scope: '2026-12-14',
+          body: '버스 시간표',
+          url: 'https://example.com/bus',
+        }),
+      ]);
+      // Newest first, under the day it was written.
+      const days = within(feed).getAllByRole('heading', { level: 3 });
+      expect(days.map((h) => h.textContent)).toEqual([
+        expect.stringMatching(/^오늘 · 12월 14일/),
+        expect.stringMatching(/^12월 10일/),
+      ]);
+      const items = within(feed)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent);
+      expect(items[0]).toMatch(/버스 시간표/);
+      expect(items[1]).toMatch(/여권 챙기기/);
+      expect(items[2]).toMatch(/예전 메모/);
     });
 
     it('edits and deletes a note', async () => {
@@ -742,7 +803,7 @@ describe('trips tab', () => {
       });
       const user = userEvent.setup();
       await open(user, '메모');
-      const panel = await screen.findByRole('region', { name: '여행 전체 메모' });
+      const panel = await screen.findByRole('region', { name: '메모' });
       await user.click(await within(panel).findByRole('button', { name: '처음 메모 수정' }));
       const box = within(panel).getByLabelText('메모 수정');
       await user.clear(box);
@@ -1123,21 +1184,6 @@ describe('trips tab', () => {
       expect(api.db.entries[0]).toMatchObject({ scope: 'nagoya-castle', body: '일찍 가기' });
     });
 
-    it('writes the day memo in 기록 › 메모, for the day I am on', async () => {
-      const api = stubApi();
-      const user = userEvent.setup();
-      show();
-      await openTrip(user);
-      await goTo(user, '메모');
-      const panel = await screen.findByRole('region', { name: /1월 12일 .* 메모$/ });
-      expect(within(panel).queryByLabelText('메모')).not.toBeInTheDocument();
-      await user.click(within(panel).getByRole('button', { name: '＋ 메모·링크 쓰기' }));
-      await user.type(within(panel).getByLabelText('메모'), '공항에서 유심');
-      await user.click(within(panel).getByRole('button', { name: '저장' }));
-      expect(await within(panel).findByText('공항에서 유심')).toBeInTheDocument();
-      expect(api.db.entries[0]).toMatchObject({ scope: '2027-01-12', body: '공항에서 유심' });
-    });
-
     it('moves a place to another day from its row', async () => {
       stubApi();
       const user = userEvent.setup();
@@ -1382,7 +1428,7 @@ describe('trips tab', () => {
       ]);
       expect(cards[1]).toHaveTextContent('1/12(화) 08:00 → 1/16(토) 10:55');
       await goTo(user, '메모');
-      const links = screen.getByRole('region', { name: '링크 모음' });
+      const links = screen.getByRole('region', { name: '예약 링크' });
       expect(
         within(links).getByRole('link', { name: /아파 호텔.*예약 · agoda\.com/ }),
       ).toHaveAttribute('href', 'https://www.agoda.com/trips/shared/abc');
@@ -1707,12 +1753,12 @@ describe('trips tab', () => {
     show();
     await openTrip(user);
     await goTo(user, '메모');
+    const feed = await screen.findByRole('region', { name: '메모' });
+    const early = within(feed).getByText('아침 일찍').closest('li')!;
+    expect(early).toHaveTextContent('나고야성');
+    expect(within(feed).getByText('도시락')).toBeInTheDocument();
     expect(
-      within(await screen.findByRole('region', { name: '나고야성 메모' })).getByText('아침 일찍'),
+      within(screen.getByRole('region', { name: '내 후기' })).getByText(/★5 · 재밌음/),
     ).toBeInTheDocument();
-    expect(
-      within(screen.getByRole('region', { name: /1월 13일 .* 메모/ })).getByText('도시락'),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/내 별점 ★5 · 재밌음/)).toBeInTheDocument();
   });
 });

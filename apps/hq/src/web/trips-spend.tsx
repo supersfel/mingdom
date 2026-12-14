@@ -1,6 +1,7 @@
 import {
   RATE_SOURCE,
   formatDay,
+  localDate,
   moneyText,
   moneyLine,
   parseAmount,
@@ -92,11 +93,9 @@ function AmountField({
 }
 
 export function SpendView({
-  date,
   store,
   bookings = [],
 }: {
-  date: string;
   store: TripStore;
   bookings?: TripBooking[];
 }) {
@@ -135,7 +134,14 @@ export function SpendView({
     [real, guessed],
   );
   const totals = useMemo(() => sumTotals(spends), [spends]);
-  const today = real.filter((e) => e.scope === date);
+  // No day tabs (사용자 2026-12-14): a spend goes on the day I write it, and all of them stack below.
+  const date = localDate();
+  const log = real
+    .map((e, i) => ({ e, i }))
+    .filter(({ e }) => e.scope !== 'trip')
+    .sort((a, b) => b.e.scope.localeCompare(a.e.scope) || b.i - a.i)
+    .map(({ e }) => e);
+  const logDays = [...new Set(log.map((e) => e.scope))];
   const dayTotal = totals.byDay[date] ?? { jpy: 0, krw: 0 };
   const r = rate?.rate ?? null;
   const day = moneyText(dayTotal, r);
@@ -182,7 +188,7 @@ export function SpendView({
     <div className="spend-layout">
       <section className="spend" aria-label="지출">
         <div className="spend__sum">
-          <p className="eyebrow">💴 {formatDay(date)} 쓴 돈</p>
+          <p className="eyebrow">💴 오늘 쓴 돈</p>
           <p className="spend__big">{day.big}</p>
           {day.small && <p className="spend__won">{day.small}</p>}
           <p className="spend__trip">여행 전체 {whole.big}</p>
@@ -223,31 +229,38 @@ export function SpendView({
           </p>
         )}
 
-        {today.length > 0 ? (
-          <ul className="spend__list">
-            {today.map((e) => {
-              const label = `${e.title || '기타'} · ${moneyLabel(parseSpend(e.body), r)}`;
-              return (
-                <li key={e.id} className="spend__item">
-                  <span>
-                    {label}
-                    {e.pending && <span className="spend__pending"> · 연결되면 보낼게요</span>}
-                  </span>
-                  <button
-                    type="button"
-                    className="pack__del"
-                    aria-label={`${e.title || '기타'} ${moneyLabel(parseSpend(e.body), r)} 지우기`}
-                    onClick={() => void store.remove(e.id).then(setError)}
-                  >
-                    ✕
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className="trip-muted">이 날 적은 지출이 아직 없어요.</p>
-        )}
+        {logDays.length === 0 && <p className="trip-muted">적은 지출이 날짜별로 여기 쌓여요.</p>}
+        {logDays.map((d) => (
+          <div key={d} className="feed__day">
+            <h3 className="feed__date">
+              {d === date ? `오늘 · ${formatDay(d)}` : formatDay(d)}
+              <span>{moneyText(totals.byDay[d] ?? { jpy: 0, krw: 0 }, r).big}</span>
+            </h3>
+            <ul className="spend__list">
+              {log
+                .filter((e) => e.scope === d)
+                .map((e) => {
+                  const label = `${e.title || '기타'} · ${moneyLabel(parseSpend(e.body), r)}`;
+                  return (
+                    <li key={e.id} className="spend__item">
+                      <span>
+                        {label}
+                        {e.pending && <span className="spend__pending"> · 연결되면 보낼게요</span>}
+                      </span>
+                      <button
+                        type="button"
+                        className="pack__del"
+                        aria-label={`${e.title || '기타'} ${moneyLabel(parseSpend(e.body), r)} 지우기`}
+                        onClick={() => void store.remove(e.id).then(setError)}
+                      >
+                        ✕
+                      </button>
+                    </li>
+                  );
+                })}
+            </ul>
+          </div>
+        ))}
 
         {rate && (
           <p className="spend__rate">

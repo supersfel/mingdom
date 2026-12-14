@@ -10,6 +10,8 @@ export interface Entry {
   body: string;
   url: string;
   time: string;
+  /** When it was written (server time, ISO). Missing while waiting offline. */
+  created_at?: string;
   /** 1–5, only on reviews. */
   rating?: number;
   /** Written offline, waiting on this phone to be sent (#384). */

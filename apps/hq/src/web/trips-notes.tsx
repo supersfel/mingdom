@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
+import { formatDay, localDate, splitNote } from '@mingdom/trips';
 import type { Entry, TripStore } from './trip-store.ts';
 
 const label = (e: Entry) => e.body || e.title || e.url;
@@ -48,56 +49,41 @@ export function NotesPanel({
 }
 
 function NoteForm({ store, scope }: { store: TripStore; scope: string }) {
-  const [body, setBody] = useState('');
-  const [url, setUrl] = useState('');
+  const [text, setText] = useState('');
   const [error, setError] = useState<string | null>(null);
   if (store.status === 'offline') return <p className="notes__error">지금은 저장할 수 없어요.</p>;
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!body.trim() && !url.trim()) return;
-    const failed = await store.add({ scope, body: body.trim(), url: url.trim() });
+    const { body, url } = splitNote(text);
+    if (!body && !url) return;
+    const failed = await store.add({ scope, body, url });
     setError(failed);
-    if (!failed) {
-      setBody('');
-      setUrl('');
-    }
+    if (!failed) setText('');
   };
   return (
     <form className="notes__form" onSubmit={submit}>
-      <label>
-        <span>메모</span>
-        <textarea
-          value={body}
-          rows={2}
-          maxLength={4000}
-          onChange={(e) => setBody(e.target.value)}
-        />
-      </label>
-      <label>
-        <span>링크 (선택)</span>
-        <input
-          type="url"
-          inputMode="url"
-          value={url}
-          maxLength={500}
-          placeholder="https://"
-          onChange={(e) => setUrl(e.target.value)}
-        />
-      </label>
+      <textarea
+        aria-label="메모"
+        value={text}
+        rows={2}
+        maxLength={4500}
+        placeholder="메모를 적거나 링크를 붙여 넣어요"
+        onChange={(e) => setText(e.target.value)}
+      />
       {error && (
         <p className="notes__error" role="alert">
           {error}
         </p>
       )}
-      <button type="submit" className="notes__save">
+      <button type="submit" className="notes__save" disabled={!text.trim()}>
         저장
       </button>
     </form>
   );
 }
 
-function NoteRow({ entry, store }: { entry: Entry; store: TripStore }) {
+function NoteRow({ entry, store, tag }: { entry: Entry; store: TripStore; tag?: string }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(entry.body);
   const [error, setError] = useState<string | null>(null);
@@ -136,6 +122,7 @@ function NoteRow({ entry, store }: { entry: Entry; store: TripStore }) {
 
   return (
     <li className="note">
+      {tag && <span className="note__tag">{tag}</span>}
       {entry.url ? (
         <a href={entry.url} target="_blank" rel="noreferrer noopener">
           {text}
@@ -312,7 +299,8 @@ export function LinkList({
   /** "예약", "1월 12일 (화)", "나고야성" … from an entry's scope. */
   whereOf: (scope: string) => string;
 }) {
-  const links = store.entries.filter((e) => e.url).reverse();
+  const links = store.entries.filter((e) => e.url && e.scope.startsWith('booking:')).reverse();
+  if (!links.length) return null;
   const host = (url: string) => {
     try {
       return new URL(url).hostname.replace(/^www\./, '');
@@ -321,26 +309,75 @@ export function LinkList({
     }
   };
   return (
-    <section className="notes links" aria-label="링크 모음">
-      <h2 className="notes__title">🔗 링크 모음</h2>
-      {links.length ? (
-        <ul className="links__list">
-          {links.map((e) => (
-            <li key={e.id}>
-              <a href={e.url} target="_blank" rel="noreferrer noopener">
-                <b>{e.title || host(e.url)}</b>
-                <small>
-                  {whereOf(e.scope)} · {host(e.url)}
-                </small>
-              </a>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="trip-muted">
-          예약 링크나 아래 메모에 붙인 링크가 여기 모여요. 아직 넣은 링크가 없어요.
-        </p>
+    <section className="notes links" aria-label="예약 링크">
+      <h2 className="notes__title">🔗 예약 링크</h2>
+      <ul className="links__list">
+        {links.map((e) => (
+          <li key={e.id}>
+            <a href={e.url} target="_blank" rel="noreferrer noopener">
+              <b>{e.title || host(e.url)}</b>
+              <small>
+                {whereOf(e.scope)} · {host(e.url)}
+              </small>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The day an entry was written, in this phone's time zone; now while it waits offline. */
+const writtenOn = (e: Entry) => localDate(e.created_at ? new Date(e.created_at) : new Date());
+
+/**
+ * 메모 (사용자 2026-12-14: "그냥 내가 올린 날 날짜로 들어가면 되는 거지, 스택으로 쌓이게"): one box
+ * at the top, and everything I wrote below, newest first, under the day I wrote it.
+ */
+export function NoteFeed({
+  store,
+  whereOf,
+}: {
+  store: TripStore;
+  /** "나고야성", "숙소" … for notes left on a place; '' for plain memos. */
+  whereOf: (scope: string) => string;
+}) {
+  const today = localDate();
+  const items = store.entries
+    .map((e, i) => ({ e, i }))
+    .filter(({ e }) => (e.kind === 'note' || e.kind === 'link') && !e.scope.startsWith('booking:'))
+    .sort((a, b) => {
+      // Not sent yet (offline) counts as just now.
+      const ka = a.e.created_at ?? '9999';
+      const kb = b.e.created_at ?? '9999';
+      return ka === kb ? b.i - a.i : ka < kb ? 1 : -1;
+    })
+    .map(({ e }) => e);
+  const groups: { day: string; list: Entry[] }[] = [];
+  for (const e of items) {
+    const day = writtenOn(e);
+    const last = groups.at(-1);
+    if (last?.day === day) last.list.push(e);
+    else groups.push({ day, list: [e] });
+  }
+  return (
+    <section className="notes feed" aria-label="메모">
+      <NoteForm store={store} scope={today} />
+      {groups.length === 0 && (
+        <p className="trip-muted">적은 메모와 링크가 날짜별로 여기 쌓여요.</p>
       )}
+      {groups.map((g) => (
+        <div key={g.day} className="feed__day">
+          <h3 className="feed__date">
+            {g.day === today ? `오늘 · ${formatDay(g.day)}` : formatDay(g.day)}
+          </h3>
+          <ul className="notes__list">
+            {g.list.map((e) => (
+              <NoteRow key={e.id} entry={e} store={store} tag={whereOf(e.scope)} />
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }
