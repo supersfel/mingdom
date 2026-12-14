@@ -21,3 +21,4 @@ export * from './weather.ts';
 export const TRIPS: Trip[] = [NAGOYA_2027];
 export * from './stay-reach.ts';
 export * from './booking.ts';
+export * from './bookings.ts';

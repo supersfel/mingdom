@@ -1,0 +1,119 @@
+import type { StayNight } from './stays.ts';
+
+/**
+ * Something already booked and paid for, known from the chat (사용자 2026-12-14: "미리 낸 돈도 너가
+ * 알잖아"). Shown as 예약 완료 everywhere without a tap: the night group, the 메모 tab and the
+ * 미리 낸 돈 list. Booking numbers stay out of the repo; the user adds one on our server if wanted.
+ */
+export interface TripBooking {
+  id: string;
+  kind: 'flight' | 'stay';
+  /** Full name, e.g. "아파 호텔 나고야에키마에". */
+  title: string;
+  /** What it is in a word or two, for money lists: "항공권", "숙소 2박". */
+  what: string;
+  from: string;
+  to: string;
+  fromTime?: string;
+  toTime?: string;
+  /** One line: room, airline legs, booking site. */
+  detail?: string;
+  night?: StayNight['id'];
+  stayId?: string;
+}
+
+/** A booking saved on our server (scope `booking:<night|id|other>`). */
+export interface SavedBooking {
+  id: string;
+  scope: string;
+  title: string;
+  body: string;
+  url: string;
+  time: string;
+}
+
+export interface BookingView {
+  /** Stable key: the known booking's id, else the saved entry's id. */
+  key: string;
+  kind: 'flight' | 'stay' | 'other';
+  title: string;
+  what: string;
+  from: string;
+  to: string;
+  fromTime?: string;
+  toTime?: string;
+  detail?: string;
+  night?: StayNight['id'];
+  stayId?: string;
+  number?: string;
+  url?: string;
+  /** The saved entry behind it, if any (for removing or adding a number). */
+  entryId?: string;
+}
+
+export const BOOKING_PREFIX = 'booking:';
+
+const numberOf = (body: string) => /예약번호 (\S+)/.exec(body)?.[1];
+const detailOf = (body: string) =>
+  body
+    .split('\n')
+    .filter((l) => l && !l.startsWith('예약번호'))
+    .map((l) => l.replace(/^(객실|예약) /, ''))
+    .join(' · ');
+
+/** Where a known booking's own saved entry lives. */
+export const bookingScope = (b: Pick<TripBooking, 'id' | 'night'>) =>
+  `${BOOKING_PREFIX}${b.night ?? b.id}`;
+
+/**
+ * Known bookings and saved ones as one list, oldest first. A saved entry in a known booking's scope
+ * adds its booking number and link to it instead of showing twice.
+ */
+export function mergeBookings(
+  known: readonly TripBooking[],
+  saved: readonly SavedBooking[],
+): BookingView[] {
+  const used = new Set<string>();
+  const out: BookingView[] = known.map((k) => {
+    const e = saved.find((s) => s.scope === bookingScope(k));
+    if (e) used.add(e.id);
+    const number = e ? numberOf(e.body) : undefined;
+    return {
+      key: k.id,
+      kind: k.kind,
+      title: k.title,
+      what: k.what,
+      from: k.from,
+      to: k.to,
+      ...(k.fromTime ? { fromTime: k.fromTime } : {}),
+      ...(k.toTime ? { toTime: k.toTime } : {}),
+      ...(k.detail ? { detail: k.detail } : {}),
+      ...(k.night ? { night: k.night } : {}),
+      ...(k.stayId ? { stayId: k.stayId } : {}),
+      ...(number ? { number } : {}),
+      ...(e?.url ? { url: e.url } : {}),
+      ...(e ? { entryId: e.id } : {}),
+    };
+  });
+  for (const e of saved) {
+    if (used.has(e.id)) continue;
+    const [from = '', to = ''] = e.time.split('~');
+    const night = e.scope.slice(BOOKING_PREFIX.length);
+    const number = numberOf(e.body);
+    const detail = detailOf(e.body);
+    out.push({
+      key: e.id,
+      kind: night === 'other' ? 'other' : 'stay',
+      title: e.title,
+      what: night === 'other' ? e.title : '숙소',
+      from,
+      to,
+      ...(detail ? { detail } : {}),
+      ...(night !== 'other' ? { night: night as StayNight['id'] } : {}),
+      ...(number ? { number } : {}),
+      ...(e.url ? { url: e.url } : {}),
+      entryId: e.id,
+    });
+  }
+  return out.sort((a, b) => a.from.localeCompare(b.from) || a.title.localeCompare(b.title));
+}

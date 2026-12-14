@@ -1,4 +1,5 @@
-import type { KnownBooking, Stay, StayNight } from './stays.ts';
+import type { Stay, StayNight } from './stays.ts';
+import type { TripBooking } from './bookings.ts';
 import type { PackItem } from './packing.ts';
 import type { PlaceArea } from './places.ts';
 
@@ -59,7 +60,9 @@ export interface Trip {
   /** Starter packing list for this trip (#349). */
   packing?: PackItem[];
   /** Where to sleep: night groups and hotel candidates (사용자 2026-12-10). */
-  stays?: { nights: StayNight[]; list: Stay[]; known?: KnownBooking[] };
+  stays?: { nights: StayNight[]; list: Stay[] };
+  /** Already booked and paid, known from the chat (사용자 2026-12-14). */
+  bookings?: TripBooking[];
 }
 
 export type Status =
