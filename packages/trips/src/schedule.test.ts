@@ -119,6 +119,18 @@ describe('freeGaps', () => {
     // a 09:00–10:00, b 17:00–18:00 → free 10:00–17:00 after the first row
     expect(freeGaps(rows)).toEqual([{ after: 0, start: 10 * 60, end: 17 * 60 }]);
   });
+  it('counts how long a stop really takes (a 90-minute ryokan dinner is not free time) (#487)', () => {
+    const day: Day = {
+      date: '2027-01-14',
+      title: 'x',
+      plan: [
+        { time: '17:30', title: '료칸 저녁', kind: 'food', minutes: 90 },
+        { time: '20:30', title: '온천', kind: 'sight', minutes: 60 },
+      ],
+    };
+    const rows = dayTimeline(day, [], []);
+    expect(freeGaps(rows)).toEqual([{ after: 0, start: 19 * 60, end: 20 * 60 + 30 }]);
+  });
   it('never counts time before sightseeing starts (on the plane, getting to town)', () => {
     const arrival: Day = {
       date: '2027-01-12',
@@ -150,6 +162,18 @@ describe('fillersFor', () => {
     ];
     const ids = fillersFor(places, ['picked'], 'nagoya', '2027-01-13', 120).map((p) => p.id);
     expect(ids).toEqual(['fits']);
+  });
+
+  it('suggests only places still open long enough in that free time (#487: 갓쇼무라 after 18:00)', () => {
+    const places = [
+      place('day-only', { stay: 90, hours: '8:30–17:00 (입장 16:30까지)' }),
+      place('evening', { stay: 60, hours: '10:00–21:00' }),
+      place('unknown', { stay: 30 }),
+    ];
+    const at6pm = fillersFor(places, [], 'nagoya', '2027-01-13', 90, 3, 18 * 60).map((p) => p.id);
+    expect(at6pm).toEqual(['evening', 'unknown']);
+    const at1pm = fillersFor(places, [], 'nagoya', '2027-01-13', 120, 3, 13 * 60).map((p) => p.id);
+    expect(at1pm).toContain('day-only');
   });
 
   it('puts places that may be closed that day after the sure ones (#366)', () => {
@@ -200,5 +224,13 @@ describe('mealIdeas (#399: restaurants right under a lunch or dinner)', () => {
     expect(mealIdeas(places, ['wings'], 'nagoya', tue, '저녁').map((p) => p.id)).toEqual(['ramen']);
     expect(mealIdeas(places, [], 'gero', tue, '료칸 저녁 식사와 온천')).toEqual([]);
     expect(mealIdeas(places, [], 'nagoya', tue, '나고야성')).toEqual([]);
+  });
+});
+
+describe('meal ideas under a meal that already names its place (#487)', () => {
+  it('does not offer the same restaurant again', () => {
+    const ideas = mealIdeas(PLACES, [], 'gero', '2027-01-14', '점심 · 히다규 버거 (바덴바덴)');
+    expect(ideas.map((p) => p.id)).not.toContain('gero-baden');
+    expect(ideas.length).toBeGreaterThan(0);
   });
 });

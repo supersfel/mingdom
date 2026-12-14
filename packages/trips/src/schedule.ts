@@ -1,3 +1,4 @@
+import { rangesOn } from './timeline.ts';
 import { placeStatus, type Place } from './places.ts';
 import type { Day, PlanItem } from './plan.ts';
 import { scheduleDay, toMinutes, type Row } from './timeline.ts';
@@ -50,7 +51,9 @@ export interface Gap {
 
 export function freeGaps(rows: readonly TimelineEntry[], minimum = 90, dayStart = 0): Gap[] {
   const startOf = (e: TimelineEntry) => (e.kind === 'anchor' ? e.time : e.row.start);
-  const endOf = (e: TimelineEntry) => (e.kind === 'anchor' ? e.time + ANCHOR_MINUTES : e.row.end);
+  // A stop takes as long as it says (a 90-minute ryokan dinner), not the default (#487).
+  const endOf = (e: TimelineEntry) =>
+    e.kind === 'anchor' ? e.time + (e.item.minutes ?? ANCHOR_MINUTES) : e.row.end;
   const gaps: Gap[] = [];
   for (let i = 0; i + 1 < rows.length; i++) {
     const start = Math.max(endOf(rows[i]!), dayStart);
@@ -68,7 +71,16 @@ export function fillersFor(
   date: string,
   minutes: number,
   limit = 3,
+  /** When the free time starts: only places still open long enough then (#487). */
+  start?: number,
 ): Place[] {
+  const openThen = (p: Place) => {
+    if (start === undefined) return true;
+    const ranges = rangesOn(p.hours, date);
+    if (!ranges.length) return true; // unknown hours: shown, the card says to check
+    const stay = Math.min(p.stay ?? 90, minutes);
+    return ranges.some(({ open, close }) => Math.max(open, start) + stay <= close);
+  };
   return (
     places
       .filter(
@@ -77,7 +89,8 @@ export function fillersFor(
           !picked.includes(p.id) &&
           !p.id.startsWith('u:') &&
           (p.stay ?? 90) <= minutes &&
-          placeStatus(p, date).kind !== 'closed',
+          placeStatus(p, date).kind !== 'closed' &&
+          openThen(p),
       )
       // Sure-open places first; ones that may be closed that day ("확인 필요") after (#366).
       .map((p, i) => ({ p, i, unsure: placeStatus(p, date).kind === 'check' ? 1 : 0 }))
@@ -112,7 +125,9 @@ export function mealIdeas(
     places.filter(
       (p) =>
         (p.category === 'food' || p.category === 'cafe') &&
-        meal.slots.includes(p.slot ?? 'afternoon'),
+        meal.slots.includes(p.slot ?? 'afternoon') &&
+        // Not the restaurant the meal already names ("점심 · 히다규 버거 (바덴바덴)").
+        !title.includes(p.name.split(' (')[0]!.trim()),
     ),
     picked,
     area,
