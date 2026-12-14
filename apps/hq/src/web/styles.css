@@ -5622,3 +5622,116 @@ button.meal-picks__label[aria-expanded='true'] {
   color: var(--sub);
   font-size: 13px;
 }
+/* 예약 넣기 (사용자 2026-12-14) */
+.booking-list {
+  display: grid;
+  gap: 10px;
+}
+.booking-paste {
+  display: grid;
+  gap: 10px;
+}
+.booking-paste.is-open {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.booking-paste__open {
+  display: grid;
+  gap: 2px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--line);
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: left;
+}
+.booking-paste__open span,
+.booking-paste__hint {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sub);
+}
+.booking-paste__done {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green-text);
+}
+.booking-paste__error {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--red-text);
+}
+.booking-paste__field,
+.booking-paste__grid label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.booking-paste__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.booking-paste__grid label:first-child,
+.booking-paste__wide {
+  grid-column: 1 / -1;
+}
+.booking-paste textarea,
+.booking-paste input,
+.booking-paste select {
+  width: 100%;
+  font-family: inherit;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--faint);
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+}
+.booking-paste__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.booking-card {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.booking-card p {
+  margin: 0;
+}
+.booking-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 16px;
+}
+.booking-card__when {
+  font-size: 15px;
+  font-weight: 700;
+}
+.booking-card__when span {
+  font-weight: 500;
+  color: var(--sub);
+}
+.booking-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.booking-card__remove {
+  margin-left: auto;
+}

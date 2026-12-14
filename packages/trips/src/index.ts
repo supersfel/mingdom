@@ -20,3 +20,4 @@ export * from './weather.ts';
 /** Every trip, shown in the hq "여행" tab. Add a new trip file and list it here. */
 export const TRIPS: Trip[] = [NAGOYA_2027];
 export * from './stay-reach.ts';
+export * from './booking.ts';

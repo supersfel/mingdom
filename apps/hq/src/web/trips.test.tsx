@@ -1252,6 +1252,39 @@ describe('trips tab', () => {
       );
     });
 
+    it('pastes a booking confirmation once: fields filled, saved, night marked booked (사용자 2026-12-14)', async () => {
+      const { db } = stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '숙소' }));
+      await user.click(screen.getByRole('button', { name: /예약 넣기/ }));
+      const box = screen.getByRole('region', { name: '예약 넣기' });
+      const paste = within(box).getByRole('textbox', { name: /예약 링크나 확인/ });
+      await user.click(paste);
+      await user.paste(
+        '예약 번호 1810134848\n2027년 1월 12일 (화) 체크인 → 2027년 1월 14일 (목) 체크아웃\nAPA Hotel Nagoya Ekimae 트윈룸 (금연)\nhttps://www.agoda.com/trips/shared/abc',
+      );
+      expect(within(box).getByRole('combobox', { name: '숙소' })).toHaveValue('apa-ekimae');
+      expect(within(box).getByLabelText('체크인·출발')).toHaveValue('2027-01-12');
+      expect(within(box).getByLabelText('예약번호')).toHaveValue('1810134848');
+      expect(within(box).getByText(/첫 2박 · 1\/12 · 1\/13/)).toBeInTheDocument();
+      await user.click(within(box).getByRole('button', { name: '예약 저장' }));
+      expect(db.course['stay:nagoya']).toEqual(['apa-ekimae', 'booked']);
+      const first = screen.getByRole('region', { name: '첫 2박 · 1/12 · 1/13' });
+      const card = await within(first).findByRole('article', { name: /아파 호텔.*예약/ });
+      expect(card).toHaveTextContent('1/12(화) → 1/14(목)');
+      expect(card).toHaveTextContent('트윈룸');
+      expect(within(card).getByRole('button', { name: '예약번호 1810134848' })).toBeInTheDocument();
+      expect(within(card).getByRole('link', { name: /예약 보기/ })).toHaveAttribute(
+        'href',
+        'https://www.agoda.com/trips/shared/abc',
+      );
+      await user.click(screen.getByRole('tab', { name: '메모' }));
+      const list = screen.getByRole('region', { name: '예약' });
+      expect(within(list).getByRole('article', { name: /아파 호텔.*예약/ })).toBeInTheDocument();
+    });
+
     it('keeps my choice and booking per night group, and how to book', async () => {
       const { db } = stubApi();
       const user = userEvent.setup();

@@ -21,6 +21,7 @@ import { retryAfterDeploy } from './reload-on-stale.ts';
 import { PIN_LEGEND } from './trip-map-legend.ts';
 import { Disclosure } from './trips-detail.tsx';
 import { NotesPanel } from './trips-notes.tsx';
+import { BOOKING_PREFIX, BookingCard, BookingPaste } from './trips-booking.tsx';
 import type { TripStore } from './trip-store.ts';
 
 const TripMap = lazy(() => retryAfterDeploy(() => import('./trip-map.tsx')));
@@ -44,6 +45,7 @@ export function StaysView({
 }) {
   return (
     <div className="stays">
+      <BookingPaste store={store} stays={stays.list} nights={stays.nights} />
       {stays.nights.map((n) => (
         <NightGroup key={n.id} night={n} list={staysFor(stays.list, n.id)} store={store} />
       ))}
@@ -79,11 +81,16 @@ function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; st
   const [shown, setShown] = useState<string | null>(null);
   const onMap = list.find((s) => s.id === shown) ?? list.find((s) => s.id === choice.id) ?? best;
   const chosen = list.find((s) => s.id === choice.id);
+  const booking = store.entries.find((e) => e.scope === `${BOOKING_PREFIX}${night.id}`);
+  // Booked: the other candidates are folded away (they only matter if plans change).
+  const [others, setOthers] = useState(false);
   return (
     <section className="stays__group" aria-label={night.label}>
       <header className="stays__head">
         <h2 className="stays__title">{night.label}</h2>
-        {chosen ? (
+        {booking ? (
+          <BookingCard entry={booking} store={store} />
+        ) : chosen ? (
           <div className="stays__chosen" role="status">
             <span className={`tag ${choice.booked ? 'tag--green' : 'tag--warn'}`}>
               {choice.booked ? '예약 완료' : '예약 전'}
@@ -112,23 +119,29 @@ function NightGroup({ night, list, store }: { night: StayNight; list: Stay[]; st
           onHotel={setShown}
         />
       )}
-      <ul className="stays__list">
-        {list.map((s) => (
-          <StayCard
-            key={s.id}
-            stay={s}
-            reach={reach.get(s.id) ?? null}
-            best={s.id === best?.id}
-            handiest={s.id === handiest && mine.length > 1}
-            chosen={s.id === choice.id}
-            onMap={s.id === onMap?.id}
-            onShow={() => setShown(s.id)}
-            onChoose={() =>
-              set(chooseStay(store.course, night.id, s.id === choice.id ? null : s.id))
-            }
-          />
-        ))}
-      </ul>
+      {booking && !others ? (
+        <button type="button" className="notes__open" onClick={() => setOthers(true)}>
+          다른 후보 {list.length - 1}곳 보기
+        </button>
+      ) : (
+        <ul className="stays__list">
+          {list.map((s) => (
+            <StayCard
+              key={s.id}
+              stay={s}
+              reach={reach.get(s.id) ?? null}
+              best={s.id === best?.id}
+              handiest={s.id === handiest && mine.length > 1}
+              chosen={s.id === choice.id}
+              onMap={s.id === onMap?.id}
+              onShow={() => setShown(s.id)}
+              onChoose={() =>
+                set(chooseStay(store.course, night.id, s.id === choice.id ? null : s.id))
+              }
+            />
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
