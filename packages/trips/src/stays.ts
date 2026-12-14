@@ -236,7 +236,6 @@ export const STAYS: Stay[] = [
     kind: 'ryokan',
     price: '1박 2식 19,800엔~',
     why: '역에서 가깝고 대욕장이 3곳. 처음 가는 게로에 무난해요.',
-    best: ['gero'],
     access: 'JR 다카야마본선 게로역 도보 3분 · 체크인 14:00 / 체크아웃 11:00',
     map: '下呂温泉 水明館',
     coord: {
@@ -246,6 +245,27 @@ export const STAYS: Stay[] = [
     },
     links: [{ label: 'KNT (가격·예약)', url: 'https://www.knt.co.jp/yado/sp/suimeikan/' }],
     checked: CHECKED,
+  },
+  {
+    // 예약함 (사용자 2026-12-14, 아고다). 예약번호는 레포에 두지 않는다.
+    id: 'fugaku',
+    nights: ['gero'],
+    name: '게로 온센 후가쿠',
+    short: '후가쿠',
+    ja: '下呂温泉 冨岳',
+    en: 'Gero Onsen Fugaku',
+    near: '게로역 도보 10분 · 무료 송영',
+    kind: 'ryokan',
+    price: '1박 2식 2명 JPY 39,653 (아고다, 세금 포함) · 라쿠텐 1인 18,700~35,200엔',
+    why: '저녁·아침 모두 방에서 먹어요(히다규 120g 호바미소 구이 또는 샤부샤부, 10가지 안팎). 노천탕에서 히다강이 보이고 전세탕 45분 무료. 라쿠텐 종합 4.50(리뷰 817).',
+    best: ['gero'],
+    access:
+      '게로역에서 무료 송영(예약 필요: 역→숙소 14:30~19:35, 숙소→역 07:30~10:00) · 체크인 15:00 / 체크아웃 10:00',
+    map: '下呂温泉 冨岳',
+    links: [
+      { label: '라쿠텐 (소개·리뷰)', url: 'https://travel.rakuten.co.jp/HOTEL/13987/13987.html' },
+    ],
+    checked: '2026-12-14',
   },
   {
     id: 'yunoshimakan',
