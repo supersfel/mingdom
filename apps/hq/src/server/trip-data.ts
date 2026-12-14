@@ -46,6 +46,8 @@ const LIMITS = {
 const TRIP_ID = /^[a-z0-9-]{1,40}$/;
 const SCOPE = /^(trip|\d{4}-\d{2}-\d{2}|[a-z0-9:_-]{1,80})$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+/** An id the phone made (crypto.randomUUID), so a resend after a lost reply saves once (#480). */
+const CLIENT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const KINDS = ['note', 'link', 'place', 'review', 'pack', 'spend'] as const;
 type Kind = (typeof KINDS)[number];
 
@@ -216,10 +218,26 @@ export function createTripRoutes({ db, getToken, now }: TripRoutesOptions) {
     });
   });
 
+  const SELECT_ENTRY =
+    'SELECT id, kind, scope, title, body, url, time, rating, created_at, trip_id FROM trip_entries WHERE id = ?';
+
   routes.post('/:tripId/entries', async (c) => {
     const trip = c.req.param('tripId');
-    const parsed = parseEntry(await readBody(c), false);
+    const input = await readBody(c);
+    const parsed = parseEntry(input, false);
     if (!parsed.ok) return c.json({ error: parsed.error }, 400);
+    const given = (input as { id?: unknown }).id;
+    if (given !== undefined && (typeof given !== 'string' || !CLIENT_ID.test(given)))
+      return c.json({ error: '기록 id가 올바르지 않아요.' }, 400);
+    if (given) {
+      // Sent again after a lost reply: the saved one, not a second copy.
+      const had = await db!.prepare(SELECT_ENTRY).bind(given).first<Row & { trip_id: string }>();
+      if (had) {
+        if (had.trip_id !== trip) return c.json({ error: '이미 쓰인 id예요.' }, 409);
+        const { trip_id: _t, ...row } = had;
+        return c.json(row, 200);
+      }
+    }
     const count = await db!
       .prepare('SELECT COUNT(*) AS n FROM trip_entries WHERE trip_id = ?')
       .bind(trip)
@@ -228,7 +246,7 @@ export function createTripRoutes({ db, getToken, now }: TripRoutesOptions) {
       return c.json({ error: '이 여행에 더는 저장할 수 없어요.' }, 409);
     const v = parsed.value;
     const row: Row = {
-      id: crypto.randomUUID(),
+      id: given ?? crypto.randomUUID(),
       kind: v.kind!,
       scope: v.scope!,
       title: v.title ?? '',
@@ -240,7 +258,7 @@ export function createTripRoutes({ db, getToken, now }: TripRoutesOptions) {
     };
     await db!
       .prepare(
-        'INSERT INTO trip_entries (id, trip_id, kind, scope, title, body, url, time, rating, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        'INSERT OR IGNORE INTO trip_entries (id, trip_id, kind, scope, title, body, url, time, rating, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       )
       .bind(
         row.id,

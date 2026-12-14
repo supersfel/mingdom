@@ -45,8 +45,11 @@ function stubApi(initial: { entries?: Entry[]; course?: Record<string, string[]>
     if (typeof body.time === 'string' && body.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(body.time))
       return ok({ error: '시간은 HH:MM 형식이에요.' }, 400);
     if (method === 'POST') {
+      // Same as the server (#480): an id the phone made saves once.
+      const had = db.entries.find((e) => body.id && e.id === body.id);
+      if (had) return ok(had);
       const row = {
-        id: `e${++n}`,
+        id: (body.id as string | undefined) ?? `e${++n}`,
         kind: body.url ? 'link' : 'note',
         title: '',
         body: '',
@@ -1868,6 +1871,34 @@ describe('trips tab', () => {
       expect(screen.getByRole('article', { name: '시라카와고 버스투어 예약' })).toHaveTextContent(
         '✓ 예약 완료',
       );
+    });
+
+    it('saves once when the reply was lost and it is sent again (#480)', async () => {
+      const api = stubApi();
+      const accept = api.fetchStub.getMockImplementation()!;
+      // The server saves it, but the reply never reaches the phone (a tunnel, hotel Wi-Fi).
+      api.fetchStub.mockImplementation(async (url: string, init?: RequestInit) => {
+        const res = await accept(url, init);
+        if (init?.method === 'POST') throw new TypeError('Failed to fetch');
+        return res;
+      });
+      let user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await goTo(user, '지출');
+      const box = await screen.findByRole('region', { name: '지출' });
+      await user.type(within(box).getByRole('textbox', { name: '금액' }), '1500{Enter}');
+      await vi.waitFor(() => expect(api.db.entries).toHaveLength(1));
+
+      cleanup();
+      api.fetchStub.mockImplementation(accept);
+      user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await vi.waitFor(() =>
+        expect(localStorage.getItem('mingdom.trips.queue.test-trip')).toBeNull(),
+      );
+      expect(api.db.entries).toHaveLength(1);
     });
 
     it('a booking with a date in a hotel night can still be named and saved as its own', async () => {

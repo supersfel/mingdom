@@ -22,6 +22,12 @@ export interface Entry {
 
 export type NewEntry = Partial<Omit<Entry, 'id'>> & Pick<Entry, 'scope'>;
 
+/** A fresh entry id, or undefined where the phone cannot make one (old browser, plain http). */
+const newId = (): string | undefined =>
+  typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : undefined;
+
 export interface TripStore {
   /** loading → ready (server saves) or offline (server unreachable: course stays on this phone). */
   status: 'loading' | 'ready' | 'offline';
@@ -256,7 +262,10 @@ export function useTripStore(tripId: string): TripStore {
   );
 
   const add = useCallback(
-    async (input: NewEntry) => {
+    async (typed: NewEntry) => {
+      // An id made here, so sending it again after a lost reply saves it once (#480).
+      const id = newId();
+      const input = { ...typed, ...(id ? { id } : {}) };
       const res = await call(tripId, '/entries', { method: 'POST', body: JSON.stringify(input) });
       if (!res.ok) {
         // Offline: keep it on this phone and send it later (#384). Not my own places: the course
