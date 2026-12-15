@@ -76,13 +76,13 @@ export function Feed({ script, track, photos }: ReelProps) {
   const heights = items.map((it, i) => measured[i] ?? itemHeight(it, INNER));
   const shown = shownUpTo(items, order, key);
   const prevKey = order[order.indexOf(key) - 1] ?? key;
-  const from = scrollTo(heights, shownUpTo(items, order, prevKey), PANEL_HEIGHT - SLACK);
+  const prevShown = shownUpTo(items, order, prevKey);
+  const from = scrollTo(heights, prevShown, PANEL_HEIGHT - SLACK);
   const to = scrollTo(heights, shown, PANEL_HEIGHT - SLACK);
   const ease = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
   const span = [startOf(key), startOf(key) + 0.22];
   const scroll = interpolate(now, span, [from, to], ease);
   // The capture grows with what is on it, so the first seconds never show a big empty panel (#536).
-  const prevShown = shownUpTo(items, order, prevKey);
   const height = interpolate(
     now,
     span,
