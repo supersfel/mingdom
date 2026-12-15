@@ -73,6 +73,11 @@ export interface Trip {
   packing?: PackItem[];
   /** Where to sleep: night groups and hotel candidates (사용자 2026-12-10). */
   stays?: { nights: StayNight[]; list: Stay[] };
+  /**
+   * The user's own Google Maps saved list with every candidate and hotel (#452), opened in the
+   * Google Maps app with one tap. Private to the user's account: the link shows nothing to others.
+   */
+  googleList?: { name: string; url: string; count: number };
   /** Already booked and paid, known from the chat (사용자 2026-12-14). */
   bookings?: TripBooking[];
 }
