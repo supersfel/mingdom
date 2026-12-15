@@ -9,18 +9,18 @@
  */
 
 export const PACE = {
-  /** Voice speed (Edge TTS rate). #315 "썰이랑 댓글 속도감 좀 더". */
-  rate: '+50%',
+  /** Voice speed (Edge TTS rate). #315, #504 "속도감 좀 더". */
+  rate: '+60%',
   /** Comments go by faster still, like thumbing through a thread (#315). */
-  commentRate: '+62%',
+  commentRate: '+72%',
   /** Breath between beats, seconds: none, the next beat starts right away. */
   gap: 0,
   /** Silence kept after a beat's last word, seconds. */
-  tail: 0.06,
+  tail: 0.03,
   /** Hold after the last beat, seconds. */
-  end: 0.4,
+  end: 0.3,
   /** Longest a picture stays without a punch-in or cut, seconds. */
-  maxStill: 1.5,
+  maxStill: 1.2,
 } as const;
 
 /** Voice speed for one beat: comments faster than the story. */
