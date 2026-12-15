@@ -205,8 +205,25 @@ describe('more Nagoya candidates (#162)', () => {
     }
   });
   it('marks Tue 1/12 closed where the day after the 1/11 holiday is the rest day', () => {
-    for (const id of ['higashiyama', 'shirotori', 'art-museum'])
+    for (const id of ['higashiyama', 'shirotori', 'art-museum', 'science-museum'])
       expect(byId(id)!.closedDates?.['2027-01-12'], id).toMatch(/성인의 날/);
+  });
+  it('gives the paid museums their official adult price (2026-12-15)', () => {
+    const prices: Record<string, RegExp> = {
+      'tokugawa-museum': /2,000엔/,
+      'science-museum': /1,000엔/,
+      'railway-park': /1,200엔/,
+      aquarium: /2,030엔/,
+    };
+    for (const [id, price] of Object.entries(prices)) expect(byId(id)!.price, id).toMatch(price);
+  });
+  it('says when the Oasis 21 rooftop and the Gero public bath are open', () => {
+    expect(byId('oasis21')!.hours).toMatch(/10:00–21:00/);
+    expect(byId('gero-onsen')!.note).toMatch(/10:00–20:45.*470엔/);
+    const bath = byId('shirasagi')!;
+    expect(bath.hours).toMatch(/10:00–20:45/);
+    expect(bath.price).toMatch(/어른 470엔/);
+    expect(bath.sources.map((s) => s.url)).toContain('https://www.gero-spa.com/spot/detail_3.html');
   });
 });
 
