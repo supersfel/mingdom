@@ -6567,3 +6567,32 @@ button.meal-picks__label[aria-expanded='true'] {
 .ticket__route p:only-child {
   text-align: left;
 }
+
+/* 여행 전 결제 in the 지출 history (#539): icon, what + when, amount. */
+.paylog__item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.paylog__icon {
+  font-size: 18px;
+}
+.paylog__text {
+  display: grid;
+  min-width: 0;
+}
+.paylog__text b {
+  color: var(--text);
+  font-weight: 700;
+}
+.paylog__text small {
+  color: var(--sub);
+  font-size: 12px;
+}
+.paylog__amt {
+  color: var(--text);
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

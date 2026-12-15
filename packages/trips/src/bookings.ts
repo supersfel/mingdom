@@ -34,9 +34,10 @@ export interface TripBooking {
    * What it probably cost, until the real amount is typed (사용자 2026-12-14: "이미지랑 숙소에 가격 다
    * 있잖아"). Always shown as 예상 with where the figure came from.
    */
-  estimate?: { krw: number; basis: string };
+  /** `on`: the day it is (or will be) charged, YYYY-MM-DD, for the 지출 history (#539). */
+  estimate?: { krw: number; basis: string; on?: string };
   /** What was actually paid, when known from the confirmation mail (in yen). Not an estimate. */
-  paid?: { jpy: number; basis: string };
+  paid?: { jpy: number; basis: string; on?: string };
   /** What to do on the day, in order (사용자 2026-12-15 "당일에 역에서 뭐 해야 하는지"). */
   steps?: string[];
   links?: BookingLink[];
@@ -70,8 +71,9 @@ export interface BookingView {
   url?: string;
   /** The saved entry behind it, if any (for removing or adding a number). */
   entryId?: string;
-  estimate?: { krw: number; basis: string };
-  paid?: { jpy: number; basis: string };
+  /** `on`: the day it is (or will be) charged, YYYY-MM-DD, for the 지출 history (#539). */
+  estimate?: { krw: number; basis: string; on?: string };
+  paid?: { jpy: number; basis: string; on?: string };
   steps?: string[];
   links?: BookingLink[];
 }

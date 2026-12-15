@@ -151,6 +151,9 @@ export function SpendView({
     .sort((a, b) => b.e.scope.localeCompare(a.e.scope) || b.i - a.i)
     .map(({ e }) => e);
   const logDays = [...new Set(log.map((e) => e.scope))];
+  // Card payments made before the trip belong in the history too (사용자 2026-12-16 "카드결제가 내역에
+  // 안 나오지, 기차 예약도 했는데", #539): by the day they were paid, newest first.
+  const paidLog = useMemo(() => prepaidHistory(views, real), [views, real]);
   const dayTotal = totals.byDay[date] ?? { jpy: 0, krw: 0 };
   const r = rate?.rate ?? null;
   const day = moneyText(dayTotal, r);
@@ -238,7 +241,9 @@ export function SpendView({
           </p>
         )}
 
-        {logDays.length === 0 && <p className="trip-muted">적은 지출이 날짜별로 여기 쌓여요.</p>}
+        {logDays.length === 0 && paidLog.length === 0 && (
+          <p className="trip-muted">적은 지출이 날짜별로 여기 쌓여요.</p>
+        )}
         {logDays.map((d) => (
           <div key={d} className="feed__day">
             <h3 className="feed__date">
@@ -270,6 +275,34 @@ export function SpendView({
             </ul>
           </div>
         ))}
+
+        {paidLog.length > 0 && (
+          <div className="feed__day">
+            <h3 className="feed__date">
+              여행 전 결제
+              <span>{moneyText(totals.byDay.trip ?? { jpy: 0, krw: 0 }, r).big}</span>
+            </h3>
+            <ul className="spend__list paylog" aria-label="여행 전 결제">
+              {paidLog.map((p) => (
+                <li key={p.key} className="spend__item paylog__item">
+                  <span className="paylog__icon" aria-hidden>
+                    {p.icon}
+                  </span>
+                  <span className="paylog__text">
+                    <b>{p.what}</b>
+                    <small>
+                      {p.on
+                        ? `${formatDay(p.on)}${p.on > date ? ' 결제 예정' : ''}`
+                        : '결제일 모름'}
+                      {p.guess && ' · 예상'}
+                    </small>
+                  </span>
+                  <span className="paylog__amt">{moneyLabel(p.money, r)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {rate && (
           <p className="spend__rate">
@@ -322,6 +355,66 @@ export function SpendView({
  * is one more row. Saved as spend entries on scope 'trip'.
  */
 const ICON = { flight: '✈️', stay: '🏨', train: '🚄', tour: '🚌', other: '🎫' } as const;
+
+interface Paid {
+  key: string;
+  icon: string;
+  what: string;
+  money: Money;
+  /** The day it was (or will be) charged, if known. */
+  on: string | null;
+  guess: boolean;
+}
+
+/**
+ * Every payment made before the trip, for the history (#539): what I typed wins, then the amount from
+ * the confirmation mail, then the estimate (marked 예상). Dated ones newest first, undated last.
+ */
+function prepaidHistory(
+  views: BookingView[],
+  real: { id: string; scope: string; title: string; body: string; created_at?: string }[],
+): Paid[] {
+  const typedOn = (e: { created_at?: string }) =>
+    e.created_at && !Number.isNaN(Date.parse(e.created_at))
+      ? localDate(new Date(e.created_at))
+      : null;
+  const prepaid = real.filter((e) => e.scope === 'trip');
+  const out: Paid[] = [];
+  for (const b of views) {
+    const entry = prepaid.find((e) => paidFor(b, e.title));
+    const typed = entry ? parseSpend(entry.body) : null;
+    const money: Money | null =
+      typed ??
+      (b.paid
+        ? { cur: 'JPY', n: b.paid.jpy }
+        : b.estimate
+          ? { cur: 'KRW', n: b.estimate.krw }
+          : null);
+    if (!money) continue;
+    out.push({
+      key: b.key,
+      icon: ICON[b.kind],
+      what: b.kind === 'other' ? b.title : b.what,
+      money,
+      on: (entry && typedOn(entry)) ?? b.paid?.on ?? b.estimate?.on ?? null,
+      guess: !typed && !b.paid,
+    });
+  }
+  for (const e of prepaid) {
+    if (views.some((b) => paidFor(b, e.title))) continue;
+    const money = parseSpend(e.body);
+    if (money)
+      out.push({
+        key: e.id,
+        icon: '🧾',
+        what: e.title || '기타',
+        money,
+        on: typedOn(e),
+        guess: false,
+      });
+  }
+  return out.sort((a, b) => (a.on && b.on ? b.on.localeCompare(a.on) : a.on ? -1 : b.on ? 1 : 0));
+}
 const prepaidLabel = (b: BookingView) => (b.kind === 'other' ? b.title : `${b.what} · ${b.title}`);
 /**
  * Whether a typed prepaid amount is this booking's: today's label, or an older one I typed before the
