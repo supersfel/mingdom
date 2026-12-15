@@ -118,7 +118,7 @@ export function mealIdeas(
   title: string,
   limit = 3,
 ): Place[] {
-  if (/료칸|숙소 (저녁|아침|식사)/.test(title)) return [];
+  if (/료칸|호텔 조식|숙소 (저녁|아침|식사)/.test(title)) return [];
   const meal = MEALS.find((m) => m.word.test(title));
   if (!meal) return [];
   return fillersFor(
