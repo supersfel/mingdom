@@ -220,7 +220,8 @@ export interface Strategy {
 
 export const DEFAULT_STRATEGY: Strategy = {
   perDay: 1,
-  formats: { story: 0.5, card: 0.35, top3: 0.15 },
+  // TOP3 out (사용자 2026-12-15 + 조회 244·1회): one story with a hook holds people.
+  formats: { story: 0.8, card: 0.2, top3: 0 },
   experiments: [],
   log: [],
 };
