@@ -278,15 +278,16 @@ describe('카페·쇼핑·걷기 (사용자 2026-12-11)', () => {
 });
 
 describe('나고야 모닝 (사용자 2026-12-11)', () => {
-  it('suggests morning cafes in Nagoya for breakfast on the Gero day, before the train', async () => {
+  it('eats the hotel breakfast on the Gero day, so no cafe ideas there (사용자 2026-12-15 "호텔조식이있는데")', async () => {
     const { mealIdeas } = await import('./schedule.ts');
     const { NAGOYA_2027 } = await import('./nagoya-2027.ts');
     const day = NAGOYA_2027.days.find((d) => d.date === '2027-01-14')!;
-    const breakfast = day.plan.find((i) => /모닝/.test(i.title))!;
+    const breakfast = day.plan.find((i) => /조식/.test(i.title))!;
     expect(breakfast.area).toBe('nagoya');
-    const ideas = mealIdeas(PLACES, [], breakfast.area!, day.date, breakfast.title);
+    expect(mealIdeas(PLACES, [], breakfast.area!, day.date, breakfast.title)).toEqual([]);
+    // A plain breakfast stop still gets morning cafes.
+    const ideas = mealIdeas(PLACES, [], 'nagoya', day.date, '아침 · 나고야 모닝 (카페)');
     expect(ideas.map((p) => p.id)).toContain('komeda-unimall');
-    expect(ideas.every((p) => p.area === 'nagoya' && p.slot === 'morning')).toBe(true);
   });
 });
 
