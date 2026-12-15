@@ -120,12 +120,19 @@ export function SpendView({
   // Prepaid bookings not typed yet count at their estimate (사용자 2026-12-14), marked 예상.
   const views = useBookings(store, bookings);
   const real = useMemo(() => store.entries.filter((e) => e.kind === 'spend'), [store.entries]);
-  const guessed = views.filter(
-    (b) => b.estimate && !real.some((e) => e.scope === 'trip' && paidFor(b, e.title)),
-  );
+  const typed = (b: BookingView) => real.some((e) => e.scope === 'trip' && paidFor(b, e.title));
+  // Known from the confirmation mail (사용자 2026-12-15 기차): counts as paid, not 예상.
+  const known = views.filter((b) => b.paid && !typed(b));
+  const guessed = views.filter((b) => !b.paid && b.estimate && !typed(b));
   const spends = useMemo(
     () => [
       ...real,
+      ...known.map((b) => ({
+        kind: 'spend' as const,
+        scope: 'trip',
+        title: prepaidLabel(b),
+        body: String(b.paid!.jpy),
+      })),
       ...guessed.map((b) => ({
         kind: 'spend' as const,
         scope: 'trip',
@@ -133,7 +140,7 @@ export function SpendView({
         body: `₩${b.estimate!.krw}`,
       })),
     ],
-    [real, guessed],
+    [real, guessed, known],
   );
   const totals = useMemo(() => sumTotals(spends), [spends]);
   // No day tabs (사용자 2026-12-14): a spend goes on the day I write it, and all of them stack below.
@@ -314,7 +321,7 @@ export function SpendView({
  * row (flight, hotels); only the amount is typed, once, in 원 by default. Anything else (보험, eSIM)
  * is one more row. Saved as spend entries on scope 'trip'.
  */
-const ICON = { flight: '✈️', stay: '🏨', other: '🎫' } as const;
+const ICON = { flight: '✈️', stay: '🏨', train: '🚄', other: '🎫' } as const;
 const prepaidLabel = (b: BookingView) => (b.kind === 'other' ? b.title : `${b.what} · ${b.title}`);
 /**
  * Whether a typed prepaid amount is this booking's: today's label, or an older one I typed before the
@@ -343,6 +350,7 @@ function Prepaid({
     sub: b.kind === 'other' ? '' : b.title,
     label: prepaidLabel(b),
     estimate: b.estimate,
+    paid: b.paid,
     b,
   }));
   const extra = paid.filter((e) => !list.some((b) => paidFor(b, e.title)));
@@ -359,6 +367,7 @@ function Prepaid({
             sub={r.sub}
             label={r.label}
             estimate={r.estimate}
+            paid={r.paid}
             entry={paid.find((e) => paidFor(r.b, e.title))}
             rate={rate}
             store={store}
@@ -396,6 +405,7 @@ function PrepaidRow({
   entry,
   store,
   estimate,
+  paid,
   rate,
 }: {
   rate: number | null;
@@ -404,6 +414,7 @@ function PrepaidRow({
   sub: string;
   label: string;
   estimate?: { krw: number; basis: string } | undefined;
+  paid?: { jpy: number; basis: string } | undefined;
   entry: { id: string; body: string } | undefined;
   store: TripStore;
 }) {
@@ -449,6 +460,8 @@ function PrepaidRow({
               ✕
             </button>
           </span>
+        ) : paid ? (
+          <span className="prepaid__amt">{moneyLabel({ cur: 'JPY', n: paid.jpy }, rate)}</span>
         ) : (
           !open &&
           (estimate ? (
@@ -475,7 +488,8 @@ function PrepaidRow({
           ))
         )}
       </div>
-      {!entry && estimate && <p className="prepaid__basis">예상 · {estimate.basis}</p>}
+      {!entry && paid && <p className="prepaid__basis">{paid.basis}</p>}
+      {!entry && !paid && estimate && <p className="prepaid__basis">예상 · {estimate.basis}</p>}
       {open && !entry && (
         <form className="spend__row" onSubmit={(e) => void save(e)} aria-label={`${what} 금액`}>
           <AmountField

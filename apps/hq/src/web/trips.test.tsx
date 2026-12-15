@@ -174,10 +174,10 @@ const trip: Trip = {
   ],
 };
 
-function show(today = '2026-12-03') {
+function show(today = '2026-12-03', which: Trip = trip) {
   render(
     <LazyMotion features={domAnimation}>
-      <TripsView trips={[trip]} today={today} header={<h1>여행</h1>} />
+      <TripsView trips={[which]} today={today} header={<h1>여행</h1>} />
     </LazyMotion>,
   );
 }
@@ -2007,5 +2007,64 @@ describe('trips tab', () => {
         expect(api.db.course).toMatchObject({ 'stay:nagoya': ['apa-ekimae', 'booked'] }),
       );
     });
+  });
+});
+
+describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하는지 가이드, 지출, 메모에 링크")', () => {
+  const train: Trip = {
+    ...trip,
+    bookings: [
+      ...(trip.bookings ?? []),
+      {
+        id: 'hida-5',
+        kind: 'train',
+        title: '특급 히다 5호 나고야 → 게로',
+        what: '기차 (갈 때)',
+        from: '2027-01-12',
+        to: '2027-01-12',
+        fromTime: '09:39',
+        toTime: '11:29',
+        detail: '6호차 7번 A·B석 · 지정석 2명',
+        paid: { jpy: 9880, basis: '결제 9,000엔 + 자유석 표 환불 수수료 880엔' },
+        steps: ['개찰구 밖 지정석 발매기로 가요', '결제한 카드를 넣고 인증번호 4자리'],
+        links: [{ label: '예약 확인·변경·환불', url: 'https://e5489.jr-odekake.net/x' }],
+      },
+    ],
+  };
+
+  it('shows the day-of steps and links on the card, the link in 메모, and the real amount in 지출', async () => {
+    const db = stubApi();
+    void db;
+    const user = userEvent.setup();
+    show('2026-12-03', train);
+    await openTrip(user);
+    await goTo(user, '예약');
+    const card = screen.getByRole('article', { name: '특급 히다 5호 나고야 → 게로 예약' });
+    expect(card).toHaveTextContent('🚄');
+    expect(card).toHaveTextContent('6호차 7번 A·B석');
+    const steps = within(card).getByRole('list', { name: '당일 순서' });
+    expect(
+      within(steps)
+        .getAllByRole('listitem')
+        .map((l) => l.textContent),
+    ).toEqual(['개찰구 밖 지정석 발매기로 가요', '결제한 카드를 넣고 인증번호 4자리']);
+    expect(within(card).getByRole('link', { name: '예약 확인·변경·환불' })).toHaveAttribute(
+      'href',
+      'https://e5489.jr-odekake.net/x',
+    );
+
+    await goTo(user, '메모');
+    const links = screen.getByRole('region', { name: '예약 링크' });
+    expect(within(links).getByRole('link', { name: /예약 확인·변경·환불/ })).toHaveAttribute(
+      'href',
+      'https://e5489.jr-odekake.net/x',
+    );
+
+    await goTo(user, '지출');
+    const pre = screen.getByRole('region', { name: '미리 낸 돈' });
+    const row = within(pre).getByText('기차 (갈 때)').closest('li')!;
+    expect(row).toHaveTextContent('¥9,880');
+    expect(row).toHaveTextContent('결제 9,000엔 + 자유석 표 환불 수수료 880엔');
+    expect(row).not.toHaveTextContent('예상');
   });
 });

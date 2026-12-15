@@ -5,9 +5,15 @@ import type { StayNight } from './stays.ts';
  * 알잖아"). Shown as 예약 완료 everywhere without a tap: the night group, the 메모 tab and the
  * 미리 낸 돈 list. Booking numbers stay out of the repo; the user adds one on our server if wanted.
  */
+/** A link worth having at the counter: lookup/change, how to pick up tickets (사용자 2026-12-15). */
+export interface BookingLink {
+  label: string;
+  url: string;
+}
+
 export interface TripBooking {
   id: string;
-  kind: 'flight' | 'stay';
+  kind: 'flight' | 'stay' | 'train';
   /** Full name, e.g. "아파 호텔 나고야에키마에". */
   title: string;
   /** What it is in a word or two, for money lists: "항공권", "숙소 2박". */
@@ -25,6 +31,11 @@ export interface TripBooking {
    * 있잖아"). Always shown as 예상 with where the figure came from.
    */
   estimate?: { krw: number; basis: string };
+  /** What was actually paid, when known from the confirmation mail (in yen). Not an estimate. */
+  paid?: { jpy: number; basis: string };
+  /** What to do on the day, in order (사용자 2026-12-15 "당일에 역에서 뭐 해야 하는지"). */
+  steps?: string[];
+  links?: BookingLink[];
 }
 
 /** A booking saved on our server (scope `booking:<night|id|other>`). */
@@ -40,7 +51,7 @@ export interface SavedBooking {
 export interface BookingView {
   /** Stable key: the known booking's id, else the saved entry's id. */
   key: string;
-  kind: 'flight' | 'stay' | 'other';
+  kind: 'flight' | 'stay' | 'train' | 'other';
   title: string;
   what: string;
   from: string;
@@ -55,6 +66,9 @@ export interface BookingView {
   /** The saved entry behind it, if any (for removing or adding a number). */
   entryId?: string;
   estimate?: { krw: number; basis: string };
+  paid?: { jpy: number; basis: string };
+  steps?: string[];
+  links?: BookingLink[];
 }
 
 export const BOOKING_PREFIX = 'booking:';
@@ -103,6 +117,9 @@ export function mergeBookings(
       ...(e?.url ? { url: e.url } : {}),
       ...(e ? { entryId: e.id } : {}),
       ...(k.estimate ? { estimate: k.estimate } : {}),
+      ...(k.paid ? { paid: k.paid } : {}),
+      ...(k.steps?.length ? { steps: k.steps } : {}),
+      ...(k.links?.length ? { links: k.links } : {}),
     };
   });
   for (const e of saved) {

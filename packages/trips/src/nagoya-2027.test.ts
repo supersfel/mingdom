@@ -167,3 +167,32 @@ describe('게로 1박이 빈틈없이 (#487, 사용자 2026-12-14 "게로 온천
     expect(JSON.stringify(day14())).toMatch(/토요일/);
   });
 });
+
+describe('기차 예약 완료 (사용자 2026-12-15)', () => {
+  it('knows both trains: seats, what was paid, the day-of steps and the lookup link', () => {
+    const go = TRIP.bookings!.find((b) => b.id === 'hida-5')!;
+    const back = TRIP.bookings!.find((b) => b.id === 'hida-6')!;
+    expect(go).toMatchObject({
+      kind: 'train',
+      from: '2027-01-14',
+      fromTime: '09:39',
+      toTime: '11:29',
+    });
+    expect(go.detail).toMatch(/6호차 7번 A·B석/);
+    expect(go.paid?.jpy).toBe(9000 + 880);
+    expect(back).toMatchObject({
+      kind: 'train',
+      from: '2027-01-15',
+      fromTime: '10:27',
+      toTime: '12:04',
+    });
+    expect(back.detail).toMatch(/8호차 8번 C·D석/);
+    expect(back.paid?.jpy).toBe(9400);
+    expect(go.steps!.join(' ')).toMatch(/개찰구 밖.*지정석 발매기/);
+    expect(go.steps!.join(' ')).toMatch(/인증번호 4자리/);
+    for (const b of [go, back])
+      expect(b.links!.map((l) => l.url)).toContain(
+        'https://e5489.jr-odekake.net/e5489/ibpc/CBRsvSearchExternalPC?LANG=kr',
+      );
+  });
+});
