@@ -71,14 +71,14 @@ describe('게로 료칸 예약 (사용자 2026-12-14, 아고다 비회원 예약
     expect(stay?.best).toEqual(['gero']);
   });
 
-  it('puts the check-in, station shuttle and in-room dinner on 1/14', () => {
+  it('puts the check-in, station shuttle and ryokan dinner on 1/14', () => {
     const day = TRIP.days.find((d) => d.date === '2027-01-14')!;
     const checkIn = day.plan.find((p) => p.kind === 'stay' && /후가쿠/.test(p.title))!;
     expect(checkIn.title).toMatch(/후가쿠/);
-    expect(checkIn.note).toMatch(/송영/);
+    expect(checkIn.note).toMatch(/셔틀/);
     const dinner = day.plan.find((p) => p.kind === 'food' && /저녁/.test(p.title))!;
     expect(dinner.time).toBe('17:30');
-    expect(dinner.note).toMatch(/방/);
+    expect(dinner.note).toMatch(/17:30–19:00/);
   });
 });
 
@@ -201,7 +201,7 @@ describe('화면 글에 개발 메모가 새지 않게 (사용자 2026-12-15 "UI
   it('has no issue numbers or "사용자 날짜" quotes in anything the app shows', async () => {
     const { PLACES } = await import('./places-data.ts');
     const { STAYS } = await import('./stays.ts');
-    const bad = /#\d+|사용자 20\d\d|\bPR\b/;
+    const bad = /#\d+|사용자 (요청|지시)?\(?20\d\d|\bPR\b/;
     const hits: string[] = [];
     const walk = (o: unknown, p: string) => {
       if (typeof o === 'string') {
@@ -237,5 +237,40 @@ describe('버스투어 예약 (사용자 2026-12-15 "버스투어도 다 예약�
     const day = TRIP.days.find((d) => d.date === '2027-01-13')!;
     expect(day.plan[0]).toMatchObject({ time: '08:50', booking: 'shirakawa-tour', fixed: true });
     expect(day.plan.some((p) => /다카야마/.test(p.title))).toBe(true);
+  });
+});
+
+describe('확실한 정보로만 (사용자 2026-12-15 "전세탕은 예약도 안 했는데")', () => {
+  const all = () => TRIP.days.flatMap((d) => d.plan.map((p) => ({ ...p, date: d.date })));
+
+  it('never says something is booked unless it is', () => {
+    for (const p of all()) {
+      const text = `${p.title} ${p.note ?? ''}`;
+      if (/예약해 둔|예약한|예약 완료/.test(text))
+        expect(p.booking ?? p.fixed, p.title).toBeTruthy();
+    }
+    expect(all().some((p) => /전세탕/.test(p.title))).toBe(false);
+  });
+
+  it('names a real place for every meal out (no bare "저녁")', () => {
+    for (const p of all().filter((p) => p.kind === 'food')) {
+      if (/조식|료칸|호텔/.test(p.title)) continue;
+      expect(p.title, p.date).toMatch(/ · /);
+      expect(p.title, p.date).not.toMatch(/^(저녁|점심)( \(.*\))?$/);
+    }
+  });
+
+  it('uses the hotel mail for Fugaku: check-in 15:00–19:00, shuttle from 14:20', () => {
+    const inn = all().find((p) => p.kind === 'stay' && /후가쿠/.test(p.title))!;
+    expect(inn.note).toMatch(/15:00/);
+    expect(inn.note).toMatch(/19:00/);
+    expect(inn.note).toMatch(/14:20/);
+    expect(inn.note).not.toMatch(/14:30|19:35|15:00~18:30/);
+  });
+
+  it('starts lunch after the train back reaches Nagoya (12:04)', () => {
+    const day = TRIP.days.find((d) => d.date === '2027-01-15')!;
+    const lunch = day.plan.find((p) => p.kind === 'food' && /점심/.test(p.title))!;
+    expect(lunch.time >= '12:30').toBe(true);
   });
 });
