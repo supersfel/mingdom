@@ -98,12 +98,13 @@ const BASE: Place[] = [
     stay: 90,
     slot: 'morning',
     hours: '10:00–17:00 (입관 16:30까지)',
+    price: '일반 2,000엔 · 고등·대학생 1,200엔 · 초·중학생 무료',
     closedWeekdays: [1],
     checkDates: {
       '2027-01-12':
         '월요일이 공휴일(1/11 성인의 날)이면 다음 화요일 휴관 — 2026년 1월은 이 패턴이었음. 2027은 미확인',
     },
-    note: '2027년 1월 5일~31일 기획전 예정(전시명 미확인).',
+    note: '2027년 1월 5일~31일 기획전 예정(전시명 미확인). 겨울 휴관 2026-12-14~2027-01-04라 여행 날짜(1/12~16)는 열어요.',
     access: {
       text: '나고야역 10번 승강장 시영버스 → 도쿠가와엔신데키 하차 도보 3분',
       source: 'https://www.tokugawa-art-museum.jp/visitor-information/',
@@ -112,9 +113,10 @@ const BASE: Place[] = [
     coord: { lat: 35.18369, lng: 136.93319, source: wd('Q3077236') },
     sources: [
       { label: '공식 이용안내', url: 'https://www.tokugawa-art-museum.jp/visitor-information/' },
+      { label: '공식 요금·휴관', url: 'https://www.tokugawa-art-museum.jp/visit/' },
       { label: '공식 소식', url: 'https://tokugawa-art-museum.jp/news/20241212102032' },
     ],
-    checked: CHECKED,
+    checked: '2026-12-15',
   },
   {
     id: 'higashiyama',
@@ -287,7 +289,11 @@ const BASE: Place[] = [
     slot: 'afternoon',
     hours: '9:30–17:00 (입관 16:30까지)',
     closedWeekdays: [1],
-    closedDates: { '2027-01-15': '매월 셋째 금요일 휴관 (1/15)' },
+    price: '전시실+플라네타륨 1,000엔 · 전시실만 500엔 (고등·대학생 600·300엔, 중학생 이하 무료)',
+    closedDates: {
+      '2027-01-12': '월요일(1/11 성인의 날)이 공휴일이면 다음 평일 휴관',
+      '2027-01-15': '매월 셋째 금요일 휴관 (1/15)',
+    },
     note: '2026년 1월 20일~3월 18일은 기기 교체로 플라네타륨 휴연(2027년 일정은 미확인). 2027년판 안내는 4월쯤 공개 — 전화 052-201-4486.',
     access: {
       text: '지하철 히가시야마선·쓰루마이선 후시미역 4·5번 출구 남쪽 도보 5분',
@@ -304,8 +310,12 @@ const BASE: Place[] = [
         label: '공식 안내 PDF',
         url: 'https://www.ncsm.city.nagoya.jp/visit/visitors_guide/guide_japanese_2026nov.pdf',
       },
+      {
+        label: '공식 요금 (2026-10 개정)',
+        url: 'https://www.ncsm.city.nagoya.jp/visit/visitors_guide/admission.html',
+      },
     ],
-    checked: CHECKED,
+    checked: '2026-12-15',
   },
   {
     id: 'railway-park',
@@ -317,6 +327,7 @@ const BASE: Place[] = [
     stay: 150,
     slot: 'morning',
     hours: '10:00–17:30',
+    price: '어른 1,200엔 · 초·중·고 500엔 · 유아(3세~) 200엔',
     closedWeekdays: [2],
     note: '화요일 휴관(공휴일이면 다음 날). 마지막 입관이 17:00 / 폐관 30분 전으로 출처마다 다름. 2026.4~2027.3 개관 달력은 공식 PDF에서 확인.',
     map: 'リニア・鉄道館',
@@ -331,8 +342,9 @@ const BASE: Place[] = [
         label: '공식 달력 PDF',
         url: 'https://museum.jr-central.co.jp/facilities/_pdf/calendar_2026.pdf',
       },
+      { label: '공식 요금', url: 'https://museum.jr-central.co.jp/facilities/index.html' },
     ],
-    checked: CHECKED,
+    checked: '2026-12-15',
   },
   {
     id: 'aquarium',
@@ -344,6 +356,7 @@ const BASE: Place[] = [
     stay: 180,
     slot: 'afternoon',
     hours: '겨울(12/1~3/20) 9:30–17:00',
+    price: '어른·고등학생 2,030엔 · 초·중학생 1,010엔 · 유아(4세~) 500엔',
     closedWeekdays: [1],
     note: '겨울에 정비 휴관이 있음. 박물관 협회 정보에 1/17~2/20 휴관 표기가 있으나 연도 불명 — 2027년 1월 일정은 못 찾음, 052-654-7080 확인.',
     map: '名古屋港水族館',
@@ -352,8 +365,11 @@ const BASE: Place[] = [
       source: 'https://www.museum.or.jp/museum/4792',
     },
     coord: { lat: 35.09069, lng: 136.87824, source: wiki('名古屋港水族館') },
-    sources: [{ label: '박물관 협회', url: 'https://www.museum.or.jp/museum/4792' }],
-    checked: CHECKED,
+    sources: [
+      { label: '박물관 협회', url: 'https://www.museum.or.jp/museum/4792' },
+      { label: '공식 요금', url: 'https://nagoyaaqua.jp/fee/' },
+    ],
+    checked: '2026-12-15',
   },
   {
     id: 'atsuta',
@@ -433,7 +449,9 @@ const BASE: Place[] = [
     blurb: '물의 우주선 위 산책, 밤 조명. 무료.',
     stay: 40,
     slot: 'evening',
-    note: TBD,
+    hours: '옥상 물의 우주선 10:00–21:00',
+    price: '무료 (공식 안내에 요금 없음)',
+    note: '공사로 시설 일부가 닫혀 있다는 공지가 있어요 — 가기 전 공식 소식 확인.',
     access: {
       text: '지하철 히가시야마선·메이조선 사카에역 동쪽 개찰구 바로 (역 직결)',
       source: 'https://www.sakaepark.co.jp/access/',
@@ -442,12 +460,13 @@ const BASE: Place[] = [
     coord: { lat: 35.17083, lng: 136.90944, source: wiki('オアシス21') },
     sources: [
       { label: '공식 교통', url: 'https://www.sakaepark.co.jp/access/' },
+      { label: '공식 시설 안내', url: 'https://www.sakaepark.co.jp/about/' },
       {
         label: '나고야시 안내 PDF',
         url: 'https://www.city.nagoya.jp/jutakutoshi/cmsfiles/contents/0000179/179433/241015_oasis21.pdf',
       },
     ],
-    checked: CHECKED,
+    checked: '2026-12-15',
   },
   {
     id: 'hisaya-odori',
@@ -1238,10 +1257,10 @@ const BASE: Place[] = [
       '게로 온천가 한가운데 공영 대욕장. 앞에 무료 족욕도 있다는 후기. 숙소 온천 말고 한 번 더.',
     stay: 60,
     slot: 'evening',
-    hours: '10:00–21:00 (접수 20:15까지)',
-    price: '성인 430엔 · 초등생 160엔 · 유아 80엔',
+    hours: '10:00–20:45 (접수 20:00까지)',
+    price: '어른 470엔 · 초등생 180엔 · 유아 100엔',
     closedWeekdays: [3],
-    note: '영업시간이 사이트마다 다름(10:00–22:00 표기도 있음, 오래된 개인 사이트). 요금도 300엔 표기는 옛 정보로 보임. 휴무 수요일(1/13)이니 게로에 머무는 날과 겹치지 않는지 확인.',
+    note: '게로 관광협회 공식 안내 기준(2026-12-15 확인). 수요일 휴무(공휴일이면 금요일)라 1/13은 닫고 1/14(목)는 열어요. 문의 0576-25-2462.',
     map: '下呂温泉 白鷺の湯',
     access: {
       text: 'JR 게로역 도보 약 10분',
@@ -1249,13 +1268,10 @@ const BASE: Place[] = [
     },
     coord: { lat: 35.80932, lng: 137.24143, source: osm('way/714665465') },
     sources: [
-      {
-        label: '시라사기노유 소개',
-        url: 'https://www.asahi-net.or.jp/~UE3T-CB/spa/gero_sirasagi/gero_sirasagi.htm',
-      },
+      { label: '게로 관광협회 · 시라사기노유', url: 'https://www.gero-spa.com/spot/detail_3.html' },
       { label: '조르단 온천', url: 'https://sp.jorudan.co.jp/onsen/details/1781/' },
     ],
-    checked: CHECKED,
+    checked: '2026-12-15',
   },
   {
     id: 'gero-onsen',
@@ -1266,16 +1282,13 @@ const BASE: Place[] = [
     blurb: '일본 3대 명천. 숙소 온천 + 거리 산책.',
     stay: 120,
     slot: 'evening',
-    note: '시라사기노유(공영 온천) 등은 영업시간 미확인. ' + TBD,
+    note: '공영 온천 시라사기노유: 10:00–20:45 (접수 20:00까지) · 어른 470엔 · 수요일 휴무 (공휴일이면 금요일). 숙소 온천과 족욕은 숙소·현장 안내를 따라요.',
     map: '下呂温泉街',
     coord: { lat: 35.80889, lng: 137.24358, source: wiki('下呂温泉') },
     sources: [
-      {
-        label: '시라사기노유 안내',
-        url: 'https://www.asahi-net.or.jp/~UE3T-CB/spa/gero_sirasagi/gero_sirasagi.htm',
-      },
+      { label: '게로 관광협회 · 시라사기노유', url: 'https://www.gero-spa.com/spot/detail_3.html' },
     ],
-    checked: CHECKED,
+    checked: '2026-12-15',
   },
   // ── 게로 · 먹거리 (#399, 2026-12-10 확인) ──
   {

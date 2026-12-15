@@ -326,6 +326,14 @@ describe('눌렀을 때 정보 위주 (사용자 2026-12-15 "입장료나 가는
     const pm = all().find((p) => /갓쇼무라/.test(p.title))!;
     const facts = pm.facts!.map((f) => f.text).join(' ');
     expect(facts).toMatch(/800엔/);
-    expect(facts).toMatch(/430엔/);
+    expect(facts).toMatch(/470엔/);
+  });
+});
+
+describe('Shirasagi-no-yu facts in the plan (official, 2026-12-15)', () => {
+  it('uses the current price and closing time, never the old 430엔 / 21:00', () => {
+    const text = JSON.stringify(TRIP);
+    expect(text).not.toMatch(/어른 430엔/);
+    expect(text).toMatch(/10:00–20:45[^"]*어른 470엔/);
   });
 });
