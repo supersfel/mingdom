@@ -174,7 +174,11 @@ export async function myChannelId(token: string): Promise<string> {
 }
 
 /** Newest comment threads on all my videos, with replies (commentThreads.list, 1 unit, #447). */
-export async function channelThreads(token: string, channelId: string): Promise<unknown> {
+export async function channelThreads(
+  token: string,
+  channelId: string,
+  pageToken?: string,
+): Promise<unknown> {
   const url = new URL('https://www.googleapis.com/youtube/v3/commentThreads');
   url.search = new URLSearchParams({
     part: 'snippet,replies',
@@ -182,6 +186,7 @@ export async function channelThreads(token: string, channelId: string): Promise<
     order: 'time',
     maxResults: '50',
     textFormat: 'plainText',
+    ...(pageToken ? { pageToken } : {}),
   }).toString();
   const res = await fetch(url, { headers: { authorization: `Bearer ${token}` } });
   if (!res.ok) throw new Error(`threads failed: ${res.status}`);

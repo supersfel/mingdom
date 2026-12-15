@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkReply, pendingComments, replyBody, skipReason } from './replies.ts';
+import { checkReply, pendingComments, replyBody, skipReason, viewerComments } from './replies.ts';
 
 const ME = 'UCme';
 
@@ -93,5 +93,30 @@ describe('reply text (#447)', () => {
     expect(replyBody('a', '고마워요')).toEqual({
       snippet: { parentId: 'a', textOriginal: '고마워요' },
     });
+  });
+});
+
+describe('viewerComments (#534: our own first comment is not engagement)', () => {
+  it('counts only comments and replies written by viewers, per video', () => {
+    const json = {
+      items: [
+        thread('a', ME, '여러분은 1번? 2번?'),
+        thread('b', 'viewer1', '2번이죠', [
+          { author: ME, text: '저도요!' },
+          { author: 'viewer2', text: '전 1번' },
+        ]),
+        thread('c', ME, '구독 부탁해요', [{ author: 'viewer3', text: '했어요' }]),
+      ],
+    };
+    // thread() puts every thread on its own video (v-<id>).
+    expect(viewerComments(json, ME)).toEqual({ 'v-a': 0, 'v-b': 2, 'v-c': 1 });
+  });
+
+  it('counts replies the list did not show as viewers, and tolerates junk', () => {
+    const json = { items: [thread('d', 'viewer4', '저는 반대', [{ author: ME, text: '오' }], 5)] };
+    // 1 top-level + 4 hidden replies (the shown one is ours).
+    expect(viewerComments(json, ME)).toEqual({ 'v-d': 5 });
+    expect(viewerComments(null, ME)).toEqual({});
+    expect(viewerComments({ items: [{}] }, ME)).toEqual({});
   });
 });

@@ -380,6 +380,22 @@ export function withLive<T extends { views: number; likes: number; comments: num
   };
 }
 
+/**
+ * Comments by viewers only (#534): YouTube counts our own first comment (#496) and replies too.
+ * `counts` comes from the channel's comment list (`viewerComments`); when it covers every thread
+ * (`complete`), a video missing from it has none. Without the list, the raw count less our seed.
+ */
+export function viewerOnly<T extends { id: string; comments: number }>(
+  video: T,
+  counts: Record<string, number> | null,
+  complete: boolean,
+  seeded: boolean,
+): T {
+  if (counts && (video.id in counts || complete))
+    return { ...video, comments: counts[video.id] ?? 0 };
+  return { ...video, comments: Math.max(0, video.comments - (seeded ? 1 : 0)) };
+}
+
 const dayNum = (d: string) => Math.floor(Date.parse(`${d}T00:00:00Z`) / 86_400_000);
 
 /** Channel views and pace, lifted to the live video totals while Analytics catches up. */

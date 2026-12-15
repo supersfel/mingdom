@@ -72,6 +72,32 @@ export function pendingComments(json: unknown, channelId: string): PendingCommen
   return out;
 }
 
+/**
+ * Comments written by viewers on each video, from commentThreads.list (part=snippet,replies) items
+ * (#534). Every reel gets our own first comment (#496) and our replies, which YouTube's
+ * commentCount and Analytics both count: engagement must leave them out. Replies the list did not
+ * show are counted as viewers' (we answer a thread at most once, so at most one is ours).
+ */
+export function viewerComments(json: unknown, channelId: string): Record<string, number> {
+  const items = obj(json).items;
+  const out: Record<string, number> = {};
+  if (!Array.isArray(items)) return out;
+  for (const item of items) {
+    const snippet = obj(obj(item).snippet);
+    const videoId = str(snippet.videoId);
+    if (!videoId) continue;
+    const topSnippet = obj(obj(snippet.topLevelComment).snippet);
+    const shown = obj(obj(item).replies).comments;
+    const replies = Array.isArray(shown) ? shown : [];
+    const total = typeof snippet.totalReplyCount === 'number' ? snippet.totalReplyCount : 0;
+    let n = authorOf(topSnippet) === channelId ? 0 : 1;
+    n += replies.filter((r) => authorOf(obj(obj(r).snippet)) !== channelId).length;
+    n += Math.max(0, total - replies.length);
+    out[videoId] = (out[videoId] ?? 0) + n;
+  }
+  return out;
+}
+
 /** Problems with a reply before it goes out under the channel's name (empty = fine). */
 export function checkReply(text: string): string[] {
   const t = text.trim();
