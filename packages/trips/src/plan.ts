@@ -23,6 +23,10 @@ export interface PlanItem {
   place?: string;
   /** Where this stop is when it is not the day's area (Nagoya breakfast on the Gero day). */
   area?: 'nagoya' | 'gero' | 'shirakawa';
+  /** The booking (TripBooking id) this stop is: its sheet shows the ticket, seat and day-of steps. */
+  booking?: string;
+  /** What the map is of, in a word ("나고야역"), when the title says something else. */
+  mapLabel?: string;
 }
 
 /** Situations to filter swap options by. */

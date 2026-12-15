@@ -302,6 +302,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           store={store}
           budgets={budgets}
           days={trip.days}
+          bookings={trip.bookings ?? []}
           today={today}
           tripTitle={trip.title}
         />
@@ -725,6 +726,7 @@ function ScheduleView({
   days,
   today,
   tripTitle,
+  bookings = [],
 }: {
   day: Day;
   index: number;
@@ -733,6 +735,7 @@ function ScheduleView({
   days: Day[];
   today: string;
   tripTitle: string;
+  bookings?: TripBooking[];
 }) {
   const { course, setCourse: onChange } = store;
   const date = day.date;
@@ -931,7 +934,15 @@ function ScheduleView({
     const e = timeline.find((t) => keyOf(t) === key);
     if (!e) return null;
     if (e.kind === 'anchor')
-      return <AnchorDetail key={key} item={e.item} day={day} titleId={titleId} />;
+      return (
+        <AnchorDetail
+          key={key}
+          item={e.item}
+          day={day}
+          titleId={titleId}
+          booking={bookings.find((b) => b.id === e.item.booking)}
+        />
+      );
     const place = byId.get(e.row.id);
     if (!place) return null;
     return (

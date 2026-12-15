@@ -53,6 +53,34 @@ export const NAGOYA_2027: Trip = {
       stayId: 'apa-ekimae',
     },
     {
+      id: 'shirakawa-tour',
+      kind: 'tour',
+      title: '시라카와고 & 히다 다카야마 버스투어',
+      what: '버스투어',
+      from: '2027-01-13',
+      to: '2027-01-13',
+      fromTime: '08:50',
+      // 와그 바우처 PDF (2026-12-14). 바우처 PDF 링크는 전화번호가 있어 레포에 두지 않는다.
+      seat: '어른 2명 · 바우처 QR 보여주고 타요',
+      detail: '와그(WAUG) · 점심·입장료 불포함 · 4일 전까지 전액 환불, 3~2일 전 50%',
+      estimate: { krw: 90264, basis: '와그 상품 페이지 1인 45,132원 × 2명 (2026-12-15 확인)' },
+      steps: [
+        '전날(1/12) 저녁 7~9시: 와그에서 출발 시간·장소·차량 번호 메일이 와요. 꼭 확인해요',
+        '8:35 호텔에서 나와 나고야역 다이코도리구치(太閤通口) 쪽으로 걸어가요',
+        '8:50까지 미니스톱 쓰바키초점(코어 메이에키 빌딩 1층) 앞 도착. 9:00 출발, 늦으면 환불이 안 돼요',
+        '가이드에게 와그 앱이나 메일의 바우처 QR을 보여주고 버스에 타요',
+        '다카야마에서 산마치 옛 거리 구경 + 점심 (히다규 초밥·꼬치), 점심값은 따로',
+        '시라카와고 갓쇼 마을과 시로야마 전망대. 눈길이 미끄러워 미끄럼 방지 신발',
+      ],
+      links: [
+        {
+          label: '모임 장소 구글맵',
+          url: 'https://www.google.com/maps/search/?api=1&query=%E3%83%9F%E3%83%8B%E3%82%B9%E3%83%88%E3%83%83%E3%83%97+%E5%90%8D%E5%8F%A4%E5%B1%8B%E6%A4%BF%E7%94%BA%E5%BA%97',
+        },
+        { label: '투어 상품 페이지 (와그)', url: 'https://www.waug.com/ko/activities/155015' },
+      ],
+    },
+    {
       id: 'hida-5',
       kind: 'train',
       title: '특급 히다 5호 나고야 → 게로',
@@ -61,8 +89,10 @@ export const NAGOYA_2027: Trip = {
       to: '2027-01-14',
       fromTime: '09:39',
       toTime: '11:29',
-      // JR-WEST ONLINE TRAIN RESERVATION 예약 완료 메일 (2026-12-15). 예약번호는 메일에.
-      detail: '6호차 7번 A·B석 · 지정석 어른 2명 · JR-WEST 온라인 예약 (VISA)',
+      // JR-WEST ONLINE TRAIN RESERVATION 예약 완료 메일 (2026-12-15). 예약번호는 인증번호 없이는 못 씀 (사용자).
+      seat: '6호차 7번 A·B석',
+      number: '44139',
+      detail: '지정석 어른 2명 · JR-WEST 온라인 예약 (VISA)',
       paid: {
         jpy: 9880,
         basis: '결제 9,000엔 (1인 4,500엔) + 처음 산 자유석 표 환불 수수료 880엔 · 메일 2026-12-15',
@@ -96,7 +126,9 @@ export const NAGOYA_2027: Trip = {
       to: '2027-01-15',
       fromTime: '10:27',
       toTime: '12:04',
-      detail: '8호차 8번 C·D석 · 지정석 어른 2명 · JR-WEST 온라인 예약 (VISA)',
+      seat: '8호차 8번 C·D석',
+      number: '46487',
+      detail: '지정석 어른 2명 · JR-WEST 온라인 예약 (VISA)',
       paid: { jpy: 9400, basis: '결제 9,400엔 (1인 4,700엔) · 메일 2026-12-15' },
       steps: [
         '표는 1/14 나고야역에서 갈 때 표와 같이 받아 둬요 (못 받았으면 게로역 창구에서, 같은 카드 + 인증번호)',
@@ -246,17 +278,28 @@ export const NAGOYA_2027: Trip = {
     {
       date: '2027-01-13',
       area: 'shirakawa',
-      // Rough guess: bus tours reach the village late morning and leave mid-afternoon.
-      start: '10:30',
-      minutes: 270,
-      title: '시라카와고 버스투어',
+      // 와그 바우처: 8:50 집합, 9:00 출발. 다카야마 → 시라카와고 순서·시간은 전날 메일로 (상품 페이지에 시간 없음).
+      start: '09:00',
+      minutes: 600,
+      title: '시라카와고 · 다카야마 버스투어',
       plan: [
         {
-          time: '08:00',
-          title: '나고야역에서 버스투어 출발',
-          note: '집합 시간·장소는 투어 예약에서 확인',
+          time: '08:50',
+          title: '버스투어 집합 · 나고야역 다이코도리구치 미니스톱',
+          note: '9:00 출발이에요. 8:35에 호텔에서 나와요.',
           kind: 'bus',
-          map: 'Nagoya Station',
+          fixed: true,
+          map: 'ミニストップ 名古屋椿町店',
+          mapLabel: '모임 장소 (미니스톱 쓰바키초점)',
+          booking: 'shirakawa-tour',
+        },
+        {
+          time: '',
+          title: '히다 다카야마 산마치 옛 거리 · 점심',
+          note: '점심은 투어에 안 들어 있어요. 히다규 초밥·꼬치가 명물이에요.',
+          kind: 'food',
+          map: 'Sanmachi Suji Takayama',
+          mapLabel: '다카야마 산마치 거리',
         },
         {
           time: '',
@@ -266,11 +309,11 @@ export const NAGOYA_2027: Trip = {
           map: 'Shirakawa-go',
         },
         {
-          time: '18:00',
+          time: '19:00',
           title: '나고야역 도착',
-          note: '도로 사정에 따라 오후 6시 전후',
+          note: '도로 사정에 따라 저녁 7시 전후예요. 정확한 시간은 전날 메일과 가이드 안내로.',
           kind: 'bus',
-          optionsWhen: '버스가 오후 6시 전후로 일찍 나고야역에 도착하면 골라요.',
+          optionsWhen: '버스가 일찍 나고야역에 도착하면 골라요.',
           options: [
             {
               id: 'd2-midland',
@@ -308,7 +351,7 @@ export const NAGOYA_2027: Trip = {
           ],
         },
         {
-          time: '18:30',
+          time: '19:15',
           title: '저녁 (나고야역)',
           note: '역 지하·역 안 가게라 투어 끝나고 바로',
           kind: 'food',
@@ -327,7 +370,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '07:30',
           title: '아침 · 호텔 조식 (아파 호텔)',
-          note: '호텔 조식을 먹고 짐을 챙겨요 (사용자 2026-12-15 "호텔조식이있는데"). 9:15쯤 체크아웃해요.',
+          note: '호텔 조식을 먹고 짐을 챙겨요. 9:15쯤 체크아웃해요.',
           kind: 'food',
           area: 'nagoya',
         },
@@ -342,9 +385,11 @@ export const NAGOYA_2027: Trip = {
         {
           time: '09:39',
           title: '특급 히다 5호 나고야 → 게로 (11:29 도착)',
-          note: '✅ 예약 완료: 6호차 7번 A·B석 (지정석, 2명 9,000엔, 2026-12-15). 표는 나고야역 개찰구 밖 지정석 발매기에서 결제한 VISA 실물 카드 + 인증번호 4자리로 받아요 (올 때 표도 같이). 1시간 50분. 진행 방향 왼쪽(A·B석)이 히다강 쪽이라 설경이 잘 보여요. 지정석 예약 (#471). 사용자 2026-12-15 "일찍 가서 짐 맡길 수 있으면 9시 40분 차".',
+          note: '왼쪽 창가(A)가 히다강·설경 쪽이에요.',
           kind: 'train',
           map: '名古屋駅',
+          mapLabel: '나고야역',
+          booking: 'hida-5',
         },
         {
           time: '11:30',
@@ -483,7 +528,10 @@ export const NAGOYA_2027: Trip = {
         {
           time: '10:27',
           title: '특급 히다 6호 게로 → 나고야 (12:04 도착)',
-          note: '✅ 예약 완료: 8호차 8번 C·D석 (지정석, 2명 9,400엔, 2026-12-15). 표는 1/14 나고야역에서 갈 때 표와 같이 뽑아 두면 편해요. 오는 길엔 오른쪽(D·C석)이 강 쪽이에요. 지정석은 12/15 10:00 발매 (#471).',
+          note: '오른쪽 창가(D)가 강 쪽이에요.',
+          mapLabel: '게로역',
+          map: 'Gero Station',
+          booking: 'hida-6',
           kind: 'train',
         },
         {

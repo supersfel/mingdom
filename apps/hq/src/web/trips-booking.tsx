@@ -78,7 +78,7 @@ export async function saveBooking(
   return err;
 }
 
-const ICON = { flight: '✈️', stay: '🏨', train: '🚄', other: '🎫' } as const;
+const ICON = { flight: '✈️', stay: '🏨', train: '🚄', tour: '🚌', other: '🎫' } as const;
 
 /**
  * One booking, ready to show at the counter: what, when, the booking number (copy), the site.
@@ -144,6 +144,7 @@ export function BookedCard({
           {b.to && ` → ${when(b.to, b.toTime)}`}
         </p>
       )}
+      {b.seat && <p className="booked__seat">{b.seat}</p>}
       {b.detail && <p className="booked__detail">{b.detail}</p>}
       {b.steps && (
         <ol className="booked__steps" aria-label="당일 순서">
