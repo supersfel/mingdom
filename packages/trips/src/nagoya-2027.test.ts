@@ -116,19 +116,20 @@ describe('게로 1박이 빈틈없이 (#487, 사용자 2026-12-14 "게로 온천
   const day15 = () => TRIP.days.find((d) => d.date === '2027-01-15')!;
   const min = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
 
-  it('eats the hotel breakfast and checks out by 10:00 before the 10:48 train (사용자 2026-12-15)', () => {
+  it('eats the hotel breakfast and checks out by 10:00 before the 09:39 train (사용자 2026-12-15)', () => {
     const plan = day14().plan;
     const breakfast = plan.find((p) => p.kind === 'food' && /조식/.test(p.title));
     expect(breakfast?.title).toMatch(/호텔 조식/);
     const out = plan.find((p) => /체크아웃/.test(p.title));
     expect(out && min(out.time)).toBeLessThanOrEqual(10 * 60);
     const drop = plan.find((p) => /짐/.test(p.title))!;
-    expect(min(drop.time)).toBeGreaterThanOrEqual(12 * 60 + 27);
+    expect(min(drop.time)).toBeGreaterThanOrEqual(11 * 60 + 29);
+    expect(min(out!.time)).toBeLessThan(9 * 60 + 39);
   });
 
-  it('names the real train both ways (히다 7호 10:48 → 12:27, 히다 6호 10:27 → 12:04)', () => {
-    expect(day14().plan.find((p) => p.kind === 'train')).toMatchObject({ time: '10:48' });
-    expect(day14().plan.find((p) => p.kind === 'train')!.title).toMatch(/히다 7호/);
+  it('names the real train both ways (히다 5호 09:39 → 11:29, 히다 6호 10:27 → 12:04)', () => {
+    expect(day14().plan.find((p) => p.kind === 'train')).toMatchObject({ time: '09:39' });
+    expect(day14().plan.find((p) => p.kind === 'train')!.title).toMatch(/히다 5호/);
     expect(day15().plan.find((p) => p.kind === 'train')).toMatchObject({ time: '10:27' });
     expect(day15().plan.find((p) => p.kind === 'train')!.title).toMatch(/히다 6호/);
   });
