@@ -566,4 +566,105 @@ export const PLACE_REVIEWS: Record<string, PlaceReviews> = {
     ],
     checked: READ,
   },
+  'art-museum': {
+    good: [
+      '구로카와 기쇼가 설계한 건물 자체가 볼거리라는 후기가 많아요.',
+      '시라카와 공원 안이라 과학관과 묶어 산책하기 좋다는 말이 많아요.',
+    ],
+    watch: ['소장품은 지역 작가 중심이라 특별전에 따라 만족도가 갈린대요. 전시를 보고 가세요.'],
+    sources: [ta('592433'), wl('146946')],
+    checked: READ,
+  },
+  'kusanagi-kan': {
+    good: [
+      '진짜 일본도를 직원 안내를 받아 직접 들어 볼 수 있는 체험이 있어요.',
+      '칼을 좋아하면 흥미롭다는 평이에요. 보물관과 묶은 공통권이 있어요.',
+    ],
+    watch: [
+      '설명이 거의 일본어뿐이라 외국인에겐 아쉽다는 후기가 있어요.',
+      '자세한 개인 후기는 아직 적어요 (2021년 개관).',
+    ],
+    sources: [
+      { label: 'Kanpai 안내', url: 'https://www.kanpai-japan.com/nagoya/atsuta-jingu' },
+      ta('320120'),
+    ],
+    checked: READ,
+  },
+  'hisaya-odori': {
+    good: [
+      '"나고야의 센트럴파크"라는 말이 나올 만큼 깨끗하고 걷기 좋대요.',
+      '레이야드 가게·카페가 줄지어 있고, 텔레비탑과 도심 풍경 사진 찍기 좋대요.',
+    ],
+    sources: [ta('1309812'), wl('146921')],
+    checked: READ,
+  },
+  'nagoya-station': {
+    good: [
+      'ESCA 지하상가는 신칸센 출구 바로 옆이라 비·눈 오는 날 편하다는 후기가 많아요.',
+      '야바톤·키시멘·코메다 등 나고야 음식이 한곳에 모여 있어요.',
+    ],
+    watch: ['점심 피크엔 유명 가게마다 줄이 있지만 회전은 빠르다는 후기예요.'],
+    sources: [wl('146932')],
+    checked: READ,
+  },
+  'yokoi-sumiyoshi': {
+    good: [
+      '앙카케 스파게티 원조로 알려진 집이에요. 굵은 면에 후추 맛 진한 소스.',
+      '미라칸(밀라네제+컨트리)을 많이 추천해요. 소스는 기념품으로도 팔아요.',
+    ],
+    watch: ['소스가 세서 호불호가 갈려요. 면이 더 쫄깃했으면 했다는 의견도 있어요.'],
+    sources: [
+      wl('1394758'),
+      {
+        label: '타베로그 후기',
+        url: 'https://tabelog.com/en/aichi/A2301/A230103/23000487/dtlrvwlst/',
+      },
+    ],
+    checked: READ,
+  },
+  'torigin-honten': {
+    good: [
+      '그날 아침 들여온 나고야 코친으로 만드는 전골·사시미 모둠이 대표 메뉴예요.',
+      '사카에역에서 걸어서 2분. 꼬치·데바사키·오야코동도 있어요.',
+    ],
+    watch: [
+      '저녁 코스는 1인 5,000~6,000엔 선이에요.',
+      '개인 후기는 적어요. 이름이 비슷한 다른 도리긴 가게와 헷갈리지 마세요.',
+    ],
+    sources: [
+      { label: '나고야시 관광 안내', url: 'https://nagoya-info.jp/en/gourmet/detail/2' },
+      { label: '타베로그', url: 'https://tabelog.com/en/aichi/A2301/A230103/23000365/' },
+    ],
+    checked: READ,
+  },
+  'donki-sakae': {
+    good: [
+      '과자·화장품 기념품이 싸서 몇 개만 사려다 가방 가득 나왔다는 후기가 많아요.',
+      '여권을 보여 주면 면세가 돼요.',
+    ],
+    watch: [
+      '좁고 물건이 빽빽해 정신없다는 후기가 있어요. 층마다 계산대가 따로예요.',
+      '여행 중 먹을 음식은 면세로 사지 말고 따로 계산하라는 조언이 있어요.',
+    ],
+    sources: [
+      wl('3426631'),
+      {
+        label: 'LIVE JAPAN 안내',
+        url: 'https://livejapan.com/en/in-tokyo/in-pref-other/in-pref-aichi/spot-lj0131473/',
+      },
+    ],
+    checked: READ,
+  },
+  'matsuzakaya-nagoya': {
+    good: [
+      '지하 식품관(데파치카)과 포켓몬센터가 볼거리라는 후기가 많아요.',
+      '야바초역과 바로 이어져요. 외국인은 여권을 내면 할인 쿠폰을 준대요.',
+    ],
+    watch: ['위층은 차분한 옛 백화점 느낌이라 젊은 층은 지하·포켓몬만 본다는 의견이에요.'],
+    sources: [
+      wl('146961'),
+      { label: '공식 외국인 안내', url: 'https://www.matsuzakaya.co.jp/nagoya/inbound/en/' },
+    ],
+    checked: READ,
+  },
 };
