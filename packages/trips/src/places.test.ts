@@ -217,6 +217,16 @@ describe('more Nagoya candidates (#162)', () => {
     };
     for (const [id, price] of Object.entries(prices)) expect(byId(id)!.price, id).toMatch(price);
   });
+  it('gives the climbing gym, sword hall and Torigin course their official price (2026-12-16)', () => {
+    const rock = byId('colorful-rock')!;
+    expect(rock.price).toMatch(/체험 2,200엔/);
+    expect(rock.price).toMatch(/평일 1일 1,900엔/);
+    expect(rock.price).toMatch(/등록비 1,000엔/);
+    expect(rock.sources.map((s) => s.url)).toContain('https://colorfulrock.com/');
+    expect(rock.checked).toBe('2026-12-16');
+    expect(byId('kusanagi-kan')!.price).toMatch(/500엔.*공통권 800엔/);
+    expect(byId('torigin-honten')!.price).toMatch(/5,800엔/);
+  });
   it('says Osu Kannon main hall hours and that it is free (nagoya-info, 2026-12-15)', () => {
     const osu = byId('osu-kannon')!;
     expect(osu.hours).toMatch(/6:00–19:00/);
