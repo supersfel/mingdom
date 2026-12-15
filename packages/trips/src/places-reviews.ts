@@ -408,4 +408,104 @@ export const PLACE_REVIEWS: Record<string, PlaceReviews> = {
     sources: [wl('2679552'), glt('directory/item/15091/')],
     checked: READ,
   },
+  'osu-kannon': {
+    good: [
+      '오스 상점가 입구라 같이 묶어 들르기 좋다는 평이 많아요. 입장·화장실 무료.',
+      '생각보다 관광지 느낌이 덜하고 조용히 둘러볼 수 있었다는 후기가 있어요.',
+    ],
+    watch: [
+      '일부러 찾아갈 정도는 아니라는 의견도 있어요 — 상점가 구경과 함께.',
+      '본당 안쪽을 향한 사진은 금지예요. 비둘기 모이를 사면 비둘기가 몰려든대요.',
+    ],
+    sources: [ta('1309793'), wl('21791')],
+    checked: READ,
+  },
+  aquarium: {
+    good: [
+      '돌고래 공연장 수조가 크고 범고래 훈련 공개가 인상적이었다는 후기가 많아요.',
+      '흔한 돌고래 쇼일 줄 알았는데 생각보다 재밌었다는 말도 있어요.',
+    ],
+    watch: [
+      '공연은 하루 몇 번뿐이라 시간표 먼저 보고, 좋은 자리는 일찍 가라는 조언.',
+      '범고래 수조 앞이 붐벼요. 다 보려면 반나절 잡으라는 말이 많아요.',
+      '고래류를 가둬 두는 것 자체가 불편했다는 후기도 있어요.',
+    ],
+    sources: [
+      wl('6335'),
+      {
+        label: 'Lonely Planet 안내',
+        url: 'https://www.lonelyplanet.com/points-of-interest/port-of-nagoya-public-aquarium/1505848',
+      },
+    ],
+    checked: READ,
+  },
+  tokugawaen: {
+    good: [
+      '겨울엔 밋밋할 줄 알았는데 겨울 모란 전시가 볼만했다는 후기가 있어요.',
+      '유료 구역의 폭포·연못 덕에 겨울에도 생기 있다는 평이에요. 겨울엔 한산해요.',
+    ],
+    watch: ['겨울 모란 전시는 새해 무렵 기간 한정이라 날짜를 먼저 확인해요.'],
+    sources: [glt('review/item/12379/'), wl('6343')],
+    checked: READ,
+  },
+  higashiyama: {
+    good: [
+      '입장료가 싸고 넓어서 가성비 좋은 동물원이라는 평이 있어요.',
+      '겨울엔 사람이 적어 한산하게 볼 수 있다는 후기예요.',
+    ],
+    watch: [
+      '겨울엔 밖에 나와 있는 동물이 적다는 말이 있어요.',
+      '시설이 조금 낡았다는 의견도 있어요 (2019년 후기).',
+    ],
+    sources: [
+      {
+        label: 'NAVITIME 후기',
+        url: 'https://japantravel.navitime.com/en/area/jp/spot/02301-1300916/',
+      },
+      glt('directory/review/11779/'),
+    ],
+    checked: READ,
+  },
+  'torikai-esca': {
+    good: [
+      '오야코동이 돈부리 그랑프리 금상을 여러 번 받은 집이에요. 인생 오야코동이라는 후기도.',
+      '나고야역에서 걸어서 2분, 에스카 지하상가 안이라 이동 중 들르기 좋아요.',
+    ],
+    watch: [
+      '닭고기가 질기고 냄새가 났다는 후기, 맛은 보통인데 비싸다는 일본 후기도 있어요.',
+      '예약을 안 받는다는 안내예요.',
+    ],
+    sources: [
+      { label: 'ぐるなび 후기', url: 'https://gurunavi.com/en/n074701/rev/rst' },
+      { label: '나고야시 관광 안내', url: 'https://www.nagoya-info.jp/en/gourmet/detail/66' },
+    ],
+    checked: READ,
+  },
+  'furaibou-esca': {
+    good: [
+      '데바사키를 처음 만든 집으로 알려져 있어요. 바삭하고 후추가 세서 맥주랑 잘 맞는대요.',
+      '터치 패널 주문에 빨리 나온다는 칭찬이 있어요 (체인 전체 후기).',
+    ],
+    watch: [
+      '날개가 마르고 작다는 혹평도 있어요 — 취향을 탄다는 평.',
+      '주말엔 붐벼서 자리 나기까지 기다릴 수 있어요.',
+    ],
+    sources: [wl('2267205'), glt('directory/item/13481')],
+    checked: READ,
+  },
+  'misen-station': {
+    good: [
+      '마늘·고추가 듬뿍 들어간 나고야식 매운 라멘. 맵기를 고를 수 있어요.',
+      '매운 걸 좋아해도 꽤 맵다는 후기가 많아요 — 매운맛 좋아하면 만족.',
+    ],
+    watch: [
+      '맵기를 낮추려면 "아메리칸", 두 배는 "이탈리안"으로 주문해요.',
+      '나고야역·야바초 지점이 다른 지점보다 맵다는 후기가 있어요.',
+    ],
+    sources: [
+      wl('2624495'),
+      { label: 'nippon.com 라멘 이야기', url: 'https://www.nippon.com/en/articles/-/13808' },
+    ],
+    checked: READ,
+  },
 };
