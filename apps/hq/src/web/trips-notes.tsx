@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { formatDay, localDate, splitNote } from '@mingdom/trips';
+import { formatDay, localDate, splitNote, type TripBooking } from '@mingdom/trips';
 import type { Entry, TripStore } from './trip-store.ts';
 import { EntryStatus } from './trips-entry-status.tsx';
 import { useDraft } from './trips-draft.ts';
@@ -302,13 +302,22 @@ export function ReviewForm({ store, scope }: { store: TripStore; scope: string }
 export function LinkList({
   store,
   whereOf,
+  known = [],
 }: {
   store: TripStore;
+  /** Links that come with a known booking (기차 예약 확인·표 받는 법, 사용자 2026-12-15). */
+  known?: readonly TripBooking[];
   /** "예약", "1월 12일 (화)", "나고야성" … from an entry's scope. */
   whereOf: (scope: string) => string;
 }) {
   const links = store.entries.filter((e) => e.url && e.scope.startsWith('booking:')).reverse();
-  if (!links.length) return null;
+  // One row per link: the two trains share the lookup page.
+  const fixed = known
+    .flatMap((b) =>
+      (b.links ?? []).map((l) => ({ ...l, where: b.kind === 'train' ? '기차' : b.what })),
+    )
+    .filter((l, i, all) => all.findIndex((x) => x.url === l.url) === i);
+  if (!links.length && !fixed.length) return null;
   const host = (url: string) => {
     try {
       return new URL(url).hostname.replace(/^www\./, '');
@@ -320,6 +329,16 @@ export function LinkList({
     <section className="notes links" aria-label="예약 링크">
       <h2 className="notes__title">🔗 예약 링크</h2>
       <ul className="links__list">
+        {fixed.map((l) => (
+          <li key={l.url}>
+            <a href={l.url} target="_blank" rel="noreferrer noopener">
+              <b>{l.label}</b>
+              <small>
+                {l.where} · {host(l.url)}
+              </small>
+            </a>
+          </li>
+        ))}
         {links.map((e) => (
           <li key={e.id}>
             <a href={e.url} target="_blank" rel="noreferrer noopener">

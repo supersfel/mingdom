@@ -5849,6 +5849,22 @@ button.meal-picks__label[aria-expanded='true'] {
   color: var(--sub);
   line-height: 1.45;
 }
+/* 당일 순서 (기차, 사용자 2026-12-15): numbered, roomy enough to read at a ticket machine. */
+.booked__steps {
+  margin: 10px 0 0;
+  padding: 12px 14px 12px 32px;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  display: grid;
+  gap: 6px;
+}
+.booked__steps li::marker {
+  color: var(--sub);
+  font-weight: 700;
+}
 .booked__actions {
   display: flex;
   flex-wrap: wrap;

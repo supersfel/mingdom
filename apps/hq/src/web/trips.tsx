@@ -39,6 +39,7 @@ import {
   type Status,
   type Trip,
   type TimelineEntry,
+  type TripBooking,
 } from '@mingdom/trips';
 import type { ScreenProps } from './screens.tsx';
 import { useWide } from './tickets.tsx';
@@ -338,7 +339,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           )}
         </div>
       ) : (
-        <TripNotes store={store} />
+        <TripNotes store={store} bookings={trip.bookings ?? []} />
       )}
     </div>
   );
@@ -1202,7 +1203,7 @@ function ScheduleView({
 }
 
 /** 기록 › 메모: the whole trip, the picked day (write here), then every note left on a day or place. */
-function TripNotes({ store }: { store: TripStore }) {
+function TripNotes({ store, bookings }: { store: TripStore; bookings: TripBooking[] }) {
   const reviews = store.entries.filter((e) => e.kind === 'review');
   const placeName = (id: string) =>
     store.places.find((p) => p.id === id)?.name.split(' (')[0] ?? '';
@@ -1220,7 +1221,7 @@ function TripNotes({ store }: { store: TripStore }) {
         </p>
       )}
       <NoteFeed store={store} whereOf={whereOf} />
-      <LinkList store={store} whereOf={() => '예약'} />
+      <LinkList store={store} whereOf={() => '예약'} known={bookings} />
       {reviews.length > 0 && (
         <section className="notes" aria-label="내 후기">
           <h2 className="notes__title">⭐ 내 후기</h2>

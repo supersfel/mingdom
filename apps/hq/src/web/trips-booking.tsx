@@ -78,7 +78,7 @@ export async function saveBooking(
   return err;
 }
 
-const ICON = { flight: '✈️', stay: '🏨', other: '🎫' } as const;
+const ICON = { flight: '✈️', stay: '🏨', train: '🚄', other: '🎫' } as const;
 
 /**
  * One booking, ready to show at the counter: what, when, the booking number (copy), the site.
@@ -145,6 +145,13 @@ export function BookedCard({
         </p>
       )}
       {b.detail && <p className="booked__detail">{b.detail}</p>}
+      {b.steps && (
+        <ol className="booked__steps" aria-label="당일 순서">
+          {b.steps.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ol>
+      )}
       {stay && <p className="booked__detail">{stay.near}</p>}
       <EntryStatus entry={entry} store={store} />
       {adding ? (
@@ -203,6 +210,17 @@ export function BookedCard({
               예약 보기
             </a>
           )}
+          {b.links?.map((l) => (
+            <a
+              key={l.url}
+              className="tool-chip"
+              href={l.url}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              {l.label}
+            </a>
+          ))}
           {b.entryId && !known && (
             <button
               type="button"
