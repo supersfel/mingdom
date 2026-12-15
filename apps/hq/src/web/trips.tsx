@@ -317,6 +317,7 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           budgets={budgets}
           near={view === 'near'}
           dates={trip.days.map((d) => d.date)}
+          googleList={trip.googleList}
         />
       ) : view === 'stay' && trip.stays ? (
         <StaysView store={store} stays={trip.stays} bookings={trip.bookings ?? []} />
@@ -363,6 +364,7 @@ function Candidates({
   budgets,
   near = false,
   dates,
+  googleList,
 }: {
   date: string;
   /** Every trip date: rows say which of them a place is closed (no day picker on 후보). */
@@ -371,6 +373,7 @@ function Candidates({
   budgets: DayBudget[];
   /** 후보 › 지금 근처: only what is close and open now. */
   near?: boolean;
+  googleList?: Trip['googleList'];
 }) {
   const [area, setArea] = useState<PlaceArea | null>(null);
   const [onlyPicked, setOnlyPicked] = useState(false);
@@ -429,7 +432,7 @@ function Candidates({
             </button>
           </div>
         )}
-        {!near && <GooglePins places={store.places} picks={picks} />}
+        {!near && <GooglePins places={store.places} picks={picks} list={googleList} />}
         {!near && (
           <div className="segments places__view" role="radiogroup" aria-label="보기">
             {(['rank', 'kind', 'map'] as const).map((v) => (

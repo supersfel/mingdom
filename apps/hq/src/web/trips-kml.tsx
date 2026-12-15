@@ -9,11 +9,15 @@ import { useState } from 'react';
 export function GooglePins({
   places,
   picks,
+  list,
 }: {
   places: readonly Place[];
   picks: readonly string[];
+  /** My saved Google Maps list (#452): when there is one, it is the main action. */
+  list?: { name: string; url: string; count: number } | undefined;
 }) {
   const [open, setOpen] = useState(false);
+  const [file, setFile] = useState(!list);
   const pinned = places.filter((p) => p.coord).length;
   const download = () => {
     const url = URL.createObjectURL(
@@ -28,6 +32,26 @@ export function GooglePins({
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setOpen(true);
   };
+  if (list && !file)
+    return (
+      <section className="gpins" aria-label="구글 지도에 핀 찍기">
+        <div className="gpins__head">
+          <div>
+            <p className="gpins__title">📍 내 구글맵에 다 저장해 뒀어요</p>
+            <p className="gpins__sub">
+              후보·숙소 {list.count}곳 · 구글맵 앱 → 저장됨 → “{list.name}”. 핀을 누르면 한글 메모와
+              후기·사진이 나와요
+            </p>
+          </div>
+          <a className="gpins__btn" href={list.url} target="_blank" rel="noreferrer noopener">
+            내 구글맵 ‘{list.name}’ 열기
+          </a>
+        </div>
+        <button type="button" className="gpins__how" onClick={() => setFile(true)}>
+          다른 구글 계정이면 파일로 받기
+        </button>
+      </section>
+    );
   return (
     <section className="gpins" aria-label="구글 지도에 핀 찍기">
       <div className="gpins__head">

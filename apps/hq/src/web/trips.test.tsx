@@ -123,6 +123,11 @@ const trip: Trip = {
       stayId: 'apa-ekimae',
     },
   ],
+  googleList: {
+    name: '나고야 여행',
+    url: 'https://www.google.com/maps/@/data=!4m3!11m2!2sTEST!3e3',
+    count: 66,
+  },
   packing: [
     { id: 'passport', text: '여권', why: '유효기간 확인' },
     { id: 'yen', text: '엔화' },
@@ -1750,6 +1755,7 @@ describe('trips tab', () => {
     await openTrip(user);
     await goTo(user, '장소');
     const card = screen.getByRole('region', { name: '구글 지도에 핀 찍기' });
+    await user.click(within(card).getByRole('button', { name: /파일로 받기/ }));
     await user.click(within(card).getByRole('button', { name: '파일 받기' }));
     expect(click).toHaveBeenCalled();
     const kml = await made[0]!.text();
@@ -1761,6 +1767,22 @@ describe('trips tab', () => {
       'https://www.google.com/maps/d/',
     );
     click.mockRestore();
+  });
+
+  it('opens my saved Google Maps list in one tap, the file import folded away (#452)', async () => {
+    stubApi();
+    const user = userEvent.setup();
+    show();
+    await openTrip(user);
+    await goTo(user, '장소');
+    const card = screen.getByRole('region', { name: '구글 지도에 핀 찍기' });
+    expect(
+      within(card).getByRole('link', { name: /내 구글맵 ‘나고야 여행’ 열기/ }),
+    ).toHaveAttribute('href', 'https://www.google.com/maps/@/data=!4m3!11m2!2sTEST!3e3');
+    expect(card).toHaveTextContent('66곳');
+    expect(within(card).queryByRole('button', { name: '파일 받기' })).toBeNull();
+    await user.click(within(card).getByRole('button', { name: /파일로 받기/ }));
+    expect(within(card).getByRole('button', { name: '파일 받기' })).toBeInTheDocument();
   });
 
   it('collects every note and my reviews in the 메모 tab', async () => {

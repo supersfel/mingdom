@@ -11,6 +11,12 @@ export const NAGOYA_2027: Trip = {
   emoji: '♨️',
   title: '나고야',
   subtitle: '나고야 · 게로 온천 4박 5일',
+  // 내 구글맵 저장 목록 (#452, 2026-12-16 Claude가 PC 브라우저로 저장): 후보·숙소 65곳, 한글 메모. 비공개라 다른 사람은 못 봐요.
+  googleList: {
+    name: '나고야 여행',
+    url: 'https://www.google.com/maps/@35.6,137.0,8z/data=!4m3!11m2!2sj6XTmtsy0H3YHnf6wtW7Gg!3e3',
+    count: 65,
+  },
   stays: {
     nights: STAY_NIGHTS,
     list: STAYS,
