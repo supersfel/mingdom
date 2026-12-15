@@ -169,6 +169,17 @@ describe('게로 1박이 빈틈없이 (#487, 사용자 2026-12-14 "게로 온천
 });
 
 describe('기차 예약 완료 (사용자 2026-12-15)', () => {
+  it('lets me check the card payment on JR itself when my card app does not show it yet (#542)', () => {
+    for (const id of ['hida-5', 'hida-6']) {
+      const b = TRIP.bookings!.find((x) => x.id === id)!;
+      expect(b.paid?.on).toBe('2026-12-15');
+      expect(b.links).toContainEqual({
+        label: '카드 결제 확인 (JR 결제 내역·영수증)',
+        url: 'https://e5489.jr-odekake.net/e5489/cspc/CBPaymentHistoryPC',
+      });
+    }
+  });
+
   it('knows both trains: seats, what was paid, the day-of steps and the lookup link', () => {
     const go = TRIP.bookings!.find((b) => b.id === 'hida-5')!;
     const back = TRIP.bookings!.find((b) => b.id === 'hida-6')!;
