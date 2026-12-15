@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { feedItems, itemHeight, PANELS, scrollTo, shownUpTo } from './feed.ts';
+import { feedItems, itemHeight, PANELS, panelHeight, scrollTo, shownUpTo } from './feed.ts';
 import { SAMPLES, type Script } from './script.ts';
 import { contrast, pickTheme } from './theme.ts';
 
@@ -99,6 +99,19 @@ describe('itemHeight and scrollTo (#313: the newest item is always on screen)', 
     expect(scrollTo([400, 400, 400, 400], 4, 1000)).toBe(600);
     // Only the shown items count.
     expect(scrollTo([400, 400, 400, 400], 2, 1000)).toBe(0);
+  });
+});
+
+describe('panelHeight (#536: the capture grows with its content, no empty panel early on)', () => {
+  it('is only as tall as the items on screen plus room', () => {
+    expect(panelHeight([300, 200, 200], 1, 1400, 80)).toBe(380);
+    expect(panelHeight([300, 200, 200], 2, 1400, 80)).toBe(580);
+  });
+  it('stops at the full panel height, then the list scrolls inside it', () => {
+    expect(panelHeight([600, 600, 600], 3, 1400, 80)).toBe(1400);
+  });
+  it('never collapses below the room when nothing is shown yet', () => {
+    expect(panelHeight([300], 0, 1400, 80)).toBe(80);
   });
 });
 
