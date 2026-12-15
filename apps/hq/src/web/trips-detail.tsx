@@ -15,6 +15,7 @@ import {
   closedText,
   removeFromDay,
   reviewUrl,
+  blogUrl,
   unpickPlace,
   unplaced,
   type Day,
@@ -718,7 +719,52 @@ export function AnchorDetail({
           </div>
         </div>
       </div>
-      {booking && <Ticket booking={booking} />}
+      {booking &&
+        (!booking.fromTime || item.time === booking.fromTime ? (
+          <Ticket booking={booking} />
+        ) : (
+          <p className="stop-included">
+            <span className="tag tag--green">✓ 예약 완료</span> {booking.title}에 들어 있어요
+          </p>
+        ))}
+      {item.facts?.length ? (
+        <section className="stop-facts" aria-label="알아 둘 것">
+          <h4 className="ticket-steps__title">알아 둘 것</h4>
+          <dl>
+            {item.facts.map((f) => (
+              <div key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
+      {item.links?.length || item.blog ? (
+        <div className="ticket-links">
+          {item.links?.map((l) => (
+            <a
+              key={l.url}
+              className="tool-chip"
+              href={l.url}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              {l.label}
+            </a>
+          ))}
+          {item.blog && (
+            <a
+              className="tool-chip"
+              href={blogUrl(item.blog)}
+              target="_blank"
+              rel="noreferrer noopener"
+            >
+              블로그 후기
+            </a>
+          )}
+        </div>
+      ) : null}
       {item.note && <p className="pd__blurb">{item.note}</p>}
       {query && <PlaceMap name={focus?.title ?? item.mapLabel ?? item.title} query={query} />}
       {item.options?.length ? (

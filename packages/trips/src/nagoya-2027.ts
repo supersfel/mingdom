@@ -198,7 +198,34 @@ export const NAGOYA_2027: Trip = {
         {
           time: '10:00',
           title: '주부공항 → 나고야역 · 메이테츠 μSKY',
-          note: '나고야역까지 약 30분이에요.',
+          facts: [
+            {
+              label: '요금',
+              text: '1인 1,430엔 = 운임 980엔 + 뮤티켓(지정석) 450엔. 뮤스카이는 전 좌석 지정석이에요',
+            },
+            { label: '시간', text: '메이테츠 나고야역까지 약 28–30분' },
+            {
+              label: '타는 법',
+              text: '입국장에서 나와 액세스 플라자 쪽 메이테츠 중부국제공항역으로. 발매기·창구에서 승차권과 뮤티켓을 같이 사요',
+            },
+            {
+              label: '더 싸게',
+              text: '일반 특급의 지정석이 아닌 칸은 운임 980엔만으로 탈 수 있어요 (시간은 비슷, 자리는 보장 안 돼요)',
+            },
+          ],
+          links: [
+            { label: '메이테츠 공식 (한국어)', url: 'https://www.meitetsu.co.jp/kor/' },
+            {
+              label: '뮤티켓 안내 (공식)',
+              url: 'https://www.meitetsu.co.jp/train/ticket_fare/mu/mu_ticket/',
+            },
+            {
+              label: '공항 ↔ 나고야역 가는 법 (나고야 관광)',
+              url: 'https://www.nagoya-info.jp/ko/access/centrair/',
+            },
+          ],
+          blog: '메이테츠 뮤스카이 타는법 중부공항',
+          mapLabel: '메이테츠 중부국제공항역',
           kind: 'train',
           map: 'Chubu Centrair International Airport',
         },
@@ -211,6 +238,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '13:30',
           title: '나고야성',
+          blog: '나고야성 겨울 후기',
           place: 'nagoya-castle',
           kind: 'sight',
           map: 'Nagoya Castle',
@@ -255,6 +283,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '16:00',
           title: '사카에 · 오아시스 21',
+          blog: '오아시스21 사카에 후기',
           place: 'oasis21',
           kind: 'sight',
           map: 'Oasis 21 Nagoya',
@@ -262,6 +291,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '17:00',
           title: '미라이 타워에서 해 질 녘 야경',
+          blog: '나고야 미라이타워 야경 후기',
           place: 'mirai-tower',
           note: '1월 해 지는 시간은 오후 5시쯤',
           kind: 'sight',
@@ -270,6 +300,11 @@ export const NAGOYA_2027: Trip = {
         {
           time: '18:30',
           title: '저녁 · 세카이노 야마짱 본점 (데바사키)',
+          facts: [
+            { label: '영업', text: '평일 16:00–23:15' },
+            { label: '메뉴', text: '데바사키(닭날개 튀김) · 후추가 맵게 들어가요' },
+          ],
+          blog: '세카이노 야마짱 본점 후기',
           note: '나고야 명물 매콤한 닭날개 튀김이에요. 미라이 타워에서 걸어서 가요. 평일 16:00–23:15.',
           kind: 'food',
           map: '世界の山ちゃん 本店',
@@ -287,6 +322,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '08:50',
           title: '버스투어 집합 · 나고야역 다이코도리구치 미니스톱',
+          blog: '나고야 시라카와고 다카야마 버스투어 후기',
           note: '9:00 출발이에요. 8:35에 호텔에서 나와요.',
           kind: 'bus',
           fixed: true,
@@ -299,6 +335,11 @@ export const NAGOYA_2027: Trip = {
         {
           time: '11:30',
           title: '버스투어 · 히다 다카야마 산마치 옛 거리 + 점심',
+          facts: [
+            { label: '요금', text: '거리 구경은 무료' },
+            { label: '먹을 것', text: '히다규 초밥·꼬치 (투어에 점심 불포함)' },
+          ],
+          blog: '다카야마 산마치 거리 겨울 후기',
           note: '투어 순서는 다카야마 → 시라카와고예요 (와그 상품 페이지). 시간은 버스 이동 거리로 잡은 대략이라, 정확한 건 전날 메일·가이드 안내를 따라요. 점심은 투어에 안 들어 있어요 (히다규 초밥·꼬치가 명물).',
           kind: 'bus',
           fixed: true,
@@ -310,7 +351,19 @@ export const NAGOYA_2027: Trip = {
         {
           time: '14:30',
           title: '버스투어 · 시라카와고 갓쇼즈쿠리 마을',
-          note: '눈 덮인 초가지붕 마을과 시로야마 전망대. 길이 미끄러워 미끄럼 방지 신발이 좋아요. 시간은 대략이에요.',
+          facts: [
+            {
+              label: '전망대',
+              text: '시로야마 전망대는 무료 (사유지라 운영 시간에만). 셔틀버스 편도 200엔',
+            },
+            { label: '신발', text: '눈길이 미끄러워요. 미끄럼 방지 신발이나 아이젠' },
+          ],
+          links: [
+            { label: '시로야마 전망대 (기후 관광)', url: 'https://www.kankou-gifu.jp/spot/1148/' },
+          ],
+          blog: '시라카와고 겨울 전망대 후기',
+          note: '시간은 대략이에요. 정확한 건 전날 메일과 가이드 안내를 따라요.',
+          mapLabel: '시라카와고',
           place: 'shirakawago',
           kind: 'bus',
           fixed: true,
@@ -364,6 +417,11 @@ export const NAGOYA_2027: Trip = {
         {
           time: '19:15',
           title: '저녁 · 도리카이 소혼케 에스카점 (오야코동)',
+          facts: [
+            { label: '영업', text: '11:00–22:00 (L.O. 21:00)' },
+            { label: '위치', text: '나고야역 다이코도리구치 쪽 에스카 지하상가' },
+          ],
+          blog: '도리카이 소혼케 에스카 오야코동 후기',
           note: '나고야 코친 닭 오야코동이에요. 버스 내리는 다이코도리구치 쪽 에스카 지하상가라 바로 가요. 11:00–22:00 (L.O. 21:00).',
           kind: 'food',
           map: '鳥開総本家 エスカ店',
@@ -414,6 +472,11 @@ export const NAGOYA_2027: Trip = {
           time: '12:00',
           // Shown as a stop, not a "pick it" suggestion: lunch is part of the day (#487 screen check).
           title: '점심 · 히다규 버거 (바덴바덴)',
+          facts: [
+            { label: '영업', text: '점심 11:00–14:00 (L.O.) · 저녁 17:00–20:00 (L.O.)' },
+            { label: '주의', text: '히다규 100% 버거는 점심 한정 하루 20개' },
+          ],
+          blog: '게로 바덴바덴 히다규 버거 후기',
           note: '역에서 걸어서 3분, 스이메이칸 호텔 안이라 따뜻해요. 히다규 100% 버거는 점심 한정 하루 20개라 짐 맡기고 바로 가요 (점심 11:00–14:00 L.O., 수요일 휴무라 목요일은 열어요). 다 팔렸으면 히다규 함박이나, 온천가에서 히다규 꼬치(오가와야 카나레)를 먹어요.',
           kind: 'food',
           map: '水明館 バーデンバーデン',
@@ -422,9 +485,29 @@ export const NAGOYA_2027: Trip = {
         {
           time: '13:00',
           title: '오후 · 갓쇼무라 / 족욕 / 온천 중 하나',
+          facts: [
+            {
+              label: '갓쇼무라',
+              text: '8:30–17:00 (입장 16:30까지) · 어른 800엔 · 안에 무료 족욕',
+            },
+            {
+              label: '시라사기노유',
+              text: '10:00–21:00 · 어른 430엔 · 수요일 휴무 (목요일은 열어요)',
+            },
+            { label: '족욕', text: '온천가 곳곳 무료 족욕 · 수건만 챙겨요' },
+          ],
+          links: [
+            {
+              label: '갓쇼무라 (기후 관광)',
+              url: 'https://www.kankou-gifu.jp/spot/detail_1200.html',
+            },
+            { label: '게로 온천 관광협회', url: 'https://www.gero-spa.com/' },
+          ],
+          blog: '게로온천 갓쇼무라 후기',
           kind: 'sight',
           minutes: 120,
-          note: 'A 갓쇼무라 (맑을 때) · B 온천가 족욕 투어 + 간식 (천천히) · C 시라사기노유 (너무 추울 때). 아래 "갈아탈 옵션 보기"에서 자세히 봐요.',
+          note: '맑으면 갓쇼무라, 천천히 쉬고 싶으면 족욕, 추우면 시라사기노유.',
+          mapLabel: '게로 온천가',
           map: '下呂温泉街',
           optionsWhen:
             '점심 뒤 13:00부터 체크인(15:00)까지 2시간이에요. 온천 박물관은 목요일 휴관이라 뺐어요.',
@@ -467,6 +550,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '15:00',
           title: '후가쿠 체크인',
+          blog: '게로온천 후가쿠 후기',
           note: '숙소 메일 기준: 체크인 15:00–19:00, 체크아웃 다음 날 10:00. 역 → 숙소 무료 셔틀 14:20–18:30 (걸어서 10분). 숙박세 1인 ¥350은 현장에서 내요.',
           kind: 'stay',
           map: '下呂温泉 冨岳',
@@ -490,6 +574,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '19:30',
           title: '밤 산책 · 강변 족욕 (분천지)',
+          blog: '게로 분천지 족욕',
           note: '히다강 강변의 분천지(噴泉池)는 이제 족욕만 돼요, 무료. 숙소에서 가까워요. 유카타 위에 숙소 겉옷(단젠)을 꼭 입어요. 추우면 숙소 온천으로 바로. 겨울 불꽃놀이(花火物語)는 토요일에만 해서 이날(목요일)은 없어요.',
           kind: 'sight',
           map: '噴泉池 下呂',
@@ -549,6 +634,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '12:40',
           title: '점심 · 호라이켄 마쓰자카야점 (히쓰마부시)',
+          blog: '아쓰타 호라이켄 마쓰자카야점 후기',
           place: 'houraiken-matsuzakaya',
           note: '나고야역에서 지하철로 사카에까지 약 10분. 평일 점심 11:00–14:30 (L.O.), 줄이 길 수 있어요. 오스 상점가까지 한 정거장이에요.',
           kind: 'food',
@@ -557,6 +643,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '13:30',
           title: '오스 상점가',
+          blog: '나고야 오스 상점가 후기',
           place: 'osu',
           note: '취향 따라 1시간에도, 3시간에도 끝나요',
           kind: 'sight',
@@ -601,6 +688,11 @@ export const NAGOYA_2027: Trip = {
         {
           time: '18:30',
           title: '저녁 · 야바톤 야바초 본점 (미소카쓰)',
+          facts: [
+            { label: '영업', text: '11:00–21:00' },
+            { label: '메뉴', text: '미소카쓰 (된장 소스 돈가스)' },
+          ],
+          blog: '야바톤 야바초 본점 후기',
           note: '된장 소스 돈가스예요. 오스 상점가에서 걸어서 갈 수 있어요. 11:00–21:00.',
           kind: 'food',
           map: '矢場とん 矢場町本店',
@@ -615,7 +707,34 @@ export const NAGOYA_2027: Trip = {
         {
           time: '07:50',
           title: '나고야역 → 주부공항 · 메이테츠 μSKY',
-          note: '공항까지 약 30분이에요.',
+          facts: [
+            {
+              label: '요금',
+              text: '1인 1,430엔 = 운임 980엔 + 뮤티켓(지정석) 450엔. 뮤스카이는 전 좌석 지정석이에요',
+            },
+            { label: '시간', text: '중부국제공항역까지 약 28–30분' },
+            {
+              label: '타는 법',
+              text: '메이테츠 나고야역(JR역 옆 메이테츠 백화점 쪽)에서 승차권과 뮤티켓을 같이 사요. 행선지는 중부국제공항',
+            },
+            {
+              label: '더 싸게',
+              text: '일반 특급의 지정석이 아닌 칸은 운임 980엔만으로 탈 수 있어요 (시간은 비슷, 자리는 보장 안 돼요)',
+            },
+          ],
+          links: [
+            { label: '메이테츠 공식 (한국어)', url: 'https://www.meitetsu.co.jp/kor/' },
+            {
+              label: '뮤티켓 안내 (공식)',
+              url: 'https://www.meitetsu.co.jp/train/ticket_fare/mu/mu_ticket/',
+            },
+            {
+              label: '공항 ↔ 나고야역 가는 법 (나고야 관광)',
+              url: 'https://www.nagoya-info.jp/ko/access/centrair/',
+            },
+          ],
+          blog: '메이테츠 뮤스카이 타는법 중부공항',
+          mapLabel: '메이테츠 나고야역',
           kind: 'train',
           map: 'Meitetsu Nagoya Station',
         },

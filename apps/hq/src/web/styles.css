@@ -6522,3 +6522,48 @@ button.meal-picks__label[aria-expanded='true'] {
   margin-left: 6px;
   vertical-align: 2px;
 }
+
+/* 눌렀을 때 알아 둘 것 (요금·시간·타는 법) */
+.stop-facts {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.stop-facts dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.stop-facts dl > div {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  align-items: baseline;
+}
+.stop-facts dt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.stop-facts dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.stop-facts .ticket-steps__title {
+  margin: 0 0 10px;
+}
+.stop-facts dt {
+  word-break: keep-all;
+}
+.stop-included {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--sub);
+}
+.ticket__route p:only-child {
+  text-align: left;
+}
