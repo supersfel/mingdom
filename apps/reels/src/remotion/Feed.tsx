@@ -7,6 +7,7 @@ import {
   ITEM_STYLE,
   itemHeight,
   PANELS,
+  panelHeight,
   scrollTo,
   shownUpTo,
   type FeedItem,
@@ -40,6 +41,10 @@ const PANEL = { top: 410, left: 40, width: 920, bottom: 1920 - SAFE.bottom + 20 
 const PANEL_HEIGHT = PANEL.bottom - PANEL.top;
 const PAD = 36;
 const INNER = PANEL.width - PAD * 2;
+/** Panel padding above and below the items while it is still growing (#536). */
+const ROOM = PAD - 8 + PAD;
+/** Share of the unused panel height kept above a short capture (0 = under the title, 0.5 = centered). */
+const LIFT = 0.3;
 /** Room kept under the newest item (estimates are rough; never cut the line being read). */
 const SLACK = 60;
 
@@ -71,12 +76,22 @@ export function Feed({ script, track, photos }: ReelProps) {
   const heights = items.map((it, i) => measured[i] ?? itemHeight(it, INNER));
   const shown = shownUpTo(items, order, key);
   const prevKey = order[order.indexOf(key) - 1] ?? key;
-  const from = scrollTo(heights, shownUpTo(items, order, prevKey), PANEL_HEIGHT - SLACK);
+  const prevShown = shownUpTo(items, order, prevKey);
+  const from = scrollTo(heights, prevShown, PANEL_HEIGHT - SLACK);
   const to = scrollTo(heights, shown, PANEL_HEIGHT - SLACK);
-  const scroll = interpolate(now, [startOf(key), startOf(key) + 0.22], [from, to], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const ease = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
+  const span = [startOf(key), startOf(key) + 0.22];
+  const scroll = interpolate(now, span, [from, to], ease);
+  // The capture grows with what is on it, so the first seconds never show a big empty panel (#536).
+  const height = interpolate(
+    now,
+    span,
+    [
+      panelHeight(heights, prevShown, PANEL_HEIGHT, ROOM),
+      panelHeight(heights, shown, PANEL_HEIGHT, ROOM),
+    ],
+    ease,
+  );
   const { bump } = punch(now, beatsOf(track), 0.04);
   const tone = PANELS[theme.panel];
   const comments = commentThread(script.reactions ?? [], script.title);
@@ -110,7 +125,7 @@ export function Feed({ script, track, photos }: ReelProps) {
         hookTop={photos.hook?.kind === 'illust' ? 1010 : 760}
       />
       {!inHook && (
-        <Panel at={threadAt} theme={theme} bump={bump} tone={tone}>
+        <Panel at={threadAt} theme={theme} bump={bump} tone={tone} height={height}>
           <div ref={list} style={{ transform: `translateY(${-scroll}px)` }}>
             {items.slice(0, shown).map((it, i) => {
               const comment = it.kind === 'comment' ? comments[c++] : undefined;
@@ -234,9 +249,11 @@ function Panel({
   theme,
   bump,
   tone,
+  height,
   children,
 }: {
   at: number;
+  height: number;
   theme: Theme;
   bump: number;
   tone: (typeof PANELS)[keyof typeof PANELS];
@@ -247,10 +264,11 @@ function Panel({
     <div
       style={{
         position: 'absolute',
-        top: PANEL.top,
+        // A short capture sits a little above the middle of the screen, not stuck under the title.
+        top: PANEL.top + (PANEL_HEIGHT - height) * LIFT,
         left: PANEL.left,
         width: PANEL.width,
-        height: PANEL_HEIGHT,
+        height,
         overflow: 'hidden',
         borderRadius: 34,
         background: tone.bg,

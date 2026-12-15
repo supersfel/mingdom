@@ -84,6 +84,16 @@ export function scrollTo(heights: number[], shown: number, viewport: number): nu
   return Math.max(0, total - viewport);
 }
 
+/**
+ * Height of the capture panel (#536): only as tall as the first `shown` items plus `room`
+ * (padding), up to `max`; past that the list scrolls inside it. A full-height panel with one
+ * title on it left half the screen empty for the first seconds of every reel.
+ */
+export function panelHeight(heights: number[], shown: number, max: number, room: number): number {
+  const total = heights.slice(0, shown).reduce((a, b) => a + b, 0);
+  return Math.min(max, total + room);
+}
+
 /** The two capture looks: a light app and a dark app. Text ≥ 7:1, sub text ≥ 4.5:1 (feed.test.ts). */
 export const PANELS = {
   light: { bg: '#ffffff', text: '#15151a', sub: '#5f5f6b', line: '#ececf0', chip: '#ececf1' },
