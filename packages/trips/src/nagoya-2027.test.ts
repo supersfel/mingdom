@@ -299,3 +299,33 @@ describe('일정이 한눈에 다 보이게 (#519 배포 후 화면: 투어·저
     }
   });
 });
+
+describe('눌렀을 때 정보 위주 (사용자 2026-12-15 "입장료나 가는 방법, μSKY는 방법·링크·블로그 후기")', () => {
+  const all = () => TRIP.days.flatMap((d) => d.plan);
+
+  it('tells how to ride μSKY: fare, time, official link and blog reviews', () => {
+    const rides = all().filter((p) => /μSKY/.test(p.title));
+    expect(rides).toHaveLength(2);
+    for (const r of rides) {
+      const facts = r.facts!.map((f) => `${f.label} ${f.text}`).join(' ');
+      expect(facts).toMatch(/1,430엔/);
+      expect(facts).toMatch(/980/);
+      expect(r.links!.some((l) => /meitetsu\.co\.jp/.test(l.url))).toBe(true);
+      expect(r.blog).toBeTruthy();
+    }
+  });
+
+  it('gives every named meal and sight a blog search, and the afternoon choices their fees', () => {
+    for (const p of all()) {
+      if (
+        (p.kind === 'food' && / · /.test(p.title) && !/료칸|호텔|조식/.test(p.title)) ||
+        p.kind === 'sight'
+      )
+        if (!/온천 · 숙소|산책/.test(p.title)) expect(p.blog, p.title).toBeTruthy();
+    }
+    const pm = all().find((p) => /갓쇼무라/.test(p.title))!;
+    const facts = pm.facts!.map((f) => f.text).join(' ');
+    expect(facts).toMatch(/800엔/);
+    expect(facts).toMatch(/430엔/);
+  });
+});

@@ -27,6 +27,12 @@ export interface PlanItem {
   booking?: string;
   /** What the map is of, in a word ("나고야역"), when the title says something else. */
   mapLabel?: string;
+  /** Facts to check on the day, shown first when tapped: 요금, 시간, 타는 법 (with sources in links). */
+  facts?: { label: string; text: string }[];
+  /** Official pages and guides. */
+  links?: { label: string; url: string }[];
+  /** Korean words for a Naver blog search ("뮤스카이 타는법"), shown as 블로그 후기. */
+  blog?: string;
 }
 
 /** Situations to filter swap options by. */

@@ -2070,6 +2070,55 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
     expect(row).toHaveTextContent('11:29 도착');
   });
 
+  it('opens a ride with the facts to check then: fare, how to ride, official link, blog reviews', async () => {
+    stubApi();
+    const user = userEvent.setup();
+    const ride: Trip = {
+      ...train,
+      days: train.days.map((d, i) =>
+        i === 0
+          ? {
+              ...d,
+              plan: [
+                ...d.plan,
+                {
+                  time: '10:00',
+                  title: '주부공항 → 나고야역 · 메이테츠 μSKY',
+                  kind: 'train',
+                  facts: [
+                    { label: '요금', text: '1인 1,430엔 (운임 980엔 + 뮤티켓 450엔)' },
+                    { label: '타는 법', text: '공항 액세스 플라자에서 메이테츠 역으로' },
+                  ],
+                  links: [
+                    { label: '메이테츠 공식 (한국어)', url: 'https://www.meitetsu.co.jp/kor/' },
+                  ],
+                  blog: '뮤스카이 타는법',
+                },
+              ],
+            }
+          : d,
+      ),
+    };
+    show('2026-12-03', ride);
+    await openTrip(user);
+    await user.click(
+      screen.getByRole('button', { name: '주부공항 → 나고야역 · 메이테츠 μSKY 자세히 보기' }),
+    );
+    const sheet = await screen.findByRole('article', {
+      name: '주부공항 → 나고야역 · 메이테츠 μSKY',
+    });
+    const facts = within(sheet).getByRole('region', { name: '알아 둘 것' });
+    expect(facts).toHaveTextContent('요금');
+    expect(facts).toHaveTextContent('1,430엔');
+    expect(within(sheet).getByRole('link', { name: '메이테츠 공식 (한국어)' })).toHaveAttribute(
+      'href',
+      'https://www.meitetsu.co.jp/kor/',
+    );
+    expect(within(sheet).getByRole('link', { name: '블로그 후기' }).getAttribute('href')).toContain(
+      encodeURIComponent('뮤스카이 타는법'),
+    );
+  });
+
   it('opens the train stop as a ticket: route, seat, steps, links — not a wall of text', async () => {
     stubApi();
     const user = userEvent.setup();

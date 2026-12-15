@@ -97,8 +97,12 @@ export function placeStatus(place: Place, date: string): PlaceStatus {
 
 /** Naver blog search for real visit reviews (Korean travellers). */
 export function reviewUrl(place: Pick<Place, 'name'>): string {
-  return `https://search.naver.com/search.naver?ssc=tab.blog.all&query=${encodeURIComponent(`${place.name} 후기`)}`;
+  return blogUrl(`${place.name} 후기`);
 }
+
+/** Naver blog search for any words. */
+export const blogUrl = (words: string) =>
+  `https://search.naver.com/search.naver?ssc=tab.blog.all&query=${encodeURIComponent(words)}`;
 
 export const placeMapUrl = (place: Pick<Place, 'map'>) => mapUrl(place.map);
 
