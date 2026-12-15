@@ -217,6 +217,12 @@ describe('more Nagoya candidates (#162)', () => {
     };
     for (const [id, price] of Object.entries(prices)) expect(byId(id)!.price, id).toMatch(price);
   });
+  it('says Osu Kannon main hall hours and that it is free (nagoya-info, 2026-12-15)', () => {
+    const osu = byId('osu-kannon')!;
+    expect(osu.hours).toMatch(/6:00–19:00/);
+    expect(osu.price).toMatch(/무료/);
+    expect(osu.note).not.toMatch(/못 찾음/);
+  });
   it('says when the Oasis 21 rooftop and the Gero public bath are open', () => {
     expect(byId('oasis21')!.hours).toMatch(/10:00–21:00/);
     expect(byId('gero-onsen')!.note).toMatch(/10:00–20:45.*470엔/);
