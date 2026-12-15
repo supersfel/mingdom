@@ -337,3 +337,21 @@ describe('Shirasagi-no-yu facts in the plan (official, 2026-12-15)', () => {
     expect(text).toMatch(/10:00–20:45[^"]*어른 470엔/);
   });
 });
+
+describe('교통 패스 (#472, 교통국 공식 요금 2026-12-16)', () => {
+  const transit = (date: string, time: string) =>
+    TRIP.days
+      .find((d) => d.date === date)!
+      .plan.find((p) => p.time === time)!
+      .facts?.find((f) => f.label === '교통')?.text;
+  it('says on 1/12 that single subway tickets beat the day passes, unless the bus option is picked', () => {
+    const text = transit('2027-01-12', '13:30');
+    expect(text).toMatch(/660엔/);
+    expect(text).toMatch(/24시간권 760엔/);
+    expect(text).toMatch(/1일권 870엔/);
+    expect(text).toMatch(/도쿠가와엔/);
+  });
+  it('says on 1/15 that two subway rides are cheaper than any pass', () => {
+    expect(transit('2027-01-15', '12:40')).toMatch(/480엔/);
+  });
+});
