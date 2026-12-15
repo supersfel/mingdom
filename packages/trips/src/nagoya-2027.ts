@@ -293,6 +293,8 @@ export const NAGOYA_2027: Trip = {
           map: 'ミニストップ 名古屋椿町店',
           mapLabel: '모임 장소 (미니스톱 쓰바키초점)',
           booking: 'shirakawa-tour',
+          // On the bus until Takayama (11:30): not free time.
+          minutes: 160,
         },
         {
           time: '11:30',
@@ -313,7 +315,8 @@ export const NAGOYA_2027: Trip = {
           kind: 'bus',
           fixed: true,
           booking: 'shirakawa-tour',
-          minutes: 90,
+          // The village, then the bus back to Nagoya (~19:00).
+          minutes: 270,
           map: 'Shirakawa-go',
         },
         {

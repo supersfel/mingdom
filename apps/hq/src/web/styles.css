@@ -6327,3 +6327,198 @@ button.meal-picks__label[aria-expanded='true'] {
   font-weight: 700;
   text-decoration: underline;
 }
+
+/* ── 일정 한눈에 (2026-12-15 시안): 날짜 크게, 이날 예약, 오전·오후·저녁, 색 점 ── */
+.schedule__date {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.2;
+}
+.schedule .schedule__head h2 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.day-booked {
+  border-radius: 20px;
+  padding: 14px 16px;
+  background: var(--green-soft);
+  display: grid;
+  gap: 8px;
+}
+.day-booked__title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--green-text);
+}
+.day-booked ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.day-booked li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  column-gap: 6px;
+  align-items: baseline;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.day-booked__seat {
+  grid-column: 2;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
+}
+.schedule .course-list {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 6px 16px 10px;
+  gap: 0;
+}
+.schedule .course-item,
+.schedule .course-item--fixed {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 12px 0;
+  align-items: flex-start;
+}
+.course-item--sec {
+  padding: 14px 0 2px !important;
+}
+.course-item--sec + .course-item--sec,
+.course-list > .course-item--sec:not(:first-child) {
+  margin-top: 6px;
+  border-top: 1px solid var(--line) !important;
+}
+.schedule__part {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--sub);
+  letter-spacing: 0.02em;
+}
+.schedule .course-item--fixed .course-item__time-col,
+.schedule .course-item__time-col {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  padding-top: 1px;
+}
+.schedule .course-item--fixed .course-item__body strong,
+.schedule .course-item__open strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+.schedule .course-item__meta {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13.5px;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+.schedule .tl-dot--fixed {
+  width: 12px;
+  height: 12px;
+  margin-top: 6px;
+  border: 0;
+  background: var(--faint);
+}
+.tl-dot--ok {
+  background: var(--green) !important;
+  box-shadow: 0 0 0 4px var(--green-soft);
+}
+.tl-dot--food {
+  background: var(--orange) !important;
+}
+.tl-dot--sight {
+  background: var(--primary) !important;
+}
+.trip-booked {
+  background: var(--green-soft);
+  color: var(--green-text);
+}
+.tl-ticket {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--press);
+  font-size: 13px;
+  color: var(--sub);
+}
+.tl-ticket b {
+  font-size: 14px;
+  color: var(--text);
+}
+.tl-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.tl-options button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: var(--press);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.tl-options button:active {
+  transform: scale(0.96);
+}
+.course-item--gap {
+  padding: 4px 0 !important;
+}
+.course-gap {
+  background: transparent;
+  padding: 0;
+  font-size: 13px;
+  color: var(--sub);
+}
+.course-gap summary {
+  cursor: pointer;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  color: var(--primary-text);
+  font-weight: 700;
+  list-style: none;
+}
+.course-gap summary::-webkit-details-marker {
+  display: none;
+}
+.course-gap--quiet {
+  color: var(--sub);
+}
+.schedule {
+  padding-bottom: calc(var(--tabbar-h) + 28px);
+}
+/* 제목은 잘리지 않고 줄바꿈, 배지는 제목 뒤에 이어서 */
+.schedule .course-item__open strong {
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.schedule .course-item__open strong .trip-badge {
+  display: inline-block;
+  margin-left: 6px;
+  vertical-align: 2px;
+}

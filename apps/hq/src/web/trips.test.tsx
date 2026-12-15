@@ -1238,9 +1238,9 @@ describe('trips tab', () => {
       show();
       await openTrip(user);
       await user.click(screen.getByRole('button', { name: /추천대로 채우기/ }));
-      const rows = within(screen.getByRole('list', { name: '이 날 일정' })).getAllByRole(
-        'listitem',
-      );
+      const rows = within(screen.getByRole('list', { name: '이 날 일정' }))
+        .getAllByRole('listitem')
+        .filter((li) => !li.classList.contains('course-item--sec'));
       expect(rows[0]).toHaveTextContent('비행기');
       expect(rows[1]).toHaveTextContent('나고야성');
       await vi.waitFor(() =>
@@ -2051,6 +2051,24 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
         : d,
     ),
   };
+
+  it('shows the day at a glance: bookings of the day, 오전·오후·저녁, booked rows marked (시안 2026-12-15)', async () => {
+    stubApi();
+    const user = userEvent.setup();
+    show('2026-12-03', train);
+    await openTrip(user);
+    const today = await screen.findByRole('region', { name: '오늘 예약한 것' });
+    expect(today).toHaveTextContent('09:39 → 11:29');
+    expect(today).toHaveTextContent('6호차 7번 A·B석');
+    expect(today).toHaveTextContent('체크인 15:00');
+    const list = screen.getByRole('list', { name: '이 날 일정' });
+    expect(within(list).getByText('오전')).toBeInTheDocument();
+    const row = within(list)
+      .getByRole('button', { name: '특급 히다 5호 나고야 → 게로 자세히 보기' })
+      .closest('li')!;
+    expect(row).toHaveTextContent('예약 완료');
+    expect(row).toHaveTextContent('11:29 도착');
+  });
 
   it('opens the train stop as a ticket: route, seat, steps, links — not a wall of text', async () => {
     stubApi();

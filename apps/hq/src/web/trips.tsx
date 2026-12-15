@@ -13,6 +13,7 @@ import {
   unplaced,
   courseWarnings,
   dayTimeline,
+  bookingsOn,
   fillersFor,
   mealIdeas,
   freeGaps,
@@ -37,6 +38,7 @@ import {
   type Place,
   type PlaceArea,
   type Status,
+  type PlanItem,
   type Trip,
   type TimelineEntry,
   type TripBooking,
@@ -45,6 +47,7 @@ import type { ScreenProps } from './screens.tsx';
 import { useWide } from './tickets.tsx';
 import {
   AnchorDetail,
+  between,
   DetailHost,
   Disclosure,
   DayView,
@@ -718,6 +721,18 @@ const groupOf = (v: TripViewName) =>
   GROUPS.find((g) => g.subs.some(([s]) => s === v)) ?? GROUPS[0]!;
 
 /** One day as a single timetable: fixed things (flights, trains, the inn) and my picked places. */
+const BOOKED_ICON = { flight: '✈️', stay: '🏨', train: '🚄', tour: '🚌', other: '🎫' } as const;
+
+/** Dot colour on the timeline: booked green, meals orange, places blue, moving grey. */
+const toneOf = (item: PlanItem) =>
+  item.booking || item.fixed
+    ? 'ok'
+    : item.kind === 'food'
+      ? 'food'
+      : item.kind === 'sight'
+        ? 'sight'
+        : 'move';
+
 function ScheduleView({
   day,
   index,
@@ -971,12 +986,34 @@ function ScheduleView({
   );
 
   const gaps = freeGaps(timeline, 90, toMinutes(day.start ?? '09:30'));
+  const dayBookings = bookingsOn(bookings, date);
+  const bookingOf = (item: PlanItem) => bookings.find((b) => b.id === item.booking);
+  const booked = (item: PlanItem) => !!bookingOf(item);
+  /** Under a booked row: arrival and trip time, then the seat. */
+  const ticketLine = (item: PlanItem) => {
+    const b = bookingOf(item);
+    if (!b || item.time !== b.fromTime) return null;
+    const arrive = b.toTime ? `${b.toTime} 도착 · ${between(b.fromTime ?? '', b.toTime)}` : '';
+    if (!arrive && !b.seat) return null;
+    return (
+      <span className="tl-ticket">
+        {arrive && <b>{arrive}</b>}
+        {b.seat && <span>{b.seat}</span>}
+      </span>
+    );
+  };
+  // 오전 · 오후 · 저녁 headers inside the one list, so dragging still works across them.
+  const partOf = (m: number) => (m < 12 * 60 ? '오전' : m < 17 * 60 ? '오후' : '저녁');
+  let part = '';
   const items = timeline.flatMap((e, i) => {
     const row =
       e.kind === 'anchor'
         ? { key: `a:${e.item.time}:${e.item.title}` }
         : { key: e.row.id, dragId: e.row.id };
-    return gaps.some((g) => g.after === i) ? [row, { key: `gap:${i}` }] : [row];
+    const p = partOf(e.kind === 'anchor' ? e.time : e.row.start);
+    const head = p !== part ? [{ key: `sec:${p}` }] : [];
+    part = p;
+    return [...head, row, ...(gaps.some((g) => g.after === i) ? [{ key: `gap:${i}` }] : [])];
   });
   const fillGap = (after: number, id: string) => {
     // Put it right after the rows before the gap, so it lands in that free time.
@@ -989,6 +1026,8 @@ function ScheduleView({
   const mealRow = (e: TimelineEntry) => {
     const at = timeline.indexOf(e);
     if (e.kind !== 'anchor') return null;
+    // A meal that already names its restaurant ("저녁 · 야바톤 …") needs no ideas.
+    if (/ · /.test(e.item.title)) return null;
     // A restaurant already picked around this meal (±90 min) means the meal is decided.
     const decided = timeline.some(
       (t) =>
@@ -1033,13 +1072,13 @@ function ScheduleView({
       3,
       gap.start,
     );
+    const text = `빈 시간 ${timeText(gap.start)}–${timeText(gap.end)} · 약 ${
+      length >= 60 ? `${Math.round(length / 30) / 2}시간` : `${length}분`
+    }`;
+    if (!ideasForGap.length) return <p className="course-gap course-gap--quiet">{text}</p>;
     return (
-      <div className="course-gap">
-        <p>
-          빈 시간 {timeText(gap.start)}–{timeText(gap.end)} · 약{' '}
-          {length >= 60 ? `${Math.round(length / 30) / 2}시간` : `${length}분`}
-          {ideasForGap.length > 0 && ' · 이런 곳 어때요?'}
-        </p>
+      <details className="course-gap">
+        <summary>＋ {text} · 채울 곳 보기</summary>
         {ideasForGap.length > 0 && (
           <div className="course-gap__ideas">
             {ideasForGap.map((p) => (
@@ -1054,7 +1093,7 @@ function ScheduleView({
             ))}
           </div>
         )}
-      </div>
+      </details>
     );
   };
 
@@ -1062,6 +1101,7 @@ function ScheduleView({
     <div className="trip-split">
       <section className="places schedule" aria-label="하루 일정">
         <header className="schedule__head">
+          <p className="schedule__date">{formatDay(date)}</p>
           <div className="schedule__eyebrow-row">
             <h2>{day.title}</h2>
             <span className="schedule__acts">
@@ -1098,6 +1138,21 @@ function ScheduleView({
           <DayWeatherLine date={date} area={theme} today={today} />
         </header>
 
+        {dayBookings.length > 0 && (
+          <section className="day-booked" aria-label="오늘 예약한 것">
+            <p className="day-booked__title">✓ 이날 예약한 것</p>
+            <ul>
+              {dayBookings.map((b) => (
+                <li key={`${b.id}:${b.at}`}>
+                  <span aria-hidden="true">{BOOKED_ICON[b.kind]}</span>
+                  <span className="day-booked__line">{b.line}</span>
+                  {b.seat && <span className="day-booked__seat">{b.seat}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {ideas.length > 0 && !ids.length && (
           <button type="button" className="schedule__fill" onClick={fillIdeas}>
             ✨ 추천대로 채우기 ({ideas.map((id) => byId.get(id)?.name.split(' (')[0]).join(', ')})
@@ -1130,6 +1185,8 @@ function ScheduleView({
           renderRow={(item, handle) => {
             if (item.dragId) return placeRow(item.dragId, handle);
             if (item.key.startsWith('gap:')) return gapRow(Number(item.key.slice(4)));
+            if (item.key.startsWith('sec:'))
+              return <span className="schedule__part">{item.key.slice(4)}</span>;
             const e = timeline.find(
               (t) => t.kind === 'anchor' && `a:${t.item.time}:${t.item.title}` === item.key,
             );
@@ -1137,9 +1194,10 @@ function ScheduleView({
             return (
               <>
                 <span className="course-item__time-col">{e.item.time}</span>
-                <span className="tl-dot tl-dot--fixed" aria-hidden="true">
-                  {KIND_ICON[e.item.kind ?? 'sight']}
-                </span>
+                <span
+                  className={`tl-dot tl-dot--fixed tl-dot--${toneOf(e.item)}`}
+                  aria-hidden="true"
+                />
                 <div className="course-item__body">
                   {openButton(
                     item.key,
@@ -1147,12 +1205,30 @@ function ScheduleView({
                     <>
                       <strong>
                         {e.item.title}
-                        {e.item.fixed && <span className="trip-badge trip-fixed">확정</span>}
+                        {booked(e.item) ? (
+                          <span className="trip-badge trip-booked">예약 완료</span>
+                        ) : (
+                          e.item.fixed && <span className="trip-badge trip-fixed">확정</span>
+                        )}
                       </strong>
                       {nowBadge(item.key)}
+                      {ticketLine(e.item)}
                       {e.item.note && <span className="course-item__meta">{e.item.note}</span>}
                     </>,
                   )}
+                  {e.item.options?.length ? (
+                    <span
+                      className="tl-options"
+                      role="group"
+                      aria-label={`${e.item.title} 고를 것`}
+                    >
+                      {e.item.options.map((o) => (
+                        <button key={o.id} type="button" onClick={() => setPicked(item.key)}>
+                          {o.title.split(' (')[0]}
+                        </button>
+                      ))}
+                    </span>
+                  ) : null}
                 </div>
                 {mealRow(e)}
               </>
