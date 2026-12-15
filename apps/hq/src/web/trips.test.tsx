@@ -429,6 +429,8 @@ describe('trips tab', () => {
     expect(days.map((h) => h.textContent)).toEqual([
       expect.stringMatching(/^오늘 · 1월 12일 \(화\)/),
       expect.stringMatching(/^12월 20일/),
+      // Card payments made before the trip, last (#539).
+      expect.stringMatching(/^여행 전 결제/),
     ]);
 
     await user.click(within(box).getByRole('button', { name: '교통' }));
@@ -2026,7 +2028,7 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
         toTime: '11:29',
         seat: '6호차 7번 A·B석',
         detail: '지정석 2명',
-        paid: { jpy: 9880, basis: '결제 9,000엔 + 자유석 표 환불 수수료 880엔' },
+        paid: { jpy: 9880, basis: '결제 9,000엔 + 자유석 표 환불 수수료 880엔', on: '2026-12-15' },
         steps: ['개찰구 밖 지정석 발매기로 가요', '결제한 카드를 넣고 인증번호 4자리'],
         links: [{ label: '예약 확인·변경·환불', url: 'https://e5489.jr-odekake.net/x' }],
       },
@@ -2176,5 +2178,40 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
     expect(row).toHaveTextContent('¥9,880');
     expect(row).toHaveTextContent('결제 9,000엔 + 자유석 표 환불 수수료 880엔');
     expect(row).not.toHaveTextContent('예상');
+  });
+
+  it('lists card payments made before the trip in the 지출 history, by the day they were paid (#539)', async () => {
+    stubApi({
+      entries: [
+        {
+          id: 'a1',
+          kind: 'spend',
+          scope: 'trip',
+          title: '숙소 (첫 2박) · 아파 호텔 나고야에키마에',
+          body: '35133',
+          url: '',
+          time: '',
+          rating: 0,
+          created_at: '2026-12-14T02:28:28.699Z',
+        },
+      ],
+    });
+    show('2026-12-16', train);
+    const user = userEvent.setup();
+    await openTrip(user);
+    await goTo(user, '지출');
+    const log = screen.getByRole('region', { name: '지출' });
+    expect(log).not.toHaveTextContent('적은 지출이 날짜별로 여기 쌓여요');
+    const paid = within(log).getByRole('list', { name: '여행 전 결제' });
+    const rows = within(paid).getAllByRole('listitem');
+    // Newest first: the train (12/15), the hotel I typed (12/14), then the flight (only an estimate, no day).
+    expect(rows[0]).toHaveTextContent('12월 15일');
+    expect(rows[0]).toHaveTextContent('기차 (갈 때)');
+    expect(rows[0]).toHaveTextContent('¥9,880');
+    expect(rows[1]).toHaveTextContent('12월 14일');
+    expect(rows[1]).toHaveTextContent('숙소 (첫 2박)');
+    expect(rows[1]).toHaveTextContent('¥35,133');
+    expect(rows[2]).toHaveTextContent('항공권');
+    expect(rows[2]).toHaveTextContent('예상');
   });
 });
