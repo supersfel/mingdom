@@ -121,4 +121,121 @@ export const PLACE_REVIEWS: Record<string, PlaceReviews> = {
     sources: [wl('2667895')],
     checked: READ,
   },
+  yuamiya: {
+    good: [
+      '가게 앞 족욕에 발 담그고 디저트 먹는 게 제일 좋았다는 말이 많아요 (시간 제한 없음).',
+      '따뜻한 푸딩이 진하고 부드럽다는 칭찬이 많아요. 온천 달걀 소프트크림이 대표.',
+    ],
+    watch: [
+      '카라멜 소스가 많이 달다는 의견 — 푸딩을 먼저 맛보고 소스를 부으라는 조언.',
+      '족욕 자리가 많지 않고, 영어 메뉴가 없었다는 후기가 있어요.',
+    ],
+    sources: [
+      wl('2675592'),
+      { label: 'GLTJP 안내', url: 'https://www.gltjp.com/en/directory/item/15954/' },
+    ],
+    checked: READ,
+  },
+  'komeda-unimall': {
+    good: [
+      '오전 11시 전에 음료를 시키면 토스트·달걀이 무료라 가성비가 좋다는 평이 많아요.',
+      '팥(오구라) 토스트가 제일 맛있었다는 말이 많아요. 푹신한 소파 자리도 칭찬.',
+    ],
+    watch: [
+      '커피 맛은 평범하다는 의견 — 커피보다 모닝 세트를 먹으러 가는 곳이에요.',
+      '나고야역 근처 지점은 아침에 줄이 꽤 길었다는 후기가 있어요.',
+    ],
+    sources: [
+      {
+        label: 'Nagoya is Not Boring 모닝 안내',
+        url: 'https://www.nagoyaisnotboring.com/nagoya-breakfast-nagoya-morning-service',
+      },
+      { ...wl('2665479'), label: 'Wanderlog 코메다 후기' },
+    ],
+    checked: READ,
+  },
+  'ogimachi-view': {
+    good: ['눈 덮인 갓쇼 지붕을 한눈에 내려다보는 풍경이 최고였다는 후기가 대부분이에요.'],
+    watch: [
+      '걸어서 오르막 10~20분. 겨울엔 길이 막히기도 해 유료 셔틀(편도 약 200엔)을 권해요.',
+      '눈·얼음이 심하면 셔틀이 안 다닐 수 있어요. 미끄럼 방지 신발 필수.',
+    ],
+    sources: [
+      ta('11850051'),
+      {
+        label: 'Snow Monkey Resorts 안내',
+        url: 'https://www.snowmonkeyresorts.com/activities/shirakawa-go-observation-deck/',
+      },
+    ],
+    checked: READ,
+  },
+  'mirai-tower': {
+    good: [
+      '해 질 녘에 올라가면 낮 풍경과 야경을 한 번에 본다는 조언이 많아요.',
+      '밤에 사람이 적을 땐 천천히 야경을 즐겼다는 후기가 있어요 (일본 야경 유산).',
+    ],
+    watch: ['해 질 녘·주말은 붐벼요. 평일 추천.', '입장료 어른 1,300엔 (가기 전 확인).'],
+    sources: [
+      { label: 'GLTJP 후기 모음', url: 'https://www.gltjp.com/en/directory/review/11764/' },
+      {
+        label: '아이치현 야경 안내',
+        url: 'https://aichinow.pref.aichi.jp/en/night/search/detail/454/',
+      },
+    ],
+    checked: READ,
+  },
+  'toyota-museum': {
+    good: [
+      '직원이 직접 방직기·금속 가공을 돌려 보여 줘서 지루하지 않다는 평이 많아요.',
+      '영어 되는 직원과 자세한 설명을 칭찬하는 후기가 많아요.',
+    ],
+    watch: [
+      '자동차 박물관을 기대하면 규모가 작다는 의견도 있어요 (독일 자동차 박물관 비교).',
+      '월요일 휴관이에요.',
+    ],
+    sources: [
+      wl('6332'),
+      {
+        label: 'Japan Travel 방문기',
+        url: 'https://en.japantravel.com/aichi/toyota-commemorative-museum/29863',
+      },
+    ],
+    checked: READ,
+  },
+  'yamachan-honten': {
+    good: [
+      '후추 팍팍 뿌린 바삭한 데바사키가 맥주랑 딱이라는 평이 많아요.',
+      '본점은 밤늦게 가니 대기가 길지 않았다는 후기가 있어요.',
+    ],
+    watch: [
+      '짜다는 의견이 꽤 있어요. 매운 맛은 특히 짰다는 후기.',
+      '저녁 피크엔 30분쯤 기다렸다는 말 — 줄이 길면 포장해 숙소에서 먹으라는 조언.',
+    ],
+    sources: [
+      { label: 'GLTJP 후기 (본점)', url: 'https://www.gltjp.com/en/directory/review/11890/' },
+      {
+        label: 'Trip.com 후기 (본점)',
+        url: 'https://uk.trip.com/restaurant/japan/nagoya/detail/sekai-no-yamachan-honten-19821886',
+      },
+    ],
+    checked: READ,
+  },
+  oasis21: {
+    good: [
+      '낮엔 그저 그런데 밤에 불이 켜지면 확 예쁘다는 후기가 많아요.',
+      '유리 지붕 위 산책로를 한 바퀴 돌며 미라이 타워 야경을 같이 보라는 조언.',
+    ],
+    watch: [
+      '지붕(물의 우주선)은 21시까지라는 안내가 있어요 (가기 전 확인).',
+      '타워 점검 날엔 조명이 꺼져 있었다는 후기가 있어요.',
+    ],
+    sources: [
+      { label: 'GLTJP 후기 모음', url: 'https://www.gltjp.com/en/directory/review/11848/' },
+      {
+        label: 'Trip.com 후기',
+        url: 'https://us.trip.com/travel-guide/review-attraction/oasis-21-22864837/163188828',
+      },
+    ],
+    checked: READ,
+  },
 };

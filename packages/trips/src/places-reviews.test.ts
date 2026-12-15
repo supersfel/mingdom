@@ -21,6 +21,6 @@ describe('place reviews (#162)', () => {
   it('is merged into the place, so the card can show it', () => {
     const castle = PLACES.find((p) => p.id === 'nagoya-castle');
     expect(castle?.reviews?.good.length).toBeGreaterThan(0);
-    expect(Object.keys(PLACE_REVIEWS).length).toBeGreaterThanOrEqual(8);
+    expect(Object.keys(PLACE_REVIEWS).length).toBeGreaterThanOrEqual(15);
   });
 });
