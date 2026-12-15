@@ -150,3 +150,70 @@ export function mergeBookings(
   }
   return out.sort((a, b) => a.from.localeCompare(b.from) || a.title.localeCompare(b.title));
 }
+
+export interface DayBooking {
+  id: string;
+  kind: TripBooking['kind'];
+  /** "특급 히다 5호 나고야 → 게로 · 09:39 → 11:29", "아파 호텔 · 체크인 15:00". */
+  line: string;
+  seat?: string;
+  /** For sorting: the time this happens that day. */
+  at: string;
+}
+
+/** What was booked for a day — starts and ends — for the "오늘 예약한 것" card. */
+export function bookingsOn(list: readonly TripBooking[], date: string): DayBooking[] {
+  const out: DayBooking[] = [];
+  for (const b of list) {
+    const starts = b.from === date;
+    const ends = b.to === date && b.to !== b.from;
+    if (!starts && !ends) continue;
+    const seat = b.seat ? { seat: b.seat } : {};
+    if (b.kind === 'stay') {
+      if (starts)
+        out.push({
+          id: b.id,
+          kind: b.kind,
+          line: `${b.title} · 체크인 ${b.fromTime ?? ''}`.trim(),
+          at: b.fromTime ?? '15:00',
+        });
+      if (ends)
+        out.push({
+          id: b.id,
+          kind: b.kind,
+          line: `${b.title} · 체크아웃 ${b.toTime ?? ''}`.trim(),
+          at: b.toTime ?? '10:00',
+        });
+    } else if (b.kind === 'flight') {
+      if (starts)
+        out.push({
+          id: b.id,
+          kind: b.kind,
+          line: `${b.title} · 출발 ${b.fromTime ?? ''}`.trim(),
+          at: b.fromTime ?? '',
+        });
+      if (ends)
+        out.push({
+          id: b.id,
+          kind: b.kind,
+          line: `${b.title} · 돌아오는 편 ${b.toTime ?? ''}`.trim(),
+          at: b.toTime ?? '',
+        });
+    } else if (starts) {
+      const time =
+        b.fromTime && b.toTime
+          ? `${b.fromTime} → ${b.toTime}`
+          : b.fromTime
+            ? `${b.fromTime} 집합`
+            : '';
+      out.push({
+        id: b.id,
+        kind: b.kind,
+        line: time ? `${b.title} · ${time}` : b.title,
+        at: b.fromTime ?? '',
+        ...seat,
+      });
+    }
+  }
+  return out.sort((a, b) => a.at.localeCompare(b.at));
+}

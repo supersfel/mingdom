@@ -109,3 +109,52 @@ describe('dates live in the body (time only takes HH:MM)', () => {
     expect(v?.detail ?? '').not.toContain('날짜');
   });
 });
+
+describe('bookingsOn (그날 예약한 것, 2026-12-15 시안)', () => {
+  it('lists what starts or ends that day, in time order, with a short line each', async () => {
+    const { bookingsOn } = await import('./bookings.ts');
+    const list = [
+      {
+        id: 'f',
+        kind: 'flight',
+        title: '인천 ↔ 나고야',
+        what: '항공권',
+        from: '2027-01-12',
+        to: '2027-01-16',
+        fromTime: '08:00',
+        toTime: '10:55',
+      },
+      {
+        id: 's',
+        kind: 'stay',
+        title: '아파 호텔',
+        what: '숙소',
+        from: '2027-01-12',
+        to: '2027-01-14',
+        fromTime: '15:00',
+        toTime: '10:00',
+      },
+      {
+        id: 't',
+        kind: 'train',
+        title: '특급 히다 5호 나고야 → 게로',
+        what: '기차',
+        from: '2027-01-14',
+        to: '2027-01-14',
+        fromTime: '09:39',
+        toTime: '11:29',
+        seat: '6호차 7번 A·B석',
+      },
+    ] as const;
+    expect(bookingsOn(list, '2027-01-14').map((b) => b.line)).toEqual([
+      '특급 히다 5호 나고야 → 게로 · 09:39 → 11:29',
+      '아파 호텔 · 체크아웃 10:00',
+    ]);
+    expect(bookingsOn(list, '2027-01-14')[0]!.seat).toBe('6호차 7번 A·B석');
+    expect(bookingsOn(list, '2027-01-12').map((b) => b.line)).toEqual([
+      '인천 ↔ 나고야 · 출발 08:00',
+      '아파 호텔 · 체크인 15:00',
+    ]);
+    expect(bookingsOn(list, '2027-01-13')).toEqual([]);
+  });
+});
