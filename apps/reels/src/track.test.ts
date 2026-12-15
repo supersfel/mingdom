@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { estimateSeconds, SAMPLES } from './script.ts';
-import { clipOf, fakeTrack } from './track.ts';
+import { clipOf, fakeTrack, thumbAt, type Track } from './track.ts';
 import { segmentsOf } from './voice.ts';
 
 describe('fakeTrack (previews without a voice)', () => {
@@ -21,5 +21,43 @@ describe('fakeTrack (previews without a voice)', () => {
     expect(Math.abs(t.duration - estimateSeconds(SAMPLES.card))).toBeLessThan(8);
     expect(clipOf(t, 'outro')).not.toBeNull();
     expect(clipOf(t, 'nope')).toBeNull();
+  });
+});
+
+describe('thumbAt (cover frame, #506)', () => {
+  const withHook = (end: number): Track => ({
+    clips: [
+      { key: 'hook', file: '', start: 0, end, words: [] },
+      { key: 'post', file: '', start: end, end: end + 3, words: [] },
+    ],
+    duration: end + 3.3,
+  });
+
+  it('stays inside the hook when the hook is short, so the panel never covers the hook text', () => {
+    // 2026-12-15 "요즘 애들은 모르는 사라진 것": the hook ended before the old fixed 1.5 s.
+    for (const end of [0.7, 1.0, 1.3, 1.5]) {
+      const at = thumbAt(withHook(end));
+      expect(at).toBeLessThan(end - 0.05);
+      expect(at).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps 1.5 s for long hooks (the hook has fully popped in by then)', () => {
+    expect(thumbAt(withHook(2.4))).toBe(1.5);
+  });
+
+  it('waits for the hook pop when the hook allows it', () => {
+    expect(thumbAt(withHook(1.0))).toBeGreaterThanOrEqual(0.6);
+  });
+
+  it('falls back to 1.5 s without a hook clip', () => {
+    expect(thumbAt({ clips: [], duration: 10 })).toBe(1.5);
+  });
+
+  it('works on every sample track', () => {
+    for (const s of Object.values(SAMPLES)) {
+      const t = fakeTrack(s);
+      expect(thumbAt(t)).toBeLessThan(clipOf(t, 'hook')!.end);
+    }
   });
 });
