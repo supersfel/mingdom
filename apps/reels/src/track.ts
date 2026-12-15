@@ -39,3 +39,17 @@ export function fakeTrack(s: Script): Track {
     duration: (placed.at(-1)?.end ?? 0) + PACE.end,
   };
 }
+
+/** Default cover time, seconds: the hook has popped in and the first photo is up. */
+const THUMB_AT = 1.5;
+
+/**
+ * When to grab the cover frame (thumb.jpg): while the big hook is still alone on screen (#506).
+ * A fixed 1.5 s fell after short hooks once the voice got faster (#504), so the post panel was
+ * sliding over the hook text. Stay a little before the hook's end; keep 1.5 s for long hooks.
+ */
+export function thumbAt(t: Track): number {
+  const hook = clipOf(t, 'hook');
+  if (!hook) return THUMB_AT;
+  return Math.max(0.1, Math.min(THUMB_AT, hook.end - 0.12));
+}

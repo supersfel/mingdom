@@ -6,6 +6,7 @@ import { findPhotos } from './photos.ts';
 import { publish } from './publish.ts';
 import { render } from './render.ts';
 import { speak } from './speak.ts';
+import { thumbAt } from '../track.ts';
 
 const COMPOSITION = { card: 'Card', story: 'Story', top3: 'Top3' } as const;
 
@@ -28,10 +29,10 @@ export async function make(
     await writeFile(join(dir, file), toneWav(SFX[kind as keyof typeof SFX]));
   const out = join(dir, 'reel.mp4');
   const thumb = join(dir, 'thumb.jpg');
-  // Cover frame: after the hook has landed and the first photo is in.
+  // Cover frame: the big hook alone on screen, before the post panel slides in (#506).
   await render(COMPOSITION[script.format], out, { script, track, photos }, dir, {
     file: thumb,
-    at: 1.5,
+    at: thumbAt(track),
   });
   if (opts.publish) {
     // One line per source: いらすとや appears once however many drawings are used.
