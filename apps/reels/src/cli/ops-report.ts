@@ -9,6 +9,7 @@ import {
   analyzeVideos,
   appendHistory,
   liveChannel,
+  viewerOnly,
   withLive,
   reportMarkdown,
   rowsFromReport,
@@ -19,9 +20,17 @@ import {
   type VideoPerf,
 } from '../ops.ts';
 import { readMeta } from '../release.ts';
-import { readUpload, statsFromApi } from '../youtube.ts';
+import { viewerComments } from '../replies.ts';
+import { readSeeded, readUpload, statsFromApi } from '../youtube.ts';
 import { loadStrategy, readAsset, REPO, writeAsset } from './ops-store.ts';
-import { accessToken, analyticsReport, channelStats, videoStats } from './youtube-io.ts';
+import {
+  accessToken,
+  analyticsReport,
+  channelStats,
+  channelThreads,
+  myChannelId,
+  videoStats,
+} from './youtube-io.ts';
 
 const run = promisify(execFile);
 const REEL = /^reels\/[0-9]{8}-[0-9]{4}-[a-z0-9]+$/;
@@ -77,9 +86,31 @@ const live = reels.length
     )
   : {};
 
+// Viewer comments only (#534): every reel carries our own first comment. 1 quota unit a page;
+// on failure, fall back to the raw count less our seed.
+const MAX_PAGES = 20;
+const viewers = await (async () => {
+  const me = await myChannelId(token);
+  const items: unknown[] = [];
+  let page: string | undefined;
+  for (let i = 0; i < MAX_PAGES; i++) {
+    const json = (await channelThreads(token, me, page)) as {
+      items?: unknown[];
+      nextPageToken?: string;
+    };
+    items.push(...(json.items ?? []));
+    page = json.nextPageToken;
+    if (!page) return { counts: viewerComments({ items }, me), complete: true };
+  }
+  return { counts: viewerComments({ items }, me), complete: false };
+})().catch((e: unknown) => {
+  console.error(`ops: viewer comments unavailable (${String(e)}), using raw counts less our own`);
+  return null;
+});
+
 const videos: VideoPerf[] = reels.map(({ r, up, meta }) => {
   const row = byId.get(up.youtube) ?? {};
-  return withLive(
+  const perf = withLive(
     {
       id: up.youtube,
       tag: r.tag_name,
@@ -96,6 +127,12 @@ const videos: VideoPerf[] = reels.map(({ r, up, meta }) => {
       subsGained: num(row.subscribersGained),
     },
     live[up.youtube],
+  );
+  return viewerOnly(
+    perf,
+    viewers?.counts ?? null,
+    viewers?.complete ?? false,
+    readSeeded(r.body ?? ''),
   );
 });
 

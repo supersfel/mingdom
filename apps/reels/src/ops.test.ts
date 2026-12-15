@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  viewerOnly,
   analyzeVideos,
   applyDecision,
   DEFAULT_STRATEGY,
@@ -262,5 +263,21 @@ describe('live counts (#430: hq showed 0 while YouTube said 580)', () => {
       pace: { subsPerDay: 1, viewsPerDay: 600, hoursPerDay: 0.1 },
     };
     expect(liveChannel(base, [{ views: 100, publishedAt: '2027-02-28' }])).toEqual(base);
+  });
+});
+
+describe('viewerOnly (#534)', () => {
+  const v = { id: 'x', comments: 3 };
+  it('uses the viewer count from the comment list', () => {
+    expect(viewerOnly(v, { x: 1 }, true, true).comments).toBe(1);
+    expect(viewerOnly(v, { x: 1 }, false, true).comments).toBe(1);
+  });
+  it('a video missing from a complete list has no viewer comments', () => {
+    expect(viewerOnly(v, {}, true, true).comments).toBe(0);
+  });
+  it('without the list, drops our own first comment from the raw count', () => {
+    expect(viewerOnly(v, null, false, true).comments).toBe(2);
+    expect(viewerOnly(v, {}, false, false).comments).toBe(3);
+    expect(viewerOnly({ id: 'y', comments: 0 }, null, false, true).comments).toBe(0);
   });
 });
