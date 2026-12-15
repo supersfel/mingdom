@@ -122,6 +122,11 @@ export const NAGOYA_2027: Trip = {
           label: '기차표 받는 법 (수령 역·발매기)',
           url: 'https://www.westjr.co.jp/global/kr/howto/train-reservation/receive/',
         },
+        {
+          // 카드 앱에 아직 안 떠도 여기 결제 내역·영수증이 있으면 결제된 것 (2026-12-16)
+          label: '카드 결제 확인 (JR 결제 내역·영수증)',
+          url: 'https://e5489.jr-odekake.net/e5489/cspc/CBPaymentHistoryPC',
+        },
       ],
     },
     {
@@ -152,6 +157,11 @@ export const NAGOYA_2027: Trip = {
         {
           label: '기차표 받는 법 (수령 역·발매기)',
           url: 'https://www.westjr.co.jp/global/kr/howto/train-reservation/receive/',
+        },
+        {
+          // 카드 앱에 아직 안 떠도 여기 결제 내역·영수증이 있으면 결제된 것 (2026-12-16)
+          label: '카드 결제 확인 (JR 결제 내역·영수증)',
+          url: 'https://e5489.jr-odekake.net/e5489/cspc/CBPaymentHistoryPC',
         },
       ],
     },
