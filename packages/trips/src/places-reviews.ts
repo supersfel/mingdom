@@ -325,4 +325,87 @@ export const PLACE_REVIEWS: Record<string, PlaceReviews> = {
     ],
     checked: READ,
   },
+  'gero-gassho': {
+    good: [
+      '갓쇼 가옥 10채 안에 들어가 볼 수 있고, 본관 위층 누에치기·베짜기 전시가 볼만하다는 평이 있어요.',
+      '안에 족욕·손 담그는 온천이 있어 게로 온천과 묶어 들르기 좋다는 후기가 많아요.',
+    ],
+    watch: [
+      '시라카와고보다 훨씬 작다는 의견이 있어요 — 큰 기대보단 가볍게.',
+      '역에서 걸어서 20분쯤 걸려요. 차로는 5분.',
+    ],
+    sources: [glt('directory/item/11994/'), wl('187785')],
+    checked: READ,
+  },
+  'gero-museum': {
+    good: [
+      '작지만 꼼꼼한 박물관이라는 평이에요. 온천 마을 입체 지도와 온천물 실험 전시가 재밌다는 후기.',
+      '직원이 온천 역사를 친절하게 설명해 줬다는 말이 있어요.',
+    ],
+    watch: [
+      '설명이 거의 일본어라 영어·한국어 안내는 적어요.',
+      '바깥 족욕탕 물이 꽤 뜨겁다는 후기가 있어요.',
+    ],
+    sources: [wl('188141'), glt('directory/item/16031/')],
+    checked: READ,
+  },
+  shirasagi: {
+    good: [
+      '강이 보이는 오래된 동네 목욕탕이라 짧게 몸 담그기 좋다는 평이에요.',
+      '게로 온천 패스(유메구리 데가타)로도 들어갈 수 있었다는 후기가 있어요.',
+    ],
+    watch: [
+      '비누·샴푸가 없어 가져가거나 사야 한다는 후기예요.',
+      '큰 온천 시설이 아니라 짧게 들르는 곳이에요. 후기는 한 건뿐이라 참고만.',
+    ],
+    sources: [
+      { label: 'Onsen Oni 후기', url: 'https://onsenoni.com/en/places/0d1074ea08-shirasaginoyu' },
+    ],
+    checked: READ,
+  },
+  'gero-baden': {
+    good: [
+      '히다규 버거가 인기라 하루 20개 한정이라는 안내가 있어요.',
+      '세트의 히다규 요리가 육즙 있고 식감이 좋았다는 후기가 있어요.',
+    ],
+    watch: [
+      '한정이라 늦게 가면 버거가 떨어질 수 있어요 — 점심 일찍 추천.',
+      '가게가 크지 않아 자리가 좀 붙어 있다는 말이 있어요.',
+    ],
+    sources: [
+      { label: 'FooTinder 후기', url: 'https://en.footinder.app/places/653d78f947ebc19d09c94502' },
+      { label: 'Matcha 소개', url: 'https://matcha-jp.com/en/place-master/13766' },
+    ],
+    checked: READ,
+  },
+  'wada-house': {
+    good: [
+      '여러 층 다락에서 새끼줄로만 묶은 지붕 뼈대를 바로 볼 수 있어 신기하다는 평이 많아요.',
+      '귀한 손님용·식구용 입구가 따로 있는 등 옛 생활 도구·문서를 가까이 본다는 후기.',
+    ],
+    watch: [
+      '20~30분이면 다 본다는 안내예요.',
+      '카드 안 되고 현금만이라는 안내가 있어요. 요금 표기가 300엔·400엔으로 갈려요.',
+    ],
+    sources: [
+      {
+        label: 'Japan Travel 방문기',
+        url: 'https://en.japantravel.com/gifu/wada-gassho-house/657',
+      },
+      glt('directory/item/14793'),
+    ],
+    checked: READ,
+  },
+  'shirakawa-irori': {
+    good: [
+      '호바미소(잎에 구운 된장) 돼지고기가 달고 고소하다는 평이 많아요.',
+      '버스터미널에서 1분이라 가깝고, 옛집 분위기에 빨리·친절하게 나온다는 후기.',
+    ],
+    watch: [
+      '점심 피크엔 붐벼요. 소고기보다 두부·채소 쪽이 더 맛있었다는 의견도 있어요.',
+      '영업시간 표기가 사이트마다 달라요.',
+    ],
+    sources: [wl('2679552'), glt('directory/item/15091/')],
+    checked: READ,
+  },
 };
