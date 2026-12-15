@@ -238,4 +238,91 @@ export const PLACE_REVIEWS: Record<string, PlaceReviews> = {
     ],
     checked: READ,
   },
+  bonbon: {
+    good: [
+      '1949년부터 그대로인 옛날식 케이크 맛이 좋다는 평이 많아요. 마롱(밤) 케이크가 인기.',
+      '쇼와 시대 다방 분위기 자체를 즐기러 간다는 후기가 많아요.',
+    ],
+    watch: ['주말엔 가끔 기다린다는 후기가 있어요.'],
+    sources: [
+      wl('2562954'),
+      {
+        label: '나고야시 관광 안내 (레트로 다방)',
+        url: 'https://nagoya-info.jp/en/feature/detail/74',
+      },
+    ],
+    checked: READ,
+  },
+  'yamamotoya-matsuzakaya': {
+    good: [
+      '보글보글 끓는 질그릇째 나와 추운 날 몸이 데워진다는 평이 많아요.',
+      '된장 국물이 깊고 진하다는 칭찬이 많아요.',
+    ],
+    watch: [
+      '면이 일부러 덜 익힌 듯 단단해요 — 쫄깃해서 좋다는 사람, 딱딱하다는 사람이 갈려요.',
+      '국물이 짜다는 의견도 있어요. (후기는 본점 위주예요)',
+    ],
+    sources: [
+      { label: 'GLTJP 후기 (본점)', url: 'https://www.gltjp.com/en/directory/review/11888/' },
+      { label: '아이치현 음식 안내', url: 'https://aichi-now.jp/en/foods/detail/30' },
+    ],
+    checked: READ,
+  },
+  'miya-kishimen': {
+    good: [
+      '신궁 숲 안에서 먹는 분위기가 좋다는 평이 많아요.',
+      '키시멘 면이 우동보다 가볍고 쫄깃하다는 후기가 있어요. 단팥죽·소프트크림도 인기.',
+    ],
+    watch: ['양에 비해 비싸고 맛은 평범했다는 의견도 있어요.'],
+    sources: [
+      { label: 'GLTJP 안내', url: 'https://www.gltjp.com/en/directory/item/14758/' },
+      {
+        label: 'Just One Cookbook 방문기',
+        url: 'https://www.justonecookbook.com/atsuta-shrine-nagoya',
+      },
+    ],
+    checked: READ,
+  },
+  'tokugawa-museum': {
+    good: [
+      '겐지 이야기 두루마리·칼 같은 진품을 가까이 본다는 칭찬이 많아요 (트립어드바이저 4.1).',
+      '실내 관람 뒤 옆 정원(도쿠가와엔)을 걸으며 쉬기 좋았다는 후기가 있어요.',
+    ],
+    watch: ['평일 오전이 덜 붐빈다는 조언이 있어요. 주차가 적어 대중교통 추천.'],
+    sources: [ta('320139'), wl('6342')],
+    checked: READ,
+  },
+  noritake: {
+    good: [
+      '장인이 그릇 만드는 과정을 바로 앞에서 보여 줘서 재밌다는 평이 많아요.',
+      '예약 없이 접시·머그에 그림 그리기 체험을 할 수 있어 좋았다는 후기가 있어요.',
+    ],
+    watch: [
+      '아웃렛은 가끔 싸게 건지는 정도라는 의견이에요.',
+      '정원 산책은 무료, 돈은 크래프트 센터에만 내요.',
+    ],
+    sources: [
+      {
+        label: "Fodor's 리뷰",
+        url: 'https://fodors.fodors.com/world/asia/japan/nagoya-ise-shima-and-the-kii-peninsula/things-to-do/sights/reviews/noritake-garden-448344',
+      },
+      { label: 'Wanderlog 후기 모음', url: 'https://app.wanderlog.com/place/details/1717961' },
+    ],
+    checked: READ,
+  },
+  'jr-takashimaya': {
+    good: [
+      '신칸센 타기 전에 과자·선물을 한 번에 사기 편하다는 후기가 있어요.',
+      '지하 식품관에 도카이 한정 브랜드가 많고, 개별 포장 과자가 나눠 주기 좋다는 팁.',
+    ],
+    watch: ['아쉬운 점을 적은 후기는 못 찾았어요. 가게마다 시간이 다르고 1월 1일은 쉰다는 안내.'],
+    sources: [
+      {
+        label: '나고야시 관광 안내',
+        url: 'https://nagoya-info.jp/en/souvenir/detail/78',
+      },
+      { label: 'GLTJP 방문기', url: 'https://www.gltjp.com/en/review/item/15431/' },
+    ],
+    checked: READ,
+  },
 };
