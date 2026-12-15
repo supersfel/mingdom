@@ -508,4 +508,62 @@ export const PLACE_REVIEWS: Record<string, PlaceReviews> = {
     ],
     checked: READ,
   },
+  'science-museum': {
+    good: [
+      '세계 최대급 플라네타리움이 하이라이트라는 평이 많아요. 체험형 전시도 많아요.',
+      '평일 오전이 덜 붐비고 좋은 회차를 잡기 쉽다는 조언이 있어요.',
+    ],
+    watch: [
+      '플라네타리움 표는 따로 사야 하고, 주말엔 개관 후 금방 매진된다는 후기가 많아요.',
+      '플라네타리움만 산 표로는 전시장에 못 들어가요. 온라인 예매가 있어요.',
+    ],
+    sources: [
+      ta('592435'),
+      { label: '과학관 온라인 예매 안내', url: 'https://ticket.ncsm.city.nagoya.jp/en/news/list' },
+    ],
+    checked: READ,
+  },
+  'compal-osu': {
+    good: [
+      '새우튀김·달걀·양배추가 든 에비후라이 샌드가 맛있었다는 칭찬이 많아요.',
+      '뜨거운 진한 커피와 얼음 잔을 따로 줘서 직접 만드는 아이스커피가 재밌대요.',
+    ],
+    watch: ['쇼와 시대 느낌의 오래된 다방이에요. 말차 셰이크는 별로였다는 후기도 있어요.'],
+    sources: [
+      { label: '나고야시 관광 안내', url: 'https://www.nagoya-info.jp/en/gourmet/detail/23/' },
+      wl('2907586'),
+    ],
+    checked: READ,
+  },
+  'maruya-jr': {
+    good: [
+      '장어가 겉은 살짝 바삭, 속은 촉촉하다는 칭찬이 많아요. 직원이 친절하대요.',
+      '오후 4시쯤엔 줄 없이 들어갔다는 후기가 있어요.',
+    ],
+    watch: [
+      '주말·점심(12~13시)·저녁(18~20시)엔 40분~1시간 반 기다렸다는 후기가 있어요.',
+      '오래 기다릴 만큼 특별하진 않았다는 의견도 있어요.',
+    ],
+    sources: [
+      wl('867150'),
+      { label: 'ぐるなび 후기', url: 'https://gurunavi.com/en/n658405/rev/rst' },
+    ],
+    checked: READ,
+  },
+  shirotori: {
+    good: [
+      '관광객이 적어 조용히 천천히 걷기 좋다는 후기가 많아요. 입장료가 싸요.',
+      '연못(이세만)과 언덕(온타케산)으로 지역 지형을 옮긴 정원이고, 가운데 찻집이 있어요.',
+    ],
+    watch: ['월요일 휴원이에요. 옛 안내엔 휴업으로 나오지만 2026년에도 행사가 열려 운영 중이에요.'],
+    sources: [
+      wl('6340'),
+      { label: 'Klook 안내', url: 'https://www.klook.com/destination/p50191131-shirotori-garden' },
+      {
+        label: 'Aichi Now 2026 행사 안내',
+        url: 'https://aichinow.pref.aichi.jp/spots/detail/2355/',
+      },
+    ],
+    checked: READ,
+  },
 };
