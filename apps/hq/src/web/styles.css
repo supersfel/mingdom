@@ -1655,9 +1655,129 @@ h2 {
 .map-link:active {
   transform: scale(0.96);
 }
+.trip-map__head .map-link {
+  flex: none;
+  white-space: nowrap;
+}
 .map-link[aria-pressed='true'] {
   background: var(--accent-strong);
   color: var(--on-accent);
+}
+/* 예약한 표 (사용자 2026-12-15): when → when, seat big, steps as a list. */
+.ticket {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+.ticket__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ticket__no {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: var(--press);
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ticket__route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+.ticket__route p {
+  display: grid;
+  gap: 2px;
+}
+.ticket__route p:last-child {
+  text-align: right;
+}
+.ticket__route b {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.ticket__route small {
+  font-size: 14px;
+  color: var(--sub);
+}
+.ticket__dur {
+  position: relative;
+  text-align: center;
+  font-size: 13px;
+  color: var(--sub);
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--line);
+}
+.ticket__seat {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+.ticket__detail {
+  font-size: 14px;
+  color: var(--sub);
+}
+.ticket-steps {
+  margin-top: 14px;
+}
+.ticket-steps__title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.ticket-steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 10px;
+}
+.ticket-steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.ticket-steps li::before {
+  content: counter(step);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font-size: 13px;
+  font-weight: 800;
+}
+.ticket-links {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.booked__seat {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
 }
 .trip-map {
   padding: 0;

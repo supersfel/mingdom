@@ -314,7 +314,10 @@ export function LinkList({
   // One row per link: the two trains share the lookup page.
   const fixed = known
     .flatMap((b) =>
-      (b.links ?? []).map((l) => ({ ...l, where: b.kind === 'train' ? '기차' : b.what })),
+      (b.links ?? []).map((l) => ({
+        ...l,
+        where: b.kind === 'train' ? '기차' : b.kind === 'tour' ? '버스투어' : b.what,
+      })),
     )
     .filter((l, i, all) => all.findIndex((x) => x.url === l.url) === i);
   if (!links.length && !fixed.length) return null;

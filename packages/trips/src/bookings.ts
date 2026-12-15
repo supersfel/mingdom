@@ -13,7 +13,7 @@ export interface BookingLink {
 
 export interface TripBooking {
   id: string;
-  kind: 'flight' | 'stay' | 'train';
+  kind: 'flight' | 'stay' | 'train' | 'tour';
   /** Full name, e.g. "아파 호텔 나고야에키마에". */
   title: string;
   /** What it is in a word or two, for money lists: "항공권", "숙소 2박". */
@@ -24,6 +24,10 @@ export interface TripBooking {
   toTime?: string;
   /** One line: room, airline legs, booking site. */
   detail?: string;
+  /** Seats, shown big ("6호차 7번 A·B석"). */
+  seat?: string;
+  /** Booking number, when known from the mail (useless without the PIN, 사용자 2026-12-15). */
+  number?: string;
   night?: StayNight['id'];
   stayId?: string;
   /**
@@ -51,7 +55,7 @@ export interface SavedBooking {
 export interface BookingView {
   /** Stable key: the known booking's id, else the saved entry's id. */
   key: string;
-  kind: 'flight' | 'stay' | 'train' | 'other';
+  kind: 'flight' | 'stay' | 'train' | 'tour' | 'other';
   title: string;
   what: string;
   from: string;
@@ -59,6 +63,7 @@ export interface BookingView {
   fromTime?: string;
   toTime?: string;
   detail?: string;
+  seat?: string;
   night?: StayNight['id'];
   stayId?: string;
   number?: string;
@@ -100,7 +105,7 @@ export function mergeBookings(
   const out: BookingView[] = known.map((k) => {
     const e = saved.find((s) => s.scope === bookingScope(k));
     if (e) used.add(e.id);
-    const number = e ? numberOf(e.body) : undefined;
+    const number = (e ? numberOf(e.body) : undefined) ?? k.number;
     return {
       key: k.id,
       kind: k.kind,
@@ -111,6 +116,7 @@ export function mergeBookings(
       ...(k.fromTime ? { fromTime: k.fromTime } : {}),
       ...(k.toTime ? { toTime: k.toTime } : {}),
       ...(k.detail ? { detail: k.detail } : {}),
+      ...(k.seat ? { seat: k.seat } : {}),
       ...(k.night ? { night: k.night } : {}),
       ...(k.stayId ? { stayId: k.stayId } : {}),
       ...(number ? { number } : {}),

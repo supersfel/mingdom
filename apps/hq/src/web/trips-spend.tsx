@@ -321,7 +321,7 @@ export function SpendView({
  * row (flight, hotels); only the amount is typed, once, in 원 by default. Anything else (보험, eSIM)
  * is one more row. Saved as spend entries on scope 'trip'.
  */
-const ICON = { flight: '✈️', stay: '🏨', train: '🚄', other: '🎫' } as const;
+const ICON = { flight: '✈️', stay: '🏨', train: '🚄', tour: '🚌', other: '🎫' } as const;
 const prepaidLabel = (b: BookingView) => (b.kind === 'other' ? b.title : `${b.what} · ${b.title}`);
 /**
  * Whether a typed prepaid amount is this booking's: today's label, or an older one I typed before the

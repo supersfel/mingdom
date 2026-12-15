@@ -2024,13 +2024,56 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
         to: '2027-01-12',
         fromTime: '09:39',
         toTime: '11:29',
-        detail: '6호차 7번 A·B석 · 지정석 2명',
+        seat: '6호차 7번 A·B석',
+        detail: '지정석 2명',
         paid: { jpy: 9880, basis: '결제 9,000엔 + 자유석 표 환불 수수료 880엔' },
         steps: ['개찰구 밖 지정석 발매기로 가요', '결제한 카드를 넣고 인증번호 4자리'],
         links: [{ label: '예약 확인·변경·환불', url: 'https://e5489.jr-odekake.net/x' }],
       },
     ],
+    days: trip.days.map((d, i) =>
+      i === 0
+        ? {
+            ...d,
+            plan: [
+              ...d.plan,
+              {
+                time: '09:39',
+                title: '특급 히다 5호 나고야 → 게로',
+                kind: 'train',
+                note: '왼쪽 창가(A)가 강 쪽',
+                map: 'Nagoya Station',
+                mapLabel: '나고야역',
+                booking: 'hida-5',
+              },
+            ],
+          }
+        : d,
+    ),
   };
+
+  it('opens the train stop as a ticket: route, seat, steps, links — not a wall of text', async () => {
+    stubApi();
+    const user = userEvent.setup();
+    show('2026-12-03', train);
+    await openTrip(user);
+    await user.click(
+      screen.getByRole('button', { name: '특급 히다 5호 나고야 → 게로 자세히 보기' }),
+    );
+    const sheet = await screen.findByRole('article', { name: '특급 히다 5호 나고야 → 게로' });
+    const ticket = within(sheet).getByRole('region', { name: '예약한 표' });
+    expect(ticket).toHaveTextContent('✓ 예약 완료');
+    expect(ticket).toHaveTextContent('09:39');
+    expect(ticket).toHaveTextContent('11:29');
+    expect(ticket).toHaveTextContent('1시간 50분');
+    expect(within(ticket).getByText('6호차 7번 A·B석')).toBeInTheDocument();
+    expect(within(sheet).getAllByRole('listitem')).toHaveLength(2);
+    expect(within(sheet).getByRole('link', { name: '예약 확인·변경·환불' })).toBeInTheDocument();
+    expect(sheet).toHaveTextContent('왼쪽 창가(A)가 강 쪽');
+    expect(ticket).not.toHaveTextContent('집합');
+    // the map says where, not the train's title again
+    expect(within(sheet).getByText('📍 나고야역')).toBeInTheDocument();
+  });
 
   it('shows the day-of steps and links on the card, the link in 메모, and the real amount in 지출', async () => {
     const db = stubApi();

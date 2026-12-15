@@ -31,10 +31,10 @@ describe('the Nagoya trip', () => {
     }
   });
 
-  it('marks only the booked flights as fixed for now', () => {
+  it('marks only the booked flights and the bus tour meeting as fixed', () => {
     const fixed = TRIP.days.flatMap((d) => d.plan.filter((p) => p.fixed));
-    expect(fixed.map((p) => p.time)).toEqual(['08:00', '10:55']);
-    expect(fixed.every((p) => p.kind === 'flight')).toBe(true);
+    expect(fixed.map((p) => p.time)).toEqual(['08:00', '08:50', '10:55']);
+    expect(fixed.map((p) => p.kind)).toEqual(['flight', 'bus', 'flight']);
   });
 
   it('can open every place and option on Google Maps', () => {
@@ -178,7 +178,7 @@ describe('기차 예약 완료 (사용자 2026-12-15)', () => {
       fromTime: '09:39',
       toTime: '11:29',
     });
-    expect(go.detail).toMatch(/6호차 7번 A·B석/);
+    expect(go.seat).toBe('6호차 7번 A·B석');
     expect(go.paid?.jpy).toBe(9000 + 880);
     expect(back).toMatchObject({
       kind: 'train',
@@ -186,7 +186,7 @@ describe('기차 예약 완료 (사용자 2026-12-15)', () => {
       fromTime: '10:27',
       toTime: '12:04',
     });
-    expect(back.detail).toMatch(/8호차 8번 C·D석/);
+    expect(back.seat).toBe('8호차 8번 C·D석');
     expect(back.paid?.jpy).toBe(9400);
     expect(go.steps!.join(' ')).toMatch(/개찰구 밖.*지정석 발매기/);
     expect(go.steps!.join(' ')).toMatch(/인증번호 4자리/);
@@ -194,5 +194,48 @@ describe('기차 예약 완료 (사용자 2026-12-15)', () => {
       expect(b.links!.map((l) => l.url)).toContain(
         'https://e5489.jr-odekake.net/e5489/ibpc/CBRsvSearchExternalPC?LANG=kr',
       );
+  });
+});
+
+describe('화면 글에 개발 메모가 새지 않게 (사용자 2026-12-15 "UI가 이게 뭐야")', () => {
+  it('has no issue numbers or "사용자 날짜" quotes in anything the app shows', async () => {
+    const { PLACES } = await import('./places-data.ts');
+    const { STAYS } = await import('./stays.ts');
+    const bad = /#\d+|사용자 20\d\d|\bPR\b/;
+    const hits: string[] = [];
+    const walk = (o: unknown, p: string) => {
+      if (typeof o === 'string') {
+        if (bad.test(o)) hits.push(`${p}: ${o.slice(0, 60)}`);
+      } else if (o && typeof o === 'object')
+        for (const [k, v] of Object.entries(o)) walk(v, `${p}.${k}`);
+    };
+    walk(TRIP, 'trip');
+    walk(PLACES, 'places');
+    walk(STAYS, 'stays');
+    expect(hits).toEqual([]);
+  });
+
+  it('links the train stops to their bookings, with a short map label', () => {
+    const go = TRIP.days
+      .find((d) => d.date === '2027-01-14')!
+      .plan.find((p) => p.kind === 'train')!;
+    const back = TRIP.days
+      .find((d) => d.date === '2027-01-15')!
+      .plan.find((p) => p.kind === 'train')!;
+    expect(go).toMatchObject({ booking: 'hida-5', mapLabel: '나고야역' });
+    expect(back).toMatchObject({ booking: 'hida-6', mapLabel: '게로역' });
+    expect(go.note!.length).toBeLessThan(60);
+  });
+});
+
+describe('버스투어 예약 (사용자 2026-12-15 "버스투어도 다 예약했잖아")', () => {
+  it('knows the tour: 1/13 meet 08:50 at the Ministop, steps, and links', () => {
+    const tour = TRIP.bookings!.find((b) => b.id === 'shirakawa-tour')!;
+    expect(tour).toMatchObject({ kind: 'tour', from: '2027-01-13', fromTime: '08:50' });
+    expect(tour.steps!.join(' ')).toMatch(/미니스톱/);
+    expect(tour.links!.length).toBeGreaterThan(0);
+    const day = TRIP.days.find((d) => d.date === '2027-01-13')!;
+    expect(day.plan[0]).toMatchObject({ time: '08:50', booking: 'shirakawa-tour', fixed: true });
+    expect(day.plan.some((p) => /다카야마/.test(p.title))).toBe(true);
   });
 });
