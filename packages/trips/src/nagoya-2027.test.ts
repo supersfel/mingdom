@@ -31,10 +31,10 @@ describe('the Nagoya trip', () => {
     }
   });
 
-  it('marks only the booked flights and the bus tour meeting as fixed', () => {
+  it('marks only the booked flights and the bus tour stops as fixed', () => {
     const fixed = TRIP.days.flatMap((d) => d.plan.filter((p) => p.fixed));
-    expect(fixed.map((p) => p.time)).toEqual(['08:00', '08:50', '10:55']);
-    expect(fixed.map((p) => p.kind)).toEqual(['flight', 'bus', 'flight']);
+    expect(fixed.map((p) => p.time)).toEqual(['08:00', '08:50', '11:30', '14:30', '10:55']);
+    expect(fixed.map((p) => p.kind)).toEqual(['flight', 'bus', 'bus', 'bus', 'flight']);
   });
 
   it('can open every place and option on Google Maps', () => {
@@ -272,5 +272,30 @@ describe('확실한 정보로만 (사용자 2026-12-15 "전세탕은 예약도 �
     const day = TRIP.days.find((d) => d.date === '2027-01-15')!;
     const lunch = day.plan.find((p) => p.kind === 'food' && /점심/.test(p.title))!;
     expect(lunch.time >= '12:30').toBe(true);
+  });
+});
+
+describe('일정이 한눈에 다 보이게 (#519 배포 후 화면: 투어·저녁이 빠짐)', () => {
+  it('shows the whole tour day with nothing picked: meet, Takayama, Shirakawa-go, back, dinner', async () => {
+    const { dayTimeline } = await import('./schedule.ts');
+    const { PLACES } = await import('./places-data.ts');
+    const day = TRIP.days.find((d) => d.date === '2027-01-13')!;
+    const titles = dayTimeline(day, [], PLACES).map((e) =>
+      e.kind === 'anchor' ? e.item.title : '',
+    );
+    expect(titles.join(' / ')).toMatch(/집합.*다카야마.*시라카와고.*나고야역 도착.*저녁/);
+  });
+
+  it('keeps every dinner on the timeline even before anything is picked', async () => {
+    const { dayTimeline } = await import('./schedule.ts');
+    const { PLACES } = await import('./places-data.ts');
+    for (const day of TRIP.days) {
+      const dinner = day.plan.find((p) => p.kind === 'food' && /저녁/.test(p.title));
+      if (!dinner) continue;
+      const shown = dayTimeline(day, [], PLACES).some(
+        (e) => e.kind === 'anchor' && e.item === dinner,
+      );
+      expect(shown, day.date).toBe(true);
+    }
   });
 });
