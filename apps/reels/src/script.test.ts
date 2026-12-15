@@ -168,3 +168,19 @@ describe('실제 길이 검사 (2026-12-11: 36~38초 영상, 기준은 15~30초)
     expect(lengthError(10)).toMatch(/12~30초/);
   });
 });
+
+describe('한 가지 주제만 (사용자 2026-12-15 "탑3는 별로, 처음에 흥미 있고 한 가지 주제만 딱")', () => {
+  it('rejects list hooks and titles for story and card', () => {
+    const s = structuredClone(SAMPLES.story);
+    s.hook = { text: '오늘 제일 싸운 논쟁 TOP3', highlight: 'TOP3' };
+    expect(checkScript(s).join(' ')).toMatch(/한 가지/);
+    const c = structuredClone(SAMPLES.card);
+    c.title = '이번 주 커뮤 논쟁 모음';
+    expect(checkScript(c).join(' ')).toMatch(/한 가지/);
+  });
+
+  it('keeps TOP3 out of the automatic mix by default', async () => {
+    const { DEFAULT_STRATEGY } = await import('./ops.ts');
+    expect(DEFAULT_STRATEGY.formats.top3).toBe(0);
+  });
+});

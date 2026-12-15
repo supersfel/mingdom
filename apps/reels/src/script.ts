@@ -114,6 +114,14 @@ export function checkScript(x: unknown): string[] {
     if (!isStr(hook.highlight) || !hook.text.includes(hook.highlight))
       errors.push('강조할 말은 훅 문장 안에 있어야 해요');
   }
+  // One story, one dilemma: lists lose people in the first seconds (사용자 2026-12-15, TOP3 244·1회).
+  if (
+    x.format !== 'top3' &&
+    [x.title, isObj(hook) ? hook.text : ''].some(
+      (t) => typeof t === 'string' && /TOP ?\d|탑 ?\d|모음|랭킹|\d가지/i.test(t),
+    )
+  )
+    errors.push('한 가지 이야기만 해요: 제목·훅에 TOP3·모음·N가지 같은 목록은 안 돼요');
   if (!Array.isArray(x.lines) || x.lines.length === 0) errors.push('본문 줄이 없어요');
   else
     for (const [i, l] of (x.lines as unknown[]).entries()) {
