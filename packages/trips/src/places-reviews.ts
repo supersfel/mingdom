@@ -667,4 +667,73 @@ export const PLACE_REVIEWS: Record<string, PlaceReviews> = {
     ],
     checked: READ,
   },
+  'houraiken-matsuzakaya': {
+    good: [
+      '장어가 기름지고 부드러워 맛있었다는 칭찬이 많아요.',
+      '백화점 안이라 기다리는 동안 쇼핑하며 시간을 보냈다는 후기가 있어요.',
+    ],
+    watch: [
+      '11시쯤 갔는데도 1시간 정도 기다렸다는 후기가 있어요 (2024년 11월).',
+      '양념이 조금 짜고 값이 비싸다는 의견도 있어요.',
+      '지하 매장은 포장 전용이에요. 줄이 길면 포장도 방법이에요.',
+    ],
+    sources: [
+      { ...wl('1538907'), label: 'Wanderlog 후기 (마쓰자카야점)' },
+      { label: 'ぐるなび 후기', url: 'https://gurunavi.com/en/n010000/rev/rst' },
+    ],
+    checked: READ,
+  },
+  knot: {
+    good: [
+      '주인 부부가 친절하고, 머리를 써서 푸는 문제(루트)가 재밌다는 평이 많아요.',
+      '처음 온 사람에게 규칙·기술을 짧게 알려 줘서 초보도 괜찮대요.',
+    ],
+    watch: [
+      '50년 된 목조 건물을 고친 작은 짐이에요. 큰 체육관 같은 규모는 아니에요.',
+      '후기 대부분이 몇 년 전 글이라 요금·시간은 공식 사이트 기준으로 보세요.',
+    ],
+    sources: [
+      { label: 'Activity Japan 소개', url: 'https://en.activityjapan.com/publish/feature/8600' },
+      { label: 'More Than Relo 후기', url: 'https://morethanrelo.com/en/bouldering-nagoya/' },
+    ],
+    checked: READ,
+  },
+  kirin: {
+    good: [
+      '마지막에 생맥주 3잔 시음이 하이라이트, 갓 만든 맥주가 맛있다는 후기가 많아요.',
+      '보리를 씹어 보고 홉 향을 맡는 체험이 재밌었다는 말이 있어요.',
+      '일본어를 몰라도 즐길 수 있었다는 후기가 있어요 (통역 안내 있음).',
+    ],
+    watch: [
+      '공식 사이트 예약 필수예요. 비와지마역 동쪽 출구에서 무료 셔틀(약 10분).',
+      '운전자·20세 미만은 소프트드링크만 줘요.',
+    ],
+    sources: [
+      { label: 'trvlogue 방문기', url: 'https://www.trvlogue.com/en/nagoya-kirin-beer-factory' },
+      wl('3881704'),
+    ],
+    checked: READ,
+  },
+  'shirakawago-tour': {
+    good: [
+      '눈 덮인 마을이 그림책 같았다는 후기가 많아요.',
+      '가이드·기사님이 친절하고, 나고야역 집합 때 깃발을 들고 있어 찾기 쉬웠대요.',
+    ],
+    watch: [
+      '마을 자유 시간은 2시간 안팎이에요. 전망대는 오르막 20분 또는 셔틀버스.',
+      '폭설 날엔 고속도로·마을 입구가 막혀 오래 걸렸다는 후기가 있어요.',
+      '버스 주차장·입구 다리가 많이 붐빈다는 말이 있어요. 점심 포함인지 확인하세요.',
+    ],
+    sources: [
+      {
+        label: 'VELTRA 겨울 투어 후기',
+        url: 'https://www.veltra.com/en/asia/japan/aichi/ctg/203749:achiwintertours/reviews/page:7',
+      },
+      {
+        label: 'VELTRA 시라카와고 투어 후기',
+        url: 'https://www.veltra.com/en/asia/japan/aichi/ctg/197458:shirakawago/reviews/page:2',
+      },
+    ],
+    checked: READ,
+  },
 };
