@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   viewerOnly,
+  subjectParticle,
   analyzeVideos,
   applyDecision,
   DEFAULT_STRATEGY,
@@ -119,6 +120,43 @@ describe('analyzeVideos', () => {
     expect(a.findings.join('\n')).toMatch(/썰.*이슈 정리.*3(\.0)?배/);
     expect(a.findings.join('\n')).toMatch(/지속률/);
     expect(a.best[0]?.id).toMatch(/^s/);
+  });
+  it('uses the right particle after the format name (#552: "이슈 정리이")', () => {
+    const vids = [
+      ...[1, 2, 3].map((i) => video({ id: `c${i}`, format: 'card', views: 3000 })),
+      ...[1, 2, 3].map((i) => video({ id: `s${i}`, views: 1000 })),
+    ];
+    expect(analyzeVideos(vids).findings.join('\n')).toMatch(/이슈 정리가 썰보다/);
+  });
+  it('picks 이/가 by the last sound', () => {
+    expect(['썰', '만화 썰', 'TOP3', '이슈 정리', 'TOP2'].map(subjectParticle)).toEqual([
+      '이',
+      '이',
+      '이',
+      '가',
+      '가',
+    ]);
+  });
+  it('flags reels YouTube never served and keeps them out of the comparison (#552)', () => {
+    const vids = [
+      ...[1, 2, 3].map((i) => video({ id: `c${i}`, format: 'card', views: 900 })),
+      ...[1, 2, 3].map((i) => video({ id: `s${i}`, views: 700 })),
+      video({ id: 'dead', title: '단톡방이 300개', views: 1 }),
+      video({ id: 'fresh0', title: '어제 올린 것', ageDays: 1, views: 0 }),
+      video({ id: 'today', title: '방금 올린 것', ageDays: 0, views: 0 }),
+    ];
+    const a = analyzeVideos(vids);
+    const text = a.findings.join('\n');
+    expect(text).toMatch(/노출.*2개/);
+    expect(text).toMatch(/단톡방이 300개/);
+    expect(text).toMatch(/어제 올린 것/);
+    expect(text).not.toMatch(/방금 올린 것/);
+    expect(a.byFormat.find((f) => f.format === 'story')).toMatchObject({
+      count: 3,
+      medianViews: 700,
+    });
+    expect(text).not.toMatch(/배예요/);
+    expect(a.worst.map((v) => v.id)).not.toContain('dead');
   });
 });
 

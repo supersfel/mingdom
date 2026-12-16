@@ -152,8 +152,27 @@ const median = (xs: number[]) => {
 };
 const round1 = (x: number) => Math.round(x * 10) / 10;
 
+/**
+ * A Short with at most this many views a day after upload was never put in anyone's feed
+ * (#552: public, processed, same metadata as the rest, yet 1 view). It says nothing about the
+ * format or the hook, so it is reported on its own and left out of every comparison.
+ */
+const UNSERVED_VIEWS = 1;
+const isUnserved = (v: VideoPerf) => v.ageDays >= 1 && v.views <= UNSERVED_VIEWS;
+
+/** 이/가 after a word: 가 when its last sound has no final consonant. */
+export function subjectParticle(word: string): '이' | '가' {
+  const last = word.trim().at(-1) ?? '';
+  const code = last.charCodeAt(0);
+  if (code >= 0xac00 && code <= 0xd7a3) return (code - 0xac00) % 28 ? '이' : '가';
+  // Digits read in Sino-Korean: 영·일·삼·육·칠·팔·십 end in a consonant, 이·사·오·구 do not.
+  if (/[013678]/.test(last)) return '이';
+  return '가';
+}
+
 export function analyzeVideos(videos: VideoPerf[]): Analysis {
-  const mature = videos.filter((v) => v.ageDays >= MATURE_DAYS);
+  const unserved = videos.filter(isUnserved);
+  const mature = videos.filter((v) => v.ageDays >= MATURE_DAYS && !isUnserved(v));
   const byFormat = FORMATS.map((format) => {
     const vs = mature.filter((v) => v.format === format);
     return {
@@ -166,6 +185,12 @@ export function analyzeVideos(videos: VideoPerf[]): Analysis {
   const ranked = [...mature].sort((a, b) => b.views - a.views);
   const findings: string[] = [];
 
+  if (unserved.length) {
+    const titles = unserved.map((v) => `「${v.title}」`).join(', ');
+    findings.push(
+      `노출이 안 된 영상 ${unserved.length}개 (하루 넘게 조회 ${UNSERVED_VIEWS} 이하): ${titles}. 스튜디오에서 제한·저작권 표시를 확인하고, 비교에서는 뺐어요.`,
+    );
+  }
   if (mature.length < MIN_SAMPLE) {
     findings.push(
       `아직 ${MATURE_DAYS}일 지난 영상이 ${mature.length}개라 판단하기 일러요 (최소 ${MIN_SAMPLE}개). 주기·형식은 그대로 두고 데이터를 모아요.`,
@@ -197,7 +222,7 @@ export function analyzeVideos(videos: VideoPerf[]): Analysis {
     const ratio = top.medianViews / low.medianViews;
     if (ratio >= 1.5)
       findings.push(
-        `${FORMAT_LABEL[top.format]}이 ${FORMAT_LABEL[low.format]}보다 조회 ${ratio.toFixed(1)}배예요. 비중을 늘려요.`,
+        `${FORMAT_LABEL[top.format]}${subjectParticle(FORMAT_LABEL[top.format])} ${FORMAT_LABEL[low.format]}보다 조회 ${ratio.toFixed(1)}배예요. 비중을 늘려요.`,
       );
   }
   return { byFormat, best: ranked.slice(0, 3), worst: ranked.slice(-3).reverse(), findings };
