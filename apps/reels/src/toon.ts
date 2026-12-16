@@ -10,14 +10,7 @@
 import type { Script } from './script.ts';
 
 export type CastId =
-  | 'strawberry'
-  | 'broccoli'
-  | 'peach'
-  | 'potato'
-  | 'tangerine'
-  | 'onion'
-  | 'avocado'
-  | 'carrot';
+  'strawberry' | 'broccoli' | 'peach' | 'potato' | 'tangerine' | 'onion' | 'avocado' | 'carrot';
 
 export interface CastMember {
   /** Korean name, for captions and the vote. */

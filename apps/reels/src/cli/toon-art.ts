@@ -1,7 +1,8 @@
 /**
  * Draws the panels of a toon reel (#545) with FLUX.2 [klein] on Cloudflare Workers AI.
  * Free plan: 10,000 neurons a day (one 768px panel with references ≈ 400~600), resets 09:00 KST.
- * Auth: CLOUDFLARE_API_TOKEN (+ CLOUDFLARE_ACCOUNT_ID) in CI, else the local `wrangler login`.
+ * Auth: REELS_ART_KEY → our art Worker (src/worker/art.ts, used in CI); else CLOUDFLARE_API_TOKEN
+ * with Workers AI permission, else the local `wrangler login`.
  */
 import { copyFile, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -15,6 +16,7 @@ import { artPrompt, castFile, TOON_CREDIT } from '../toon.ts';
 export const MODEL = '@cf/black-forest-labs/flux-2-klein-9b';
 const ACCOUNT = '03a1b538f8268e25e144280a63edb4d2';
 const SIZE = '768';
+export const ART_URL = 'https://mingdom-reels-art.supersfel.workers.dev/';
 export const CAST_DIR = fileURLToPath(new URL('../../assets/cast/', import.meta.url));
 
 async function token(): Promise<string> {
@@ -38,12 +40,19 @@ export async function drawPanel(prompt: string, refs: string[]): Promise<Buffer>
   fd.append('width', SIZE);
   fd.append('height', SIZE);
   for (const [i, r] of refs.entries())
-    fd.append(`input_image_${i}`, new Blob([await readFile(r)], { type: 'image/jpeg' }), `${i}.jpg`);
-  const account = process.env.CLOUDFLARE_ACCOUNT_ID ?? ACCOUNT;
-  const res = await fetch(
-    `https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${MODEL}`,
-    { method: 'POST', headers: { Authorization: `Bearer ${await token()}` }, body: fd },
-  );
+    fd.append(
+      `input_image_${i}`,
+      new Blob([await readFile(r)], { type: 'image/jpeg' }),
+      `${i}.jpg`,
+    );
+  // In GitHub Actions: our art Worker (its AI binding needs no token permission). Locally: wrangler login.
+  const key = process.env.REELS_ART_KEY;
+  const res = key
+    ? await fetch(ART_URL, { method: 'POST', headers: { 'x-art-key': key }, body: fd })
+    : await fetch(
+        `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID ?? ACCOUNT}/ai/run/${MODEL}`,
+        { method: 'POST', headers: { Authorization: `Bearer ${await token()}` }, body: fd },
+      );
   const body = (await res.json().catch(() => ({}))) as {
     result?: { image?: string };
     errors?: { code?: number; message?: string }[];

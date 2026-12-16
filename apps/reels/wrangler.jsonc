@@ -1,0 +1,11 @@
+// The toon art Worker (#545): draws reel panels with the Workers AI binding. Deploys with every
+// reels change (deploy.yml). Secret ART_KEY is set once with `wrangler secret put ART_KEY`.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mingdom-reels-art",
+  "main": "src/worker/art.ts",
+  "compatibility_date": "2026-11-01",
+  "ai": { "binding": "AI" },
+  "workers_dev": true,
+  "observability": { "enabled": true },
+}

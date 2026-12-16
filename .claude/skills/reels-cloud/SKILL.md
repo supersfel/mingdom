@@ -25,6 +25,7 @@ asset reels-ops strategy.json       # perDay(하루 개수), formats(형식 비�
 
 - 요청이 없고 `today >= perDay`면 아무것도 만들지 않고 끝낸다.
 - 형식은 비중대로, 최근 7일에 모자란 형식을 고른다.
+- `toon`(만화 썰)은 reels-style 3-1대로 컷마다 `art`를 쓴다. 하루 2개까지 (그림 무료 한도).
 
 ## 3. 주제
 

@@ -5,7 +5,16 @@ import { artPrompt, CAST, castOf, isCastId, toonErrors, toonView, voteSides } fr
 describe('cast (#545: 귀여운 과일·야채 캐릭터를 썰마다 골라 쓴다)', () => {
   it('has the eight characters the user picked, each with a Korean name and a fixed look', () => {
     expect(Object.keys(CAST).sort()).toEqual(
-      ['avocado', 'broccoli', 'carrot', 'onion', 'peach', 'potato', 'strawberry', 'tangerine'].sort(),
+      [
+        'avocado',
+        'broccoli',
+        'carrot',
+        'onion',
+        'peach',
+        'potato',
+        'strawberry',
+        'tangerine',
+      ].sort(),
     );
     for (const c of Object.values(CAST)) {
       expect(c.name).toMatch(/[가-힣]/);
