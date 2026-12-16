@@ -15,7 +15,7 @@ import {
 import type { Script } from '../script.ts';
 import { beatLook, ON_ACCENT, openingPop, pickTheme, punch, type Theme } from '../theme.ts';
 import { clipOf, type Track } from '../track.ts';
-import { SAFE, titleFontSize } from '../video.ts';
+import { HOOK_TEXT, hookLayout, SAFE, titleFontSize } from '../video.ts';
 import type { ReelProps } from './Card.tsx';
 import {
   FONT,
@@ -59,6 +59,7 @@ export function Feed({ script, track, photos }: ReelProps) {
   const { photo, at } = usePhoto(script, track, photos);
   const now = useSeconds();
   const items = feedItems(script);
+  const art = hookLayout(script.hook.text);
   const startOf = (beat: string) => clipOf(track, beat)?.start ?? 0;
   const threadAt = startOf(items[0]!.beat === 'hook' ? (order[1] ?? 'hook') : 'post');
   const inHook = now < threadAt - 0.05;
@@ -116,13 +117,15 @@ export function Feed({ script, track, photos }: ReelProps) {
           style={{ inset: 0 }}
         />
       )}
-      {inHook && photos.hook?.kind === 'illust' && <HookArt photo={photos.hook} theme={theme} />}
+      {inHook && photos.hook?.kind === 'illust' && (
+        <HookArt photo={photos.hook} theme={theme} layout={art} />
+      )}
       <Header
         script={script}
         theme={theme}
         at={threadAt}
         inHook={inHook}
-        hookTop={photos.hook?.kind === 'illust' ? 1010 : 760}
+        hookTop={photos.hook?.kind === 'illust' ? art.hookTop : 760}
       />
       {!inHook && (
         <Panel at={threadAt} theme={theme} bump={bump} tone={tone} height={height}>
@@ -197,8 +200,8 @@ function Header({
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const width = 1080 - SAFE.left - SAFE.right + 60;
-  const size = interpolate(move, [0, 1], [124, titleFontSize(script.hook.text, width)]);
+  const { width } = HOOK_TEXT;
+  const size = interpolate(move, [0, 1], [HOOK_TEXT.size, titleFontSize(script.hook.text, width)]);
   const top = interpolate(move, [0, 1], [hookTop, SAFE.top - 10]);
   const site = script.post?.site;
   return (
@@ -234,7 +237,7 @@ function Header({
           ...HOOK,
           ...STROKE,
           fontSize: size,
-          lineHeight: 1.15,
+          lineHeight: HOOK_TEXT.lineHeight,
           wordBreak: 'keep-all',
         }}
       >
@@ -671,17 +674,25 @@ function Thumb({ photo, at }: { photo: Photo; at: number }) {
 }
 
 /** The hook's drawing, big above the hook line, bobbing a little (#316). */
-function HookArt({ photo, theme }: { photo: Photo; theme: Theme }) {
+function HookArt({
+  photo,
+  theme,
+  layout,
+}: {
+  photo: Photo;
+  theme: Theme;
+  layout: ReturnType<typeof hookLayout>;
+}) {
   const pop = openingPop(usePop(0, 12, 200));
   const t = useSeconds();
   return (
     <div
       style={{
         position: 'absolute',
-        top: 300,
-        left: 140,
-        width: 800,
-        height: 660,
+        top: layout.artTop,
+        left: layout.artLeft,
+        width: layout.artWidth,
+        height: layout.artHeight,
         borderRadius: 48,
         background: '#ffffff',
         display: 'grid',
