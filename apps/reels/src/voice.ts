@@ -65,7 +65,8 @@ export interface Segment {
 /** Everything the voice reads, in the order it is shown. */
 export function segmentsOf(s: Script): Segment[] {
   const out: Segment[] = [{ key: 'hook', text: s.hook.text }];
-  if (s.post) out.push({ key: 'post', text: s.post.summary });
+  // The post capture is shown, not read (#558): the hook and the first body line already tell it,
+  // and reading a summary between them said the same thing three times in the first 5 seconds.
   s.lines.forEach((l, i) => out.push({ key: `line${i}`, text: l.say }));
   (s.reactions ?? []).forEach((r, i) => out.push({ key: `reaction${i}`, text: r.text }));
   [...(s.items ?? [])]

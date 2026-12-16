@@ -50,12 +50,11 @@ describe('voice timing', () => {
 });
 
 describe('what gets read out', () => {
-  it('reads a card reel hook, the post, lines, reactions, then the outro', () => {
+  it('reads a card reel hook, lines, reactions, then the outro, never the post summary (#558)', () => {
     const s = segmentsOf(SAMPLES.card);
     expect(s[0]).toEqual({ key: 'hook', text: SAMPLES.card.hook.text });
     expect(s.map((x) => x.key)).toEqual([
       'hook',
-      'post',
       'line0',
       'line1',
       'line2',
@@ -67,6 +66,13 @@ describe('what gets read out', () => {
       'vote',
       'outro',
     ]);
+  });
+  it('does not say the post summary: the hook and the first line already tell it (#558)', () => {
+    const text = segmentsOf(SAMPLES.card)
+      .map((x) => x.text)
+      .join(' ');
+    expect(SAMPLES.card.post).toBeDefined();
+    expect(text).not.toContain(SAMPLES.card.post!.summary!);
   });
   it('reads the vote with the two choices as 1 and 2', () => {
     const vote = segmentsOf(SAMPLES.card).find((x) => x.key === 'vote');
@@ -81,13 +87,13 @@ describe('what gets read out', () => {
   });
 });
 
-describe('segmentsOf with a post (#303)', () => {
-  it('reads the post summary right after the hook', async () => {
+describe('segmentsOf with a post (#303, #558)', () => {
+  it('goes from the hook straight to the first body line, without the summary', async () => {
     const { SAMPLES } = await import('./script.ts');
     const s = { ...SAMPLES.card, post: { site: '인벤', title: 't', summary: '요약이에요' } };
     expect(segmentsOf(s).slice(0, 2)).toEqual([
       { key: 'hook', text: s.hook.text },
-      { key: 'post', text: '요약이에요' },
+      { key: 'line0', text: s.lines[0]!.say },
     ]);
   });
 });

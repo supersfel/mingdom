@@ -150,6 +150,12 @@ describe('post capture (#303)', () => {
   it('accepts a post card with the site, its real title and our own summary', () => {
     expect(checkScript({ ...SAMPLES.card, post })).toEqual([]);
   });
+  it('needs no summary, and an old one does not count toward the length (#558: not read out)', () => {
+    const { summary: _s, ...bare } = post;
+    expect(checkScript({ ...SAMPLES.card, post: bare })).toEqual([]);
+    const withLong = { ...SAMPLES.card, post: { ...post, summary: '가'.repeat(70) } };
+    expect(estimateSeconds(withLong)).toBe(estimateSeconds({ ...SAMPLES.card, post: bare }));
+  });
   it('keeps it short and from a site we read', () => {
     expect(
       checkScript({ ...SAMPLES.card, post: { ...post, summary: '가'.repeat(90) } }).join(),

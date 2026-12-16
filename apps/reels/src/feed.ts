@@ -19,11 +19,9 @@ export interface FeedItem {
 }
 
 export function feedItems(s: Script): FeedItem[] {
-  const items: FeedItem[] = [
-    s.post
-      ? { kind: 'post', beat: 'post', text: s.post.title }
-      : { kind: 'post', beat: 'hook', text: s.title },
-  ];
+  // The post comes with the hook beat (#558): Feed.tsx brings the thread in as the first body line
+  // starts, so the capture and the story show up together right after the hook.
+  const items: FeedItem[] = [{ kind: 'post', beat: 'hook', text: s.post?.title ?? s.title }];
   s.lines.forEach((l, i) => items.push({ kind: 'line', beat: `line${i}`, text: l.say }));
   (s.reactions ?? []).forEach((r, i) =>
     items.push({ kind: 'comment', beat: `reaction${i}`, text: r.text, reply: r.reply === true }),
