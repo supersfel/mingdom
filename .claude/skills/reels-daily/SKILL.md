@@ -84,8 +84,10 @@ node --experimental-strip-types -e "import('./src/script.ts').then(async m=>cons
 ## 4. 영상·게시
 
 ```bash
-pnpm -s make out/jobs/<id>.json out/<id> --publish   # 마지막 줄 = 릴리스 URL
+pnpm -s make out/jobs/<id>.json out/<id> --publish --quota   # 마지막 줄 = 릴리스 URL (앱 요청이면 --quota 빼기)
 ```
+
+- `--quota`(#547): 오늘 개수가 계획(perDay) 이상이거나 40분 안에 다른 릴스가 올라갔으면 렌더 전·게시 직전에 멈추고 "릴스 게시 안 함: 이유"를 찍는다. 이때는 만들지 않은 것이 정상이니 그대로 끝낸다.
 
 `out/<id>/thumb.jpg`를 열어 본다. 그림·사진이 주제와 안 맞거나 글자가 잘리면 `pic`·문장을 고쳐서 다시 만든다 (최대 2번). 이미 게시했다면 `gh release delete <태그> --repo supersfel/mingdom --yes --cleanup-tag`로 지우고 다시 올린다.
 

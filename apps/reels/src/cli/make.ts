@@ -1,23 +1,47 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import { publishBlock } from '../recent.ts';
 import { checkScript, lengthError, SAMPLES, type Script } from '../script.ts';
 import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
+import { loadStrategy } from './ops-store.ts';
 import { findPhotos } from './photos.ts';
 import { publish } from './publish.ts';
+import { recent } from './recent.ts';
 import { render } from './render.ts';
 import { speak } from './speak.ts';
 import { thumbAt } from '../track.ts';
 
 const COMPOSITION = { card: 'Card', story: 'Story', top3: 'Top3' } as const;
 
-/** Script → photos + voice → mp4. Returns the video path. */
+/** Why this automatic reel must not go out now (day plan or slot already filled, #547), else null. */
+async function quotaBlock(): Promise<string | null> {
+  const [{ last7days }, { perDay }] = await Promise.all([recent(), loadStrategy()]);
+  return publishBlock(last7days, new Date(), perDay);
+}
+
+/** Says so out loud (log + Actions summary) instead of skipping without a trace. */
+async function skipped(reason: string): Promise<null> {
+  const line = `릴스 게시 안 함: ${reason}`;
+  console.log(line);
+  const summary = process.env.GITHUB_STEP_SUMMARY;
+  if (summary) await appendFile(summary, `${line}\n`);
+  return null;
+}
+
+/**
+ * Script → photos + voice → mp4. Returns the video path, or null when `quota` stopped an
+ * automatic reel (app requests pass no quota).
+ */
 export async function make(
   script: Script,
   dir: string,
-  opts: { voice?: 'female' | 'male'; publish?: boolean } = {},
-) {
+  opts: { voice?: 'female' | 'male'; publish?: boolean; quota?: boolean } = {},
+): Promise<string | null> {
   const errors = checkScript(script);
   if (errors.length) throw new Error(`대본 오류: ${errors.join(' / ')}`);
+  // Check before spending minutes rendering…
+  const early = opts.publish && opts.quota ? await quotaBlock() : null;
+  if (early) return skipped(early);
   await mkdir(dir, { recursive: true });
   const photos = await findPhotos(script, dir);
   const track = await speak(script, dir, opts);
@@ -35,6 +59,9 @@ export async function make(
     at: thumbAt(track),
   });
   if (opts.publish) {
+    // …and again right before publishing: another run may have filled the slot meanwhile.
+    const late = opts.quota ? await quotaBlock() : null;
+    if (late) return skipped(late);
     // One line per source: いらすとや appears once however many drawings are used.
     const credits = [...new Set(Object.values(photos).map((p) => p.credit))];
     console.log(await publish(script, track.duration, credits, out, thumb));
@@ -42,7 +69,7 @@ export async function make(
   return out;
 }
 
-// CLI: make <script.json | sample:card|story|top3> [outDir] [--publish]
+// CLI: make <script.json | sample:card|story|top3> [outDir] [--publish] [--quota]
 if (process.argv[1]?.endsWith('make.ts')) {
   const arg = process.argv[2] ?? 'sample:card';
   const script = arg.startsWith('sample:')
@@ -50,5 +77,9 @@ if (process.argv[1]?.endsWith('make.ts')) {
     : (JSON.parse(await readFile(arg, 'utf8')) as Script);
   const rest = process.argv.slice(3).filter((a) => !a.startsWith('--'));
   const dir = resolve(rest[0] ?? `out/${arg.replace(/\W+/g, '-')}`);
-  console.log(await make(script, dir, { publish: process.argv.includes('--publish') }));
+  const opts = {
+    publish: process.argv.includes('--publish'),
+    quota: process.argv.includes('--quota'),
+  };
+  console.log((await make(script, dir, opts)) ?? '게시하지 않았어요');
 }

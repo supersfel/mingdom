@@ -53,11 +53,13 @@ asset reels-topics latest.json > out/latest.json   # Actions가 07:40·11:40·18
 
 ```bash
 gh api -X POST repos/supersfel/mingdom/actions/workflows/reels.yml/dispatches -f ref=main -f "inputs[script]=$(base64 -w0 out/jobs/<id>.json)"
+# 앱 요청이면 끝에 -f "inputs[request]=<번호>" 를 붙인다 (하루 개수 검사 예외, #547)
 sleep 20; run=$(gh api "repos/supersfel/mingdom/actions/workflows/reels.yml/runs?per_page=1" --jq '.workflow_runs[0].id')
 until [ "$(gh api repos/supersfel/mingdom/actions/runs/$run --jq .status)" = completed ]; do sleep 30; done
 gh api repos/supersfel/mingdom/actions/runs/$run --jq .conclusion
 ```
 
+- 워크플로는 자동 릴스를 게시 직전에 한 번 더 검사한다 (#547): 오늘 계획만큼 올렸거나 40분 안에 PC가 먼저 올렸으면 게시하지 않고 성공으로 끝난다(실행 요약에 "릴스 게시 안 함: 이유"). 그러면 새 릴리스가 없는 게 정상이다.
 - 성공이면 `pnpm -s recent`로 새 릴리스를 확인하고, `asset <태그> thumb.jpg > out/thumb.jpg`를 **열어 본다**. 이때는 이미 유튜브에 올라가 첫 댓글까지 달린 뒤라 **릴리스를 지우고 다시 만들지 않는다** (채널에 같은 영상이 두 개 생긴다, #538). 글자가 잘리거나 그림이 엉뚱하면 원인(검색어·코드)을 이슈로 남기고 다음 실행부터 고친다. 유튜브 업로드 단계가 건너뛰어진 실행(비밀값 없음)에서만 릴리스 삭제 후 다시 만든다 (최대 2번).
 - 실패면 워크플로가 `blocked` 이슈를 만든다 (폰 알림). 로그를 보고(`gh api repos/supersfel/mingdom/actions/runs/$run/jobs`) 대본 문제(길이 등)면 고쳐서 한 번 더, 코드 문제면 이슈에 원인을 적고 끝낸다.
 - 앱 요청이었으면 `pnpm -s requests done <번호> <릴리스 URL>`.

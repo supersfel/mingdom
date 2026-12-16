@@ -74,3 +74,33 @@ describe('published time (#360)', () => {
     expect(list[0]?.at).toBe('2026-12-09T01:00:00Z');
   });
 });
+
+describe('publishBlock (#547): no more than the day plan, one reel per slot', () => {
+  it('lets a reel through while under the plan and nothing went out recently', async () => {
+    const { publishBlock } = await import('./recent.ts');
+    const list = [{ title: 'a', at: '2026-12-15T23:10:00Z', format: 'story' }]; // 08:10 KST
+    expect(publishBlock(list, new Date('2026-12-16T03:10:00Z'), 3)).toBeNull();
+  });
+
+  it('stops when today already has the planned count', async () => {
+    const { publishBlock } = await import('./recent.ts');
+    const list = [
+      { title: 'a', at: '2026-12-15T23:09:00Z', format: 'story' },
+      { title: 'b', at: '2026-12-15T23:10:00Z', format: 'story' },
+      { title: 'c', at: '2026-12-16T01:00:00Z', format: 'card' },
+    ];
+    expect(publishBlock(list, new Date('2026-12-16T09:10:00Z'), 3)).toMatch(/오늘 3개/);
+  });
+
+  it('stops a second reel in the same slot (PC and cloud both ran at 12:09, #547)', async () => {
+    const { publishBlock } = await import('./recent.ts');
+    const list = [{ title: '여친 동료', at: '2026-12-16T03:10:00Z', format: 'story' }];
+    expect(publishBlock(list, new Date('2026-12-16T03:11:10Z'), 3)).toMatch(/여친 동료/);
+  });
+
+  it('allows the next slot once 40 minutes have passed', async () => {
+    const { publishBlock } = await import('./recent.ts');
+    const list = [{ title: 'a', at: '2026-12-16T03:10:00Z', format: 'story' }];
+    expect(publishBlock(list, new Date('2026-12-16T03:51:00Z'), 3)).toBeNull();
+  });
+});
