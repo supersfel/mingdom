@@ -18,8 +18,8 @@ export interface Found {
 export interface Photo {
   file: string;
   credit: string;
-  /** A いらすとや drawing (transparent, shown whole) rather than a photo (#316). */
-  kind?: 'illust';
+  /** A いらすとや drawing (transparent, shown whole) rather than a photo (#316); a drawn toon panel (#545). */
+  kind?: 'illust' | 'toon';
 }
 export type Photos = Record<string, Photo>;
 

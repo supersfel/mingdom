@@ -3,12 +3,13 @@ import { join, resolve } from 'node:path';
 import { checkScript, lengthError, SAMPLES, type Script } from '../script.ts';
 import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
 import { findPhotos } from './photos.ts';
+import { drawToon } from './toon-art.ts';
 import { publish } from './publish.ts';
 import { render } from './render.ts';
 import { speak } from './speak.ts';
 import { thumbAt } from '../track.ts';
 
-const COMPOSITION = { card: 'Card', story: 'Story', top3: 'Top3' } as const;
+const COMPOSITION = { card: 'Card', story: 'Story', top3: 'Top3', toon: 'Toon' } as const;
 
 /** Script → photos + voice → mp4. Returns the video path. */
 export async function make(
@@ -19,7 +20,9 @@ export async function make(
   const errors = checkScript(script);
   if (errors.length) throw new Error(`대본 오류: ${errors.join(' / ')}`);
   await mkdir(dir, { recursive: true });
-  const photos = await findPhotos(script, dir);
+  // Toon reels draw their own panels (#545); the others look for photos and drawings.
+  const photos =
+    script.format === 'toon' ? await drawToon(script, dir) : await findPhotos(script, dir);
   const track = await speak(script, dir, opts);
   // The estimate is rough; the real voice decides. Too long → no render, shorten the script.
   const tooLong = lengthError(track.duration);

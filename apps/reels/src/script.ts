@@ -1,10 +1,11 @@
 import { SOURCES, stale } from './collect/sources.ts';
 import { isJapanese, MAX_PICS } from './illust.ts';
+import { toonErrors, type Art } from './toon.ts';
 /**
  * The script Claude writes for one reel. The renderer only ever draws what is in here,
  * so the checks below are what keeps a reel short, readable and on time.
  */
-export type Format = 'card' | 'story' | 'top3';
+export type Format = 'card' | 'story' | 'top3' | 'toon';
 
 export interface Line {
   /** What the voice says. */
@@ -15,6 +16,8 @@ export interface Line {
   pic?: string;
   /** Words of `show` to paint yellow. */
   mark?: string;
+  /** Toon reels (#545): the panel drawn while this line is said. */
+  art?: Art;
 }
 
 export interface Script {
@@ -59,7 +62,7 @@ const NUMBERED = /^\s*(?:[0-9]+\s*(?:[.):번]|\s)|[①-⑳])/;
 /** What the voice says for a vote. */
 export const voteSay = (v: Vote) => `${v.question} ${v.a}면 1, ${v.b}면 2. 댓글로 남겨 주세요!`;
 
-const FORMATS: readonly Format[] = ['card', 'story', 'top3'];
+const FORMATS: readonly Format[] = ['card', 'story', 'top3', 'toon'];
 /** Syllables per second of a finished reel, pauses included (measured 2026-12-08 at +50%/+62%, #315). */
 export const SYLLABLES_PER_SECOND = 8;
 export const LIMITS = {
@@ -103,7 +106,7 @@ const isStr = (x: unknown): x is string => typeof x === 'string' && x.trim().len
 export function checkScript(x: unknown): string[] {
   if (!isObj(x)) return ['대본이 객체가 아니에요'];
   const errors: string[] = [];
-  if (!FORMATS.includes(x.format as Format)) errors.push('형식은 card·story·top3 중 하나예요');
+  if (!FORMATS.includes(x.format as Format)) errors.push('형식은 card·story·top3·toon 중 하나예요');
   if (!isStr(x.title) || x.title.length > LIMITS.title)
     errors.push(`제목은 ${LIMITS.title}자 이하`);
   const hook = x.hook;
@@ -211,6 +214,10 @@ export function checkScript(x: unknown): string[] {
       )
     )
       errors.push(`반응은 ${LIMITS.reaction}자 이하, reply는 true/false`);
+  }
+  if (x.format === 'toon') {
+    errors.push(...toonErrors(x as unknown as Script));
+    if (pics.length) errors.push('만화형은 그림 검색어(pic) 대신 컷마다 art를 써요');
   }
   if (x.format === 'top3') {
     const items = x.items;
@@ -345,6 +352,58 @@ export const SAMPLES: Record<Format, Script> = {
     vote: { question: '진짜 1위는?', a: '백팩 논쟁', b: '첫눈 예보' },
     outro: { say: '여러분 순위는 어때요?', show: '여러분 순위는?' },
     sources: ['루리웹', '클리앙', '구글 트렌드'],
+    mood: 'fun',
+  },
+  toon: {
+    format: 'toon',
+    title: '생일 선물로 게임기 받은 여친',
+    hook: { text: '생일 선물이 남친 게임기?', highlight: '남친 게임기' },
+    lines: [
+      {
+        say: '사귄 지 2년, 남친이 생일 선물을 내밀었대요.',
+        show: '사귄 지 2년, 생일 선물',
+        art: {
+          cast: ['strawberry', 'broccoli'],
+          scene:
+            'At a cozy cafe table, the broccoli boy proudly hands a big pink gift box with a yellow ribbon to the strawberry girl. She is excited, sparkles around her.',
+          bubbles: [{ who: 'broccoli', text: '생일 축하해!' }],
+        },
+      },
+      {
+        say: '열어 보니 남친이 갖고 싶다던 그 게임기.',
+        show: '상자 안엔 남친이 원하던 게임기',
+        mark: '게임기',
+        art: {
+          cast: ['strawberry', 'broccoli'],
+          scene:
+            'Same cafe. The strawberry girl holds up a handheld game console from the opened box, stunned with wide eyes. The broccoli boy grins and gives a thumbs up.',
+          bubbles: [
+            { who: 'strawberry', text: '이거… 게임기야?' },
+            { who: 'broccoli', text: '같이 하면 되잖아!' },
+          ],
+        },
+      },
+      {
+        say: '여친은 서운하고, 남친은 억울하대요.',
+        show: '여친은 서운, 남친은 억울',
+        art: {
+          cast: ['strawberry', 'broccoli'],
+          scene:
+            'Same cafe. The strawberry girl crosses her arms and pouts with puffed cheeks and an anger mark. The broccoli boy sweats nervously, scratching his head, holding the console.',
+          bubbles: [
+            { who: 'strawberry', text: '네가 갖고 싶던 거잖아' },
+            { who: 'broccoli', text: '좋아할 줄 알았지…' },
+          ],
+        },
+      },
+    ],
+    take: {
+      say: '저는 선물은 받는 사람 취향이 먼저라고 봐요.',
+      show: '선물은 받는 사람 취향 먼저',
+    },
+    vote: { question: '누가 더 서운할까?', a: '여친 딸기', b: '남친 브로콜리' },
+    outro: { say: '여러분이라면 어땠을지 댓글로 알려 주세요.', show: '여러분이라면?' },
+    sources: ['네이트판'],
     mood: 'fun',
   },
 };
