@@ -1,13 +1,14 @@
 import { DEBT_LIMIT } from './economy.ts';
 import { FILLINGS as FILLING_LIST } from './labels.ts';
 import { LEVEL_MAX } from './pour.ts';
-import { dailyGoal, MAX_CUSTOMERS, newGame, upgradeSave } from './state.ts';
+import { dailyGoal, MAX_CUSTOMERS, newGame, pauseCustomers, upgradeSave } from './state.ts';
 import type { GameState } from './types.ts';
 
 export const SAVE_KEY = 'bungeoppang:v1';
 const MAX_SAVE_BYTES = 200_000;
 
-export const save = (g: GameState) => JSON.stringify(g);
+/** Stamped with the time so a reopened app can pause customers for the time it was shut (#560). */
+export const save = (g: GameState, now = Date.now()) => JSON.stringify({ ...g, savedAt: now });
 
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
@@ -49,8 +50,12 @@ const isOrder = (v: unknown) =>
 const listOf = (v: unknown, check: (x: unknown) => boolean, max: number) =>
   Array.isArray(v) && v.length <= max && v.every(check);
 
-/** Loads a saved game; anything missing, broken or from another version starts fresh. */
-export function load(text: string | null): GameState {
+/**
+ * Loads a saved game; anything missing, broken or from another version starts fresh.
+ * The shop pauses while the app is shut, as it does while out of sight: waiting customers lose no
+ * patience for that time (#560).
+ */
+export function load(text: string | null, now = Date.now()): GameState {
   if (!text || text.length > MAX_SAVE_BYTES) return newGame();
   let data: unknown;
   try {
@@ -86,9 +91,11 @@ export function load(text: string | null): GameState {
   const customers = (data.customers as { filling: string }[]).filter((c) =>
     open.includes(c.filling),
   );
-  return upgradeSave({
+  const { savedAt, ...saved } = data;
+  const away = isNum(savedAt) ? now - savedAt : 0;
+  const game = upgradeSave({
     ...fresh,
-    ...data,
+    ...saved,
     customers,
     levels: { ...fresh.levels, ...data.levels },
     mold: {
@@ -117,4 +124,5 @@ export function load(text: string | null): GameState {
       angry: isNum(data.stats.angry) && data.stats.angry >= 0 ? Math.floor(data.stats.angry) : 0,
     },
   } as GameState);
+  return pauseCustomers(game, away);
 }
