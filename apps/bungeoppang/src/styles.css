@@ -453,10 +453,17 @@ button.cell:focus-visible {
 }
 
 /* Status, filling bowls and the ladle along the bottom edge */
-.plate--bottom > .status {
+.plate__caption {
   grid-row: 3;
   align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   margin-top: 4px;
+}
+.plate__caption > .status {
+  margin: 0;
   font-size: clamp(13px, 2vh, 15px);
   font-weight: 700;
   text-align: center;
@@ -967,6 +974,12 @@ button.cell:focus-visible {
 .stall--narrow .lid__hint {
   display: none;
 }
+.plate__caption > .lid__hint {
+  position: static;
+  translate: none;
+  margin: 0;
+  opacity: 1;
+}
 
 /* Baking: steam, and the cover-screen message */
 .steam {
@@ -1239,8 +1252,9 @@ button.cell:focus-visible {
   box-shadow: var(--shadow);
   animation: arrive 0.4s ease-out backwards;
 }
+/* Bought out: a quieter card, but text keeps full contrast (opacity made it fail AA, #562). */
 .upgrade.is-maxed {
-  opacity: 0.75;
+  box-shadow: none;
 }
 .upgrade__icon {
   flex: none;
@@ -1262,6 +1276,8 @@ button.cell:focus-visible {
 }
 .upgrade__body p {
   margin: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   font-size: 13px;
   line-height: 1.45;
   color: var(--sub);

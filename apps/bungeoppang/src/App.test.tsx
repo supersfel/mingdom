@@ -169,7 +169,9 @@ describe('baking', () => {
     render(<App />);
     await prepare(1);
     expect(screen.queryByRole('button', { name: /뚜껑/ })).toBeNull();
-    expect(screen.getByText('폰을 접으면 뚜껑이 닫혀요')).toBeInTheDocument();
+    // #562: the hint sits inside the mold, under the message, not across the frame edge.
+    const plate = screen.getByRole('region', { name: '붕어빵 틀' });
+    expect(within(plate).getByText('폰을 접으면 뚜껑이 닫혀요')).toBeInTheDocument();
     await fold(412);
     expect(screen.getByRole('timer', { name: '굽기 타이머' })).toHaveTextContent('0초');
     expect(screen.getByRole('status')).toHaveTextContent('굽는 중');

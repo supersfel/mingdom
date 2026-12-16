@@ -61,7 +61,7 @@ describe('a bigger mold', () => {
     expect(g.mold.slots).toHaveLength(6);
     g = buy(g, 'slots');
     expect(g.mold.slots).toHaveLength(8);
-    expect(UPGRADES.slots.description).toContain('4 → 6 → 8');
+    expect(UPGRADES.slots.description.replace(/\u00a0/g, ' ')).toContain('4 → 6 → 8');
   });
 
   it('grows an older, smaller mold to its level when loading', () => {

@@ -1,8 +1,15 @@
 import { DEBT_LIMIT } from './economy.ts';
 import { FILLINGS as FILLING_LIST } from './labels.ts';
 import { LEVEL_MAX } from './pour.ts';
-import { dailyGoal, MAX_CUSTOMERS, newGame, pauseCustomers, upgradeSave } from './state.ts';
-import type { GameState } from './types.ts';
+import {
+  dailyGoal,
+  MAX_CUSTOMERS,
+  newGame,
+  pauseCustomers,
+  UPGRADES,
+  upgradeSave,
+} from './state.ts';
+import type { GameState, UpgradeId } from './types.ts';
 
 export const SAVE_KEY = 'bungeoppang:v1';
 const MAX_SAVE_BYTES = 200_000;
@@ -55,6 +62,15 @@ const listOf = (v: unknown, check: (x: unknown) => boolean, max: number) =>
  * The shop pauses while the app is shut, as it does while out of sight: waiting customers lose no
  * patience for that time (#560).
  */
+/** A level past an upgrade's top (or below 0, or fractional) from a broken or older save (#562). */
+function clampLevels(levels: GameState['levels']): GameState['levels'] {
+  const out = { ...levels };
+  for (const id of Object.keys(UPGRADES) as UpgradeId[]) {
+    out[id] = Math.min(UPGRADES[id].maxLevel, Math.max(0, Math.floor(out[id])));
+  }
+  return out;
+}
+
 export function load(text: string | null, now = Date.now()): GameState {
   if (!text || text.length > MAX_SAVE_BYTES) return newGame();
   let data: unknown;
@@ -97,7 +113,7 @@ export function load(text: string | null, now = Date.now()): GameState {
     ...fresh,
     ...saved,
     customers,
-    levels: { ...fresh.levels, ...data.levels },
+    levels: clampLevels({ ...fresh.levels, ...data.levels } as GameState['levels']),
     mold: {
       ...fresh.mold,
       ...data.mold,
