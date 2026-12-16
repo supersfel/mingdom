@@ -66,6 +66,9 @@ jobs:
 
       - name: 영상 만들기·게시
         if: env.SCRIPT_B64 != ''
+        env:
+          # 만화 썰(#545) 컷 그림: 그림 Worker 열쇠
+          REELS_ART_KEY: ${{ secrets.REELS_ART_KEY }}
         run: |
           mkdir -p out/jobs
           printf '%s' "$SCRIPT_B64" | base64 -d > out/jobs/cloud.json

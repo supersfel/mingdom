@@ -68,8 +68,9 @@ describe('reel script', () => {
     expect(checkScript(jp)).toEqual([]);
   });
 
-  it('every sample asks for a photo on its first beat', () => {
-    for (const s of Object.values(SAMPLES)) expect(s.hook.pic).toBeTruthy();
+  it('every photo sample asks for a photo on its first beat (toon reels draw their own, #545)', () => {
+    for (const s of Object.values(SAMPLES))
+      if (s.format !== 'toon') expect(s.hook.pic).toBeTruthy();
   });
 
   it('asks people to vote 1 or 2 in the issue and story samples', () => {

@@ -21,7 +21,8 @@
     "ops:decide": "node --experimental-strip-types src/cli/ops-decide.ts",
     "youtube:comment": "node --experimental-strip-types src/cli/youtube-comment.ts",
     "youtube:replies": "node --experimental-strip-types src/cli/youtube-replies.ts",
-    "youtube:secrets": "node --experimental-strip-types src/cli/youtube-secrets.ts"
+    "youtube:secrets": "node --experimental-strip-types src/cli/youtube-secrets.ts",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
@@ -38,6 +39,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.1"
   }
 }

@@ -4,6 +4,7 @@ import { fakeTrack } from '../track.ts';
 import { frames, VIDEO } from '../video.ts';
 import type { ReelProps } from './Card.tsx';
 import { Feed } from './Feed.tsx';
+import { Toon } from './Toon.tsx';
 
 const size = { fps: VIDEO.fps, width: VIDEO.width, height: VIDEO.height };
 const length = ({ props }: { props: ReelProps }) => ({
@@ -35,6 +36,14 @@ export function Root() {
         {...size}
         durationInFrames={frames(30)}
         defaultProps={{ script: SAMPLES.top3, track: fakeTrack(SAMPLES.top3), photos: {} }}
+        calculateMetadata={length}
+      />
+      <Composition
+        id="Toon"
+        component={Toon}
+        {...size}
+        durationInFrames={frames(30)}
+        defaultProps={{ script: SAMPLES.toon, track: fakeTrack(SAMPLES.toon), photos: {} }}
         calculateMetadata={length}
       />
     </>

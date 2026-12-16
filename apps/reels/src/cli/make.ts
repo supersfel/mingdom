@@ -5,13 +5,14 @@ import { checkScript, lengthError, SAMPLES, type Script } from '../script.ts';
 import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
 import { loadStrategy } from './ops-store.ts';
 import { findPhotos } from './photos.ts';
+import { drawToon } from './toon-art.ts';
 import { publish } from './publish.ts';
 import { recent } from './recent.ts';
 import { render } from './render.ts';
 import { speak } from './speak.ts';
 import { thumbAt } from '../track.ts';
 
-const COMPOSITION = { card: 'Card', story: 'Story', top3: 'Top3' } as const;
+const COMPOSITION = { card: 'Card', story: 'Story', top3: 'Top3', toon: 'Toon' } as const;
 
 /** Why this automatic reel must not go out now (day plan or slot already filled, #547), else null. */
 async function quotaBlock(): Promise<string | null> {
@@ -43,7 +44,9 @@ export async function make(
   const early = opts.publish && opts.quota ? await quotaBlock() : null;
   if (early) return skipped(early);
   await mkdir(dir, { recursive: true });
-  const photos = await findPhotos(script, dir);
+  // Toon reels draw their own panels (#545); the others look for photos and drawings.
+  const photos =
+    script.format === 'toon' ? await drawToon(script, dir) : await findPhotos(script, dir);
   const track = await speak(script, dir, opts);
   // The estimate is rough; the real voice decides. Too long → no render, shorten the script.
   const tooLong = lengthError(track.duration);
