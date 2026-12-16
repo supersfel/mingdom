@@ -153,12 +153,18 @@ const median = (xs: number[]) => {
 const round1 = (x: number) => Math.round(x * 10) / 10;
 
 /**
- * A Short with at most this many views a day after upload was never put in anyone's feed
- * (#552: public, processed, same metadata as the rest, yet 1 view). It says nothing about the
- * format or the hook, so it is reported on its own and left out of every comparison.
+ * A Short a day old with next to no views was never put in anyone's feed (#552: public,
+ * processed, same metadata as the rest, yet 1 view). It says nothing about the format or the
+ * hook, so it is reported on its own and left out of every comparison. "Next to no" is relative
+ * to the channel (#554: 2 views while the rest got 500+): at most 2% of the median of videos a
+ * day old or more, and never below 1 view.
  */
-const UNSERVED_VIEWS = 1;
-const isUnserved = (v: VideoPerf) => v.ageDays >= 1 && v.views <= UNSERVED_VIEWS;
+const UNSERVED_FLOOR = 1;
+const UNSERVED_SHARE = 0.02;
+export function unservedLimit(videos: VideoPerf[]): number {
+  const views = videos.filter((v) => v.ageDays >= 1).map((v) => v.views);
+  return Math.max(UNSERVED_FLOOR, Math.floor(median(views) * UNSERVED_SHARE));
+}
 
 /** 이/가 after a word: 가 when its last sound has no final consonant. */
 export function subjectParticle(word: string): '이' | '가' {
@@ -171,6 +177,8 @@ export function subjectParticle(word: string): '이' | '가' {
 }
 
 export function analyzeVideos(videos: VideoPerf[]): Analysis {
+  const limit = unservedLimit(videos);
+  const isUnserved = (v: VideoPerf) => v.ageDays >= 1 && v.views <= limit;
   const unserved = videos.filter(isUnserved);
   const mature = videos.filter((v) => v.ageDays >= MATURE_DAYS && !isUnserved(v));
   const byFormat = FORMATS.map((format) => {
@@ -188,7 +196,7 @@ export function analyzeVideos(videos: VideoPerf[]): Analysis {
   if (unserved.length) {
     const titles = unserved.map((v) => `「${v.title}」`).join(', ');
     findings.push(
-      `노출이 안 된 영상 ${unserved.length}개 (하루 넘게 조회 ${UNSERVED_VIEWS} 이하): ${titles}. 스튜디오에서 제한·저작권 표시를 확인하고, 비교에서는 뺐어요.`,
+      `노출이 안 된 영상 ${unserved.length}개 (하루 넘게 조회 ${limit} 이하): ${titles}. 스튜디오에서 제한·저작권 표시를 확인하고, 비교에서는 뺐어요.`,
     );
   }
   if (mature.length < MIN_SAMPLE) {

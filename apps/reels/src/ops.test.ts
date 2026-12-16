@@ -158,6 +158,31 @@ describe('analyzeVideos', () => {
     expect(text).not.toMatch(/배예요/);
     expect(a.worst.map((v) => v.id)).not.toContain('dead');
   });
+  it('judges "never served" against the channel, not a fixed 1 view (#554: 2 views while others get 500+)', () => {
+    const vids = [
+      ...[1, 2, 3].map((i) => video({ id: `c${i}`, format: 'card', views: 900 })),
+      ...[1, 2, 3].map((i) => video({ id: `s${i}`, views: 500 })),
+      video({ id: 'two', title: '혼자 여행 간 아내', views: 2 }),
+      video({ id: 'low', title: '조금 덜 본 것', views: 60 }),
+    ];
+    const a = analyzeVideos(vids);
+    const text = a.findings.join('\n');
+    expect(text).toMatch(/노출.*1개/);
+    expect(text).toMatch(/혼자 여행 간 아내/);
+    expect(text).not.toMatch(/조금 덜 본 것.*비교에서는/);
+    expect(a.worst.map((v) => v.id)).not.toContain('two');
+    expect(a.worst.map((v) => v.id)).toContain('low');
+  });
+  it('still counts 1 view as never served on a quiet channel', () => {
+    const vids = [
+      ...[1, 2, 3].map((i) => video({ id: `s${i}`, views: 20 })),
+      video({ id: 'one', title: '한 번 본 것', views: 1 }),
+      video({ id: 'three', title: '세 번 본 것', views: 3 }),
+    ];
+    const text = analyzeVideos(vids).findings.join('\n');
+    expect(text).toMatch(/한 번 본 것/);
+    expect(text).not.toMatch(/세 번 본 것/);
+  });
 });
 
 describe('readStrategy', () => {
