@@ -257,6 +257,23 @@ describe('saving', () => {
     expect(load(save(g))).toEqual(g);
   });
 
+  it('keeps waiting customers when the app was closed for a while (#560)', () => {
+    // A customer arrives at 0 and waits 50 s+ ; the app is closed at 10 s and reopened an hour later.
+    const g = spawnCustomer(newGame(), 0, () => 0);
+    const reopened = load(save(g, 10 * S), 3_600 * S + 10 * S);
+    expect(reopened.customers[0]?.arrivedAt).toBe(3_600 * S);
+    const after = dropImpatient(reopened, 3_600 * S + 11 * S);
+    expect(after.customers).toHaveLength(1);
+    expect(after.stats.missed).toBe(0);
+    expect(after.stats.reputation).toBe(g.stats.reputation);
+    expect('savedAt' in reopened).toBe(false);
+  });
+
+  it('never pulls customers back in time for a save stamped in the future', () => {
+    const g = spawnCustomer(newGame(), 5 * S, () => 0);
+    expect(load(save(g, 20 * S), 10 * S).customers[0]?.arrivedAt).toBe(5 * S);
+  });
+
   it('starts a new game for missing, broken or foreign data', () => {
     expect(load(null)).toEqual(newGame());
     expect(load('{oops')).toEqual(newGame());
