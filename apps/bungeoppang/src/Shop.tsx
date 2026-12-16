@@ -474,9 +474,15 @@ export function Shop({
           );
         })}
       </Cavities>
-      <p className={`status ${closed ? 'is-baking' : ''}`} role="status">
-        {message}
-      </p>
+      <div className="plate__caption">
+        <p className={`status ${closed ? 'is-baking' : ''}`} role="status">
+          {message}
+        </p>
+        {/* Fold mode has no lid buttons; this says how to close the lid (#562: inside the mold). */}
+        {canDetect && wide && !closed && !folded && (
+          <p className="lid__hint">폰을 접으면 뚜껑이 닫혀요</p>
+        )}
+      </div>
       <div className="bench" aria-label="도구">
         <button
           type="button"
@@ -690,15 +696,9 @@ export function Shop({
     </section>
   );
 
-  // Fold mode: the phone is the lid (fold to close, unfold to open), so no buttons, only a hint.
-  const lid = canDetect ? (
-    !closed &&
-    !folded && (
-      <div className="lid">
-        <p className="lid__hint">폰을 접으면 뚜껑이 닫혀요</p>
-      </div>
-    )
-  ) : (
+  // Fold mode: the phone is the lid (fold to close, unfold to open), so no buttons; the hint
+  // sits under the message in the mold.
+  const lid = canDetect ? null : (
     <LidButton closed={closed} canDetect={false} disabled={!closed && !hasAny} onToggle={onLid} />
   );
 

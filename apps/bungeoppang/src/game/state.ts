@@ -49,7 +49,7 @@ export interface Upgrade {
 export const UPGRADES: Record<UpgradeId, Upgrade> = {
   slots: {
     name: '더 큰 틀',
-    description: '한 번에 굽는 붕어빵 칸이 늘어나요 (4 → 6 → 8칸)',
+    description: '한 번에 굽는 붕어빵 칸이 늘어나요 (4\u00a0→\u00a06\u00a0→\u00a08칸)',
     maxLevel: 2,
     cost: (level) => [1_500, 4_000][level] ?? Infinity,
   },
@@ -61,7 +61,7 @@ export const UPGRADES: Record<UpgradeId, Upgrade> = {
   },
   fire: {
     name: '센 불',
-    description: '더 빨리 구워져요 (6 → 4 → 2초). 대신 딱 좋음 구간도 짧아져요',
+    description: '더 빨리 구워져요 (6\u00a0→\u00a04\u00a0→\u00a02초). 대신 딱 좋음 구간도 짧아져요',
     maxLevel: 2,
     cost: (level) => [4_000, 10_000][level] ?? Infinity,
   },
