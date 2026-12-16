@@ -17,6 +17,8 @@ export interface Illust {
   title: string;
   /** Image url on the site's own image host (thumbnail size as listed). */
   url: string;
+  /** The post's short description and labels, to check it really is about the search word (#538). */
+  text?: string;
 }
 
 /** At most this many pictures in one reel (the site allows 20 per video). */
@@ -45,15 +47,31 @@ export function parseIllustFeed(body: unknown): Illust[] {
     const title = isObj(e.title) && typeof e.title.$t === 'string' ? e.title.$t : '';
     const thumb = isObj(e.media$thumbnail) ? e.media$thumbnail.url : undefined;
     if (!title || typeof thumb !== 'string' || !thumb.startsWith(HOST)) return [];
-    return [{ title, url: thumb }];
+    const summary = isObj(e.summary) && typeof e.summary.$t === 'string' ? e.summary.$t.trim() : '';
+    const labels = Array.isArray(e.category)
+      ? e.category.flatMap((c) => (isObj(c) && typeof c.term === 'string' ? [c.term] : []))
+      : [];
+    return [{ title, url: thumb, text: [summary, ...labels].join(' ') }];
   });
 }
 
-/** One single illustration: skips "いろいろな…" collection pages and ones already in the reel. */
-export function pickIllust(list: Illust[], used: Set<string> = new Set()): Illust | undefined {
-  return list.find(
+/**
+ * One single illustration: skips "いろいろな…" collection pages and ones already in the reel.
+ * With the search word, the site's fuzzy search is not trusted (#538: "一人旅" brought a VR dinner):
+ * every word must be in the title, description or labels, and a title match wins.
+ */
+export function pickIllust(
+  list: Illust[],
+  used: Set<string> = new Set(),
+  query?: string,
+): Illust | undefined {
+  const single = list.filter(
     (i) => !i.title.startsWith('いろいろな') && !/\/thumbnail_/.test(i.url) && !used.has(i.url),
   );
+  const words = query?.split(/\s+/).filter(Boolean) ?? [];
+  if (!words.length) return single[0];
+  const has = (hay: string) => words.every((w) => hay.includes(w));
+  return single.find((i) => has(i.title)) ?? single.find((i) => has(`${i.title} ${i.text ?? ''}`));
 }
 
 /** Blogger serves any width: /s72-c/ (72 px cropped) → /s800/. */

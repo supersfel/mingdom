@@ -112,9 +112,9 @@ export async function findPhotos(script: Script, dir: string): Promise<Photos> {
   for (const [i, { key, query }] of queries.entries()) {
     if (isJapanese(query)) {
       try {
-        const pick = pickIllust(await searchIllust(query), used);
+        const pick = pickIllust(await searchIllust(query), used, query);
         if (!pick) {
-          console.warn(`그림 없음 (${key}: ${query})`);
+          console.warn(`맞는 그림 없음 (${key}: ${query})`);
           continue;
         }
         const { bytes, ext } = await download(bigIllustUrl(pick.url));
@@ -158,4 +158,34 @@ export async function findPhotos(script: Script, dir: string): Promise<Photos> {
     photos,
     queries.map((q) => q.key),
   );
+}
+
+/**
+ * Dry run before the workflow (#538): which drawing each beat would get, without downloading.
+ * The workflow uploads to YouTube in the same run, so a wrong picture must be caught here.
+ */
+export async function previewPics(script: Script): Promise<string[]> {
+  const used = new Set<string>();
+  const out: string[] = [];
+  for (const { key, query } of photoQueries(script)) {
+    if (!isJapanese(query)) {
+      out.push(`${key}: ${query} → (사진 검색, 미리보기 없음)`);
+      continue;
+    }
+    try {
+      const pick = pickIllust(await searchIllust(query), used, query);
+      if (pick) used.add(pick.url);
+      out.push(`${key}: ${query} → ${pick ? pick.title : '맞는 그림 없음 → 검색어를 바꿔 주세요'}`);
+    } catch (e) {
+      out.push(`${key}: ${query} → 검색 실패: ${(e as Error).message}`);
+    }
+  }
+  return out;
+}
+
+// CLI: pics <script.json>
+if (process.argv[1]?.endsWith('photos.ts')) {
+  const { readFile } = await import('node:fs/promises');
+  const script = JSON.parse(await readFile(process.argv[2] ?? '', 'utf8')) as Script;
+  console.log((await previewPics(script)).join('\n'));
 }
