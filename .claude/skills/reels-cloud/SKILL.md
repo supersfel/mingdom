@@ -43,6 +43,11 @@ asset reels-topics latest.json > out/latest.json   # Actions가 07:40·11:40·18
   node --experimental-strip-types -e "import('./src/script.ts').then(m=>{const s=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));console.log(m.checkScript(s), m.estimateSeconds(s).toFixed(1)+'s')})" out/jobs/<id>.json
   ```
   `[]`이고 추정 **26초 이하**여야 한다 (실제 목소리가 30초를 넘으면 워크플로가 렌더 전에 멈춘다).
+- **그림 미리 보기** (#538): 워크플로는 게시와 유튜브 업로드를 한 번에 해서, 엉뚱한 그림은 넘기기 **전에** 잡아야 한다.
+  ```bash
+  pnpm -s pics out/jobs/<id>.json   # 장면마다 검색어 → 붙을 그림 제목
+  ```
+  그림 제목이 장면과 동떨어지거나 "맞는 그림 없음"이면 `pic` 검색어를 더 흔한 일본어 낱말로 바꿔 다시 본다 (특히 hook: 썸네일이 된다). 검색이 막히면 건너뛴다 — 워크플로도 검색어가 제목·설명·태그에 없는 그림은 쓰지 않는다.
 
 ## 5. 워크플로에 넘기고 기다리기
 
@@ -53,7 +58,7 @@ until [ "$(gh api repos/supersfel/mingdom/actions/runs/$run --jq .status)" = com
 gh api repos/supersfel/mingdom/actions/runs/$run --jq .conclusion
 ```
 
-- 성공이면 `pnpm -s recent`로 새 릴리스를 확인하고, `asset <태그> thumb.jpg > out/thumb.jpg`를 **열어 본다**. 글자가 잘리거나 그림이 엉뚱하면 `gh api -X DELETE repos/supersfel/mingdom/releases/<id>`와 태그 삭제 후 고쳐서 다시 (최대 2번).
+- 성공이면 `pnpm -s recent`로 새 릴리스를 확인하고, `asset <태그> thumb.jpg > out/thumb.jpg`를 **열어 본다**. 이때는 이미 유튜브에 올라가 첫 댓글까지 달린 뒤라 **릴리스를 지우고 다시 만들지 않는다** (채널에 같은 영상이 두 개 생긴다, #538). 글자가 잘리거나 그림이 엉뚱하면 원인(검색어·코드)을 이슈로 남기고 다음 실행부터 고친다. 유튜브 업로드 단계가 건너뛰어진 실행(비밀값 없음)에서만 릴리스 삭제 후 다시 만든다 (최대 2번).
 - 실패면 워크플로가 `blocked` 이슈를 만든다 (폰 알림). 로그를 보고(`gh api repos/supersfel/mingdom/actions/runs/$run/jobs`) 대본 문제(길이 등)면 고쳐서 한 번 더, 코드 문제면 이슈에 원인을 적고 끝낸다.
 - 앱 요청이었으면 `pnpm -s requests done <번호> <릴리스 URL>`.
 

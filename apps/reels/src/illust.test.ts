@@ -14,9 +14,11 @@ import { checkScript, SAMPLES } from './script.ts';
 const ill = (
   title: string,
   url = `https://blogger.googleusercontent.com/img/b/x/s72-c/${title}.png`,
+  text = '',
 ): Illust => ({
   title,
   url,
+  text,
 });
 
 describe('いらすとや illustrations (#316)', () => {
@@ -41,6 +43,8 @@ describe('いらすとや illustrations (#316)', () => {
         entry: [
           {
             title: { $t: 'うるさいスピーカーのイラスト' },
+            summary: { $t: ' 大音量で騒音を撒き散らすスピーカーのイラストです。 ' },
+            category: [{ term: 'マナー' }, { term: '家電' }],
             media$thumbnail: { url: 'https://blogger.googleusercontent.com/a/s72-c/speaker.png' },
           },
           { title: { $t: '画像なし' } },
@@ -51,6 +55,7 @@ describe('いらすとや illustrations (#316)', () => {
       {
         title: 'うるさいスピーカーのイラスト',
         url: 'https://blogger.googleusercontent.com/a/s72-c/speaker.png',
+        text: '大音量で騒音を撒き散らすスピーカーのイラストです。 マナー 家電',
       },
     ]);
     expect(parseIllustFeed({})).toEqual([]);
@@ -78,6 +83,27 @@ describe('いらすとや illustrations (#316)', () => {
     expect(pickIllust(list)?.title).toBe('鍵の束のイラスト');
     expect(pickIllust(list, new Set([list[1]!.url]))?.title).toBe('サウナの鍵のイラスト');
     expect(pickIllust([list[0]!])).toBeUndefined();
+  });
+
+  it('skips a picture that has nothing to do with the search word (#538)', () => {
+    // 2026-12-16: "一人旅" got a VR-goggles dinner picture because the site search is fuzzy.
+    const vr = ill('VRゴーグルで食事をする人たちのイラスト', undefined, '仮想空間で旅行気分');
+    expect(pickIllust([vr], new Set(), '一人旅')).toBeUndefined();
+    const solo = ill('一人旅のイラスト');
+    expect(pickIllust([vr, solo], new Set(), '一人旅')?.title).toBe('一人旅のイラスト');
+  });
+
+  it('accepts a match in the description or labels, but prefers one in the title', () => {
+    const kids = ill('離婚のイラスト「間に挟まれた子供」', undefined, '夫婦喧嘩の間の子供 家族');
+    const fight = ill('夫婦喧嘩のイラスト', undefined, '夫婦が怒りながら言い合い 家族');
+    expect(pickIllust([kids], new Set(), '夫婦喧嘩')?.title).toBe(kids.title);
+    expect(pickIllust([kids, fight], new Set(), '夫婦喧嘩')?.title).toBe('夫婦喧嘩のイラスト');
+  });
+
+  it('needs every word of a multi-word search', () => {
+    const trip = ill('お土産を持つ人のイラスト（女性）', undefined, '旅行のお土産 旅行');
+    expect(pickIllust([trip], new Set(), '妻 旅行')).toBeUndefined();
+    expect(pickIllust([trip], new Set(), 'お土産 旅行')?.title).toBe(trip.title);
   });
 
   it('asks for the 800 px image instead of the 72 px thumbnail', () => {
