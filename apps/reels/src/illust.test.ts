@@ -100,6 +100,44 @@ describe('いらすとや illustrations (#316)', () => {
     expect(pickIllust([kids, fight], new Set(), '夫婦喧嘩')?.title).toBe('夫婦喧嘩のイラスト');
   });
 
+  it('prefers the grown-up variant over the school one, unless the search asks for school (#550)', () => {
+    // 2026-12-16: a husband who stopped talking opened with three pupils in school uniform.
+    const pupils = ill('無視のイラスト（学生）', undefined, 'リクエスト 友達 学校 違反');
+    const adults = ill('無視のイラスト（私服・大人）', undefined, 'リクエスト 友達 生活 違反');
+    expect(pickIllust([pupils, adults], new Set(), '無視')?.title).toBe(adults.title);
+    expect(pickIllust([pupils], new Set(), '無視')?.title).toBe(pupils.title);
+    const school = ill('学生の無視のイラスト', undefined, '学校');
+    expect(pickIllust([school, adults], new Set(), '無視 学生')?.title).toBe(school.title);
+    const kid = ill('子育てに疲れた母親のイラスト', undefined, 'こども 家族');
+    const mom = ill('子育てのイラスト（母親）', undefined, '家族');
+    expect(pickIllust([kid, mom], new Set(), '子育て')?.title).toBe(kid.title);
+  });
+
+  it('puts pictures full of Japanese writing last (#550)', () => {
+    const essay = ill('反省文のイラスト', undefined, '書類 違反');
+    const sorry = ill('反省・後悔のイラスト（女性）', undefined, 'ポーズ');
+    expect(pickIllust([essay, sorry], new Set(), '反省')?.title).toBe(sorry.title);
+    const sign = ill(
+      'お辞儀をする店員と「売り切れました」のイラスト（女性）',
+      undefined,
+      'メッセージ',
+    );
+    const bow = ill('お辞儀をする店員さんのイラスト（女性）', undefined, 'ポーズ');
+    expect(pickIllust([sign, bow], new Set(), 'お辞儀')?.title).toBe(bow.title);
+    // text-art posts are the writing itself: never in a Korean reel
+    const queue = ill('「最後尾はこちらです」のイラスト文字', undefined, 'お辞儀 メッセージ 文字');
+    expect(pickIllust([queue], new Set(), 'お辞儀')).toBeUndefined();
+  });
+
+  it('prefers the whole word over a longer word that starts with it (#550)', () => {
+    const essay = ill('反省文のイラスト');
+    const sorry = ill('反省・後悔のイラスト（男性）');
+    expect(pickIllust([essay, sorry], new Set(), '反省')?.title).toBe(sorry.title);
+    // a title match still beats a description-only match
+    const other = ill('落ち込む人のイラスト', undefined, '反省');
+    expect(pickIllust([other, essay], new Set(), '反省')?.title).toBe(essay.title);
+  });
+
   it('needs every word of a multi-word search', () => {
     const trip = ill('お土産を持つ人のイラスト（女性）', undefined, '旅行のお土産 旅行');
     expect(pickIllust([trip], new Set(), '妻 旅行')).toBeUndefined();
