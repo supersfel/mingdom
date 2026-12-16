@@ -66,12 +66,49 @@ export function pickIllust(
   query?: string,
 ): Illust | undefined {
   const single = list.filter(
-    (i) => !i.title.startsWith('いろいろな') && !/\/thumbnail_/.test(i.url) && !used.has(i.url),
+    (i) =>
+      !i.title.startsWith('いろいろな') &&
+      // "…のイラスト文字": the post is Japanese lettering, unreadable in a Korean reel (#550)
+      !i.title.endsWith('イラスト文字') &&
+      !/\/thumbnail_/.test(i.url) &&
+      !used.has(i.url),
   );
   const words = query?.split(/\s+/).filter(Boolean) ?? [];
   if (!words.length) return single[0];
   const has = (hay: string) => words.every((w) => hay.includes(w));
-  return single.find((i) => has(i.title)) ?? single.find((i) => has(`${i.title} ${i.text ?? ''}`));
+  const pick = (list: Illust[]) =>
+    list
+      .map((i, n) => ({ i, n, cost: variantCost(i, words) }))
+      .sort((a, b) => a.cost - b.cost || a.n - b.n)[0]?.i;
+  return (
+    pick(single.filter((i) => has(i.title))) ??
+    pick(single.filter((i) => has(`${i.title} ${i.text ?? ''}`)))
+  );
+}
+
+/** School or child variants (#550): our stories are about grown-ups unless the search says so. */
+const YOUNG = /学生|生徒|子供|子ども|こども|学校|制服/;
+/** Pictures that are mostly Japanese writing: documents, signs, quoted messages. */
+const WRITING = /書類|メッセージ|文字/;
+const KANJI = /[㐀-鿿]/;
+/** A search about children or school keeps those variants (子育て, 幼稚園, 学生…). */
+const KID_WORD = /子|こども|学|園|生徒|制服/;
+
+/**
+ * Among pictures that all match the search, how far each one is from what a reel wants (#550):
+ * 2026-12-16 "無視" opened a husband's story with pupils in uniform, "反省" showed a page of
+ * Japanese writing (反省文) while 反省・後悔 was right there.
+ */
+function variantCost(i: Illust, words: string[]): number {
+  const all = `${i.title} ${i.text ?? ''}`;
+  const young = YOUNG.test(all) && !words.some((w) => KID_WORD.test(w));
+  const writing = WRITING.test(i.text ?? '') || i.title.includes('「');
+  // "反省" inside "反省文": the word runs on into a longer one, a different thing.
+  const partial = words.some((w) => {
+    const at = i.title.indexOf(w);
+    return at >= 0 && KANJI.test(i.title.charAt(at + w.length));
+  });
+  return (young ? 1 : 0) + (writing ? 1 : 0) + (partial ? 1 : 0);
 }
 
 /** Blogger serves any width: /s72-c/ (72 px cropped) → /s800/. */
