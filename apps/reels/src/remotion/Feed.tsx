@@ -61,7 +61,8 @@ export function Feed({ script, track, photos }: ReelProps) {
   const items = feedItems(script);
   const art = hookLayout(script.hook.text);
   const startOf = (beat: string) => clipOf(track, beat)?.start ?? 0;
-  const threadAt = startOf(items[0]!.beat === 'hook' ? (order[1] ?? 'hook') : 'post');
+  // The post capture rides the hook beat (#558), so the thread comes in with the first body line.
+  const threadAt = startOf(order[1] ?? 'hook');
   const inHook = now < threadAt - 0.05;
 
   // Real heights of the items on screen, measured after layout (transforms do not change offsetHeight);

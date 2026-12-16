@@ -29,9 +29,10 @@ export interface Script {
   lines: Line[];
   /**
    * The community post, drawn like a capture right after the hook (#303): the site, its real
-   * title and comment count as listed, and the body summarized in our own words (never copied).
+   * title and comment count as listed. `summary` is no longer read out or drawn (#558); old scripts
+   * may still carry it (our own words, never copied).
    */
-  post?: { site: string; title: string; summary: string; comments?: number };
+  post?: { site: string; title: string; summary?: string; comments?: number };
   /** Card reels: what people said, summarized in our own words (never quoted). */
   reactions?: { text: string; reply?: boolean }[];
   /** TOP3 reels: rank 1..3, the third is revealed last. */
@@ -82,7 +83,6 @@ export const LIMITS = {
 
 const spoken = (s: Script) => [
   s.hook.text,
-  ...(s.post ? [s.post.summary] : []),
   ...s.lines.map((l) => l.say),
   ...(s.reactions ?? []).map((r) => r.text),
   ...(s.items ?? []).map((i) => `${i.title} ${i.note}`),
@@ -187,7 +187,10 @@ export function checkScript(x: unknown): string[] {
       );
     else if (!isStr(p.title) || p.title.length > LIMITS.postTitle)
       errors.push(`글 제목은 ${LIMITS.postTitle}자 이하`);
-    else if (!isStr(p.summary) || p.summary.length > LIMITS.postSummary)
+    else if (
+      p.summary !== undefined &&
+      (!isStr(p.summary) || p.summary.length > LIMITS.postSummary)
+    )
       errors.push(`본문 요약은 ${LIMITS.postSummary}자 이하, 우리 말로`);
     else if (
       p.comments !== undefined &&

@@ -25,7 +25,7 @@ describe('feedItems (#313: the reel reads like a scrolling community thread)', (
     ]);
     // Each item appears when its voice beat starts.
     expect(items.map((i) => i.beat)).toEqual([
-      'post',
+      'hook',
       'line0',
       'line1',
       'line2',
@@ -67,6 +67,14 @@ describe('feedItems (#313: the reel reads like a scrolling community thread)', (
     ]);
     expect(items[1]!.text).toBe(card.lines[0]!.say);
   });
+  it('shows the collected post with the hook, without reading it out (#558)', () => {
+    // The capture is up the moment the hook ends and the first body line starts.
+    expect(feedItems(card)[0]).toMatchObject({
+      kind: 'post',
+      beat: 'hook',
+      text: card.post!.title,
+    });
+  });
   it('without a collected post, still opens with a post made from the title, shown with the hook', () => {
     const { post: _post, ...noPost } = card;
     const first = feedItems(noPost)[0]!;
@@ -77,8 +85,8 @@ describe('feedItems (#313: the reel reads like a scrolling community thread)', (
 describe('shownUpTo', () => {
   it('shows every item whose beat has started', () => {
     const items = feedItems(card);
-    const order = ['hook', 'post', 'line0', 'line1', 'line2', 'reaction0', 'reaction1'];
-    expect(shownUpTo(items, order, 'hook')).toBe(0);
+    const order = ['hook', 'line0', 'line1', 'line2', 'reaction0', 'reaction1'];
+    expect(shownUpTo(items, order, 'hook')).toBe(1);
     expect(shownUpTo(items, order, 'line1')).toBe(3);
     expect(shownUpTo(items, order, 'reaction1')).toBe(6);
   });
