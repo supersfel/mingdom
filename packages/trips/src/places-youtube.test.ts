@@ -86,3 +86,32 @@ describe('식사 옆 유튜브픽 한 줄 (#568)', () => {
     expect(youtubeNear(PLACES, '2027-01-15', '저녁 · 오스즈시 (초밥)')).toBeUndefined();
   });
 });
+
+describe('식사 옆엔 식당만 (#568 화면 확인)', () => {
+  it('offers a restaurant, not a cafe, beside a lunch near Sakae', async () => {
+    const { youtubeNear } = await import('./schedule.ts');
+    const houraiken = PLACES.find((p) => p.id === 'houraiken-matsuzakaya')!;
+    expect(youtubeNear(PLACES, '2027-01-15', '점심', houraiken)?.category).toBe('food');
+  });
+});
+
+describe('그날 이미 가는 유튜브픽은 다시 추천하지 않음 (#568)', () => {
+  it('skips Yabaton at lunch when dinner is Yabaton', async () => {
+    const { youtubeNear } = await import('./schedule.ts');
+    const houraiken = PLACES.find((p) => p.id === 'houraiken-matsuzakaya')!;
+    expect(youtubeNear(PLACES, '2027-01-15', '점심', houraiken, ['yabaton'])?.id).not.toBe(
+      'yabaton',
+    );
+  });
+});
+
+describe('이미 유튜브픽인 식사 (#568 화면 확인)', () => {
+  it('stays quiet beside the Yabaton dinner even when Yabaton is skipped as part of the day', async () => {
+    const { youtubeNear } = await import('./schedule.ts');
+    expect(
+      youtubeNear(PLACES, '2027-01-15', '저녁 · 야바톤 야바초 본점 (미소카쓰)', undefined, [
+        'yabaton',
+      ]),
+    ).toBeUndefined();
+  });
+});
