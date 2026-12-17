@@ -289,6 +289,9 @@ describe('ReelsProject report (#321)', () => {
   it('shows live reactions and each video, linked to YouTube', () => {
     show(<ReelsProject {...props} />);
     expect(screen.getByText('조회 1,000회당 댓글 1.7개', { exact: false })).toBeTruthy();
+    // #607: the vote comment is already posted on upload; the advice is about the question.
+    expect(screen.getByText(/투표 질문을 더 갈리게/)).toBeTruthy();
+    expect(screen.queryByText(/댓글을 먼저 달아요/)).toBeNull();
     const link = screen.getByRole('link', { name: /생굴 먹고 탈 났는데 유튜브에서 보기/ });
     expect(link.getAttribute('href')).toBe('https://www.youtube.com/shorts/1f5Plv8-VAw');
     expect(screen.getByText('하루 1개, 썰 중심')).toBeTruthy();
