@@ -4,6 +4,7 @@ import {
   localDate,
   moneyText,
   moneyLine,
+  paidMoney,
   parseAmount,
   parseRate,
   parseSpend,
@@ -13,6 +14,7 @@ import {
   sumValue,
   type Currency,
   type Money,
+  type PaidAmount,
   type TripBooking,
   type BookingView,
 } from '@mingdom/trips';
@@ -131,7 +133,7 @@ export function SpendView({
         kind: 'spend' as const,
         scope: 'trip',
         title: prepaidLabel(b),
-        body: String(b.paid!.jpy),
+        body: paidMoney(b.paid!).cur === 'KRW' ? `₩${b.paid!.krw}` : String(b.paid!.jpy),
       })),
       ...guessed.map((b) => ({
         kind: 'spend' as const,
@@ -384,12 +386,7 @@ function prepaidHistory(
     const entry = prepaid.find((e) => paidFor(b, e.title));
     const typed = entry ? parseSpend(entry.body) : null;
     const money: Money | null =
-      typed ??
-      (b.paid
-        ? { cur: 'JPY', n: b.paid.jpy }
-        : b.estimate
-          ? { cur: 'KRW', n: b.estimate.krw }
-          : null);
+      typed ?? (b.paid ? paidMoney(b.paid) : b.estimate ? { cur: 'KRW', n: b.estimate.krw } : null);
     if (!money) continue;
     out.push({
       key: b.key,
@@ -507,7 +504,7 @@ function PrepaidRow({
   sub: string;
   label: string;
   estimate?: { krw: number; basis: string } | undefined;
-  paid?: { jpy: number; basis: string } | undefined;
+  paid?: PaidAmount | undefined;
   entry: { id: string; body: string } | undefined;
   store: TripStore;
 }) {
@@ -554,7 +551,7 @@ function PrepaidRow({
             </button>
           </span>
         ) : paid ? (
-          <span className="prepaid__amt">{moneyLabel({ cur: 'JPY', n: paid.jpy }, rate)}</span>
+          <span className="prepaid__amt">{moneyLabel(paidMoney(paid), rate)}</span>
         ) : (
           !open &&
           (estimate ? (

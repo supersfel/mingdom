@@ -36,8 +36,8 @@ export interface TripBooking {
    */
   /** `on`: the day it is (or will be) charged, YYYY-MM-DD, for the 지출 history (#539). */
   estimate?: { krw: number; basis: string; on?: string };
-  /** What was actually paid, when known from the confirmation mail (in yen). Not an estimate. */
-  paid?: { jpy: number; basis: string; on?: string };
+  /** What was actually paid, from the confirmation mail or booking page. Not an estimate. */
+  paid?: PaidAmount;
   /** What to do on the day, in order (사용자 2026-12-15 "당일에 역에서 뭐 해야 하는지"). */
   steps?: string[];
   links?: BookingLink[];
@@ -73,9 +73,20 @@ export interface BookingView {
   entryId?: string;
   /** `on`: the day it is (or will be) charged, YYYY-MM-DD, for the 지출 history (#539). */
   estimate?: { krw: number; basis: string; on?: string };
-  paid?: { jpy: number; basis: string; on?: string };
+  paid?: PaidAmount;
   steps?: string[];
   links?: BookingLink[];
+}
+
+/** Paid in yen (JR) or in won (아고다 원화 결제, #573). */
+export type PaidAmount = ({ jpy: number; krw?: never } | { krw: number; jpy?: never }) & {
+  basis: string;
+  on?: string;
+};
+
+/** The paid amount with its currency. */
+export function paidMoney(p: PaidAmount): { cur: 'JPY' | 'KRW'; n: number } {
+  return p.krw !== undefined ? { cur: 'KRW', n: p.krw } : { cur: 'JPY', n: p.jpy };
 }
 
 export const BOOKING_PREFIX = 'booking:';
