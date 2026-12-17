@@ -53,3 +53,36 @@ describe('유튜브픽 (#564, 사용자 2026-12-17 "후보에 다 넣어놔 유�
       expect(byId(id).coord?.source, id).toMatch(/^https:\/\/msearch\.gsi\.go\.jp\//);
   });
 });
+
+describe('일정 식사마다 유튜브픽 추천 (#568, 사용자 2026-12-17 "언제 먹으면 좋을지 일정마다 추천")', () => {
+  it('puts the first open YouTube pick of the area first under a Nagoya lunch and dinner', async () => {
+    const { mealIdeas } = await import('./schedule.ts');
+    for (const title of ['점심 · 사카에', '저녁 · 나고야역']) {
+      const ideas = mealIdeas(PLACES, [], 'nagoya', '2027-01-12', title);
+      expect(ideas).toHaveLength(3);
+      expect(ideas[0]!.youtube, title).toBeDefined();
+      expect(ideas.filter((p) => p.youtube)).toHaveLength(1);
+    }
+  });
+  it('never suggests Shibafukuya on a day it is closed', async () => {
+    const { mealIdeas } = await import('./schedule.ts');
+    const ideas = mealIdeas(PLACES, [], 'nagoya', '2027-01-13', '저녁 · 나고야역', 20);
+    expect(ideas.map((p) => p.id)).not.toContain('shibafukuya');
+  });
+});
+
+describe('식사 옆 유튜브픽 한 줄 (#568)', () => {
+  it('picks the YouTube pick closest to where the meal is, open that day', async () => {
+    const { youtubeNear } = await import('./schedule.ts');
+    const osu = PLACES.find((p) => p.id === 'osu')!;
+    expect(youtubeNear(PLACES, '2027-01-15', '저녁', osu)?.id).toBe('osu-sushi');
+    // A lunch near Nagoya Station on a day Shibafukuya is closed never names it.
+    const station = PLACES.find((p) => p.id === 'compal-meichika')!;
+    expect(youtubeNear(PLACES, '2027-01-13', '점심', station)?.id).not.toBe('shibafukuya');
+  });
+  it('says nothing for the inn meals or a meal that already is a YouTube pick', async () => {
+    const { youtubeNear } = await import('./schedule.ts');
+    expect(youtubeNear(PLACES, '2027-01-14', '료칸 저녁 · 후가쿠')).toBeUndefined();
+    expect(youtubeNear(PLACES, '2027-01-15', '저녁 · 오스즈시 (초밥)')).toBeUndefined();
+  });
+});

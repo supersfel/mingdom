@@ -17,6 +17,8 @@ import {
   STAYS,
   fillersFor,
   mealIdeas,
+  travelLeg,
+  youtubeNear,
   freeGaps,
   toMinutes,
   recommendedPlaces,
@@ -1065,6 +1067,56 @@ function ScheduleView({
     onChange(next);
   };
   // Restaurants under a lunch or dinner (#399), until one is picked right after it.
+  /**
+   * One line beside a meal (#568, 사용자 2026-12-17 "장소 생각해서 언제 먹으면 좋을지"): the
+   * 유튜브픽 nearest to where the meal is, open that day. Shown even when the meal names its place.
+   */
+  const youtubeLine = (e: TimelineEntry) => {
+    const at = timeline.indexOf(e);
+    // A restaurant I picked: offer the nearest 유튜브픽 for that time of day, unless it is one.
+    if (e.kind === 'place') {
+      const here = byId.get(e.row.id);
+      if (!here || here.category !== 'food' || here.youtube) return null;
+      const word = e.row.start < 11 * 60 ? '아침' : e.row.start < 16 * 60 ? '점심' : '저녁';
+      const yt = youtubeNear(store.places, date, word, here);
+      return yt ? ytButton(yt, here) : null;
+    }
+    const around = [...timeline.slice(0, at).reverse(), ...timeline.slice(at + 1)].find(
+      (t) => t.kind === 'place',
+    );
+    const near =
+      (e.item.place ? byId.get(e.item.place) : undefined) ??
+      (around?.kind === 'place' ? byId.get(around.row.id) : undefined);
+    const yt = youtubeNear(store.places, date, e.item.title, near);
+    return yt ? ytButton(yt, near) : null;
+  };
+  const ytButton = (yt: Place, near: Place | undefined) => {
+    const leg = near && near.id !== yt.id ? travelLeg(near, yt) : null;
+    const how =
+      leg && leg.mode !== 'unknown'
+        ? ` · ${leg.mode === 'walk' ? '걸어서' : '이동'} ${leg.minutes}분`
+        : '';
+    return (
+      <button
+        type="button"
+        className="meal-yt"
+        aria-label={`${near ? '유튜브픽 근처' : '유튜브픽 추천'}: ${yt.name}${how}`}
+        onClick={() => setPicked(`meal:${yt.id}`)}
+      >
+        <span className="meal-yt__badge" aria-hidden>
+          ▶
+        </span>
+        <span className="meal-yt__text">
+          <small>{near ? '유튜브픽 근처' : '유튜브픽 추천'}</small>
+          <b>{yt.name.split(' (')[0]}</b>
+          {how && <small>{how.slice(3)}</small>}
+        </span>
+        <span className="meal-yt__more" aria-hidden>
+          ›
+        </span>
+      </button>
+    );
+  };
   const mealRow = (e: TimelineEntry) => {
     const at = timeline.indexOf(e);
     if (e.kind !== 'anchor') return null;
@@ -1240,7 +1292,15 @@ function ScheduleView({
             onChange(moveToIndex(course, date, id, target ? ids.indexOf(target) : to));
           }}
           renderRow={(item, handle) => {
-            if (item.dragId) return placeRow(item.dragId, handle);
+            if (item.dragId) {
+              const e = timeline.find((t) => t.kind === 'place' && t.row.id === item.dragId);
+              return (
+                <>
+                  {placeRow(item.dragId, handle)}
+                  {e && youtubeLine(e)}
+                </>
+              );
+            }
             if (item.key.startsWith('gap:')) return gapRow(Number(item.key.slice(4)));
             if (item.key.startsWith('sec:'))
               return <span className="schedule__part">{item.key.slice(4)}</span>;
@@ -1287,6 +1347,7 @@ function ScheduleView({
                     </span>
                   ) : null}
                 </div>
+                {youtubeLine(e)}
                 {mealRow(e)}
               </>
             );
