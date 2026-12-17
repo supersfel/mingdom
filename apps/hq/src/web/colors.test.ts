@@ -8,7 +8,15 @@ describe('theme colors are readable in light and dark (WCAG AA 4.5:1)', () => {
   it('text colors on every surface', () => {
     expect(
       checkThemePairs(css, {
-        text: ['--text', '--sub', '--primary-text', '--green-text', '--red-text', '--purple-text'],
+        text: [
+          '--text',
+          '--sub',
+          '--primary-text',
+          '--green-text',
+          '--red-text',
+          '--purple-text',
+          '--amber-text',
+        ],
         on: [
           '--bg',
           '--card',
@@ -17,6 +25,7 @@ describe('theme colors are readable in light and dark (WCAG AA 4.5:1)', () => {
           '--green-soft',
           '--purple-soft',
           '--red-soft',
+          '--amber-soft',
           '--seg-track',
           '--seg-pill',
         ],

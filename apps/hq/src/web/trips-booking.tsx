@@ -7,15 +7,18 @@ import {
   chooseStay,
   mapUrl,
   markBooked,
+  bookingChips,
+  localDate,
   mergeBookings,
-  paidMoney,
   parseBooking,
   type BookingView,
   type Stay,
   type StayNight,
   type TripBooking,
 } from '@mingdom/trips';
+import { m } from 'motion/react';
 import { useMemo, useState } from 'react';
+import { itemVariants, listVariants } from './ui.tsx';
 import type { Entry, TripStore } from './trip-store.ts';
 import { EntryStatus } from './trips-entry-status.tsx';
 import { hasDraft, useDraft } from './trips-draft.ts';
@@ -96,22 +99,6 @@ const ends = (title: string) => {
   return [a.split(' ').at(-1) ?? '', b.split(' ')[0] ?? ''];
 };
 
-/** "12/15" from YYYY-MM-DD. */
-const monthDay = (iso: string) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}`;
-
-/** What it cost: the real amount when known, else the estimate, with the day it is charged. */
-const moneyLine = (b: BookingView) => {
-  if (b.paid) {
-    const m = paidMoney(b.paid);
-    const amount =
-      m.cur === 'KRW' ? `${m.n.toLocaleString('ko-KR')}원` : `¥${m.n.toLocaleString('ko-KR')}`;
-    return `결제 ${amount}${b.paid.on ? ` · ${monthDay(b.paid.on)} 결제` : ''}`;
-  }
-  if (b.estimate)
-    return `예상 약 ${b.estimate.krw.toLocaleString('ko-KR')}원${b.estimate.on ? ` · ${monthDay(b.estimate.on)} 결제 예정` : ''}`;
-  return '';
-};
-
 /**
  * One booking, ready to show at the counter: what, when, the booking number (copy), the site.
  * A known booking without a number offers one small field for it.
@@ -167,9 +154,23 @@ export function BookedCard({
   // A ride on one day (train): when → when with the trip time, like a ticket (사용자 2026-12-15).
   const ride = b.fromTime && b.toTime && b.from === b.to && b.kind !== 'stay';
   const [fromPlace, toPlace] = ends(b.title);
-  const money = moneyLine(b);
+  // A hotel: check-in → check-out big, nights between (#576).
+  const nights =
+    b.kind === 'stay' && b.from && b.to
+      ? Math.round((Date.parse(b.to) - Date.parse(b.from)) / 86400000)
+      : 0;
+  const chips = bookingChips(b, localDate(new Date()));
+  const other = Boolean(b.account?.other);
+  const more = [
+    b.detail,
+    b.paid?.basis ?? (b.estimate ? `예상 · ${b.estimate.basis}` : undefined),
+    stay?.near,
+  ].filter((x): x is string => Boolean(x));
   return (
-    <article className={`booked${unsent ? ' is-unsent' : ''}`} aria-label={`${b.title} 예약`}>
+    <article
+      className={`booked${unsent ? ' is-unsent' : ''}${other ? ' booked--other' : ''}`}
+      aria-label={`${b.title} 예약`}
+    >
       <section className="booked__ticket" aria-label="예약한 표">
         <p className="booked__top">
           <span className="booked__icon" aria-hidden>
@@ -192,6 +193,18 @@ export function BookedCard({
               <small>{toPlace}</small>
             </p>
           </div>
+        ) : nights > 0 && b.fromTime && b.toTime ? (
+          <div className="ticket__route booked__stay">
+            <p>
+              <b>{b.fromTime}</b>
+              <small>{shortDay(b.from)} 체크인</small>
+            </p>
+            <span className="ticket__dur">{nights}박</span>
+            <p>
+              <b>{b.toTime}</b>
+              <small>{shortDay(b.to)} 체크아웃</small>
+            </p>
+          </div>
         ) : (
           b.from && (
             <p className="booked__when">
@@ -201,17 +214,58 @@ export function BookedCard({
           )
         )}
         {b.seat && <p className="booked__seat">{b.seat}</p>}
-        {b.detail && <p className="booked__detail">{b.detail}</p>}
-        {money && <p className="booked__detail">{money}</p>}
       </section>
-      {b.steps && (
-        <ol className="booked__steps" aria-label="당일 순서">
-          {b.steps.map((s) => (
-            <li key={s}>{s}</li>
+      {chips.length > 0 && (
+        <m.ul
+          className="booked__chips"
+          aria-label="핵심 정보"
+          variants={listVariants}
+          initial="hidden"
+          animate="show"
+        >
+          {chips.map((c) => (
+            <m.li key={c.kind} variants={itemVariants}>
+              {c.copy ? (
+                <m.button
+                  type="button"
+                  className={`booked-chip booked-chip--${c.tone} booked-chip--copy`}
+                  aria-label={copied ? '복사했어요' : `${c.label} ${c.value} 복사`}
+                  whileTap={{ scale: 0.96 }}
+                  onClick={() =>
+                    void navigator.clipboard?.writeText(c.value).then(
+                      () => setCopied(true),
+                      () => setCopied(false),
+                    )
+                  }
+                >
+                  <small>{copied ? '복사했어요 ✓' : `${c.label} · 눌러서 복사`}</small>
+                  <b>{c.value}</b>
+                </m.button>
+              ) : (
+                <div className={`booked-chip booked-chip--${c.tone}`}>
+                  <small>{c.label}</small>
+                  <b>{c.value}</b>
+                </div>
+              )}
+            </m.li>
           ))}
-        </ol>
+        </m.ul>
       )}
-      {stay && <p className="booked__detail">{stay.near}</p>}
+      {b.steps && (
+        <section className="booked__steps-box">
+          <h4 className="ticket-steps__title">당일 순서</h4>
+          <ol className="booked__steps" aria-label="당일 순서">
+            {b.steps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {stay?.access && (
+        <p className="booked__way">
+          <span aria-hidden>🚶</span> {stay.access}
+        </p>
+      )}
       <EntryStatus entry={entry} store={store} />
       {adding ? (
         <form
@@ -235,19 +289,15 @@ export function BookedCard({
         </form>
       ) : (
         <div className="booked__actions">
-          {b.number && (
-            <button
-              type="button"
-              className="tool-chip"
-              onClick={() =>
-                void navigator.clipboard?.writeText(b.number!).then(
-                  () => setCopied(true),
-                  () => setCopied(false),
-                )
-              }
+          {b.url && (
+            <a
+              className="tool-chip booked__primary"
+              href={b.url}
+              target="_blank"
+              rel="noreferrer noopener"
             >
-              {copied ? '복사했어요' : `예약번호 ${b.number} 복사`}
-            </button>
+              예약 보기
+            </a>
           )}
           {known && (!b.number || !b.url) && (
             <button type="button" className="tool-chip" onClick={() => setAdding(true)}>
@@ -264,15 +314,11 @@ export function BookedCard({
               구글맵
             </a>
           )}
-          {b.url && (
-            <a className="tool-chip" href={b.url} target="_blank" rel="noreferrer noopener">
-              예약 보기
-            </a>
-          )}
-          {b.links?.map((l) => (
+          {b.links?.map((l, i) => (
             <a
               key={l.url}
-              className="tool-chip"
+              // The booking page is the one to tap first when no link of mine was saved (#576).
+              className={`tool-chip${!b.url && i === 0 ? ' booked__primary' : ''}`}
               href={l.url}
               target="_blank"
               rel="noreferrer noopener"
@@ -292,6 +338,14 @@ export function BookedCard({
             </button>
           )}
         </div>
+      )}
+      {more.length > 0 && (
+        <details className="booked__more">
+          <summary>자세히 (방·규정·금액 근거)</summary>
+          {more.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
+        </details>
       )}
       {error && (
         <p className="booking-paste__error" role="alert">

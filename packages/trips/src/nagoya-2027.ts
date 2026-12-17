@@ -42,6 +42,8 @@ export const NAGOYA_2027: Trip = {
     },
     {
       id: 'apa',
+      site: '아고다',
+      cancel: { freeUntil: '2027-01-11' },
       kind: 'stay',
       title: '아파 호텔 나고야에키마에',
       what: '숙소 (첫 2박)',
@@ -69,6 +71,7 @@ export const NAGOYA_2027: Trip = {
     },
     {
       id: 'shirakawa-tour',
+      site: '와그',
       kind: 'tour',
       title: '시라카와고 & 히다 다카야마 버스투어',
       what: '버스투어',
@@ -97,6 +100,7 @@ export const NAGOYA_2027: Trip = {
     },
     {
       id: 'hida-5',
+      site: 'JR서일본',
       kind: 'train',
       title: '특급 히다 5호 나고야 → 게로',
       what: '기차 (갈 때)',
@@ -140,6 +144,7 @@ export const NAGOYA_2027: Trip = {
     },
     {
       id: 'hida-6',
+      site: 'JR서일본',
       kind: 'train',
       title: '특급 히다 6호 게로 → 나고야',
       what: '기차 (올 때)',
@@ -176,6 +181,10 @@ export const NAGOYA_2027: Trip = {
     },
     {
       id: 'fugaku',
+      // 게로 숙소만 아고다 다른 계정으로 예약 (사용자 2026-12-17).
+      site: '아고다',
+      account: { other: true },
+      cancel: { freeUntil: '2027-01-06' },
       kind: 'stay',
       title: '게로 온센 후가쿠',
       what: '숙소 (게로 1박)',
@@ -204,6 +213,8 @@ export const NAGOYA_2027: Trip = {
     {
       // 아고다 공유 일정 (사용자 2026-12-17). 예약번호·금액은 공유 화면에 없어서 사용자가 앱에서 넣는다.
       id: 'ibis',
+      site: '아고다',
+      cancel: { none: true },
       kind: 'stay',
       title: '이비스 스타일 나고야',
       what: '숙소 (마지막 1박)',

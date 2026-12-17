@@ -1080,6 +1080,14 @@ function ScheduleView({
           day.plan.some((i) => i.place === p.id || i.title.includes(p.name.split(' (')[0]!))),
     )
     .map((p) => p.id);
+  // A restaurant already on the timeline around this meal (±90 min): the meal is decided.
+  const mealDecided = (time: number) =>
+    timeline.some(
+      (t) =>
+        t.kind === 'place' &&
+        ['food', 'cafe'].includes(byId.get(t.row.id)?.category ?? '') &&
+        Math.abs(t.row.start - time) <= 90,
+    );
   const youtubeLine = (e: TimelineEntry) => {
     const at = timeline.indexOf(e);
     // A restaurant I picked: offer the nearest 유튜브픽 for that time of day, unless it is one.
@@ -1090,6 +1098,9 @@ function ScheduleView({
       const yt = youtubeNear(store.places, date, word, here, ytInDay);
       return yt ? ytButton(yt, here) : null;
     }
+    // Its restaurant is the next row, with its own line: one suggestion per meal, not two (사용자
+    // 2026-12-17 "중복되는 정보도 있어").
+    if (mealDecided(e.time)) return null;
     const around = [...timeline.slice(0, at).reverse(), ...timeline.slice(at + 1)].find(
       (t) => t.kind === 'place',
     );
@@ -1132,13 +1143,7 @@ function ScheduleView({
     // A meal that already names its restaurant ("저녁 · 야바톤 …") needs no ideas.
     if (/ · /.test(e.item.title)) return null;
     // A restaurant already picked around this meal (±90 min) means the meal is decided.
-    const decided = timeline.some(
-      (t) =>
-        t.kind === 'place' &&
-        ['food', 'cafe'].includes(byId.get(t.row.id)?.category ?? '') &&
-        Math.abs(t.row.start - e.time) <= 90,
-    );
-    if (decided) return null;
+    if (mealDecided(e.time)) return null;
     const ideas = mealIdeas(
       store.places,
       picksOf(course),
