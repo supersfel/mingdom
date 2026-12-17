@@ -1366,6 +1366,30 @@ describe('trips tab', () => {
     });
   });
 
+  describe('유튜브픽 (#564, 사용자 2026-12-17)', () => {
+    beforeEach(() => localStorage.clear());
+    it('labels the shops from the video, filters to them and shows what the YouTuber said', async () => {
+      stubApi();
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await user.click(screen.getByRole('tab', { name: '후보' }));
+      await user.click(screen.getByRole('button', { name: /▶ 유튜브픽 12/ }));
+      const list = screen.getByRole('list', { name: '추천순' });
+      const rows = within(list).getAllByRole('listitem');
+      expect(rows).toHaveLength(12);
+      for (const r of rows) expect(r).toHaveTextContent('유튜브픽');
+      const card = await openCard(user, /도모요시/);
+      const pick = within(card).getByRole('region', { name: '유튜브픽 후기' });
+      expect(pick).toHaveTextContent('가오니의 메뉴판GAONI');
+      expect(pick).toHaveTextContent(/인생 돈가스/);
+      expect(within(pick).getByRole('link', { name: /영상에서 보기 22:56/ })).toHaveAttribute(
+        'href',
+        'https://youtu.be/qWfwRNz65yI?t=1376',
+      );
+    });
+  });
+
   describe('숙소 (사용자 2026-12-10, 2026-12-14)', () => {
     beforeEach(() => localStorage.clear());
     it('splits the nights; one map has every hotel and nearby place, a pin explains itself', async () => {

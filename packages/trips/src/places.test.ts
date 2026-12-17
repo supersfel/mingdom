@@ -137,7 +137,9 @@ describe('place photos', () => {
   const withPhoto = PLACES.filter((p) => p.photo);
   it('has a photo for almost every place, restaurants included (#406)', () => {
     expect(withPhoto.length).toBeGreaterThanOrEqual(35);
-    const food = PLACES.filter((p) => p.category === 'food');
+    // 유튜브픽 shops (#564) are small local places with no free-licensed photo; their card links
+    // the moment in the video instead.
+    const food = PLACES.filter((p) => p.category === 'food' && !p.youtube);
     // The 4 dinner places added 2026-12-10 wait for free-licensed photos (Wikimedia was unreachable).
     expect(food.filter((p) => !p.photo).length).toBeLessThanOrEqual(5);
   });

@@ -4352,6 +4352,11 @@ h2 {
   background: var(--purple-soft);
   color: var(--purple-text);
 }
+.tag--yt {
+  background: var(--red-soft);
+  color: var(--red-text);
+  font-weight: 600;
+}
 .tag--green {
   background: var(--green-soft);
   color: var(--green-text);
@@ -5065,6 +5070,37 @@ button.meal-picks__label[aria-expanded='true'] {
 .pd__rank b {
   margin-right: 4px;
   color: var(--primary-text);
+}
+/* 유튜브픽 (#564): what the YouTuber said, with the moment in the video. */
+.pd__yt {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--red-soft);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pd__yt-head b {
+  margin-right: 4px;
+  color: var(--red-text);
+}
+.pd__yt-missed {
+  color: var(--red-text);
+  font-weight: 600;
+}
+.pd__yt ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.pd__yt-link {
+  justify-self: start;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--red-text);
+  font-weight: 600;
 }
 /* 다녀온 사람들 후기 요약 (#162) */
 .pd__reviews {

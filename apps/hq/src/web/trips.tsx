@@ -379,6 +379,8 @@ function Candidates({
   const [onlyPicked, setOnlyPicked] = useState(false);
   // 엄마랑 편한 곳만 (사용자 2026-12-11 "엄마 나이도 있으셔").
   const [easyOnly, setEasyOnly] = useState(false);
+  // 유튜브픽 (#564, 사용자 2026-12-17): shops from a food video the user liked.
+  const [ytOnly, setYtOnly] = useState(false);
   const [view, setView] = useState<'rank' | 'kind' | 'near' | 'map'>(near ? 'near' : 'rank');
   const [openId, setOpenId] = useState<string | null>(null);
   const picks = picksOf(store.course);
@@ -386,8 +388,10 @@ function Candidates({
     (p) =>
       (!area || p.area === area || p.id.startsWith('u:')) &&
       (!onlyPicked || picks.includes(p.id)) &&
-      (!easyOnly || p.walk === 'easy'),
+      (!easyOnly || p.walk === 'easy') &&
+      (!ytOnly || !!p.youtube),
   );
+  const ytCount = store.places.filter((p) => p.youtube).length;
   const groups = groupPlaces(places, date);
   // 추천순: my ranking first, the rest after; closed that day goes last (사용자 2026-12-10).
   const allOff = (p: Place) => closedDays(p, dates).length === dates.length;
@@ -430,6 +434,16 @@ function Candidates({
             >
               🪑 걷기 적은 곳
             </button>
+            {ytCount > 0 && (
+              <button
+                type="button"
+                aria-pressed={ytOnly}
+                className={`trip-chip ${ytOnly ? 'is-active' : ''}`}
+                onClick={() => setYtOnly(!ytOnly)}
+              >
+                ▶ 유튜브픽 {ytCount}
+              </button>
+            )}
           </div>
         )}
         {!near && <GooglePins places={store.places} picks={picks} list={googleList} />}

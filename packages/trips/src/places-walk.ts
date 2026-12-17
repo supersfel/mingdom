@@ -60,4 +60,16 @@ export const PLACE_WALK: Record<string, WalkLoad> = {
   'gero-onsen': 'some',
   'gero-baden': 'easy',
   'gero-kanare': 'easy',
+  // 유튜브픽 (#564): restaurants and cafes, short walks from a station; Hotta is 8 min from the station.
+  hanaoka: 'easy',
+  ibasho: 'easy',
+  moumoutei: 'easy',
+  'ebisoba-hiiro': 'some',
+  tomoyoshi: 'some',
+  'fille-de-vincennes': 'easy',
+  'harbs-sakae': 'easy',
+  'mitsukoshi-dango': 'easy',
+  'osu-sushi': 'easy',
+  shibafukuya: 'some',
+  sakateba: 'easy',
 };
