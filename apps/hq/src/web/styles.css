@@ -2936,6 +2936,14 @@ h2 {
   background: var(--text);
   color: var(--on-text);
 }
+/* Already uploaded automatically (#605): a link to watch, not a share button. */
+.reel-action.is-done {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+.reel-action.is-done small {
+  opacity: 1;
+}
 .reel-post__apps .reel-action {
   white-space: nowrap;
 }

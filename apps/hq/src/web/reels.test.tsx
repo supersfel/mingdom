@@ -88,6 +88,20 @@ describe('ReelsView', () => {
     expect(screen.getByText('유튜브 ✓', { selector: '.reel-chip' })).toBeTruthy();
   });
 
+  it('does not offer to post a reel already uploaded to YouTube again (#605)', async () => {
+    const uploaded = reel({ youtube: 'vGQhlnDNbTM' });
+    show(<ReelsView requests={[]} onRequest={async () => {}} reels={[uploaded]} now={now} />);
+    // The list card says it is on YouTube without any tap on this phone.
+    expect(screen.getByText('유튜브 ✓', { selector: '.reel-chip' })).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: /출근길 지하철 백팩/ }));
+    const watch = await screen.findByRole('link', { name: /유튜브 ✓/ });
+    expect(watch.getAttribute('href')).toBe('https://www.youtube.com/shorts/vGQhlnDNbTM');
+    expect(watch.getAttribute('target')).toBe('_blank');
+    expect(screen.queryByRole('button', { name: /유튜브/ })).toBeNull();
+    for (const name of ['인스타', '틱톡'])
+      expect(screen.getByRole('button', { name: new RegExp(name) })).toBeTruthy();
+  });
+
   it('shows recorded views on the card (#321)', () => {
     show(
       <ReelsView

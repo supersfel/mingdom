@@ -32,6 +32,9 @@ export interface Reel {
   youtube?: string;
 }
 
+/** Where an uploaded reel plays on YouTube. */
+export const shortsUrl = (id: string) => `https://www.youtube.com/shorts/${encodeURIComponent(id)}`;
+
 const UPLOAD = /<!-- reel-upload (\{.*?\}) -->/;
 const VIDEO_ID = /^[\w-]{6,20}$/;
 

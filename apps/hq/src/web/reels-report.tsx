@@ -1,5 +1,5 @@
 import { m } from 'motion/react';
-import { formatLabel, viewsLabel, type Reel } from '../shared/reels.ts';
+import { formatLabel, shortsUrl, viewsLabel, type Reel } from '../shared/reels.ts';
 import { JOURNAL_URL, type ChannelOps, type OpsVideo } from '../shared/reels-ops.ts';
 import {
   engagement,
@@ -25,7 +25,6 @@ const SLOT_TEXT: Record<SlotState, string> = {
   rest: '쉬어요',
 };
 
-const shortsUrl = (id: string) => `https://www.youtube.com/shorts/${id}`;
 const pct = (x: number) => `${Math.round(x)}%`;
 
 export function ReelsReport({
