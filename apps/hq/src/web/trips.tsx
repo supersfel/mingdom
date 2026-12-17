@@ -20,6 +20,7 @@ import {
   travelLeg,
   youtubeNear,
   freeGaps,
+  shortHours,
   toMinutes,
   recommendedPlaces,
   togglePick,
@@ -858,7 +859,7 @@ function ScheduleView({
               ) : memo ? (
                 <span className="course-item__memo">📝 {memo.body || memo.title || memo.url}</span>
               ) : (
-                <span className="course-item__meta">{place.hours ?? '영업시간 확인 전'}</span>
+                <span className="course-item__meta">{shortHours(place.hours, date)}</span>
               )}
             </>,
           )}
