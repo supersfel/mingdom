@@ -27,7 +27,7 @@ import {
   type Tag,
   type TripBooking,
 } from '@mingdom/trips';
-import { WALK_LABEL } from '@mingdom/trips';
+import { WALK_LABEL, youtubeUrl, type YoutubePick } from '@mingdom/trips';
 import { BottomSheet, useWide } from './tickets.tsx';
 import type { TripStore } from './trip-store.ts';
 import { NotesPanel, ReviewForm } from './trips-notes.tsx';
@@ -485,6 +485,7 @@ export function PlaceDetail({
                 {WALK_LABEL[place.walk]}
               </span>
             )}
+            {place.youtube && <span className="tag tag--yt">▶ 유튜브픽</span>}
             {status.kind === 'closed' && <span className="tag tag--red">이날 휴관</span>}
             {status.kind === 'check' && <span className="tag tag--warn">확인 필요</span>}
           </div>
@@ -502,6 +503,7 @@ export function PlaceDetail({
           <b>추천 {place.rank.n}위</b> {place.rank.why}
         </p>
       )}
+      {place.youtube && <YoutubeNote pick={place.youtube} />}
       <PlaceReviews place={place} />
       {status.kind !== 'open' && <p className="pd__why">{status.why}</p>}
       {review && (
@@ -905,6 +907,7 @@ export function PlaceRow({
               </>
             )}
             {place.walk === 'much' && <span className="tag tag--warn">많이 걸어요</span>}
+            {place.youtube && <span className="tag tag--yt">▶ 유튜브픽</span>}
             {review && <span className="cand__star">★{review.rating}</span>}
           </span>
           <span className={`cand__meta ${note && !note.ok ? 'is-warn' : ''}`}>
@@ -914,5 +917,27 @@ export function PlaceRow({
       </button>
       <PickButton place={place} store={store} budgets={budgets} />
     </div>
+  );
+}
+
+/** 유튜브픽 (#564): what the YouTuber said there, and the moment in the video. */
+function YoutubeNote({ pick }: { pick: YoutubePick }) {
+  const mm = Math.floor(pick.at / 60);
+  const ss = String(pick.at % 60).padStart(2, '0');
+  return (
+    <section className="pd__yt" aria-label="유튜브픽 후기">
+      <p className="pd__yt-head">
+        <b>▶ 유튜브픽</b> {pick.channel} 후기
+      </p>
+      {pick.missed && <p className="pd__yt-missed">{pick.missed}</p>}
+      <ul>
+        {pick.said.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      <a className="pd__yt-link" href={youtubeUrl(pick)} target="_blank" rel="noreferrer noopener">
+        영상에서 보기 {mm}:{ss}
+      </a>
+    </section>
   );
 }

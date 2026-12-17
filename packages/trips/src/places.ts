@@ -21,6 +21,29 @@ export interface PlaceReviews {
   checked: string;
 }
 
+/**
+ * 유튜브픽 (#564): a shop a YouTuber went to on video, with what they said there, paraphrased in
+ * my words (never their whole lines), and the moment in the video.
+ */
+export interface YoutubePick {
+  channel: string;
+  /** The video's title, so the link says what it opens. */
+  video: string;
+  videoId: string;
+  /** Seconds into the video where the shop shows up. */
+  at: number;
+  said: string[];
+  /** Set when they planned it but did not get in. */
+  missed?: string;
+  /** YYYY-MM-DD the video was watched. */
+  checked: string;
+}
+
+/** The video at the moment the shop shows up. */
+export function youtubeUrl(pick: Pick<YoutubePick, 'videoId' | 'at'>): string {
+  return `https://youtu.be/${pick.videoId}?t=${pick.at}`;
+}
+
 /** A course candidate. Facts carry sources and a checked date; anything unconfirmed says so. */
 export interface Place {
   id: string;
@@ -60,6 +83,8 @@ export interface Place {
   rank?: { n: number; why: string };
   /** Walking load, my estimate (`places-walk.ts`), not a sourced fact. */
   walk?: WalkLoad;
+  /** 유튜브픽 (`places-youtube.ts`): a YouTuber went here on video. */
+  youtube?: YoutubePick;
   /** Visitor review summary (`places-reviews.ts`), paraphrased with sources. */
   reviews?: PlaceReviews;
   /** Free-licensed photo (Wikimedia Commons) with the credit its license requires. */
