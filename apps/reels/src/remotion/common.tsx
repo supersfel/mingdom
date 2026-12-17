@@ -174,7 +174,8 @@ export function Marked({
   return (
     <>
       {before}
-      <span style={markStyle ?? { color: accent }}>{mark}</span>
+      {/* One unit: a highlight with a space must not break across lines (#595). */}
+      <span style={{ ...(markStyle ?? { color: accent }), whiteSpace: 'nowrap' }}>{mark}</span>
       {rest.join(mark)}
     </>
   );

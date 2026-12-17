@@ -240,6 +240,7 @@ function Header({
           fontSize: size,
           lineHeight: HOOK_TEXT.lineHeight,
           wordBreak: 'keep-all',
+          textWrap: 'balance',
         }}
       >
         <Marked text={script.hook.text} mark={script.hook.highlight} accent={theme.accent} />

@@ -60,6 +60,8 @@ export function Toon({ script, track, photos }: ReelProps) {
           ...HOOK,
           fontSize: hook.text.length > 14 ? 70 : 84,
           lineHeight: 1.18,
+          wordBreak: 'keep-all',
+          textWrap: 'balance',
           transform: `scale(${0.85 + 0.15 * titlePop})`,
           opacity: Math.min(1, titlePop * 1.5),
         }}
