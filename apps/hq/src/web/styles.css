@@ -4949,6 +4949,7 @@ button.meal-picks__label[aria-expanded='true'] {
   color: var(--primary-text);
 }
 .schedule .meal-picks,
+.schedule .meal-yt,
 .schedule .course-gap {
   grid-column: 3 / -1;
 }
@@ -6764,6 +6765,10 @@ a.gpins__btn {
 
 /* 식사 옆 유튜브픽 한 줄 (#568) */
 .meal-yt {
+  /* Its own full line under the row, like the meal cards (the row is a wrapping flex). */
+  flex: 1 0 100%;
+  min-width: 0;
+  max-width: 100%;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -6798,6 +6803,7 @@ a.gpins__btn {
   align-items: baseline;
   column-gap: 6px;
   flex: 1;
+  min-width: 0;
 }
 .meal-yt__text b {
   font-size: 15px;

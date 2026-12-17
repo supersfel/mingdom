@@ -151,15 +151,20 @@ export function youtubeNear(
   date: string,
   title: string,
   near?: Place,
+  /** Already part of the day (another meal, a pick): not offered again. */
+  skip: readonly string[] = [],
 ): Place | undefined {
   if (/료칸|호텔 조식|숙소 (저녁|아침|식사)/.test(title)) return undefined;
   const meal = MEALS.find((m) => m.word.test(title));
   if (!meal) return undefined;
-  const picks = places.filter((p) => p.youtube);
-  if (picks.some((p) => title.includes(p.name.split(' (')[0]!.trim()))) return undefined;
+  const all = places.filter((p) => p.youtube);
+  if (all.some((p) => title.includes(p.name.split(' (')[0]!.trim()))) return undefined;
+  const picks = all.filter((p) => !skip.includes(p.id));
   const fit = picks.filter(
     (p) =>
       meal.slots.includes(p.slot ?? 'afternoon') &&
+      // A meal wants a restaurant; a cafe only when the row says so (모닝·카페).
+      (p.category === 'food' || /카페|모닝|디저트/.test(title)) &&
       (!near || p.area === near.area) &&
       placeStatus(p, date).kind !== 'closed',
   );

@@ -1071,6 +1071,15 @@ function ScheduleView({
    * One line beside a meal (#568, 사용자 2026-12-17 "장소 생각해서 언제 먹으면 좋을지"): the
    * 유튜브픽 nearest to where the meal is, open that day. Shown even when the meal names its place.
    */
+  // 유튜브픽 already in the day (a meal names it, or I picked it): not offered beside another meal.
+  const ytInDay = store.places
+    .filter(
+      (p) =>
+        p.youtube &&
+        (ids.includes(p.id) ||
+          day.plan.some((i) => i.place === p.id || i.title.includes(p.name.split(' (')[0]!))),
+    )
+    .map((p) => p.id);
   const youtubeLine = (e: TimelineEntry) => {
     const at = timeline.indexOf(e);
     // A restaurant I picked: offer the nearest 유튜브픽 for that time of day, unless it is one.
@@ -1078,7 +1087,7 @@ function ScheduleView({
       const here = byId.get(e.row.id);
       if (!here || here.category !== 'food' || here.youtube) return null;
       const word = e.row.start < 11 * 60 ? '아침' : e.row.start < 16 * 60 ? '점심' : '저녁';
-      const yt = youtubeNear(store.places, date, word, here);
+      const yt = youtubeNear(store.places, date, word, here, ytInDay);
       return yt ? ytButton(yt, here) : null;
     }
     const around = [...timeline.slice(0, at).reverse(), ...timeline.slice(at + 1)].find(
@@ -1087,7 +1096,7 @@ function ScheduleView({
     const near =
       (e.item.place ? byId.get(e.item.place) : undefined) ??
       (around?.kind === 'place' ? byId.get(around.row.id) : undefined);
-    const yt = youtubeNear(store.places, date, e.item.title, near);
+    const yt = youtubeNear(store.places, date, e.item.title, near, ytInDay);
     return yt ? ytButton(yt, near) : null;
   };
   const ytButton = (yt: Place, near: Place | undefined) => {
