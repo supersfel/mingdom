@@ -101,7 +101,7 @@ export function ReelsReport({
           <p className="rr-note">
             조회 1,000회당 댓글 {eng.commentsPer1k}개
             {eng.commentsPer1k < 2
-              ? ' · 참여가 적어요. 올릴 때 투표 질문 댓글을 먼저 달아요.'
+              ? ' · 참여가 적어요. 투표 질문을 더 갈리게 써 봐요.'
               : ' · 괜찮아요.'}
           </p>
         )}

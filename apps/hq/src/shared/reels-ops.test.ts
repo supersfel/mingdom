@@ -90,6 +90,9 @@ describe('etaLabel', () => {
     expect(etaLabel({ met: false, etaDays: null })).toBe('지금 속도로는 아직 멀어요');
     expect(etaLabel({ met: false, etaDays: 12 })).toBe('약 12일 뒤');
     expect(etaLabel({ met: false, etaDays: 400 })).toBe('약 13개월 뒤');
+    // #607: "약 932개월 뒤" says nothing useful; past two years it is just far.
+    expect(etaLabel({ met: false, etaDays: 730 })).toBe('약 24개월 뒤');
+    expect(etaLabel({ met: false, etaDays: 27972 })).toBe('지금 속도로는 아직 멀어요');
   });
 });
 

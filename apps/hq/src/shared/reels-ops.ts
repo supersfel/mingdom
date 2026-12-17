@@ -189,9 +189,12 @@ export function opsAssetUrl(releases: RawRelease[]): string | null {
   return rel?.assets.find((a) => a.name === 'ops.json')?.browser_download_url ?? null;
 }
 
+const FAR_DAYS = 730;
+
 export function etaLabel(g: Pick<OpsGate, 'met' | 'etaDays'>): string {
   if (g.met) return '조건 충족';
-  if (g.etaDays === null) return '지금 속도로는 아직 멀어요';
+  // Past two years ("약 932개월 뒤") a number only discourages (#607).
+  if (g.etaDays === null || g.etaDays > FAR_DAYS) return '지금 속도로는 아직 멀어요';
   if (g.etaDays < 60) return `약 ${g.etaDays}일 뒤`;
   return `약 ${Math.round(g.etaDays / 30)}개월 뒤`;
 }
