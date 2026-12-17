@@ -868,7 +868,9 @@ h2 {
   background: var(--card);
   color: var(--text);
   outline: none;
-  touch-action: none;
+  /* A finger scrolls the card (#583); only the handle drags the sheet closed. */
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 @media (min-width: 600px) {
   .sheet {
@@ -877,11 +879,20 @@ h2 {
   }
 }
 .sheet__handle {
+  /* Big invisible grab area around the small bar (#583). */
+  position: relative;
   width: 40px;
   height: 5px;
   margin: 0 auto 18px;
   border-radius: 99px;
   background: var(--line);
+  touch-action: none;
+  cursor: grab;
+}
+.sheet__handle::before {
+  content: '';
+  position: absolute;
+  inset: -14px -60px;
 }
 
 .tasks__none {

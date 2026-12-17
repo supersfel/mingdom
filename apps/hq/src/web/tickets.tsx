@@ -1,4 +1,4 @@
-import { AnimatePresence, m, type PanInfo } from 'motion/react';
+import { AnimatePresence, m, useDragControls, type PanInfo } from 'motion/react';
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { relativeTimeKo } from '../shared/time.ts';
@@ -340,6 +340,7 @@ export function BottomSheet({
 }) {
   const titleId = useId();
   const sheet = useRef<HTMLDivElement>(null);
+  const dragControls = useDragControls();
 
   // Latest onClose without re-running the open/close effect (which owns a history entry).
   const close = useRef(onClose);
@@ -397,11 +398,18 @@ export function BottomSheet({
             exit={{ y: '100%' }}
             transition={sheetSpring}
             drag="y"
+            // Only the handle starts a drag (#583): the card itself scrolls under a finger.
+            dragListener={false}
+            dragControls={dragControls}
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.7 }}
             onDragEnd={onDragEnd}
           >
-            <div className="sheet__handle" aria-hidden />
+            <div
+              className="sheet__handle"
+              aria-hidden
+              onPointerDown={(e) => dragControls.start(e)}
+            />
             {children(titleId)}
           </m.div>
         </>
