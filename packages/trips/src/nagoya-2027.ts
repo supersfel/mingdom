@@ -185,6 +185,28 @@ export const NAGOYA_2027: Trip = {
       night: 'gero',
       stayId: 'fugaku',
     },
+    {
+      // 아고다 공유 일정 (사용자 2026-12-17). 예약번호·금액은 공유 화면에 없어서 사용자가 앱에서 넣는다.
+      id: 'ibis',
+      kind: 'stay',
+      title: '이비스 스타일 나고야',
+      what: '숙소 (마지막 1박)',
+      from: '2027-01-15',
+      to: '2027-01-16',
+      fromTime: '14:00',
+      toTime: '11:00',
+      detail:
+        '아고다 예약 · 공유 일정에 같은 예약이 두 번(처리 중·확정됨) 보여요. 중복 결제가 아닌지 아고다 앱에서 확인해 주세요',
+      night: 'last',
+      stayId: 'ibis-styles-nagoya',
+      links: [
+        {
+          label: '아고다 공유 일정',
+          url: 'https://www.agoda.com/trips/shared/b51f5359-d4a1-4068-b46f-af5f6e5c757a',
+        },
+        { label: '호텔 공식', url: 'https://all.accor.com/hotel/B4F6/index.en.shtml' },
+      ],
+    },
   ],
   packing: [
     { id: 'passport', text: '여권', why: '남은 유효기간도 확인' },
@@ -210,6 +232,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '08:00',
           title: '인천 → 나고야(주부 국제공항)',
+          booking: 'flight',
           kind: 'flight',
           fixed: true,
         },
@@ -250,6 +273,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '12:00',
           title: '아파 호텔에 짐 맡기고 점심',
+          booking: 'apa',
           note: '체크인은 15:00부터라 프런트에 짐만 먼저 맡겨요',
           kind: 'food',
         },
@@ -472,6 +496,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '09:15',
           title: '체크아웃 · 나고야역으로',
+          booking: 'apa',
           note: '아파 호텔 나고야에키마에 체크아웃은 10:00까지지만 기차가 9:39라 9:15에 나가요. 역 바로 앞이라 걸어서 금방이에요. 역에서 간식·음료를 사서 타요.',
           kind: 'stay',
           area: 'nagoya',
@@ -575,6 +600,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '15:00',
           title: '후가쿠 체크인',
+          booking: 'fugaku',
           blog: '게로온천 후가쿠 후기',
           note: '숙소 메일 기준: 체크인 15:00–19:00, 체크아웃 다음 날 10:00. 역 → 숙소 무료 셔틀 14:20–18:30 (걸어서 10분). 숙박세 1인 ¥350은 현장에서 내요.',
           kind: 'stay',
@@ -641,6 +667,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '09:40',
           title: '체크아웃 · 숙소 셔틀로 게로역',
+          booking: 'fugaku',
           note: '체크아웃 10:00까지. 9:45 셔틀을 메일로 부탁했어요 (답 오면 확정). 걸으면 10분이에요.',
           kind: 'stay',
           area: 'gero',
@@ -655,6 +682,17 @@ export const NAGOYA_2027: Trip = {
           map: 'Gero Station',
           booking: 'hida-6',
           kind: 'train',
+        },
+        {
+          time: '12:10',
+          title: '이비스 스타일 나고야에 짐 맡기기',
+          booking: 'ibis',
+          note: '체크인은 14:00부터라 큰 짐만 맡기고 바로 점심 먹으러 가요. 방에는 저녁 먹고 돌아와서 들어가요.',
+          kind: 'stay',
+          area: 'nagoya',
+          map: 'ibis Styles Nagoya',
+          mapLabel: '이비스 스타일 나고야',
+          minutes: 20,
         },
         {
           time: '12:40',
@@ -736,6 +774,17 @@ export const NAGOYA_2027: Trip = {
       title: '집으로',
       plan: [
         {
+          time: '07:20',
+          title: '체크아웃 · 메이테츠 나고야역까지 걸어서',
+          booking: 'ibis',
+          note: '호텔에서 나고야역까지 걸어서 약 8분(공식), 짐이 있으면 10~15분 잡아요. 유니몰 지하상가 4번 출구로 들어가면 비를 피할 수 있어요.',
+          kind: 'stay',
+          area: 'nagoya',
+          map: 'Meitetsu Nagoya Station',
+          mapLabel: '메이테츠 나고야역',
+          minutes: 25,
+        },
+        {
           time: '07:50',
           title: '나고야역 → 주부공항 · 메이테츠 μSKY',
           facts: [
@@ -777,6 +826,7 @@ export const NAGOYA_2027: Trip = {
         {
           time: '10:55',
           title: '나고야 → 인천',
+          booking: 'flight',
           kind: 'flight',
           fixed: true,
           map: 'Chubu Centrair International Airport',

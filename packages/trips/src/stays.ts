@@ -200,6 +200,28 @@ export const STAYS: Stay[] = [
     checked: '2026-12-14',
   },
   {
+    // 사용자가 마지막 1박으로 예약 (아고다, 2026-12-17).
+    id: 'ibis-styles-nagoya',
+    nights: ['last'],
+    name: '이비스 스타일 나고야',
+    short: '이비스 스타일',
+    ja: 'イビススタイルズ名古屋',
+    en: 'ibis Styles Nagoya',
+    near: '나고야역 동쪽(사쿠라도리구치) · 유니몰 지하상가 4번 출구 도보 2분',
+    kind: 'hotel',
+    price: '아고다에서 예약 (금액은 예약 화면에서 확인)',
+    why: '나고야역 동쪽이라 1/16 아침 메이테츠 μSKY 타는 역까지 가까워요. 게로에서 12:04에 나고야역에 내려 바로 짐을 맡길 수 있어요.',
+    access: 'JR 나고야역 사쿠라도리구치 도보 8분 (공식), 유니몰 지하상가 4번 출구 도보 2분',
+    map: 'イビススタイルズ名古屋',
+    coord: {
+      lat: 35.1690771,
+      lng: 136.8892871,
+      source: 'https://www.openstreetmap.org/node/10597843105',
+    },
+    links: [{ label: '호텔 공식', url: 'https://all.accor.com/hotel/B4F6/index.en.shtml' }],
+    checked: '2026-12-17',
+  },
+  {
     id: 'princess-garden',
     nights: ['nagoya', 'last'],
     name: '프린세스 가든 호텔',

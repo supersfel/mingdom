@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { NAGOYA_2027 as TRIP } from './nagoya-2027.ts';
+import { STAYS } from './stays.ts';
 
 describe('the Nagoya trip', () => {
   it('runs five days in a row from Jan 12 to Jan 16, 2027', () => {
@@ -364,5 +365,34 @@ describe('교통 패스 (#472, 교통국 공식 요금 2026-12-16)', () => {
   });
   it('says on 1/15 that two subway rides are cheaper than any pass', () => {
     expect(transit('2027-01-15', '12:40')).toMatch(/480엔/);
+  });
+});
+
+describe('예약과 일정 연결 (#566 #567, 사용자 2026-12-17)', () => {
+  it('books the last night at ibis Styles Nagoya, 1/15 14:00 → 1/16 11:00', () => {
+    const ibis = TRIP.bookings!.find((b) => b.id === 'ibis')!;
+    expect(ibis).toMatchObject({
+      kind: 'stay',
+      from: '2027-01-15',
+      to: '2027-01-16',
+      fromTime: '14:00',
+      toTime: '11:00',
+      night: 'last',
+      stayId: 'ibis-styles-nagoya',
+    });
+    const stay = STAYS.find((s) => s.id === 'ibis-styles-nagoya')!;
+    expect(stay.nights).toEqual(['last']);
+    expect(stay.coord?.source).toMatch(/^https:\/\/www\.openstreetmap\.org\//);
+  });
+
+  it('links each hotel check-in and check-out and each flight to its booking in the day plan', () => {
+    for (const b of TRIP.bookings!.filter((x) => x.kind === 'stay' || x.kind === 'flight'))
+      for (const date of [b.from, b.to]) {
+        const day = TRIP.days.find((d) => d.date === date)!;
+        expect(
+          day.plan.some((p) => p.booking === b.id),
+          `${b.id} on ${date}`,
+        ).toBe(true);
+      }
   });
 });

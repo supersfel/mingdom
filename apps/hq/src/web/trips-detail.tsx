@@ -27,7 +27,14 @@ import {
   type Tag,
   type TripBooking,
 } from '@mingdom/trips';
-import { WALK_LABEL, youtubeUrl, type YoutubePick } from '@mingdom/trips';
+import {
+  WALK_LABEL,
+  youtubeUrl,
+  type BookingView,
+  type Stay,
+  type YoutubePick,
+} from '@mingdom/trips';
+import { BookedCard, between } from './trips-booking.tsx';
 import { BottomSheet, useWide } from './tickets.tsx';
 import type { TripStore } from './trip-store.ts';
 import { NotesPanel, ReviewForm } from './trips-notes.tsx';
@@ -597,113 +604,29 @@ export function PlaceDetail({
   );
 }
 
+export { between };
+
 /** A fixed thing of the day (flight, train, the inn): what it is, the map, swap options. */
-/** "1시간 50분" between two HH:MM on the same day. */
-export const between = (from: string, to: string) => {
-  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
-  const d = m(to) - m(from);
-  if (!(d > 0)) return '';
-  const h = Math.floor(d / 60);
-  return [h ? `${h}시간` : '', d % 60 ? `${d % 60}분` : ''].filter(Boolean).join(' ');
-};
-
-/** "특급 히다 5호 나고야 → 게로" → ["나고야", "게로"]. */
-const ends = (title: string) => {
-  const [a = '', b = ''] = title.split(' → ');
-  return [a.split(' ').at(-1) ?? '', b.split(' ')[0] ?? ''];
-};
-
-/**
- * A booked stop as a ticket (사용자 2026-12-15 "UI가 이게 뭐야"): when → when with the trip time,
- * the seat big, then the day-of steps as a list and the links as buttons. No paragraph to read.
- */
-function Ticket({ booking }: { booking: TripBooking }) {
-  const [from, to] = ends(booking.title);
-  const [copied, setCopied] = useState(false);
-  return (
-    <>
-      <section className="ticket" aria-label="예약한 표">
-        <p className="ticket__top">
-          <span className="tag tag--green">✓ 예약 완료</span>
-          {booking.number && (
-            <button
-              type="button"
-              className="ticket__no"
-              onClick={() =>
-                void navigator.clipboard?.writeText(booking.number!).then(
-                  () => setCopied(true),
-                  () => setCopied(false),
-                )
-              }
-            >
-              {copied ? '복사했어요' : `예약번호 ${booking.number}`}
-            </button>
-          )}
-        </p>
-        {booking.fromTime && booking.toTime && (
-          <div className="ticket__route">
-            <p>
-              <b>{booking.fromTime}</b>
-              <small>{from}</small>
-            </p>
-            <span className="ticket__dur">{between(booking.fromTime, booking.toTime)}</span>
-            <p>
-              <b>{booking.toTime}</b>
-              <small>{to}</small>
-            </p>
-          </div>
-        )}
-        {booking.fromTime && !booking.toTime && (
-          <div className="ticket__route">
-            <p>
-              <b>{booking.fromTime}</b>
-              <small>{booking.kind === 'tour' ? '집합' : '시작'}</small>
-            </p>
-          </div>
-        )}
-        {booking.seat && <p className="ticket__seat">{booking.seat}</p>}
-        {booking.detail && <p className="ticket__detail">{booking.detail}</p>}
-      </section>
-      {booking.steps?.length ? (
-        <section className="ticket-steps" aria-label="당일 순서">
-          <h4 className="ticket-steps__title">당일 순서</h4>
-          <ol>
-            {booking.steps.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-        </section>
-      ) : null}
-      {booking.links?.length ? (
-        <div className="ticket-links">
-          {booking.links.map((l) => (
-            <a
-              key={l.url}
-              className="tool-chip"
-              href={l.url}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              {l.label}
-            </a>
-          ))}
-        </div>
-      ) : null}
-    </>
-  );
-}
-
 export function AnchorDetail({
   item,
   day,
   titleId,
   booking,
+  known,
+  store,
+  stay,
 }: {
   item: PlanItem;
   day: Day;
   titleId?: string | undefined;
-  /** The booking this stop is, if any: shown as a ticket. */
-  booking?: TripBooking | undefined;
+  /**
+   * The booking this stop is, with what I saved for it (number, my link): shown as the same card as
+   * 예약 (#567, 사용자 2026-12-17 "숙소 누르면 그냥 체크인이라고만 뜨지").
+   */
+  booking?: BookingView | undefined;
+  known?: TripBooking | undefined;
+  store?: TripStore | undefined;
+  stay?: Stay | undefined;
 }) {
   const [focus, setFocus] = useState<SwapOption | null>(null);
   const query = focus?.map ?? item.map;
@@ -722,11 +645,18 @@ export function AnchorDetail({
         </div>
       </div>
       {booking &&
-        (!booking.fromTime || item.time === booking.fromTime ? (
-          <Ticket booking={booking} />
+        store &&
+        // A stop inside a ride or tour (다카야마 거리, 게로역 → 숙소) points to it; the start, a
+        // hotel check-in or check-out, and a flight show the whole card.
+        (booking.kind === 'stay' ||
+        booking.kind === 'flight' ||
+        !booking.fromTime ||
+        item.time === booking.fromTime ? (
+          <BookedCard b={booking} store={store} stay={stay} known={known} />
         ) : (
           <p className="stop-included">
             <span className="tag tag--green">✓ 예약 완료</span> {booking.title}에 들어 있어요
+            {booking.number ? ` · 예약번호 ${booking.number}` : ''}
           </p>
         ))}
       {item.facts?.length ? (
