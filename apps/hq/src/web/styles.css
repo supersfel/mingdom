@@ -132,6 +132,9 @@ h2 {
   font-weight: 700;
   letter-spacing: -0.03em;
   white-space: pre-line;
+  /* "있어 / 요" split mid-word on the unfolded home (#601) */
+  word-break: keep-all;
+  text-wrap: balance;
 }
 .screen-header__actions {
   display: flex;
