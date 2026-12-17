@@ -6,6 +6,7 @@ import {
   PLATFORM_NAMES,
   PLATFORMS,
   postText,
+  shortsUrl,
   totalViews,
   viewsLabel,
   REQUEST_FORMATS,
@@ -472,7 +473,7 @@ export function ReelsView({
                     <span className="reel-card__chips">
                       {isToday(r.createdAt, now) && <span className="reel-chip is-new">오늘</span>}
                       <span className="reel-chip">{length(r)}</span>
-                      <PostedChips tag={r.tag} />
+                      <PostedChips reel={r} />
                       {r.stats && (
                         <span className="reel-chip is-views">조회 {viewsLabel(totalViews(r))}</span>
                       )}
@@ -636,19 +637,33 @@ function PostButtons({ reel }: { reel: Reel }) {
     <div className="reel-player__actions reel-post">
       <p className="reel-post__label">어디에 올릴까요?</p>
       <div className="reel-post__apps" role="group" aria-label="올리기">
-        {PLATFORMS.map((p) => (
-          <m.button
-            key={p}
-            type="button"
-            className={`reel-action ${state.on === p ? 'is-main' : ''}`}
-            whileTap={{ scale: 0.95 }}
-            disabled={state.note === 'busy'}
-            onClick={() => void post(p)}
-          >
-            {PLATFORM_NAMES[p]}
-            {state.on === p && state.note === 'busy' ? '…' : posted.includes(p) ? ' ✓' : ''}
-          </m.button>
-        ))}
+        {PLATFORMS.map((p) =>
+          // Already on YouTube by the automatic upload (#605): open it instead of posting twice.
+          p === 'youtube' && reel.youtube ? (
+            <m.a
+              key={p}
+              className="reel-action is-done"
+              href={shortsUrl(reel.youtube)}
+              target="_blank"
+              rel="noreferrer noopener"
+              whileTap={{ scale: 0.95 }}
+            >
+              {PLATFORM_NAMES[p]} ✓ <small>보기</small>
+            </m.a>
+          ) : (
+            <m.button
+              key={p}
+              type="button"
+              className={`reel-action ${state.on === p ? 'is-main' : ''}`}
+              whileTap={{ scale: 0.95 }}
+              disabled={state.note === 'busy'}
+              onClick={() => void post(p)}
+            >
+              {PLATFORM_NAMES[p]}
+              {state.on === p && state.note === 'busy' ? '…' : posted.includes(p) ? ' ✓' : ''}
+            </m.button>
+          ),
+        )}
       </div>
       <p className="reel-post__note" role="status">
         {POST_NOTES[state.note]}
@@ -661,8 +676,10 @@ function PostButtons({ reel }: { reel: Reel }) {
 }
 
 /** "유튜브 ✓" chips on a list card for the apps this reel was shared to (#338). */
-function PostedChips({ tag }: { tag: string }) {
-  const posted = usePosted(tag);
+function PostedChips({ reel }: { reel: Pick<Reel, 'tag' | 'youtube'> }) {
+  const tapped = usePosted(reel.tag);
+  // The automatic upload counts too (#605), without a tap on this phone.
+  const posted = PLATFORMS.filter((p) => tapped.includes(p) || (p === 'youtube' && reel.youtube));
   return (
     <>
       {posted.map((p) => (
