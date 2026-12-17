@@ -14,6 +14,7 @@ import {
   courseWarnings,
   dayTimeline,
   bookingsOn,
+  STAYS,
   fillersFor,
   mealIdeas,
   freeGaps,
@@ -64,7 +65,7 @@ import { useTripStore, type TripStore } from './trip-store.ts';
 import { AddPlaceForm, LinkList, NoteFeed, NotesPanel } from './trips-notes.tsx';
 import { PackingList } from './trips-packing.tsx';
 import { DayWeatherLine } from './trips-weather.tsx';
-import { BookingList } from './trips-booking.tsx';
+import { BookedCard, BookingList, useBookings } from './trips-booking.tsx';
 import { SpendView } from './trips-spend.tsx';
 import { PhraseCards } from './trips-phrases.tsx';
 import { MealPicks } from './trips-meal.tsx';
@@ -777,6 +778,8 @@ function ScheduleView({
   const ids = course[date] ?? [];
   const warnings = courseWarnings(course, store.places, date);
   const timeline = dayTimeline(day, ids, store.places);
+  // Known bookings with what I saved for them (number, link), as in 예약 (#567).
+  const bookingViews = useBookings(store, bookings);
   // While travelling, today's row that is on now (or next) gets a badge, updated each minute (#390).
   const [clock, setClock] = useState(minutesNow);
   useEffect(() => {
@@ -938,17 +941,35 @@ function ScheduleView({
     now && key === nowKey ? <span className="trip-badge trip-now">{now.label}</span> : null;
   /** `meal:<id>` is a restaurant card opened under a lunch or dinner. */
   const mealOpen = (key: string) => (key.startsWith('meal:') ? byId.get(key.slice(5)) : undefined);
+  /** `b:<id>` is a booking opened from 이날 예약한 것 (#567). */
+  const bookingOpen = (key: string) =>
+    key.startsWith('b:') ? bookingViews.find((v) => v.key === key.slice(2)) : undefined;
   const fallback =
     timeline.find((e) => e.kind === 'place') ??
     timeline.find((e) => e.kind === 'anchor' && e.item.map);
   // Wide (Fold open): something is always shown on the right. Folded: only what was tapped.
   const selected =
-    picked && (timeline.some((e) => keyOf(e) === picked) || mealOpen(picked))
+    picked && (timeline.some((e) => keyOf(e) === picked) || mealOpen(picked) || bookingOpen(picked))
       ? picked
       : wide && fallback
         ? keyOf(fallback)
         : null;
   const detailOf = (key: string, titleId?: string) => {
+    // The same booking card as 예약, with the number and link I saved (#567).
+    const open = bookingOpen(key);
+    if (open) {
+      const known = bookings.find((b) => b.id === open.key);
+      return (
+        <BookedCard
+          key={key}
+          b={open}
+          store={store}
+          known={known}
+          stay={STAYS.find((x) => x.id === open.stayId)}
+          titleId={titleId}
+        />
+      );
+    }
     // A restaurant opened from the cards under a meal (#401).
     const meal = mealOpen(key);
     if (meal)
@@ -972,7 +993,10 @@ function ScheduleView({
           item={e.item}
           day={day}
           titleId={titleId}
-          booking={bookings.find((b) => b.id === e.item.booking)}
+          booking={bookingViews.find((v) => v.key === e.item.booking)}
+          known={bookings.find((b) => b.id === e.item.booking)}
+          store={store}
+          stay={STAYS.find((x) => x.id === bookings.find((b) => b.id === e.item.booking)?.stayId)}
         />
       );
     const place = byId.get(e.row.id);
@@ -1004,6 +1028,7 @@ function ScheduleView({
 
   const gaps = freeGaps(timeline, 90, toMinutes(day.start ?? '09:30'));
   const dayBookings = bookingsOn(bookings, date);
+  const numberOf = (id: string) => bookingViews.find((v) => v.key === id)?.number;
   const bookingOf = (item: PlanItem) => bookings.find((b) => b.id === item.booking);
   const booked = (item: PlanItem) => !!bookingOf(item);
   /** Under a booked row: arrival and trip time, then the seat. */
@@ -1161,9 +1186,24 @@ function ScheduleView({
             <ul>
               {dayBookings.map((b) => (
                 <li key={`${b.id}:${b.at}`}>
-                  <span aria-hidden="true">{BOOKED_ICON[b.kind]}</span>
-                  <span className="day-booked__line">{b.line}</span>
-                  {b.seat && <span className="day-booked__seat">{b.seat}</span>}
+                  <button
+                    type="button"
+                    className="day-booked__open"
+                    aria-expanded={selected === `b:${b.id}`}
+                    onClick={() =>
+                      setPicked(selected === `b:${b.id}` && !wide ? null : `b:${b.id}`)
+                    }
+                  >
+                    <span aria-hidden="true">{BOOKED_ICON[b.kind]}</span>
+                    <span className="day-booked__line">{b.line}</span>
+                    {b.seat && <span className="day-booked__seat">{b.seat}</span>}
+                    {numberOf(b.id) && (
+                      <span className="day-booked__no">예약번호 {numberOf(b.id)}</span>
+                    )}
+                    <span className="day-booked__more" aria-hidden="true">
+                      ›
+                    </span>
+                  </button>
                 </li>
               ))}
             </ul>

@@ -6408,13 +6408,48 @@ a.gpins__btn {
   gap: 8px;
 }
 .day-booked li {
+  display: block;
+}
+/* Each line opens its booking card (#567): the whole row is the tap target. */
+.day-booked__open {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
   display: grid;
-  grid-template-columns: 22px 1fr;
+  grid-template-columns: 22px 1fr auto;
   column-gap: 6px;
   align-items: baseline;
   font-size: 15px;
   font-weight: 700;
   color: var(--text);
+}
+.day-booked__open:active {
+  transform: scale(0.98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .day-booked__open:active {
+    transform: none;
+  }
+}
+.day-booked__more {
+  grid-column: 3;
+  grid-row: 1;
+  font-size: 18px;
+  color: var(--green-text);
+}
+.day-booked__no {
+  grid-column: 2;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green-text);
+}
+.booked__ticket {
+  display: grid;
+  gap: 8px;
 }
 .day-booked__seat {
   grid-column: 2;

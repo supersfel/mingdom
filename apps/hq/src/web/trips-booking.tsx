@@ -80,6 +80,33 @@ export async function saveBooking(
 
 const ICON = { flight: '✈️', stay: '🏨', train: '🚄', tour: '🚌', other: '🎫' } as const;
 
+/** "1시간 50분" between two HH:MM on the same day. */
+export const between = (from: string, to: string) => {
+  const m = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+  const d = m(to) - m(from);
+  if (!(d > 0)) return '';
+  const h = Math.floor(d / 60);
+  return [h ? `${h}시간` : '', d % 60 ? `${d % 60}분` : ''].filter(Boolean).join(' ');
+};
+
+/** "특급 히다 5호 나고야 → 게로" → ["나고야", "게로"]. */
+const ends = (title: string) => {
+  const [a = '', b = ''] = title.split(' → ');
+  return [a.split(' ').at(-1) ?? '', b.split(' ')[0] ?? ''];
+};
+
+/** "12/15" from YYYY-MM-DD. */
+const monthDay = (iso: string) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}`;
+
+/** What it cost: the real amount when known, else the estimate, with the day it is charged. */
+const moneyLine = (b: BookingView) => {
+  if (b.paid)
+    return `결제 ¥${b.paid.jpy.toLocaleString('ko-KR')}${b.paid.on ? ` · ${monthDay(b.paid.on)} 결제` : ''}`;
+  if (b.estimate)
+    return `예상 약 ${b.estimate.krw.toLocaleString('ko-KR')}원${b.estimate.on ? ` · ${monthDay(b.estimate.on)} 결제 예정` : ''}`;
+  return '';
+};
+
 /**
  * One booking, ready to show at the counter: what, when, the booking number (copy), the site.
  * A known booking without a number offers one small field for it.
@@ -89,11 +116,14 @@ export function BookedCard({
   store,
   stay,
   known,
+  titleId,
 }: {
   b: BookingView;
   store: TripStore;
   stay?: Stay | undefined;
   known?: TripBooking | undefined;
+  /** Set when the card is the whole sheet (일정 → 예약, #567). */
+  titleId?: string | undefined;
 }) {
   const [copied, setCopied] = useState(false);
   const [adding, setAdding] = useState(false);
@@ -129,23 +159,46 @@ export function BookedCard({
     setError(err);
     if (!err) setAdding(false);
   };
+  // A ride on one day (train): when → when with the trip time, like a ticket (사용자 2026-12-15).
+  const ride = b.fromTime && b.toTime && b.from === b.to && b.kind !== 'stay';
+  const [fromPlace, toPlace] = ends(b.title);
+  const money = moneyLine(b);
   return (
     <article className={`booked${unsent ? ' is-unsent' : ''}`} aria-label={`${b.title} 예약`}>
-      <p className="booked__top">
-        <span className="booked__icon" aria-hidden>
-          {ICON[b.kind]}
-        </span>
-        {!unsent && <span className="tag tag--green">✓ 예약 완료</span>}
-      </p>
-      <h3 className="booked__title">{b.title}</h3>
-      {b.from && (
-        <p className="booked__when">
-          {when(b.from, b.fromTime)}
-          {b.to && ` → ${when(b.to, b.toTime)}`}
+      <section className="booked__ticket" aria-label="예약한 표">
+        <p className="booked__top">
+          <span className="booked__icon" aria-hidden>
+            {ICON[b.kind]}
+          </span>
+          {!unsent && <span className="tag tag--green">✓ 예약 완료</span>}
         </p>
-      )}
-      {b.seat && <p className="booked__seat">{b.seat}</p>}
-      {b.detail && <p className="booked__detail">{b.detail}</p>}
+        <h3 className="booked__title" id={titleId}>
+          {b.title}
+        </h3>
+        {ride ? (
+          <div className="ticket__route">
+            <p>
+              <b>{b.fromTime}</b>
+              <small>{fromPlace}</small>
+            </p>
+            <span className="ticket__dur">{between(b.fromTime!, b.toTime!)}</span>
+            <p>
+              <b>{b.toTime}</b>
+              <small>{toPlace}</small>
+            </p>
+          </div>
+        ) : (
+          b.from && (
+            <p className="booked__when">
+              {when(b.from, b.fromTime)}
+              {b.to && b.to !== b.from && ` → ${when(b.to, b.toTime)}`}
+            </p>
+          )
+        )}
+        {b.seat && <p className="booked__seat">{b.seat}</p>}
+        {b.detail && <p className="booked__detail">{b.detail}</p>}
+        {money && <p className="booked__detail">{money}</p>}
+      </section>
       {b.steps && (
         <ol className="booked__steps" aria-label="당일 순서">
           {b.steps.map((s) => (

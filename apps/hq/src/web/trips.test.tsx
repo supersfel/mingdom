@@ -2167,6 +2167,66 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
     );
   });
 
+  describe('공통 예약 카드 (#567, 사용자 2026-12-17 "숙소 누르면 그냥 체크인이라고만 뜨지")', () => {
+    const stayDay: Trip = {
+      ...train,
+      days: train.days.map((d, i) =>
+        i === 0
+          ? {
+              ...d,
+              plan: [
+                ...d.plan,
+                { time: '15:00', title: '아파 호텔 체크인', kind: 'stay', booking: 'apa' },
+              ],
+            }
+          : d,
+      ),
+    };
+    const saved: Entry = {
+      id: 'b1',
+      kind: 'link',
+      scope: 'booking:nagoya',
+      title: '아파 호텔 나고야에키마에',
+      body: '날짜 2027-01-12~2027-01-14\n예약번호 7788123',
+      url: 'https://www.agoda.com/my-booking',
+      time: '',
+    };
+
+    it('opens a hotel stop as the same booking card as 예약: number I saved, my link, dates', async () => {
+      stubApi({ entries: [saved] });
+      const user = userEvent.setup();
+      show('2026-12-03', stayDay);
+      await openTrip(user);
+      await user.click(await screen.findByRole('button', { name: '아파 호텔 체크인 자세히 보기' }));
+      const card = await screen.findByRole('article', { name: '아파 호텔 나고야에키마에 예약' });
+      expect(card).toHaveTextContent('✓ 예약 완료');
+      expect(card).toHaveTextContent('1/12(화) 15:00 → 1/14(목) 10:00');
+      expect(within(card).getByRole('button', { name: /예약번호 7788123/ })).toBeInTheDocument();
+      expect(within(card).getByRole('link', { name: '예약 보기' })).toHaveAttribute(
+        'href',
+        'https://www.agoda.com/my-booking',
+      );
+    });
+
+    it('opens any line of 이날 예약한 것 as its booking card, flights too', async () => {
+      stubApi({ entries: [saved] });
+      const user = userEvent.setup();
+      show('2026-12-03', stayDay);
+      await openTrip(user);
+      const today = await screen.findByRole('region', { name: '오늘 예약한 것' });
+      await user.click(within(today).getByRole('button', { name: /트리니티항공/ }));
+      const flight = await screen.findByRole('article', {
+        name: '트리니티항공 인천 ↔ 나고야 왕복 예약',
+      });
+      expect(flight).toHaveTextContent('✓ 예약 완료');
+      expect(within(flight).getByRole('button', { name: /예약번호·링크/ })).toBeInTheDocument();
+      await user.click(within(today).getByRole('button', { name: /아파 호텔/ }));
+      expect(
+        await screen.findByRole('article', { name: '아파 호텔 나고야에키마에 예약' }),
+      ).toHaveTextContent('예약번호 7788123');
+    });
+  });
+
   it('opens the train stop as a ticket: route, seat, steps, links — not a wall of text', async () => {
     stubApi();
     const user = userEvent.setup();
