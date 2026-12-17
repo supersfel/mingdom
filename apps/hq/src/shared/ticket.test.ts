@@ -14,6 +14,13 @@ describe('ticketTitle', () => {
     );
     expect(ticketTitle('메모:')).toBe('메모:');
   });
+
+  it('drops a Conventional Commits prefix of any length (#572)', () => {
+    expect(ticketTitle('feat(trips): 후보 장소 설명 보강')).toBe('후보 장소 설명 보강');
+    expect(ticketTitle('chore(bungeoppang): 상점 정리')).toBe('상점 정리');
+    expect(ticketTitle('refactor!: 큰 정리')).toBe('큰 정리');
+    expect(ticketTitle('fix(trips): 예약 카드')).toBe('예약 카드');
+  });
 });
 
 describe('ticketIcon', () => {
