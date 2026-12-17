@@ -52,6 +52,28 @@ describe('how to bake: fold or buttons', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
+  it('nobody comes to the shop while the question is still open (#613)', async () => {
+    phone({ width: 412, model: 'SM-S928N' });
+    let now = 1_000_000;
+    vi.spyOn(Date, 'now').mockImplementation(() => now);
+    vi.spyOn(Math, 'random').mockReturnValue(0.1);
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    try {
+      render(<App />);
+      await settle();
+      expect(screen.getByRole('dialog', { name: '어떻게 구울까요?' })).toBeInTheDocument();
+      for (let i = 0; i < 60; i++) {
+        now += 1_000;
+        act(() => vi.advanceTimersByTime(1_000));
+      }
+      act(() => screen.getByRole('button', { name: /버튼으로 굽기/ }).click());
+      act(() => vi.advanceTimersByTime(1_000));
+      expect(screen.getByText('손님을 기다리는 중이에요')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('choosing fold on the cover screen goes straight to the folded view', async () => {
     phone({ width: 412 });
     const user = userEvent.setup();
