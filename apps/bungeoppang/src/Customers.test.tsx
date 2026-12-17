@@ -132,6 +132,24 @@ describe('waiting customers', () => {
     act(() => vi.advanceTimersByTime(1_000));
     expect(screen.getByRole('button', { name: '팥 1개 건네기' })).toBeInTheDocument();
   });
+
+  it('wait, and nobody new comes, while the shop, records or settings sheet covers them (#611)', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    seed({ customers: [customer(1)] });
+    render(<App />);
+    for (const menu of ['상점', '기록', '설정']) {
+      act(() => screen.getByRole('button', { name: menu }).click());
+      for (let i = 0; i < 90; i++) {
+        now += 1_000;
+        act(() => vi.advanceTimersByTime(1_000));
+      }
+      act(() => screen.getByRole('button', { name: '닫기' }).click());
+    }
+    act(() => vi.advanceTimersByTime(1_000));
+    expect(screen.getByRole('button', { name: '팥 1개 건네기' })).toBeInTheDocument();
+    const line = screen.getByRole('region', { name: '손님' });
+    expect(within(line).getAllByRole('button', { name: /건네기/ })).toHaveLength(1);
+  });
 });
 
 describe('a customer who cares about the edge', () => {
