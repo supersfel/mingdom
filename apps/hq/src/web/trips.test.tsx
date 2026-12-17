@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { LazyMotion, domAnimation } from 'motion/react';
-import { STAYS, STAY_NIGHTS, type Trip } from '@mingdom/trips';
+import { STAYS, STAY_NIGHTS, TRIPS, type Trip } from '@mingdom/trips';
 import { TripsView } from './trips.tsx';
 import { dropIndex } from './trips-course-item.tsx';
 
@@ -1423,6 +1423,27 @@ describe('trips tab', () => {
     expect(await screen.findByRole('region', { name: '유튜브픽 후기' })).toHaveTextContent(
       '가오니의 메뉴판GAONI',
     );
+  });
+
+  it('shows the money still to go out on top of 예약: when, how much, which card (2026-12-17)', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2026, 11, 17, 12, 0));
+    try {
+      stubApi();
+      const user = userEvent.setup();
+      show('2026-12-17', { ...trip, bookings: TRIPS[0]!.bookings ?? [] });
+      await openTrip(user);
+      await goTo(user, '예약');
+      const box = await screen.findByRole('region', { name: '앞으로 나갈 돈' });
+      const rows = within(box).getAllByRole('listitem');
+      expect(rows[0]).toHaveTextContent('1/5');
+      expect(rows[0]).toHaveTextContent('다른 아고다 계정에 등록한 카드');
+      expect(rows[1]).toHaveTextContent('¥35,133');
+      expect(rows[1]).toHaveTextContent('VISA');
+      expect(box).toHaveTextContent('미리 충전할 곳은 없어요');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   describe('숙소 (사용자 2026-12-10, 2026-12-14)', () => {

@@ -6945,3 +6945,60 @@ a.gpins__btn {
   margin: 4px 0 0 !important;
   line-height: 1.5;
 }
+
+/* 앞으로 나갈 돈 (사용자 2026-12-17 "어떤 카드로 얼마씩 나가?") */
+.pay-soon {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.pay-soon__title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.pay-soon ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.pay-soon li {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.pay-soon__day {
+  padding: 6px 0;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+.pay-soon__what {
+  display: grid;
+  gap: 2px;
+}
+.pay-soon__what b {
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pay-soon__what small {
+  font-size: 13px;
+  color: var(--sub);
+}
+.pay-soon__what .pay-soon__card {
+  color: var(--text);
+  font-weight: 700;
+}
+.pay-soon__note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--sub);
+}

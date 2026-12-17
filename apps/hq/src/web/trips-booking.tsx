@@ -8,6 +8,7 @@ import {
   mapUrl,
   markBooked,
   bookingChips,
+  upcomingPayments,
   localDate,
   mergeBookings,
   parseBooking,
@@ -600,8 +601,33 @@ export function BookingList({
   stays?: readonly Stay[];
 }) {
   const list = useBookings(store, known);
+  const upcoming = upcomingPayments(list, localDate(new Date()));
   return (
     <section className="booking-list" aria-label="예약">
+      {upcoming.length > 0 && (
+        <section className="pay-soon" aria-labelledby="pay-soon-title">
+          <h3 className="pay-soon__title" id="pay-soon-title">
+            앞으로 나갈 돈
+          </h3>
+          <ul>
+            {upcoming.map((p) => (
+              <li key={p.key}>
+                <span className="pay-soon__day">{shortDay(p.on)}</span>
+                <span className="pay-soon__what">
+                  <b>{p.amount}</b>
+                  <small>
+                    {p.title} · {p.how}
+                  </small>
+                  <small className="pay-soon__card">💳 {p.card}</small>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="pay-soon__note">
+            미리 충전할 곳은 없어요. 모두 신용카드라 한도만 넉넉하면 돼요.
+          </p>
+        </section>
+      )}
       {list.map((b) => (
         <BookedCard
           key={b.key}
