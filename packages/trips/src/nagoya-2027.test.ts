@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { NAGOYA_2027 as TRIP } from './nagoya-2027.ts';
 import { STAYS } from './stays.ts';
+import { paidMoney } from './bookings.ts';
 
 describe('the Nagoya trip', () => {
   it('runs five days in a row from Jan 12 to Jan 16, 2027', () => {
@@ -394,5 +395,31 @@ describe('예약과 일정 연결 (#566 #567, 사용자 2026-12-17)', () => {
           `${b.id} on ${date}`,
         ).toBe(true);
       }
+  });
+});
+
+describe('아고다 예약 화면 (#573, 2026-12-17 확인)', () => {
+  it('knows the last night was paid in won today and cannot be refunded', () => {
+    const ibis = TRIP.bookings!.find((b) => b.id === 'ibis')!;
+    expect(paidMoney(ibis.paid!)).toEqual({ cur: 'KRW', n: 109880 });
+    expect(ibis.paid!.on).toBe('2026-12-17');
+    expect(ibis.detail).toMatch(/환불 불가/);
+    expect(ibis.detail).toMatch(/싱글베드 2개/);
+  });
+  it('keeps the yen amount for a train paid in yen', () => {
+    expect(paidMoney({ jpy: 9880, basis: '' })).toEqual({ cur: 'JPY', n: 9880 });
+  });
+  it('says what Fugaku will really charge on 1/5 (5% 환율 여유 포함)', () => {
+    const f = TRIP.bookings!.find((b) => b.id === 'fugaku')!;
+    expect(f.detail).toMatch(/41,636엔/);
+  });
+});
+
+describe('아파 예약 (#573, 아고다 2026-12-17)', () => {
+  it('is paid at the hotel, 35,133엔 for two nights with breakfast', () => {
+    const apa = TRIP.bookings!.find((b) => b.id === 'apa')!;
+    expect(apa.paid).toMatchObject({ jpy: 35133, on: '2027-01-12' });
+    expect(apa.estimate).toBeUndefined();
+    expect(apa.detail).toMatch(/조식 포함/);
   });
 });

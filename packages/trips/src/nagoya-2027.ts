@@ -49,12 +49,21 @@ export const NAGOYA_2027: Trip = {
       to: '2027-01-14',
       fromTime: '15:00',
       toTime: '10:00',
-      detail: '트윈룸 (금연) · 아고다',
-      // Hotels.com 트윈 1박 약 50달러(다른 날짜), Expedia 1월 1박 AU$95 표시 → 2박 약 16만 원으로 어림.
-      estimate: {
-        krw: 160000,
-        basis: '다른 날짜 트윈 1박 약 50~60달러 × 2박으로 어림 (Hotels.com·Expedia)',
+      // 아고다 예약 화면 (2026-12-17 확인): 현장 결제, 조식 포함, 1/11까지 무료 취소.
+      detail:
+        '트윈룸 (금연) 14㎡ · 조식 포함 · 성인 2명 · 아고다 · 체크인 때 호텔에서 35,133엔 결제 (예약한 VISA) · 1/11까지 무료 취소, 1/12부터 환불 불가 · 도시세는 현장에서',
+      paid: {
+        jpy: 35133,
+        basis: '아고다 확정 금액 (2박, 10% 할인 반영) · 체크인 때 호텔에서 결제',
+        on: '2027-01-12',
       },
+      links: [
+        {
+          label: '아고다 내 예약 (취소·변경)',
+          url: 'https://www.agoda.com/ko-kr/account/bookings.html',
+        },
+        { label: '호텔 전화 +81-52-433-4011', url: 'tel:+81524334011' },
+      ],
       night: 'nagoya',
       stayId: 'apa-ekimae',
     },
@@ -175,7 +184,7 @@ export const NAGOYA_2027: Trip = {
       fromTime: '15:00',
       toTime: '10:00',
       detail:
-        '화실 (프라이빗 욕실) · 1박 2식, 저녁은 방에서 · 아고다 비회원 예약 · 1/5 자동 결제 · 1/7 전 무료 취소 (그 뒤 50%, 1/12부터 환불 불가) · 입탕세는 숙소에서',
+        '화실 (프라이빗 욕실) 30㎡ · 1박 2식, 저녁은 방에서 · 금연·트윈 요청함 · 아고다 · 1/5 자동 결제: 39,653엔에 환율 여유 5%를 더한 41,636엔까지 원화로 청구 · 1/6까지 무료 취소 (1/7부터 50%, 1/12부터 환불 불가) · 입탕세는 숙소에서',
       // 아고다 예약 화면(2026-12-14): 총 JPY 39,653, 1/5 환율로 원화 결제. 사용자 "약 32만 원".
       estimate: {
         krw: 326402,
@@ -184,6 +193,13 @@ export const NAGOYA_2027: Trip = {
       },
       night: 'gero',
       stayId: 'fugaku',
+      links: [
+        {
+          label: '아고다 내 예약 (결제·취소)',
+          url: 'https://www.agoda.com/ko-kr/account/bookings.html',
+        },
+        { label: '숙소 전화 +81-576-25-3428', url: 'tel:+81576253428' },
+      ],
     },
     {
       // 아고다 공유 일정 (사용자 2026-12-17). 예약번호·금액은 공유 화면에 없어서 사용자가 앱에서 넣는다.
@@ -195,8 +211,14 @@ export const NAGOYA_2027: Trip = {
       to: '2027-01-16',
       fromTime: '14:00',
       toTime: '11:00',
+      // 아고다 예약 화면 (2026-12-17 확인): 확정·결제 완료, 환불 불가.
       detail:
-        '아고다 예약 · 공유 일정에 같은 예약이 두 번(처리 중·확정됨) 보여요. 중복 결제가 아닌지 아고다 앱에서 확인해 주세요',
+        '스탠다드룸 (싱글베드 2개, 금연) · 20㎡ · 성인 2명 · 아고다 · 환불 불가 · 도시세는 체크인 때 숙소에 내요',
+      paid: {
+        krw: 109880,
+        basis: '아고다 결제 완료 (객실 99,888원 + 세금·봉사료 9,992원)',
+        on: '2026-12-17',
+      },
       night: 'last',
       stayId: 'ibis-styles-nagoya',
       links: [
@@ -205,6 +227,7 @@ export const NAGOYA_2027: Trip = {
           url: 'https://www.agoda.com/trips/shared/b51f5359-d4a1-4068-b46f-af5f6e5c757a',
         },
         { label: '호텔 공식', url: 'https://all.accor.com/hotel/B4F6/index.en.shtml' },
+        { label: '아고다 내 예약', url: 'https://www.agoda.com/ko-kr/account/bookings.html' },
       ],
     },
   ],

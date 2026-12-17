@@ -8,6 +8,7 @@ import {
   mapUrl,
   markBooked,
   mergeBookings,
+  paidMoney,
   parseBooking,
   type BookingView,
   type Stay,
@@ -100,8 +101,12 @@ const monthDay = (iso: string) => `${Number(iso.slice(5, 7))}/${Number(iso.slice
 
 /** What it cost: the real amount when known, else the estimate, with the day it is charged. */
 const moneyLine = (b: BookingView) => {
-  if (b.paid)
-    return `결제 ¥${b.paid.jpy.toLocaleString('ko-KR')}${b.paid.on ? ` · ${monthDay(b.paid.on)} 결제` : ''}`;
+  if (b.paid) {
+    const m = paidMoney(b.paid);
+    const amount =
+      m.cur === 'KRW' ? `${m.n.toLocaleString('ko-KR')}원` : `¥${m.n.toLocaleString('ko-KR')}`;
+    return `결제 ${amount}${b.paid.on ? ` · ${monthDay(b.paid.on)} 결제` : ''}`;
+  }
   if (b.estimate)
     return `예상 약 ${b.estimate.krw.toLocaleString('ko-KR')}원${b.estimate.on ? ` · ${monthDay(b.estimate.on)} 결제 예정` : ''}`;
   return '';
