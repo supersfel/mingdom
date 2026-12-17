@@ -22,8 +22,16 @@ export function dayTimeline(
   ids: readonly string[],
   places: readonly Place[],
 ): TimelineEntry[] {
+  // A meal line naming a place I picked is that place's row already: one line, not two
+  // (사용자 2026-12-17 "중복되는 정보도 있어"). Booked or fixed lines always stay.
+  const picked = places.filter((p) => ids.includes(p.id)).map((p) => p.name.split(' (')[0]!);
+  const shownAsRow = (item: PlanItem) =>
+    item.kind === 'food' &&
+    !item.fixed &&
+    !item.booking &&
+    picked.some((name) => item.title.includes(name));
   const anchors = day.plan
-    .filter((item) => isAnchor(item) && /^\d{1,2}:\d{2}$/.test(item.time))
+    .filter((item) => isAnchor(item) && /^\d{1,2}:\d{2}$/.test(item.time) && !shownAsRow(item))
     .map((item) => ({ kind: 'anchor' as const, time: toMinutes(item.time), item }));
   const busy = anchors.map((a) => ({
     start: a.time,
