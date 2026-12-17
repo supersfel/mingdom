@@ -11,7 +11,8 @@ import {
 const graphqlResponse = {
   data: {
     repository: {
-      issues: { nodes: [{ number: 1, title: 'a' }] },
+      open: { nodes: [{ number: 1, title: 'a' }] },
+      closed: { nodes: [] },
       pullRequests: { nodes: [{ number: 2, title: 'b' }] },
       apps: {
         entries: [
@@ -59,6 +60,28 @@ describe('fetchRepoSnapshot', () => {
     const query = JSON.parse(init.body as string).query as string;
     expect(query).toMatch(/\bbody\b/);
     expect(query).toContain('fieldValueByName(name: "Status")');
+  });
+
+  // #599: only the 100 most recently updated issues came back, so an open issue nobody touched
+  // for a while (the board's In Progress #176) vanished from the home screen.
+  it('asks for open and closed issues apart so an old open issue is never cut off', async () => {
+    const body = structuredClone(graphqlResponse);
+    const repo = body.data.repository as Record<string, unknown>;
+    repo.open = { nodes: [{ number: 176, title: 'old open', updatedAt: '2026-12-08T00:00:00Z' }] };
+    repo.closed = {
+      nodes: [
+        { number: 598, title: 'new closed', updatedAt: '2026-12-17T00:00:00Z' },
+        { number: 500, title: 'mid closed', updatedAt: '2026-12-10T00:00:00Z' },
+      ],
+    };
+    const fetchImpl = mockFetch(body);
+    const snapshot = await fetchRepoSnapshot({ fetchImpl, token: 't', repo: 'o/r' });
+    const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    const query = JSON.parse(init.body as string).query as string;
+    expect(query).toMatch(/open: issues\(first: 100, states: OPEN/);
+    expect(query).toMatch(/closed: issues\(first: 100, states: CLOSED/);
+    // newest first, as before
+    expect(snapshot.issues.map((i) => i.number)).toEqual([598, 500, 176]);
   });
 
   it('returns no project files when apps/ does not exist yet', async () => {

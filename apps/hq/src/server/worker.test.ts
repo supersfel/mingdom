@@ -18,7 +18,12 @@ const env: Env = {
 
 const emptyRepo = {
   data: {
-    repository: { issues: { nodes: [] }, pullRequests: { nodes: [] }, apps: null },
+    repository: {
+      open: { nodes: [] },
+      closed: { nodes: [] },
+      pullRequests: { nodes: [] },
+      apps: null,
+    },
   },
 };
 

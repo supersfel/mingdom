@@ -15,7 +15,7 @@ mingdom의 할 일, PR, 프로젝트 현황을 폰에서 한눈에 보는 대시
 - 배포: https://mingdom-hq.supersfel.workers.dev (Cloudflare Workers 무료, 정적 자산 포함). OAuth App: github.com/settings/applications/4074843
 - 스택: Vite + React + Motion, API는 Hono (로컬은 Node, 배포는 Cloudflare Workers)
 - 로그인: GitHub OAuth, supersfel 계정만 허용. 로그인 사용자의 토큰을 암호화 쿠키에 보관 (서버에 장기 토큰 없음)
-- 데이터 저장소: 없음. GitHub GraphQL API와 `apps/*/PROJECT.md`를 그대로 읽음 (서버에서 10초 캐시, 앱은 화면에 떠 있는 동안 20초마다 새로 봄 → 새 일이 30초 안에 보임)
+- 데이터 저장소: 없음. GitHub GraphQL API와 `apps/*/PROJECT.md`를 그대로 읽음 (서버에서 10초 캐시, 앱은 화면에 떠 있는 동안 20초마다 새로 봄 → 새 일이 30초 안에 보임) · 이슈는 열린 것 100개와 최근 닫힌 것 100개를 따로 가져와 오래 안 건드린 열린 이슈도 빠지지 않음 (#599)
 - 무료 한도 메모: GitHub API 5,000 요청/시간(10초 캐시로 시간당 최대 360), Workers 무료 하루 10만 요청
 
 ## 화면

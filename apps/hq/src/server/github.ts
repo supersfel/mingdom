@@ -23,36 +23,16 @@ const TIMEOUT_MS = 10_000;
 const QUERY = /* GraphQL */ `
   query Dashboard($owner: String!, $name: String!) {
     repository(owner: $owner, name: $name) {
-      issues(first: 100, orderBy: { field: UPDATED_AT, direction: DESC }) {
+      # Open and closed apart (#599): one "100 most recently updated" list dropped open issues
+      # nobody had touched for a while once the repo passed a few hundred issues.
+      open: issues(first: 100, states: OPEN, orderBy: { field: UPDATED_AT, direction: DESC }) {
         nodes {
-          number
-          title
-          url
-          state
-          createdAt
-          updatedAt
-          closedAt
-          body
-          projectItems(first: 3) {
-            nodes {
-              fieldValueByName(name: "Status") {
-                ... on ProjectV2ItemFieldSingleSelectValue {
-                  name
-                }
-              }
-            }
-          }
-          labels(first: 10) {
-            nodes {
-              name
-              color
-            }
-          }
-          closedByPullRequestsReferences(first: 5, includeClosedPrs: true) {
-            nodes {
-              state
-            }
-          }
+          ...IssueFields
+        }
+      }
+      closed: issues(first: 100, states: CLOSED, orderBy: { field: UPDATED_AT, direction: DESC }) {
+        nodes {
+          ...IssueFields
         }
       }
       pullRequests(first: 30, orderBy: { field: UPDATED_AT, direction: DESC }) {
@@ -90,6 +70,36 @@ const QUERY = /* GraphQL */ `
       }
     }
   }
+  fragment IssueFields on Issue {
+    number
+    title
+    url
+    state
+    createdAt
+    updatedAt
+    closedAt
+    body
+    projectItems(first: 3) {
+      nodes {
+        fieldValueByName(name: "Status") {
+          ... on ProjectV2ItemFieldSingleSelectValue {
+            name
+          }
+        }
+      }
+    }
+    labels(first: 10) {
+      nodes {
+        name
+        color
+      }
+    }
+    closedByPullRequestsReferences(first: 5, includeClosedPrs: true) {
+      nodes {
+        state
+      }
+    }
+  }
 `;
 
 interface TreeEntry {
@@ -101,7 +111,8 @@ interface TreeEntry {
 interface QueryResult {
   data?: {
     repository: {
-      issues: { nodes: RawIssue[] };
+      open: { nodes: RawIssue[] };
+      closed: { nodes: RawIssue[] };
       pullRequests: { nodes: RawPullRequest[] };
       apps: { entries: TreeEntry[] } | null;
     } | null;
@@ -152,7 +163,9 @@ export async function fetchRepoSnapshot({
   });
 
   return {
-    issues: repository.issues.nodes,
+    issues: [...repository.open.nodes, ...repository.closed.nodes].sort((a, b) =>
+      (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''),
+    ),
     pullRequests: repository.pullRequests.nodes,
     projectFiles,
   };
