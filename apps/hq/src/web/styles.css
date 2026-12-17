@@ -6479,6 +6479,17 @@ a.gpins__btn {
   font-weight: 600;
   color: var(--green-text);
 }
+/* 다른 계정으로 한 예약 (#576): 일정 줄에서도 바로 보이게. */
+.day-booked__other {
+  grid-column: 2;
+  justify-self: start;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  font-size: 12px;
+  font-weight: 800;
+}
 .booked__ticket {
   display: grid;
   gap: 8px;

@@ -2268,6 +2268,21 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
     });
   });
 
+  it('marks a booking made on the other account in 이날 예약한 것 (#576, 사용자 2026-12-17)', async () => {
+    stubApi();
+    show('2026-12-03', {
+      ...train,
+      bookings: train.bookings!.map((b) =>
+        b.id === 'hida-5' ? { ...b, site: '아고다', account: { other: true } } : b,
+      ),
+    });
+    await openTrip(userEvent.setup());
+    const today = await screen.findByRole('region', { name: '오늘 예약한 것' });
+    expect(within(today).getByRole('button', { name: /특급 히다 5호/ })).toHaveTextContent(
+      '다른 계정',
+    );
+  });
+
   it('opens the train stop as a ticket: route, seat, steps, links — not a wall of text', async () => {
     stubApi();
     const user = userEvent.setup();
