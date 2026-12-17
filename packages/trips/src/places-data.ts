@@ -485,11 +485,18 @@ const BASE: Place[] = [
     blurb: '사카에의 긴 공원. 카페·산책.',
     stay: 60,
     slot: 'afternoon',
-    note: TBD,
+    hours: '무휴·무료 (공원)',
+    note: '공원 안 가게·카페는 가게마다 영업시간이 달라요 (Aichi Now).',
     map: '久屋大通公園',
     coord: { lat: 35.16871, lng: 136.90838, source: wiki('久屋大通公園') },
-    sources: [{ label: '위키백과', url: wiki('久屋大通公園') }],
-    checked: CHECKED,
+    sources: [
+      { label: '위키백과', url: wiki('久屋大通公園') },
+      {
+        label: 'Aichi Now (무휴·입장 무료)',
+        url: 'https://aichinow.pref.aichi.jp/spots/detail/924/',
+      },
+    ],
+    checked: '2026-12-18',
   },
   {
     id: 'nagoya-station',
@@ -1069,6 +1076,7 @@ const BASE: Place[] = [
     blurb: '눈 덮인 갓쇼즈쿠리 마을. 하루 코스.',
     stay: 240,
     slot: 'morning',
+    hours: '8:00–17:00 (당일 방문 기준, 밤 관광은 안 돼요) · 공개 민가·가게는 저마다 달라요',
     note: '라이트업은 1/11·1/17·1/24·1/31 예약제 — 1/12~16 여행 기간에는 열리지 않음. 눈 오는 겨울이라 버스 시간 여유 필요.',
     access: {
       text: '메이테쓰 버스센터에서 고속버스 약 2시간 30분 → 시라카와고 버스터미널',
@@ -1080,8 +1088,9 @@ const BASE: Place[] = [
       { label: '관광협회 교통', url: 'https://shirakawa-go.gr.jp/access/' },
       { label: '노히버스 라이트업', url: 'https://www.nouhibus.co.jp/shirakawa_lightup_2027/' },
       { label: '오야도 하치베에', url: 'https://oyadohachibei.com/area/shirakawago-lightup-2027/' },
+      { label: '루루부 (8~17시·밤 관광 불가)', url: 'https://rurubu.jp/andmore/spot/80021526' },
     ],
-    checked: CHECKED,
+    checked: '2026-12-18',
   },
   {
     id: 'shirakawago-tour',
@@ -1153,6 +1162,7 @@ const BASE: Place[] = [
     stay: 45,
     slot: 'afternoon',
     price: '무료',
+    hours: '겨울엔 닫혀요',
     note: '기후현 관광 공식 페이지는 겨울엔 닫힘. 라이트업 날만 예약제로 여는지는 확인 못 함 — 라이트업 예약 안내에서 확인. 마을에서 걸어서 약 20~30분(눈길), 셔틀 약 10분.',
     checkDates: {
       '2027-01-12': WINTER_OGIMACHI,
@@ -1299,13 +1309,18 @@ const BASE: Place[] = [
     blurb: '일본 3대 명천. 숙소 온천 + 거리 산책.',
     stay: 120,
     slot: 'evening',
-    note: '공영 온천 시라사기노유: 10:00–20:45 (접수 20:00까지) · 어른 470엔 · 수요일 휴무 (공휴일이면 금요일). 숙소 온천과 족욕은 숙소·현장 안내를 따라요.',
+    hours: '거리·족욕은 늘 열려 있어요',
+    note: '사기노 아시유(족욕)는 24시간 무료. 공영 온천 시라사기노유: 10:00–20:45 (접수 20:00까지) · 어른 470엔 · 수요일 휴무 (공휴일이면 금요일). 숙소 온천과 족욕은 숙소·현장 안내를 따라요.',
     map: '下呂温泉街',
     coord: { lat: 35.80889, lng: 137.24358, source: wiki('下呂温泉') },
     sources: [
       { label: '게로 관광협회 · 시라사기노유', url: 'https://www.gero-spa.com/spot/detail_3.html' },
+      {
+        label: 'NTA (사기노 아시유 24시간)',
+        url: 'https://www.nta.co.jp/akafu/east/theme/onsen/gero/',
+      },
     ],
-    checked: '2026-12-15',
+    checked: '2026-12-18',
   },
   // ── 게로 · 먹거리 (#399, 2026-12-10 확인) ──
   {
