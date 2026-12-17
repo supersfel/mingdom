@@ -115,3 +115,13 @@ describe('이미 유튜브픽인 식사 (#568 화면 확인)', () => {
     ).toBeUndefined();
   });
 });
+
+describe('유튜브픽 사진 (사용자 2026-12-17 "유튜브픽은 사진도 없고")', () => {
+  it('gives every 유튜브픽 a free-license photo, marked when it is not the shop itself', () => {
+    for (const p of PLACES.filter((x) => x.youtube)) {
+      expect(p.photo, p.id).toBeDefined();
+      expect(p.photo!.license, p.id).toMatch(/^CC/);
+      if (p.id !== 'yabaton') expect(p.photo!.subject, p.id).toMatch(/음식 · /);
+    }
+  });
+});
