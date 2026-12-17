@@ -14,3 +14,9 @@ describe('바텀시트 스크롤 (#583, 사용자 2026-12-17 "여기서 스크�
     expect(rule('.sheet__handle')).toMatch(/touch-action:\s*none/);
   });
 });
+
+describe('화면 제목 줄바꿈 (#601)', () => {
+  it('wraps the big screen title between words, never inside one ("있어 / 요")', () => {
+    expect(rule('.screen-header h1')).toMatch(/word-break:\s*keep-all/);
+  });
+});
