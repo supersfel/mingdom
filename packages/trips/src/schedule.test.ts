@@ -234,3 +234,25 @@ describe('meal ideas under a meal that already names its place (#487)', () => {
     expect(ideas.length).toBeGreaterThan(0);
   });
 });
+
+describe('식사 줄과 같은 가게를 고르면 한 줄만 (사용자 2026-12-17 "중복되는 정보도 있어")', () => {
+  const day1 = NAGOYA_2027.days[0]!;
+  it('drops the meal line once I picked the place it names', () => {
+    const before = dayTimeline(day1, [], PLACES);
+    expect(before.some((e) => e.kind === 'anchor' && e.item.title.includes('야마짱'))).toBe(true);
+    const after = dayTimeline(day1, ['yamachan-honten'], PLACES);
+    expect(after.some((e) => e.kind === 'anchor' && e.item.title.includes('야마짱'))).toBe(false);
+    expect(after.filter((e) => e.kind === 'place' && e.row.id === 'yamachan-honten')).toHaveLength(
+      1,
+    );
+  });
+  it('keeps booked or fixed lines even when they name a picked place', () => {
+    const day: Day = {
+      ...day1,
+      plan: [{ time: '18:30', title: '저녁 · 세카이노 야마짱 본점', kind: 'food', fixed: true }],
+    };
+    expect(dayTimeline(day, ['yamachan-honten'], PLACES).some((e) => e.kind === 'anchor')).toBe(
+      true,
+    );
+  });
+});
