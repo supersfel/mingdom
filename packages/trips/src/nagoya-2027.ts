@@ -42,6 +42,7 @@ export const NAGOYA_2027: Trip = {
     },
     {
       id: 'apa',
+      charge: { on: '2027-01-12', amount: '¥35,133', card: 'VISA', how: '체크인 때 호텔에서' },
       site: '아고다',
       cancel: { freeUntil: '2027-01-11' },
       kind: 'stay',
@@ -181,6 +182,12 @@ export const NAGOYA_2027: Trip = {
     },
     {
       id: 'fugaku',
+      charge: {
+        on: '2027-01-05',
+        amount: '최대 ¥41,636 (원화 청구)',
+        card: '다른 아고다 계정에 등록한 카드',
+        how: '자동 결제',
+      },
       // 게로 숙소만 아고다 다른 계정으로 예약 (사용자 2026-12-17).
       site: '아고다',
       account: { other: true },

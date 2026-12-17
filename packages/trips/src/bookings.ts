@@ -46,6 +46,8 @@ export interface TripBooking {
   account?: { other: boolean };
   /** Last day to cancel for free (YYYY-MM-DD), or no refund at all. */
   cancel?: { freeUntil: string } | { none: true };
+  /** Money still to go out (YYYY-MM-DD), how and on which card (사용자 2026-12-17). */
+  charge?: Charge;
 }
 
 /** A booking saved on our server (scope `booking:<night|id|other>`). */
@@ -86,9 +88,18 @@ export interface BookingView {
   account?: { other: boolean };
   /** Last day to cancel for free (YYYY-MM-DD), or no refund at all. */
   cancel?: { freeUntil: string } | { none: true };
+  /** Money still to go out (YYYY-MM-DD), how and on which card (사용자 2026-12-17). */
+  charge?: Charge;
 }
 
 /** Paid in yen (JR) or in won (아고다 원화 결제, #573). */
+export interface Charge {
+  on: string;
+  amount: string;
+  card: string;
+  how: string;
+}
+
 export type PaidAmount = ({ jpy: number; krw?: never } | { krw: number; jpy?: never }) & {
   basis: string;
   on?: string;
@@ -152,6 +163,7 @@ export function mergeBookings(
       ...(k.site ? { site: k.site } : {}),
       ...(k.account ? { account: k.account } : {}),
       ...(k.cancel ? { cancel: k.cancel } : {}),
+      ...(k.charge ? { charge: k.charge } : {}),
     };
   });
   for (const e of saved) {

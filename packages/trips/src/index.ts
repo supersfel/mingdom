@@ -23,5 +23,6 @@ export * from './stay-reach.ts';
 export * from './booking.ts';
 export * from './bookings.ts';
 export * from './booking-chips.ts';
+export * from './payments.ts';
 export * from './notes.ts';
 export * from './kml.ts';
