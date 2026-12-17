@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { recentReels } from './recent.ts';
+import { nextFormat, recentReels } from './recent.ts';
 
 const rel = (tag: string, name: string, created_at: string) => ({
   tag_name: tag,
@@ -102,5 +102,29 @@ describe('publishBlock (#547): no more than the day plan, one reel per slot', ()
     const { publishBlock } = await import('./recent.ts');
     const list = [{ title: 'a', at: '2026-12-16T03:10:00Z', format: 'story' }];
     expect(publishBlock(list, new Date('2026-12-16T03:51:00Z'), 3)).toBeNull();
+  });
+});
+
+describe('nextFormat (#603)', () => {
+  const r = (format: string, at = '2026-12-16T00:00:00Z') => ({ title: 't', at, format });
+  const now = new Date('2026-12-17T12:00:00Z');
+  const formats = { card: 0.2, story: 0.5, top3: 0, toon: 0.3 };
+
+  it('picks the format furthest below its share in the last 7 days, so toon is not starved', () => {
+    const list = [...Array(9)].map(() => r('story')).concat([r('card'), r('card')]);
+    expect(nextFormat(formats, list, now)).toBe('toon');
+  });
+
+  it('never picks a format with zero share', () => {
+    expect(nextFormat({ card: 0, story: 1, top3: 0, toon: 0 }, [], now)).toBe('story');
+  });
+
+  it('on an empty week takes the biggest share', () => {
+    expect(nextFormat(formats, [], now)).toBe('story');
+  });
+
+  it('skips toon once two were drawn today (free art quota)', () => {
+    const list = [r('toon', '2026-12-17T01:00:00Z'), r('toon', '2026-12-17T05:00:00Z')];
+    expect(nextFormat({ card: 0, story: 0.1, top3: 0, toon: 0.9 }, list, now)).toBe('story');
   });
 });

@@ -53,3 +53,26 @@ export function publishBlock(list: RecentReel[], now: Date, perDay: number): str
   });
   return recent ? `같은 시간대에 이미 올렸어요: ${recent.title}` : null;
 }
+
+/** Toon panels come from the free Workers AI quota: two reels a day at most (#545). */
+const TOON_PER_DAY = 2;
+
+/**
+ * Which format the next automatic reel should be (#603): the one furthest below its strategy share
+ * over the last 7 days, so a new format like toon actually gets made. Zero-share formats are never
+ * picked; ties go to the bigger share. PC and cloud runs both use this.
+ */
+export function nextFormat(formats: Record<string, number>, list: RecentReel[], now: Date): string {
+  const count = (f: string) => list.filter((r) => r.format === f).length;
+  const today = kstDay(now.getTime());
+  const toonToday = list.filter(
+    (r) => r.format === 'toon' && kstDay(Date.parse(r.at)) === today,
+  ).length;
+  const n = list.length + 1;
+  const candidates = Object.entries(formats).filter(
+    ([f, w]) => w > 0 && !(f === 'toon' && toonToday >= TOON_PER_DAY),
+  );
+  if (candidates.length === 0) return 'story';
+  candidates.sort(([a, wa], [b, wb]) => wb * n - count(b) - (wa * n - count(a)) || wb - wa);
+  return candidates[0]![0];
+}

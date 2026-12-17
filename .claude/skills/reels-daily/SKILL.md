@@ -44,7 +44,7 @@ pnpm -s youtube:stats; pnpm -s ops:report   # 릴스별 조회 갱신 + 채널 �
 cat out/ops/strategy.json   # 하루 개수(perDay)·형식 비중(formats)·실험 (#423, 주간 회고 reels-ops가 정함)
 ```
 
-- 오늘 만들 개수와 형식은 **strategy.json을 따른다**. 형식은 비중대로 고르되 최근 7일 형식 분포가 비중에서 많이 벗어나 있으면 모자란 형식을 고른다. `experiments`에 적힌 실험이 있으면 오늘 대본에 반영한다.
+- 오늘 만들 개수와 형식은 **strategy.json을 따른다**. 형식은 `pnpm -s recent`의 **`next`를 그대로 쓴다** (#603: 비중 대비 최근 7일에 가장 모자란 형식. PC가 형식을 직접 고르다 만화 썰 `toon`이 7일째 0개였다). `toon`이면 reels-style 3-1대로 컷마다 `art`를 쓴다 (그림은 `toon-art`가 PC의 `wrangler login`으로 그림, 하루 2개까지). `experiments`에 적힌 실험이 있으면 오늘 대본에 반영한다.
 - **월요일 첫 실행이면 주간 회고를 먼저 한다**: `.claude/skills/reels-ops` 절차대로 분석하고 `ops:decide`로 결정을 기록한다 (이번 주 일지 #424에 월요일 날짜 결정이 이미 있으면 건너뜀). 그 뒤 새 strategy.json으로 오늘 릴스를 만든다.
 - 유튜브 연결 전(`not connected`)이면 건너뛴다. 인스타·틱톡 수치는 `.claude/skills/reels-stats`.
 
@@ -52,7 +52,7 @@ cat out/ops/strategy.json   # 하루 개수(perDay)·형식 비중(formats)·실
 
 ```bash
 pnpm -s collect             # out/topics/<시각>.json
-pnpm -s recent              # 최근 7일에 만든 릴스 제목 + 오늘 개수
+pnpm -s recent              # 최근 7일에 만든 릴스 제목 + 오늘 개수 + next(만들 형식)
 ```
 
 - **자동 릴스는 클라우드(reels-cloud)가 주 담당이다** (#538): PC 예약 실행과 클라우드 실행이 같은 시각(08·12·18시쯤)에 돌아 둘 다 `today < perDay`를 보고 하나씩 만들어 하루 계획을 넘겼다 (12/15 4개, 12/16 08시 2개). 그래서 PC는 **오늘 Reels 워크플로 수동 실행(`workflow_dispatch`)이 실패했거나, 지금보다 40분 넘게 지난 클라우드 시각(08:10·12:10·18:10) 수보다 `today`가 적을 때만** 자동 릴스를 1개 만든다. 아니면 요청만 처리한다.
