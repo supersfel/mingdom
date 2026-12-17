@@ -168,7 +168,7 @@ describe('GET /api/overview', () => {
     ]);
   });
 
-  it('lets only our own apps and Google Maps (the trip map) load inside a frame', async () => {
+  it('lets only our own apps, Google Maps (the trip map) and YouTube scenes (#568) load inside a frame', async () => {
     const app = createApp({ repo: 'o/r', loadSnapshot: async () => snapshot, now });
     const csp = (await app.request('/anything')).headers.get('content-security-policy') ?? '';
     const frameSrc = csp.split(';').find((d) => d.trim().startsWith('frame-src')) ?? '';
@@ -176,6 +176,7 @@ describe('GET /api/overview', () => {
       'https://*.supersfel.workers.dev',
       'https://maps.google.com',
       'https://www.google.com',
+      'https://www.youtube-nocookie.com',
     ]);
   });
 });

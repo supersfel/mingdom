@@ -510,7 +510,7 @@ export function PlaceDetail({
           <b>추천 {place.rank.n}위</b> {place.rank.why}
         </p>
       )}
-      {place.youtube && <YoutubeNote pick={place.youtube} />}
+      {place.youtube && <YoutubeNote pick={place.youtube} name={place.name} />}
       <PlaceReviews place={place} />
       {status.kind !== 'open' && <p className="pd__why">{status.why}</p>}
       {review && (
@@ -851,14 +851,40 @@ export function PlaceRow({
 }
 
 /** 유튜브픽 (#564): what the YouTuber said there, and the moment in the video. */
-function YoutubeNote({ pick }: { pick: YoutubePick }) {
+function YoutubeNote({ pick, name }: { pick: YoutubePick; name: string }) {
   const mm = Math.floor(pick.at / 60);
   const ss = String(pick.at % 60).padStart(2, '0');
+  // No free photos of these shops: the shop's own scene in the video stands in (#568), loaded only on tap.
+  const [playing, setPlaying] = useState(false);
+  const short = name.split(' (')[0];
   return (
     <section className="pd__yt" aria-label="유튜브픽 후기">
       <p className="pd__yt-head">
         <b>▶ 유튜브픽</b> {pick.channel} 후기
       </p>
+      {playing ? (
+        <div className="pd__yt-scene">
+          <iframe
+            title={`${short} 장면`}
+            src={`https://www.youtube-nocookie.com/embed/${pick.videoId}?start=${pick.at}&autoplay=1&playsinline=1&rel=0`}
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+      ) : (
+        <button type="button" className="pd__yt-play" onClick={() => setPlaying(true)}>
+          <span className="pd__yt-play-icon" aria-hidden>
+            ▶
+          </span>
+          <span>
+            <b>가게 장면 보기</b>
+            <small>
+              {mm}:{ss}부터 · 여기서 바로 재생
+            </small>
+          </span>
+        </button>
+      )}
       {pick.missed && <p className="pd__yt-missed">{pick.missed}</p>}
       <ul>
         {pick.said.map((line) => (

@@ -1,4 +1,4 @@
-import { rangesOn } from './timeline.ts';
+import { distanceKm, rangesOn } from './timeline.ts';
 import { placeStatus, type Place } from './places.ts';
 import type { Day, PlanItem } from './plan.ts';
 import { scheduleDay, toMinutes, type Row } from './timeline.ts';
@@ -121,7 +121,7 @@ export function mealIdeas(
   if (/료칸|호텔 조식|숙소 (저녁|아침|식사)/.test(title)) return [];
   const meal = MEALS.find((m) => m.word.test(title));
   if (!meal) return [];
-  return fillersFor(
+  const all = fillersFor(
     places.filter(
       (p) =>
         (p.category === 'food' || p.category === 'cafe') &&
@@ -133,6 +133,37 @@ export function mealIdeas(
     area,
     date,
     Infinity,
-    limit,
+    Infinity,
   );
+  // One 유튜브픽 leads each meal where one fits (#568, 사용자 2026-12-17): open that day, same area.
+  const yt = all.find((p) => p.youtube);
+  const rest = all.filter((p) => !p.youtube);
+  return (yt ? [yt, ...rest] : rest).slice(0, limit);
+}
+
+/**
+ * The 유튜브픽 to offer beside a meal (#568, 사용자 2026-12-17 "장소 생각해서 언제 먹으면 좋을지"):
+ * fits the meal, open that day, closest to where the meal happens. None for the inn's meals or a
+ * meal that already is one of them.
+ */
+export function youtubeNear(
+  places: readonly Place[],
+  date: string,
+  title: string,
+  near?: Place,
+): Place | undefined {
+  if (/료칸|호텔 조식|숙소 (저녁|아침|식사)/.test(title)) return undefined;
+  const meal = MEALS.find((m) => m.word.test(title));
+  if (!meal) return undefined;
+  const picks = places.filter((p) => p.youtube);
+  if (picks.some((p) => title.includes(p.name.split(' (')[0]!.trim()))) return undefined;
+  const fit = picks.filter(
+    (p) =>
+      meal.slots.includes(p.slot ?? 'afternoon') &&
+      (!near || p.area === near.area) &&
+      placeStatus(p, date).kind !== 'closed',
+  );
+  if (!near) return fit[0];
+  const d = (p: Place) => distanceKm(near, p) ?? Infinity;
+  return [...fit].sort((a, b) => d(a) - d(b))[0];
 }

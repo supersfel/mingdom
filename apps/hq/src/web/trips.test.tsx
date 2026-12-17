@@ -1387,7 +1387,42 @@ describe('trips tab', () => {
         'href',
         'https://youtu.be/qWfwRNz65yI?t=1376',
       );
+      // 사진 대신 그 가게 장면을 바로 (#568): 누르면 그 시각부터 재생, 누르기 전엔 영상을 안 불러요.
+      expect(within(pick).queryByTitle(/도모요시 장면/)).toBeNull();
+      await user.click(within(pick).getByRole('button', { name: /가게 장면 보기/ }));
+      const frame = within(pick).getByTitle(/장면/);
+      expect(frame.getAttribute('src')).toBe(
+        'https://www.youtube-nocookie.com/embed/qWfwRNz65yI?start=1376&autoplay=1&playsinline=1&rel=0',
+      );
     });
+  });
+
+  it('offers the nearest 유튜브픽 beside a meal in the day, even a meal that names its place (#568)', async () => {
+    stubApi();
+    const user = userEvent.setup();
+    const withMeal: Trip = {
+      ...trip,
+      days: trip.days.map((d, i) =>
+        i === 0
+          ? {
+              ...d,
+              plan: [
+                ...d.plan,
+                { time: '12:00', title: '점심 · 성 근처', kind: 'food', area: 'nagoya' },
+              ],
+            }
+          : d,
+      ),
+    };
+    show('2026-12-03', withMeal);
+    await openTrip(user);
+    const line = await screen.findByRole('button', {
+      name: /유튜브픽 (근처|추천): /,
+    });
+    await user.click(line);
+    expect(await screen.findByRole('region', { name: '유튜브픽 후기' })).toHaveTextContent(
+      '가오니의 메뉴판GAONI',
+    );
   });
 
   describe('숙소 (사용자 2026-12-10, 2026-12-14)', () => {

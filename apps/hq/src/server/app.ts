@@ -199,6 +199,8 @@ export function createApp({
           'https://*.supersfel.workers.dev',
           'https://www.google.com',
           'https://maps.google.com',
+          // 유튜브픽 가게 장면 (#568): 개인정보 보호 모드 도메인만.
+          'https://www.youtube-nocookie.com',
         ],
         frameAncestors: ["'none'"],
         baseUri: ["'none'"],
