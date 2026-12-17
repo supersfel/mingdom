@@ -22,5 +22,6 @@ export const TRIPS: Trip[] = [NAGOYA_2027];
 export * from './stay-reach.ts';
 export * from './booking.ts';
 export * from './bookings.ts';
+export * from './booking-chips.ts';
 export * from './notes.ts';
 export * from './kml.ts';

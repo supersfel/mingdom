@@ -1468,7 +1468,10 @@ describe('trips tab', () => {
       const first = screen.getByRole('region', { name: '첫 2박 · 1/12 · 1/13' });
       const card = within(first).getByRole('article', { name: '아파 호텔 나고야에키마에 예약' });
       expect(card).toHaveTextContent('✓ 예약 완료');
-      expect(card).toHaveTextContent('1/12(화) 15:00 → 1/14(목) 10:00');
+      // 체크인 → 체크아웃 크게, 몇 박인지 (#576)
+      expect(card).toHaveTextContent('1/12(화) 체크인');
+      expect(card).toHaveTextContent('1/14(목) 체크아웃');
+      expect(card).toHaveTextContent('2박');
       expect(card).toHaveTextContent('트윈룸 (금연) · 아고다');
       // the other hotels and the map wait behind one row
       expect(within(first).queryByRole('region', { name: /지도$/ })).toBeNull();
@@ -2235,7 +2238,10 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
       await user.click(await screen.findByRole('button', { name: '아파 호텔 체크인 자세히 보기' }));
       const card = await screen.findByRole('article', { name: '아파 호텔 나고야에키마에 예약' });
       expect(card).toHaveTextContent('✓ 예약 완료');
-      expect(card).toHaveTextContent('1/12(화) 15:00 → 1/14(목) 10:00');
+      // 체크인 → 체크아웃 크게, 몇 박인지 (#576)
+      expect(card).toHaveTextContent('1/12(화) 체크인');
+      expect(card).toHaveTextContent('1/14(목) 체크아웃');
+      expect(card).toHaveTextContent('2박');
       expect(within(card).getByRole('button', { name: /예약번호 7788123/ })).toBeInTheDocument();
       expect(within(card).getByRole('link', { name: '예약 보기' })).toHaveAttribute(
         'href',
@@ -2258,7 +2264,7 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
       await user.click(within(today).getByRole('button', { name: /아파 호텔/ }));
       expect(
         await screen.findByRole('article', { name: '아파 호텔 나고야에키마에 예약' }),
-      ).toHaveTextContent('예약번호 7788123');
+      ).toHaveTextContent('7788123');
     });
   });
 
@@ -2277,7 +2283,9 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
     expect(ticket).toHaveTextContent('11:29');
     expect(ticket).toHaveTextContent('1시간 50분');
     expect(within(ticket).getByText('6호차 7번 A·B석')).toBeInTheDocument();
-    expect(within(sheet).getAllByRole('listitem')).toHaveLength(2);
+    expect(
+      within(within(sheet).getByRole('list', { name: '당일 순서' })).getAllByRole('listitem'),
+    ).toHaveLength(2);
     expect(within(sheet).getByRole('link', { name: '예약 확인·변경·환불' })).toBeInTheDocument();
     expect(sheet).toHaveTextContent('왼쪽 창가(A)가 강 쪽');
     expect(ticket).not.toHaveTextContent('집합');

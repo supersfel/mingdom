@@ -41,6 +41,11 @@ export interface TripBooking {
   /** What to do on the day, in order (사용자 2026-12-15 "당일에 역에서 뭐 해야 하는지"). */
   steps?: string[];
   links?: BookingLink[];
+  /** Where it was booked ("아고다", "JR서일본"); `other` = not the usual account (#576). */
+  site?: string;
+  account?: { other: boolean };
+  /** Last day to cancel for free (YYYY-MM-DD), or no refund at all. */
+  cancel?: { freeUntil: string } | { none: true };
 }
 
 /** A booking saved on our server (scope `booking:<night|id|other>`). */
@@ -76,6 +81,11 @@ export interface BookingView {
   paid?: PaidAmount;
   steps?: string[];
   links?: BookingLink[];
+  /** Where it was booked ("아고다", "JR서일본"); `other` = not the usual account (#576). */
+  site?: string;
+  account?: { other: boolean };
+  /** Last day to cancel for free (YYYY-MM-DD), or no refund at all. */
+  cancel?: { freeUntil: string } | { none: true };
 }
 
 /** Paid in yen (JR) or in won (아고다 원화 결제, #573). */
@@ -139,6 +149,9 @@ export function mergeBookings(
       ...(k.paid ? { paid: k.paid } : {}),
       ...(k.steps?.length ? { steps: k.steps } : {}),
       ...(k.links?.length ? { links: k.links } : {}),
+      ...(k.site ? { site: k.site } : {}),
+      ...(k.account ? { account: k.account } : {}),
+      ...(k.cancel ? { cancel: k.cancel } : {}),
     };
   });
   for (const e of saved) {
