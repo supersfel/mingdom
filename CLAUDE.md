@@ -178,6 +178,7 @@ pnpm --filter @mingdom/<name> test   # 특정 패키지만
 - 웹을 열고 조작하는 일(로그인된 사이트 사용, 배포 확인, UI 스크린샷, 폼 입력)은 **ego-browser 스킬(ego lite)**을 기본으로 쓴다. 내장 브라우저는 ego가 안 될 때만.
   - 이유: 사용자의 로그인 상태를 그대로 쓸 수 있다.
 - CLI: `ego-browser` (PowerShell에서 안 잡히면 PATH를 다시 읽는다). 스크립트는 scratchpad에 UTF-8 `.mjs`로 쓰고 `ego-browser nodejs -e "await import('file:///C:/.../round-01.mjs')"`로 실행한다.
+- **소리는 항상 끈다** (사용자 지시 2026-12-17: "너가 실행할 때는 음소거, 진짜 놀랐네"). 페이지를 열면(`goto`·클릭으로 이동) 바로 `const { quiet } = await import('file:///C:/Users/jmg08/ego/quiet.mjs'); await quiet(page);`로 영상·오디오를 음소거·정지한다. 유튜브 영상 페이지(`/watch`, `/shorts`)는 꼭 필요할 때만 열고, 지표·댓글은 API나 스튜디오로 본다.
 - 사이트 로그인이 필요하면 `task.handOff()` 후 사용자에게 로그인을 부탁한다. 비밀번호·토큰은 Claude가 입력하지 않는다.
 - 권한 부여(OAuth "Authorize", 약관 동의), 결제, 삭제 같은 클릭은 사용자가 채팅으로 허락한 경우에만 한다.
 
