@@ -1266,6 +1266,11 @@ function ScheduleView({
                     {numberOf(b.id) && (
                       <span className="day-booked__no">예약번호 {numberOf(b.id)}</span>
                     )}
+                    {bookings.find((k) => k.id === b.id)?.account?.other && (
+                      <span className="day-booked__other">
+                        ⚠ {bookings.find((k) => k.id === b.id)?.site ?? ''} 다른 계정
+                      </span>
+                    )}
                     <span className="day-booked__more" aria-hidden="true">
                       ›
                     </span>

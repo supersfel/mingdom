@@ -56,6 +56,17 @@ if ! gh pr checks "$url" --watch --interval 10 >/dev/null; then
   # The watch can end early on a network hiccup (2026-12-09, #359): trust only the final state.
   sleep 5
   final=$(gh pr checks "$url" 2>&1 || true)
+  # GraphQL rate limit (2026-12-17, #587): ask the REST API for this commit's check runs instead.
+  if grep -q 'rate limit' <<<"$final"; then
+    sha=$(git rev-parse HEAD)
+    for _ in $(seq 1 60); do
+      states=$(gh api "repos/supersfel/mingdom/commits/$sha/check-runs" \
+        --jq '.check_runs[] | (.status + " " + (.conclusion // ""))' 2>/dev/null || true)
+      [ -n "$states" ] && ! grep -qv '^completed' <<<"$states" && break
+      sleep 10
+    done
+    final=$(sed -E 's/^completed (success|skipped|neutral)$/x\tpass/; s/^completed .*/x\tfail/; s/^[a-z_]+ $/x\tpending/' <<<"$states")
+  fi
   if grep -qE $'\t(fail|pending)' <<<"$final" || ! grep -qE $'\tpass' <<<"$final"; then
     die "CI failed: $url"
   fi
