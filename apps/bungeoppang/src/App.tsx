@@ -84,11 +84,12 @@ export function App() {
   );
 
   // Customers come and go on a one-second clock. While the mold is shut (or the app is out of
-  // sight, or folded shut in fold mode) the shop is paused: nobody new arrives and those waiting lose no patience.
+  // sight, folded shut in fold mode, or covered by the shop/records/settings sheet, #611) the shop
+  // is paused: nobody new arrives and those waiting lose no patience.
   const gameRef = useRef(game);
   gameRef.current = game;
   const foldedRef = useRef(false);
-  foldedRef.current = fold.hidden || (foldMode && fold.closed);
+  foldedRef.current = fold.hidden || (foldMode && fold.closed) || sheet !== null;
   const lastSpawn = useRef(Date.now());
   const lastTick = useRef(Date.now());
   useEffect(() => {
