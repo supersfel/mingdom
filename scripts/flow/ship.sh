@@ -34,51 +34,43 @@ bash scripts/check-local.sh
 
 echo "== 2/6 PR"
 git push -q -u origin HEAD
+# Every GitHub call here is REST: the GraphQL limit ("API rate limit already exceeded") stopped
+# ship at the comment and merge steps even with plenty left (2026-12-17, #587 → #588).
+repo="repos/$OWNER/mingdom"
 # Reuse only an OPEN pull request: a branch name used before (merged long ago) must not
 # make this ship "merge" that old PR and drop the new commits (2026-12-03, #126 vs #106).
-url=$(gh pr view --json url,state --jq 'select(.state == "OPEN") | .url' 2>/dev/null || true)
-if [ -z "$url" ]; then
-  url=$(gh pr create --base main --title "$title" --body-file "$body" | tail -1)
+num=$(gh api "$repo/pulls?state=open&head=$OWNER:$branch" --jq '.[0].number // empty')
+if [ -z "$num" ]; then
+  num=$(gh api "$repo/pulls" -f base=main -f head="$branch" -f title="$title" -F body=@"$body" --jq .number)
 fi
+[ -n "$num" ] || die "could not open a pull request for $branch"
+url="https://github.com/$OWNER/mingdom/pull/$num"
 echo "$url"
 
 echo "== 3/6 셀프리뷰 코멘트"
-gh pr comment "$url" --body-file "$review" >/dev/null
+gh api "$repo/issues/$num/comments" -F body=@"$review" --jq .id >/dev/null
 
 echo "== 4/6 CI"
-# Checks take a few seconds to register after the push.
-for _ in $(seq 1 30); do
-  out=$(gh pr checks "$url" 2>&1 || true)
-  grep -qE $'\t(pass|fail|pending)' <<<"$out" && break
-  sleep 4
+# Waits on this commit's check runs (up to 30 minutes). A network hiccup on one poll just
+# counts as "still waiting" (2026-12-09, #359); only the verdict ends the wait.
+sha=$(git rev-parse HEAD)
+verdict=pending
+for _ in $(seq 1 180); do
+  runs=$(gh api "$repo/commits/$sha/check-runs?per_page=100" --jq '.check_runs' 2>/dev/null || echo '[]')
+  verdict=$(node -e "import('./packages/utils/src/ci-verdict.ts').then((m) => console.log(m.ciVerdict(JSON.parse(require('fs').readFileSync(0, 'utf8')))))" <<<"$runs")
+  [ "$verdict" = pending ] || break
+  sleep 10
 done
-if ! gh pr checks "$url" --watch --interval 10 >/dev/null; then
-  # The watch can end early on a network hiccup (2026-12-09, #359): trust only the final state.
-  sleep 5
-  final=$(gh pr checks "$url" 2>&1 || true)
-  # GraphQL rate limit (2026-12-17, #587): ask the REST API for this commit's check runs instead.
-  if grep -q 'rate limit' <<<"$final"; then
-    sha=$(git rev-parse HEAD)
-    for _ in $(seq 1 60); do
-      states=$(gh api "repos/supersfel/mingdom/commits/$sha/check-runs" \
-        --jq '.check_runs[] | (.status + " " + (.conclusion // ""))' 2>/dev/null || true)
-      [ -n "$states" ] && ! grep -qv '^completed' <<<"$states" && break
-      sleep 10
-    done
-    final=$(sed -E 's/^completed (success|skipped|neutral)$/x\tpass/; s/^completed .*/x\tfail/; s/^[a-z_]+ $/x\tpending/' <<<"$states")
-  fi
-  if grep -qE $'\t(fail|pending)' <<<"$final" || ! grep -qE $'\tpass' <<<"$final"; then
-    die "CI failed: $url"
-  fi
-fi
+[ "$verdict" = pass ] || die "CI $verdict: $url"
 # Something else (a scheduled task) must not have moved this checkout meanwhile (#361).
 [ "$(git branch --show-current)" = "$branch" ] ||
   die "checkout moved off $branch while waiting; switch back and ship again"
 
 echo "== 5/6 머지"
 base=$(git rev-parse origin/main)
-gh pr merge "$url" --squash --delete-branch >/dev/null || true
-gh pr view "$url" --json state --jq .state | grep -q MERGED || die "merge failed: $url"
+gh api -X PUT "$repo/pulls/$num/merge" -f merge_method=squash -f sha="$sha" \
+  -f commit_title="$title (#$num)" >/dev/null || true
+[ "$(gh api "$repo/pulls/$num" --jq .merged)" = true ] || die "merge failed: $url"
 to_main
 git branch -q -D "$branch" 2>/dev/null || true
 git push -q origin --delete "$branch" 2>/dev/null || true
