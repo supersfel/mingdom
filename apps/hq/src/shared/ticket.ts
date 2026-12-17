@@ -4,6 +4,8 @@ const PREFIX = /^([^:：]{1,10})[:：]\s*(.+)$/;
 
 /** "붕어빵: 게임 시작 광고" → "게임 시작 광고": the icon already says which app it belongs to. */
 export function ticketTitle(title: string): string {
+  const conventional = CONVENTIONAL.exec(title.trim());
+  if (conventional && PR_KIND[conventional[1]!.toLowerCase()]) return conventional[3]!.trim();
   const match = PREFIX.exec(title.trim());
   return match?.[2]?.trim() || title;
 }

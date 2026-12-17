@@ -3503,6 +3503,21 @@ h2 {
   font-weight: 700;
   color: var(--sub);
 }
+/* PR rows stay one line: a long tag gets "…" instead of pushing +/− to a second line (#572) */
+.list--pulls .row__meta {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  min-width: 0;
+}
+.list--pulls .row__meta > .badge,
+.list--pulls .row__meta > .diff {
+  flex: none;
+}
+.list--pulls .row__tag {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 /* ───────────── 준비물 (#349) ───────────── */
 .pack {
