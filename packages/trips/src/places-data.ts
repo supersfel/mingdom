@@ -844,24 +844,29 @@ const BASE: Place[] = [
   },
   {
     id: 'compal-osu',
-    name: '콘파루 오스 본점 (에비후라이 샌드)',
+    name: '콘파루 오스 본점 (오구라 토스트·에비후라이 샌드)',
     ja: 'コンパル 大須本店',
     area: 'nagoya',
     near: '오스',
     category: 'cafe',
-    blurb: '새우튀김 샌드위치 + 얼음 컵에 직접 붓는 아이스커피. 오스 산책 전에.',
+    blurb:
+      '팥을 올린 오구라 토스트, 새우튀김 샌드위치, 얼음 컵에 직접 붓는 아이스커피. 오스 산책 중에 쉬어 가요.',
     stay: 40,
     slot: 'morning',
-    hours: '8:00부터 (닫는 시간은 관광 페이지마다 19:00·21:00로 다름)',
-    note: '휴무 없음. 공식 사이트가 열리지 않아 닫는 시간은 당일 확인.',
+    hours: '8:00–19:00, 쉬는 날 없음 (나고야 관광 공식, 2026-12-17 다시 확인)',
+    note: '오구라 토스트는 1/15 오스 상점가 날 오후에 쉬어 가며 먹기 좋아요. 값은 지점마다 조금 달라요.',
     map: 'コンパル 大須本店',
     access: {
       text: '지하철 메이조선 가미마에즈역 8번 출구 도보 약 5분',
       source: 'https://www.nagoya-info.jp/gourmet/detail/23/',
     },
     coord: { lat: 35.15937, lng: 136.904755, source: gsi('愛知県名古屋市中区大須三丁目20-19') },
-    sources: [nagoyaInfo('gourmet/detail/23/'), nagoyaInfo('course/detail/1/')],
-    checked: '2026-12-10',
+    sources: [
+      nagoyaInfo('gourmet/detail/23/'),
+      nagoyaInfo('course/detail/1/'),
+      { label: '콘파루 소개 (오구라 토스트)', url: 'https://aumo.jp/articles/28414' },
+    ],
+    checked: '2026-12-17',
   },
   // ── 카페·쉬어가기·쇼핑 (사용자 2026-12-11) ──
   {
@@ -1485,6 +1490,26 @@ const BASE: Place[] = [
     sources: [
       { label: '마플', url: 'https://www.mapple.net/spot/23013566/' },
       { label: '타베로그 사카에 다방 모음', url: 'https://tabelog.com/matome/21438/' },
+    ],
+    checked: '2026-12-17',
+  },
+  {
+    // 같은 콘파루의 나고야역 지하상가 지점: 아침 8시부터라 역에서 기다릴 때도 돼요.
+    id: 'compal-meichika',
+    name: '콘파루 메이치카점 (오구라 토스트)',
+    ja: 'コンパル メイチカ店',
+    area: 'nagoya',
+    near: '나고야역 지하상가 메이치카',
+    category: 'cafe',
+    blurb: '나고야역 지하에 있는 콘파루. 오구라 토스트를 역에서 바로 먹을 수 있어요.',
+    stay: 30,
+    slot: 'morning',
+    hours: '8:00–21:00, 쉬는 날 없음 (가게 소개 페이지 · 연말연시는 확인)',
+    note: '1/12 도착해서 짐 맡기고 점심 전, 또는 1/15 게로에서 돌아와 역에서 잠깐 들르기 좋아요.',
+    map: 'コンパル メイチカ店',
+    coord: { lat: 35.172409, lng: 136.883621, source: gsi('愛知県名古屋市中村区名駅三丁目14-15') },
+    sources: [
+      { label: '타베로그 나고야역 오구라 토스트 모음', url: 'https://tabelog.com/matome/21019/' },
     ],
     checked: '2026-12-17',
   },
