@@ -89,7 +89,9 @@ export function App() {
   const gameRef = useRef(game);
   gameRef.current = game;
   const foldedRef = useRef(false);
-  foldedRef.current = fold.hidden || (foldMode && fold.closed) || sheet !== null;
+  // The first-run "어떻게 구울까요?" question covers the shop too (#613).
+  foldedRef.current =
+    fold.hidden || (foldMode && fold.closed) || sheet !== null || device.kind === 'unknown';
   const lastSpawn = useRef(Date.now());
   const lastTick = useRef(Date.now());
   useEffect(() => {
