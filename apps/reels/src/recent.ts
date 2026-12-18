@@ -62,15 +62,45 @@ export function publishBlock(list: RecentReel[], now: Date, perDay: number): str
 const TOON_GAP_MS = 24 * 60 * 60_000;
 
 /**
+ * Every toon draw leaves a tag `reels-try/toon-<UTC minute>` (#621): a failed run spends neurons too,
+ * so released toons alone can't tell when the quota is free again.
+ */
+export const TOON_TRY_PREFIX = 'reels-try/toon-';
+
+export function toonTryTag(now: Date): string {
+  const s = now.toISOString(); // 2026-12-18T03:09:41.000Z
+  return `${TOON_TRY_PREFIX}${s.slice(0, 10).replace(/-/g, '')}T${s.slice(11, 16).replace(':', '')}Z`;
+}
+
+/** The try's ISO time from a ref like `refs/tags/reels-try/toon-20261218T0309Z`, else null. */
+export function toonTryTime(ref: string): string | null {
+  const m = ref.match(/reels-try\/toon-(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})Z$/);
+  return m ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00Z` : null;
+}
+
+/** True while a toon was released or tried in the last 24 hours: drawing now would hit the quota. */
+export function toonBlocked(list: RecentReel[], tries: string[], now: Date): boolean {
+  const recent = (at: string) => {
+    const age = now.getTime() - Date.parse(at);
+    return age >= 0 && age < TOON_GAP_MS;
+  };
+  return list.some((r) => r.format === 'toon' && recent(r.at)) || tries.some(recent);
+}
+
+/**
  * Which format the next automatic reel should be (#603): the one furthest below its strategy share
  * over the last 7 days, so a new format like toon actually gets made. Zero-share formats are never
- * picked; ties go to the bigger share. PC and cloud runs both use this.
+ * picked; ties go to the bigger share. Toon waits 24 hours after a release or a try (#617, #621).
+ * PC and cloud runs both use this.
  */
-export function nextFormat(formats: Record<string, number>, list: RecentReel[], now: Date): string {
+export function nextFormat(
+  formats: Record<string, number>,
+  list: RecentReel[],
+  now: Date,
+  toonTries: string[] = [],
+): string {
   const count = (f: string) => list.filter((r) => r.format === f).length;
-  const toonRecently = list.some(
-    (r) => r.format === 'toon' && now.getTime() - Date.parse(r.at) < TOON_GAP_MS,
-  );
+  const toonRecently = toonBlocked(list, toonTries, now);
   const n = list.length + 1;
   const candidates = Object.entries(formats).filter(
     ([f, w]) => w > 0 && !(f === 'toon' && toonRecently),

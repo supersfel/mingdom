@@ -18,6 +18,9 @@ export const MODEL = '@cf/black-forest-labs/flux-2-klein-9b';
 const ACCOUNT = '03a1b538f8268e25e144280a63edb4d2';
 const SIZE = '768';
 export const ART_URL = 'https://mingdom-reels-art.supersfel.workers.dev/';
+/** Runs that see this switch the topic to story (reels-cloud, reels-daily). */
+export const QUOTA_MESSAGE =
+  '무료 그림 한도(10,000 뉴런)를 다 썼어요. 쓴 지 약 24시간 뒤에 다시 채워져요. 이번 주제는 썰(story)로 바꿔 주세요';
 export const CAST_DIR = fileURLToPath(new URL('../../assets/cast/', import.meta.url));
 
 async function token(): Promise<string> {
@@ -61,10 +64,7 @@ export async function drawPanel(prompt: string, refs: string[]): Promise<Buffer>
   const img = body.result?.image;
   if (res.ok && img) return Buffer.from(img, 'base64');
   const msg = body.errors?.map((e) => e.message).join(' ') ?? res.statusText;
-  if (body.errors?.some((e) => e.code === 4006))
-    throw new Error(
-      '무료 그림 한도(10,000 뉴런)를 다 썼어요. 쓴 지 약 24시간 뒤에 다시 채워져요. 이번 주제는 썰(story)로 바꿔 주세요',
-    );
+  if (body.errors?.some((e) => e.code === 4006)) throw new Error(QUOTA_MESSAGE);
   throw new Error(`그림 생성 실패 (${res.status}): ${msg.slice(0, 200)}`);
 }
 
