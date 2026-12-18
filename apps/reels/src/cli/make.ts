@@ -5,7 +5,7 @@ import { checkScript, lengthError, SAMPLES, type Script } from '../script.ts';
 import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
 import { loadStrategy } from './ops-store.ts';
 import { findPhotos } from './photos.ts';
-import { drawToon, QUOTA_MESSAGE } from './toon-art.ts';
+import { drawToon } from './toon-art.ts';
 import { publish } from './publish.ts';
 import { recent, toonTries } from './recent.ts';
 import { render } from './render.ts';
@@ -21,13 +21,12 @@ async function quotaBlock(): Promise<string | null> {
 }
 
 /**
- * Before drawing a toon that will be published (#621): within 24 hours of the last release or try
- * the free quota is likely spent, so stop without spending neurons (same message as the quota error,
- * so runs fall back to story). The workflow tags the draw afterwards if it spent anything (#631).
+ * Whether to try drawing new toon panels (#621): within 24 hours of the last drawn toon the free
+ * quota is likely spent, so skip straight to the panel library (#633) instead of failing.
  */
-async function toonGate(): Promise<void> {
+async function canDraw(): Promise<boolean> {
   const [{ last7days }, tries] = await Promise.all([recent(), toonTries()]);
-  if (toonBlocked(last7days, tries, new Date())) throw new Error(QUOTA_MESSAGE);
+  return !toonBlocked(last7days, tries, new Date());
 }
 
 /** Says so out loud (log + Actions summary) instead of skipping without a trace. */
@@ -55,9 +54,10 @@ export async function make(
   if (early) return skipped(early);
   await mkdir(dir, { recursive: true });
   // Toon reels draw their own panels (#545); the others look for photos and drawings.
-  if (script.format === 'toon' && opts.publish) await toonGate();
   const photos =
-    script.format === 'toon' ? await drawToon(script, dir) : await findPhotos(script, dir);
+    script.format === 'toon'
+      ? await drawToon(script, dir, { draw: !opts.publish || (await canDraw()) })
+      : await findPhotos(script, dir);
   const track = await speak(script, dir, opts);
   // The estimate is rough; the real voice decides. Too long → no render, shorten the script.
   const tooLong = lengthError(track.duration);
