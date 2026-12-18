@@ -83,6 +83,8 @@ describe('growing the library with leftover quota (#633)', () => {
     const first = growPlan([], 1)[0]!;
     const name = libName(first, '202612190000', 0);
     const next = growPlan([name], GROW_PAIRS.length);
-    expect(next.some((p) => p.cast.join('-') === first.cast.join('-') && p.feel === first.feel)).toBe(false);
+    expect(
+      next.some((p) => p.cast.join('-') === first.cast.join('-') && p.feel === first.feel),
+    ).toBe(false);
   });
 });
