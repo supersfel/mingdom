@@ -107,7 +107,7 @@ export function artPrompt(art: Pick<Art, 'cast' | 'scene'>): string {
     ...where,
     `Scene: ${art.scene}`,
     'Leave some empty space at the top for speech bubbles.',
-    'No text, no letters, no speech bubbles, no captions.',
+    'No text, no letters, no speech bubbles, no captions. Any signs, menus or screens are blank.',
   ].join(' ');
 }
 

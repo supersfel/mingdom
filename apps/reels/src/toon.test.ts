@@ -36,6 +36,8 @@ describe('artPrompt', () => {
     expect(p.indexOf(CAST.strawberry.look)).toBeLessThan(p.indexOf(CAST.broccoli.look));
     expect(p).toContain('at a cafe table, she pouts');
     expect(p).toMatch(/no text/i);
+    // 12/18 회식 컷: 간판에 엉터리 한글이 그려짐 → 간판·화면은 비워 두라고 한다
+    expect(p).toMatch(/signs?[^.]*blank/i);
   });
 
   it('puts a single character in the center', () => {

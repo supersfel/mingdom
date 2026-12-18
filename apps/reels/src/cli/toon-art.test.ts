@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SAMPLES } from '../script.ts';
-import { drawToon, TOON_DRAWN_FILE, type PanelStore } from './toon-art.ts';
+import { auth, drawPanel, drawToon, TOON_DRAWN_FILE, type PanelStore } from './toon-art.ts';
 
 const store = (names: string[] = []) => {
   const saved: string[] = [];
@@ -89,5 +89,36 @@ describe('drawToon with the panel library (#633)', () => {
     await expect(
       drawToon(SAMPLES.toon, dir, { store: store(['p_carrot_calm_any_1-0.jpg']).s, draw: false }),
     ).rejects.toThrow(/한도/);
+  });
+});
+
+describe('local login refresh (#630: an expired wrangler token gave 401 on the PC)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('refreshes the login once on 401 and draws', async () => {
+    const key = process.env.REELS_ART_KEY;
+    delete process.env.REELS_ART_KEY;
+    process.env.CLOUDFLARE_API_TOKEN = 'old';
+    const refresh = vi.spyOn(auth, 'refresh').mockResolvedValue();
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce(
+          new Response(
+            JSON.stringify({ errors: [{ code: 10000, message: 'Authentication error' }] }),
+            { status: 401 },
+          ),
+        )
+        .mockResolvedValue(ok()),
+    );
+    try {
+      expect((await drawPanel('a dot', [])).toString()).toBe('jpg');
+      expect(refresh).toHaveBeenCalledTimes(1);
+    } finally {
+      process.env.REELS_ART_KEY = key;
+      delete process.env.CLOUDFLARE_API_TOKEN;
+      refresh.mockRestore();
+    }
   });
 });

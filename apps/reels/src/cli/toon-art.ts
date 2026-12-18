@@ -8,7 +8,7 @@
 import { execFile } from 'node:child_process';
 import { copyFile, readFile, rename, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -33,6 +33,18 @@ export const QUOTA_MESSAGE =
  */
 export const TOON_DRAWN_FILE = 'toon-drawn.txt';
 export const CAST_DIR = fileURLToPath(new URL('../../assets/cast/', import.meta.url));
+
+/** Renews the local wrangler login (its OAuth token lasts about an hour). Swappable in tests. */
+export const auth = {
+  async refresh(): Promise<void> {
+    // From the temp folder: inside a worktree npx resolves a broken local path.
+    await run('npx', ['-y', 'wrangler@4', 'whoami'], {
+      cwd: tmpdir(),
+      timeout: 120_000,
+      shell: true,
+    }).catch(() => {});
+  },
+};
 
 async function token(): Promise<string> {
   if (process.env.CLOUDFLARE_API_TOKEN) return process.env.CLOUDFLARE_API_TOKEN;
@@ -62,12 +74,19 @@ export async function drawPanel(prompt: string, refs: string[]): Promise<Buffer>
     );
   // In GitHub Actions: our art Worker (its AI binding needs no token permission). Locally: wrangler login.
   const key = process.env.REELS_ART_KEY;
-  const res = key
-    ? await fetch(ART_URL, { method: 'POST', headers: { 'x-art-key': key }, body: fd })
-    : await fetch(
-        `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID ?? ACCOUNT}/ai/run/${MODEL}`,
-        { method: 'POST', headers: { Authorization: `Bearer ${await token()}` }, body: fd },
-      );
+  const send = async () =>
+    key
+      ? fetch(ART_URL, { method: 'POST', headers: { 'x-art-key': key }, body: fd })
+      : fetch(
+          `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID ?? ACCOUNT}/ai/run/${MODEL}`,
+          { method: 'POST', headers: { Authorization: `Bearer ${await token()}` }, body: fd },
+        );
+  let res = await send();
+  if (res.status === 401 && !key) {
+    // An expired local login is not a quota problem (#630): renew once and try again.
+    await auth.refresh();
+    res = await send();
+  }
   const body = (await res.json().catch(() => ({}))) as {
     result?: { image?: string };
     errors?: { code?: number; message?: string }[];
