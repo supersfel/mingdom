@@ -41,6 +41,7 @@ export function parseAsks(body: string): AskList {
     const m = ITEM.exec(line);
     if (!m) continue;
     let text = m[2]!;
+    if (text.startsWith('--')) continue; // a CLI flag that slipped in, not an ask (#625)
     let date: string | undefined;
     const d = DATED.exec(text);
     if (d) {
@@ -88,6 +89,7 @@ export const tidyAsks = (body: string) => renderAsks(parseAsks(body));
 
 export function addAsk(a: AskList, text: string, where: Section = 'now'): AskList {
   const t = key(text);
+  if (!t || t.startsWith('--')) return a; // a stray CLI flag is never an ask (#625)
   if ([...a.now, ...a.later].some((x) => x.text === t)) return a;
   return { ...a, [where]: [...a[where], { text: t }] };
 }
@@ -108,4 +110,15 @@ export function moveAsk(a: AskList, match: string, to: Section): AskList {
   const item = a[from].find((x) => x.text.includes(match));
   if (!item) throw new Error(`no ${from} ask matches "${match}"`);
   return { ...a, [from]: a[from].filter((x) => x !== item), [to]: [...a[to], item] };
+}
+
+/** CLI args for scripts/asks.ts. pnpm passes flags first (`add --later "…"`), so read them anywhere (#625). */
+export function parseAsksArgs(argv: string[]): { cmd: string; text: string; later: boolean } {
+  const [cmd = '', ...rest] = argv;
+  const later = rest.includes('--later');
+  const text = rest
+    .filter((x) => !x.startsWith('--'))
+    .join(' ')
+    .trim();
+  return { cmd, text, later };
 }

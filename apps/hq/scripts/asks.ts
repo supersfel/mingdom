@@ -9,16 +9,23 @@ import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { addAsk, doneAsk, moveAsk, parseAsks, renderAsks } from '../src/shared/asks.ts';
+import {
+  addAsk,
+  doneAsk,
+  moveAsk,
+  parseAsks,
+  parseAsksArgs,
+  renderAsks,
+} from '../src/shared/asks.ts';
 
 const run = promisify(execFile);
 const ISSUE = 'repos/supersfel/mingdom/issues/325';
-const [cmd, text, flag] = process.argv.slice(2);
+const { cmd, text, later } = parseAsksArgs(process.argv.slice(2));
 
 const { stdout } = await run('gh', ['api', ISSUE, '--jq', '.body']);
 let list = parseAsks(stdout);
 const today = new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
-if (cmd === 'add' && text) list = addAsk(list, text, flag === '--later' ? 'later' : 'now');
+if (cmd === 'add' && text) list = addAsk(list, text, later ? 'later' : 'now');
 else if (cmd === 'done' && text) list = doneAsk(list, text, today);
 else if ((cmd === 'later' || cmd === 'now') && text) list = moveAsk(list, text, cmd);
 else if (cmd !== 'tidy') {

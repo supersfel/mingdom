@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addAsk, doneAsk, parseAsks, renderAsks, tidyAsks } from './asks.ts';
+import { addAsk, doneAsk, parseAsks, parseAsksArgs, renderAsks, tidyAsks } from './asks.ts';
 
 const messy = `- [x] **유튜브 자동 업로드 켜기 (가장 급함)**: PC에서 한 번만
 
@@ -79,5 +79,40 @@ describe('moveAsk', () => {
       '인스타·틱톡 계정 만들기',
     ]);
     expect(moveAsk(a, '쿠팡', 'now').now.map((x) => x.text)).toEqual(['쿠팡 파트너스 가입 (#322)']);
+  });
+});
+
+describe('asks CLI args (#625: pnpm moves flags before the text)', () => {
+  it('reads --later wherever it is', () => {
+    expect(parseAsksArgs(['add', '--later', '업데이트 허락'])).toEqual({
+      cmd: 'add',
+      text: '업데이트 허락',
+      later: true,
+    });
+    expect(parseAsksArgs(['add', '업데이트 허락', '--later'])).toEqual({
+      cmd: 'add',
+      text: '업데이트 허락',
+      later: true,
+    });
+    expect(parseAsksArgs(['add', '업데이트 허락'])).toEqual({
+      cmd: 'add',
+      text: '업데이트 허락',
+      later: false,
+    });
+  });
+  it('never takes a flag as the text', () => {
+    expect(parseAsksArgs(['add', '--later'])).toEqual({ cmd: 'add', text: '', later: true });
+    expect(parseAsksArgs(['tidy'])).toEqual({ cmd: 'tidy', text: '', later: false });
+  });
+  it('does not let a stray flag become an ask', () => {
+    const a = addAsk(parseAsks(''), '--later');
+    expect(a.now).toEqual([]);
+  });
+});
+
+describe('tidy drops a stray flag that got in before #625', () => {
+  it('reads "- [ ] --later" as nothing', () => {
+    const a = parseAsks('## 지금 해 주실 일\n- [ ] --later\n- [ ] 진짜 부탁\n');
+    expect(a.now.map((x) => x.text)).toEqual(['진짜 부탁']);
   });
 });
