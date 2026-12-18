@@ -29,6 +29,18 @@ export function parseColor(input: string): Rgba | null {
       a: 1,
     };
   }
+  // color-mix() computes to `color(srgb r g b / a)` with 0–1 channels.
+  const srgb = /^color\(srgb\s+([^)]+)\)$/.exec(s);
+  if (srgb) {
+    const parts = (srgb[1] ?? '')
+      .split(/[\s/]+/)
+      .filter(Boolean)
+      .map(Number);
+    if (parts.length < 3 || parts.some((n) => !Number.isFinite(n))) return null;
+    const [r = 0, g = 0, b = 0, a = 1] = parts;
+    const channel = (v: number) => clamp(Math.round(v * 255), 0, 255);
+    return { r: channel(r), g: channel(g), b: channel(b), a: clamp(a, 0, 1) };
+  }
   const fn = /^rgba?\(([^)]+)\)$/.exec(s);
   if (!fn) return null;
   const parts = (fn[1] ?? '')
