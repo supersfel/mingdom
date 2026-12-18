@@ -1682,32 +1682,7 @@ h2 {
   background: var(--accent-strong);
   color: var(--on-accent);
 }
-/* 예약한 표 (사용자 2026-12-15): when → when, seat big, steps as a list. */
-.ticket {
-  margin-top: 14px;
-  padding: 16px 18px;
-  border-radius: 18px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  display: grid;
-  gap: 10px;
-}
-.ticket__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.ticket__no {
-  min-height: 32px;
-  padding: 0 12px;
-  border-radius: 99px;
-  background: var(--press);
-  color: var(--sub);
-  font-size: 13px;
-  font-weight: 600;
-}
+/* 예약한 표 (사용자 2026-12-15): when → when, steps as a list. The card is .booked__ticket; .ticket is the task row (#623). */
 .ticket__route {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -1739,15 +1714,6 @@ h2 {
   color: var(--sub);
   padding-bottom: 8px;
   border-bottom: 2px dashed var(--line);
-}
-.ticket__seat {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--text);
-}
-.ticket__detail {
-  font-size: 14px;
-  color: var(--sub);
 }
 .ticket-steps {
   margin-top: 14px;
