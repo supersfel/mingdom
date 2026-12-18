@@ -490,8 +490,7 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
                   <m.span layoutId="segment-pill" className="segments__pill" transition={spring} />
                 )}
                 <span className="segments__text">
-                  {STATUS_LABEL[status]}{' '}
-                  <span className="segments__count">{counts[status]}</span>
+                  {STATUS_LABEL[status]} <span className="segments__count">{counts[status]}</span>
                 </span>
               </button>
             ))}
