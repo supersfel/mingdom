@@ -8,6 +8,8 @@ import {
   toonBlocked,
   toonTryTime,
   type RawRelease,
+  slotKey,
+  SLOT_PREFIX,
 } from '../recent.ts';
 import { loadStrategy } from './ops-store.ts';
 
@@ -57,3 +59,36 @@ export async function recent(now = new Date()) {
 }
 
 if (process.argv[1]?.endsWith('recent.ts')) console.log(JSON.stringify(await recent(), null, 2));
+
+/**
+ * Claims this slot for one automatic reel (#638). Creating a git ref is atomic on GitHub: when PC
+ * and cloud runs race, exactly one gets it and the other is told "already exists". Any other error
+ * (network) lets the run go on rather than leave the slot empty.
+ */
+export async function claimSlot(now = new Date()): Promise<boolean> {
+  try {
+    const { stdout: sha } = await run('gh', ['api', `${REPO}/commits/main`, '--jq', '.sha'], {
+      timeout: 60_000,
+    });
+    await run(
+      'gh',
+      [
+        'api',
+        '-X',
+        'POST',
+        `${REPO}/git/refs`,
+        '-f',
+        `ref=refs/tags/${SLOT_PREFIX}${slotKey(now)}`,
+        '-f',
+        `sha=${sha.trim()}`,
+      ],
+      { timeout: 60_000 },
+    );
+    return true;
+  } catch (e) {
+    const msg = String((e as { stderr?: string }).stderr ?? (e as Error).message);
+    if (/already exists|422/.test(msg)) return false;
+    console.warn(`시간대 확보를 못 했지만 계속해요: ${msg.slice(0, 160)}`);
+    return true;
+  }
+}

@@ -55,6 +55,18 @@ export function publishBlock(list: RecentReel[], now: Date, perDay: number): str
 }
 
 /**
+ * The slot an automatic reel belongs to (#638): KST day + 1 (before 11:00), 2 (before 16:00) or 3.
+ * PC and cloud runs of one slot get the same key, so only the first to claim it may publish.
+ */
+export function slotKey(now: Date): string {
+  const kst = new Date(now.getTime() + 9 * 3600_000);
+  const h = kst.getUTCHours();
+  return `${kst.toISOString().slice(0, 10).replace(/-/g, '')}-${h < 11 ? 1 : h < 16 ? 2 : 3}`;
+}
+
+export const SLOT_PREFIX = 'reels-slot/';
+
+/**
  * Toon panels come from the free Workers AI quota (10,000 neurons). Measured 2026-12-16~17 (#617):
  * a 768px panel with references costs ~1,200~1,400 neurons, so one toon (4~5 panels) takes about
  * half, and used neurons come back about 24 hours later, not at 09:00 KST. One toon per 24 hours.

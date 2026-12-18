@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { nextFormat, recentReels, toonBlocked, toonTryTag, toonTryTime } from './recent.ts';
+import {
+  nextFormat,
+  recentReels,
+  slotKey,
+  toonBlocked,
+  toonTryTag,
+  toonTryTime,
+} from './recent.ts';
 
 const rel = (tag: string, name: string, created_at: string) => ({
   tag_name: tag,
@@ -169,5 +176,21 @@ describe('toon tries (#621)', () => {
     expect(toonBlocked([], ['2026-12-18T03:09:00Z'], now)).toBe(true);
     expect(toonBlocked([toon], [], now)).toBe(true);
     expect(toonBlocked([], ['2026-12-17T11:00:00Z'], now)).toBe(false);
+  });
+});
+
+describe('one reel per slot (#638: PC and cloud both posted 1~2 min apart; the second got 0~4 views)', () => {
+  it('names the KST morning, noon and evening slots of a day', () => {
+    expect(slotKey(new Date('2026-12-18T23:09:00Z'))).toBe('20261219-1'); // 08:09 KST
+    expect(slotKey(new Date('2026-12-19T03:10:00Z'))).toBe('20261219-2'); // 12:10 KST
+    expect(slotKey(new Date('2026-12-19T10:12:00Z'))).toBe('20261219-3'); // 19:12 KST
+    expect(slotKey(new Date('2026-12-19T14:59:00Z'))).toBe('20261219-3'); // 23:59 KST
+    expect(slotKey(new Date('2026-12-19T15:00:00Z'))).toBe('20261220-1'); // 00:00 KST next day
+  });
+
+  it('gives both runs of one slot the same key, even minutes apart', () => {
+    expect(slotKey(new Date('2026-12-18T10:12:00Z'))).toBe(
+      slotKey(new Date('2026-12-18T10:13:30Z')),
+    );
   });
 });
