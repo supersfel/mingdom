@@ -13,6 +13,11 @@ describe('parseColor', () => {
     expect(parseColor('transparent')).toEqual({ r: 0, g: 0, b: 0, a: 0 });
   });
 
+  it('reads color(srgb …), what color-mix() computes to (#636)', () => {
+    expect(parseColor('color(srgb 1 1 1 / 0.82)')).toEqual({ r: 255, g: 255, b: 255, a: 0.82 });
+    expect(parseColor('color(srgb 0.106 0.118 0.145)')).toEqual({ r: 27, g: 30, b: 37, a: 1 });
+  });
+
   it('returns null for things it cannot read', () => {
     expect(parseColor('color(display-p3 1 0 0)')).toBeNull();
     expect(parseColor('')).toBeNull();
