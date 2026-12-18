@@ -7,7 +7,7 @@ import { loadStrategy } from './ops-store.ts';
 import { findPhotos } from './photos.ts';
 import { drawToon } from './toon-art.ts';
 import { publish } from './publish.ts';
-import { recent, toonTries } from './recent.ts';
+import { claimSlot, recent, toonTries } from './recent.ts';
 import { render } from './render.ts';
 import { speak } from './speak.ts';
 import { thumbAt } from '../track.ts';
@@ -52,6 +52,9 @@ export async function make(
   // Check before spending minutes rendering…
   const early = opts.publish && opts.quota ? await quotaBlock() : null;
   if (early) return skipped(early);
+  // The 40-minute check above races when PC and cloud start together (#638): claim the slot atomically.
+  if (opts.publish && opts.quota && !(await claimSlot()))
+    return skipped('같은 시간대를 다른 실행(PC/클라우드)이 먼저 맡았어요');
   await mkdir(dir, { recursive: true });
   // Toon reels draw their own panels (#545); the others look for photos and drawings.
   const photos =
