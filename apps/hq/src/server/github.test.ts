@@ -40,7 +40,14 @@ function mockFetch(body: unknown, status = 200) {
 describe('fetchRepoSnapshot', () => {
   it('sends one authenticated GraphQL request and maps the response', async () => {
     const fetchImpl = mockFetch(graphqlResponse);
-    const snapshot = await fetchRepoSnapshot({ fetchImpl, token: 't0ken', repo: 'o/r' });
+    // A fresh area count (#642) for the same closed total: no extra page requests.
+    const closedMemo = { value: { closedTotal: 0, at: Date.now(), byCategory: {} } };
+    const snapshot = await fetchRepoSnapshot({
+      fetchImpl,
+      token: 't0ken',
+      repo: 'o/r',
+      closedMemo,
+    });
 
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
@@ -95,6 +102,94 @@ describe('fetchRepoSnapshot', () => {
     const query = JSON.parse(init.body as string).query as string;
     expect(query).toMatch(/closed: issues\([^)]*\) \{\s*totalCount/);
     expect(snapshot.closedTotal).toBe(278);
+  });
+
+  // #642: areas counted only the latest 100 closed issues, so older areas looked smaller.
+  describe('closed issues by area', () => {
+    const labels = (...names: string[]) => ({ labels: { nodes: names.map((name) => ({ name })) } });
+    const page = (nodes: unknown[], endCursor: string | null) => ({
+      data: {
+        repository: {
+          issues: { pageInfo: { hasNextPage: endCursor !== null, endCursor }, nodes },
+        },
+      },
+    });
+    const dashboard = (totalCount: number) => {
+      const body = structuredClone(graphqlResponse);
+      (body.data.repository as Record<string, unknown>).closed = { totalCount, nodes: [] };
+      return body;
+    };
+    // Answers the dashboard query and each labels page by its cursor.
+    function routed(dash: unknown, pages: Record<string, unknown>, failPages = false) {
+      return vi.fn(async (_url: string | URL | Request, init?: RequestInit) => {
+        const { query, variables } = JSON.parse(init?.body as string);
+        if (!String(query).includes('ClosedLabels')) {
+          return new Response(JSON.stringify(dash), { status: 200 });
+        }
+        if (failPages) return new Response('{}', { status: 502 });
+        return new Response(JSON.stringify(pages[variables.after ?? 'start']), { status: 200 });
+      });
+    }
+
+    it('counts every closed issue by area, page after page', async () => {
+      const fetchImpl = routed(dashboard(4), {
+        start: page([labels('app:reels'), labels('app:hq', 'area:trips')], 'c1'),
+        c1: page([labels('app:reels')], 'c2'),
+        c2: page([labels()], null),
+      });
+      const snapshot = await fetchRepoSnapshot({ fetchImpl, token: 't', repo: 'o/r' });
+
+      expect(fetchImpl).toHaveBeenCalledTimes(4);
+      // The dashboard query still goes first.
+      const [, first] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+      expect(JSON.parse(first.body as string).query).toContain('fragment IssueFields');
+      const [, next] = fetchImpl.mock.calls[2] as unknown as [string, RequestInit];
+      expect(JSON.parse(next.body as string).variables).toEqual({
+        owner: 'o',
+        name: 'r',
+        after: 'c1',
+      });
+      expect(JSON.parse(next.body as string).query).toMatch(/states: CLOSED/);
+      // Trips win over app:hq, as on the board.
+      expect(snapshot.closedByCategory).toEqual({ 'app:reels': 2, 'area:trips': 1, etc: 1 });
+    });
+
+    it('reads the pages once, then again only when the closed total changes', async () => {
+      const pages = { start: page([labels('app:hq'), labels('app:hq')], null) };
+      const closedMemo = {};
+      const first = routed(dashboard(2), pages);
+      await fetchRepoSnapshot({ fetchImpl: first, token: 't', repo: 'o/r', closedMemo });
+      expect(first).toHaveBeenCalledTimes(2);
+
+      const same = routed(dashboard(2), pages);
+      const again = await fetchRepoSnapshot({
+        fetchImpl: same,
+        token: 't',
+        repo: 'o/r',
+        closedMemo,
+      });
+      expect(same).toHaveBeenCalledTimes(1);
+      expect(again.closedByCategory).toEqual({ 'app:hq': 2 });
+
+      const closedOne = routed(dashboard(3), {
+        start: page([labels('app:hq'), labels('app:hq'), labels('app:reels')], null),
+      });
+      const after = await fetchRepoSnapshot({
+        fetchImpl: closedOne,
+        token: 't',
+        repo: 'o/r',
+        closedMemo,
+      });
+      expect(closedOne).toHaveBeenCalledTimes(2);
+      expect(after.closedByCategory).toEqual({ 'app:hq': 2, 'app:reels': 1 });
+    });
+
+    it('still returns the dashboard when counting the pages fails', async () => {
+      const fetchImpl = routed(dashboard(278), {}, true);
+      const snapshot = await fetchRepoSnapshot({ fetchImpl, token: 't', repo: 'o/r' });
+      expect(snapshot.closedTotal).toBe(278);
+      expect(snapshot.closedByCategory).toBeUndefined();
+    });
   });
 
   it('returns no project files when apps/ does not exist yet', async () => {

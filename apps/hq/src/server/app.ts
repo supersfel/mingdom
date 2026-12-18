@@ -104,10 +104,11 @@ export function createApp({
       fetchedAt: current.toISOString(),
       stats: summarize(issues, pullRequests, current),
       issues,
-      categories: groupCategories(issues, projects),
+      categories: groupCategories(issues, projects, snapshot.closedByCategory),
       pullRequests,
       projects,
       doneTotal: snapshot.closedTotal,
+      ...(snapshot.closedByCategory ? { categoryDone: snapshot.closedByCategory } : {}),
     };
   }
 

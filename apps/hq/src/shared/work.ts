@@ -91,7 +91,12 @@ function describeCategory(key: string, projects: ProjectCard[]) {
   return AREA_NAMES[key] ?? { name: key.replace(/^area:/, ''), description: '' };
 }
 
-export function groupCategories(issues: Issue[], projects: ProjectCard[]): Category[] {
+/** `closedByCategory`, when given, is the whole-repo done count per area (#642). */
+export function groupCategories(
+  issues: Issue[],
+  projects: ProjectCard[],
+  closedByCategory?: Record<string, number>,
+): Category[] {
   const byKey = new Map<string, Category>();
   for (const issue of issues) {
     let cat = byKey.get(issue.category);
@@ -106,6 +111,11 @@ export function groupCategories(issues: Issue[], projects: ProjectCard[]): Categ
     if (issue.status === 'todo') cat.counts.todo++;
     else if (issue.status === 'in_progress') cat.counts.inProgress++;
     else cat.counts.done++;
+  }
+  if (closedByCategory) {
+    for (const cat of byKey.values()) {
+      cat.counts.done = Math.max(cat.counts.done, closedByCategory[cat.key] ?? 0);
+    }
   }
   const active = (c: Category) => c.counts.inProgress * 1000 + c.counts.todo;
   return [...byKey.values()].sort((a, b) => active(b) - active(a) || b.counts.done - a.counts.done);

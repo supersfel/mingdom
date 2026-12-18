@@ -21,6 +21,7 @@ const snapshot: RepoSnapshot = {
   pullRequests: [],
   projectFiles: [{ slug: 'hq', text: '---\nname: HQ\nstatus: 개발\n---\n# HQ\n\n소개' }],
   closedTotal: 278,
+  closedByCategory: { etc: 120 },
 };
 
 const now = () => new Date('2026-12-02T12:00:00Z');
@@ -54,6 +55,9 @@ describe('GET /api/overview', () => {
     expect(body.issues[0]?.status).toBe('in_progress');
     expect(body.stats.inProgress).toBe(1);
     expect(body.doneTotal).toBe(278);
+    // #642: each area's done count is the whole-repo count, not just the listed ones.
+    expect(body.categoryDone).toEqual({ etc: 120 });
+    expect(body.categories.find((c) => c.key === 'etc')?.counts.done).toBe(120);
     expect(body.projects).toEqual([
       { slug: 'hq', name: 'HQ', status: '개발', url: null, icon: 'H', summary: '소개' },
     ]);
@@ -62,7 +66,7 @@ describe('GET /api/overview', () => {
         key: 'etc',
         name: '기타',
         description: '아직 분류하지 않은 작업',
-        counts: { todo: 0, inProgress: 1, done: 0 },
+        counts: { todo: 0, inProgress: 1, done: 120 },
       },
     ]);
   });

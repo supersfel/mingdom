@@ -11,6 +11,7 @@ import {
   fetchReleases,
   fetchRepoSnapshot,
   moveTask,
+  type ClosedMemo,
 } from './github.ts';
 import { fakeD1 } from './sqlite-d1.ts';
 
@@ -38,11 +39,13 @@ function getToken(): Promise<string> {
   return tokenPromise;
 }
 
+// Older closed issues are counted by area once, then again only when the total changes (#642).
+const closedMemo: ClosedMemo = {};
 const app = createApp({
   repo: REPO,
   // Local-only server: always acts as the `gh` user logged in on this PC.
   getToken,
-  loadSnapshot: (token) => fetchRepoSnapshot({ token, repo: REPO }),
+  loadSnapshot: (token) => fetchRepoSnapshot({ token, repo: REPO, closedMemo }),
   loadReleases: (token) => fetchReleases({ token, repo: REPO }),
   loadRequests: (token) => fetchReelRequests({ token, repo: REPO }),
   loadOpenIssues: (token) => fetchOpenIssues({ token, repo: REPO }),
