@@ -62,7 +62,8 @@ export function publishBlock(list: RecentReel[], now: Date, perDay: number): str
 const TOON_GAP_MS = 24 * 60 * 60_000;
 
 /**
- * Every toon draw leaves a tag `reels-try/toon-<UTC minute>` (#621): a failed run spends neurons too,
+ * A toon run that drew at least one panel leaves a tag `reels-try/toon-<UTC minute>` (#621, #627;
+ * the workflow tags it from toon-drawn.txt): a failed run may have spent neurons too,
  * so released toons alone can't tell when the quota is free again.
  */
 export const TOON_TRY_PREFIX = 'reels-try/toon-';

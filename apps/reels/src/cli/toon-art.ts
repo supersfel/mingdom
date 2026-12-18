@@ -21,6 +21,11 @@ export const ART_URL = 'https://mingdom-reels-art.supersfel.workers.dev/';
 /** Runs that see this switch the topic to story (reels-cloud, reels-daily). */
 export const QUOTA_MESSAGE =
   '무료 그림 한도(10,000 뉴런)를 다 썼어요. 쓴 지 약 24시간 뒤에 다시 채워져요. 이번 주제는 썰(story)로 바꿔 주세요';
+/**
+ * How many panels this run actually drew (#627), written after every panel so it survives a failure.
+ * Only a run that drew at least one panel spent neurons, so only then does the workflow tag a try.
+ */
+export const TOON_DRAWN_FILE = 'toon-drawn.txt';
 export const CAST_DIR = fileURLToPath(new URL('../../assets/cast/', import.meta.url));
 
 async function token(): Promise<string> {
@@ -80,12 +85,14 @@ export async function drawToon(script: Script, dir: string): Promise<Photos> {
     if (!existsSync(ref)) throw new Error(`캐릭터 기준 그림이 없어요: assets/cast/${castFile(id)}`);
     await copyFile(ref, join(dir, castFile(id)));
   }
+  let drawn = 0;
   for (const [i, line] of script.lines.entries()) {
     const art = line.art;
     if (!art) continue;
     const file = `toon-${i}.jpg`;
     const refs = art.cast.map((id) => join(CAST_DIR, castFile(id)));
     await writeFile(join(dir, file), await drawPanel(artPrompt(art), refs));
+    await writeFile(join(dir, TOON_DRAWN_FILE), String(++drawn));
     photos[`line${i}`] = { file, credit: TOON_CREDIT, kind: 'toon' };
   }
   if (photos.line0) photos.hook = photos.line0;
