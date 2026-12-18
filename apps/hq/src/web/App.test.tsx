@@ -612,6 +612,46 @@ describe('App', () => {
     ).toEqual(['할 일 1', '진행 중 1', '완료 0']);
   });
 
+  // #640: the server lists the latest 100 closed issues; the count must be the real total.
+  it('counts every finished task, not just the ones it lists', async () => {
+    const base = overview.issues[1]!;
+    const withMany: Overview = {
+      ...overview,
+      doneTotal: 278,
+      issues: [
+        ...overview.issues,
+        { ...base, number: 30, title: '끝난 일', status: 'done', closedAt: '2026-12-02T09:00:00Z' },
+      ],
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify(withMany), { status: 200 })),
+    );
+    const user = userEvent.setup();
+    render(<App />);
+    await screen.findByLabelText('진행 중 1개');
+    await user.click(
+      within(screen.getByRole('navigation', { name: '메인 탭' })).getByRole('tab', {
+        name: '할 일',
+      }),
+    );
+    const views = await screen.findByRole('radiogroup', { name: '상태' });
+    expect(
+      within(views)
+        .getAllByRole('radio')
+        .map((r) => r.textContent),
+    ).toEqual(['할 일 1', '진행 중 1', '완료 278']);
+    expect(screen.getByText(/끝낸 일 278개/)).toBeInTheDocument();
+
+    // One area: only the listed (latest) issues can be counted, so say so.
+    await user.click(
+      within(screen.getByRole('radiogroup', { name: '분류' })).getByRole('radio', {
+        name: '기타',
+      }),
+    );
+    expect(await screen.findByText(/최근 끝낸 일 1개/)).toBeInTheDocument();
+  });
+
   it('shows what was finished today on home, so recent work is easy to see', async () => {
     const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
     const daysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();

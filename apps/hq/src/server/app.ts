@@ -107,6 +107,7 @@ export function createApp({
       categories: groupCategories(issues, projects),
       pullRequests,
       projects,
+      doneTotal: snapshot.closedTotal,
     };
   }
 

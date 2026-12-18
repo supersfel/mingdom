@@ -4,7 +4,7 @@ import { fakeD1 } from './sqlite-d1.ts';
 
 const base = {
   repo: 'o/r',
-  loadSnapshot: async () => ({ issues: [], pullRequests: [], projectFiles: [] }),
+  loadSnapshot: async () => ({ issues: [], pullRequests: [], projectFiles: [], closedTotal: 0 }),
 };
 const json = { 'content-type': 'application/json' };
 
