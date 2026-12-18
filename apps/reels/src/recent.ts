@@ -54,8 +54,12 @@ export function publishBlock(list: RecentReel[], now: Date, perDay: number): str
   return recent ? `같은 시간대에 이미 올렸어요: ${recent.title}` : null;
 }
 
-/** Toon panels come from the free Workers AI quota: two reels a day at most (#545). */
-const TOON_PER_DAY = 2;
+/**
+ * Toon panels come from the free Workers AI quota (10,000 neurons). Measured 2026-12-16~17 (#617):
+ * a 768px panel with references costs ~1,200~1,400 neurons, so one toon (4~5 panels) takes about
+ * half, and used neurons come back about 24 hours later, not at 09:00 KST. One toon per 24 hours.
+ */
+const TOON_GAP_MS = 24 * 60 * 60_000;
 
 /**
  * Which format the next automatic reel should be (#603): the one furthest below its strategy share
@@ -64,13 +68,12 @@ const TOON_PER_DAY = 2;
  */
 export function nextFormat(formats: Record<string, number>, list: RecentReel[], now: Date): string {
   const count = (f: string) => list.filter((r) => r.format === f).length;
-  const today = kstDay(now.getTime());
-  const toonToday = list.filter(
-    (r) => r.format === 'toon' && kstDay(Date.parse(r.at)) === today,
-  ).length;
+  const toonRecently = list.some(
+    (r) => r.format === 'toon' && now.getTime() - Date.parse(r.at) < TOON_GAP_MS,
+  );
   const n = list.length + 1;
   const candidates = Object.entries(formats).filter(
-    ([f, w]) => w > 0 && !(f === 'toon' && toonToday >= TOON_PER_DAY),
+    ([f, w]) => w > 0 && !(f === 'toon' && toonRecently),
   );
   if (candidates.length === 0) return 'story';
   candidates.sort(([a, wa], [b, wb]) => wb * n - count(b) - (wa * n - count(a)) || wb - wa);
