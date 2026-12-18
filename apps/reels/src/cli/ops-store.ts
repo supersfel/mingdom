@@ -2,7 +2,7 @@
 //   ops.json       daily snapshot + history (ops:report)
 //   strategy.json  cadence, format mix, experiments, decision log (ops:decide)
 import { execFile } from 'node:child_process';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 import { DEFAULT_STRATEGY, readStrategy, type Strategy } from '../ops.ts';
 
@@ -33,27 +33,38 @@ export async function ensureRelease(): Promise<void> {
   ]);
 }
 
-/** The asset parsed as JSON, or null when it is not there yet. */
-export async function readAsset(name: string): Promise<unknown> {
-  await mkdir(OPS_DIR, { recursive: true });
-  const ok = await run('gh', [
-    'release',
-    'download',
-    OPS_TAG,
-    '-R',
-    REPO,
-    '-p',
-    name,
-    '-D',
-    OPS_DIR,
-    '--clobber',
-  ]).then(
-    () => true,
-    () => false,
-  );
-  if (!ok) return null;
+/** Runs `gh` with these arguments and gives its stdout. */
+export type Gh = (args: string[]) => Promise<string>;
+
+const gh: Gh = async (args) =>
+  (await run('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })).stdout;
+
+/**
+ * The asset parsed as JSON (also saved to out/ops/<name> for the skills to read), or null when it
+ * is not there yet or cannot be fetched. REST only (#616): cloud sessions block the GraphQL path
+ * that `gh release download` takes, and then the strategy quietly fell back to the default.
+ */
+export async function readAsset(name: string, exec: Gh = gh): Promise<unknown> {
   try {
-    return JSON.parse(await readFile(`${OPS_DIR}/${name}`, 'utf8')) as unknown;
+    const id = (
+      await exec([
+        'api',
+        `repos/${REPO}/releases/tags/${OPS_TAG}`,
+        '--jq',
+        `.assets[] | select(.name == "${name}") | .id`,
+      ])
+    ).trim();
+    if (!/^\d+$/.test(id)) return null;
+    const text = await exec([
+      'api',
+      '-H',
+      'Accept: application/octet-stream',
+      `repos/${REPO}/releases/assets/${id}`,
+    ]);
+    const data = JSON.parse(text) as unknown;
+    await mkdir(OPS_DIR, { recursive: true });
+    await writeFile(`${OPS_DIR}/${name}`, text);
+    return data;
   } catch {
     return null;
   }
@@ -67,9 +78,14 @@ export async function writeAsset(name: string, data: unknown): Promise<void> {
   await run('gh', ['release', 'upload', OPS_TAG, file, '-R', REPO, '--clobber']);
 }
 
-export async function loadStrategy(): Promise<Strategy> {
-  const raw = await readAsset('strategy.json');
-  return raw === null ? DEFAULT_STRATEGY : readStrategy(raw).strategy;
+export async function loadStrategy(exec: Gh = gh): Promise<Strategy> {
+  const raw = await readAsset('strategy.json', exec);
+  if (raw !== null) return readStrategy(raw).strategy;
+  // Never silently: the format mix decides what gets made (#616).
+  console.error(
+    'strategy.json을 못 받아 기본 전략으로 계산했어요 (형식 비중이 실제와 다를 수 있어요)',
+  );
+  return DEFAULT_STRATEGY;
 }
 
 export async function commentJournal(body: string): Promise<void> {
