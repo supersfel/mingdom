@@ -396,8 +396,10 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
     [data.issues],
   );
   const doneTotal = Math.max(data.doneTotal ?? 0, listedDone);
-  const doneCount = category === ALL ? doneTotal : columns.done.length;
-  const donePartial = category !== ALL && doneTotal > listedDone;
+  // With the server's per-area count (#642) one area is exact too; without it, only what is listed.
+  const areaDone = data.categoryDone?.[category];
+  const doneCount = category === ALL ? doneTotal : Math.max(columns.done.length, areaDone ?? 0);
+  const donePartial = category !== ALL && !data.categoryDone && doneTotal > listedDone;
   const counts: Record<IssueStatus, number> = {
     in_progress: columns.in_progress.length,
     todo: columns.todo.length,

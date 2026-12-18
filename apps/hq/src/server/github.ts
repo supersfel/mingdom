@@ -1,6 +1,7 @@
 import type { AlertIssue } from '../shared/reels-report.ts';
 import type { RawRelease, RawRequestIssue } from '../shared/reels.ts';
 import type { RawIssue, RawPullRequest } from '../shared/types.ts';
+import { categoryOf } from '../shared/work.ts';
 
 export interface RepoSnapshot {
   issues: RawIssue[];
@@ -8,6 +9,13 @@ export interface RepoSnapshot {
   projectFiles: { slug: string; text: string }[];
   /** Every closed issue in the repo; `issues` holds only the latest 100 of them (#640). */
   closedTotal: number;
+  /** Every closed issue counted by area (#642); missing when the older pages could not be read. */
+  closedByCategory?: Record<string, number>;
+}
+
+/** The last whole count, kept per instance so older pages are read again only when it changes. */
+export interface ClosedMemo {
+  value?: { closedTotal: number; at: number; byCategory: Record<string, number> };
 }
 
 export interface FetchSnapshotOptions {
@@ -15,6 +23,54 @@ export interface FetchSnapshotOptions {
   /** "owner/name" */
   repo: string;
   fetchImpl?: typeof fetch;
+}
+
+export interface FetchRepoSnapshotOptions extends FetchSnapshotOptions {
+  closedMemo?: ClosedMemo;
+}
+
+// A relabelled old issue keeps the total the same, so the memo also expires.
+const CLOSED_MEMO_MS = 30 * 60_000;
+// 100 a page; a safety cap so a huge repo never turns one dashboard load into dozens of calls.
+const CLOSED_PAGE_CAP = 20;
+
+const CLOSED_LABELS_QUERY = /* GraphQL */ `
+  query ClosedLabels($owner: String!, $name: String!, $after: String) {
+    repository(owner: $owner, name: $name) {
+      issues(
+        first: 100
+        after: $after
+        states: CLOSED
+        orderBy: { field: UPDATED_AT, direction: DESC }
+      ) {
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+        nodes {
+          labels(first: 10) {
+            nodes {
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+interface PageInfo {
+  hasNextPage: boolean;
+  endCursor: string | null;
+}
+
+type LabelledNode = { labels?: { nodes?: { name: string }[] } | null };
+
+function tally(counts: Record<string, number>, nodes: LabelledNode[]) {
+  for (const node of nodes) {
+    const key = categoryOf((node.labels?.nodes ?? []).map((label) => label.name));
+    counts[key] = (counts[key] ?? 0) + 1;
+  }
 }
 
 const ENDPOINT = 'https://api.github.com/graphql';
@@ -135,12 +191,19 @@ export async function fetchRepoSnapshot({
   token,
   repo,
   fetchImpl = fetch,
-}: FetchSnapshotOptions): Promise<RepoSnapshot> {
+  closedMemo,
+}: FetchRepoSnapshotOptions): Promise<RepoSnapshot> {
   const match = REPO_PATTERN.exec(repo);
   if (!match) throw new Error(`Invalid repo "${repo}", expected owner/name`);
-  const [, owner, name] = match;
+  const [, owner = '', name = ''] = match;
 
-  const res = await fetchImpl(ENDPOINT, {
+  // Areas need every closed issue (#642). With no fresh memo the count starts alongside the
+  // dashboard query, so a cold load waits for the slower of the two instead of both in a row.
+  const memo = closedMemo?.value;
+  const fresh = memo && Date.now() - memo.at < CLOSED_MEMO_MS ? memo : undefined;
+  const count = () => countClosedByCategory({ token, owner, name, fetchImpl });
+
+  const pending = fetchImpl(ENDPOINT, {
     method: 'POST',
     headers: {
       authorization: `Bearer ${token}`,
@@ -150,6 +213,8 @@ export async function fetchRepoSnapshot({
     body: JSON.stringify({ query: QUERY, variables: { owner, name } }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+  const early = fresh ? undefined : count();
+  const res = await pending;
   if (res.status === 401) throw new GitHubAuthError();
   if (!res.ok) throw new Error(`GitHub API ${res.status}`);
 
@@ -165,14 +230,66 @@ export async function fetchRepoSnapshot({
     return typeof text === 'string' ? [{ slug: entry.name, text }] : [];
   });
 
+  const closedTotal = repository.closed.totalCount ?? repository.closed.nodes.length;
+  // Read the older pages again only once an issue was closed or reopened since the memo.
+  const closedByCategory =
+    fresh?.closedTotal === closedTotal ? fresh.byCategory : await (early ?? count());
+  if (closedMemo && closedByCategory && closedByCategory !== fresh?.byCategory) {
+    closedMemo.value = { closedTotal, at: Date.now(), byCategory: closedByCategory };
+  }
+
   return {
     issues: [...repository.open.nodes, ...repository.closed.nodes].sort((a, b) =>
       (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''),
     ),
     pullRequests: repository.pullRequests.nodes,
     projectFiles,
-    closedTotal: repository.closed.totalCount ?? repository.closed.nodes.length,
+    closedTotal,
+    ...(closedByCategory ? { closedByCategory } : {}),
   };
+}
+
+/**
+ * Every closed issue counted by area (#642): labels only, 100 a page. Never throws: when a page
+ * fails it returns undefined, the dashboard still loads and one area says "최근".
+ */
+async function countClosedByCategory(args: {
+  token: string;
+  owner: string;
+  name: string;
+  fetchImpl: typeof fetch;
+}): Promise<Record<string, number> | undefined> {
+  const { token, owner, name, fetchImpl } = args;
+  const counts: Record<string, number> = {};
+  let after: string | null = null;
+  try {
+    for (let n = 0; n < CLOSED_PAGE_CAP; n++) {
+      const res = await fetchImpl(ENDPOINT, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/json',
+          'user-agent': 'mingdom-hq',
+        },
+        body: JSON.stringify({ query: CLOSED_LABELS_QUERY, variables: { owner, name, after } }),
+        signal: AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if (!res.ok) return undefined;
+      const json = (await res.json()) as {
+        data?: { repository?: { issues?: { pageInfo: PageInfo; nodes: LabelledNode[] } } };
+        errors?: unknown[];
+      };
+      const issues = json.data?.repository?.issues;
+      if (json.errors?.length || !issues) return undefined;
+      tally(counts, issues.nodes);
+      if (!issues.pageInfo.hasNextPage || !issues.pageInfo.endCursor) return counts;
+      after = issues.pageInfo.endCursor;
+    }
+  } catch {
+    return undefined;
+  }
+  // Past the cap the count would be short: better "최근" than a wrong number.
+  return undefined;
 }
 
 /** The repo's latest releases (REST), where finished reels are stored. */

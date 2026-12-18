@@ -73,6 +73,8 @@ export interface Overview {
   projects: ProjectCard[];
   /** Every closed issue in the repo; `issues` holds only the latest 100 closed ones (#640). */
   doneTotal?: number;
+  /** Every closed issue counted by area (#642); missing when only the listed ones could be counted. */
+  categoryDone?: Record<string, number>;
 }
 
 /** Shapes returned by the GitHub GraphQL API (only the fields we query). */

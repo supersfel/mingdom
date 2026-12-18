@@ -17,6 +17,7 @@ import {
   fetchReleases,
   fetchRepoSnapshot,
   moveTask,
+  type ClosedMemo,
 } from './github.ts';
 import type { D1Like } from './trip-data.ts';
 
@@ -39,11 +40,13 @@ export function createWorkerApp(env: Env, fetchImpl: typeof fetch = fetch): Hono
     throw new Error('SESSION_SECRET is missing or too short');
   }
 
+  // Older closed issues are counted by area once, then again only when the total changes (#642).
+  const closedMemo: ClosedMemo = {};
   const app = createApp({
     repo: env.HQ_REPO,
     getToken: async (c) =>
       (await sessionFromCookieHeader(c.req.header('cookie'), env.SESSION_SECRET))?.token ?? null,
-    loadSnapshot: (token) => fetchRepoSnapshot({ token, repo: env.HQ_REPO, fetchImpl }),
+    loadSnapshot: (token) => fetchRepoSnapshot({ token, repo: env.HQ_REPO, fetchImpl, closedMemo }),
     loadReleases: (token) => fetchReleases({ token, repo: env.HQ_REPO, fetchImpl }),
     loadRequests: (token) => fetchReelRequests({ token, repo: env.HQ_REPO, fetchImpl }),
     loadOpenIssues: (token) => fetchOpenIssues({ token, repo: env.HQ_REPO, fetchImpl }),
