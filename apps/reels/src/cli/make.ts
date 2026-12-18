@@ -1,13 +1,13 @@
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { publishBlock } from '../recent.ts';
+import { publishBlock, toonBlocked } from '../recent.ts';
 import { checkScript, lengthError, SAMPLES, type Script } from '../script.ts';
 import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
 import { loadStrategy } from './ops-store.ts';
 import { findPhotos } from './photos.ts';
-import { drawToon } from './toon-art.ts';
+import { drawToon, QUOTA_MESSAGE } from './toon-art.ts';
 import { publish } from './publish.ts';
-import { recent } from './recent.ts';
+import { markToonTry, recent, toonTries } from './recent.ts';
 import { render } from './render.ts';
 import { speak } from './speak.ts';
 import { thumbAt } from '../track.ts';
@@ -18,6 +18,17 @@ const COMPOSITION = { card: 'Card', story: 'Story', top3: 'Top3', toon: 'Toon' }
 async function quotaBlock(): Promise<string | null> {
   const [{ last7days }, { perDay }] = await Promise.all([recent(), loadStrategy()]);
   return publishBlock(last7days, new Date(), perDay);
+}
+
+/**
+ * Before drawing a toon that will be published (#621): within 24 hours of the last release or try
+ * the free quota is likely spent, so stop without spending neurons (same message as the quota error,
+ * so runs fall back to story); otherwise leave a try tag, since a failed draw spends neurons too.
+ */
+async function toonGate(): Promise<void> {
+  const [{ last7days }, tries] = await Promise.all([recent(), toonTries()]);
+  if (toonBlocked(last7days, tries, new Date())) throw new Error(QUOTA_MESSAGE);
+  await markToonTry();
 }
 
 /** Says so out loud (log + Actions summary) instead of skipping without a trace. */
@@ -45,6 +56,7 @@ export async function make(
   if (early) return skipped(early);
   await mkdir(dir, { recursive: true });
   // Toon reels draw their own panels (#545); the others look for photos and drawings.
+  if (script.format === 'toon' && opts.publish) await toonGate();
   const photos =
     script.format === 'toon' ? await drawToon(script, dir) : await findPhotos(script, dir);
   const track = await speak(script, dir, opts);

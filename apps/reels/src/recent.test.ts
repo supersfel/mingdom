@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nextFormat, recentReels } from './recent.ts';
+import { nextFormat, recentReels, toonBlocked, toonTryTag, toonTryTime } from './recent.ts';
 
 const rel = (tag: string, name: string, created_at: string) => ({
   tag_name: tag,
@@ -133,5 +133,37 @@ describe('nextFormat (#603)', () => {
   it('picks toon again once the last one is over 24 hours old', () => {
     const list = [r('toon', '2026-12-16T11:00:00Z')];
     expect(nextFormat({ card: 0, story: 0.1, top3: 0, toon: 0.9 }, list, now)).toBe('toon');
+  });
+
+  // #621: a failed toon run still spends neurons, and no toon had ever been released, so the
+  // release-only check kept picking toon every few hours and the quota never came back.
+  it('skips toon while a toon was tried (even unreleased) in the last 24 hours', () => {
+    const tries = ['2026-12-17T03:09:00Z'];
+    expect(nextFormat({ card: 0, story: 0.1, top3: 0, toon: 0.9 }, [], now, tries)).toBe('story');
+  });
+
+  it('ignores toon tries older than 24 hours', () => {
+    const tries = ['2026-12-16T11:00:00Z'];
+    expect(nextFormat({ card: 0, story: 0.1, top3: 0, toon: 0.9 }, [], now, tries)).toBe('toon');
+  });
+});
+
+describe('toon tries (#621)', () => {
+  it('names a try tag by its UTC minute and reads the time back', () => {
+    const tag = toonTryTag(new Date('2026-12-18T03:09:41Z'));
+    expect(tag).toBe('reels-try/toon-20261218T0309Z');
+    expect(toonTryTime(`refs/tags/${tag}`)).toBe('2026-12-18T03:09:00Z');
+  });
+
+  it('reads nothing from unrelated refs', () => {
+    expect(toonTryTime('refs/tags/reels/20261218-1212-story')).toBeNull();
+  });
+
+  it('blocks a new toon draw within 24 hours of a try or a released toon', () => {
+    const now = new Date('2026-12-18T12:00:00Z');
+    const toon = { title: 't', at: '2026-12-18T01:00:00Z', format: 'toon' };
+    expect(toonBlocked([], ['2026-12-18T03:09:00Z'], now)).toBe(true);
+    expect(toonBlocked([toon], [], now)).toBe(true);
+    expect(toonBlocked([], ['2026-12-17T11:00:00Z'], now)).toBe(false);
   });
 });
