@@ -62,20 +62,21 @@ export function publishBlock(list: RecentReel[], now: Date, perDay: number): str
 const TOON_GAP_MS = 24 * 60 * 60_000;
 
 /**
- * A toon run that drew at least one panel leaves a tag `reels-try/toon-<UTC minute>` (#621, #627;
- * the workflow tags it from toon-drawn.txt): a failed run may have spent neurons too,
- * so released toons alone can't tell when the quota is free again.
+ * Only the Reels workflow tags `reels-spent/toon-<UTC minute>`, after a run that drew at least one
+ * panel (#627, #631). Tags made before drawing (old `reels-try/…`, #621) are ignored: one made
+ * right before a run blocked that very run (12/18 19:09), and a draw that failed on its first panel
+ * spent nothing.
  */
-export const TOON_TRY_PREFIX = 'reels-try/toon-';
+export const TOON_TRY_PREFIX = 'reels-spent/toon-';
 
 export function toonTryTag(now: Date): string {
   const s = now.toISOString(); // 2026-12-18T03:09:41.000Z
   return `${TOON_TRY_PREFIX}${s.slice(0, 10).replace(/-/g, '')}T${s.slice(11, 16).replace(':', '')}Z`;
 }
 
-/** The try's ISO time from a ref like `refs/tags/reels-try/toon-20261218T0309Z`, else null. */
+/** The draw's ISO time from a ref like `refs/tags/reels-spent/toon-20261218T0309Z`, else null. */
 export function toonTryTime(ref: string): string | null {
-  const m = ref.match(/reels-try\/toon-(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})Z$/);
+  const m = ref.match(/reels-spent\/toon-(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})Z$/);
   return m ? `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00Z` : null;
 }
 

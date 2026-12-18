@@ -82,7 +82,7 @@ jobs:
         if: always() && env.SCRIPT_B64 != ''
         run: |
           [ -s out/cloud/toon-drawn.txt ] || exit 0
-          tag="reels-try/toon-$(date -u +%Y%m%dT%H%MZ)"
+          tag="reels-spent/toon-$(date -u +%Y%m%dT%H%MZ)"
           gh api repos/${{ github.repository }}/git/refs -f ref="refs/tags/$tag" -f sha="${{ github.sha }}" >/dev/null \
             && echo "그림 $(cat out/cloud/toon-drawn.txt)장 그림 → $tag"
 

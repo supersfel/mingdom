@@ -151,12 +151,16 @@ describe('nextFormat (#603)', () => {
 describe('toon tries (#621)', () => {
   it('names a try tag by its UTC minute and reads the time back', () => {
     const tag = toonTryTag(new Date('2026-12-18T03:09:41Z'));
-    expect(tag).toBe('reels-try/toon-20261218T0309Z');
+    expect(tag).toBe('reels-spent/toon-20261218T0309Z');
     expect(toonTryTime(`refs/tags/${tag}`)).toBe('2026-12-18T03:09:00Z');
   });
 
   it('reads nothing from unrelated refs', () => {
     expect(toonTryTime('refs/tags/reels/20261218-1212-story')).toBeNull();
+  });
+
+  it('ignores hand-made pre-draw try tags (#631: one made right before a run blocked that run)', () => {
+    expect(toonTryTime('refs/tags/reels-try/toon-20261218T1009Z')).toBeNull();
   });
 
   it('blocks a new toon draw within 24 hours of a try or a released toon', () => {
