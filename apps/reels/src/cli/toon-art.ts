@@ -1,6 +1,7 @@
 /**
  * Draws the panels of a toon reel (#545) with FLUX.2 [klein] on Cloudflare Workers AI.
- * Free plan: 10,000 neurons a day (one 768px panel with references ≈ 400~600), resets 09:00 KST.
+ * Free plan: 10,000 neurons, which come back about 24 hours after use (measured #617, not at
+ * 09:00 KST). One 768px panel with references ≈ 1,200~1,400 neurons: one toon reel a day.
  * Auth: REELS_ART_KEY → our art Worker (src/worker/art.ts, used in CI); else CLOUDFLARE_API_TOKEN
  * with Workers AI permission, else the local `wrangler login`.
  */
@@ -61,7 +62,9 @@ export async function drawPanel(prompt: string, refs: string[]): Promise<Buffer>
   if (res.ok && img) return Buffer.from(img, 'base64');
   const msg = body.errors?.map((e) => e.message).join(' ') ?? res.statusText;
   if (body.errors?.some((e) => e.code === 4006))
-    throw new Error('오늘 무료 그림 한도(10,000 뉴런)를 다 썼어요. 오전 9시(KST)에 다시 채워져요');
+    throw new Error(
+      '무료 그림 한도(10,000 뉴런)를 다 썼어요. 쓴 지 약 24시간 뒤에 다시 채워져요. 이번 주제는 썰(story)로 바꿔 주세요',
+    );
   throw new Error(`그림 생성 실패 (${res.status}): ${msg.slice(0, 200)}`);
 }
 

@@ -123,8 +123,15 @@ describe('nextFormat (#603)', () => {
     expect(nextFormat(formats, [], now)).toBe('story');
   });
 
-  it('skips toon once two were drawn today (free art quota)', () => {
-    const list = [r('toon', '2026-12-17T01:00:00Z'), r('toon', '2026-12-17T05:00:00Z')];
+  // #617: one toon (4~5 panels) uses ~5,500 of the 10,000 free neurons, and the quota frees up
+  // about 24 hours after use, not at 09:00 KST. So one toon per rolling 24 hours.
+  it('skips toon while one was drawn in the last 24 hours, even on the previous KST day', () => {
+    const list = [r('toon', '2026-12-16T13:00:00Z')]; // 23 hours ago, yesterday in KST
     expect(nextFormat({ card: 0, story: 0.1, top3: 0, toon: 0.9 }, list, now)).toBe('story');
+  });
+
+  it('picks toon again once the last one is over 24 hours old', () => {
+    const list = [r('toon', '2026-12-16T11:00:00Z')];
+    expect(nextFormat({ card: 0, story: 0.1, top3: 0, toon: 0.9 }, list, now)).toBe('toon');
   });
 });
