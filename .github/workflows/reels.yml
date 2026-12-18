@@ -62,10 +62,13 @@ jobs:
 
       - name: 만화 썰 컷 라이브러리 키우기 (#633)
         # 하루 끝에 남은 무료 그림 한도로 자주 쓰는 캐릭터 조합 컷을 더 그려 둔다. 한도가 없으면 조용히 끝.
-        if: github.event.schedule == '30 14 * * *'
+        # GitHub 예약 실행은 1~4시간 늦게 돌 때가 있어(12/18 23:30 예약이 00:56·04:07에 돎) 예약 문자열 대신 시각으로 본다: KST 23~07시.
+        if: github.event_name == 'schedule'
         env:
           REELS_ART_KEY: ${{ secrets.REELS_ART_KEY }}
-        run: pnpm -s toon:grow 6
+        run: |
+          h=$(date -u +%H)
+          if [ "$h" -ge 14 ] && [ "$h" -le 21 ]; then pnpm -s toon:grow 6; else echo "밤 시간이 아니라 건너뜀 (UTC $h시)"; fi
 
       - name: 글꼴 (이모지·일본어 크레딧)
         if: env.SCRIPT_B64 != ''
