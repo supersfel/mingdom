@@ -5,14 +5,20 @@
  * Auth: REELS_ART_KEY → our art Worker (src/worker/art.ts, used in CI); else CLOUDFLARE_API_TOKEN
  * with Workers AI permission, else the local `wrangler login`.
  */
-import { copyFile, readFile, writeFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { copyFile, readFile, rename, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import type { Photos } from '../photos.ts';
 import type { Script } from '../script.ts';
 import { artPrompt, castFile, TOON_CREDIT } from '../toon.ts';
+import { LIB_TAG, libName, pickPanels } from '../toon-lib.ts';
+import { REPO } from './ops-store.ts';
+
+const run = promisify(execFile);
 
 export const MODEL = '@cf/black-forest-labs/flux-2-klein-9b';
 const ACCOUNT = '03a1b538f8268e25e144280a63edb4d2';
@@ -73,11 +79,72 @@ export async function drawPanel(prompt: string, refs: string[]): Promise<Buffer>
   throw new Error(`그림 생성 실패 (${res.status}): ${msg.slice(0, 200)}`);
 }
 
+/** Where drawn panels are kept for reuse (#633): the `reels-toon-lib` release by default. */
+export interface PanelStore {
+  list(): Promise<string[]>;
+  fetch(name: string, dest: string): Promise<void>;
+  save(file: string, name: string): Promise<void>;
+}
+
+const gh = (args: string[]) => run('gh', args, { timeout: 120_000, maxBuffer: 16 << 20 });
+
+export const ghPanelStore: PanelStore = {
+  async list() {
+    try {
+      const { stdout } = await gh([
+        'api',
+        `repos/${REPO}/releases/tags/${LIB_TAG}`,
+        '--jq',
+        '.assets[].name',
+      ]);
+      return stdout.split('\n').filter(Boolean);
+    } catch {
+      return [];
+    }
+  },
+  async fetch(name, dest) {
+    const tmp = `${dest}.dl`;
+    await gh(['release', 'download', LIB_TAG, '-R', REPO, '-p', name, '-O', tmp, '--clobber']);
+    await rename(tmp, dest);
+  },
+  async save(file, name) {
+    const exists = await gh(['release', 'view', LIB_TAG, '-R', REPO]).then(
+      () => true,
+      () => false,
+    );
+    if (!exists)
+      await gh([
+        'release',
+        'create',
+        LIB_TAG,
+        '-R',
+        REPO,
+        '--prerelease',
+        '--title',
+        '만화 썰 컷 라이브러리',
+        '--notes',
+        '만화 썰 컷 그림 모음 (#633). 그림 한도가 없을 때 비슷한 컷을 골라 다시 쓴다.',
+      ]);
+    const named = join(dirname(file), name);
+    await copyFile(file, named);
+    await gh(['release', 'upload', LIB_TAG, '-R', REPO, named, '--clobber']);
+  },
+};
+
+const stampOf = (d: Date) => d.toISOString().replace(/\D/g, '').slice(0, 12);
+
 /**
  * Every panel of the script into `dir` (toon-0.jpg …), plus the cast's own pictures for the vote
  * (cast-<id>.jpg). The hook shows the first panel.
+ * Panels are drawn while the free quota lasts (`draw: false` skips drawing); the rest come from the
+ * closest stored panels (#633). Only if the library has no panel with those characters does it fail
+ * with the quota error. Newly drawn panels are added to the library.
  */
-export async function drawToon(script: Script, dir: string): Promise<Photos> {
+export async function drawToon(
+  script: Script,
+  dir: string,
+  { store = ghPanelStore, draw = true }: { store?: PanelStore; draw?: boolean } = {},
+): Promise<Photos> {
   const photos: Photos = {};
   const cast = new Set(script.lines.flatMap((l) => l.art?.cast ?? []));
   for (const id of cast) {
@@ -85,16 +152,56 @@ export async function drawToon(script: Script, dir: string): Promise<Photos> {
     if (!existsSync(ref)) throw new Error(`캐릭터 기준 그림이 없어요: assets/cast/${castFile(id)}`);
     await copyFile(ref, join(dir, castFile(id)));
   }
-  let drawn = 0;
-  for (const [i, line] of script.lines.entries()) {
-    const art = line.art;
-    if (!art) continue;
+  const panels = script.lines.flatMap((line, i) => (line.art ? [{ i, art: line.art }] : []));
+  const stamp = stampOf(new Date());
+  const fresh: { file: string; name: string }[] = [];
+  const keep = async () => {
+    for (const p of fresh)
+      await store
+        .save(p.file, p.name)
+        .catch((e: Error) => console.warn(`컷 보관 실패: ${e.message.slice(0, 160)}`));
+  };
+  const put = (i: number, file: string) => {
+    photos[`line${i}`] = { file, credit: TOON_CREDIT, kind: 'toon' };
+  };
+  let next = 0;
+  let quotaError: Error | null = draw ? null : new Error(QUOTA_MESSAGE);
+  for (; draw && next < panels.length; next++) {
+    const { i, art } = panels[next]!;
     const file = `toon-${i}.jpg`;
     const refs = art.cast.map((id) => join(CAST_DIR, castFile(id)));
-    await writeFile(join(dir, file), await drawPanel(artPrompt(art), refs));
-    await writeFile(join(dir, TOON_DRAWN_FILE), String(++drawn));
-    photos[`line${i}`] = { file, credit: TOON_CREDIT, kind: 'toon' };
+    try {
+      await writeFile(join(dir, file), await drawPanel(artPrompt(art), refs));
+    } catch (e) {
+      if ((e as Error).message !== QUOTA_MESSAGE) {
+        await keep();
+        throw e;
+      }
+      quotaError = e as Error;
+      break;
+    }
+    await writeFile(join(dir, TOON_DRAWN_FILE), String(next + 1));
+    fresh.push({ file: join(dir, file), name: libName(art, stamp, next) });
+    put(i, file);
   }
+  if (next < panels.length) {
+    const rest = panels.slice(next);
+    const picks = pickPanels(
+      await store.list(),
+      rest.map((p) => p.art),
+    );
+    if (picks.some((p) => p === null)) {
+      await keep();
+      throw quotaError ?? new Error(QUOTA_MESSAGE);
+    }
+    for (const [k, { i }] of rest.entries()) {
+      const file = `toon-${i}.jpg`;
+      await store.fetch(picks[k]!, join(dir, file));
+      put(i, file);
+    }
+    console.log(`그림 한도로 컷 ${rest.length}장은 라이브러리에서 골랐어요: ${picks.join(', ')}`);
+  }
+  await keep();
   if (photos.line0) photos.hook = photos.line0;
   return photos;
 }

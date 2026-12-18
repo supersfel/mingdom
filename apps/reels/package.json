@@ -22,7 +22,8 @@
     "youtube:comment": "node --experimental-strip-types src/cli/youtube-comment.ts",
     "youtube:replies": "node --experimental-strip-types src/cli/youtube-replies.ts",
     "youtube:secrets": "node --experimental-strip-types src/cli/youtube-secrets.ts",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "toon:grow": "node --experimental-strip-types src/cli/toon-grow.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",

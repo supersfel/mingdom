@@ -9,6 +9,7 @@ on:
     - cron: '40 22 * * *' # 07:40 KST
     - cron: '40 2 * * *' # 11:40 KST
     - cron: '40 9 * * *' # 18:40 KST
+    - cron: '30 14 * * *' # 23:30 KST: 만화 썰 컷 라이브러리 키우기 (#633)
   workflow_dispatch:
     inputs:
       script:
@@ -51,13 +52,20 @@ jobs:
         working-directory: .
 
       - name: 화제 수집
-        if: env.SCRIPT_B64 == ''
+        if: env.SCRIPT_B64 == '' && github.event.schedule != '30 14 * * *'
         run: |
           pnpm -s collect
           latest=$(ls -t out/topics/*.json | head -1)
           cp "$latest" out/latest.json
           gh release view reels-topics >/dev/null 2>&1 || gh release create reels-topics --prerelease --title "릴스 오늘의 화제" --notes "수집 결과(제목·링크·숫자만). 하루 3번 갱신."
           gh release upload reels-topics out/latest.json --clobber
+
+      - name: 만화 썰 컷 라이브러리 키우기 (#633)
+        # 하루 끝에 남은 무료 그림 한도로 자주 쓰는 캐릭터 조합 컷을 더 그려 둔다. 한도가 없으면 조용히 끝.
+        if: github.event.schedule == '30 14 * * *'
+        env:
+          REELS_ART_KEY: ${{ secrets.REELS_ART_KEY }}
+        run: pnpm -s toon:grow 6
 
       - name: 글꼴 (이모지·일본어 크레딧)
         if: env.SCRIPT_B64 != ''
