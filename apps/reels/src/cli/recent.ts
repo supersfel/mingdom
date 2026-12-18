@@ -6,7 +6,6 @@ import {
   recentReels,
   TOON_TRY_PREFIX,
   toonBlocked,
-  toonTryTag,
   toonTryTime,
   type RawRelease,
 } from '../recent.ts';
@@ -15,7 +14,7 @@ import { loadStrategy } from './ops-store.ts';
 const run = promisify(execFile);
 const REPO = 'repos/supersfel/mingdom';
 
-/** Times of recent toon draws, from `reels-try/toon-…` tags (#621). Empty if they can't be read. */
+/** Times of recent toon draws, from `reels-spent/toon-…` tags (#621, #631). Empty if they can't be read. */
 export async function toonTries(): Promise<string[]> {
   try {
     const { stdout } = await run(
@@ -30,31 +29,6 @@ export async function toonTries(): Promise<string[]> {
   } catch (e) {
     console.warn(`만화 썰 시도 기록을 못 읽었어요: ${(e as Error).message.slice(0, 200)}`);
     return [];
-  }
-}
-
-/** Leaves a try tag before drawing (#621). A failure only warns: the draw itself matters more. */
-export async function markToonTry(now = new Date()): Promise<void> {
-  try {
-    const { stdout: sha } = await run('gh', ['api', `${REPO}/commits/main`, '--jq', '.sha'], {
-      timeout: 60_000,
-    });
-    await run(
-      'gh',
-      [
-        'api',
-        '-X',
-        'POST',
-        `${REPO}/git/refs`,
-        '-f',
-        `ref=refs/tags/${toonTryTag(now)}`,
-        '-f',
-        `sha=${sha.trim()}`,
-      ],
-      { timeout: 60_000 },
-    );
-  } catch (e) {
-    console.warn(`만화 썰 시도 기록을 못 남겼어요: ${(e as Error).message.slice(0, 200)}`);
   }
 }
 

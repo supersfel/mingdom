@@ -7,7 +7,7 @@ import { loadStrategy } from './ops-store.ts';
 import { findPhotos } from './photos.ts';
 import { drawToon, QUOTA_MESSAGE } from './toon-art.ts';
 import { publish } from './publish.ts';
-import { markToonTry, recent, toonTries } from './recent.ts';
+import { recent, toonTries } from './recent.ts';
 import { render } from './render.ts';
 import { speak } from './speak.ts';
 import { thumbAt } from '../track.ts';
@@ -23,12 +23,11 @@ async function quotaBlock(): Promise<string | null> {
 /**
  * Before drawing a toon that will be published (#621): within 24 hours of the last release or try
  * the free quota is likely spent, so stop without spending neurons (same message as the quota error,
- * so runs fall back to story); otherwise leave a try tag, since a failed draw spends neurons too.
+ * so runs fall back to story). The workflow tags the draw afterwards if it spent anything (#631).
  */
 async function toonGate(): Promise<void> {
   const [{ last7days }, tries] = await Promise.all([recent(), toonTries()]);
   if (toonBlocked(last7days, tries, new Date())) throw new Error(QUOTA_MESSAGE);
-  await markToonTry();
 }
 
 /** Says so out loud (log + Actions summary) instead of skipping without a trace. */
