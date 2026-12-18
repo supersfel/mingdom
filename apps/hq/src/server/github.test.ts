@@ -84,6 +84,19 @@ describe('fetchRepoSnapshot', () => {
     expect(snapshot.issues.map((i) => i.number)).toEqual([598, 500, 176]);
   });
 
+  // #640: closed issues come back as the latest 100 only, so the done count stuck at 100.
+  it('reports how many issues are closed in all, past the 100 it lists', async () => {
+    const body = structuredClone(graphqlResponse);
+    const repo = body.data.repository as Record<string, unknown>;
+    repo.closed = { totalCount: 278, nodes: [{ number: 5, title: 'done' }] };
+    const fetchImpl = mockFetch(body);
+    const snapshot = await fetchRepoSnapshot({ fetchImpl, token: 't', repo: 'o/r' });
+    const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+    const query = JSON.parse(init.body as string).query as string;
+    expect(query).toMatch(/closed: issues\([^)]*\) \{\s*totalCount/);
+    expect(snapshot.closedTotal).toBe(278);
+  });
+
   it('returns no project files when apps/ does not exist yet', async () => {
     const body = structuredClone(graphqlResponse);
     (body.data.repository as { apps: unknown }).apps = null;

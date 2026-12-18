@@ -71,6 +71,8 @@ export interface Overview {
   categories: Category[];
   pullRequests: PullRequest[];
   projects: ProjectCard[];
+  /** Every closed issue in the repo; `issues` holds only the latest 100 closed ones (#640). */
+  doneTotal?: number;
 }
 
 /** Shapes returned by the GitHub GraphQL API (only the fields we query). */

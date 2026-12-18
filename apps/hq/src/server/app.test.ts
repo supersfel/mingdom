@@ -20,6 +20,7 @@ const snapshot: RepoSnapshot = {
   ],
   pullRequests: [],
   projectFiles: [{ slug: 'hq', text: '---\nname: HQ\nstatus: 개발\n---\n# HQ\n\n소개' }],
+  closedTotal: 278,
 };
 
 const now = () => new Date('2026-12-02T12:00:00Z');
@@ -52,6 +53,7 @@ describe('GET /api/overview', () => {
     expect(body.repo).toBe('o/r');
     expect(body.issues[0]?.status).toBe('in_progress');
     expect(body.stats.inProgress).toBe(1);
+    expect(body.doneTotal).toBe(278);
     expect(body.projects).toEqual([
       { slug: 'hq', name: 'HQ', status: '개발', url: null, icon: 'H', summary: '소개' },
     ]);

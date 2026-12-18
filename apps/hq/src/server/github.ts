@@ -6,6 +6,8 @@ export interface RepoSnapshot {
   issues: RawIssue[];
   pullRequests: RawPullRequest[];
   projectFiles: { slug: string; text: string }[];
+  /** Every closed issue in the repo; `issues` holds only the latest 100 of them (#640). */
+  closedTotal: number;
 }
 
 export interface FetchSnapshotOptions {
@@ -31,6 +33,7 @@ const QUERY = /* GraphQL */ `
         }
       }
       closed: issues(first: 100, states: CLOSED, orderBy: { field: UPDATED_AT, direction: DESC }) {
+        totalCount
         nodes {
           ...IssueFields
         }
@@ -112,7 +115,7 @@ interface QueryResult {
   data?: {
     repository: {
       open: { nodes: RawIssue[] };
-      closed: { nodes: RawIssue[] };
+      closed: { totalCount?: number; nodes: RawIssue[] };
       pullRequests: { nodes: RawPullRequest[] };
       apps: { entries: TreeEntry[] } | null;
     } | null;
@@ -168,6 +171,7 @@ export async function fetchRepoSnapshot({
     ),
     pullRequests: repository.pullRequests.nodes,
     projectFiles,
+    closedTotal: repository.closed.totalCount ?? repository.closed.nodes.length,
   };
 }
 

@@ -389,6 +389,20 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
   const items = columns[current];
   const shown = current === 'done' ? items.slice(0, DONE_LIMIT) : items;
   const left = columns.in_progress.length + columns.todo.length;
+  // Only the latest 100 closed issues are listed (#640): the whole-repo count comes from the
+  // server; one area can only count what is listed, so it says "최근" once the list is cut.
+  const listedDone = useMemo(
+    () => data.issues.filter((i) => i.status === 'done').length,
+    [data.issues],
+  );
+  const doneTotal = Math.max(data.doneTotal ?? 0, listedDone);
+  const doneCount = category === ALL ? doneTotal : columns.done.length;
+  const donePartial = category !== ALL && doneTotal > listedDone;
+  const counts: Record<IssueStatus, number> = {
+    in_progress: columns.in_progress.length,
+    todo: columns.todo.length,
+    done: doneCount,
+  };
 
   // Unfolded: the right pane always shows one ticket (the picked one, else the first).
   const selected =
@@ -427,7 +441,7 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
         />
         <p className="screen-lead">
           {left > 0 ? `남은 일 ${left}개` : '남은 일이 없어요'}
-          {columns.done.length > 0 && ` · 끝낸 일 ${columns.done.length}개`}
+          {doneCount > 0 && ` · ${donePartial ? '최근 ' : ''}끝낸 일 ${doneCount}개`}
         </p>
         <m.button
           type="button"
@@ -476,8 +490,7 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
                   <m.span layoutId="segment-pill" className="segments__pill" transition={spring} />
                 )}
                 <span className="segments__text">
-                  {STATUS_LABEL[status]}{' '}
-                  <span className="segments__count">{columns[status].length}</span>
+                  {STATUS_LABEL[status]} <span className="segments__count">{counts[status]}</span>
                 </span>
               </button>
             ))}
