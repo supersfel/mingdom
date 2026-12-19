@@ -97,6 +97,23 @@ export function readUpload(body: string): UploadRecord | null {
   }
 }
 
+/**
+ * Minimum time between two uploads (#656). Of 7 pairs uploaded minutes apart (12/15–12/18),
+ * 4 had one video stuck at 0–4 views while singles mostly got 300–1,200: the Shorts feed tests
+ * only one fresh upload from a small channel at a time.
+ */
+export const UPLOAD_GAP_MS = 2 * 3600_000;
+
+/** How long to wait before the next upload, from the release bodies' upload lines (0 = go). */
+export function uploadWaitMs(bodies: string[], now: Date, gapMs = UPLOAD_GAP_MS): number {
+  let last = -Infinity;
+  for (const b of bodies) {
+    const t = Date.parse(readUpload(b)?.at ?? '');
+    if (Number.isFinite(t) && t > last) last = t;
+  }
+  return Math.max(0, last + gapMs - now.getTime());
+}
+
 /** Puts (or replaces) the upload line just before the reel meta line. */
 export function withUpload(body: string, record: UploadRecord): string {
   const line = `<!-- reel-upload ${JSON.stringify({ youtube: record.youtube, at: record.at })} -->\n`;

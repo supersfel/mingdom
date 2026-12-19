@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   SUBSCRIBE_LINE,
+  UPLOAD_GAP_MS,
   authUrl,
   readUpload,
   statsFromApi,
   uploadMetadata,
+  uploadWaitMs,
   withUpload,
 } from './youtube.ts';
 
@@ -133,5 +135,28 @@ describe('seed comment (#432: start the thread so people join)', () => {
     expect(commentThreadBody('vid', 'hi')).toEqual({
       snippet: { videoId: 'vid', topLevelComment: { snippet: { textOriginal: 'hi' } } },
     });
+  });
+});
+
+describe('uploadWaitMs (#656: back-to-back uploads get no Shorts exposure)', () => {
+  const up = (at: string) => withUpload(body, { youtube: 'v', at });
+  const now = new Date('2026-12-20T03:00:00Z');
+
+  it('is 0 when nothing was uploaded yet', () => {
+    expect(uploadWaitMs([body, body], now)).toBe(0);
+  });
+
+  it('is 0 once the last upload is at least the gap ago', () => {
+    expect(UPLOAD_GAP_MS).toBe(2 * 3600_000);
+    expect(uploadWaitMs([up('2026-12-20T01:00:00Z')], now)).toBe(0);
+  });
+
+  it('returns the time left when the newest upload is inside the gap', () => {
+    const bodies = [up('2026-12-19T10:00:00Z'), up('2026-12-20T02:30:00Z'), body];
+    expect(uploadWaitMs(bodies, now)).toBe(90 * 60_000);
+  });
+
+  it('ignores an unreadable upload time', () => {
+    expect(uploadWaitMs([up('not a date')], now)).toBe(0);
   });
 });
