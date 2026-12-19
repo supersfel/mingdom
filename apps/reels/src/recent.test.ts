@@ -212,8 +212,20 @@ describe('slot handling after a failed run (#663)', () => {
   it('keeps the slot when the work succeeds, and skips work when the slot is taken', async () => {
     const calls: string[] = [];
     const release = async () => void calls.push('release');
-    expect(await withSlot(async () => true, release, async () => 'ok')).toBe('ok');
-    expect(await withSlot(async () => false, release, async () => 'ok')).toBe(null);
+    expect(
+      await withSlot(
+        async () => true,
+        release,
+        async () => 'ok',
+      ),
+    ).toBe('ok');
+    expect(
+      await withSlot(
+        async () => false,
+        release,
+        async () => 'ok',
+      ),
+    ).toBe(null);
     expect(calls).toEqual([]);
   });
 });
