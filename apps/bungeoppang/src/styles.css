@@ -815,6 +815,15 @@ button.cell:focus-visible {
   padding: 0;
   justify-content: space-between;
 }
+/* Narrow phones: the four round buttons shrink a little so the row never runs off the screen (#648). */
+.stall--narrow .menu__btn {
+  width: clamp(40px, 11vw, 48px);
+  height: clamp(40px, 11vw, 48px);
+}
+/* A sign hangs in the middle of the top strip from sign level 3: keep the money and menu below it (#648). */
+.stall--narrow.stall--signed {
+  padding-top: max(32px, env(safe-area-inset-top));
+}
 
 /* Wire rack for finished breads */
 .rack {

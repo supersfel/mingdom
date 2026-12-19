@@ -702,13 +702,14 @@ export function Shop({
     <LidButton closed={closed} canDetect={false} disabled={!closed && !hasAny} onToggle={onLid} />
   );
 
+  const look = shopLook(game.levels.sign);
   return (
     <div
-      className={`stall ${wide ? 'stall--wide' : 'stall--narrow'} ${closed ? 'is-closed' : ''}`}
+      className={`stall ${wide ? 'stall--wide' : 'stall--narrow'} ${closed ? 'is-closed' : ''} ${look.sign ? 'stall--signed' : ''}`}
       style={
         {
-          '--glow': shopLook(game.levels.sign).glow,
-          '--warm': (shopLook(game.levels.sign).glow - 0.55) / 0.45,
+          '--glow': look.glow,
+          '--warm': (look.glow - 0.55) / 0.45,
         } as CSSProperties
       }
     >
