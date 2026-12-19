@@ -1,14 +1,15 @@
 // Uploads a reel's video to my YouTube channel as a Short (public; --private to hold it) and
 // records the video id on its release (#394, #403):
-//   pnpm --filter reels upload [reels/20261210-0906-card] [--private]
+//   pnpm --filter reels upload [reels/20261210-0906-card] [--private] [--now]
 // Without a tag: the newest reel that has no upload yet. Already-uploaded reels are skipped, so
-// the scheduled run can call this every time.
+// the scheduled run can call this every time. Waits out UPLOAD_GAP_MS after the last upload
+// (#656: back-to-back uploads get no Shorts exposure); --now skips that wait.
 import { execFile } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { readUpload, uploadMetadata, withUpload } from '../youtube.ts';
+import { readUpload, uploadMetadata, uploadWaitMs, withUpload } from '../youtube.ts';
 import { accessToken, uploadVideo } from './youtube-io.ts';
 
 const run = promisify(execFile);
@@ -22,21 +23,36 @@ interface Release {
   body: string;
 }
 
-async function release(tag: string | undefined): Promise<Release | null> {
+async function recentReels(): Promise<Release[]> {
+  const { stdout } = await run('gh', ['api', `repos/${REPO}/releases?per_page=30`]);
+  return (JSON.parse(stdout) as Release[]).filter((r) => TAG.test(r.tag_name));
+}
+
+async function release(tag: string | undefined, recent: Release[]): Promise<Release | null> {
   if (tag) {
     if (!TAG.test(tag)) throw new Error('태그 형식: reels/20261210-0906-card');
     const { stdout } = await run('gh', ['api', `repos/${REPO}/releases/tags/${tag}`]);
     return JSON.parse(stdout) as Release;
   }
-  const { stdout } = await run('gh', ['api', `repos/${REPO}/releases?per_page=30`]);
-  const list = (JSON.parse(stdout) as Release[]).filter((r) => TAG.test(r.tag_name));
-  return list.find((r) => !readUpload(r.body ?? '')) ?? null;
+  return recent.find((r) => !readUpload(r.body ?? '')) ?? null;
 }
 
-async function main(tag: string | undefined, privacy: 'public' | 'private') {
-  const r = await release(tag);
+async function main(tag: string | undefined, privacy: 'public' | 'private', now: boolean) {
+  const recent = await recentReels();
+  const r = await release(tag, recent);
   if (!r) return console.log('youtube: nothing new to upload');
   if (readUpload(r.body ?? '')) return console.log(`${r.tag_name}: already uploaded`);
+  const wait = now
+    ? 0
+    : uploadWaitMs(
+        recent.map((x) => x.body ?? ''),
+        new Date(),
+      );
+  if (wait > 0) {
+    return console.log(
+      `${r.tag_name}: 마지막 업로드와 너무 가까워 이번엔 건너뛰어요 (${Math.ceil(wait / 60_000)}분 남음, #656)`,
+    );
+  }
   const dir = await mkdtemp(join(tmpdir(), 'reel-up-'));
   try {
     await run(
@@ -62,8 +78,10 @@ async function main(tag: string | undefined, privacy: 'public' | 'private') {
 if (process.argv[1]?.endsWith('upload.ts')) {
   const args = process.argv.slice(2);
   const tag = args.find((a) => !a.startsWith('--'));
-  await main(tag, args.includes('--private') ? 'private' : 'public').catch((e: Error) => {
-    console.error(e.message);
-    process.exit(1);
-  });
+  await main(tag, args.includes('--private') ? 'private' : 'public', args.includes('--now')).catch(
+    (e: Error) => {
+      console.error(e.message);
+      process.exit(1);
+    },
+  );
 }
