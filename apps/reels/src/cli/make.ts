@@ -63,7 +63,7 @@ export async function make(
       : await findPhotos(script, dir);
   const track = await speak(script, dir, opts);
   // The estimate is rough; the real voice decides. Too long → no render, shorten the script.
-  const tooLong = lengthError(track.duration);
+  const tooLong = lengthError(track.duration, script.format, { real: true });
   if (tooLong) throw new Error(`대본 오류: ${tooLong}`);
   // Our own synthesised pops/ticks sit next to the voice clips (the render's public dir).
   for (const [kind, file] of Object.entries(SFX_FILES))

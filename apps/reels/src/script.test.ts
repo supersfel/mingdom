@@ -174,6 +174,40 @@ describe('실제 길이 검사 (2026-12-11: 36~38초 영상, 기준은 15~30초)
     expect(lengthError(36.4)).toMatch(/36초.*30초/);
     expect(lengthError(10)).toMatch(/12~30초/);
   });
+
+  // #658: 썰 26~29초는 평균 12~20초에서 넘겼다 (지속률 중앙값 56.8%, 카드 ~25초는 84.3%).
+  it('caps story reels at 25 seconds and leaves the other formats at 30', async () => {
+    const { lengthError, maxSecondsFor } = await import('./script.ts');
+    expect(maxSecondsFor('story')).toBe(25);
+    expect(maxSecondsFor('card')).toBe(30);
+    expect(maxSecondsFor('toon')).toBe(30);
+    expect(lengthError(27, 'story')).toMatch(/27초.*12~25초/);
+    expect(lengthError(24.6, 'story')).toBeNull();
+    expect(lengthError(27, 'card')).toBeNull();
+  });
+
+  it('gives the real voice of a story a little slack over the estimate, never past 30', async () => {
+    const { lengthError } = await import('./script.ts');
+    expect(lengthError(25.8, 'story', { real: true })).toBeNull();
+    expect(lengthError(27, 'story', { real: true })).toBeNull();
+    expect(lengthError(28.6, 'story', { real: true })).toMatch(/29초.*12~25초/);
+    expect(lengthError(30.5, 'card', { real: true })).toMatch(/31초|30초/);
+  });
+
+  it('rejects a story script whose estimate runs past 25 seconds', async () => {
+    const { checkScript, estimateSeconds, SAMPLES } = await import('./script.ts');
+    const long = {
+      ...SAMPLES.story,
+      lines: [
+        ...SAMPLES.story.lines,
+        { say: '그런데 다음 날 아침에 또 같은 일이 벌어졌어요 정말 어이가 없었어요' },
+        { say: '저는 결국 참다 참다 그날 저녁에 이야기를 꺼내기로 마음먹었어요' },
+      ],
+    };
+    expect(estimateSeconds(long)).toBeGreaterThan(25);
+    expect(checkScript(long).join()).toMatch(/12~25초/);
+    expect(estimateSeconds(SAMPLES.story)).toBeLessThanOrEqual(25);
+  });
 });
 
 describe('한 가지 주제만 (사용자 2026-12-15 "탑3는 별로, 처음에 흥미 있고 한 가지 주제만 딱")', () => {

@@ -43,7 +43,7 @@ asset reels-topics latest.json > out/latest.json   # Actions가 07:40·11:40·18
   ```bash
   node --experimental-strip-types -e "import('./src/script.ts').then(m=>{const s=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'));console.log(m.checkScript(s), m.estimateSeconds(s).toFixed(1)+'s')})" out/jobs/<id>.json
   ```
-  `[]`이고 추정 **26초 이하**여야 한다 (실제 목소리가 30초를 넘으면 워크플로가 렌더 전에 멈춘다).
+  `[]`이고 추정 **26초 이하, 썰(story)은 22초 이하**여야 한다 (실제 목소리가 30초, 썰은 28초를 넘으면 워크플로가 렌더 전에 멈춘다. 썰 상한 25초 #658).
 - **그림 미리 보기** (#538): 워크플로는 게시와 유튜브 업로드를 한 번에 해서, 엉뚱한 그림은 넘기기 **전에** 잡아야 한다.
   ```bash
   pnpm -s pics out/jobs/<id>.json   # 장면마다 검색어 → 붙을 그림 제목

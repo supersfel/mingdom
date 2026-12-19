@@ -81,6 +81,18 @@ export const LIMITS = {
   maxSeconds: 30,
 } as const;
 
+/**
+ * Longest reel per format. Stories ran 26~29s and lost people at 12~20s (지속률 중앙값 56.8%)
+ * while ~25s cards held 84.3% (ops.json 2026-12-20, #658), so stories stop at 25s.
+ */
+const MAX_SECONDS: Partial<Record<Format, number>> = { story: 25 };
+export const maxSecondsFor = (format: Format): number => MAX_SECONDS[format] ?? LIMITS.maxSeconds;
+/**
+ * The real voice runs 0~3s over the estimate (tail, pauses): slack so a story that passed the
+ * check is not thrown away after drawing, never past LIMITS.maxSeconds.
+ */
+const REAL_SLACK = 3;
+
 const spoken = (s: Script) => [
   s.hook.text,
   ...s.lines.map((l) => l.say),
@@ -233,16 +245,22 @@ export function checkScript(x: unknown): string[] {
   )
     errors.push('올드한 단골 논쟁이에요. 오늘 커뮤에서 나온 주제로 바꿔 주세요');
   if (errors.length === 0) {
-    const e = lengthError(estimateSeconds(x as unknown as Script));
+    const e = lengthError(estimateSeconds(x as unknown as Script), x.format as Format);
     if (e) errors.push(e);
   }
   return errors;
 }
 
 /** The length rule, for the estimate and again for the real voice track (make, before rendering). */
-export function lengthError(seconds: number): string | null {
-  if (seconds >= LIMITS.minSeconds && seconds <= LIMITS.maxSeconds) return null;
-  return `길이가 ${Math.round(seconds)}초예요. ${LIMITS.minSeconds}~${LIMITS.maxSeconds}초로 맞춰 주세요 (본문 줄·댓글을 줄이거나 짧게)`;
+export function lengthError(
+  seconds: number,
+  format: Format = 'card',
+  opts: { real?: boolean } = {},
+): string | null {
+  const max = maxSecondsFor(format);
+  const allowed = opts.real ? Math.min(max + REAL_SLACK, LIMITS.maxSeconds) : max;
+  if (seconds >= LIMITS.minSeconds && seconds <= allowed) return null;
+  return `길이가 ${Math.round(seconds)}초예요. ${LIMITS.minSeconds}~${max}초로 맞춰 주세요 (본문 줄·댓글을 줄이거나 짧게)`;
 }
 
 /** Hand-written examples (made-up topics) for tests and renderer previews. */
