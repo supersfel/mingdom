@@ -164,6 +164,32 @@ describe('App', () => {
     expect(screen.queryByText('feat(hq): 대시보드')).toBeNull();
   });
 
+  it('hides a zero side of the PR diff instead of showing −0', async () => {
+    const pr = overview.pullRequests[0]!;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              ...overview,
+              pullRequests: [
+                { ...pr, number: 9, additions: 28, deletions: 0 },
+                { ...pr, number: 10, title: 'chore: 빈 PR', additions: 0, deletions: 0 },
+              ],
+            }),
+            { status: 200 },
+          ),
+      ),
+    );
+    window.history.replaceState(null, '', '/#pulls');
+    const { container } = render(<App />);
+    expect(await screen.findByText('+28')).toBeInTheDocument();
+    expect(screen.queryByText('−0')).toBeNull();
+    expect(screen.queryByText('+0')).toBeNull();
+    expect(container.querySelectorAll('.diff')).toHaveLength(1);
+  });
+
   it('opens my apps straight from the home tab', async () => {
     render(<App />);
     const apps = await screen.findByRole('region', { name: '내 앱' });
