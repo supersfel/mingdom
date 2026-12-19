@@ -3,6 +3,8 @@ import { categoryOf, issueSummary, userAsks } from './work.ts';
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const BLOCKED_LABEL = 'blocked';
+/** Logs and ask lists that stay open for good (#325, #424, #442): not work left to do (#654). */
+export const ONGOING_LABEL = 'ongoing';
 
 const BOARD_STATUS: Record<string, IssueStatus> = {
   Todo: 'todo',
@@ -44,6 +46,7 @@ export function toIssue(raw: RawIssue): Issue {
     summary: issueSummary(raw.body),
     category: categoryOf(labels.map((label) => label.name)),
     ...asksOf(raw),
+    ...(labels.some((label) => label.name === ONGOING_LABEL) ? { ongoing: true as const } : {}),
   };
 }
 
@@ -75,6 +78,7 @@ export function summarize(issues: Issue[], pullRequests: PullRequest[], now: Dat
   };
 
   for (const issue of issues) {
+    if (issue.ongoing) continue;
     if (issue.status === 'todo') stats.todo++;
     else if (issue.status === 'in_progress') stats.inProgress++;
     else if (withinWeek(issue.closedAt)) stats.doneThisWeek++;

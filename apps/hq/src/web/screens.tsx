@@ -381,6 +381,9 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
       if (category === ALL || ticket.issue.category === category)
         out[ticket.issue.status].push(ticket);
     }
+    // Always-open logs and ask lists go last: real work first (#654). Sort is stable.
+    for (const list of Object.values(out))
+      list.sort((a, b) => Number(!!a.issue.ongoing) - Number(!!b.issue.ongoing));
     return out;
   }, [tickets, category]);
 
@@ -388,7 +391,9 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
   const current: IssueStatus = picked ?? (columns.in_progress.length > 0 ? 'in_progress' : 'todo');
   const items = columns[current];
   const shown = current === 'done' ? items.slice(0, DONE_LIMIT) : items;
-  const left = columns.in_progress.length + columns.todo.length;
+  // Counts are work only, like the home screen: always-open logs are listed but not counted (#654).
+  const work = (list: TicketView[]) => list.filter((t) => !t.issue.ongoing).length;
+  const left = work(columns.in_progress) + work(columns.todo);
   // Only the latest 100 closed issues are listed (#640): the whole-repo count comes from the
   // server; one area can only count what is listed, so it says "최근" once the list is cut.
   const listedDone = useMemo(
@@ -401,8 +406,8 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
   const doneCount = category === ALL ? doneTotal : Math.max(columns.done.length, areaDone ?? 0);
   const donePartial = category !== ALL && !data.categoryDone && doneTotal > listedDone;
   const counts: Record<IssueStatus, number> = {
-    in_progress: columns.in_progress.length,
-    todo: columns.todo.length,
+    in_progress: work(columns.in_progress),
+    todo: work(columns.todo),
     done: doneCount,
   };
 

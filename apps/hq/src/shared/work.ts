@@ -108,6 +108,7 @@ export function groupCategories(
       };
       byKey.set(issue.category, cat);
     }
+    if (issue.ongoing) continue;
     if (issue.status === 'todo') cat.counts.todo++;
     else if (issue.status === 'in_progress') cat.counts.inProgress++;
     else cat.counts.done++;

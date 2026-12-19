@@ -137,6 +137,17 @@ describe('groupCategories', () => {
     expect(cats[1]).toMatchObject({ key: 'area:repo', name: '레포·작업 방식' });
   });
 
+  it('does not count always-open logs as work (#654)', () => {
+    const cats = groupCategories(
+      [
+        issue({ category: 'area:repo', status: 'todo', ongoing: true }),
+        issue({ category: 'area:repo', status: 'todo' }),
+      ],
+      [],
+    );
+    expect(cats[0]?.counts).toEqual({ todo: 1, inProgress: 0, done: 0 });
+  });
+
   it('orders categories by active work first', () => {
     const cats = groupCategories(
       [
