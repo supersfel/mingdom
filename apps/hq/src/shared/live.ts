@@ -4,15 +4,29 @@ import { isToday, type Reel, type ReelRequest } from './reels.ts';
 
 export interface ReelsLive {
   today: number;
+  /** The channel's daily plan from strategy.json (#646); null when it is unknown. */
+  perDay: number | null;
   line: string;
   thumbs: string[];
 }
 
 export function reelsLive(
-  { reels, requests }: { reels: Reel[]; requests: ReelRequest[] },
+  {
+    reels,
+    requests,
+    perDay: plan,
+  }: { reels: Reel[]; requests: ReelRequest[]; perDay?: number | null },
   now: Date,
 ): ReelsLive {
   const today = reels.filter((r) => isToday(r.createdAt, now));
+  const perDay =
+    typeof plan === 'number' && Number.isFinite(plan) && plan >= 1 ? Math.round(plan) : null;
+  const idle =
+    perDay === null
+      ? '매일 자동으로 새로 만들어요'
+      : today.length >= perDay
+        ? '오늘 몫은 다 올렸어요'
+        : `${perDay - today.length}개 더 올라갈 예정이에요`;
   const making = requests.filter((r) => r.making).length;
   const waiting = requests.length - making;
   const parts = [
@@ -21,7 +35,8 @@ export function reelsLive(
   ];
   return {
     today: today.length,
-    line: parts.length ? parts.join(' · ') : '매일 아침 하나씩 새로 만들어요',
+    perDay,
+    line: parts.length ? parts.join(' · ') : idle,
     thumbs: today.flatMap((r) => (r.thumb ? [r.thumb] : [])).slice(0, 3),
   };
 }

@@ -313,6 +313,7 @@ describe('App', () => {
                 requests: [
                   { number: 9, topic: '축의금', format: 'auto', createdAt: '', making: true },
                 ],
+                ops: { perDay: 3 },
               }),
             )
           : new Response(JSON.stringify(overview), { status: 200 }),
@@ -331,6 +332,8 @@ describe('App', () => {
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(headings[0]).toBe('모든 앱');
     expect(await screen.findByText('요청 1개 만드는 중')).toBeInTheDocument();
+    // The day's real plan, not a fixed "one every morning" (#646).
+    expect(screen.getByText('/ 하루 3개')).toBeInTheDocument();
   });
 
   it('opens 릴스 straight from a notification link (#projects/reels)', async () => {

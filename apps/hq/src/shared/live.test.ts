@@ -36,14 +36,35 @@ describe('reelsLive', () => {
     );
     expect(live).toEqual({
       today: 4,
+      perDay: null,
       line: '요청 1개 만드는 중 · 1개 대기',
       thumbs: ['https://x/t.jpg', 'https://x/t.jpg', 'https://x/t.jpg'],
     });
   });
-  it('says what is coming when nothing is going on', () => {
-    expect(reelsLive({ reels: [], requests: [] }, new Date()).line).toBe(
-      '매일 아침 하나씩 새로 만들어요',
+  it('says what is coming when nothing is going on, without a daily count it does not know', () => {
+    const live = reelsLive({ reels: [], requests: [] }, new Date());
+    expect(live.line).toBe('매일 자동으로 새로 만들어요');
+    expect(live.perDay).toBeNull();
+  });
+  it('tells the real daily plan (#646): short of it, then done for today', () => {
+    const now = new Date('2026-12-19T03:00:00Z');
+    const one = reelsLive({ reels: [reel('2026-12-18T23:11:00Z')], requests: [], perDay: 3 }, now);
+    expect(one).toMatchObject({ today: 1, perDay: 3, line: '2개 더 올라갈 예정이에요' });
+    const three = reelsLive(
+      {
+        reels: ['2026-12-18T23:00:00Z', '2026-12-19T01:00:00Z', '2026-12-19T02:00:00Z'].map((t) =>
+          reel(t),
+        ),
+        requests: [],
+        perDay: 3,
+      },
+      now,
     );
+    expect(three.line).toBe('오늘 몫은 다 올렸어요');
+  });
+  it('ignores a broken daily count', () => {
+    const live = reelsLive({ reels: [], requests: [], perDay: Number.NaN }, new Date());
+    expect(live.perDay).toBeNull();
   });
 });
 
