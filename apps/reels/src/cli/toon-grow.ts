@@ -8,7 +8,9 @@ import { mkdtemp, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { castFile, artPrompt } from '../toon.ts';
+import { growReady } from '../recent.ts';
 import { growPlan, libName } from '../toon-lib.ts';
+import { recent, toonTries } from './recent.ts';
 import { CAST_DIR, drawPanel, ghPanelStore, QUOTA_MESSAGE, type PanelStore } from './toon-art.ts';
 
 export async function grow(n: number, store: PanelStore = ghPanelStore): Promise<string[]> {
@@ -37,7 +39,13 @@ export async function grow(n: number, store: PanelStore = ghPanelStore): Promise
 }
 
 if (process.argv[1]?.endsWith('toon-grow.ts')) {
-  const saved = await grow(Number(process.argv[2] ?? 4));
+  // Leave the quota to the coming toon unless one already drew today (#663). --force skips this.
+  const [{ last7days }, tries] = await Promise.all([recent(), toonTries()]);
+  if (!process.argv.includes('--force') && !growReady(last7days, tries, new Date())) {
+    console.log('오늘 만화 썰이 아직 안 그려져서 한도를 남겨 둬요 (#663)');
+    process.exit(0);
+  }
+  const saved = await grow(Number(process.argv.slice(2).find((a) => !a.startsWith('--')) ?? 4));
   console.log(
     saved.length
       ? `라이브러리에 컷 ${saved.length}장 추가: ${saved.join(', ')}`

@@ -80,6 +80,7 @@ export function pickPanels(
 ): (string | null)[] {
   const lib = names.map(parseLibName).filter((p): p is LibPanel => p !== null);
   const used = new Set<string>();
+  let prev: string | null = null;
   return arts.map((art) => {
     let best: LibPanel | null = null;
     let bestScore = -1;
@@ -88,8 +89,16 @@ export function pickPanels(
       const s = score(p, art);
       if (s !== null && s >= bestScore) [best, bestScore] = [p, s];
     }
+    // Short library (#663): reuse the best matching panel, but never the one just shown.
+    if (!best)
+      for (const p of lib) {
+        if (p.name === prev) continue;
+        const s = score(p, art);
+        if (s !== null && s >= bestScore) [best, bestScore] = [p, s];
+      }
     if (best) used.add(best.name);
-    return best?.name ?? null;
+    prev = best?.name ?? null;
+    return prev;
   });
 }
 

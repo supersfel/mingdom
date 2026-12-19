@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  growReady,
   nextFormat,
   recentReels,
   slotKey,
   toonBlocked,
   toonTryTag,
   toonTryTime,
+  withSlot,
 } from './recent.ts';
 
 const rel = (tag: string, name: string, created_at: string) => ({
@@ -192,5 +194,46 @@ describe('one reel per slot (#638: PC and cloud both posted 1~2 min apart; the s
     expect(slotKey(new Date('2026-12-18T10:12:00Z'))).toBe(
       slotKey(new Date('2026-12-18T10:13:30Z')),
     );
+  });
+});
+
+describe('slot handling after a failed run (#663)', () => {
+  it('gives the slot back when the work throws, so the fallback run can post', async () => {
+    const calls: string[] = [];
+    const claim = async () => (calls.push('claim'), true);
+    const release = async () => void calls.push('release');
+    await expect(
+      withSlot(claim, release, async () => {
+        throw new Error('quota');
+      }),
+    ).rejects.toThrow('quota');
+    expect(calls).toEqual(['claim', 'release']);
+  });
+  it('keeps the slot when the work succeeds, and skips work when the slot is taken', async () => {
+    const calls: string[] = [];
+    const release = async () => void calls.push('release');
+    expect(
+      await withSlot(
+        async () => true,
+        release,
+        async () => 'ok',
+      ),
+    ).toBe('ok');
+    expect(
+      await withSlot(
+        async () => false,
+        release,
+        async () => 'ok',
+      ),
+    ).toBe(null);
+    expect(calls).toEqual([]);
+  });
+});
+
+describe('growReady (#663: night grow ate the quota the morning toon needed)', () => {
+  const now = new Date('2026-12-20T15:00:00Z');
+  it('grows only after a toon already drew within 24h', () => {
+    expect(growReady([], [], now)).toBe(false);
+    expect(growReady([], ['2026-12-20T11:40:00Z'], now)).toBe(true);
   });
 });
