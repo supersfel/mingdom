@@ -15,4 +15,8 @@ describe('displayLabels', () => {
   it('keeps unknown labels as-is and caps the count', () => {
     expect(displayLabels(['area:repo', 'wip', 'x', 'y'], 3)).toEqual(['레포', 'wip', 'x']);
   });
+
+  it('names the always-open label (#654)', () => {
+    expect(displayLabels(['ongoing'])).toEqual(['늘 열림']);
+  });
 });

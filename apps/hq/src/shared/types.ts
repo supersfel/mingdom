@@ -21,6 +21,8 @@ export interface Issue {
   category: string;
   /** Open items only the user can do (unchecked boxes of a needs:user issue, #325). */
   asks?: string[];
+  /** Always-open log or ask list (label `ongoing`, #654): listed, but never counted as work. */
+  ongoing?: true;
 }
 
 export interface Category {

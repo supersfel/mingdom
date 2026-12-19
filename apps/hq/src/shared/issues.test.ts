@@ -29,6 +29,12 @@ const rawPr = (overrides: Partial<RawPullRequest> = {}): RawPullRequest => ({
 });
 
 describe('toIssue', () => {
+  it('marks always-open logs and ask lists by the ongoing label (#654)', () => {
+    const labels = { nodes: [{ name: 'ongoing', color: '000000' }] };
+    expect(toIssue(rawIssue({ labels })).ongoing).toBe(true);
+    expect(toIssue(rawIssue()).ongoing).toBeUndefined();
+  });
+
   it('marks an open issue without a linked PR as todo', () => {
     expect(toIssue(rawIssue()).status).toBe('todo');
   });
@@ -90,5 +96,15 @@ describe('summarize', () => {
       openPullRequests: 1,
       mergedThisWeek: 1,
     });
+  });
+
+  it('leaves always-open logs and ask lists (ongoing, #654) out of the work counts', () => {
+    const labels = { nodes: [{ name: 'ongoing', color: '000000' }] };
+    const issues = [
+      toIssue(rawIssue()),
+      toIssue(rawIssue({ labels })),
+      toIssue(rawIssue({ labels, closedByPullRequestsReferences: { nodes: [{ state: 'OPEN' }] } })),
+    ];
+    expect(summarize(issues, [], now)).toMatchObject({ todo: 1, inProgress: 0 });
   });
 });

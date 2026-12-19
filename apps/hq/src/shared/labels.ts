@@ -11,6 +11,7 @@ const KNOWN: Record<string, string | null> = {
   'area:repo': '레포',
   'area:trips': '여행',
   blocked: null, // rendered as a dedicated badge
+  ongoing: '늘 열림', // logs and ask lists, not counted as work (#654)
 };
 
 /** Maps GitHub label names to short, human-friendly tags (null = hidden). */

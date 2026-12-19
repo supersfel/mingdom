@@ -63,7 +63,7 @@ bash scripts/flow/board.sh
 ```
 
 - `Todo` 중에서 고른다. 순서: `priority:high` → `normal` → `low`, 같은 순위면 오래된 것.
-- **고르지 않는 것**: `blocked`·`needs:user` 레이블, 일지(#442)·운영 일지(#424)·#325 같은 모음 이슈, 결제·비밀값·계정 가입·사용자 결정이 있어야 끝나는 일 (→ 그 이유를 이슈 코멘트로 남기고 `bash scripts/flow/status.sh <n> blocked "이유"`, 사용자 몫은 `pnpm --filter hq asks add "…"`).
+- **고르지 않는 것**: `blocked`·`needs:user` 레이블, `ongoing` 레이블(일지 #442·운영 일지 #424·모음 #325처럼 늘 열어 두는 이슈, 새로 만들면 이 레이블을 단다), 결제·비밀값·계정 가입·사용자 결정이 있어야 끝나는 일 (→ 그 이유를 이슈 코멘트로 남기고 `bash scripts/flow/status.sh <n> blocked "이유"`, 사용자 몫은 `pnpm --filter hq asks add "…"`).
 - **`In Progress`인데 `autopilot` 레이블이 없는 이슈는 대화 세션이 하는 중**이다. 건드리지 않는다.
 - 고르면 `autopilot` 레이블을 붙이고 `bash scripts/flow/start.sh --issue <n> --branch <type/name>` → dev-flow 그대로 (TDD → 성능·보안 → `ship.sh`). 화면을 바꿨으면 ui-check.
 - 여행 일은 `area:trips`, 릴스는 reels-style을 먼저 읽는다 (CLAUDE.md 8-2).
