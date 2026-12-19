@@ -26,12 +26,17 @@ function useReelsLive(): ReelsLive | null {
     fetch('/api/reels', { signal: ctrl.signal })
       .then(async (res) => {
         if (!res.ok) return;
-        const body = (await res.json()) as { reels?: Reel[]; requests?: ReelRequest[] };
+        const body = (await res.json()) as {
+          reels?: Reel[];
+          requests?: ReelRequest[];
+          ops?: { perDay?: number } | null;
+        };
         setLive(
           reelsLive(
             {
               reels: Array.isArray(body.reels) ? body.reels : [],
               requests: Array.isArray(body.requests) ? body.requests : [],
+              perDay: body.ops?.perDay ?? null,
             },
             new Date(),
           ),
@@ -140,7 +145,12 @@ export function ProjectsHome({
             {reels && (
               <Card className="live" label="릴스 소식 보기" onClick={() => onOpen('reels')}>
                 <p className="live__kicker">🎬 릴스</p>
-                <p className="live__big">오늘 {reels.today}개</p>
+                <p className="live__big">
+                  오늘 {reels.today}개
+                  {reels.perDay !== null && (
+                    <span className="live__small"> / 하루 {reels.perDay}개</span>
+                  )}
+                </p>
                 <p className="live__line">{reels.line}</p>
                 {reels.thumbs.length > 0 && (
                   <div className="live__thumbs" aria-hidden>
