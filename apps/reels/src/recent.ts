@@ -102,6 +102,32 @@ export function toonBlocked(list: RecentReel[], tries: string[], now: Date): boo
 }
 
 /**
+ * Night grow (#663) spends the same rolling 24h quota as the next toon, so it only runs once a toon
+ * already drew in that window; otherwise it would leave the coming toon with nothing.
+ */
+export function growReady(list: RecentReel[], tries: string[], now: Date): boolean {
+  return toonBlocked(list, tries, now);
+}
+
+/**
+ * Runs `work` holding the slot (#638), and gives the slot back if it throws (#663) so a fallback
+ * run in the same slot can still post. Null when another run already holds it.
+ */
+export async function withSlot<T>(
+  claim: () => Promise<boolean>,
+  release: () => Promise<void>,
+  work: () => Promise<T>,
+): Promise<T | null> {
+  if (!(await claim())) return null;
+  try {
+    return await work();
+  } catch (e) {
+    await release().catch(() => {});
+    throw e;
+  }
+}
+
+/**
  * Which format the next automatic reel should be (#603): the one furthest below its strategy share
  * over the last 7 days, so a new format like toon actually gets made. Zero-share formats are never
  * picked; ties go to the bigger share. Toon waits 24 hours after a release or a try (#617, #621).

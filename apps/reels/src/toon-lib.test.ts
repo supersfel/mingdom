@@ -88,3 +88,20 @@ describe('growing the library with leftover quota (#633)', () => {
     ).toBe(false);
   });
 });
+
+describe('short library (#663: onion-peach had 2 panels, the toon needed 3 and failed)', () => {
+  it('reuses a matching panel rather than giving up, never twice in a row', () => {
+    const names = [
+      'p_onion-peach_angry_home_202612200000-0.jpg',
+      'p_onion-peach_shock_home_202612200000-1.jpg',
+    ];
+    const arts = [
+      { cast: ['onion', 'peach'], scene: 'angry at home' },
+      { cast: ['onion', 'peach'], scene: 'shocked at home' },
+      { cast: ['onion', 'peach'], scene: 'angry at home again' },
+    ] as Parameters<typeof pickPanels>[1];
+    const picked = pickPanels(names, arts);
+    expect(picked.every(Boolean)).toBe(true);
+    expect(picked[2]).not.toBe(picked[1]);
+  });
+});

@@ -1,13 +1,13 @@
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { publishBlock, toonBlocked } from '../recent.ts';
+import { publishBlock, toonBlocked, withSlot } from '../recent.ts';
 import { checkScript, lengthError, SAMPLES, type Script } from '../script.ts';
 import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
 import { loadStrategy } from './ops-store.ts';
 import { findPhotos } from './photos.ts';
 import { drawToon } from './toon-art.ts';
 import { publish } from './publish.ts';
-import { claimSlot, recent, toonTries } from './recent.ts';
+import { claimSlot, recent, releaseSlot, toonTries } from './recent.ts';
 import { render } from './render.ts';
 import { speak } from './speak.ts';
 import { thumbAt } from '../track.ts';
@@ -52,9 +52,24 @@ export async function make(
   // Check before spending minutes rendering…
   const early = opts.publish && opts.quota ? await quotaBlock() : null;
   if (early) return skipped(early);
-  // The 40-minute check above races when PC and cloud start together (#638): claim the slot atomically.
-  if (opts.publish && opts.quota && !(await claimSlot()))
-    return skipped('같은 시간대를 다른 실행(PC/클라우드)이 먼저 맡았어요');
+  if (!(opts.publish && opts.quota)) return build(script, dir, opts);
+  // The 40-minute check above races when PC and cloud start together (#638): claim the slot
+  // atomically, and give it back if this run fails before posting (#663).
+  const slot = new Date();
+  const held = await withSlot(
+    () => claimSlot(slot),
+    () => releaseSlot(slot),
+    async () => ({ out: await build(script, dir, opts) }),
+  );
+  return held ? held.out : skipped('같은 시간대를 다른 실행(PC/클라우드)이 먼저 맡았어요');
+}
+
+/** Render (and publish) once the slot question is settled. Null when the late check stopped it. */
+async function build(
+  script: Script,
+  dir: string,
+  opts: { voice?: 'female' | 'male'; publish?: boolean; quota?: boolean },
+): Promise<string | null> {
   await mkdir(dir, { recursive: true });
   // Toon reels draw their own panels (#545); the others look for photos and drawings.
   const photos =

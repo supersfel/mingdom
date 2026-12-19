@@ -65,6 +65,13 @@ if (process.argv[1]?.endsWith('recent.ts')) console.log(JSON.stringify(await rec
  * and cloud runs race, exactly one gets it and the other is told "already exists". Any other error
  * (network) lets the run go on rather than leave the slot empty.
  */
+/** Gives the slot back after a failed run (#663) so a fallback run in the same slot can post. */
+export async function releaseSlot(now = new Date()): Promise<void> {
+  await run('gh', ['api', '-X', 'DELETE', `${REPO}/git/refs/tags/${SLOT_PREFIX}${slotKey(now)}`], {
+    timeout: 60_000,
+  });
+}
+
 export async function claimSlot(now = new Date()): Promise<boolean> {
   try {
     const { stdout: sha } = await run('gh', ['api', `${REPO}/commits/main`, '--jq', '.sha'], {
