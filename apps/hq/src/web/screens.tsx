@@ -592,10 +592,12 @@ export function PullsScreen({ data, loading, refresh }: ScreenProps) {
                     <span className={`badge badge--${pr.state}`}>{PR_STATE_LABEL[pr.state]}</span>
                     {tag && <span className="row__tag">{tag}</span>}#{pr.number} ·{' '}
                     {relativeTimeKo(pr.mergedAt ?? pr.updatedAt)}
-                    <span className="diff">
-                      <span className="diff__add">+{pr.additions}</span>
-                      <span className="diff__del">−{pr.deletions}</span>
-                    </span>
+                    {(pr.additions > 0 || pr.deletions > 0) && (
+                      <span className="diff">
+                        {pr.additions > 0 && <span className="diff__add">+{pr.additions}</span>}
+                        {pr.deletions > 0 && <span className="diff__del">−{pr.deletions}</span>}
+                      </span>
+                    )}
                   </p>
                 </div>
               </LinkRow>
