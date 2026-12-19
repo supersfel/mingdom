@@ -21,6 +21,7 @@ export interface TripBooking {
   from: string;
   to: string;
   fromTime?: string;
+  /** Same-day ride: arrival. Stay: check-out. Round trip flight: the way back's departure (#660). */
   toTime?: string;
   /** One line: room, airline legs, booking site. */
   detail?: string;

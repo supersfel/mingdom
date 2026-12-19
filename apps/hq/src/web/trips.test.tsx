@@ -2177,6 +2177,52 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
     expect(row).toHaveTextContent('11:29 도착');
   });
 
+  it('does not call a round trip flight’s return time its arrival (#660)', async () => {
+    stubApi();
+    const user = userEvent.setup();
+    const flight: Trip = {
+      ...train,
+      bookings: [
+        ...(train.bookings ?? []),
+        {
+          id: 'flight',
+          kind: 'flight',
+          title: '트리니티항공 인천 ↔ 나고야 왕복',
+          what: '항공권',
+          from: '2027-01-12',
+          to: '2027-01-16',
+          fromTime: '08:00',
+          toTime: '10:55',
+        },
+      ],
+      days: train.days.map((d, i) =>
+        i === 0
+          ? {
+              ...d,
+              plan: [
+                { time: '08:00', title: '인천 → 나고야', booking: 'flight', kind: 'flight' },
+                ...d.plan,
+              ],
+            }
+          : d,
+      ),
+    };
+    show('2026-12-03', flight);
+    await openTrip(user);
+    const list = screen.getByRole('list', { name: '이 날 일정' });
+    const row = within(list)
+      .getByRole('button', { name: '인천 → 나고야 자세히 보기' })
+      .closest('li')!;
+    expect(row).toHaveTextContent('예약 완료');
+    expect(row).not.toHaveTextContent('10:55');
+    expect(row).not.toHaveTextContent('도착');
+    // A same-day train keeps its arrival.
+    const ride = within(list)
+      .getByRole('button', { name: '특급 히다 5호 나고야 → 게로 자세히 보기' })
+      .closest('li')!;
+    expect(ride).toHaveTextContent('11:29 도착');
+  });
+
   it('opens a ride with the facts to check then: fare, how to ride, official link, blog reviews', async () => {
     stubApi();
     const user = userEvent.setup();

@@ -1038,7 +1038,11 @@ function ScheduleView({
   const ticketLine = (item: PlanItem) => {
     const b = bookingOf(item);
     if (!b || item.time !== b.fromTime) return null;
-    const arrive = b.toTime ? `${b.toTime} 도착 · ${between(b.fromTime ?? '', b.toTime)}` : '';
+    // Only a same-day ride has an arrival: a round trip's toTime is the way back (#660).
+    const arrive =
+      b.toTime && b.from === b.to
+        ? `${b.toTime} 도착 · ${between(b.fromTime ?? '', b.toTime)}`
+        : '';
     if (!arrive && !b.seat) return null;
     return (
       <span className="tl-ticket">
