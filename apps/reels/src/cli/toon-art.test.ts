@@ -4,7 +4,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SAMPLES } from '../script.ts';
-import { auth, drawPanel, drawToon, TOON_DRAWN_FILE, type PanelStore } from './toon-art.ts';
+import {
+  auth,
+  drawPanel,
+  drawToon,
+  TOON_DRAWN_FILE,
+  TOON_QUOTA_FILE,
+  type PanelStore,
+} from './toon-art.ts';
 
 const store = (names: string[] = []) => {
   const saved: string[] = [];
@@ -40,11 +47,22 @@ describe('drawToon spend record (#627: only a draw that spent neurons blocks too
     expect(await readFile(join(dir, TOON_DRAWN_FILE), 'utf8')).toBe('1');
   });
 
-  it('records nothing when the first panel already hits the quota (no neurons spent)', async () => {
+  it('marks a quota hit on the first panel (#669) so the next run does not pick toon again', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'toon-'));
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(quota()));
     await expect(drawToon(SAMPLES.toon, dir, { store: store().s })).rejects.toThrow(/한도/);
     expect(existsSync(join(dir, TOON_DRAWN_FILE))).toBe(false);
+    expect(existsSync(join(dir, TOON_QUOTA_FILE))).toBe(true);
+  });
+
+  it('leaves no quota mark when every panel was drawn', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'toon-'));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockImplementation(async () => ok()),
+    );
+    await drawToon(SAMPLES.toon, dir, { store: store().s });
+    expect(existsSync(join(dir, TOON_QUOTA_FILE))).toBe(false);
   });
 });
 
@@ -81,6 +99,7 @@ describe('drawToon with the panel library (#633)', () => {
     expect(f).not.toHaveBeenCalled();
     expect(got).toHaveLength(3);
     expect(existsSync(join(dir, TOON_DRAWN_FILE))).toBe(false);
+    expect(existsSync(join(dir, TOON_QUOTA_FILE))).toBe(false);
   });
 
   it('still gives the quota error when the library has no panel with those characters', async () => {

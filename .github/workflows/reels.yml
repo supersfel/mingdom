@@ -88,14 +88,14 @@ jobs:
           [ -n "$REQUEST" ] && quota=
           pnpm -s make out/jobs/cloud.json out/cloud --publish $quota
 
-      - name: 만화 썰 그림 한도 사용 기록 (#627)
-        # 컷을 한 장이라도 그렸을 때만(뉴런을 실제로 씀) 24시간 쉬기 태그. 첫 컷부터 한도 오류면 안 남김.
+      - name: 만화 썰 그림 한도 사용 기록 (#627, #669)
+        # 컷을 한 장이라도 그렸거나(뉴런을 씀) 한도 오류를 받았으면(이미 바닥) 24시간 쉬기 태그.
         if: always() && env.SCRIPT_B64 != ''
         run: |
-          [ -s out/cloud/toon-drawn.txt ] || exit 0
+          [ -s out/cloud/toon-drawn.txt ] || [ -s out/cloud/toon-quota.txt ] || exit 0
           tag="reels-spent/toon-$(date -u +%Y%m%dT%H%MZ)"
           gh api repos/${{ github.repository }}/git/refs -f ref="refs/tags/$tag" -f sha="${{ github.sha }}" >/dev/null \
-            && echo "그림 $(cat out/cloud/toon-drawn.txt)장 그림 → $tag"
+            && echo "그림 $(cat out/cloud/toon-drawn.txt 2>/dev/null || echo 0)장 그림 → $tag"
 
       - name: 유튜브 업로드·첫 댓글·지표
         if: env.SCRIPT_B64 != '' && env.HAS_YT == 'yes'

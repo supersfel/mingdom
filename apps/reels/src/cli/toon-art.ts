@@ -32,6 +32,12 @@ export const QUOTA_MESSAGE =
  * Only a run that drew at least one panel spent neurons, so only then does the workflow tag a try.
  */
 export const TOON_DRAWN_FILE = 'toon-drawn.txt';
+/**
+ * Written when the art model answered "quota spent" (#669), even on the first panel. Then nothing
+ * was spent by this run, but the quota is already empty, so the workflow still tags a try: without
+ * it every next run picked toon again and failed the same way (12/20 08:10, 12:09 KST).
+ */
+export const TOON_QUOTA_FILE = 'toon-quota.txt';
 export const CAST_DIR = fileURLToPath(new URL('../../assets/cast/', import.meta.url));
 
 /** Renews the local wrangler login (its OAuth token lasts about an hour). Swappable in tests. */
@@ -197,6 +203,7 @@ export async function drawToon(
         throw e;
       }
       quotaError = e as Error;
+      await writeFile(join(dir, TOON_QUOTA_FILE), new Date().toISOString());
       break;
     }
     await writeFile(join(dir, TOON_DRAWN_FILE), String(next + 1));

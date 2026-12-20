@@ -75,7 +75,7 @@ const TOON_GAP_MS = 24 * 60 * 60_000;
 
 /**
  * Only the Reels workflow tags `reels-spent/toon-<UTC minute>`, after a run that drew at least one
- * panel (#627, #631). Tags made before drawing (old `reels-try/…`, #621) are ignored: one made
+ * panel (#627, #631) or got the quota error (#669: the quota was already empty). Tags made before drawing (old `reels-try/…`, #621) are ignored: one made
  * right before a run blocked that very run (12/18 19:09), and a draw that failed on its first panel
  * spent nothing.
  */
