@@ -77,7 +77,9 @@ describe('formatLabel', () => {
     expect(formatLabel('card')).toBe('이슈 정리');
     expect(formatLabel('story')).toBe('썰');
     expect(formatLabel('top3')).toBe('TOP3');
+    expect(formatLabel('toon')).toBe('만화 썰');
     expect(formatLabel('???')).toBe('릴스');
+    expect(formatLabel('constructor')).toBe('릴스');
   });
 });
 
