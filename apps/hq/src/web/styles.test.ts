@@ -81,3 +81,13 @@ describe('PR card titles are readable (#676)', () => {
     expect(rules[0]).toMatch(/word-break:\s*keep-all/);
   });
 });
+
+describe('chips inside a card stand out from the card (#688)', () => {
+  it('.spend .trip-chip has its own background, not the card colour', () => {
+    const rules = topLevelRules(css, '.spend .trip-chip');
+    expect(rules).toHaveLength(1);
+    const bg = rules[0]?.match(/background:\s*([^;]+);/)?.[1]?.trim();
+    expect(bg).toBeDefined();
+    expect(bg).not.toBe('var(--card)');
+  });
+});
