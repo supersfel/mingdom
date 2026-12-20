@@ -167,10 +167,16 @@ export const isReelTag = (tag: string) => REEL_TAG.test(tag);
 /** Same-origin copy of a reel's video (GitHub downloads send no CORS headers, so share needs it). */
 export const videoPath = (tag: string) => `/api/reels/video?tag=${encodeURIComponent(tag)}`;
 
+const FORMAT_LABELS = new Map([
+  ['card', '이슈 정리'],
+  ['story', '썰'],
+  ['toon', '만화 썰'],
+  ['top3', 'TOP3'],
+]);
+
+/** A Map, so a tag like `…-constructor` can't pull an Object prototype key in as a label. */
 export function formatLabel(format: string): string {
-  return (
-    ({ card: '이슈 정리', story: '썰', top3: 'TOP3' } as Record<string, string>)[format] ?? '릴스'
-  );
+  return FORMAT_LABELS.get(format) ?? '릴스';
 }
 
 const kstDay = (d: Date) => new Date(d.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
