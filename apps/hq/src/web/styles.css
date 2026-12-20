@@ -1976,6 +1976,11 @@ h2 {
   font-weight: 700;
   color: var(--text);
 }
+/* On a card the card colour + shadow vanish in dark mode: give the chip the page colour (#688). */
+.spend .trip-chip {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
 .trip-chip.is-active {
   background: var(--text);
   color: var(--on-text);
