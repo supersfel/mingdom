@@ -30,3 +30,28 @@ export async function dragTo(
   });
   under = null;
 }
+
+/**
+ * Drags `tool` over several targets in turn, resting `ms` on each (moving the mocked clock with
+ * `wait`), then lets go over the last one.
+ */
+export async function dragThrough(
+  tool: Element,
+  stops: [Element | null, number][],
+  wait: (ms: number) => void = () => {},
+) {
+  await act(async () => {
+    fireEvent.pointerDown(tool, { pointerId: 1, clientX: 5, clientY: 5 });
+  });
+  for (const [target, ms] of stops) {
+    under = target;
+    await act(async () => {
+      fireEvent.pointerMove(window, { pointerId: 1, clientX: 10, clientY: 10 });
+    });
+    wait(ms);
+  }
+  await act(async () => {
+    fireEvent.pointerUp(window, { pointerId: 1, clientX: 10, clientY: 10 });
+  });
+  under = null;
+}
