@@ -106,6 +106,25 @@ describe('baking', () => {
     expect(screen.getByLabelText('가진 돈 2,900원')).toBeInTheDocument();
   });
 
+  it('a slow sweep across a cavity pours nothing either: batter flows only once the kettle rests', async () => {
+    render(<App />);
+    await dragThrough(
+      kettle(),
+      [
+        [slot(3), 60, 100, 400],
+        [slot(3), 60, 100, 360],
+        [slot(3), 60, 100, 320],
+        [slot(3), 60, 100, 280],
+        [slot(1), 60, 100, 200],
+        [slot(1), POUR_FULL_MS, 102, 198],
+      ],
+      wait,
+    );
+    expect(slot(3)).toHaveAccessibleName('3번 칸: 비어 있음');
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 반죽');
+    expect(screen.getByLabelText('가진 돈 2,900원')).toBeInTheDocument();
+  });
+
   it('pouring too long spills over and the bread comes out with a crispy edge', async () => {
     const user = userEvent.setup();
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: 412 });

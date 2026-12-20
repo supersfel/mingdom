@@ -37,21 +37,23 @@ export async function dragTo(
  */
 export async function dragThrough(
   tool: Element,
-  stops: [Element | null, number][],
+  stops: [target: Element | null, ms: number, x?: number, y?: number][],
   wait: (ms: number) => void = () => {},
 ) {
   await act(async () => {
     fireEvent.pointerDown(tool, { pointerId: 1, clientX: 5, clientY: 5 });
   });
-  for (const [target, ms] of stops) {
+  let at = { clientX: 10, clientY: 10 };
+  for (const [target, ms, x = 10, y = 10] of stops) {
     under = target;
+    at = { clientX: x, clientY: y };
     await act(async () => {
-      fireEvent.pointerMove(window, { pointerId: 1, clientX: 10, clientY: 10 });
+      fireEvent.pointerMove(window, { pointerId: 1, ...at });
     });
     wait(ms);
   }
   await act(async () => {
-    fireEvent.pointerUp(window, { pointerId: 1, clientX: 10, clientY: 10 });
+    fireEvent.pointerUp(window, { pointerId: 1, ...at });
   });
   under = null;
 }
