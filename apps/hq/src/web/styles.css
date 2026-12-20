@@ -3482,6 +3482,21 @@ h2 {
   background: var(--orange);
 }
 
+.asks__dot--blocked {
+  background: var(--red);
+}
+.asks__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.asks__meta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sub);
+}
+
 /* "가는 법" source link (#176) */
 .place__cite {
   font-size: 12px;
