@@ -6,6 +6,12 @@ import type { Slot } from './types.ts';
  * "wings" (날개), like at a real street stall. Each layer (under and over the filling) counts.
  */
 export const POUR_FULL_MS = 700;
+/**
+ * The kettle must rest this long over a cavity before batter flows: a finger sweeping past one
+ * cavity on its way to another (the kettle sits right under the bottom-left one) pours nothing
+ * there and costs nothing (#665). Once it flows, the whole hold counts.
+ */
+export const POUR_GRACE_MS = 150;
 export const GOOD_FROM = 0.7;
 export const SPILL_FROM = 1.25;
 export const LEVEL_MAX = 1.6;

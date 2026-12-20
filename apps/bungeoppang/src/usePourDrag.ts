@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { BATTER_COST, canAfford, DEBT_LIMIT, FILLING_COST } from './game/economy.ts';
 import { FILLING_NAME } from './game/labels.ts';
+import { POUR_GRACE_MS } from './game/pour.ts';
 import { addFilling, ashIn, freshIn, pourInto } from './game/state.ts';
 import type { Filling, GameState } from './game/types.ts';
 
@@ -70,7 +71,7 @@ export function usePourDrag({
 
   const commit = useCallback(() => {
     const p = pourRef.current;
-    if (p && p.ms > 0) update((g) => pourInto(g, p.slot, p.ms));
+    if (p && p.ms >= POUR_GRACE_MS) update((g) => pourInto(g, p.slot, p.ms));
     setPouring(null);
   }, [update]);
 
@@ -176,5 +177,6 @@ export function usePourDrag({
 
   useEffect(() => () => stopRef.current(), []);
 
-  return { drag, pour, start };
+  // Until the kettle has rested long enough, nothing flows: no rising batter, no pouring sound.
+  return { drag, pour: pour && pour.ms >= POUR_GRACE_MS ? pour : null, start };
 }

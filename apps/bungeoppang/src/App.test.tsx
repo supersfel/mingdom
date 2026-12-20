@@ -5,7 +5,7 @@ import { App } from './App.tsx';
 import { save, SAVE_KEY } from './game/save.ts';
 import { newGame } from './game/state.ts';
 import { POUR_FULL_MS } from './game/pour.ts';
-import { dragTo, stubPointing } from './test-drag.ts';
+import { dragThrough, dragTo, stubPointing } from './test-drag.ts';
 
 let now = 1_000_000;
 
@@ -89,6 +89,21 @@ describe('baking', () => {
       fireEvent.pointerUp(window, { pointerId: 1, clientX: 5, clientY: 5 });
     });
     expect(container.querySelector('.ghost')).toBeNull();
+  });
+
+  it('sweeping the kettle past a cavity on the way to another pours nothing there (#665)', async () => {
+    render(<App />);
+    await dragThrough(
+      kettle(),
+      [
+        [slot(3), 80],
+        [slot(1), POUR_FULL_MS],
+      ],
+      wait,
+    );
+    expect(slot(3)).toHaveAccessibleName('3번 칸: 비어 있음');
+    expect(slot(1)).toHaveAccessibleName('1번 칸: 반죽');
+    expect(screen.getByLabelText('가진 돈 2,900원')).toBeInTheDocument();
   });
 
   it('pouring too long spills over and the bread comes out with a crispy edge', async () => {
