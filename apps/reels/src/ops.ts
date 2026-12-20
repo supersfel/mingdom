@@ -5,6 +5,7 @@
  * weekly review changes. Network calls live in cli/ops-report.ts.
  */
 import type { Format } from './script.ts';
+import { UPLOAD_GAP_MS } from './youtube.ts';
 
 export const FORMATS: readonly Format[] = ['card', 'story', 'top3', 'toon'];
 export const FORMAT_LABEL: Record<Format, string> = {
@@ -122,6 +123,8 @@ export interface VideoPerf {
   title: string;
   format: Format;
   publishedAt: string;
+  /** Full upload time, to tell back-to-back uploads (#656) from unexplained no-shows (#673). */
+  uploadedAt?: string;
   ageDays: number;
   views: number;
   likes: number;
@@ -176,6 +179,17 @@ export function subjectParticle(word: string): '이' | '가' {
   return '가';
 }
 
+/** Whether another reel went up within the upload gap of this one, before or after (#656). */
+function uploadedNextToAnother(v: VideoPerf, all: VideoPerf[]): boolean {
+  const t = Date.parse(v.uploadedAt ?? '');
+  if (!Number.isFinite(t)) return false;
+  return all.some((o) => {
+    if (o === v) return false;
+    const u = Date.parse(o.uploadedAt ?? '');
+    return Number.isFinite(u) && Math.abs(u - t) < UPLOAD_GAP_MS;
+  });
+}
+
 export function analyzeVideos(videos: VideoPerf[]): Analysis {
   const limit = unservedLimit(videos);
   const isUnserved = (v: VideoPerf) => v.ageDays >= 1 && v.views <= limit;
@@ -194,9 +208,21 @@ export function analyzeVideos(videos: VideoPerf[]): Analysis {
   const findings: string[] = [];
 
   if (unserved.length) {
-    const titles = unserved.map((v) => `「${v.title}」`).join(', ');
+    const crowded = unserved.filter((v) => uploadedNextToAnother(v, videos));
+    const unknown = unserved.filter((v) => !crowded.includes(v));
+    const parts: string[] = [];
+    if (crowded.length)
+      parts.push(
+        `다른 영상과 2시간 안에 붙여 올린 것 ${crowded.length}개 (이제 업로드 간격을 지켜요, #656)`,
+      );
+    if (unknown.length) {
+      const titles = unknown.map((v) => `「${v.title}」`).join(', ');
+      parts.push(
+        `${crowded.length ? '원인 모를 것' : '영상'} ${unknown.length}개: ${titles}. 스튜디오에서 제한·저작권 표시를 확인해요`,
+      );
+    }
     findings.push(
-      `노출이 안 된 영상 ${unserved.length}개 (하루 넘게 조회 ${limit} 이하): ${titles}. 스튜디오에서 제한·저작권 표시를 확인하고, 비교에서는 뺐어요.`,
+      `노출이 안 된 영상 ${unserved.length}개 (하루 넘게 조회 ${limit} 이하, 비교에서는 뺐어요): ${parts.join(' · ')}.`,
     );
   }
   if (mature.length < MIN_SAMPLE) {

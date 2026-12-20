@@ -173,6 +173,30 @@ describe('analyzeVideos', () => {
     expect(a.worst.map((v) => v.id)).not.toContain('two');
     expect(a.worst.map((v) => v.id)).toContain('low');
   });
+  it('tells reels uploaded right next to another apart from unexplained ones (#673, #656)', () => {
+    const vids = [
+      ...[1, 2, 3].map((i) => video({ id: `c${i}`, format: 'card', views: 900 })),
+      video({ id: 'a', title: '먼저 올린 것', views: 800, uploadedAt: '2026-12-18T10:11:51Z' }),
+      video({ id: 'b', title: '붙여 올린 것', views: 0, uploadedAt: '2026-12-18T10:12:45Z' }),
+      video({ id: 'c', title: '한 시간 반 뒤', views: 0, uploadedAt: '2026-12-18T11:41:00Z' }),
+      video({ id: 'd', title: '혼자 올린 것', views: 0, uploadedAt: '2026-12-18T23:11:57Z' }),
+    ];
+    const text = analyzeVideos(vids).findings.join('\n');
+    expect(text).toMatch(/노출.*3개/);
+    expect(text).toMatch(/2시간 안에 붙여 올린 것 2개/);
+    expect(text).toMatch(/원인 모를 것 1개: 「혼자 올린 것」.*스튜디오/);
+    expect(text).not.toMatch(/「붙여 올린 것」.*스튜디오/);
+  });
+  it('asks for no studio check when every unserved reel was uploaded back to back', () => {
+    const vids = [
+      ...[1, 2, 3].map((i) => video({ id: `c${i}`, format: 'card', views: 900 })),
+      video({ id: 'a', views: 800, uploadedAt: '2026-12-18T10:11:51Z' }),
+      video({ id: 'b', title: '붙여 올린 것', views: 0, uploadedAt: '2026-12-18T10:12:45Z' }),
+    ];
+    const text = analyzeVideos(vids).findings.join('\n');
+    expect(text).toMatch(/노출.*1개/);
+    expect(text).not.toMatch(/스튜디오/);
+  });
   it('still counts 1 view as never served on a quiet channel', () => {
     const vids = [
       ...[1, 2, 3].map((i) => video({ id: `s${i}`, views: 20 })),

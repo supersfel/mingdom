@@ -117,6 +117,7 @@ const videos: VideoPerf[] = reels.map(({ r, up, meta }) => {
       title: r.name ?? '',
       format: meta?.format ?? 'card',
       publishedAt: up.at.slice(0, 10),
+      uploadedAt: up.at,
       ageDays: Math.floor((now.getTime() - Date.parse(up.at)) / DAY),
       views: num(row.views),
       likes: num(row.likes),
