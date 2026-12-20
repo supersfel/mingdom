@@ -71,11 +71,11 @@ describe('beatLook (#300: beats inside one reel differ too)', () => {
 
 describe('PACE (#296, #300, #315: faster reels)', () => {
   it('talks fast and leaves no gap between beats', () => {
-    expect(parseInt(PACE.rate, 10)).toBeGreaterThanOrEqual(60); // #504 한 단계 더
-    expect(parseInt(PACE.commentRate, 10)).toBeGreaterThanOrEqual(72);
+    expect(parseInt(PACE.rate, 10)).toBeGreaterThanOrEqual(70); // #671 한 단계 더
+    expect(parseInt(PACE.commentRate, 10)).toBeGreaterThanOrEqual(82);
     expect(PACE.gap).toBeLessThanOrEqual(0.01);
-    expect(PACE.tail).toBeLessThanOrEqual(0.03);
-    expect(PACE.end).toBeLessThanOrEqual(0.3);
+    expect(PACE.tail).toBeLessThanOrEqual(0.02);
+    expect(PACE.end).toBeLessThanOrEqual(0.2);
   });
   it('reads comments faster still, like scrolling through them (#315)', () => {
     expect(parseInt(rateFor('reaction0'), 10)).toBeGreaterThan(parseInt(rateFor('line0'), 10));
@@ -83,7 +83,7 @@ describe('PACE (#296, #300, #315: faster reels)', () => {
     expect(rateFor('hook')).toBe(PACE.rate);
   });
   it('changes the picture at least every 1.5 seconds', () => {
-    expect(PACE.maxStill).toBeLessThanOrEqual(1.2);
+    expect(PACE.maxStill).toBeLessThanOrEqual(0.9);
   });
 });
 
