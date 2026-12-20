@@ -39,6 +39,9 @@ export async function auditScreens(page, { url, screens, out, before, settleMs =
         mobile: size.width < 600,
       });
       for (const screen of screens) {
+        // A real load every time: going to the same address with a #hash only scrolls, so the
+        // page keeps the old theme and the "dark" shots come out light (#684).
+        await page.goto('about:blank');
         await page.goto(url);
         if (before) {
           await before(page);
