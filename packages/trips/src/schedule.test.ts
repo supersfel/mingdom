@@ -74,6 +74,21 @@ describe('dayTimeline', () => {
     const rows = dayTimeline(day, [], places);
     expect(rows.map((r) => r.kind)).toEqual(['anchor', 'anchor']);
   });
+  it('does not add a picked place again when a booked line of the day already goes there (#682)', () => {
+    // 1/13: the bus tour visits Shirakawa-go at 14:30; picking the village put it again at 19:50–23:50.
+    const tourDay = NAGOYA_2027.days.find((d) => d.date === '2027-01-13')!;
+    const rows = dayTimeline(tourDay, ['shirakawago'], PLACES);
+    expect(rows.filter((r) => r.kind === 'place')).toEqual([]);
+    expect(rows.some((r) => r.kind === 'anchor' && r.item.place === 'shirakawago')).toBe(true);
+  });
+  it('still adds other picked places on that day', () => {
+    const withPlace: Day = {
+      ...day,
+      plan: [...day.plan, { time: '15:00', title: '투어 · a', kind: 'bus', fixed: true, place: 'a' }],
+    };
+    const rows = dayTimeline(withPlace, ['a', 'b'], places);
+    expect(rows.flatMap((r) => (r.kind === 'place' ? [r.row.id] : []))).toEqual(['b']);
+  });
 });
 
 describe('scheduleDay with busy times', () => {
