@@ -84,7 +84,10 @@ describe('dayTimeline', () => {
   it('still adds other picked places on that day', () => {
     const withPlace: Day = {
       ...day,
-      plan: [...day.plan, { time: '15:00', title: '투어 · a', kind: 'bus', fixed: true, place: 'a' }],
+      plan: [
+        ...day.plan,
+        { time: '15:00', title: '투어 · a', kind: 'bus', fixed: true, place: 'a' },
+      ],
     };
     const rows = dayTimeline(withPlace, ['a', 'b'], places);
     expect(rows.flatMap((r) => (r.kind === 'place' ? [r.row.id] : []))).toEqual(['b']);
