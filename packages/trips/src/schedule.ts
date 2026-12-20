@@ -37,7 +37,11 @@ export function dayTimeline(
     start: a.time,
     end: a.time + (a.item.minutes ?? ANCHOR_MINUTES),
   }));
-  const rows = scheduleDay(ids, places, day.date, day.start ?? '09:30', busy).map((row) => ({
+  // A booked or fixed line that already goes to a place (the bus tour's Shirakawa-go stop) is that
+  // visit: picking the place must not add it again after the tour, at night (#682).
+  const visited = new Set(anchors.flatMap((a) => (a.item.place ? [a.item.place] : [])));
+  const toPlace = visited.size ? ids.filter((id) => !visited.has(id)) : ids;
+  const rows = scheduleDay(toPlace, places, day.date, day.start ?? '09:30', busy).map((row) => ({
     kind: 'place' as const,
     row,
   }));
