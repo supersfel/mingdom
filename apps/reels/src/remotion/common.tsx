@@ -39,7 +39,7 @@ export function useSeconds() {
 }
 
 /** A 0→1 spring that starts at `at` seconds (higher stiffness = snappier, #315). */
-export function usePop(at: number, damping = 13, stiffness = 100) {
+export function usePop(at: number, damping = 13, stiffness = 150) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return spring({
