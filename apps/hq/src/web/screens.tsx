@@ -89,6 +89,11 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
       ),
     [data.issues],
   );
+  // The headline says "막힌 작업이 N개"; this says which ones (#678).
+  const stuck = useMemo(
+    () => data.issues.filter((i) => i.blocked && i.status !== 'done'),
+    [data.issues],
+  );
   const remaining = stats.inProgress + stats.todo;
   const weekTotal = stats.doneThisWeek + remaining;
   const progress = weekTotal === 0 ? 0 : stats.doneThisWeek / weekTotal;
@@ -124,6 +129,35 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
                     >
                       <span className="asks__dot" aria-hidden />
                       <span>{text}</span>
+                    </m.button>
+                  </li>
+                ))}
+              </ul>
+            </m.section>
+          )}
+          {stuck.length > 0 && (
+            <m.section
+              variants={itemVariants}
+              className="section asks"
+              aria-labelledby="stuck-title"
+            >
+              <h2 id="stuck-title">막힌 일</h2>
+              <ul className="asks__list">
+                {stuck.map((issue) => (
+                  <li key={issue.number}>
+                    <m.button
+                      type="button"
+                      className="asks__item"
+                      whileTap={{ scale: 0.97 }}
+                      onClick={() => setOpenNumber(issue.number)}
+                    >
+                      <span className="asks__dot asks__dot--blocked" aria-hidden />
+                      <span className="asks__text">
+                        <span>{issue.title}</span>
+                        <span className="asks__meta">
+                          #{issue.number} · {names(issue.category)}
+                        </span>
+                      </span>
                     </m.button>
                   </li>
                 ))}

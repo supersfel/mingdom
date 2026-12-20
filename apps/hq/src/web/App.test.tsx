@@ -150,6 +150,36 @@ describe('App', () => {
     expect(await screen.findByRole('dialog')).toHaveTextContent('사용자에게 물어볼 것 모음');
   });
 
+  it('says on home which tasks are blocked, not just how many (#678)', async () => {
+    const stuck = {
+      ...overview,
+      stats: { ...overview.stats, blocked: 1 },
+      issues: [
+        ...overview.issues,
+        { ...overview.issues[1]!, number: 58, title: '게임 시작 광고', blocked: true },
+        // A finished task that still carries the label is not stuck.
+        { ...overview.issues[1]!, number: 59, title: '끝난 막힘', blocked: true, status: 'done' },
+      ],
+    } satisfies Overview;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify(stuck), { status: 200 })),
+    );
+    const user = userEvent.setup();
+    render(<App />);
+    const box = await screen.findByRole('region', { name: '막힌 일' });
+    expect(within(box).getByText('게임 시작 광고')).toBeInTheDocument();
+    expect(within(box).queryByText('끝난 막힘')).toBeNull();
+    await user.click(within(box).getByRole('button', { name: /게임 시작 광고/ }));
+    expect(await screen.findByRole('dialog')).toHaveTextContent('게임 시작 광고');
+  });
+
+  it('shows no blocked box when nothing is blocked', async () => {
+    render(<App />);
+    await screen.findByRole('region', { name: '내 앱' });
+    expect(screen.queryByRole('region', { name: '막힌 일' })).toBeNull();
+  });
+
   it('shows no ask box when nothing is waiting on me', async () => {
     render(<App />);
     await screen.findByRole('region', { name: '내 앱' });
