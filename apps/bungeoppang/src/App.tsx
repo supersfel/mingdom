@@ -16,7 +16,7 @@ import { Shop } from './Shop.tsx';
 import {
   bakeUnitMs,
   closeLid,
-  customerEveryMs,
+  nextCustomerInMs,
   dropImpatient,
   openLid,
   pauseCustomers,
@@ -104,7 +104,7 @@ export function App() {
         update((g) => pauseCustomers(g, dt));
         return;
       }
-      const spawn = t - lastSpawn.current >= customerEveryMs(gameRef.current);
+      const spawn = t - lastSpawn.current >= nextCustomerInMs(gameRef.current);
       if (spawn) lastSpawn.current = t;
       update((g) => {
         const stayed = rescue(dropImpatient(g, t));

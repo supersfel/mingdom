@@ -243,6 +243,15 @@ export const customerEveryMs = (g: GameState) =>
     ),
   );
 
+/** An empty line never keeps the player waiting long, not even on a new game (#686). */
+const EMPTY_LINE_EVERY_MS = 3_000;
+
+/** Gap before the next customer: the usual pace, but at most 3 s while nobody is waiting. */
+export const nextCustomerInMs = (g: GameState) =>
+  g.customers.length === 0
+    ? Math.min(EMPTY_LINE_EVERY_MS, customerEveryMs(g))
+    : customerEveryMs(g);
+
 /** Share of customers who ask for the edge, or for none: 5%, up to 15% at a famous shop (kept rare so the game stays easy). */
 export const edgeChance = (g: GameState) => 0.05 + 0.1 * rep(g);
 
