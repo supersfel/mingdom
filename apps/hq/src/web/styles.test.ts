@@ -70,3 +70,14 @@ describe('the build keeps standard properties next to -webkit- ones (#636)', () 
     expect(missing).toEqual([]);
   });
 });
+
+describe('PR card titles are readable (#676)', () => {
+  it('.list--pulls .row__title wraps to two lines instead of cutting at one', () => {
+    const rules = topLevelRules(css, '.list--pulls .row__title');
+    expect(rules).toHaveLength(1);
+    expect(rules[0]).toMatch(/white-space:\s*normal/);
+    expect(rules[0]).toMatch(/-webkit-line-clamp:\s*2/);
+    // Korean breaks between words, not mid-word ("나 / 눠 알리기" → "나눠 알리기")
+    expect(rules[0]).toMatch(/word-break:\s*keep-all/);
+  });
+});
