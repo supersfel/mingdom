@@ -3505,6 +3505,15 @@ h2 {
 .list--pulls .row__meta > .diff {
   flex: none;
 }
+/* PR titles get two lines: one line cut most titles to ~20 chars on the 2-column layout (#676) */
+.list--pulls .row__title {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: keep-all;
+  overflow-wrap: anywhere; /* a long word with no space still wraps instead of spilling */
+}
 .list--pulls .row__tag {
   min-width: 0;
   overflow: hidden;
