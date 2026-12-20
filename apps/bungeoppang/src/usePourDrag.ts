@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { BATTER_COST, canAfford, DEBT_LIMIT, FILLING_COST } from './game/economy.ts';
 import { FILLING_NAME } from './game/labels.ts';
-import { POUR_GRACE_MS } from './game/pour.ts';
+import { POUR_GRACE_MS, POUR_REST_PX } from './game/pour.ts';
 import { addFilling, ashIn, freshIn, pourInto } from './game/state.ts';
 import type { Filling, GameState } from './game/types.ts';
 
@@ -55,6 +55,8 @@ export function usePourDrag({
   const pourRef = useRef<PourState | null>(null);
   const lastAt = useRef(0);
   const warned = useRef<number | null>(null);
+  /** Where the finger settled over the cavity: until batter flows, moving off this spot restarts the wait. */
+  const restAt = useRef({ x: 0, y: 0 });
 
   const setPouring = (next: PourState | null) => {
     pourRef.current = next;
@@ -77,11 +79,22 @@ export function usePourDrag({
 
   /** The finger moved to `over`: keep pouring there, or move the stream to another cavity. */
   const aim = useCallback(
-    (over: number | null, at: number) => {
+    (over: number | null, at: number, x: number, y: number) => {
       const d = dragRef.current;
       if (!d || d.tool !== 'kettle') return;
       flush(at);
-      if (pourRef.current?.slot === over) return;
+      const p = pourRef.current;
+      if (p?.slot === over) {
+        // Still gliding across the cavity, not resting on it: no batter yet (#665).
+        if (
+          p.ms < POUR_GRACE_MS &&
+          Math.hypot(x - restAt.current.x, y - restAt.current.y) > POUR_REST_PX
+        ) {
+          restAt.current = { x, y };
+          setPouring({ slot: p.slot, ms: 0 });
+        }
+        return;
+      }
       commit();
       if (over === null) return;
       const g = gameRef.current;
@@ -93,6 +106,7 @@ export function usePourDrag({
         return;
       }
       lastAt.current = at;
+      restAt.current = { x, y };
       setPouring({ slot: over, ms: 0 });
     },
     [commit, flush, warn],
@@ -139,7 +153,7 @@ export function usePourDrag({
       const moved = { ...d, x: ev.clientX, y: ev.clientY, over };
       dragRef.current = moved;
       setDrag(moved);
-      handlers.current.aim(over, Date.now());
+      handlers.current.aim(over, Date.now(), ev.clientX, ev.clientY);
     };
     const end = (ev: PointerEvent) => {
       const d = dragRef.current;
@@ -147,7 +161,7 @@ export function usePourDrag({
       if (!d) return;
       const over = slotAt(ev.clientX, ev.clientY);
       if (d.tool === 'kettle') {
-        handlers.current.aim(over, Date.now());
+        handlers.current.aim(over, Date.now(), ev.clientX, ev.clientY);
         handlers.current.commit();
       } else if (over !== null) {
         drop(d.tool, over);
