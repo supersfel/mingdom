@@ -190,7 +190,7 @@ describe('App', () => {
     window.history.replaceState(null, '', '/#pulls');
     render(<App />);
     expect(await screen.findByText('대시보드')).toBeInTheDocument();
-    expect(screen.getByText('기능 · hq')).toBeInTheDocument();
+    expect(screen.getByText('기능 · 대시보드')).toBeInTheDocument();
     expect(screen.queryByText('feat(hq): 대시보드')).toBeNull();
   });
 
