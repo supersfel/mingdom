@@ -63,6 +63,14 @@ const NUMBERED = /^\s*(?:[0-9]+\s*(?:[.):번]|\s)|[①-⑳])/;
 /** What the voice says for a vote. */
 export const voteSay = (v: Vote) => `${v.question} ${v.a}면 1, ${v.b}면 2. 댓글로 남겨 주세요!`;
 
+/**
+ * Card and story reels ask the vote right after the story, before the comments (#702): the vote
+ * used to come at ~82% of the reel while viewers left at ~65% (지속률 중앙값 64.5%), so most never
+ * saw it. TOP3 needs its ranks first and a toon its whole story, so they keep it at the end.
+ */
+export const voteFirst = (s: Pick<Script, 'format' | 'vote'>): boolean =>
+  s.vote !== undefined && (s.format === 'card' || s.format === 'story');
+
 const FORMATS: readonly Format[] = ['card', 'story', 'top3', 'toon'];
 /** Syllables per second of a finished reel, pauses included (measured 2026-12-08 at +50%/+62%, #315). */
 export const SYLLABLES_PER_SECOND = 8;

@@ -1,4 +1,4 @@
-import { voteSay, type Script } from './script.ts';
+import { voteFirst, voteSay, type Script } from './script.ts';
 
 /** A spoken word and when it is heard, in seconds from the start of its clip. */
 export interface Word {
@@ -68,6 +68,8 @@ export function segmentsOf(s: Script): Segment[] {
   // The post capture is shown, not read (#558): the hook and the first body line already tell it,
   // and reading a summary between them said the same thing three times in the first 5 seconds.
   s.lines.forEach((l, i) => out.push({ key: `line${i}`, text: l.say }));
+  const early = voteFirst(s);
+  if (early) out.push({ key: 'vote', text: voteSay(s.vote!) });
   (s.reactions ?? []).forEach((r, i) => out.push({ key: `reaction${i}`, text: r.text }));
   [...(s.items ?? [])]
     .sort((a, b) => a.rank - b.rank)
@@ -75,7 +77,7 @@ export function segmentsOf(s: Script): Segment[] {
       out.push({ key: `item${it.rank}`, text: `${it.rank}위, ${it.title}. ${it.note}` }),
     );
   if (s.take) out.push({ key: 'take', text: s.take.say });
-  if (s.vote) out.push({ key: 'vote', text: voteSay(s.vote) });
+  if (s.vote && !early) out.push({ key: 'vote', text: voteSay(s.vote) });
   out.push({ key: 'outro', text: s.outro.say });
   return out;
 }

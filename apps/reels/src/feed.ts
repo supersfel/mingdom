@@ -1,4 +1,4 @@
-import type { Script } from './script.ts';
+import { voteFirst, type Script } from './script.ts';
 
 /**
  * The reel as a scrolling community thread (#313, 사용자 2026-12-08 "아직도 답답하고, 커뮤 댓글을
@@ -23,6 +23,9 @@ export function feedItems(s: Script): FeedItem[] {
   // starts, so the capture and the story show up together right after the hook.
   const items: FeedItem[] = [{ kind: 'post', beat: 'hook', text: s.post?.title ?? s.title }];
   s.lines.forEach((l, i) => items.push({ kind: 'line', beat: `line${i}`, text: l.say }));
+  // Same place as the voice asks it (voice.ts segmentsOf, #702).
+  const early = voteFirst(s);
+  if (early) items.push({ kind: 'vote', beat: 'vote', text: s.vote!.question });
   (s.reactions ?? []).forEach((r, i) =>
     items.push({ kind: 'comment', beat: `reaction${i}`, text: r.text, reply: r.reply === true }),
   );
@@ -39,7 +42,7 @@ export function feedItems(s: Script): FeedItem[] {
       }),
     );
   if (s.take) items.push({ kind: 'take', beat: 'take', text: s.take.show });
-  if (s.vote) items.push({ kind: 'vote', beat: 'vote', text: s.vote.question });
+  if (s.vote && !early) items.push({ kind: 'vote', beat: 'vote', text: s.vote.question });
   items.push({ kind: 'question', beat: 'outro', text: s.outro.show });
   return items;
 }
