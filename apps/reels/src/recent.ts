@@ -54,6 +54,19 @@ export function publishBlock(list: RecentReel[], now: Date, perDay: number): str
   return recent ? `같은 시간대에 이미 올렸어요: ${recent.title}` : null;
 }
 
+const sameTitle = (t: string) => t.replace(/\s+/g, ' ').trim();
+
+/**
+ * Why this script must not be published, or null (#691): a reel with the same title already went
+ * out. A run stuck in `queued` can wake up after its retry posted, even in a later slot — and app
+ * requests skip `publishBlock` — so this check runs for every publish.
+ */
+export function duplicateBlock(list: RecentReel[], title: string): string | null {
+  const key = sameTitle(title);
+  const hit = list.find((r) => sameTitle(r.title) === key);
+  return hit ? `같은 제목을 이미 올렸어요: ${hit.title}` : null;
+}
+
 /**
  * The slot an automatic reel belongs to (#638): KST day + 1 (before 11:00), 2 (before 16:00) or 3.
  * PC and cloud runs of one slot get the same key, so only the first to claim it may publish.
