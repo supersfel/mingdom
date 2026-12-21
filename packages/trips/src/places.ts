@@ -138,13 +138,16 @@ export function routeUrl(
 ): string {
   if (!places.length) return '';
   if (places.length === 1) return placeMapUrl(places[0]!);
+  const middle = places.slice(1, -1).map((p) => p.map);
   const q = new URLSearchParams({
     api: '1',
     origin: places[0]!.map,
     destination: places.at(-1)!.map,
-    travelmode: mode,
+    // Google Maps has no multi-stop transit directions: with waypoints it drops stops or finds no
+    // route (#696). Walking keeps every stop, in order, as a day overview; each leg's own link
+    // still opens transit.
+    travelmode: middle.length ? 'walking' : mode,
   });
-  const middle = places.slice(1, -1).map((p) => p.map);
   if (middle.length) q.set('waypoints', middle.join('|'));
   return `https://www.google.com/maps/dir/?${q}`;
 }

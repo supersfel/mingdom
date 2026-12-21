@@ -271,6 +271,20 @@ describe('routeUrl walking (사용자 2026-12-10)', () => {
   });
 });
 
+describe('routeUrl with stops in between (#696)', () => {
+  it('uses walking when there are waypoints: Google Maps has no multi-stop transit', async () => {
+    const { routeUrl } = await import('./places.ts');
+    const url = new URL(routeUrl([{ map: 'A' }, { map: 'B' }, { map: 'C' }]));
+    expect(url.searchParams.get('waypoints')).toBe('B');
+    expect(url.searchParams.get('travelmode')).toBe('walking');
+  });
+  it('keeps transit for a single leg', async () => {
+    const { routeUrl } = await import('./places.ts');
+    const url = new URL(routeUrl([{ map: 'A' }, { map: 'B' }]));
+    expect(url.searchParams.get('travelmode')).toBe('transit');
+  });
+});
+
 describe('추천 순위 (사용자 2026-12-10)', () => {
   it('ranks known places only, each number once, each with a reason', async () => {
     const { PLACE_RANKS } = await import('./places-rank.ts');
