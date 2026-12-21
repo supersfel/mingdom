@@ -246,10 +246,10 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
 
         {doneToday.length > 0 && (
           <m.section variants={itemVariants} className="section" aria-labelledby="done-title">
-            <h2 id="done-title">오늘 끝낸 일</h2>
+            <h2 id="done-title">최근 끝낸 일</h2>
             <m.ul
               className="ticket-list"
-              aria-label="오늘 끝낸 일 목록"
+              aria-label="최근 끝낸 일 목록"
               variants={listVariants}
               initial="hidden"
               animate="show"
