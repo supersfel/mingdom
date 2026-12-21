@@ -108,6 +108,17 @@ describe('itemHeight and scrollTo (#313: the newest item is always on screen)', 
     // Only the shown items count.
     expect(scrollTo([400, 400, 400, 400], 2, 1000)).toBe(0);
   });
+  it('never leaves a thin strip of a scrolled-away item in the top padding (#706)', () => {
+    // 28px of padding above the list also shows content: 420 - 28 = 392 → only 8px of item 0.
+    // Scroll it fully away instead, so the top starts cleanly at item 1.
+    expect(scrollTo([400, 400, 400, 400], 4, 1180, 28, 100)).toBe(428);
+    // A big part of the item still on screen reads as an ordinary scroll: leave it.
+    expect(scrollTo([400, 400, 400, 400], 4, 1000, 28, 100)).toBe(600);
+    // Nothing scrolled, nothing to hide.
+    expect(scrollTo([200, 200, 200], 3, 1000, 28, 100)).toBe(0);
+    // Scrolled less than the padding: the strip above is empty panel, not content.
+    expect(scrollTo([500, 500], 2, 990, 28, 100)).toBe(10);
+  });
 });
 
 describe('panelHeight (#536: the capture grows with its content, no empty panel early on)', () => {

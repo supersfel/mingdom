@@ -47,6 +47,8 @@ const ROOM = PAD - 8 + PAD;
 const LIFT = 0.3;
 /** Room kept under the newest item (estimates are rough; never cut the line being read). */
 const SLACK = 60;
+/** Less of a scrolled-away item than this in the top padding is a stray strip: scroll it away (#706). */
+const MIN_PART = 100;
 
 /**
  * Card, story and TOP3 (#476) reels as one scrolling community thread (#313): a big hook first, then the post,
@@ -79,8 +81,8 @@ export function Feed({ script, track, photos }: ReelProps) {
   const shown = shownUpTo(items, order, key);
   const prevKey = order[order.indexOf(key) - 1] ?? key;
   const prevShown = shownUpTo(items, order, prevKey);
-  const from = scrollTo(heights, prevShown, PANEL_HEIGHT - SLACK);
-  const to = scrollTo(heights, shown, PANEL_HEIGHT - SLACK);
+  const from = scrollTo(heights, prevShown, PANEL_HEIGHT - SLACK, PAD - 8, MIN_PART);
+  const to = scrollTo(heights, shown, PANEL_HEIGHT - SLACK, PAD - 8, MIN_PART);
   const ease = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
   const span = [startOf(key), startOf(key) + 0.22];
   const scroll = interpolate(now, span, [from, to], ease);

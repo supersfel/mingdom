@@ -79,10 +79,28 @@ export function itemHeight(item: FeedItem, width: number): number {
   return Math.round(st.fixed + lines * st.font * LINE_HEIGHT);
 }
 
-/** Scroll offset that keeps the last of the first `shown` items inside a `viewport` px window. */
-export function scrollTo(heights: number[], shown: number, viewport: number): number {
+/**
+ * Scroll offset that keeps the last of the first `shown` items inside a `viewport` px window.
+ * `peek` px above the window still show (the panel's top padding, #706); if that leaves less than
+ * `minPart` px of a scrolled-away item there, it reads as a stray strip, so scroll it fully away.
+ */
+export function scrollTo(
+  heights: number[],
+  shown: number,
+  viewport: number,
+  peek = 0,
+  minPart = 0,
+): number {
   const total = heights.slice(0, shown).reduce((a, b) => a + b, 0);
-  return Math.max(0, total - viewport);
+  const scroll = Math.max(0, total - viewport);
+  const edge = scroll - peek;
+  if (edge <= 0) return scroll;
+  let end = 0;
+  for (const h of heights.slice(0, shown)) {
+    end += h;
+    if (edge < end) return end - edge < minPart ? end + peek : scroll;
+  }
+  return scroll;
 }
 
 /**
