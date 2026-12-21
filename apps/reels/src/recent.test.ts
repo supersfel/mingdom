@@ -237,3 +237,19 @@ describe('growReady (#663: night grow ate the quota the morning toon needed)', (
     expect(growReady([], ['2026-12-20T11:40:00Z'], now)).toBe(true);
   });
 });
+
+describe('duplicateBlock (#691): the same script never goes out twice', () => {
+  const list = [
+    { title: '사위만 빼고 킹크랩 먹은 장모님', at: '2026-12-19T23:27:36Z', format: 'story' },
+  ];
+
+  it('stops a reel whose title is already published (a stuck run woke up later)', async () => {
+    const { duplicateBlock } = await import('./recent.ts');
+    expect(duplicateBlock(list, ' 사위만 빼고  킹크랩 먹은 장모님 ')).toContain('킹크랩');
+  });
+
+  it('lets a new title through', async () => {
+    const { duplicateBlock } = await import('./recent.ts');
+    expect(duplicateBlock(list, '35살 모솔 vs 35살 백수')).toBeNull();
+  });
+});

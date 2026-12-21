@@ -65,6 +65,7 @@ gh api repos/supersfel/mingdom/actions/runs/$run --jq .conclusion
 - 실패면 워크플로가 `blocked` 이슈를 만든다 (폰 알림). 로그를 보고(`gh api repos/supersfel/mingdom/actions/runs/$run/jobs`) 대본 문제(길이 등)면 고쳐서 한 번 더, 코드 문제면 이슈에 원인을 적고 끝낸다.
 - **그림 한도로 실패**(로그에 "무료 그림 한도")면 기다리지 말고 **같은 주제를 썰(`story`)로 다시 써서 바로 한 번 더** 넘긴다 (`art` 대신 `pic`, 반응 2~4개). 그날 영상이 비지 않게 하는 게 먼저다 (#617). 실패 이슈엔 "썰로 대체: <릴리스 URL>"을 코멘트하고 닫는다.
 - 앱 요청이었으면 `pnpm -s requests done <번호> <릴리스 URL>`.
+- **`queued`로 30분 넘게 멈춤**(job 0개, 러너 배정 안 됨, 2026-12-20 #691): 이때는 `cancel`·`force-cancel`이 409("has not been queued yet")로 안 먹는다. 같은 대본으로 **한 번 더 보내고**, 멈춰 있던 옛 실행이 `pending`으로 바뀌는 순간 `gh api -X POST repos/supersfel/mingdom/actions/runs/<옛 id>/cancel`로 취소한다. 놓쳐서 옛 실행이 나중에 돌아도 게시 직전 검사가 막는다: 같은 시간대면 선점 태그(#638), 다른 시간대로 넘어가도 **같은 제목이 7일 안에 있으면 게시 안 함**(#691, 앱 요청 포함). 실행 요약에 "릴스 게시 안 함: 같은 제목…"이 보이면 정상이다.
 
 ## 6. 끝
 

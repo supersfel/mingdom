@@ -1,6 +1,6 @@
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { publishBlock, toonBlocked, withSlot } from '../recent.ts';
+import { duplicateBlock, publishBlock, toonBlocked, withSlot } from '../recent.ts';
 import { checkScript, lengthError, SAMPLES, type Script } from '../script.ts';
 import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
 import { loadStrategy } from './ops-store.ts';
@@ -94,6 +94,9 @@ async function build(
     // …and again right before publishing: another run may have filled the slot meanwhile.
     const late = opts.quota ? await quotaBlock() : null;
     if (late) return skipped(late);
+    // Requests too: a retried run must not post the same reel twice (#691).
+    const twice = duplicateBlock((await recent()).last7days, script.title);
+    if (twice) return skipped(twice);
     // One line per source: いらすとや appears once however many drawings are used.
     const credits = [...new Set(Object.values(photos).map((p) => p.credit))];
     console.log(await publish(script, track.duration, credits, out, thumb));
