@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { AbsoluteFill, Img, interpolate, staticFile } from 'remotion';
 import type { Photo } from '../photos.ts';
-import { commentThread } from '../comments.ts';
+import { commentThread, threadCount } from '../comments.ts';
 import {
   feedItems,
   ITEM_STYLE,
@@ -97,6 +97,7 @@ export function Feed({ script, track, photos }: ReelProps) {
   const { bump } = punch(now, beatsOf(track), 0.04);
   const tone = PANELS[theme.panel];
   const comments = commentThread(script.reactions ?? [], script.title);
+  const commentCount = threadCount(script.post?.comments, comments.length);
   let c = 0;
 
   return (
@@ -143,7 +144,7 @@ export function Feed({ script, track, photos }: ReelProps) {
                     at={startOf(it.beat)}
                     current={it.beat === key}
                     comment={comment}
-                    count={script.post?.comments ?? script.reactions?.length ?? 0}
+                    count={commentCount}
                     pic={
                       it.kind === 'post'
                         ? photos.hook

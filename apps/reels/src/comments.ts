@@ -39,3 +39,12 @@ export function commentThread(reactions: { text: string }[], seed: string): Thre
     };
   });
 }
+
+/**
+ * The "댓글 N" header (#694): the source post's count, but never fewer than the comments we
+ * draw under it — "댓글 2" over four comments reads as a fake capture. No number is made up:
+ * it is either the post's own count or what is on screen.
+ */
+export function threadCount(postComments: number | undefined, shown: number): number {
+  return Math.max(postComments ?? 0, shown);
+}

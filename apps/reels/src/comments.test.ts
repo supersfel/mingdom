@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { commentThread } from './comments.ts';
+import { commentThread, threadCount } from './comments.ts';
 
 describe('commentThread (#295: comments that look like a captured thread)', () => {
   it('gives each reaction an anonymous nickname, a time and its own avatar color', () => {
@@ -24,5 +24,19 @@ describe('commentThread (#295: comments that look like a captured thread)', () =
     const got = commentThread([{ text: 'a' }, { text: 'b' }, { text: 'c' }], 't');
     const minutes = got.map((c) => (c.ago === '방금' ? 0 : parseInt(c.ago, 10)));
     expect(minutes).toEqual([...minutes].sort((x, y) => y - x));
+  });
+});
+
+describe('threadCount (#694: the header never counts fewer comments than it shows)', () => {
+  it('uses the post count when it is at least the comments on screen', () => {
+    expect(threadCount(187, 4)).toBe(187);
+  });
+
+  it('never says fewer than the comments on screen', () => {
+    expect(threadCount(2, 4)).toBe(4);
+  });
+
+  it('falls back to the comments on screen when the post has no count', () => {
+    expect(threadCount(undefined, 3)).toBe(3);
   });
 });
