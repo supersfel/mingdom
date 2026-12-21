@@ -744,7 +744,7 @@ describe('App', () => {
     expect(screen.queryByText(/최근 끝낸 일/)).not.toBeInTheDocument();
   });
 
-  it('shows what was finished today on home, so recent work is easy to see', async () => {
+  it('shows what was finished in the last day on home, labelled recent rather than today (#704)', async () => {
     const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
     const daysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
     const base = overview.issues[1]!;
@@ -778,7 +778,7 @@ describe('App', () => {
     );
     const user = userEvent.setup();
     render(<App />);
-    const today = await screen.findByRole('region', { name: '오늘 끝낸 일' });
+    const today = await screen.findByRole('region', { name: '최근 끝낸 일' });
     expect(within(today).getByRole('button', { name: /알림 끄기/ })).toBeInTheDocument();
     expect(within(today).queryByText('오래된 일')).toBeNull();
 
