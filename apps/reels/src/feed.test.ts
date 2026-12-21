@@ -9,18 +9,18 @@ const card: Script = {
 };
 
 describe('feedItems (#313: the reel reads like a scrolling community thread)', () => {
-  it('stacks the post, its body lines, the comments, the vote and the question in spoken order', () => {
+  it('stacks the post, its body lines, the vote, the comments and the question in spoken order (#702)', () => {
     const items = feedItems(card);
     expect(items.map((i) => i.kind)).toEqual([
       'post',
       'line',
       'line',
       'line',
+      'vote',
       'comment',
       'comment',
       'comment',
       'take',
-      'vote',
       'question',
     ]);
     // Each item appears when its voice beat starts.
@@ -29,11 +29,11 @@ describe('feedItems (#313: the reel reads like a scrolling community thread)', (
       'line0',
       'line1',
       'line2',
+      'vote',
       'reaction0',
       'reaction1',
       'reaction2',
       'take',
-      'vote',
       'outro',
     ]);
   });

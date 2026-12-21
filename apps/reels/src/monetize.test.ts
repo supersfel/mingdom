@@ -13,9 +13,9 @@ const take = {
 const card: Script = { ...SAMPLES.card, take };
 
 describe('my take: one line of our own view in every card/story reel (#395)', () => {
-  it('is read after the comments and before the vote', () => {
+  it('is read after the comments, right before the outro (the vote moved up front, #702)', () => {
     const keys = segmentsOf(card).map((s) => s.key);
-    expect(keys.indexOf('take')).toBe(keys.indexOf('vote') - 1);
+    expect(keys.indexOf('take')).toBe(keys.indexOf('outro') - 1);
     expect(keys.indexOf('take')).toBeGreaterThan(keys.lastIndexOf('reaction0'));
     expect(segmentsOf(card).find((s) => s.key === 'take')?.text).toBe(take.say);
   });

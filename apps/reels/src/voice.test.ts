@@ -50,7 +50,7 @@ describe('voice timing', () => {
 });
 
 describe('what gets read out', () => {
-  it('reads a card reel hook, lines, reactions, then the outro, never the post summary (#558)', () => {
+  it('reads a card reel hook, lines, the vote, reactions, then the outro, never the post summary (#558, #702)', () => {
     const s = segmentsOf(SAMPLES.card);
     expect(s[0]).toEqual({ key: 'hook', text: SAMPLES.card.hook.text });
     expect(s.map((x) => x.key)).toEqual([
@@ -58,14 +58,27 @@ describe('what gets read out', () => {
       'line0',
       'line1',
       'line2',
+      'vote',
       'reaction0',
       'reaction1',
       'reaction2',
       'reaction3',
       'take',
-      'vote',
       'outro',
     ]);
+  });
+  it('asks the vote right after the story in card and story reels: most viewers leave at ~65% (#702)', () => {
+    for (const s of [SAMPLES.card, SAMPLES.story]) {
+      const keys = segmentsOf(s).map((x) => x.key);
+      const lastLine = keys.findLastIndex((k) => k.startsWith('line'));
+      expect(keys[lastLine + 1]).toBe('vote');
+    }
+  });
+  it('keeps the vote at the end of TOP3 and toon reels: it needs the ranks or the whole story', () => {
+    for (const s of [SAMPLES.top3, { ...SAMPLES.story, format: 'toon' as const }]) {
+      const keys = segmentsOf(s).map((x) => x.key);
+      expect(keys.slice(-2)).toEqual(['vote', 'outro']);
+    }
   });
   it('does not say the post summary: the hook and the first line already tell it (#558)', () => {
     const text = segmentsOf(SAMPLES.card)

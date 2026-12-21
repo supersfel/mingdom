@@ -12,7 +12,7 @@ import {
   shownUpTo,
   type FeedItem,
 } from '../feed.ts';
-import type { Script } from '../script.ts';
+import { voteFirst, type Script } from '../script.ts';
 import { beatLook, ON_ACCENT, openingPop, pickTheme, punch, type Theme } from '../theme.ts';
 import { clipOf, type Track } from '../track.ts';
 import { HOOK_TEXT, hookLayout, SAFE, titleFontSize } from '../video.ts';
@@ -562,6 +562,52 @@ function Item({
       <div style={{ ...HOOK, fontSize: st.font, lineHeight: 1.2, wordBreak: 'keep-all' }}>
         {item.text}
       </div>
+      {voteFirst(script) && script.vote && (
+        // The vote was asked up front (#702) and has scrolled away: name the two choices again.
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 16, marginTop: 20 }}>
+          {(
+            [
+              [1, script.vote.a, '#2f6bff'],
+              [2, script.vote.b, '#d6294a'],
+            ] as const
+          ).map(([n, text, color]) => (
+            <div
+              key={n}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
+                maxWidth: 400,
+                padding: '10px 20px 10px 10px',
+                borderRadius: 99,
+                background: tone.chip,
+                color: tone.text,
+                ...HOOK,
+                fontSize: 36,
+                lineHeight: 1.15,
+                wordBreak: 'keep-all',
+                textAlign: 'left',
+              }}
+            >
+              <span
+                style={{
+                  flex: 'none',
+                  width: 50,
+                  height: 50,
+                  borderRadius: '50%',
+                  background: color,
+                  color: '#ffffff',
+                  display: 'grid',
+                  placeItems: 'center',
+                }}
+              >
+                {n}
+              </span>
+              {text}
+            </div>
+          ))}
+        </div>
+      )}
       <div
         style={{
           display: 'inline-block',
