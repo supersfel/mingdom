@@ -55,6 +55,7 @@ console.log(problems.length);
 ```
 
 3. 실행: `ego-browser nodejs -e "await import('file:///C:/.../round-01.mjs')"` (PowerShell, PATH 다시 읽기는 CLAUDE.md 8-0)
+   - 저장된 테마 선택(`localStorage`에서 키에 `theme`가 든 light/dark 값)은 검사 중인 테마로 맞춘 뒤 찍고, 화면의 `data-theme`이 그래도 다르면 검사가 멈춘다 (#690). 거짓 "0개"를 막는다.
 4. `result.json`이 **빈 배열 `[]`이 될 때까지** 고친다. 결과가 0이어도 다크 스크린샷 두 장(펼침·커버)은 눈으로 한 번 본다.
 5. PR 본문 "확인 방법"에 검사한 화면 목록과 결과(0개)를 적는다.
 

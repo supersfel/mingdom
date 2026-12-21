@@ -1,8 +1,10 @@
 // Readability audit for mingdom apps. Runs inside `ego-browser nodejs` (see SKILL.md).
 // For every screen × light/dark × Fold8 unfolded/cover: screenshot + list of text whose contrast
 // is below WCAG AA (4.5:1, large text 3:1). Uses @mingdom/utils' tested auditContrast.
-const { contrastAuditSource } =
-  await import('file:///C:/dev/mingdom/packages/utils/src/contrast.ts');
+// Relative to this file, so a worktree (e.g. autopilot's) audits with its own copy.
+const utils = (f) => new URL(`../../../packages/utils/src/${f}`, import.meta.url).href;
+const { contrastAuditSource } = await import(utils('contrast.ts'));
+const { savedThemeOverrides, themeMismatch } = await import(utils('theme-pin.ts'));
 
 export const SIZES = [
   { name: 'wide', width: 940, height: 705 },
@@ -47,9 +49,24 @@ export async function auditScreens(page, { url, screens, out, before, settleMs =
           await before(page);
           await page.reload();
         }
+        // A saved theme pick beats the emulated one: pin it to the scheme being audited (#690).
+        const entries = await page.evaluate(
+          `Object.keys(localStorage).map((k) => [k, String(localStorage.getItem(k))])`,
+        );
+        const stale = savedThemeOverrides(entries, scheme);
+        if (stale.length) {
+          await page.evaluate(
+            `${JSON.stringify(stale)}.forEach((k) => localStorage.setItem(k, ${JSON.stringify(scheme)}))`,
+          );
+          await page.reload();
+        }
         await sleep(settleMs);
         if (screen.prepare) await screen.prepare(page);
         await sleep(600);
+        // Never report "0 problems" for a theme that was not on screen.
+        const shown = await page.evaluate(`document.documentElement.getAttribute('data-theme')`);
+        if (themeMismatch(shown, scheme))
+          throw new Error(`${screen.name}: auditing ${scheme} but the page shows ${shown}`);
         // Audit twice and keep what shows both times: text caught mid-animation is not a problem.
         const run = () =>
           page.evaluate(`(() => { ${source}\n return auditContrast(document); })()`);
