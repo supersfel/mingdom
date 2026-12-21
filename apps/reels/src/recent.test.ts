@@ -4,6 +4,7 @@ import {
   nextFormat,
   recentReels,
   slotKey,
+  slotsToFree,
   toonBlocked,
   toonTryTag,
   toonTryTime,
@@ -251,5 +252,49 @@ describe('duplicateBlock (#691): the same script never goes out twice', () => {
   it('lets a new title through', async () => {
     const { duplicateBlock } = await import('./recent.ts');
     expect(duplicateBlock(list, '35살 모솔 vs 35살 백수')).toBeNull();
+  });
+});
+
+describe('slotsToFree (#700)', () => {
+  it('frees the slot of a deleted automatic reel so the remake can claim it again', () => {
+    // 19:10 KST → slot 3; the claim happened a few minutes earlier, in the same slot.
+    expect(slotsToFree('reels/20261221-1910-card', [])).toEqual(['20261221-3']);
+  });
+
+  it('also frees the previous slot when publishing crossed a slot boundary', () => {
+    // Claimed at 10:55 (slot 1), published 11:03 (slot 2).
+    expect(slotsToFree('reels/20261221-1103-story', [])).toEqual(['20261221-2', '20261221-1']);
+  });
+
+  it('keeps a slot another reel still fills, so deleting one does not allow a second post', () => {
+    expect(
+      slotsToFree('reels/20261221-1910-card', ['reels/20261221-1930-story', 'v1.0.0']),
+    ).toEqual([]);
+  });
+
+  it('ignores tags that are not reels', () => {
+    expect(slotsToFree('v1.0.0', [])).toEqual([]);
+  });
+});
+
+describe('publish → delete → republish (#700)', () => {
+  it('lets the remake claim the slot the deleted reel held', async () => {
+    const slots = new Set<string>();
+    const at = new Date('2026-12-21T10:08:00Z'); // 19:08 KST
+    const claim = async () => (slots.has(slotKey(at)) ? false : (slots.add(slotKey(at)), true));
+    const posted = await withSlot(
+      claim,
+      async () => {},
+      async () => 'reels/20261221-1910-card',
+    );
+    expect(posted).toBe('reels/20261221-1910-card');
+    for (const k of slotsToFree(posted!, [])) slots.delete(k);
+    expect(
+      await withSlot(
+        claim,
+        async () => {},
+        async () => 'remade',
+      ),
+    ).toBe('remade');
   });
 });

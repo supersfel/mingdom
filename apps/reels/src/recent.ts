@@ -79,6 +79,28 @@ export function slotKey(now: Date): string {
 
 export const SLOT_PREFIX = 'reels-slot/';
 
+/** A run claims its slot before rendering; publishing can land this much later (#700). */
+const CLAIM_LEAD_MS = 20 * 60_000;
+
+/** The KST time in a `reels/20261221-1910-card` tag, or null for other tags. */
+function reelTime(tag: string): Date | null {
+  const m = tag.match(/^reels\/(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})-/);
+  return m ? new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:00+09:00`) : null;
+}
+
+/**
+ * Slots to give back when the reel `tag` is deleted to be remade (#700): the slot it was published
+ * in (and the one before, when the claim was made just before a boundary), but never a slot that
+ * another remaining reel still fills — so deleting a reel can't open the door to a second post.
+ */
+export function slotsToFree(tag: string, remaining: string[]): string[] {
+  const at = reelTime(tag);
+  if (!at) return [];
+  const filled = new Set(remaining.map(reelTime).flatMap((t) => (t ? [slotKey(t)] : [])));
+  const keys = [slotKey(at), slotKey(new Date(at.getTime() - CLAIM_LEAD_MS))];
+  return [...new Set(keys)].filter((k) => !filled.has(k));
+}
+
 /**
  * Toon panels come from the free Workers AI quota (10,000 neurons). Measured 2026-12-16~17 (#617):
  * a 768px panel with references costs ~1,200~1,400 neurons, so one toon (4~5 panels) takes about
