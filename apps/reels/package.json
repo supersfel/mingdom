@@ -23,6 +23,7 @@
     "youtube:replies": "node --experimental-strip-types src/cli/youtube-replies.ts",
     "youtube:secrets": "node --experimental-strip-types src/cli/youtube-secrets.ts",
     "deploy": "wrangler deploy",
+    "unpublish": "node --experimental-strip-types src/cli/unpublish.ts",
     "toon:grow": "node --experimental-strip-types src/cli/toon-grow.ts"
   },
   "dependencies": {
