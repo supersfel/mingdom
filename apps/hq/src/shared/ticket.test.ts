@@ -69,13 +69,26 @@ describe('prTitle (PR tab in plain words)', () => {
   it('moves "feat(hq):" into a short tag and drops the trailing issue number', () => {
     expect(prTitle('feat(hq): 릴스를 올린 앱에 ✓ 표시 (#338)')).toEqual({
       title: '릴스를 올린 앱에 ✓ 표시',
-      tag: '기능 · hq',
+      tag: '기능 · 대시보드',
     });
     expect(prTitle('fix(trips): 클라이밍장 핀')).toEqual({
       title: '클라이밍장 핀',
-      tag: '수정 · trips',
+      tag: '수정 · 여행',
     });
     expect(prTitle('chore: 정리')).toEqual({ title: '정리', tag: '정리' });
+  });
+  it('names known scopes in short Korean, since folder names read as jargon and get cut (#698)', () => {
+    const tag = (raw: string) => prTitle(raw).tag;
+    expect(tag('fix(bungeoppang): 손님')).toBe('수정 · 붕어빵');
+    expect(tag('fix(reels): 댓글')).toBe('수정 · 릴스');
+    expect(tag('feat(hq): 홈')).toBe('기능 · 대시보드');
+    expect(tag('chore(repo): 규칙')).toBe('정리 · 레포');
+    expect(tag('fix(utils): 검사')).toBe('수정 · 공용');
+    expect(tag('fix(ui-check): 다크')).toBe('수정 · 화면 검사');
+    expect(tag('fix(HQ): 대문자')).toBe('수정 · 대시보드');
+  });
+  it('keeps a scope it does not know', () => {
+    expect(prTitle('feat(newapp): 첫 화면').tag).toBe('기능 · newapp');
   });
   it('leaves other titles alone', () => {
     expect(prTitle('그냥 제목')).toEqual({ title: '그냥 제목', tag: null });

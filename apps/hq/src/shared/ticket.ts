@@ -23,13 +23,25 @@ const PR_KIND: Record<string, string> = {
 };
 const CONVENTIONAL = /^(\w+)(?:\(([^)]{1,20})\))?!?:\s*(.+)$/;
 
-/** "feat(hq): 릴스 ✓ 표시 (#338)" → { title: "릴스 ✓ 표시", tag: "기능 · hq" }: the PR tab in plain words. */
+/** Commit scopes (folder names) in short Korean: "bungeoppang" read as jargon and got cut to "bung…" (#698). */
+const PR_SCOPE: Record<string, string> = {
+  hq: '대시보드',
+  reels: '릴스',
+  trips: '여행',
+  bungeoppang: '붕어빵',
+  repo: '레포',
+  utils: '공용',
+  'ui-check': '화면 검사',
+};
+
+/** "feat(hq): 릴스 ✓ 표시 (#338)" → { title: "릴스 ✓ 표시", tag: "기능 · 대시보드" }: the PR tab in plain words. */
 export function prTitle(raw: string): { title: string; tag: string | null } {
   const m = CONVENTIONAL.exec(raw.trim());
   const kind = m && PR_KIND[m[1]!.toLowerCase()];
   if (!m || !kind) return { title: raw, tag: null };
   const title = m[3]!.replace(/\s*\(#\d+\)\s*$/, '').trim() || raw;
-  return { title, tag: m[2] ? `${kind} · ${m[2]}` : kind };
+  const scope = m[2] && (PR_SCOPE[m[2].toLowerCase()] ?? m[2]);
+  return { title, tag: scope ? `${kind} · ${scope}` : kind };
 }
 
 export function ticketIcon(
