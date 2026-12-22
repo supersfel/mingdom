@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DEFAULT_STRATEGY } from '../ops.ts';
-import { loadStrategy, readAsset } from './ops-store.ts';
+import { listReleases, loadStrategy, readAsset } from './ops-store.ts';
 
 // #616: cloud sessions cannot use `gh release download` (GraphQL is blocked there), only REST.
 describe('readAsset (#616)', () => {
@@ -27,6 +27,14 @@ describe('readAsset (#616)', () => {
       throw new Error('HTTP 403');
     });
     expect(await readAsset('strategy.json', gh)).toBeNull();
+  });
+});
+
+describe('listReleases (#730)', () => {
+  it('reads every page, not just the newest 100', async () => {
+    const gh = vi.fn(async (_args: string[]) => '[[{"tag_name":"a"}],[{"tag_name":"b"}]]');
+    expect(await listReleases(gh)).toEqual([{ tag_name: 'a' }, { tag_name: 'b' }]);
+    expect(gh.mock.calls[0]![0]).toEqual(expect.arrayContaining(['--paginate', '--slurp']));
   });
 });
 

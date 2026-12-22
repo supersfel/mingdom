@@ -44,6 +44,16 @@ const raw = {
 };
 
 describe('toChannelOps (#423)', () => {
+  it('keeps every video past a hundred, since the totals add them up (#730)', () => {
+    const videos = Array.from({ length: 130 }, (_, i) => ({
+      id: `video-${i}`,
+      tag: 'reels/20261214-0830-story',
+      views: 10,
+    }));
+    const ops = toChannelOps({ ...raw, videos })!;
+    expect(ops.videos.reduce((sum, v) => sum + v.views, 0)).toBe(1300);
+  });
+
   it('keeps the parts hq shows', () => {
     const ops = toChannelOps(raw)!;
     expect(ops.subs).toBe(120);

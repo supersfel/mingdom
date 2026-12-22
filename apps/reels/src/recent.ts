@@ -14,7 +14,8 @@ export interface RecentReel {
 }
 
 const DAY = 86_400_000;
-const kstDay = (t: number) => new Date(t + 9 * 3_600_000).toISOString().slice(0, 10);
+/** The Korean calendar day of a time in ms. */
+export const kstDay = (t: number) => new Date(t + 9 * 3_600_000).toISOString().slice(0, 10);
 
 /** Reels from the last `days` days, newest first. */
 export function recentReels(releases: RawRelease[], now: Date, days: number): RecentReel[] {

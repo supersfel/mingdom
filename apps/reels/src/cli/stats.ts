@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { kstDay } from '../recent.ts';
 import { parseStatsArgs, withStats } from '../stats.ts';
 
 const run = promisify(execFile);
@@ -24,7 +25,7 @@ async function main(tag: string | undefined, args: string[]) {
     '.id,.body',
   ]);
   const [id, ...bodyLines] = stdout.split('\n');
-  const body = withStats(bodyLines.join('\n'), views, new Date().toISOString().slice(0, 10));
+  const body = withStats(bodyLines.join('\n'), views, kstDay(Date.now()));
   await run('gh', ['api', '-X', 'PATCH', `repos/${REPO}/releases/${id}`, '-f', `body=${body}`]);
   console.log(`${tag}: ${JSON.stringify(views)}`);
 }

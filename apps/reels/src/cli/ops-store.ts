@@ -39,6 +39,14 @@ export type Gh = (args: string[]) => Promise<string>;
 const gh: Gh = async (args) =>
   (await run('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })).stdout;
 
+/** Every release of the repo, newest first (all pages: reels alone pass 100 in a month, #730). */
+export async function listReleases<T>(exec: Gh = gh): Promise<T[]> {
+  const pages = JSON.parse(
+    await exec(['api', '--paginate', '--slurp', `repos/${REPO}/releases?per_page=100`]),
+  ) as T[][];
+  return pages.flat();
+}
+
 /**
  * The asset parsed as JSON (also saved to out/ops/<name> for the skills to read), or null when it
  * is not there yet or cannot be fetched. REST only (#616): cloud sessions block the GraphQL path

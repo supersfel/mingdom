@@ -111,16 +111,27 @@ export async function uploadVideo(
   return video.id;
 }
 
-/** videos.list statistics for up to 50 ids (1 quota unit). */
-export async function videoStats(token: string, ids: string[]): Promise<unknown> {
-  const url = new URL('https://www.googleapis.com/youtube/v3/videos');
-  url.search = new URLSearchParams({
-    part: 'statistics',
-    id: ids.slice(0, 50).join(','),
-  }).toString();
-  const res = await fetch(url, { headers: { authorization: `Bearer ${token}` } });
-  if (!res.ok) throw new Error(`stats failed: ${res.status}`);
-  return res.json();
+/** The most ids videos.list takes at once. */
+const IDS_PER_CALL = 50;
+
+/** videos.list statistics for these ids (1 quota unit per 50). */
+export async function videoStats(
+  token: string,
+  ids: string[],
+  fetchImpl: typeof fetch = fetch,
+): Promise<{ items: unknown[] }> {
+  const groups: string[][] = [];
+  for (let i = 0; i < ids.length; i += IDS_PER_CALL) groups.push(ids.slice(i, i + IDS_PER_CALL));
+  const pages = await Promise.all(
+    groups.map(async (group) => {
+      const url = new URL('https://www.googleapis.com/youtube/v3/videos');
+      url.search = new URLSearchParams({ part: 'statistics', id: group.join(',') }).toString();
+      const res = await fetchImpl(url, { headers: { authorization: `Bearer ${token}` } });
+      if (!res.ok) throw new Error(`stats failed: ${res.status}`);
+      return ((await res.json()) as { items?: unknown[] }).items ?? [];
+    }),
+  );
+  return { items: pages.flat() };
 }
 
 /** One YouTube Analytics v2 report for my channel (read-only, #423). */

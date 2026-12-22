@@ -1,0 +1,31 @@
+import { describe, expect, it, vi } from 'vitest';
+import { statsFromApi } from '../youtube.ts';
+import { videoStats } from './youtube-io.ts';
+
+// YouTube takes at most 50 ids a call; the channel passes that within weeks (#730).
+describe('videoStats (#730)', () => {
+  it('asks in groups of 50 and joins the answers', async () => {
+    const sizes: number[] = [];
+    const fetchImpl = vi.fn(async (input: string | URL | Request) => {
+      const ids = new URL(String(input)).searchParams.get('id')!.split(',');
+      sizes.push(ids.length);
+      return Response.json({
+        items: ids.map((id) => ({ id, statistics: { viewCount: '7' } })),
+      });
+    });
+    const ids = Array.from({ length: 120 }, (_, i) => `v${i}`);
+    const stats = statsFromApi(await videoStats('t', ids, fetchImpl));
+    expect(sizes.sort((a, b) => a - b)).toEqual([20, 50, 50]);
+    expect(Object.keys(stats)).toHaveLength(120);
+    expect(stats.v119?.views).toBe(7);
+  });
+
+  it('fails as a whole when one group fails, rather than recording part of it', async () => {
+    let n = 0;
+    const fetchImpl = vi.fn(async () =>
+      ++n === 2 ? new Response('', { status: 500 }) : Response.json({ items: [] }),
+    );
+    const ids = Array.from({ length: 60 }, (_, i) => `v${i}`);
+    await expect(videoStats('t', ids, fetchImpl)).rejects.toThrow('stats failed: 500');
+  });
+});
