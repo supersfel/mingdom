@@ -49,7 +49,7 @@ function youtubeId(body: string): string | undefined {
   }
 }
 
-const STATS = /<!-- reel-stats (\{.*?\}) -->\n?/;
+const STATS = /<!-- reel-stats (\{.*?\}) -->/;
 
 function stats(body: string): Reel['stats'] {
   const m = STATS.exec(body);
@@ -79,6 +79,8 @@ export function viewsLabel(n: number): string {
 }
 
 const META = /<!-- reel (\{.*?\}) -->/;
+/** Every hidden record line, known or not (upload, comment, stats …): none belongs in a post (#729). */
+const HIDDEN = /<!--[\s\S]*?-->\n?/g;
 
 function meta(body: string): { format?: string; seconds?: number } {
   const m = META.exec(body);
@@ -102,7 +104,7 @@ export function toReel(r: RawRelease): Reel | null {
   if (!video) return null;
   const body = r.body ?? '';
   const m = meta(body);
-  const lines = body.replace(META, '').replace(STATS, '').split('\n');
+  const lines = body.replace(HIDDEN, '').split('\n');
   const seen = stats(body);
   const yt = youtubeId(body);
   const isCredit = (l: string) => /^(사진|일러스트):/.test(l);

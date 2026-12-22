@@ -210,6 +210,27 @@ describe('posting a reel (#319)', () => {
     expect(tt).not.toMatch(/#릴스/);
   });
 
+  it('never copies the hidden record lines into a post (#729)', () => {
+    const r = toReel(
+      release({
+        body: `${body}
+<!-- reel-stats {"youtube":145,"at":"2026-12-22"} -->
+<!-- reel-upload {"youtube":"ChyUeyhaSOc","at":"2026-12-22T10:12:45.742Z"} -->
+
+<!-- reel-comment {"youtube":"ChyUeyhaSOc","at":"2026-12-22T10:12:48.446Z"} -->
+<!-- reel-later {"some":"new line"} -->
+`,
+      }),
+    )!;
+    expect(r.caption).toBe(toReel(release())!.caption);
+    for (const app of ['instagram', 'tiktok'] as const)
+      expect(postText(r, app)).not.toMatch(/<!--|reel-/);
+    // …while hq still reads them.
+    expect(r.youtube).toBe('ChyUeyhaSOc');
+    expect(r.stats?.youtube).toBe(145);
+    expect(r.format).toBe('card');
+  });
+
   it('serves a reel video only for a real reels tag', () => {
     expect(isReelTag('reels/20261208-1606-story')).toBe(true);
     expect(isReelTag('reels/../../x')).toBe(false);
