@@ -125,6 +125,8 @@ export interface Row {
   travel?: number;
   /** How that leg goes: on foot, by subway, or unknown (no positions). */
   travelMode?: TravelMode;
+  /** No room left that day (starts after 22:00 or ends past midnight): shown without a time (#712). */
+  overflow?: boolean;
 }
 
 /** A day's visiting order as a timetable: stays, time-of-day, opening hours, and a gap to move. */
@@ -169,7 +171,10 @@ export function scheduleDay(
       row.travel = travel;
       row.travelMode = leg.mode;
     }
-    if (clash) row.warn = '다른 일정과 시간이 겹쳐요';
+    if (start >= DAY_END || end > 24 * 60) {
+      row.overflow = true;
+      row.warn = '하루에 다 못 들어가요 — 다른 날로 옮기거나 빼요';
+    } else if (clash) row.warn = '다른 일정과 시간이 겹쳐요';
     else if (hours && end > hours.close)
       row.warn = `${timeText(hours.close)}에 문을 닫아요 — 시간이 모자랄 수 있어요`;
     rows.push(row);

@@ -918,6 +918,19 @@ describe('trips tab', () => {
       await vi.waitFor(() => expect(api.db.course).toEqual({}));
     });
 
+    it('shows a place that does not fit the day without a past-midnight time (#712)', async () => {
+      const { PLACES } = await import('@mingdom/trips');
+      const nagoya = PLACES.filter((p) => p.area === 'nagoya' && !p.id.startsWith('u:'))
+        .slice(0, 8)
+        .map((p) => p.id);
+      stubApi({ course: { '2027-01-12': nagoya } });
+      const user = userEvent.setup();
+      await open(user, '일정');
+      const list = await screen.findByRole('list', { name: '이 날 일정' });
+      await within(list).findAllByText(/하루에 다 못 들어가요/);
+      expect(list.textContent).not.toMatch(/\b(2[4-9]|3\d):\d\d/);
+    });
+
     it('moves a course saved only on this phone up to the server', async () => {
       localStorage.setItem(
         'mingdom.trips.course.test-trip',
