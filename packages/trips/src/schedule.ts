@@ -33,18 +33,34 @@ export function dayTimeline(
   const anchors = day.plan
     .filter((item) => isAnchor(item) && /^\d{1,2}:\d{2}$/.test(item.time) && !shownAsRow(item))
     .map((item) => ({ kind: 'anchor' as const, time: toMinutes(item.time), item }));
-  const busy = anchors.map((a) => ({
-    start: a.time,
-    end: a.time + (a.item.minutes ?? ANCHOR_MINUTES),
-  }));
+  // A "pick one" line (갓쇼무라 / 족욕 / 온천 중 하나) that a pick of mine answers is that pick's
+  // time, not a busy block: the pick goes there instead of after the whole day (#710).
+  const byId = new Map(places.map((p) => [p.id, p]));
+  const earliest = new Map<string, number>();
+  const filled = new Set<PlanItem>();
+  for (const a of anchors) {
+    if (a.item.fixed || a.item.booking || !a.item.options?.length) continue;
+    const maps = new Set(a.item.options.map((o) => o.map));
+    for (const id of ids) {
+      const p = byId.get(id);
+      if (!p || !maps.has(p.map) || earliest.has(id)) continue;
+      earliest.set(id, a.time);
+      filled.add(a.item);
+    }
+  }
+  const busy = anchors
+    .filter((a) => !filled.has(a.item))
+    .map((a) => ({ start: a.time, end: a.time + (a.item.minutes ?? ANCHOR_MINUTES) }));
   // A booked or fixed line that already goes to a place (the bus tour's Shirakawa-go stop) is that
   // visit: picking the place must not add it again after the tour, at night (#682).
   const visited = new Set(anchors.flatMap((a) => (a.item.place ? [a.item.place] : [])));
   const toPlace = visited.size ? ids.filter((id) => !visited.has(id)) : ids;
-  const rows = scheduleDay(toPlace, places, day.date, day.start ?? '09:30', busy).map((row) => ({
-    kind: 'place' as const,
-    row,
-  }));
+  const rows = scheduleDay(toPlace, places, day.date, day.start ?? '09:30', busy, earliest).map(
+    (row) => ({
+      kind: 'place' as const,
+      row,
+    }),
+  );
   const at = (e: TimelineEntry) => (e.kind === 'anchor' ? e.time : e.row.start);
   // Stable sort: anchors were listed first, so they win ties.
   return [...anchors, ...rows].sort((a, b) => at(a) - at(b));

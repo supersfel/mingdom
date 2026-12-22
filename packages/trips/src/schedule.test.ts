@@ -274,3 +274,71 @@ describe('식사 줄과 같은 가게를 고르면 한 줄만 (사용자 2026-12
     );
   });
 });
+
+describe('picks that cannot fit (#710)', () => {
+  it('does not push a place past its closing time: it stays and says it overlaps', () => {
+    const rows = scheduleDay(
+      ['a'],
+      [place('a', { stay: 90, slot: 'afternoon', hours: '8:30–17:00' })],
+      '2027-01-14',
+      '09:30',
+      [
+        { start: 13 * 60, end: 15 * 60 },
+        { start: 15 * 60, end: 18 * 60 },
+      ],
+    );
+    expect(rows[0]?.start).toBe(13 * 60);
+    expect(rows[0]?.warn).toMatch(/겹쳐요/);
+  });
+  it('never pushes a place into the night (no 23:35–25:35)', () => {
+    const rows = scheduleDay(
+      ['a'],
+      [place('a', { stay: 120, slot: 'evening' })],
+      '2027-01-14',
+      '09:30',
+      [{ start: 17 * 60, end: 21 * 60 + 30 }],
+    );
+    expect(rows[0]?.end).toBeLessThanOrEqual(22 * 60);
+    expect(rows[0]?.warn).toMatch(/겹쳐요/);
+  });
+});
+
+describe('a "pick one" line filled by my pick (#710)', () => {
+  const choiceDay: Day = {
+    date: '2027-01-14',
+    title: '게로',
+    start: '11:00',
+    plan: [
+      {
+        time: '13:00',
+        title: '오후 · A / B 중 하나',
+        kind: 'sight',
+        minutes: 120,
+        options: [
+          { id: 'o1', label: 'A', title: 'A', pick: '', detail: '', map: 'MAP-A', tags: [] },
+          { id: 'o2', label: 'B', title: 'B', pick: '', detail: '', map: 'MAP-B', tags: [] },
+        ],
+      },
+      { time: '15:00', title: '체크인', kind: 'stay' },
+    ],
+  };
+  it('puts the picked option in that slot instead of after the whole day', () => {
+    const rows = dayTimeline(
+      choiceDay,
+      ['a'],
+      [place('a', { stay: 90, slot: 'afternoon', map: 'MAP-A', hours: '8:30–17:00' })],
+    );
+    const a = rows.find((r) => r.kind === 'place');
+    expect(a?.kind === 'place' && a.row.start).toBe(13 * 60);
+    expect(a?.kind === 'place' && a.row.warn).toBeFalsy();
+  });
+  it('real trip: the Gero day keeps 갓쇼무라 and 온천가 in daytime hours', () => {
+    const gero = NAGOYA_2027.days[2]!;
+    const rows = dayTimeline(gero, ['gero-gassho', 'gero-onsen'], PLACES);
+    const picks = rows.flatMap((r) => (r.kind === 'place' ? [r.row] : []));
+    expect(picks.map((r) => r.id)).toEqual(['gero-gassho', 'gero-onsen']);
+    expect(picks[0]?.start).toBe(13 * 60);
+    expect(picks[0]?.warn).toBeFalsy();
+    for (const r of picks) expect(r.end).toBeLessThanOrEqual(22 * 60);
+  });
+});
