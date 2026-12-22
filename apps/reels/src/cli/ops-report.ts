@@ -14,14 +14,13 @@ import {
   yppGates,
   yppProgress,
   type ChannelMetrics,
-  type HistoryEntry,
   type VideoPerf,
 } from '../ops.ts';
 import { kstDay } from '../recent.ts';
 import { readMeta } from '../release.ts';
 import { viewerComments } from '../replies.ts';
 import { readSeeded, readUpload, statsFromApi } from '../youtube.ts';
-import { listReleases, loadStrategy, readAsset, writeAsset } from './ops-store.ts';
+import { listReleases, loadHistory, strategyToUpdate, writeAsset } from './ops-store.ts';
 import {
   accessToken,
   analyticsReport,
@@ -154,12 +153,10 @@ const channel: ChannelMetrics = liveChannel(
 
 const analysis = analyzeVideos(videos);
 const ypp = yppGates(today).map((g) => yppProgress(channel, g));
-const strategy = await loadStrategy();
+const strategy = await strategyToUpdate();
 
-// Previous file → keep the history.
-const prev = (await readAsset('ops.json')) as { history?: unknown } | null;
-let history: HistoryEntry[] = Array.isArray(prev?.history) ? (prev.history as HistoryEntry[]) : [];
-history = appendHistory(history, {
+// Stops here when the previous file cannot be read, so its history is never overwritten (#732).
+const history = appendHistory(await loadHistory(), {
   date: today,
   subs: channel.subs,
   views: Math.max(
