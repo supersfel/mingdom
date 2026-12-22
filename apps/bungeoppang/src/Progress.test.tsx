@@ -95,3 +95,84 @@ describe('records', () => {
     expect(screen.getByText('동네 단골집')).toBeInTheDocument();
   });
 });
+
+describe('leaving the shop open past midnight (#716)', () => {
+  const DAY_MS = 24 * 60 * 60_000;
+  const saved = () => JSON.parse(localStorage.getItem(SAVE_KEY) ?? '{}') as GameState;
+  const waiting = {
+    id: 7,
+    filling: 'redBean' as const,
+    count: 1,
+    arrivedAt: 1_000_000,
+    patienceMs: 2 * DAY_MS,
+    face: 0,
+  };
+  const yesterday = { earnedToday: 9_000, bestDay: 10_000, goal: 8_000, goalHit: true };
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+  const sleepOneDay = () => {
+    now += DAY_MS;
+    act(() => vi.advanceTimersByTime(1_000));
+  };
+
+  it('starts a new day without reopening the app', () => {
+    seed({ money: 5_000, customers: [waiting] }, { ...yesterday, reputation: 40 });
+    render(<App />);
+    sleepOneDay();
+    expect(screen.getByLabelText('오늘 목표 9,000원 중 0원')).toBeInTheDocument();
+    expect(saved().stats).toMatchObject({
+      day: today(),
+      earnedToday: 0,
+      goalHit: false,
+      bestDay: 10_000,
+      reputation: 40,
+    });
+    expect(saved().money).toBe(5_000);
+    expect(saved().customers.some((c) => c.id === 7)).toBe(true);
+  });
+
+  it('does so while the lid is shut too', () => {
+    seed(
+      {
+        mold: {
+          slots: [
+            { stage: 'topped', filling: 'redBean', level: 1, top: 1 },
+            { stage: 'empty' },
+            { stage: 'empty' },
+            { stage: 'empty' },
+          ],
+          closedAt: now,
+          fresh: [],
+        },
+      },
+      yesterday,
+    );
+    render(<App />);
+    sleepOneDay();
+    expect(saved().stats).toMatchObject({ day: today(), earnedToday: 0 });
+  });
+
+  it('keeps the line when the phone slept with the app open (#717)', () => {
+    seed({ customers: [{ ...waiting, patienceMs: 60_000 }] }, { reputation: 40 });
+    render(<App />);
+    const show = (hidden: boolean) => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: hidden });
+      act(() => {
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+    };
+    show(true);
+    // Frozen by the phone: no timer runs for an hour, and the page is back in sight before one does.
+    now += 60 * 60_000;
+    show(false);
+    now += 1_000;
+    act(() => vi.advanceTimersByTime(1_000));
+    expect(saved().customers.some((c) => c.id === 7)).toBe(true);
+    expect(saved().stats).toMatchObject({ missed: 0, reputation: 40 });
+  });
+});
