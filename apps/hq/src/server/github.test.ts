@@ -53,7 +53,7 @@ describe('fetchRepoSnapshot', () => {
     const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('https://api.github.com/graphql');
     expect(new Headers(init.headers).get('authorization')).toBe('Bearer t0ken');
-    expect(JSON.parse(init.body as string).variables).toEqual({ owner: 'o', name: 'r' });
+    expect(JSON.parse(init.body as string).variables).toMatchObject({ owner: 'o', name: 'r' });
 
     expect(snapshot.issues).toEqual([{ number: 1, title: 'a' }]);
     expect(snapshot.pullRequests).toEqual([{ number: 2, title: 'b' }]);
@@ -102,6 +102,61 @@ describe('fetchRepoSnapshot', () => {
     const query = JSON.parse(init.body as string).query as string;
     expect(query).toMatch(/closed: issues\([^)]*\) \{\s*totalCount/);
     expect(snapshot.closedTotal).toBe(278);
+  });
+
+  // #725: the week was counted from the listed 30 PRs and 100 closed issues, so it stuck there.
+  describe('counts for the week', () => {
+    const now = new Date('2026-12-23T00:00:00Z');
+    const withWeek = (over: Record<string, unknown> = {}) => {
+      const body = structuredClone(graphqlResponse) as { data: Record<string, unknown> };
+      body.data.weekMerged = { issueCount: 97 };
+      body.data.weekDone = { issueCount: 130 };
+      return { ...body, ...over };
+    };
+
+    it('asks GitHub to count what was merged and closed in the last 7 days', async () => {
+      const fetchImpl = mockFetch(withWeek());
+      const snapshot = await fetchRepoSnapshot({ fetchImpl, token: 't', repo: 'o/r', now });
+      const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+      const { variables } = JSON.parse(init.body as string);
+      expect(variables.weekMerged).toBe('repo:o/r is:pr is:merged merged:>=2026-12-16T00:00:00Z');
+      expect(variables.weekDone).toBe(
+        'repo:o/r is:issue is:closed closed:>=2026-12-16T00:00:00Z -label:ongoing',
+      );
+      expect(snapshot.week).toEqual({ merged: 97, done: 130 });
+    });
+
+    it('still returns the dashboard when only the counting fails', async () => {
+      const body = withWeek({ errors: [{ message: 'search is down', path: ['weekMerged'] }] });
+      (body.data as Record<string, unknown>).weekMerged = null;
+      const fetchImpl = mockFetch(body);
+      const snapshot = await fetchRepoSnapshot({ fetchImpl, token: 't', repo: 'o/r', now });
+      expect(snapshot.issues).toHaveLength(1);
+      expect(snapshot.week).toEqual({ done: 130 });
+    });
+  });
+
+  it('keeps an open PR nobody touched for a while, without listing one twice (#725)', async () => {
+    const body = structuredClone(graphqlResponse);
+    const repo = body.data.repository as Record<string, unknown>;
+    repo.pullRequests = {
+      nodes: [
+        { number: 9, updatedAt: '2026-12-20T00:00:00Z' },
+        { number: 8, updatedAt: '2026-12-19T00:00:00Z' },
+      ],
+    };
+    repo.openPullRequests = {
+      nodes: [
+        { number: 9, updatedAt: '2026-12-20T00:00:00Z' },
+        { number: 3, updatedAt: '2026-12-01T00:00:00Z' },
+      ],
+    };
+    const snapshot = await fetchRepoSnapshot({
+      fetchImpl: mockFetch(body),
+      token: 't',
+      repo: 'o/r',
+    });
+    expect(snapshot.pullRequests.map((pr) => pr.number)).toEqual([9, 8, 3]);
   });
 
   // #642: areas counted only the latest 100 closed issues, so older areas looked smaller.

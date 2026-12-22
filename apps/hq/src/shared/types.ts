@@ -65,6 +65,12 @@ export interface Stats {
   mergedThisWeek: number;
 }
 
+/** Work finished in the last 7 days, counted by GitHub; a count that failed is missing. */
+export interface WeekCounts {
+  done?: number;
+  merged?: number;
+}
+
 export interface Overview {
   repo: string;
   fetchedAt: string;

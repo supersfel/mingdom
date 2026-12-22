@@ -98,6 +98,20 @@ describe('summarize', () => {
     });
   });
 
+  it('uses the whole-week counts when the lists are cut short (#725)', () => {
+    const issues = [toIssue(rawIssue({ state: 'CLOSED', closedAt: '2026-12-07T00:00:00Z' }))];
+    const prs = [toPullRequest(rawPr({ state: 'MERGED', mergedAt: '2026-12-06T00:00:00Z' }))];
+    expect(summarize(issues, prs, now, { done: 130, merged: 97 })).toMatchObject({
+      doneThisWeek: 130,
+      mergedThisWeek: 97,
+    });
+    // GitHub's search lags a little behind: something just finished still counts.
+    expect(summarize(issues, prs, now, { done: 0 })).toMatchObject({
+      doneThisWeek: 1,
+      mergedThisWeek: 1,
+    });
+  });
+
   it('leaves always-open logs and ask lists (ongoing, #654) out of the work counts', () => {
     const labels = { nodes: [{ name: 'ongoing', color: '000000' }] };
     const issues = [

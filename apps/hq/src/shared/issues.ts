@@ -1,7 +1,15 @@
-import type { Issue, IssueStatus, PullRequest, RawIssue, RawPullRequest, Stats } from './types.ts';
+import type {
+  Issue,
+  IssueStatus,
+  PullRequest,
+  RawIssue,
+  RawPullRequest,
+  Stats,
+  WeekCounts,
+} from './types.ts';
 import { categoryOf, issueSummary, userAsks } from './work.ts';
 
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+export const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const BLOCKED_LABEL = 'blocked';
 /** Logs and ask lists that stay open for good (#325, #424, #442): not work left to do (#654). */
 export const ONGOING_LABEL = 'ongoing';
@@ -64,7 +72,13 @@ export function toPullRequest(raw: RawPullRequest): PullRequest {
   };
 }
 
-export function summarize(issues: Issue[], pullRequests: PullRequest[], now: Date): Stats {
+/** `week` holds GitHub's own counts: the lists stop at the latest 30 PRs and 100 closed issues (#725). */
+export function summarize(
+  issues: Issue[],
+  pullRequests: PullRequest[],
+  now: Date,
+  week: WeekCounts = {},
+): Stats {
   const weekAgo = now.getTime() - WEEK_MS;
   const withinWeek = (iso: string | null) => iso !== null && Date.parse(iso) >= weekAgo;
 
@@ -90,5 +104,8 @@ export function summarize(issues: Issue[], pullRequests: PullRequest[], now: Dat
     else if (pr.state === 'merged' && withinWeek(pr.mergedAt)) stats.mergedThisWeek++;
   }
 
+  // Search lags a few seconds, so something finished just now may only be in the lists.
+  stats.doneThisWeek = Math.max(stats.doneThisWeek, week.done ?? 0);
+  stats.mergedThisWeek = Math.max(stats.mergedThisWeek, week.merged ?? 0);
   return stats;
 }

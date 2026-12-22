@@ -102,7 +102,7 @@ export function createApp({
     return {
       repo,
       fetchedAt: current.toISOString(),
-      stats: summarize(issues, pullRequests, current),
+      stats: summarize(issues, pullRequests, current, snapshot.week),
       issues,
       categories: groupCategories(issues, projects, snapshot.closedByCategory),
       pullRequests,
