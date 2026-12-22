@@ -411,7 +411,9 @@ describe('App', () => {
       window.history.replaceState(null, '', '/#projects/travel');
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
-    expect(await screen.findByRole('button', { name: '프로젝트로 돌아가기' })).toBeInTheDocument();
+    // Wait for the trips screen itself: the reels screen has a "프로젝트로 돌아가기" button too,
+    // so waiting for that passed at once while the lazy trips chunk was still loading (#714).
+    expect(await screen.findByRole('heading', { name: '여행' })).toBeInTheDocument();
     // Tests run with animations skipped (test-setup), so the old screen leaves at once instead
     // of after an exit animation a slow CI machine can stretch past waitFor's deadline (#455).
     await waitFor(() => expect(screen.queryByRole('heading', { name: '릴스' })).toBeNull());
