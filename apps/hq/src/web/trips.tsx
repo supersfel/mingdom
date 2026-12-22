@@ -63,6 +63,7 @@ import { retryAfterDeploy } from './reload-on-stale.ts';
 import { StaysView } from './trips-stays.tsx';
 import { GooglePins } from './trips-kml.tsx';
 import { showTripAddress, tripFromAddress, type TripViewName } from './trip-address.ts';
+import { useHashChange } from './use-hash-change.ts';
 import { CourseList } from './trips-course-item.tsx';
 import { useTripStore, type TripStore } from './trip-store.ts';
 import { AddPlaceForm, LinkList, NoteFeed, NotesPanel } from './trips-notes.tsx';
@@ -138,14 +139,10 @@ export function TripsView({
     () => tripFromAddress(window.location.hash)?.id ?? null,
   );
   // A link that only changes the address (notification, home card) opens or closes the trip (#370).
-  useEffect(() => {
-    const follow = () => {
-      if (!window.location.hash.startsWith('#projects/travel')) return;
-      setOpenId(tripFromAddress(window.location.hash)?.id ?? null);
-    };
-    window.addEventListener('hashchange', follow);
-    return () => window.removeEventListener('hashchange', follow);
-  }, []);
+  useHashChange(() => {
+    if (!window.location.hash.startsWith('#projects/travel')) return;
+    setOpenId(tripFromAddress(window.location.hash)?.id ?? null);
+  });
   const open = sorted.find((t) => t.id === openId);
   const back = () => {
     setOpenId(null);
@@ -206,16 +203,12 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
   const lastSub = useRef<Partial<Record<GroupId, TripViewName>>>({});
   lastSub.current[group.id] = view;
   useEffect(() => showTripAddress({ id: trip.id, view, day: dayIndex }), [trip.id, view, dayIndex]);
-  useEffect(() => {
-    const follow = () => {
-      const at = tripFromAddress(window.location.hash);
-      if (at?.id !== trip.id) return;
-      setView(at.view);
-      if (at.day !== null && at.day < trip.days.length) setDayIndex(at.day);
-    };
-    window.addEventListener('hashchange', follow);
-    return () => window.removeEventListener('hashchange', follow);
-  }, [trip.id, trip.days.length]);
+  useHashChange(() => {
+    const at = tripFromAddress(window.location.hash);
+    if (at?.id !== trip.id) return;
+    setView(at.view);
+    if (at.day !== null && at.day < trip.days.length) setDayIndex(at.day);
+  });
   const store = useTripStore(trip.id);
   const budgets = useMemo(() => dayBudgets(trip.days), [trip.days]);
   const day = trip.days[dayIndex] ?? trip.days[0];

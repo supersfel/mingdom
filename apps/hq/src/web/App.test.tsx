@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { useLayoutEffect } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -417,6 +418,31 @@ describe('App', () => {
     // Tests run with animations skipped (test-setup), so the old screen leaves at once instead
     // of after an exit animation a slow CI machine can stretch past waitFor's deadline (#455).
     await waitFor(() => expect(screen.queryByRole('heading', { name: '릴스' })).toBeNull());
+  });
+
+  // The #part changes after the screen is shown but before it is painted (#723). Listening used to start
+  // after painting; layout effects run in that gap, so this fails every time instead of once in a while on CI.
+  it.each([
+    { from: '/', to: '/#tasks', tab: '할 일' },
+    { from: '/#projects', to: '/#projects/travel', tab: '프로젝트', heading: '여행' },
+    { from: '/#projects/reels', to: '/#projects/travel', tab: '프로젝트', heading: '여행' },
+  ])('does not miss $to tapped right as $from appears', async ({ from, to, tab, heading }) => {
+    function TapInTheGap() {
+      useLayoutEffect(() => {
+        window.history.replaceState(null, '', to);
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }, []);
+      return null;
+    }
+    window.history.replaceState(null, '', from);
+    render(
+      <>
+        <App />
+        <TapInTheGap />
+      </>,
+    );
+    expect(await screen.findByRole('tab', { name: tab, selected: true })).toBeInTheDocument();
+    if (heading) expect(await screen.findByRole('heading', { name: heading })).toBeInTheDocument();
   });
 
   it('shows the last overview kept on this phone when offline, and drops it on logout (#386)', async () => {

@@ -1,7 +1,8 @@
 import { AnimatePresence, LayoutGroup, LazyMotion, MotionConfig, m } from 'motion/react';
-import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useState } from 'react';
 import { TABS } from './tabs.tsx';
 import { ErrorState, LoginState, Skeleton, ease, spring } from './ui.tsx';
+import { useHashChange } from './use-hash-change.ts';
 import { useOverview } from './useOverview.ts';
 import type { Overview } from '../shared/types.ts';
 
@@ -47,11 +48,7 @@ export function App() {
   }, []);
 
   // A notification tapped while the app is open only changes the #part (no reload): follow it.
-  useEffect(() => {
-    const follow = () => setTabId(tabFromAddress());
-    window.addEventListener('hashchange', follow);
-    return () => window.removeEventListener('hashchange', follow);
-  }, []);
+  useHashChange(() => setTabId(tabFromAddress()));
 
   const tab = TABS.find((t) => t.id === tabId) ?? TABS[0];
   if (!tab) return null;

@@ -1,5 +1,5 @@
 import { AnimatePresence, LayoutGroup, m } from 'motion/react';
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AppViewer, type ViewedApp } from './AppViewer.tsx';
 import { launcherApps } from '../shared/apps.ts';
@@ -20,6 +20,7 @@ import {
   spring,
 } from './ui.tsx';
 import { useInstall } from './install.ts';
+import { useHashChange } from './use-hash-change.ts';
 import { addTask, moveTask, TaskForm } from './task-edit.tsx';
 import {
   BottomSheet,
@@ -669,11 +670,7 @@ export function ProjectsScreen({ data, loading, refresh }: ScreenProps) {
   }, []);
   const exit = useCallback(() => open(null), [open]);
   // Same for a project named by a notification while this tab is already showing.
-  useEffect(() => {
-    const follow = () => setOpened(projectFromAddress(window.location.hash));
-    window.addEventListener('hashchange', follow);
-    return () => window.removeEventListener('hashchange', follow);
-  }, []);
+  useHashChange(() => setOpened(projectFromAddress(window.location.hash)));
   if (opened === 'reels')
     return (
       <Suspense fallback={<p className="trip-empty">불러오는 중…</p>}>
