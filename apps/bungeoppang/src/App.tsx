@@ -32,6 +32,9 @@ import { useFold } from './useFold.ts';
 import { today, useGame } from './useGame.ts';
 import { useInstall } from './useInstall.ts';
 
+/** The clock ticks every second; a gap this long means the phone had put the app to sleep. */
+const ASLEEP_MS = 5_000;
+
 export function App() {
   const [sheet, setSheet] = useState<'store' | 'records' | 'settings' | null>(null);
   const install = useInstall();
@@ -102,7 +105,9 @@ export function App() {
       lastTick.current = t;
       // Phones keep the app open for days: the date can change under a running shop (#716).
       const day = today();
-      if (gameRef.current.mold.closedAt !== null || foldedRef.current) {
+      // A sleeping phone stops this timer, and the app is in sight again before it next runs, so the
+      // time asleep is only seen here as a long gap: it counts as paused too (#717).
+      if (dt > ASLEEP_MS || gameRef.current.mold.closedAt !== null || foldedRef.current) {
         lastSpawn.current += dt;
         update((g) => pauseCustomers(rollDay(g, day), dt));
         return;

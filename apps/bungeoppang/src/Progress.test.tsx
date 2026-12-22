@@ -156,4 +156,23 @@ describe('leaving the shop open past midnight (#716)', () => {
     sleepOneDay();
     expect(saved().stats).toMatchObject({ day: today(), earnedToday: 0 });
   });
+
+  it('keeps the line when the phone slept with the app open (#717)', () => {
+    seed({ customers: [{ ...waiting, patienceMs: 60_000 }] }, { reputation: 40 });
+    render(<App />);
+    const show = (hidden: boolean) => {
+      Object.defineProperty(document, 'hidden', { configurable: true, value: hidden });
+      act(() => {
+        document.dispatchEvent(new Event('visibilitychange'));
+      });
+    };
+    show(true);
+    // Frozen by the phone: no timer runs for an hour, and the page is back in sight before one does.
+    now += 60 * 60_000;
+    show(false);
+    now += 1_000;
+    act(() => vi.advanceTimersByTime(1_000));
+    expect(saved().customers.some((c) => c.id === 7)).toBe(true);
+    expect(saved().stats).toMatchObject({ missed: 0, reputation: 40 });
+  });
 });

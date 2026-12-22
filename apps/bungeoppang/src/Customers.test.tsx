@@ -48,9 +48,11 @@ describe('customers', () => {
     const line = screen.getByRole('region', { name: '손님' });
     expect(within(line).getByText('손님을 기다리는 중이에요')).toBeInTheDocument();
 
-    now += 16_000;
-    act(() => vi.advanceTimersByTime(1_000));
-    expect(within(line).getByText('팥')).toBeInTheDocument();
+    for (let i = 0; i < 16; i++) {
+      now += 1_000;
+      act(() => vi.advanceTimersByTime(1_000));
+    }
+    expect(within(line).getAllByText('팥').length).toBeGreaterThan(0);
   });
 
   it('love a crispy edge: the normal price, but the shop gets known for it', async () => {
