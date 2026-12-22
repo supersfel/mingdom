@@ -5,10 +5,10 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { readSeeded, readUpload, seedCommentText, withSeeded } from '../youtube.ts';
+import { REPO, saveBody } from './ops-store.ts';
 import { accessToken, postComment } from './youtube-io.ts';
 
 const run = promisify(execFile);
-const REPO = 'supersfel/mingdom';
 const TAG = /^reels\/[0-9]{8}-[0-9]{4}-[a-z0-9]+$/;
 
 interface Release {
@@ -41,6 +41,6 @@ for (const r of todo.slice(0, 3)) {
     continue;
   }
   const next = withSeeded(body, { youtube: up.youtube, at: new Date().toISOString() });
-  await run('gh', ['api', '-X', 'PATCH', `repos/${REPO}/releases/${r.id}`, '-f', `body=${next}`]);
+  await saveBody(r.id, next);
   console.log(`${r.tag_name}: commented`);
 }

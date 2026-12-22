@@ -3,6 +3,7 @@ import {
   SUBSCRIBE_LINE,
   UPLOAD_GAP_MS,
   authUrl,
+  findUploaded,
   readUpload,
   statsFromApi,
   uploadMetadata,
@@ -158,5 +159,35 @@ describe('uploadWaitMs (#656: back-to-back uploads get no Shorts exposure)', () 
 
   it('ignores an unreadable upload time', () => {
     expect(uploadWaitMs([up('not a date')], now)).toBe(0);
+  });
+});
+
+// The upload went through but its record did not: never post the same Short twice (#735).
+describe('findUploaded', () => {
+  const item = (id: string, title: string, at: string) => ({
+    snippet: { title, resourceId: { videoId: id } },
+    contentDetails: { videoPublishedAt: at },
+  });
+  const since = '2026-12-22T03:14:02Z';
+
+  it('finds the video with this title posted after the reel was made', () => {
+    const items = [
+      item('new', '다른 제목 #Shorts', '2026-12-22T05:00:00Z'),
+      item('mine', ' 치킨  안 사줬더니 #Shorts', '2026-12-22T03:20:00Z'),
+    ];
+    expect(findUploaded(items, '치킨 안 사줬더니 #Shorts', since)).toEqual({
+      youtube: 'mine',
+      at: '2026-12-22T03:20:00Z',
+    });
+  });
+
+  it('ignores an older video that only shares the title', () => {
+    const items = [item('old', '치킨 #Shorts', '2026-12-01T00:00:00Z')];
+    expect(findUploaded(items, '치킨 #Shorts', since)).toBeNull();
+  });
+
+  it('is null for an empty channel or odd items', () => {
+    expect(findUploaded([], '치킨', since)).toBeNull();
+    expect(findUploaded([null, {}, { snippet: { title: '치킨' } }], '치킨', since)).toBeNull();
   });
 });

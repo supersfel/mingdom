@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { statsFromApi } from '../youtube.ts';
-import { videoStats } from './youtube-io.ts';
+import { recentUploads, videoStats } from './youtube-io.ts';
 
 // YouTube takes at most 50 ids a call; the channel passes that within weeks (#730).
 describe('videoStats (#730)', () => {
@@ -27,5 +27,22 @@ describe('videoStats (#730)', () => {
     );
     const ids = Array.from({ length: 60 }, (_, i) => `v${i}`);
     await expect(videoStats('t', ids, fetchImpl)).rejects.toThrow('stats failed: 500');
+  });
+});
+
+describe('recentUploads (#735)', () => {
+  it("lists the newest 50 of my channel's uploads playlist", async () => {
+    const fetchImpl = vi.fn(async (_url: string | URL | Request) =>
+      Response.json({ items: [{ a: 1 }] }),
+    );
+    expect(await recentUploads('t', 'UCabc', fetchImpl)).toEqual([{ a: 1 }]);
+    const q = new URL(String(fetchImpl.mock.calls[0]![0])).searchParams;
+    expect(q.get('playlistId')).toBe('UUabc');
+    expect(q.get('maxResults')).toBe('50');
+  });
+
+  it('throws when it cannot tell, so the caller does not upload blindly', async () => {
+    const fetchImpl = vi.fn(async () => new Response('', { status: 503 }));
+    await expect(recentUploads('t', 'UCabc', fetchImpl)).rejects.toThrow('uploads failed: 503');
   });
 });

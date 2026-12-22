@@ -47,6 +47,29 @@ export async function listReleases<T>(exec: Gh = gh): Promise<T[]> {
   return pages.flat();
 }
 
+const SAVE_TRIES = 4;
+
+/**
+ * Writes a reel's release body. It records what already happened on YouTube, so a passing GitHub
+ * error is worth waiting out: without the record the next run would do it again (#735).
+ */
+export async function saveBody(
+  id: number,
+  body: string,
+  exec: Gh = gh,
+  wait: (ms: number) => Promise<unknown> = (ms) => new Promise((done) => setTimeout(done, ms)),
+): Promise<void> {
+  for (let i = 1; ; i++) {
+    try {
+      await exec(['api', '-X', 'PATCH', `repos/${REPO}/releases/${id}`, '-f', `body=${body}`]);
+      return;
+    } catch (e) {
+      if (i >= SAVE_TRIES) throw e;
+      await wait(i * 5_000);
+    }
+  }
+}
+
 const isNotFound = (e: unknown) =>
   /HTTP 404/.test(`${(e as { stderr?: unknown }).stderr ?? ''} ${(e as Error).message}`);
 
