@@ -1,6 +1,8 @@
 import type { Place, PlaceSlot } from './places.ts';
 
 const GAP = 20; // minutes to get from one place to the next when we don't know where they are
+/** A pick is not pushed to end after this (22:00): later than that is not a real plan (#710). */
+const DAY_END = 22 * 60;
 
 /**
  * Rough door-to-door minutes between two places (walk + subway + waiting), from their cited
@@ -132,8 +134,11 @@ export function scheduleDay(
   date: string,
   startAt: string,
   busy: readonly { start: number; end: number }[] = [],
+  /** Earliest start per place, instead of its time of day (a pick filling a "pick one" line). */
+  earliest: ReadonlyMap<string, number> = new Map(),
 ): Row[] {
   const byId = new Map(places.map((p) => [p.id, p]));
+  const sortedBusy = [...busy].sort((x, y) => x.start - y.start);
   const rows: Row[] = [];
   let cursor = toMinutes(startAt);
   let prev: Place | null = null;
@@ -144,18 +149,28 @@ export function scheduleDay(
     const travel = leg?.minutes ?? 0;
     cursor += travel;
     const hours = hoursOn(place.hours, date);
-    let start = Math.max(cursor, SLOT_EARLIEST[place.slot ?? 'afternoon'], hours?.open ?? 0);
+    const first = Math.max(
+      cursor,
+      earliest.get(id) ?? SLOT_EARLIEST[place.slot ?? 'afternoon'],
+      hours?.open ?? 0,
+    );
     const stay = place.stay ?? 90;
-    // Don't overlap a fixed thing (a train, the check-in): start after it instead.
-    for (const block of [...busy].sort((x, y) => x.start - y.start))
+    // Don't overlap a fixed thing (a train, the check-in): start after it instead…
+    let start = first;
+    for (const block of sortedBusy)
       if (start < block.end && start + stay > block.start) start = block.end + GAP;
+    // …unless that only leaves time after closing or late at night (#710: 23:35–25:35). Then it
+    // keeps its first time and says it overlaps, so I can shorten or drop something myself.
+    const clash = start !== first && start + stay > Math.min(hours?.close ?? DAY_END, DAY_END);
+    if (clash) start = first;
     const end = start + stay;
     const row: Row = { id, start, end };
     if (leg) {
       row.travel = travel;
       row.travelMode = leg.mode;
     }
-    if (hours && end > hours.close)
+    if (clash) row.warn = '다른 일정과 시간이 겹쳐요';
+    else if (hours && end > hours.close)
       row.warn = `${timeText(hours.close)}에 문을 닫아요 — 시간이 모자랄 수 있어요`;
     rows.push(row);
     cursor = end;
