@@ -10,6 +10,7 @@ import {
   thumbUrl,
   type Found,
   type Photos,
+  previewSummary,
 } from '../photos.ts';
 import type { Script } from '../script.ts';
 import {
@@ -183,9 +184,13 @@ export async function previewPics(script: Script): Promise<string[]> {
   return out;
 }
 
-// CLI: pics <script.json>
+// CLI: pics <script.json> [--out <file.md>]  (--out: markdown for the workflow, #708)
 if (process.argv[1]?.endsWith('photos.ts')) {
   const { readFile } = await import('node:fs/promises');
   const script = JSON.parse(await readFile(process.argv[2] ?? '', 'utf8')) as Script;
-  console.log((await previewPics(script)).join('\n'));
+  const lines = await previewPics(script);
+  console.log(lines.join('\n'));
+  const at = process.argv.indexOf('--out');
+  const out = at > 0 ? process.argv[at + 1] : undefined;
+  if (out) await writeFile(out, previewSummary(lines));
 }

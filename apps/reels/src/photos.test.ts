@@ -152,3 +152,24 @@ describe('simplerQueries skips filler words (#313)', () => {
     expect(q[1]).toBe('house keys');
   });
 });
+
+describe('previewSummary (#708: 클라우드에서도 그림 미리 보기)', () => {
+  it('장면마다 한 줄씩, 맨 위에 제목을 붙인다', async () => {
+    const { previewSummary } = await import('./photos.ts');
+    const text = previewSummary(['hook: 騒音 → 騒音のイラスト', 'b1: 札束 → 札束のイラスト']);
+    expect(text).toContain('### 그림 미리 보기');
+    expect(text).toContain('- hook: 騒音 → 騒音のイラスト');
+    expect(text).toContain('- b1: 札束 → 札束のイラスト');
+    expect(text).toContain('문제 0개');
+  });
+
+  it('그림이 없거나 검색이 실패한 장면 수를 센다', async () => {
+    const { previewSummary } = await import('./photos.ts');
+    const text = previewSummary([
+      'hook: 投票 → 맞는 그림 없음 → 검색어를 바꿔 주세요',
+      'b1: 寒い → 검색 실패: fetch failed',
+      'b2: 謝る → 謝る人のイラスト',
+    ]);
+    expect(text).toContain('문제 2개');
+  });
+});
