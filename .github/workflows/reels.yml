@@ -20,6 +20,10 @@ on:
         description: '앱 요청 이슈 번호 (있으면 하루 개수 검사 없이 게시, #547)'
         required: false
         default: ''
+      preview:
+        description: 'yes면 그림 미리 보기만 하고 끝 (게시·업로드 안 함, #708)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -37,6 +41,7 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       SCRIPT_B64: ${{ inputs.script }}
       REQUEST: ${{ inputs.request }}
+      PREVIEW: ${{ inputs.preview }}
       HAS_YT: ${{ secrets.YOUTUBE_REFRESH_TOKEN != '' && 'yes' || '' }}
     defaults:
       run:
@@ -70,13 +75,24 @@ jobs:
           h=$(date -u +%H)
           if [ "$h" -ge 14 ] && [ "$h" -le 21 ]; then pnpm -s toon:grow 6; else echo "밤 시간이 아니라 건너뜀 (UTC $h시)"; fi
 
+      - name: 그림 미리 보기만 (#708)
+        # 클라우드 세션은 いらすとや에 접속이 안 돼 미리 못 본다. 여기서 찾아 실행 요약과
+        # 릴리스 reels-topics의 pics-preview.md에 적고 끝낸다 (게시·업로드 없음).
+        if: env.SCRIPT_B64 != '' && env.PREVIEW == 'yes'
+        run: |
+          mkdir -p out/jobs
+          printf '%s' "$SCRIPT_B64" | base64 -d > out/jobs/cloud.json
+          pnpm -s pics out/jobs/cloud.json --out out/pics-preview.md
+          cat out/pics-preview.md >> "$GITHUB_STEP_SUMMARY"
+          gh release upload reels-topics out/pics-preview.md --clobber
+
       - name: 글꼴 (이모지·일본어 크레딧)
-        if: env.SCRIPT_B64 != ''
+        if: env.SCRIPT_B64 != '' && env.PREVIEW != 'yes'
         working-directory: .
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji fonts-noto-cjk >/dev/null
 
       - name: 영상 만들기·게시
-        if: env.SCRIPT_B64 != ''
+        if: env.SCRIPT_B64 != '' && env.PREVIEW != 'yes'
         env:
           # 만화 썰(#545) 컷 그림: 그림 Worker 열쇠
           REELS_ART_KEY: ${{ secrets.REELS_ART_KEY }}
@@ -90,7 +106,7 @@ jobs:
 
       - name: 만화 썰 그림 한도 사용 기록 (#627, #669)
         # 컷을 한 장이라도 그렸거나(뉴런을 씀) 한도 오류를 받았으면(이미 바닥) 24시간 쉬기 태그.
-        if: always() && env.SCRIPT_B64 != ''
+        if: always() && env.SCRIPT_B64 != '' && env.PREVIEW != 'yes'
         run: |
           [ -s out/cloud/toon-drawn.txt ] || [ -s out/cloud/toon-quota.txt ] || exit 0
           tag="reels-spent/toon-$(date -u +%Y%m%dT%H%MZ)"
@@ -98,7 +114,7 @@ jobs:
             && echo "그림 $(cat out/cloud/toon-drawn.txt 2>/dev/null || echo 0)장 그림 → $tag"
 
       - name: 유튜브 업로드·첫 댓글·지표
-        if: env.SCRIPT_B64 != '' && env.HAS_YT == 'yes'
+        if: env.SCRIPT_B64 != '' && env.PREVIEW != 'yes' && env.HAS_YT == 'yes'
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -109,7 +125,7 @@ jobs:
           pnpm -s youtube:stats && pnpm -s ops:report || echo "지표 갱신 실패"
 
       - name: 업로드 못 하면 바로 알림 (조용히 넘어가지 않기)
-        if: env.SCRIPT_B64 != '' && env.HAS_YT != 'yes'
+        if: env.SCRIPT_B64 != '' && env.PREVIEW != 'yes' && env.HAS_YT != 'yes'
         working-directory: .
         run: |
           title="릴스: 유튜브 업로드가 막혀 있어요 (연결 필요)"

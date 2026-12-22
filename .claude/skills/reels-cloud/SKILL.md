@@ -48,7 +48,15 @@ asset reels-topics latest.json > out/latest.json   # Actions가 07:40·11:40·18
   ```bash
   pnpm -s pics out/jobs/<id>.json   # 장면마다 검색어 → 붙을 그림 제목
   ```
-  그림 제목이 장면과 동떨어지거나 "맞는 그림 없음"이면 `pic` 검색어를 더 흔한 일본어 낱말로 바꿔 다시 본다 (특히 hook: 썸네일이 된다). 검색이 막히면 건너뛴다 — 워크플로도 검색어가 제목·설명·태그에 없는 그림은 쓰지 않는다.
+  그림 제목이 장면과 동떨어지거나 "맞는 그림 없음"이면 `pic` 검색어를 더 흔한 일본어 낱말로 바꿔 다시 본다 (특히 hook: 썸네일이 된다).
+  - **클라우드에서 `fetch failed`(いらすとや 접속 안 됨)면 건너뛰지 말고 워크플로로 미리 본다** (#708, 12/22 `投票`→선거 전화, `寒い`→지하철 그림이 그대로 올라감). 게시·업로드 없이 그림만 찾아 끝난다:
+    ```bash
+    gh api -X POST repos/supersfel/mingdom/actions/workflows/reels.yml/dispatches -f ref=main \
+      -f "inputs[script]=$(base64 -w0 out/jobs/<id>.json)" -f "inputs[preview]=yes"
+    # 5번처럼 끝날 때까지 기다린 뒤
+    asset reels-topics pics-preview.md   # 장면마다 검색어 → 그림 제목, 문제 N개
+    ```
+    고칠 게 있으면 검색어를 바꿔 한 번 더 미리 보고, 괜찮을 때만 5번으로 넘긴다.
 
 ## 5. 워크플로에 넘기고 기다리기
 

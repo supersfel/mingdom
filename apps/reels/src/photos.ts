@@ -121,3 +121,22 @@ export function fillHook(photos: Photos, order: string[]): Photos {
   const first = order.map((k) => photos[k]).find(Boolean);
   return first ? { ...photos, hook: first } : photos;
 }
+
+/** Lines from a picture dry run that need a new search word (#708). */
+const PREVIEW_PROBLEM = /→ (맞는 그림 없음|검색 실패)/;
+
+/**
+ * The dry run as markdown for the workflow's run summary and the `pics-preview.md` asset (#708):
+ * a cloud session can't reach いらすとや itself, so the workflow searches and shows the result.
+ */
+export function previewSummary(lines: string[]): string {
+  const problems = lines.filter((l) => PREVIEW_PROBLEM.test(l)).length;
+  return [
+    '### 그림 미리 보기',
+    '',
+    `장면 ${lines.length}개 · 문제 ${problems}개 (그림 제목이 장면과 안 맞으면 검색어를 바꿔 다시 보내요)`,
+    '',
+    ...lines.map((l) => `- ${l}`),
+    '',
+  ].join('\n');
+}
