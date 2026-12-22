@@ -1,6 +1,7 @@
 import type { AlertIssue } from '../shared/reels-report.ts';
 import type { RawRelease, RawRequestIssue } from '../shared/reels.ts';
-import type { RawIssue, RawPullRequest } from '../shared/types.ts';
+import { WEEK_MS } from '../shared/issues.ts';
+import type { RawIssue, RawPullRequest, WeekCounts } from '../shared/types.ts';
 import { categoryOf } from '../shared/work.ts';
 
 export interface RepoSnapshot {
@@ -11,6 +12,8 @@ export interface RepoSnapshot {
   closedTotal: number;
   /** Every closed issue counted by area (#642); missing when the older pages could not be read. */
   closedByCategory?: Record<string, number>;
+  /** Whole counts for the last 7 days (#725); the lists above are cut to the latest few. */
+  week?: WeekCounts;
 }
 
 /** The last whole count, kept per instance so older pages are read again only when it changes. */
@@ -27,6 +30,7 @@ export interface FetchSnapshotOptions {
 
 export interface FetchRepoSnapshotOptions extends FetchSnapshotOptions {
   closedMemo?: ClosedMemo;
+  now?: Date;
 }
 
 // A relabelled old issue keeps the total the same, so the memo also expires.
@@ -79,7 +83,14 @@ const TIMEOUT_MS = 10_000;
 
 // One round trip for everything the dashboard needs.
 const QUERY = /* GraphQL */ `
-  query Dashboard($owner: String!, $name: String!) {
+  query Dashboard($owner: String!, $name: String!, $weekMerged: String!, $weekDone: String!) {
+    # Counted by GitHub (#725): the lists below hold only the latest 30 PRs and 100 closed issues.
+    weekMerged: search(type: ISSUE, query: $weekMerged) {
+      issueCount
+    }
+    weekDone: search(type: ISSUE, query: $weekDone) {
+      issueCount
+    }
     repository(owner: $owner, name: $name) {
       # Open and closed apart (#599): one "100 most recently updated" list dropped open issues
       # nobody had touched for a while once the repo passed a few hundred issues.
@@ -96,15 +107,17 @@ const QUERY = /* GraphQL */ `
       }
       pullRequests(first: 30, orderBy: { field: UPDATED_AT, direction: DESC }) {
         nodes {
-          number
-          title
-          url
-          state
-          createdAt
-          updatedAt
-          mergedAt
-          additions
-          deletions
+          ...PullFields
+        }
+      }
+      # Apart, like the issues: an open PR nobody touched for a while must not drop off (#725).
+      openPullRequests: pullRequests(
+        first: 30
+        states: OPEN
+        orderBy: { field: UPDATED_AT, direction: DESC }
+      ) {
+        nodes {
+          ...PullFields
         }
       }
       apps: object(expression: "HEAD:apps") {
@@ -128,6 +141,17 @@ const QUERY = /* GraphQL */ `
         }
       }
     }
+  }
+  fragment PullFields on PullRequest {
+    number
+    title
+    url
+    state
+    createdAt
+    updatedAt
+    mergedAt
+    additions
+    deletions
   }
   fragment IssueFields on Issue {
     number
@@ -173,10 +197,28 @@ interface QueryResult {
       open: { nodes: RawIssue[] };
       closed: { totalCount?: number; nodes: RawIssue[] };
       pullRequests: { nodes: RawPullRequest[] };
+      openPullRequests?: { nodes: RawPullRequest[] };
       apps: { entries: TreeEntry[] } | null;
     } | null;
+    weekMerged?: { issueCount: number } | null;
+    weekDone?: { issueCount: number } | null;
   };
-  errors?: { message: string }[];
+  errors?: { message: string; path?: (string | number)[] }[];
+}
+
+// Nice to have: when GitHub's search fails, the listed items are counted instead.
+const OPTIONAL_FIELDS: unknown[] = ['weekMerged', 'weekDone'];
+
+function weekQueries(repo: string, now: Date) {
+  const since = new Date(now.getTime() - WEEK_MS).toISOString().replace(/\.\d+Z$/, 'Z');
+  return {
+    weekMerged: `repo:${repo} is:pr is:merged merged:>=${since}`,
+    weekDone: `repo:${repo} is:issue is:closed closed:>=${since} -label:ongoing`,
+  };
+}
+
+function newestFirst<T extends { updatedAt: string }>(items: T[]): T[] {
+  return items.sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''));
 }
 
 /** GitHub refused the token (revoked or expired): the user has to sign in again. */
@@ -192,6 +234,7 @@ export async function fetchRepoSnapshot({
   repo,
   fetchImpl = fetch,
   closedMemo,
+  now = new Date(),
 }: FetchRepoSnapshotOptions): Promise<RepoSnapshot> {
   const match = REPO_PATTERN.exec(repo);
   if (!match) throw new Error(`Invalid repo "${repo}", expected owner/name`);
@@ -210,7 +253,10 @@ export async function fetchRepoSnapshot({
       'content-type': 'application/json',
       'user-agent': 'mingdom-hq',
     },
-    body: JSON.stringify({ query: QUERY, variables: { owner, name } }),
+    body: JSON.stringify({
+      query: QUERY,
+      variables: { owner, name, ...weekQueries(repo, now) },
+    }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   const early = fresh ? undefined : count();
@@ -219,7 +265,8 @@ export async function fetchRepoSnapshot({
   if (!res.ok) throw new Error(`GitHub API ${res.status}`);
 
   const json = (await res.json()) as QueryResult;
-  if (json.errors?.length) throw new Error(json.errors.map((e) => e.message).join('; '));
+  const errors = (json.errors ?? []).filter((e) => !OPTIONAL_FIELDS.includes(e.path?.[0]));
+  if (errors.length) throw new Error(errors.map((e) => e.message).join('; '));
   const repository = json.data?.repository;
   if (!repository) throw new Error('Repository not found');
 
@@ -238,11 +285,22 @@ export async function fetchRepoSnapshot({
     closedMemo.value = { closedTotal, at: Date.now(), byCategory: closedByCategory };
   }
 
+  const pulls = new Map(
+    [...repository.pullRequests.nodes, ...(repository.openPullRequests?.nodes ?? [])].map((pr) => [
+      pr.number,
+      pr,
+    ]),
+  );
+  const merged = json.data?.weekMerged?.issueCount;
+  const done = json.data?.weekDone?.issueCount;
+
   return {
-    issues: [...repository.open.nodes, ...repository.closed.nodes].sort((a, b) =>
-      (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''),
-    ),
-    pullRequests: repository.pullRequests.nodes,
+    issues: newestFirst([...repository.open.nodes, ...repository.closed.nodes]),
+    pullRequests: newestFirst([...pulls.values()]),
+    week: {
+      ...(merged === undefined ? {} : { merged }),
+      ...(done === undefined ? {} : { done }),
+    },
     projectFiles,
     closedTotal,
     ...(closedByCategory ? { closedByCategory } : {}),

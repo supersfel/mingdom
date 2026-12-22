@@ -26,6 +26,16 @@ const snapshot: RepoSnapshot = {
 
 const now = () => new Date('2026-12-02T12:00:00Z');
 
+it('shows the whole-week counts, not just the listed items (#725)', async () => {
+  const app = createApp({
+    repo: 'o/r',
+    loadSnapshot: async () => ({ ...snapshot, week: { done: 130, merged: 97 } }),
+    now,
+  });
+  const body = (await (await app.request('/api/overview')).json()) as Overview;
+  expect(body.stats).toMatchObject({ doneThisWeek: 130, mergedThisWeek: 97 });
+});
+
 describe('authentication', () => {
   it('returns 401 and never loads GitHub data without a token', async () => {
     const loadSnapshot = vi.fn(async () => snapshot);
