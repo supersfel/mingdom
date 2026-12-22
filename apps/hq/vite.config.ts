@@ -23,5 +23,7 @@ export default defineConfig({
     environment: 'node',
     include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['./src/test-setup.ts'],
+    // Above the 5s findBy/waitFor limit (test-setup.ts), so a slow wait fails with its own message.
+    testTimeout: 15000,
   },
 });
