@@ -421,6 +421,7 @@ h2 {
 }
 .diff {
   display: inline-flex;
+  align-items: baseline;
   gap: 6px;
   font-variant-numeric: tabular-nums;
 }
@@ -721,6 +722,8 @@ h2 {
   font-weight: 700;
   line-height: 1.4;
   letter-spacing: -0.02em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   color: var(--text);
 }
 .detail__tags {
@@ -1266,8 +1269,11 @@ h2 {
     border-radius: 28px;
     background: var(--card);
     box-shadow: var(--shadow);
-    max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - 40px);
+    /* Starts ~40px down and the tab bar floats 10px up: leave room for both (#721). */
+    max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - 60px);
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--faint) transparent;
   }
 
   /*
@@ -3073,8 +3079,11 @@ h2 {
     border-radius: 28px;
     background: var(--card);
     box-shadow: var(--shadow);
-    max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - 40px);
+    /* Starts ~40px down and the tab bar floats 10px up: leave room for both (#721). */
+    max-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom) - 60px);
     overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--faint) transparent;
     container-type: inline-size;
   }
   /* Unfolded: video on the left, title and buttons on the right, all above the tab bar. */
@@ -3217,9 +3226,10 @@ h2 {
   gap: 8px;
   align-self: stretch;
   width: 100%;
-  margin: 4px 0 8px;
+  margin: 16px 0 0;
 }
 .status-control .segments {
+  margin-bottom: 0;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
@@ -3535,6 +3545,7 @@ h2 {
   overflow-wrap: anywhere; /* a long word with no space still wraps instead of spilling */
 }
 .list--pulls .row__tag {
+  margin-right: 0; /* the row's gap is enough, and the tag needs the room */
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;

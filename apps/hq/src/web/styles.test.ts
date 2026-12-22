@@ -91,3 +91,28 @@ describe('chips inside a card stand out from the card (#688)', () => {
     expect(bg).not.toBe('var(--card)');
   });
 });
+
+describe('tasks and PR screens line up (#721)', () => {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+
+  it.each(['tasks__side', 'reels__side'])('the unfolded .%s ends above the tab bar', (name) => {
+    const pane = new RegExp(`\\.${name}\\s*\\{([^}]*max-height[^}]*)\\}`).exec(clean)?.[1] ?? '';
+    // The pane starts 40px down and the tab bar floats 10px up: less than 50px puts it underneath.
+    const gap = Number(/safe-area-inset-bottom\)\s*-\s*(\d+)px/.exec(pane)?.[1]);
+    expect(gap).toBeGreaterThanOrEqual(56);
+    expect(pane).toMatch(/scrollbar-width:\s*thin/);
+    expect(pane).toMatch(/scrollbar-color:\s*var\(--[\w-]+\)\s+transparent/);
+  });
+
+  it('the status switch has no stray margin from .segments', () => {
+    expect(topLevelRules(css, '.status-control .segments')[0]).toMatch(/margin-bottom:\s*0/);
+  });
+
+  it('a long title breaks between words, not inside one', () => {
+    expect(topLevelRules(css, '.detail__title')[0]).toMatch(/word-break:\s*keep-all/);
+  });
+
+  it('+added and −deleted sit on one baseline', () => {
+    expect(topLevelRules(css, '.diff')[0]).toMatch(/align-items:\s*baseline/);
+  });
+});
