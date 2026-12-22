@@ -23,6 +23,8 @@ export interface Issue {
   asks?: string[];
   /** Always-open log or ask list (label `ongoing`, #654): listed, but never counted as work. */
   ongoing?: true;
+  /** Numbers of the PRs that close it, so the same work is not listed twice (#726). */
+  prs?: number[];
 }
 
 export interface Category {
@@ -95,7 +97,9 @@ export interface RawIssue {
   updatedAt: string;
   closedAt: string | null;
   labels: { nodes: Label[] };
-  closedByPullRequestsReferences: { nodes: { state: 'OPEN' | 'CLOSED' | 'MERGED' }[] };
+  closedByPullRequestsReferences: {
+    nodes: { number?: number; state: 'OPEN' | 'CLOSED' | 'MERGED' }[];
+  };
   body?: string;
   /** Status column on the GitHub Projects board, when the issue is on one. */
   projectItems?: { nodes: { fieldValueByName: { name?: string } | null }[] };

@@ -53,6 +53,12 @@ describe('toIssue', () => {
     expect(issue.status).toBe('todo');
   });
 
+  it('knows which PRs belong to it (#726)', () => {
+    const nodes = [{ number: 724, state: 'MERGED' as const }];
+    expect(toIssue(rawIssue({ closedByPullRequestsReferences: { nodes } })).prs).toEqual([724]);
+    expect(toIssue(rawIssue()).prs).toBeUndefined();
+  });
+
   it('marks a closed issue as done', () => {
     const issue = toIssue(rawIssue({ state: 'CLOSED', closedAt: '2026-12-02T00:00:00Z' }));
     expect(issue.status).toBe('done');

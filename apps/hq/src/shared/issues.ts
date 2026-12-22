@@ -39,6 +39,11 @@ function asksOf(raw: RawIssue): { asks?: string[] } {
   return asks.length ? { asks } : {};
 }
 
+function prsOf(raw: RawIssue): { prs?: number[] } {
+  const prs = raw.closedByPullRequestsReferences.nodes.flatMap((pr) => pr.number ?? []);
+  return prs.length ? { prs } : {};
+}
+
 export function toIssue(raw: RawIssue): Issue {
   const labels = raw.labels.nodes;
   return {
@@ -54,6 +59,7 @@ export function toIssue(raw: RawIssue): Issue {
     summary: issueSummary(raw.body),
     category: categoryOf(labels.map((label) => label.name)),
     ...asksOf(raw),
+    ...prsOf(raw),
     ...(labels.some((label) => label.name === ONGOING_LABEL) ? { ongoing: true as const } : {}),
   };
 }

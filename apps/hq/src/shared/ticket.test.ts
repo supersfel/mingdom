@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { doneRecently, prTitle, ticketIcon, ticketTitle, ticketTone } from './ticket.ts';
+import {
+  doneRecently,
+  prTitle,
+  recentActivity,
+  ticketIcon,
+  ticketTitle,
+  ticketTone,
+} from './ticket.ts';
 
 describe('ticketTitle', () => {
   it('drops a short "area:" prefix, since the icon already says where it belongs', () => {
@@ -56,6 +63,47 @@ describe('doneRecently', () => {
       ...[5, 6, 7, 8, 9].map((n) => issue(n, 'done', `2026-12-03T0${n - 4}:00:00Z`)),
     ];
     expect(doneRecently(issues, now).map((i) => i.number)).toEqual([4, 1, 9, 8, 7]);
+  });
+});
+
+describe('recentActivity (#726)', () => {
+  const issue = (number: number, updatedAt: string, more: object = {}) => ({
+    number,
+    updatedAt,
+    ...more,
+  });
+  const pr = (number: number, updatedAt: string) => ({ number, updatedAt });
+  const keys = (list: { kind: string; item: { number: number } }[]) =>
+    list.map((a) => `${a.kind} ${a.item.number}`);
+
+  it('shows a finished issue and the PR that closed it as one line', () => {
+    const issues = [issue(723, '2026-12-22T13:08:00Z', { prs: [724] })];
+    const pulls = [pr(724, '2026-12-22T13:09:00Z'), pr(720, '2026-12-22T10:00:00Z')];
+    const list = recentActivity(issues, pulls);
+    expect(keys(list)).toEqual(['issue 723', 'pr 720']);
+    // The line tells when the work last moved, whichever side moved.
+    expect(list[0]!.at).toBe('2026-12-22T13:09:00Z');
+  });
+
+  it('leaves out always-open logs and what the page already shows, PRs included', () => {
+    const issues = [
+      issue(442, '2026-12-22T14:00:00Z', { ongoing: true }),
+      issue(723, '2026-12-22T13:08:00Z', { prs: [724] }),
+      issue(700, '2026-12-20T00:00:00Z'),
+    ];
+    const list = recentActivity(issues, [pr(724, '2026-12-22T13:09:00Z')], new Set([723]));
+    expect(keys(list)).toEqual(['issue 700']);
+  });
+
+  it('keeps the newest five', () => {
+    const issues = [1, 2, 3, 4, 5, 6].map((n) => issue(n, `2026-12-0${n}T00:00:00Z`));
+    expect(keys(recentActivity(issues, []))).toEqual([
+      'issue 6',
+      'issue 5',
+      'issue 4',
+      'issue 3',
+      'issue 2',
+    ]);
   });
 });
 
