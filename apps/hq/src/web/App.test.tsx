@@ -508,6 +508,35 @@ describe('App', () => {
     expect(screen.getByRole('region', { name: '최근 활동' }).closest('.home__side')).not.toBeNull();
   });
 
+  it('does not repeat in 최근 활동 what 지금 하는 일 already shows (#726)', async () => {
+    render(<App />);
+    const recent = await screen.findByRole('region', { name: '최근 활동' });
+    expect(within(recent).getByText('카카오 알림')).toBeInTheDocument();
+    expect(within(recent).queryByText('관리 대시보드 만들기')).toBeNull();
+  });
+
+  it('writes issue titles in plain words on home, with the area next to them (#726)', async () => {
+    const [doing, todo] = overview.issues;
+    const body = {
+      ...overview,
+      issues: [
+        doing,
+        { ...todo, title: 'fix(hq): 알림 고치기', category: 'app:hq' },
+        { ...todo, number: 9, title: 'feat(hq): 광고 넣기', blocked: true },
+      ],
+    };
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify(body), { status: 200 })),
+    );
+    render(<App />);
+    const recent = await screen.findByRole('region', { name: '최근 활동' });
+    expect(within(recent).getByText('알림 고치기')).toBeInTheDocument();
+    expect(within(recent).getByText(/^이슈 #7 · 관리 대시보드 · /)).toBeInTheDocument();
+    const stuck = screen.getByRole('region', { name: '막힌 일' });
+    expect(within(stuck).getByText('광고 넣기')).toBeInTheDocument();
+  });
+
   it('lists tickets one per row (no wall of text), switching between in progress, todo and done', async () => {
     const user = userEvent.setup();
     render(<App />);

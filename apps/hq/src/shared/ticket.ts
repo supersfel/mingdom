@@ -82,6 +82,36 @@ export function doneRecently<T extends { status: string; closedAt: string | null
     .slice(0, limit);
 }
 
+type ActivityOf<I, P> =
+  { kind: 'issue'; at: string; item: I } | { kind: 'pr'; at: string; item: P };
+
+/**
+ * The latest moves, one line per piece of work (#726): a PR folds into the issue it closes, and
+ * always-open logs and issues the page already lists (`shown`) are left out.
+ */
+export function recentActivity<
+  I extends { number: number; updatedAt: string; ongoing?: true; prs?: number[] },
+  P extends { number: number; updatedAt: string },
+>(
+  issues: readonly I[],
+  pullRequests: readonly P[],
+  shown: ReadonlySet<number> = new Set(),
+  limit = 5,
+): ActivityOf<I, P>[] {
+  const prMoved = new Map(pullRequests.map((pr) => [pr.number, pr.updatedAt]));
+  const folded = new Set(issues.flatMap((issue) => issue.prs ?? []));
+  const lines: ActivityOf<I, P>[] = [];
+  for (const item of issues) {
+    if (item.ongoing || shown.has(item.number)) continue;
+    const moves = [item.updatedAt, ...(item.prs ?? []).map((n) => prMoved.get(n) ?? '')];
+    lines.push({ kind: 'issue', at: moves.sort().at(-1)!, item });
+  }
+  for (const item of pullRequests) {
+    if (!folded.has(item.number)) lines.push({ kind: 'pr', at: item.updatedAt, item });
+  }
+  return lines.sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, limit);
+}
+
 /** What "Claude에게 물어보기" copies: "#58 게임 시작 광고 " — ready to paste and type a question after. */
 export function askText(issue: { number: number; title: string }): string {
   return `#${issue.number} ${ticketTitle(issue.title)} `;

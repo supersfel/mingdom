@@ -179,6 +179,7 @@ const QUERY = /* GraphQL */ `
     }
     closedByPullRequestsReferences(first: 5, includeClosedPrs: true) {
       nodes {
+        number
         state
       }
     }

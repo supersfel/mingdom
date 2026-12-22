@@ -6,9 +6,9 @@ import { launcherApps } from '../shared/apps.ts';
 import { retryAfterDeploy } from './reload-on-stale.ts';
 import { ProjectsHome } from './projects.tsx';
 import { displayLabels } from '../shared/labels.ts';
-import { doneRecently, prTitle } from '../shared/ticket.ts';
+import { doneRecently, prTitle, recentActivity, ticketTitle } from '../shared/ticket.ts';
 import { relativeTimeKo } from '../shared/time.ts';
-import type { Category, Issue, IssueStatus, Overview, PullRequest } from '../shared/types.ts';
+import type { Category, IssueStatus, Overview, PullRequest } from '../shared/types.ts';
 import {
   Card,
   CountUp,
@@ -58,9 +58,6 @@ function headline({ stats }: Overview): string {
   return '모든 일을 끝냈어요\n새 작업을 맡겨주세요';
 }
 
-type Activity =
-  { kind: 'issue'; at: string; item: Issue } | { kind: 'pr'; at: string; item: PullRequest };
-
 export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
   const { stats } = data;
   const names = useCategoryNames(data.categories);
@@ -72,15 +69,15 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
     () => doneRecently(data.issues, new Date(data.fetchedAt)),
     [data.issues, data.fetchedAt],
   );
-  const activity = useMemo<Activity[]>(
+  // Not again what "지금 하는 일" and "최근 끝낸 일" right above already list (#726).
+  const activity = useMemo(
     () =>
-      [
-        ...data.issues.map((item) => ({ kind: 'issue' as const, at: item.updatedAt, item })),
-        ...data.pullRequests.map((item) => ({ kind: 'pr' as const, at: item.updatedAt, item })),
-      ]
-        .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
-        .slice(0, 5),
-    [data],
+      recentActivity(
+        data.issues,
+        data.pullRequests,
+        new Set([...doing, ...doneToday].map((i) => i.number)),
+      ),
+    [data.issues, data.pullRequests, doing, doneToday],
   );
   // Things only the user can do, kept by Claude in needs:user issues (#325).
   const asks = useMemo(
@@ -154,7 +151,7 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
                     >
                       <span className="asks__dot asks__dot--blocked" aria-hidden />
                       <span className="asks__text">
-                        <span>{issue.title}</span>
+                        <span>{ticketTitle(issue.title)}</span>
                         <span className="asks__meta">
                           #{issue.number} · {names(issue.category)}
                         </span>
@@ -291,8 +288,8 @@ export function HomeScreen({ data, loading, refresh, navigate }: ScreenProps) {
                   <LinkRow key={`i${a.item.number}`} href={a.item.url}>
                     <StatusDot status={a.item.status} />
                     <RowText
-                      title={a.item.title}
-                      meta={`이슈 #${a.item.number} · ${relativeTimeKo(a.at)}`}
+                      title={ticketTitle(a.item.title)}
+                      meta={`이슈 #${a.item.number} · ${names(a.item.category)} · ${relativeTimeKo(a.at)}`}
                       blocked={a.item.blocked && a.item.status !== 'done'}
                     />
                   </LinkRow>

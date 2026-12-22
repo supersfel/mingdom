@@ -67,6 +67,7 @@ describe('fetchRepoSnapshot', () => {
     const query = JSON.parse(init.body as string).query as string;
     expect(query).toMatch(/\bbody\b/);
     expect(query).toContain('fieldValueByName(name: "Status")');
+    expect(query).toMatch(/closedByPullRequestsReferences\([^)]*\) \{\s*nodes \{\s*number\b/);
   });
 
   // #599: only the 100 most recently updated issues came back, so an open issue nobody touched
