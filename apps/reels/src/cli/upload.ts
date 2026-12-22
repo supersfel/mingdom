@@ -9,11 +9,11 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
-import { readUpload, uploadMetadata, uploadWaitMs, withUpload } from '../youtube.ts';
-import { accessToken, uploadVideo } from './youtube-io.ts';
+import { findUploaded, readUpload, uploadMetadata, uploadWaitMs, withUpload } from '../youtube.ts';
+import { REPO, saveBody } from './ops-store.ts';
+import { accessToken, myChannelId, recentUploads, uploadVideo } from './youtube-io.ts';
 
 const run = promisify(execFile);
-const REPO = 'supersfel/mingdom';
 const TAG = /^reels\/[0-9]{8}-[0-9]{4}-[a-z0-9]+$/;
 
 interface Release {
@@ -21,6 +21,7 @@ interface Release {
   tag_name: string;
   name: string;
   body: string;
+  published_at: string;
 }
 
 async function recentReels(): Promise<Release[]> {
@@ -42,6 +43,20 @@ async function main(tag: string | undefined, privacy: 'public' | 'private', now:
   const r = await release(tag, recent);
   if (!r) return console.log('youtube: nothing new to upload');
   if (readUpload(r.body ?? '')) return console.log(`${r.tag_name}: already uploaded`);
+  const meta = uploadMetadata(r.name, r.body ?? '', privacy);
+  const token = await accessToken();
+  // Uploaded before but the record was lost: write it down instead of posting it twice (#735).
+  const already = findUploaded(
+    await recentUploads(token, await myChannelId(token)),
+    meta.snippet.title,
+    r.published_at,
+  );
+  if (already) {
+    await saveBody(r.id, withUpload(r.body ?? '', already));
+    return console.log(
+      `${r.tag_name}: 이미 올라가 있어서 기록만 했어요 https://youtu.be/${already.youtube}`,
+    );
+  }
   const wait = now
     ? 0
     : uploadWaitMs(
@@ -62,14 +77,11 @@ async function main(tag: string | undefined, privacy: 'public' | 'private', now:
         timeout: 300_000,
       },
     );
-    const id = await uploadVideo(
-      await accessToken(),
-      uploadMetadata(r.name, r.body ?? '', privacy),
-      join(dir, 'reel.mp4'),
-    );
-    const body = withUpload(r.body ?? '', { youtube: id, at: new Date().toISOString() });
-    await run('gh', ['api', '-X', 'PATCH', `repos/${REPO}/releases/${r.id}`, '-f', `body=${body}`]);
+    const id = await uploadVideo(token, meta, join(dir, 'reel.mp4'));
+    // Logged first, so the id is in the run's log even if the record below fails.
     console.log(`${r.tag_name}: uploaded ${privacy} https://youtu.be/${id}`);
+    const body = withUpload(r.body ?? '', { youtube: id, at: new Date().toISOString() });
+    await saveBody(r.id, body);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

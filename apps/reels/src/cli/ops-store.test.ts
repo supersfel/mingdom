@@ -5,6 +5,7 @@ import {
   loadHistory,
   loadStrategy,
   readAsset,
+  saveBody,
   strategyToUpdate,
   writeAsset,
 } from './ops-store.ts';
@@ -149,5 +150,25 @@ describe('loadStrategy (#616)', () => {
     expect(await loadStrategy(offline)).toEqual(DEFAULT_STRATEGY);
     expect(warn.mock.calls.flat().join(' ')).toMatch(/strategy\.json.*기본/);
     warn.mockRestore();
+  });
+});
+
+describe('saveBody (#735)', () => {
+  const wait = vi.fn(async (_ms: number) => {});
+
+  it('tries again when GitHub fails for a moment', async () => {
+    let n = 0;
+    const gh = vi.fn(async (_args: string[]) => (++n < 3 ? offline() : ''));
+    await saveBody(7, 'text', gh, wait);
+    expect(gh).toHaveBeenCalledTimes(3);
+    expect(gh.mock.calls[2]![0]).toEqual(
+      expect.arrayContaining(['repos/supersfel/mingdom/releases/7', 'body=text']),
+    );
+  });
+
+  it('gives up loudly after 4 tries', async () => {
+    const gh = vi.fn(offline);
+    await expect(saveBody(7, 'text', gh, wait)).rejects.toThrow();
+    expect(gh).toHaveBeenCalledTimes(4);
   });
 });

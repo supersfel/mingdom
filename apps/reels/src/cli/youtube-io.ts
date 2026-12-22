@@ -184,6 +184,24 @@ export async function myChannelId(token: string): Promise<string> {
   return id;
 }
 
+/** My channel's newest 50 uploads (playlistItems.list, 1 unit, #735). */
+export async function recentUploads(
+  token: string,
+  channelId: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<unknown[]> {
+  const url = new URL('https://www.googleapis.com/youtube/v3/playlistItems');
+  url.search = new URLSearchParams({
+    part: 'snippet,contentDetails',
+    // The uploads playlist is the channel id with UU in place of UC.
+    playlistId: channelId.replace(/^UC/, 'UU'),
+    maxResults: '50',
+  }).toString();
+  const res = await fetchImpl(url, { headers: { authorization: `Bearer ${token}` } });
+  if (!res.ok) throw new Error(`uploads failed: ${res.status}`);
+  return ((await res.json()) as { items?: unknown[] }).items ?? [];
+}
+
 /** Newest comment threads on all my videos, with replies (commentThreads.list, 1 unit, #447). */
 export async function channelThreads(
   token: string,

@@ -122,6 +122,26 @@ export function withUpload(body: string, record: UploadRecord): string {
   return meta < 0 ? `${rest}${line}` : `${rest.slice(0, meta)}${line}${rest.slice(meta)}`;
 }
 
+/**
+ * This reel's video among my channel's uploads (playlistItems), or null. When an upload went
+ * through but its record was lost, this is how the next run knows not to post it again (#735).
+ * `since` is when the reel was made: an older video may share the title.
+ */
+export function findUploaded(items: unknown[], title: string, since: string): UploadRecord | null {
+  const plain = (x: string) => x.normalize('NFC').replace(/\s+/g, ' ').trim();
+  for (const item of items) {
+    const { snippet, contentDetails } = (item ?? {}) as {
+      snippet?: { title?: string; resourceId?: { videoId?: string } };
+      contentDetails?: { videoPublishedAt?: string };
+    };
+    const id = snippet?.resourceId?.videoId;
+    const at = contentDetails?.videoPublishedAt;
+    if (!id || !at || plain(snippet?.title ?? '') !== plain(title)) continue;
+    if (Date.parse(at) >= Date.parse(since)) return { youtube: id, at };
+  }
+  return null;
+}
+
 /** Google's consent page for a desktop app (loopback redirect): channel management + analytics. */
 export function authUrl(clientId: string, redirect: string, state: string): string {
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
