@@ -2,12 +2,13 @@
 // reading YouTube Studio:  pnpm --filter reels youtube:stats
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { kstDay } from '../recent.ts';
 import { withStats } from '../stats.ts';
 import { readUpload, statsFromApi } from '../youtube.ts';
+import { listReleases, REPO } from './ops-store.ts';
 import { accessToken, videoStats } from './youtube-io.ts';
 
 const run = promisify(execFile);
-const REPO = 'supersfel/mingdom';
 const TAG = /^reels\/[0-9]{8}-[0-9]{4}-[a-z0-9]+$/;
 
 interface Release {
@@ -16,8 +17,7 @@ interface Release {
   body: string | null;
 }
 
-const { stdout } = await run('gh', ['api', `repos/${REPO}/releases?per_page=50`]);
-const uploaded = (JSON.parse(stdout) as Release[])
+const uploaded = (await listReleases<Release>())
   .filter((r) => TAG.test(r.tag_name))
   .map((r) => ({ r, up: readUpload(r.body ?? '') }))
   .filter((x): x is { r: Release; up: NonNullable<typeof x.up> } => x.up !== null);
@@ -30,7 +30,7 @@ if (!uploaded.length) {
       uploaded.map((x) => x.up.youtube),
     ),
   );
-  const today = new Date().toISOString().slice(0, 10);
+  const today = kstDay(Date.now());
   for (const { r, up } of uploaded) {
     const s = stats[up.youtube];
     if (!s) continue;

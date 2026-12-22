@@ -9,6 +9,7 @@ import {
   toonTryTag,
   toonTryTime,
   withSlot,
+  kstDay,
 } from './recent.ts';
 
 const rel = (tag: string, name: string, created_at: string) => ({
@@ -296,5 +297,12 @@ describe('publish → delete → republish (#700)', () => {
         async () => 'remade',
       ),
     ).toBe('remade');
+  });
+});
+
+describe('kstDay (#730)', () => {
+  it('dates a morning upload on its Korean day, not the UTC day before', () => {
+    expect(kstDay(Date.parse('2026-12-13T23:31:00Z'))).toBe('2026-12-14');
+    expect(kstDay(Date.parse('2026-12-14T10:12:00Z'))).toBe('2026-12-14');
   });
 });

@@ -296,10 +296,49 @@ describe('fetchReleases', () => {
     const list = await fetchReleases({ token: 't', repo: 'o/r', fetchImpl });
     expect(list).toEqual([{ tag_name: 'reels/a' }]);
     expect(String(fetchImpl.mock.calls[0]![0])).toBe(
-      'https://api.github.com/repos/o/r/releases?per_page=50',
+      'https://api.github.com/repos/o/r/releases?per_page=100&page=1',
     );
     const headers = fetchImpl.mock.calls[0]![1]!.headers as Record<string, string>;
     expect(headers.authorization).toBe('Bearer t');
+  });
+
+  /** A repo with these releases, newest first, answering like GitHub's REST API. */
+  const repoWith = (tags: string[]) =>
+    vi.fn(async (input: string | URL | Request) => {
+      const url = new URL(String(input));
+      const byTag = /\/releases\/tags\/(.+)$/.exec(url.pathname)?.[1];
+      if (byTag)
+        return tags.includes(byTag)
+          ? Response.json({ tag_name: byTag })
+          : new Response('', { status: 404 });
+      const size = Number(url.searchParams.get('per_page'));
+      const page = Number(url.searchParams.get('page') ?? 1);
+      return Response.json(
+        tags.slice((page - 1) * size, page * size).map((tag_name) => ({ tag_name })),
+      );
+    });
+  const reelTags = (n: number) => Array.from({ length: n }, (_, i) => `reels/${i}`);
+
+  it('reads past the first page, so the channel numbers do not drop off (#730)', async () => {
+    const tags = [...reelTags(120), 'reels-ops'];
+    const list = await fetchReleases({ token: 't', repo: 'o/r', fetchImpl: repoWith(tags) });
+    expect(list.map((r) => r.tag_name)).toEqual(tags);
+  });
+
+  it('still finds the channel numbers when they are older than every page it reads (#730)', async () => {
+    const fetchImpl = repoWith([...reelTags(900), 'reels-ops']);
+    const list = await fetchReleases({ token: 't', repo: 'o/r', fetchImpl });
+    expect(list.at(-1)?.tag_name).toBe('reels-ops');
+    expect(fetchImpl.mock.calls.length).toBeLessThanOrEqual(4);
+  });
+
+  it('shows the reels even when there are no channel numbers yet (#730)', async () => {
+    const list = await fetchReleases({
+      token: 't',
+      repo: 'o/r',
+      fetchImpl: repoWith(reelTags(900)),
+    });
+    expect(list).toHaveLength(300);
   });
 
   it('throws GitHubAuthError on 401', async () => {

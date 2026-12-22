@@ -3,8 +3,6 @@
 // Reads my channel's numbers (Data + Analytics API, read-only, a few quota units), works out
 // monetization progress and what works across reels, and keeps it as `ops.json` on the
 // `reels-ops` GitHub release (no database). hq and the weekly review read the same file.
-import { execFile } from 'node:child_process';
-import { promisify } from 'node:util';
 import {
   analyzeVideos,
   appendHistory,
@@ -19,10 +17,11 @@ import {
   type HistoryEntry,
   type VideoPerf,
 } from '../ops.ts';
+import { kstDay } from '../recent.ts';
 import { readMeta } from '../release.ts';
 import { viewerComments } from '../replies.ts';
 import { readSeeded, readUpload, statsFromApi } from '../youtube.ts';
-import { loadStrategy, readAsset, REPO, writeAsset } from './ops-store.ts';
+import { listReleases, loadStrategy, readAsset, writeAsset } from './ops-store.ts';
 import {
   accessToken,
   analyticsReport,
@@ -32,14 +31,12 @@ import {
   videoStats,
 } from './youtube-io.ts';
 
-const run = promisify(execFile);
 const REEL = /^reels\/[0-9]{8}-[0-9]{4}-[a-z0-9]+$/;
 const DAY = 86_400_000;
 
-const kst = (d: Date) => new Date(d.getTime() + 9 * 3600_000).toISOString().slice(0, 10);
 const now = new Date();
-const today = kst(now);
-const ago = (days: number) => kst(new Date(now.getTime() - days * DAY));
+const today = kstDay(now.getTime());
+const ago = (days: number) => kstDay(now.getTime() - days * DAY);
 const num = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? x : 0);
 
 interface Release {
@@ -52,7 +49,7 @@ const token = await accessToken();
 const sum = async (startDate: string, metrics: string) =>
   rowsFromReport(await analyticsReport(token, { startDate, endDate: today, metrics }))[0] ?? {};
 
-const [chan, d90, d365, d28, perVideo, releasesOut] = await Promise.all([
+const [chan, d90, d365, d28, perVideo, releases] = await Promise.all([
   channelStats(token),
   sum(ago(90), 'views'),
   sum(ago(365), 'estimatedMinutesWatched'),
@@ -66,10 +63,10 @@ const [chan, d90, d365, d28, perVideo, releasesOut] = await Promise.all([
     sort: '-views',
     maxResults: '200',
   }),
-  run('gh', ['api', `repos/${REPO}/releases?per_page=100`], { maxBuffer: 20_000_000 }),
+  listReleases<Release>(),
 ]);
 
-const reels = (JSON.parse(releasesOut.stdout) as Release[])
+const reels = releases
   .filter((r) => REEL.test(r.tag_name))
   .flatMap((r) => {
     const up = readUpload(r.body ?? '');
@@ -81,7 +78,7 @@ const live = reels.length
   ? statsFromApi(
       await videoStats(
         token,
-        reels.slice(0, 50).map((x) => x.up.youtube),
+        reels.map((x) => x.up.youtube),
       ),
     )
   : {};
@@ -116,7 +113,7 @@ const videos: VideoPerf[] = reels.map(({ r, up, meta }) => {
       tag: r.tag_name,
       title: r.name ?? '',
       format: meta?.format ?? 'card',
-      publishedAt: up.at.slice(0, 10),
+      publishedAt: kstDay(Date.parse(up.at)),
       uploadedAt: up.at,
       ageDays: Math.floor((now.getTime() - Date.parse(up.at)) / DAY),
       views: num(row.views),

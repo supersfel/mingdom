@@ -1,4 +1,5 @@
 import type { AlertIssue } from '../shared/reels-report.ts';
+import { OPS_TAG } from '../shared/reels-ops.ts';
 import type { RawRelease, RawRequestIssue } from '../shared/reels.ts';
 import { WEEK_MS } from '../shared/issues.ts';
 import type { RawIssue, RawPullRequest, WeekCounts } from '../shared/types.ts';
@@ -351,24 +352,41 @@ async function countClosedByCategory(args: {
   return undefined;
 }
 
-/** The repo's latest releases (REST), where finished reels are stored. */
+const RELEASES_PER_PAGE = 100;
+/** About three months of reels at three a day; more would only slow the screen down. */
+const RELEASE_PAGES = 3;
+
+/**
+ * The repo's latest releases (REST), where finished reels are stored. The channel numbers live on
+ * one old release (`reels-ops`) that newer reels push down the list, so it is fetched by its tag
+ * when the pages no longer reach it (#730).
+ */
 export async function fetchReleases({
   token,
   repo,
   fetchImpl = fetch,
 }: FetchSnapshotOptions): Promise<RawRelease[]> {
   if (!REPO_PATTERN.test(repo)) throw new Error(`Invalid repo "${repo}", expected owner/name`);
-  const res = await fetchImpl(`https://api.github.com/repos/${repo}/releases?per_page=50`, {
-    headers: {
-      authorization: `Bearer ${token}`,
-      accept: 'application/vnd.github+json',
-      'user-agent': 'mingdom-hq',
-    },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (res.status === 401) throw new GitHubAuthError();
-  if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-  return (await res.json()) as RawRelease[];
+  const get = (path: string) =>
+    fetchImpl(`https://api.github.com/repos/${repo}/releases${path}`, {
+      headers: restHeaders(token),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+  const all: RawRelease[] = [];
+  for (let page = 1; page <= RELEASE_PAGES; page++) {
+    const res = await get(`?per_page=${RELEASES_PER_PAGE}&page=${page}`);
+    if (res.status === 401) throw new GitHubAuthError();
+    if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+    const list = (await res.json()) as RawRelease[];
+    all.push(...list);
+    if (list.length < RELEASES_PER_PAGE) return all;
+  }
+  if (!all.some((r) => r.tag_name === OPS_TAG)) {
+    // The reels still show without it, so a miss here is not an error.
+    const res = await get(`/tags/${OPS_TAG}`).catch(() => null);
+    if (res?.ok) all.push((await res.json()) as RawRelease);
+  }
+  return all;
 }
 
 const restHeaders = (token: string) => ({

@@ -54,6 +54,7 @@ export interface ChannelOps {
   log: OpsDecision[];
 }
 
+const VIDEOS_MAX = 1000;
 const VIDEO_ID = /^[\w-]{6,20}$/;
 const text = (x: unknown, max = 200) => (typeof x === 'string' ? x.slice(0, max) : '');
 
@@ -69,26 +70,29 @@ function decision(x: unknown): OpsDecision | null {
 
 function videos(x: unknown): OpsVideo[] {
   if (!Array.isArray(x)) return [];
-  return x
-    .flatMap((v) => {
-      const o = obj(v);
-      if (!o || typeof o.id !== 'string' || !VIDEO_ID.test(o.id)) return [];
-      return [
-        {
-          id: o.id,
-          tag: text(o.tag),
-          title: text(o.title),
-          format: text(o.format, 20),
-          publishedAt: text(o.publishedAt, 10),
-          views: num(o.views),
-          likes: num(o.likes),
-          comments: num(o.comments),
-          avgViewPct: num(o.avgViewPct),
-        },
-      ];
-    })
-    .sort((a, b) => b.views - a.views)
-    .slice(0, 100);
+  return (
+    x
+      .flatMap((v) => {
+        const o = obj(v);
+        if (!o || typeof o.id !== 'string' || !VIDEO_ID.test(o.id)) return [];
+        return [
+          {
+            id: o.id,
+            tag: text(o.tag),
+            title: text(o.title),
+            format: text(o.format, 20),
+            publishedAt: text(o.publishedAt, 10),
+            views: num(o.views),
+            likes: num(o.likes),
+            comments: num(o.comments),
+            avgViewPct: num(o.avgViewPct),
+          },
+        ];
+      })
+      .sort((a, b) => b.views - a.views)
+      // The totals add these up, so the cap must stay far above what the channel has (#730).
+      .slice(0, VIDEOS_MAX)
+  );
 }
 
 type Obj = Record<string, unknown>;
