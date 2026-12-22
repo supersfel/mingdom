@@ -22,13 +22,14 @@ import {
   pauseCustomers,
   perfectBonusMs,
   rescue,
+  rollDay,
   spawnCustomer,
 } from './game/state.ts';
 import { buzz } from './embed.ts';
 import { ModeChoice } from './ModeChoice.tsx';
 import { useDevice } from './useDevice.ts';
 import { useFold } from './useFold.ts';
-import { useGame } from './useGame.ts';
+import { today, useGame } from './useGame.ts';
 import { useInstall } from './useInstall.ts';
 
 export function App() {
@@ -99,15 +100,17 @@ export function App() {
       const t = Date.now();
       const dt = Math.max(0, t - lastTick.current);
       lastTick.current = t;
+      // Phones keep the app open for days: the date can change under a running shop (#716).
+      const day = today();
       if (gameRef.current.mold.closedAt !== null || foldedRef.current) {
         lastSpawn.current += dt;
-        update((g) => pauseCustomers(g, dt));
+        update((g) => pauseCustomers(rollDay(g, day), dt));
         return;
       }
       const spawn = t - lastSpawn.current >= nextCustomerInMs(gameRef.current);
       if (spawn) lastSpawn.current = t;
       update((g) => {
-        const stayed = rescue(dropImpatient(g, t));
+        const stayed = rescue(dropImpatient(rollDay(g, day), t));
         return spawn ? spawnCustomer(stayed, t, Math.random) : stayed;
       });
     }, 1000);
