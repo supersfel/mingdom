@@ -342,3 +342,27 @@ describe('a "pick one" line filled by my pick (#710)', () => {
     for (const r of picks) expect(r.end).toBeLessThanOrEqual(22 * 60);
   });
 });
+
+describe('more picks than the day holds (#712)', () => {
+  it('marks a place that would start late at night or end past midnight as not fitting', () => {
+    const rows = scheduleDay(
+      ['long', 'late'],
+      [place('long', { stay: 600, slot: 'morning' }), place('late', { stay: 60, slot: 'morning' })],
+      '2027-01-13',
+      '13:00',
+    );
+    expect(rows[0]?.overflow).toBeFalsy();
+    expect(rows[1]?.overflow).toBe(true);
+    expect(rows[1]?.warn).toMatch(/하루에 다 못 들어가요/);
+  });
+  it('keeps a normal evening place as it is', () => {
+    const rows = scheduleDay(
+      ['night'],
+      [place('night', { stay: 90, slot: 'night' })],
+      '2027-01-13',
+      '09:30',
+    );
+    expect(rows[0]?.overflow).toBeFalsy();
+    expect(rows[0]?.warn).toBeFalsy();
+  });
+});

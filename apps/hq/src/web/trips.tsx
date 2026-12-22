@@ -841,8 +841,8 @@ function ScheduleView({
           )
         ) : null}
         <span className="course-item__time-col">
-          {row ? timeText(row.start) : ''}
-          <small>{row ? `~${timeText(row.end)}` : ''}</small>
+          {row ? (row.overflow ? '—' : timeText(row.start)) : ''}
+          <small>{row && !row.overflow ? `~${timeText(row.end)}` : ''}</small>
         </span>
         <span className="tl-dot course-item__num" aria-hidden="true">
           {n}
@@ -1410,7 +1410,8 @@ function ScheduleView({
                           </li>
                         ) : (
                           <li key={r.row.id}>
-                            <span>{timeText(r.row.start)}</span> {byId.get(r.row.id)?.name}
+                            <span>{r.row.overflow ? '—' : timeText(r.row.start)}</span>{' '}
+                            {byId.get(r.row.id)?.name}
                           </li>
                         ),
                       )}
