@@ -397,7 +397,10 @@ function Candidates({
   );
   const wide = useWide();
   // Fold open: the right panel always shows something, the first place until one is tapped.
-  const opened = places.find((p) => p.id === openId) ?? (wide ? ranked[0] : undefined);
+  // 지금 근처 (#739): the nearest one found, not a place two hours away.
+  const [nearest, setNearest] = useState<string | null>(null);
+  const first = near ? places.find((p) => p.id === nearest) : ranked[0];
+  const opened = places.find((p) => p.id === openId) ?? (wide ? first : undefined);
   return (
     <div className="trip-split">
       <section className="places" aria-label="후보 장소">
@@ -471,6 +474,7 @@ function Candidates({
             budgets={budgets}
             openId={openId}
             onOpen={(id) => setOpenId(openId === id ? null : id)}
+            onNearest={setNearest}
           />
         ) : view === 'map' ? (
           <PinsView places={places} picks={picks} selected={openId} onSelect={setOpenId} />
@@ -577,6 +581,7 @@ function NearbyView({
   budgets,
   openId,
   onOpen,
+  onNearest,
 }: {
   places: Place[];
   date: string;
@@ -584,6 +589,8 @@ function NearbyView({
   budgets: DayBudget[];
   openId: string | null;
   onOpen: (id: string) => void;
+  /** The closest open place, or null: fills the side panel. */
+  onNearest: (id: string | null) => void;
 }) {
   type Where = { lat: number; lng: number; label: string };
   const [where, setWhere] = useState<Where | null>(null);
@@ -604,6 +611,8 @@ function NearbyView({
   const now = minutesNow();
   const list = where ? nearby(places, where, date, now) : [];
   const far = where ? nearestKm(places, where) > 50 : false;
+  const nearestId = far ? null : (list[0]?.place.id ?? null);
+  useEffect(() => onNearest(nearestId), [nearestId, onNearest]);
   return (
     <section className="nearby" aria-label="근처">
       <div className="nearby__bar">
