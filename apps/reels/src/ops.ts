@@ -7,12 +7,13 @@
 import type { Format } from './script.ts';
 import { UPLOAD_GAP_MS } from './youtube.ts';
 
-export const FORMATS: readonly Format[] = ['card', 'story', 'top3', 'toon'];
+export const FORMATS: readonly Format[] = ['card', 'story', 'top3', 'toon', 'life'];
 export const FORMAT_LABEL: Record<Format, string> = {
   card: '이슈 정리',
   story: '썰',
   top3: 'TOP3',
   toon: '만화 썰',
+  life: '실화 인물',
 };
 
 export interface Gate {
@@ -58,6 +59,11 @@ export interface ChannelMetrics {
   subs: number;
   uploads90: number;
   views90: number;
+  /**
+   * Views that went past the first moments. YouTube counts every start as a view, but the
+   * partner program and pay use these (#749). Lags 2-3 days; missing when it could not be read.
+   */
+  engaged90?: number;
   watchHours365: number;
   /** Daily averages over the last 28 days. */
   pace: { subsPerDay: number; viewsPerDay: number; hoursPerDay: number };
@@ -80,14 +86,17 @@ const daysTo = (have: number, need: number, perDay: number) =>
   have >= need ? 0 : perDay > 0 ? Math.ceil((need - have) / perDay) : Infinity;
 
 export function yppProgress(m: ChannelMetrics, g: Gate): Progress {
-  const viewsOk = m.views90 >= g.shortsViews90;
+  // Views that count toward the gate, and their pace scaled the same way.
+  const views = m.engaged90 ?? m.views90;
+  const perDay = m.views90 > 0 ? m.pace.viewsPerDay * (views / m.views90) : m.pace.viewsPerDay;
+  const viewsOk = views >= g.shortsViews90;
   const hoursOk = m.watchHours365 >= g.watchHours365;
   const met = m.subs >= g.subs && m.uploads90 >= g.uploads90 && (viewsOk || hoursOk);
   // A rough line: rolling windows also drop old days, so this is optimistic early on.
   const eta = Math.max(
     daysTo(m.subs, g.subs, m.pace.subsPerDay),
     Math.min(
-      daysTo(m.views90, g.shortsViews90, m.pace.viewsPerDay),
+      daysTo(views, g.shortsViews90, perDay),
       daysTo(m.watchHours365, g.watchHours365, m.pace.hoursPerDay),
     ),
   );
@@ -95,7 +104,7 @@ export function yppProgress(m: ChannelMetrics, g: Gate): Progress {
     gate: g.id,
     label: g.label,
     subs: share(m.subs, g.subs),
-    views: share(m.views90, g.shortsViews90),
+    views: share(views, g.shortsViews90),
     hours: share(m.watchHours365, g.watchHours365),
     met,
     etaDays: met ? 0 : Number.isFinite(eta) ? eta : null,
@@ -134,6 +143,10 @@ export interface VideoPerf {
   avgViewPct: number;
   avgViewSec: number;
   subsGained: number;
+  /** Views that stayed past the first moments (Analytics engagedViews); missing until known. */
+  engaged?: number;
+  /** Analytics' own view count, the base for `engaged` (live counts run 2-3 days ahead). */
+  counted?: number;
 }
 
 export interface Analysis {
@@ -230,6 +243,15 @@ export function analyzeVideos(videos: VideoPerf[]): Analysis {
       `아직 ${MATURE_DAYS}일 지난 영상이 ${mature.length}개라 판단하기 일러요 (최소 ${MIN_SAMPLE}개). 주기·형식은 그대로 두고 데이터를 모아요.`,
     );
   }
+  const watched = mature.filter((v) => v.engaged !== undefined);
+  const starts = watched.reduce((t, v) => t + (v.counted ?? v.views), 0);
+  if (watched.length >= MIN_SAMPLE && starts > 0) {
+    const stay = watched.reduce((t, v) => t + v.engaged!, 0) / starts;
+    if (stay < 0.5)
+      findings.push(
+        `본 사람 비율 ${Math.round(stay * 100)}%: 나머지는 첫 화면에서 바로 넘겼어요. 비중·투표보다 첫 화면(사진·첫 문장)을 먼저 바꿔요.`,
+      );
+  }
   if (mature.length) {
     const pct = median(mature.map((v) => v.avgViewPct));
     if (pct < 70)
@@ -281,7 +303,7 @@ export interface Strategy {
 export const DEFAULT_STRATEGY: Strategy = {
   perDay: 1,
   // TOP3 out (사용자 2026-12-15 + 조회 244·1회): one story with a hook holds people.
-  formats: { story: 0.8, card: 0.2, top3: 0, toon: 0 },
+  formats: { story: 0.8, card: 0.2, top3: 0, toon: 0, life: 0 },
   experiments: [],
   log: [],
 };
@@ -396,7 +418,7 @@ export function parseDecide(args: string[]): Decision {
   if (perDay !== undefined) out.perDay = Number(perDay);
   const formats = get('--formats')[0];
   if (formats !== undefined) {
-    const f = { card: 0, story: 0, top3: 0, toon: 0 } as Record<Format, number>;
+    const f = { card: 0, story: 0, top3: 0, toon: 0, life: 0 } as Record<Format, number>;
     for (const part of formats.split(',')) {
       const [k = '', v = ''] = part.split('=');
       if (!(FORMATS as readonly string[]).includes(k)) throw new Error(`모르는 형식이에요: ${k}`);

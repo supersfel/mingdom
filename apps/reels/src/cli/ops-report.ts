@@ -48,7 +48,12 @@ const token = await accessToken();
 const sum = async (startDate: string, metrics: string) =>
   rowsFromReport(await analyticsReport(token, { startDate, endDate: today, metrics }))[0] ?? {};
 
-const [chan, d90, d365, d28, perVideo, releases] = await Promise.all([
+const noEngaged = (e: unknown) => {
+  console.error(`ops: engaged views unavailable (${String(e)})`);
+  return null;
+};
+
+const [chan, d90, d365, d28, perVideo, engagedRows, engaged90, releases] = await Promise.all([
   channelStats(token),
   sum(ago(90), 'views'),
   sum(ago(365), 'estimatedMinutesWatched'),
@@ -62,6 +67,16 @@ const [chan, d90, d365, d28, perVideo, releases] = await Promise.all([
     sort: '-views',
     maxResults: '200',
   }),
+  // Apart from the rest: if YouTube refuses this metric the report still goes out (#749).
+  analyticsReport(token, {
+    startDate: '2026-01-01',
+    endDate: today,
+    dimensions: 'video',
+    metrics: 'views,engagedViews',
+    sort: '-views',
+    maxResults: '200',
+  }).catch(noEngaged),
+  sum(ago(90), 'engagedViews').catch(noEngaged),
   listReleases<Release>(),
 ]);
 
@@ -72,6 +87,7 @@ const reels = releases
     return up ? [{ r, up, meta: readMeta(r.body ?? '') }] : [];
   });
 const byId = new Map(rowsFromReport(perVideo).map((row) => [String(row.video), row]));
+const engagedById = new Map(rowsFromReport(engagedRows).map((row) => [String(row.video), row]));
 // Near-real-time counts (Analytics lags 2-3 days, #430). 1 quota unit per 50 videos.
 const live = reels.length
   ? statsFromApi(
@@ -106,6 +122,7 @@ const viewers = await (async () => {
 
 const videos: VideoPerf[] = reels.map(({ r, up, meta }) => {
   const row = byId.get(up.youtube) ?? {};
+  const kept = engagedById.get(up.youtube);
   const perf = withLive(
     {
       id: up.youtube,
@@ -122,6 +139,7 @@ const videos: VideoPerf[] = reels.map(({ r, up, meta }) => {
       avgViewPct: num(row.averageViewPercentage),
       avgViewSec: num(row.averageViewDuration),
       subsGained: num(row.subscribersGained),
+      ...(kept ? { engaged: num(kept.engagedViews), counted: num(kept.views) } : {}),
     },
     live[up.youtube],
   );
@@ -141,6 +159,7 @@ const channel: ChannelMetrics = liveChannel(
     // Every upload here is a Short, so channel views ≈ Shorts views (YouTube's "qualified" count
     // can be a little lower).
     views90: num(d90.views),
+    ...(engaged90 && 'engagedViews' in engaged90 ? { engaged90: num(engaged90.engagedViews) } : {}),
     watchHours365: Math.round(num(d365.estimatedMinutesWatched) / 60),
     pace: {
       subsPerDay: (num(d28.subscribersGained) - num(d28.subscribersLost)) / 28,

@@ -4,7 +4,7 @@ import { duplicateBlock, publishBlock, toonBlocked, withSlot } from '../recent.t
 import { checkScript, lengthError, SAMPLES, type Script } from '../script.ts';
 import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
 import { loadStrategy } from './ops-store.ts';
-import { findPhotos } from './photos.ts';
+import { findCommons, findPhotos } from './photos.ts';
 import { drawToon } from './toon-art.ts';
 import { publish } from './publish.ts';
 import { claimSlot, recent, releaseSlot, toonTries } from './recent.ts';
@@ -12,7 +12,13 @@ import { render } from './render.ts';
 import { speak } from './speak.ts';
 import { thumbAt } from '../track.ts';
 
-const COMPOSITION = { card: 'Card', story: 'Story', top3: 'Top3', toon: 'Toon' } as const;
+const COMPOSITION = {
+  card: 'Card',
+  story: 'Story',
+  top3: 'Top3',
+  toon: 'Toon',
+  life: 'Life',
+} as const;
 
 /** Why this automatic reel must not go out now (day plan or slot already filled, #547), else null. */
 async function quotaBlock(): Promise<string | null> {
@@ -75,7 +81,9 @@ async function build(
   const photos =
     script.format === 'toon'
       ? await drawToon(script, dir, { draw: !opts.publish || (await canDraw()) })
-      : await findPhotos(script, dir);
+      : script.format === 'life'
+        ? await findCommons(script, dir)
+        : await findPhotos(script, dir);
   const track = await speak(script, dir, opts);
   // The estimate is rough; the real voice decides. Too long → no render, shorten the script.
   const tooLong = lengthError(track.duration, script.format, { real: true });

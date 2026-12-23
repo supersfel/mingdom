@@ -173,6 +173,7 @@ const FORMAT_LABELS = new Map([
   ['card', '이슈 정리'],
   ['story', '썰'],
   ['toon', '만화 썰'],
+  ['life', '실화 인물'],
   ['top3', 'TOP3'],
 ]);
 

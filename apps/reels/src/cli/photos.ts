@@ -13,6 +13,7 @@ import {
   previewLine,
   previewSummary,
 } from '../photos.ts';
+import { commonsUrl, pickCommons } from '../commons.ts';
 import type { Script } from '../script.ts';
 import {
   bigIllustUrl,
@@ -162,6 +163,57 @@ export async function findPhotos(script: Script, dir: string): Promise<Photos> {
   );
 }
 
+const lifeShots = (script: Script) => [
+  { key: 'hook', title: script.hook.photo },
+  ...script.lines.map((l, i) => ({ key: `line${i}`, title: l.photo })),
+];
+
+/** Wikimedia answers 429 to quick bursts: one request at a time, waiting when asked to. */
+async function wiki(url: string): Promise<Response> {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(url, {
+      headers: { 'user-agent': UA },
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (res.ok || attempt >= 3 || (res.status !== 429 && res.status < 500)) return res;
+    await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+  }
+}
+
+async function commonsPhoto(title: string) {
+  const res = await wiki(commonsUrl(title));
+  if (!res.ok) throw new Error(`사진 정보를 못 받았어요 (${res.status}): ${title}`);
+  const pick = pickCommons(await res.json());
+  if (!pick) throw new Error(`쓸 수 없는 사진이에요 (없음·너무 작음·라이선스): ${title}`);
+  return pick;
+}
+
+/**
+ * The exact photos of a life reel (#749). Unlike a search, a missing one stops the run: a true
+ * story must not go out over the wrong picture or a blank frame.
+ */
+export async function findCommons(script: Script, dir: string): Promise<Photos> {
+  await mkdir(join(dir, 'img'), { recursive: true });
+  const photos: Photos = {};
+  const saved = new Map<string, Photos[string]>();
+  for (const { key, title } of lifeShots(script)) {
+    if (!title) continue;
+    let photo = saved.get(title);
+    if (!photo) {
+      const pick = await commonsPhoto(title);
+      const res = await wiki(pick.url);
+      const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
+      if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${title}`);
+      const file = `img/${String(saved.size).padStart(2, '0')}.${ext}`;
+      await writeFile(join(dir, file), Buffer.from(await res.arrayBuffer()));
+      photo = { file, credit: pick.credit };
+      saved.set(title, photo);
+    }
+    photos[key] = photo;
+  }
+  return photos;
+}
+
 /**
  * Dry run before the workflow (#538): which drawing each beat would get, without downloading.
  * The workflow uploads to YouTube in the same run, so a wrong picture must be caught here.
@@ -169,6 +221,18 @@ export async function findPhotos(script: Script, dir: string): Promise<Photos> {
 export async function previewPics(script: Script): Promise<string[]> {
   const used = new Set<string>();
   const out: string[] = [];
+  if (script.format === 'life') {
+    for (const { key, title } of lifeShots(script)) {
+      if (!title) continue;
+      const found = await commonsPhoto(title).catch((e: Error) => e);
+      out.push(
+        found instanceof Error
+          ? `${key}: ${title} → 검색 실패: ${found.message}`
+          : `${key}: ${title} → ${found.credit} ${found.url}`,
+      );
+    }
+    return out;
+  }
   for (const { key, query } of photoQueries(script)) {
     if (!isJapanese(query)) {
       out.push(`${key}: ${query} → (사진 검색, 미리보기 없음)`);

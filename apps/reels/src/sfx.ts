@@ -56,7 +56,9 @@ export function toneWav({ from, to, ms, volume }: Tone): Uint8Array {
 }
 
 /** When each effect plays: a pop as each story line (or the ending) appears, a tick per comment. */
-export function sfxCues(track: Track): { at: number; kind: SfxKind }[] {
+export function sfxCues(track: Track, format = ''): { at: number; kind: SfxKind }[] {
+  // Pops under a true story sound like a joke (#749).
+  if (format === 'life') return [];
   return track.clips
     .filter((c, i) => i > 0 && c.file)
     .map((c) => ({ at: c.start, kind: c.key.startsWith('reaction') ? 'tick' : 'pop' }));
