@@ -163,6 +163,15 @@ describe('previewSummary (#708: 클라우드에서도 그림 미리 보기)', ()
     expect(text).toContain('문제 0개');
   });
 
+  it('그림 주소를 함께 적어 글씨가 있는 그림인지 열어 볼 수 있다 (#741)', async () => {
+    const { previewLine } = await import('./photos.ts');
+    const url = 'https://blogger.googleusercontent.com/img/b/x/s72-c/oseibo_man.png';
+    expect(previewLine('hook', 'お歳暮', { title: 'お歳暮を渡す人のイラスト', url })).toBe(
+      'hook: お歳暮 → お歳暮を渡す人のイラスト https://blogger.googleusercontent.com/img/b/x/s800/oseibo_man.png',
+    );
+    expect(previewLine('b1', '投票')).toBe('b1: 投票 → 맞는 그림 없음 → 검색어를 바꿔 주세요');
+  });
+
   it('그림이 없거나 검색이 실패한 장면 수를 센다', async () => {
     const { previewSummary } = await import('./photos.ts');
     const text = previewSummary([
