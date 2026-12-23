@@ -48,6 +48,8 @@ cat out/ops/strategy.json   # 하루 개수(perDay)·형식 비중(formats)·실
 - **마지막 결정이 2일 이상 전이면 개선 회차를 먼저 한다** (#627): `.claude/skills/reels-ops` 절차대로 확인·분석하고 `ops:decide`로 결정을 기록한다. 그 뒤 새 strategy.json으로 오늘 릴스를 만든다.
 - 유튜브 연결 전(`not connected`)이면 건너뛴다. 인스타·틱톡 수치는 `.claude/skills/reels-stats`.
 
+> **`next`가 `life`면(지금 기본, #749)** 2·3번 대신 `pnpm -s stock`이 알려 주는 대본을 4번에서 바로 만든다. 재고가 없으면 reels-cloud 2-1번대로. PC가 만들지 말지는 아래 2번의 "클라우드가 주 담당" 규칙을 그대로 따른다.
+
 ## 2. 주제 고르기 (auto)
 
 ```bash

@@ -1,11 +1,11 @@
 import { resolve } from 'node:path';
 import { SAMPLES, type Format } from '../script.ts';
 import { fakeTrack } from '../track.ts';
-import { findPhotos } from './photos.ts';
+import { findCommons, findPhotos } from './photos.ts';
 import { stills } from './render.ts';
 
 /**
- * Usage: render-sample <Card|Story|Top3> <seconds,comma> [--photos] → out/stills/*.png
+ * Usage: render-sample <Card|Story|Top3|Toon|Life> <seconds,comma> [--photos] → out/stills/*.png
  * `--photos` looks up real photos for the sample first (needs the internet).
  * `--title <text>` swaps the sample title, which picks a different look (#296).
  */
@@ -18,7 +18,8 @@ let props: Record<string, unknown> = at > 0 ? { script, track: fakeTrack(script)
 let publicDir: string | undefined;
 if (process.argv.includes('--photos')) {
   publicDir = resolve(`out/photos-${format}`);
-  props = { script, track: fakeTrack(script), photos: await findPhotos(script, publicDir) };
+  const find = format === 'life' ? findCommons : findPhotos;
+  props = { script, track: fakeTrack(script), photos: await find(script, publicDir) };
 }
 const out = at > 0 ? `out/stills-${process.argv[at + 1]}` : 'out/stills';
 console.log((await stills(id, out, secs, props, publicDir)).join('\n'));

@@ -275,7 +275,7 @@ describe('decide (#423)', () => {
     ]);
     expect(d).toEqual({
       perDay: 2,
-      formats: { story: 0.6, card: 0.3, top3: 0.1, toon: 0 },
+      formats: { story: 0.6, card: 0.3, top3: 0.1, toon: 0, life: 0 },
       experiments: ['훅을 질문형으로'],
       decision: '하루 2개',
       why: '지속률 90%',

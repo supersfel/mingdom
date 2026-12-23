@@ -1,5 +1,5 @@
-import { SYLLABLES_PER_SECOND, type Script } from './script.ts';
-import { PACE } from './theme.ts';
+import type { Script } from './script.ts';
+import { PACE, paceOf } from './theme.ts';
 import { segmentsOf, timeline, type Word } from './voice.ts';
 
 /** The voice for one reel: one clip per segment, placed on the reel's clock. */
@@ -14,21 +14,19 @@ export const clipOf = (t: Track, key: string) => t.clips.find((c) => c.key === k
 
 /** A made-up voice track (the script estimate's speed) so a reel can be previewed before it is spoken. */
 export function fakeTrack(s: Script): Track {
+  const pace = paceOf(s.format);
   const segs = segmentsOf(s).map((seg) => {
     let t = 0.1;
     const words = seg.text
       .split(/\s+/)
       .filter(Boolean)
       .map((text) => {
-        const d = Math.max(
-          0.18,
-          text.replace(/[^0-9A-Za-z가-힣]/g, '').length / SYLLABLES_PER_SECOND,
-        );
+        const d = Math.max(0.18, text.replace(/[^0-9A-Za-z가-힣]/g, '').length / pace.syllables);
         const w = { text, start: t, end: t + d };
         t += d + 0.05;
         return w;
       });
-    return { key: seg.key, words, length: t + PACE.tail };
+    return { key: seg.key, words, length: t + pace.tail };
   });
   const placed = timeline(
     segs.map((x) => x.length),

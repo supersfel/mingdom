@@ -1,11 +1,12 @@
 import { SOURCES, stale } from './collect/sources.ts';
 import { isJapanese, MAX_PICS } from './illust.ts';
+import { paceOf } from './theme.ts';
 import { toonErrors, type Art } from './toon.ts';
 /**
  * The script Claude writes for one reel. The renderer only ever draws what is in here,
  * so the checks below are what keeps a reel short, readable and on time.
  */
-export type Format = 'card' | 'story' | 'top3' | 'toon';
+export type Format = 'card' | 'story' | 'top3' | 'toon' | 'life';
 
 export interface Line {
   /** What the voice says. */
@@ -18,6 +19,18 @@ export interface Line {
   mark?: string;
   /** Toon reels (#545): the panel drawn while this line is said. */
   art?: Art;
+  /** Life reels (#749): exact Wikimedia Commons file, e.g. "File:Sohn Kee-chung 1936b.jpg". */
+  photo?: string;
+  /** Which part of the photo to keep in frame, CSS object-position ("50% 20%"). */
+  focus?: string;
+  /** Close-up on `focus`: 1 (whole width) to 3. */
+  zoom?: number;
+}
+
+/** Where a claim in a life reel was checked. */
+export interface Fact {
+  claim: string;
+  url: string;
 }
 
 export interface Script {
@@ -25,7 +38,14 @@ export interface Script {
   /** For the app list, max 40 characters. */
   title: string;
   /** First second: one punchy sentence and the words to paint yellow. */
-  hook: { text: string; highlight: string; pic?: string };
+  hook: {
+    text: string;
+    highlight: string;
+    pic?: string;
+    photo?: string;
+    focus?: string;
+    zoom?: number;
+  };
   lines: Line[];
   /**
    * The community post, drawn like a capture right after the hook (#303): the site, its real
@@ -33,6 +53,10 @@ export interface Script {
    * may still carry it (our own words, never copied).
    */
   post?: { site: string; title: string; summary?: string; comments?: number };
+  /** Life reels: name and years on the photo, e.g. "손기정 (1912~2002)". */
+  who?: string;
+  /** Life reels: what was checked, and where (two sites or more). */
+  facts?: Fact[];
   /** Card reels: what people said, summarized in our own words (never quoted). */
   reactions?: { text: string; reply?: boolean }[];
   /** TOP3 reels: rank 1..3, the third is revealed last. */
@@ -71,12 +95,14 @@ export const voteSay = (v: Vote) => `${v.question} ${v.a}면 1, ${v.b}면 2. 댓
 export const voteFirst = (s: Pick<Script, 'format' | 'vote'>): boolean =>
   s.vote !== undefined && (s.format === 'card' || s.format === 'story');
 
-const FORMATS: readonly Format[] = ['card', 'story', 'top3', 'toon'];
+const FORMATS: readonly Format[] = ['card', 'story', 'top3', 'toon', 'life'];
 /** Syllables per second of a finished reel, pauses included (measured 2026-12-08 at +50%/+62%, #315). */
 export const SYLLABLES_PER_SECOND = 8;
 export const LIMITS = {
   hook: 26,
   show: 24,
+  /** Two lines under the photo. */
+  lifeShow: 34,
   title: 40,
   reaction: 40,
   pic: 40,
@@ -93,7 +119,9 @@ export const LIMITS = {
  * Longest reel per format. Stories ran 26~29s and lost people at 12~20s (지속률 중앙값 56.8%)
  * while ~25s cards held 84.3% (ops.json 2026-12-20, #658), so stories stop at 25s.
  */
-const MAX_SECONDS: Partial<Record<Format, number>> = { story: 25 };
+const MAX_SECONDS: Partial<Record<Format, number>> = { story: 25, life: 60 };
+/** A life needs room to turn; the channels that grow with them run ~60s (#749). */
+const MIN_SECONDS: Partial<Record<Format, number>> = { life: 35 };
 export const maxSecondsFor = (format: Format): number => MAX_SECONDS[format] ?? LIMITS.maxSeconds;
 /**
  * The real voice runs 0~3s over the estimate (tail, pauses): slack so a story that passed the
@@ -116,7 +144,7 @@ export function estimateSeconds(s: Script): number {
   const n = spoken(s)
     .join('')
     .replace(/[^0-9A-Za-z가-힣]/g, '').length;
-  return n / SYLLABLES_PER_SECOND;
+  return n / paceOf(s.format).syllables;
 }
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null;
@@ -126,7 +154,9 @@ const isStr = (x: unknown): x is string => typeof x === 'string' && x.trim().len
 export function checkScript(x: unknown): string[] {
   if (!isObj(x)) return ['대본이 객체가 아니에요'];
   const errors: string[] = [];
-  if (!FORMATS.includes(x.format as Format)) errors.push('형식은 card·story·top3·toon 중 하나예요');
+  const showMax = x.format === 'life' ? LIMITS.lifeShow : LIMITS.show;
+  if (!FORMATS.includes(x.format as Format))
+    errors.push('형식은 card·story·top3·toon·life 중 하나예요');
   if (!isStr(x.title) || x.title.length > LIMITS.title)
     errors.push(`제목은 ${LIMITS.title}자 이하`);
   const hook = x.hook;
@@ -149,8 +179,8 @@ export function checkScript(x: unknown): string[] {
   else
     for (const [i, l] of (x.lines as unknown[]).entries()) {
       if (!isObj(l) || !isStr(l.say)) errors.push(`${i + 1}번째 줄에 말할 내용이 없어요`);
-      else if (isStr(l.show) && l.show.length > LIMITS.show)
-        errors.push(`${i + 1}번째 줄 화면 글자는 ${LIMITS.show}자 이하`);
+      else if (isStr(l.show) && l.show.length > showMax)
+        errors.push(`${i + 1}번째 줄 화면 글자는 ${showMax}자 이하`);
       else if (
         l.mark !== undefined &&
         (!isStr(l.mark) || !String(l.show ?? l.say).includes(l.mark))
@@ -179,7 +209,8 @@ export function checkScript(x: unknown): string[] {
   // いらすとや allows 20 illustrations per video; stay well under (#316).
   if (new Set(pics).size > MAX_PICS) errors.push(`그림은 한 영상에 ${MAX_PICS}개까지예요`);
   // The concept (#277): every reel ends on a 1 vs 2 vote; TOP3 too, e.g. "1위 vs 3위" (#476).
-  if (x.vote === undefined) errors.push('1 vs 2 투표가 꼭 있어야 해요');
+  // A real person's life is not something to vote on (#749).
+  if (x.vote === undefined && x.format !== 'life') errors.push('1 vs 2 투표가 꼭 있어야 해요');
   if (x.vote !== undefined) {
     const v = x.vote;
     const ok =
@@ -242,6 +273,7 @@ export function checkScript(x: unknown): string[] {
     errors.push(...toonErrors(x as unknown as Script));
     if (pics.length) errors.push('만화형은 그림 검색어(pic) 대신 컷마다 art를 써요');
   }
+  if (x.format === 'life') errors.push(...lifeErrors(x));
   if (x.format === 'top3') {
     const items = x.items;
     const ranks = Array.isArray(items) ? items.map((i) => (isObj(i) ? i.rank : 0)).sort() : [];
@@ -259,6 +291,55 @@ export function checkScript(x: unknown): string[] {
   return errors;
 }
 
+const host = (url: unknown): string | null => {
+  try {
+    const u = new URL(String(url));
+    return u.protocol === 'https:' ? u.hostname.replace(/^www\./, '') : null;
+  } catch {
+    return null;
+  }
+};
+const COMMONS_FILE = /^File:[^|#<>[\]{}]+\.(jpe?g|png)$/i;
+const FOCUS = /^\d{1,3}% \d{1,3}%$/;
+const LIFE_MIN_PHOTOS = 3;
+
+/** A true story about a real person: named, checked in two places, shown in real photos (#749). */
+function lifeErrors(x: Record<string, unknown>): string[] {
+  const errors: string[] = [];
+  if (!isStr(x.who) || x.who.length > 30) errors.push('인물 이름(who)이 필요해요: 30자 이하');
+  const facts = Array.isArray(x.facts) ? x.facts : [];
+  const hosts = facts.map((f) => (isObj(f) && isStr(f.claim) ? host(f.url) : null));
+  if (facts.length < 3 || hosts.includes(null))
+    errors.push('근거(facts)가 3개 이상 필요해요: 확인한 내용과 https 주소');
+  else if (new Set(hosts).size < 2) errors.push('근거는 서로 다른 사이트 2곳 이상에서');
+  const shots = [x.hook, ...(Array.isArray(x.lines) ? x.lines : [])].filter(isObj);
+  const photos = shots.map((s) => s.photo).filter((p) => p !== undefined);
+  if (!isObj(x.hook) || !isStr(x.hook.photo)) errors.push('첫 화면(hook)에 실제 사진이 필요해요');
+  if (photos.some((p) => !isStr(p) || !COMMONS_FILE.test(p)))
+    errors.push('사진은 위키미디어 공용 파일 이름으로: "File:….jpg"');
+  if (new Set(photos).size < LIFE_MIN_PHOTOS)
+    errors.push(`서로 다른 사진이 ${LIFE_MIN_PHOTOS}장 이상 필요해요`);
+  if (shots.some((s) => s.focus !== undefined && !(isStr(s.focus) && FOCUS.test(s.focus))))
+    errors.push('focus는 "50% 20%" 모양이에요');
+  if (
+    shots.some(
+      (s) =>
+        s.zoom !== undefined &&
+        !(Number(s.zoom) >= 1 && Number(s.zoom) <= 3 && typeof s.zoom === 'number'),
+    )
+  )
+    errors.push('zoom은 1~3 숫자예요');
+  // One picture held too long is where people leave.
+  const still = shots.map(
+    (s) => s.photo === undefined && s.focus === undefined && s.zoom === undefined,
+  );
+  if (still.some((s, i) => s && still[i + 1] && still[i + 2]))
+    errors.push('같은 화면이 세 줄 넘게 이어져요: photo·focus·zoom 중 하나를 바꿔 주세요');
+  if (shots.some((s) => s.pic !== undefined))
+    errors.push('실화 인물은 검색 그림(pic) 대신 photo를 써요');
+  return errors;
+}
+
 /** The length rule, for the estimate and again for the real voice track (make, before rendering). */
 export function lengthError(
   seconds: number,
@@ -266,13 +347,130 @@ export function lengthError(
   opts: { real?: boolean } = {},
 ): string | null {
   const max = maxSecondsFor(format);
-  const allowed = opts.real ? Math.min(max + REAL_SLACK, LIMITS.maxSeconds) : max;
-  if (seconds >= LIMITS.minSeconds && seconds <= allowed) return null;
-  return `길이가 ${Math.round(seconds)}초예요. ${LIMITS.minSeconds}~${max}초로 맞춰 주세요 (본문 줄·댓글을 줄이거나 짧게)`;
+  const min = MIN_SECONDS[format] ?? LIMITS.minSeconds;
+  const cap = Math.max(max, LIMITS.maxSeconds);
+  const allowed = opts.real ? Math.min(max + REAL_SLACK, cap) : max;
+  if (seconds >= min && seconds <= allowed) return null;
+  return `길이가 ${Math.round(seconds)}초예요. ${min}~${max}초로 맞춰 주세요 (본문 줄·댓글을 줄이거나 짧게)`;
 }
 
 /** Hand-written examples (made-up topics) for tests and renderer previews. */
 export const SAMPLES: Record<Format, Script> = {
+  life: {
+    format: 'life',
+    title: '금메달 따고 고개 숙인 남자, 56년 뒤 벌어진 일',
+    who: '손기정 (1912~2002)',
+    hook: {
+      text: '금메달 따고 고개 숙인 남자',
+      highlight: '고개 숙인',
+      photo: 'File:Sohn Kee-chung (Kitei Son) Medal Ceremony 1936 Summer Olympics.jpg',
+      focus: '50% 0%',
+    },
+    lines: [
+      {
+        say: '1936년 베를린, 마라톤 결승선을 가장 먼저 끊은 조선 청년.',
+        show: '1936년 베를린, 가장 먼저 들어온 조선 청년',
+        mark: '조선 청년',
+        photo:
+          'File:Korean-Sohn-Kee-Chung-in-goal-during-the-1936-Summer-Olympics-352112398912.jpg',
+        focus: '50% 0%',
+      },
+      {
+        say: '그런데 시상대에 선 그는, 웃지 않았습니다.',
+        show: '그런데 그는 웃지 않았습니다',
+        mark: '웃지 않았습니다',
+        photo: 'File:Sohn Kee-chung (Kitei Son) Medal Ceremony 1936 Summer Olympics.jpg',
+        focus: '45% 0%',
+        zoom: 1.7,
+      },
+      {
+        say: '나라를 빼앗겨, 가슴에 일장기를 달고 뛰어야 했거든요.',
+        show: '가슴에 일장기를 달고 뛰어야 했거든요',
+        mark: '일장기',
+        focus: '52% 58%',
+        zoom: 1.8,
+      },
+      {
+        say: '그는 상으로 받은 묘목을 끌어안아, 그 가슴을 가리려 했습니다.',
+        show: '상으로 받은 묘목으로 가슴을 가리려 했습니다',
+        mark: '가리려 했습니다',
+        focus: '60% 40%',
+        zoom: 1.1,
+      },
+      {
+        say: '그리고 사인을 해 달라는 사람들에게는, 한글로 적었죠.',
+        show: '사인은 한글로 적었죠',
+        mark: '한글로',
+        photo: 'File:Sohn Kee-chung and Ernie Harper 1936.jpg',
+        focus: '50% 0%',
+      },
+      {
+        say: '손기정. 그 옆에는, 코리안.',
+        show: '"손긔졍, KOREAN"',
+        mark: 'KOREAN',
+        photo: 'File:Sohn Kee-chung 1936b.jpg',
+        focus: '20% 60%',
+        zoom: 1.5,
+      },
+      {
+        say: '고국의 신문은 사진에서 일장기를 지워 버렸고, 그 대가로 발행이 멈췄습니다.',
+        show: '신문은 일장기를 지웠고, 발행이 멈췄습니다',
+        mark: '발행이 멈췄습니다',
+        photo: 'File:Japanese flag erasure incident by Dong-a Ilbo on 25 August 1936.jpg',
+        focus: '50% 8%',
+      },
+      {
+        say: '세월이 흘러 1992년 8월 9일, 바르셀로나.',
+        show: '1992년 8월 9일, 바르셀로나',
+        mark: '8월 9일',
+        photo: 'File:Sohn Kee-chung (Kitei Son) Marathon 1936 Summer Olympics.jpg',
+        focus: '50% 0%',
+      },
+      {
+        say: '백발이 된 그가 지켜보는 앞에서, 황영조가 1등으로 들어옵니다.',
+        show: '백발이 된 그 앞에서, 황영조가 1등으로',
+        mark: '황영조',
+        focus: '50% 5%',
+        zoom: 1.6,
+      },
+      {
+        say: '이번에는, 가슴에 태극기를 달고요.',
+        show: '이번에는, 가슴에 태극기를 달고',
+        mark: '태극기',
+      },
+      {
+        say: '그가 고개를 숙였던 날로부터, 정확히 56년이 되는 날이었습니다.',
+        show: '고개 숙인 그날로부터 정확히 56년',
+        mark: '정확히 56년',
+        photo: 'File:Sohn Kee-chung (Kitei Son) Medal Ceremony 1936 Summer Olympics.jpg',
+        focus: '50% 0%',
+      },
+    ],
+    take: {
+      say: '저는 그가 진짜 금메달을 받은 날은, 이날이었다고 생각합니다.',
+      show: '진짜 금메달은 이날 받은 게 아닐까요',
+    },
+    outro: {
+      say: '여러분은 그의 이름을 어떻게 기억하고 계신가요?',
+      show: '여러분은 그를 어떻게 기억하나요?',
+    },
+    facts: [
+      {
+        claim: '1936년 8월 9일 베를린 마라톤 우승, 시상대에서 묘목으로 일장기를 가리려 함',
+        url: 'https://en.wikipedia.org/wiki/Sohn_Kee-chung',
+      },
+      {
+        claim: '엽서에 "손긔졍 KOREAN 1936. 15. 8." 한글 서명',
+        url: 'https://www.heraldk.com/article/2025072420033791328',
+      },
+      {
+        claim: '1992년 8월 9일 바르셀로나에서 황영조의 우승을 직접 봄',
+        url: 'https://www.asiae.co.kr/en/article/2021072115564120853',
+      },
+    ],
+    sources: ['위키백과', '헤럴드경제', '아시아경제'],
+    mood: 'calm',
+  },
   card: {
     format: 'card',
     title: '출근길 지하철 백팩, 앞으로 메야 할까',

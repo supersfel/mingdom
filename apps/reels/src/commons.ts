@@ -1,0 +1,64 @@
+/**
+ * Old photos of the person a 실화 인물 reel is about (#749), from Wikimedia Commons by exact file
+ * name: a search could put the wrong person's face on a true story.
+ */
+export interface CommonsPhoto {
+  url: string;
+  credit: string;
+}
+
+/** Fits the frame's width without a huge download. */
+const WIDTH = 1280;
+/** Smaller scans turn to mush full-width. */
+const MIN_SIDE = 330;
+/** Reusable in an edited video with a credit. Share-alike would bind the whole video: left out. */
+const FREE = /^(public domain|pd\b.*|cc0.*|cc by \d(\.\d)?.*)$/i;
+
+export function commonsUrl(title: string): string {
+  const u = new URL('https://commons.wikimedia.org/w/api.php');
+  u.search = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    titles: title,
+    prop: 'imageinfo',
+    iiprop: 'url|size|extmetadata',
+    iiurlwidth: String(WIDTH),
+  }).toString();
+  return u.href;
+}
+
+interface Info {
+  thumburl?: string;
+  url?: string;
+  width?: number;
+  height?: number;
+  extmetadata?: Record<string, { value?: unknown } | undefined>;
+}
+
+const plain = (html: string) =>
+  html
+    .replace(/<[^>]*>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&[a-z#0-9]+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** The picture and its credit, or null when it is missing, too small or not free to use. */
+export function pickCommons(json: unknown): CommonsPhoto | null {
+  const pages = (json as { query?: { pages?: Record<string, { imageinfo?: Info[] }> } } | null)
+    ?.query?.pages;
+  const info = Object.values(pages ?? {})[0]?.imageinfo?.[0];
+  const url = info?.thumburl ?? info?.url;
+  if (!info || !url || !/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(url)) return null;
+  if (Math.min(info.width ?? 0, info.height ?? 0) < MIN_SIDE) return null;
+  const text = (key: string) => {
+    const v = info.extmetadata?.[key]?.value;
+    return typeof v === 'string' ? plain(v) : '';
+  };
+  const license = text('LicenseShortName');
+  if (!FREE.test(license) || /\b(sa|nc|nd)\b/i.test(license)) return null;
+  const name = /^public domain|^pd/i.test(license) ? '퍼블릭 도메인' : license;
+  const by = text('Artist').slice(0, 40);
+  const known = by && !/unknown|미상/i.test(by);
+  return { url, credit: `사진: ${known ? by : 'Wikimedia Commons'} · ${name}` };
+}

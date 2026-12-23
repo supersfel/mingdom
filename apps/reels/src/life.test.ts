@@ -1,0 +1,127 @@
+import { describe, expect, it } from 'vitest';
+import { commonsUrl, pickCommons } from './commons.ts';
+import { nextFormat } from './recent.ts';
+import { caption } from './release.ts';
+import { checkScript, estimateSeconds, lengthError, SAMPLES, type Script } from './script.ts';
+import { sfxCues } from './sfx.ts';
+import { paceOf } from './theme.ts';
+import { fakeTrack } from './track.ts';
+import { photoQueries } from './photos.ts';
+import { seedCommentText } from './youtube.ts';
+
+/** 실화 인물 (#749): one real person, public records, real old photos, up to 60 seconds. */
+const life = SAMPLES.life;
+const page = (title: string, license: string, extra = {}) => ({
+  title,
+  imageinfo: [
+    {
+      thumburl: 'https://upload.wikimedia.org/x/1280px-a.jpg',
+      width: 1319,
+      height: 1909,
+      extmetadata: {
+        LicenseShortName: { value: license },
+        Artist: { value: '<a href="x">Kim &amp; Co</a>' },
+      },
+      ...extra,
+    },
+  ],
+});
+const reply = (p: unknown) => ({ query: { pages: { 1: p } } });
+
+describe('life script', () => {
+  it('needs no vote, comments or community post', () => {
+    expect(checkScript(life)).toEqual([]);
+    expect(life.vote).toBeUndefined();
+    expect(life.reactions).toBeUndefined();
+  });
+  it('must carry facts from two different sites', () => {
+    const { facts, ...none } = life;
+    expect(checkScript(none).join()).toMatch(/근거/);
+    const one = { ...life, facts: facts!.map((f) => ({ ...f, url: 'https://a.kr/1' })) };
+    expect(checkScript(one).join()).toMatch(/서로 다른/);
+  });
+  it('opens on a real photo and uses at least three', () => {
+    const { photo: _, ...hook } = life.hook;
+    expect(checkScript({ ...life, hook }).join()).toMatch(/첫 화면/);
+    const lines = life.lines.map(({ photo: _p, ...l }) => l);
+    expect(checkScript({ ...life, lines }).join()).toMatch(/사진.*3/);
+  });
+  it('takes a close-up of a photo, within reason', () => {
+    const zoom = (z: unknown) =>
+      checkScript({ ...life, lines: life.lines.map((l, i) => (i ? l : { ...l, zoom: z })) }).join();
+    expect(zoom(2)).toBe('');
+    expect(zoom(5)).toMatch(/zoom/);
+    expect(zoom('2')).toMatch(/zoom/);
+  });
+  it('changes the picture or the framing often enough', () => {
+    const lines = life.lines.map((l, i) => {
+      const { focus: _f, zoom: _z, photo, ...rest } = l;
+      return i < 3 && photo ? { ...rest, photo } : rest;
+    });
+    expect(checkScript({ ...life, lines }).join()).toMatch(/세 줄/);
+  });
+  it('names who it is about', () => {
+    const { who: _, ...anon } = life;
+    expect(checkScript(anon).join()).toMatch(/인물/);
+  });
+  it('runs 35 to 60 seconds; the other formats keep their limits', () => {
+    expect(lengthError(55, 'life')).toBeNull();
+    expect(lengthError(60, 'life', { real: true })).toBeNull();
+    expect(lengthError(61, 'life', { real: true })).toMatch(/60초/);
+    expect(lengthError(25, 'life')).toMatch(/35/);
+    expect(lengthError(29, 'story', { real: true })).not.toBeNull();
+    expect(estimateSeconds(life)).toBeGreaterThan(35);
+  });
+  it('still asks for a vote in the community formats', () => {
+    const { vote: _, ...s } = SAMPLES.story;
+    expect(checkScript(s as Script).join()).toMatch(/투표/);
+  });
+});
+
+describe('life pictures', () => {
+  it('asks Commons for the exact file, keyed like the voice', () => {
+    expect(photoQueries(life)).toEqual([]);
+    expect(commonsUrl('File:A b.jpg')).toContain('titles=File%3AA+b.jpg');
+  });
+  it('takes public domain, CC0 and CC BY, with a plain-text credit', () => {
+    for (const l of ['Public domain', 'CC0', 'CC BY 4.0'])
+      expect(pickCommons(reply(page('File:A.jpg', l)))?.url).toMatch(/1280px/);
+    expect(pickCommons(reply(page('File:A.jpg', 'CC BY 4.0')))?.credit).toBe(
+      '사진: Kim & Co · CC BY 4.0',
+    );
+  });
+  it('refuses share-alike, unknown, missing and tiny pictures', () => {
+    for (const l of ['CC BY-SA 4.0', 'CC BY-NC 2.0', 'Fair use', ''])
+      expect(pickCommons(reply(page('File:A.jpg', l)))).toBeNull();
+    expect(pickCommons(reply({ title: 'File:A.jpg', missing: '' }))).toBeNull();
+    expect(pickCommons(reply(page('File:A.jpg', 'CC0', { width: 159, height: 212 })))).toBeNull();
+    expect(pickCommons(null)).toBeNull();
+    const other = page('File:A.jpg', 'CC0', { thumburl: 'https://evil.example/a.jpg' });
+    expect(pickCommons(reply(other))).toBeNull();
+    const thumb = page('File:A.jpg', 'CC0', { thumburl: 'https://thumb.wikimedia.org/a.jpg' });
+    expect(pickCommons(reply(thumb))).not.toBeNull();
+  });
+});
+
+describe('life sound and text', () => {
+  it('is read calmly by a man, without pops', () => {
+    expect(paceOf('life').voice).toBe('male');
+    expect(parseInt(paceOf('life').rate)).toBeLessThan(parseInt(paceOf('story').rate));
+    const track = fakeTrack(life);
+    const t = { ...track, clips: track.clips.map((c) => ({ ...c, file: 'a.mp3' })) };
+    expect(sfxCues(t, 'life')).toEqual([]);
+    expect(sfxCues(t, 'story').length).toBeGreaterThan(0);
+  });
+  it('says it is real, lists sources, and never claims to be made up', () => {
+    const c = caption(life);
+    expect(c).toContain('실제 기록');
+    expect(c).not.toContain('재구성');
+    expect(c).toContain(new URL(life.facts![0]!.url).hostname);
+    expect(c).not.toContain('#논쟁');
+    expect(seedCommentText(c)).toContain(life.outro.show);
+  });
+  it('is picked when the strategy is all life', () => {
+    const list = [{ title: 'a', at: '2026-12-23T00:00:00Z', format: 'story' }];
+    expect(nextFormat({ life: 1, story: 0 }, list, new Date('2026-12-23T01:00:00Z'))).toBe('life');
+  });
+});

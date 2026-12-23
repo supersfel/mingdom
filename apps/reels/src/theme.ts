@@ -24,7 +24,30 @@ export const PACE = {
 } as const;
 
 /** Voice speed for one beat: comments faster than the story. */
-export const rateFor = (key: string) => (key.startsWith('reaction') ? PACE.commentRate : PACE.rate);
+export const rateFor = (key: string, format = '') => {
+  const pace = paceOf(format);
+  return key.startsWith('reaction') ? pace.commentRate : pace.rate;
+};
+
+/** How a format is read: by whom, how fast, and how long the pause after each line is. */
+export interface Pace {
+  voice: 'female' | 'male';
+  rate: string;
+  commentRate: string;
+  tail: number;
+  /** Syllables a second in a finished reel, pauses included. */
+  syllables: number;
+}
+const FAST: Pace = {
+  voice: 'female',
+  rate: PACE.rate,
+  commentRate: PACE.commentRate,
+  tail: PACE.tail,
+  syllables: 8,
+};
+/** A true story is told, not rattled off (#749): a calm voice with room after each line. */
+const CALM: Pace = { voice: 'male', rate: '+18%', commentRate: '+18%', tail: 0.22, syllables: 5.6 };
+export const paceOf = (format: string): Pace => (format === 'life' ? CALM : FAST);
 
 export type CaptionStyle = 'plain' | 'box' | 'tilt' | 'under';
 export type Entry = 'pop' | 'slide' | 'zoom' | 'drop' | 'swing';

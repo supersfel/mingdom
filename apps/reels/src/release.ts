@@ -16,6 +16,10 @@ const BASE_TAGS = ['#논쟁', '#댓글토론', '#오늘의이슈'];
 /** Said under every reel (#395): the story and comments are ours, not copied or real quotes. */
 export const RECONSTRUCTED = '※ 화제가 된 상황을 바탕으로 재구성한 이야기예요. 댓글도 예시예요.';
 
+/** Life reels (#749) are the opposite: only what public records say. */
+export const TRUE_STORY = '※ 공개된 실제 기록과 사진을 바탕으로 만든 이야기예요.';
+const LIFE_TAGS = ['#실화', '#인물', '#역사'];
+
 /** `reels/20261207-0930-card`, in Korean time. */
 export function releaseTag(at: Date, format: Format): string {
   const k = new Date(at.getTime() + 9 * 3600_000).toISOString();
@@ -27,6 +31,10 @@ export function caption(s: Script): string {
   const ask = s.vote
     ? `${s.vote.question}\n1) ${s.vote.a}\n2) ${s.vote.b}\n댓글로 1 또는 2 남겨 주세요!`
     : s.outro.show;
+  if (s.format === 'life') {
+    const urls = [...new Set((s.facts ?? []).map((f) => f.url))].map((u) => `- ${u}`);
+    return `${s.title}\n\n${ask}\n\n${TRUE_STORY}\n참고한 곳\n${urls.join('\n')}\n\n${LIFE_TAGS.join(' ')}`;
+  }
   return `${s.title}\n\n${ask}\n\n${RECONSTRUCTED}\n\n${BASE_TAGS.join(' ')}`;
 }
 

@@ -5,7 +5,7 @@ description: 릴스 채널을 사업처럼 스스로 운영하는 개선 루프 
 
 # reels-ops: 채널 자율 운영 (이틀마다 개선 루프)
 
-**주기 (사용자 지시 2026-12-18: "하루이틀마다 개선 루프를 돌면 좋겠어")**: `strategy.json`의 `log` 마지막 `date`가 **2일 이상 전**이면 돈다. autopilot(3시간마다)과 reels-daily가 매번 확인한다:
+**주기 (사용자 지시 2026-12-18: "하루이틀마다 개선 루프를 돌면 좋겠어")**: `strategy.json`의 `log` 마지막 `date`가 **2일 이상 전**이면 돈다. autopilot(1시간마다)과 reels-daily가 매번 확인한다:
 
 ```bash
 gh release download reels-ops -p strategy.json -O - | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const l=JSON.parse(s).log.at(-1);console.log(l.date, (Date.now()-Date.parse(l.date))/864e5>=2?'회차 돌 때':'아직')})"
@@ -42,6 +42,8 @@ cat out/ops/strategy.json                # 지금 전략과 지난 결정
 
 ## 2. 분석 (질문 순서)
 
+0. **실제로 본 비율부터 본다** (#749): `ops.json` 영상별 `engaged / counted`(engagedViews). 쇼츠 "조회"는 스쳐 지나간 것도 세고, 수익 조건과 정산은 engaged만 센다. 50% 아래면 비중·투표·길이보다 **첫 화면**을 먼저 바꾼다. 2026-12-23까지 이 숫자를 안 봐서 비중만 네 번 옮겼고 아무것도 안 변했다.
+   그리고 **밖을 본다**: 최근 3주 인기 쇼츠에서 구독 5만 이하 채널이 무엇으로 크는지 YouTube Data API 검색으로 비교한다. 우리 영상끼리만 비교하면 모두 안 되는 것 중에 고르게 된다.
 1. **데이터가 충분한가?** 2일 지난 영상이 5개 미만이면 전략은 그대로 두고 "유지 + 이유"만 기록한다. 데이터 없이 바꾸지 않는다.
 2. **노출 문제인가, 시청 문제인가?**
    - 조회가 거의 0 (중앙값 300 미만): 쇼츠 피드가 테스트 노출 후 버린 것. 지속률·첫 2초 훅·제목 문제. → 훅 실험.
