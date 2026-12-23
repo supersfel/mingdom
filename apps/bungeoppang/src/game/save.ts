@@ -12,6 +12,8 @@ import {
 import type { GameState, UpgradeId } from './types.ts';
 
 export const SAVE_KEY = 'bungeoppang:v1';
+/** A save this version could not read, kept so no progress is lost. */
+export const BROKEN_KEY = 'bungeoppang:v1:unread';
 const MAX_SAVE_BYTES = 200_000;
 
 /** Stamped with the time so a reopened app can pause customers for the time it was shut (#560). */
@@ -57,11 +59,6 @@ const isOrder = (v: unknown) =>
 const listOf = (v: unknown, check: (x: unknown) => boolean, max: number) =>
   Array.isArray(v) && v.length <= max && v.every(check);
 
-/**
- * Loads a saved game; anything missing, broken or from another version starts fresh.
- * The shop pauses while the app is shut, as it does while out of sight: waiting customers lose no
- * patience for that time (#560).
- */
 /** A level past an upgrade's top (or below 0, or fractional) from a broken or older save (#562). */
 function clampLevels(levels: GameState['levels']): GameState['levels'] {
   const out = { ...levels };
@@ -71,15 +68,20 @@ function clampLevels(levels: GameState['levels']): GameState['levels'] {
   return out;
 }
 
-export function load(text: string | null, now = Date.now()): GameState {
-  if (!text || text.length > MAX_SAVE_BYTES) return newGame();
+/**
+ * Reads a saved game; null when it is missing, broken or from another version.
+ * The shop pauses while the app is shut, as it does while out of sight: waiting customers lose no
+ * patience for that time (#560).
+ */
+export function read(text: string | null, now = Date.now()): GameState | null {
+  if (!text || text.length > MAX_SAVE_BYTES) return null;
   let data: unknown;
   try {
     data = JSON.parse(text);
   } catch {
-    return newGame();
+    return null;
   }
-  if (!isObj(data) || data.version !== 1) return newGame();
+  if (!isObj(data) || data.version !== 1) return null;
   const fresh = newGame();
   const ok =
     isNum(data.money) &&
@@ -101,7 +103,7 @@ export function load(text: string | null, now = Date.now()): GameState {
     listOf(data.tray, isBread, 500) &&
     listOf(data.customers, isOrder, MAX_CUSTOMERS) &&
     isObj(data.stats);
-  if (!ok || !isObj(data.stats) || !isObj(data.mold) || !isObj(data.levels)) return fresh;
+  if (!ok || !isObj(data.stats) || !isObj(data.mold) || !isObj(data.levels)) return null;
   // Old saves may hold an order for a filling that is not open (the removed "wish" customers).
   const open = Array.isArray(data.unlocked) ? (data.unlocked as unknown[]) : [];
   const customers = (data.customers as { filling: string }[]).filter((c) =>
@@ -142,3 +144,7 @@ export function load(text: string | null, now = Date.now()): GameState {
   } as GameState);
   return pauseCustomers(game, away);
 }
+
+/** The saved game, or a new one when it cannot be read. */
+export const load = (text: string | null, now = Date.now()): GameState =>
+  read(text, now) ?? newGame();
