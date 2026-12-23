@@ -21,7 +21,8 @@ import {
 } from './ui.tsx';
 import { useInstall } from './install.ts';
 import { useHashChange } from './use-hash-change.ts';
-import { addTask, moveTask, TaskForm } from './task-edit.tsx';
+import { addTask, moveTask, TASK_DRAFT, TaskForm } from './task-edit.tsx';
+import { hasDraft, useSending } from './trips-draft.ts';
 import {
   BottomSheet,
   NowCard,
@@ -459,6 +460,7 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
     },
     [refresh],
   );
+  const adder = useSending(onAdd);
   const onMove = useCallback(
     async (number: number, status: IssueStatus) => {
       await moveTask(number, status);
@@ -488,10 +490,20 @@ export function TasksScreen({ data, loading, refresh, taskCategory }: ScreenProp
           whileTap={{ scale: 0.97 }}
           onClick={() => setAdding(true)}
         >
-          <span aria-hidden>＋</span> 할 일 추가
+          {adder.state === 'failed' ? (
+            '추가하지 못했어요 · 다시 보내기'
+          ) : !adding && adder.state === 'idle' && hasDraft(TASK_DRAFT) ? (
+            '적던 할 일 이어 쓰기'
+          ) : (
+            <>
+              <span aria-hidden>＋</span> 할 일 추가
+            </>
+          )}
         </m.button>
         <BottomSheet open={adding} onClose={stopAdding}>
-          {(titleId) => <TaskForm titleId={titleId} onAdd={onAdd} onDone={stopAdding} />}
+          {(titleId) => (
+            <TaskForm titleId={titleId} state={adder.state} onAdd={adder.run} onDone={stopAdding} />
+          )}
         </BottomSheet>
 
         <LayoutGroup id="task-category">

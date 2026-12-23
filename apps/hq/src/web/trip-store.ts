@@ -425,7 +425,8 @@ export function useTripStore(tripId: string): TripStore {
         // points at their server id, which they do not have yet.
         if (res.error !== OFFLINE || input.kind === 'place') return res.error ?? OFFLINE;
         const q = {
-          id: 'q:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+          // Carries the id it will have on the server, so a draft edit stays with it (#746).
+          id: 'q:' + (id ?? Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
           input,
         };
         writeQueue(tripId, [...readQueue(tripId), q]);

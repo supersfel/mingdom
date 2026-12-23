@@ -29,7 +29,7 @@ export function PackingList({
   const ticked = new Set(packedOf(store.course));
   const { done, total } = packProgress(rows, store.course);
   const all = total > 0 && done === total;
-  const [text, setText] = useDraft(`${store.id}:pack`, '');
+  const [text, setText, clearText] = useDraft(`${store.id}:pack`, '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -41,7 +41,7 @@ export function PackingList({
     const failed = await store.add({ kind: 'pack', scope: 'trip', title });
     setBusy(false);
     setError(failed);
-    if (!failed) setText('');
+    if (!failed) clearText();
   };
 
   const drop = async (entryId: string) => {
