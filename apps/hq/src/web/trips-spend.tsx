@@ -23,7 +23,7 @@ import {
 import { useBookings } from './trips-booking.tsx';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import type { TripStore } from './trip-store.ts';
-import { useDraft } from './trips-draft.ts';
+import { dropDraft, hasDraft, useDraft } from './trips-draft.ts';
 import { EntryStatus } from './trips-entry-status.tsx';
 
 const KINDS = ['식사', '교통', '간식', '쇼핑', '입장료'] as const;
@@ -105,9 +105,10 @@ export function SpendView({
   store: TripStore;
   bookings?: TripBooking[];
 }) {
-  const [amount, setAmount] = useDraft(`${store.id}:spend:amount`, '');
-  const [cur, setCur] = useState<Currency>('JPY');
-  const [what, setWhat] = useDraft(`${store.id}:spend:what`, '');
+  const [amount, setAmount, clearAmount] = useDraft(`${store.id}:spend:amount`, '');
+  // Kept with the amount: 12000 typed in won must not come back as yen (#746).
+  const [cur, setCur] = useDraft<Currency>(`${store.id}:spend:cur`, 'JPY');
+  const [what, setWhat, clearWhat] = useDraft(`${store.id}:spend:what`, '');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rate, setRate] = useState<{ rate: number; date: string } | null>(null);
@@ -186,8 +187,9 @@ export function SpendView({
     setBusy(false);
     setError(failed);
     if (!failed) {
-      setAmount('');
-      setWhat('');
+      clearAmount();
+      clearWhat();
+      dropDraft(`${store.id}:spend:cur`);
       input.current?.focus();
     }
   };
@@ -445,7 +447,7 @@ function Prepaid({
     paid: b.paid,
   }));
   const extra = paid.filter((e) => !used.has(e));
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState(() => hasDraft(`${store.id}:prepaid-new`));
   return (
     <section className="spend prepaid" aria-label="미리 낸 돈">
       <p className="eyebrow">미리 낸 돈</p>
@@ -509,9 +511,12 @@ function PrepaidRow({
   entry: { id: string; body: string } | undefined;
   store: TripStore;
 }) {
-  const [open, setOpen] = useState(false);
-  const [amount, setAmount] = useState('');
-  const [cur, setCur] = useState<Currency>('KRW');
+  const key = `${store.id}:prepaid:${label}`;
+  const [open, setOpen] = useState(() => hasDraft(key));
+  const [{ amount, cur }, setMoney, clearMoney] = useDraft(key, {
+    amount: '',
+    cur: 'KRW' as Currency,
+  });
   const [error, setError] = useState<string | null>(null);
   const save = async (e: FormEvent) => {
     e.preventDefault();
@@ -526,7 +531,7 @@ function PrepaidRow({
     setError(err);
     if (!err) {
       setOpen(false);
-      setAmount('');
+      clearMoney();
     }
   };
   return (
@@ -587,9 +592,9 @@ function PrepaidRow({
             label={`${what} 금액`}
             placeholder={estimate ? '결제한 금액' : '얼마였어요?'}
             value={amount}
-            onChange={setAmount}
+            onChange={(v) => setMoney((m) => ({ ...m, amount: v }))}
             cur={cur}
-            onCur={setCur}
+            onCur={(c) => setMoney((m) => ({ ...m, cur: c }))}
             autoFocus
           />
           <button type="submit" disabled={!amount.trim()}>
@@ -607,9 +612,11 @@ function PrepaidRow({
 }
 
 function PrepaidNew({ store, onDone }: { store: TripStore; onDone: () => void }) {
-  const [name, setName] = useState('');
-  const [amount, setAmount] = useState('');
-  const [cur, setCur] = useState<Currency>('KRW');
+  const [{ name, amount, cur }, setItem, clearItem] = useDraft(`${store.id}:prepaid-new`, {
+    name: '',
+    amount: '',
+    cur: 'KRW' as Currency,
+  });
   const [error, setError] = useState<string | null>(null);
   const save = async (e: FormEvent) => {
     e.preventDefault();
@@ -623,7 +630,9 @@ function PrepaidNew({ store, onDone }: { store: TripStore; onDone: () => void })
       body: spendBody(money),
     });
     setError(err);
-    if (!err) onDone();
+    if (err) return;
+    clearItem();
+    onDone();
   };
   return (
     <form className="prepaid__new" onSubmit={(e) => void save(e)} aria-label="다른 것 넣기">
@@ -633,16 +642,16 @@ function PrepaidNew({ store, onDone }: { store: TripStore; onDone: () => void })
         value={name}
         maxLength={40}
         autoFocus
-        onChange={(e) => setName(e.target.value)}
+        onChange={(e) => setItem((i) => ({ ...i, name: e.target.value }))}
       />
       <div className="spend__row">
         <AmountField
           label="금액"
           placeholder="얼마였어요?"
           value={amount}
-          onChange={setAmount}
+          onChange={(v) => setItem((i) => ({ ...i, amount: v }))}
           cur={cur}
-          onCur={setCur}
+          onCur={(c) => setItem((i) => ({ ...i, cur: c }))}
         />
         <button type="submit" disabled={!amount.trim() || !name.trim()}>
           저장

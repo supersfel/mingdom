@@ -127,8 +127,9 @@ export function BookedCard({
   titleId?: string | undefined;
 }) {
   const [copied, setCopied] = useState(false);
-  const [adding, setAdding] = useState(false);
-  const [number, setNumber] = useState('');
+  const draft = `${store.id}:number:${b.key}`;
+  const [adding, setAdding] = useState(() => hasDraft(draft));
+  const [number, setNumber, clearNumber] = useDraft(draft, '');
   const [error, setError] = useState<string | null>(null);
   const entry = b.entryId ? store.entries.find((e) => e.id === b.entryId) : undefined;
   // Not on the server yet: never shown as done (#475).
@@ -158,7 +159,9 @@ export function BookedCard({
           ...(url ? { url } : {}),
         });
     setError(err);
-    if (!err) setAdding(false);
+    if (err) return;
+    clearNumber();
+    setAdding(false);
   };
   // A ride on one day (train): when → when with the trip time, like a ticket (사용자 2026-12-15).
   const ride = b.fromTime && b.toTime && b.from === b.to && b.kind !== 'stay';

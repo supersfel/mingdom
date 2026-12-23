@@ -25,6 +25,7 @@ import { ReelsReport } from './reels-report.tsx';
 import { notePosted, usePosted } from './posted.ts';
 import { browserShareDeps, shareVideo, type ShareResult } from './share.ts';
 import { BottomSheet, useWide } from './tickets.tsx';
+import { hasDraft, useDraft, useSending, type SendState } from './trips-draft.ts';
 import { ErrorState, ScreenHeader, Skeleton, listVariants, itemVariants, spring } from './ui.tsx';
 
 /* ───────────── Data ───────────── */
@@ -292,16 +293,11 @@ export function ReelsProject({
   );
 }
 
-/** The ask button and the waiting requests. */
-function RequestsPanel({
-  requests,
-  onRequest,
-}: {
-  requests: ReelRequest[];
-  onRequest: (input: ReelRequestInput) => Promise<void>;
-}) {
+/** "새로 만들어 줘" and its sheet. What is typed there stays until it is sent (#746). */
+function AskReel({ onRequest }: { onRequest: (input: ReelRequestInput) => Promise<void> }) {
   const [asking, setAsking] = useState(false);
   const stopAsking = useCallback(() => setAsking(false), []);
+  const { state, run } = useSending(onRequest);
   return (
     <>
       <m.button
@@ -310,8 +306,36 @@ function RequestsPanel({
         whileTap={{ scale: 0.97 }}
         onClick={() => setAsking(true)}
       >
-        <span aria-hidden>✨</span> 새로 만들어 줘
+        {state === 'failed' ? (
+          '요청을 못 보냈어요 · 다시 보내기'
+        ) : !asking && state === 'idle' && hasDraft(REQUEST_DRAFT) ? (
+          '적던 요청 이어 쓰기'
+        ) : (
+          <>
+            <span aria-hidden>✨</span> 새로 만들어 줘
+          </>
+        )}
       </m.button>
+      <BottomSheet open={asking} onClose={stopAsking}>
+        {(titleId) => (
+          <RequestForm titleId={titleId} state={state} onRequest={run} onDone={stopAsking} />
+        )}
+      </BottomSheet>
+    </>
+  );
+}
+
+/** The ask button and the waiting requests. */
+function RequestsPanel({
+  requests,
+  onRequest,
+}: {
+  requests: ReelRequest[];
+  onRequest: (input: ReelRequestInput) => Promise<void>;
+}) {
+  return (
+    <>
+      <AskReel onRequest={onRequest} />
       {requests.length > 0 ? (
         <ul className="reel-requests" aria-label="요청한 릴스">
           {requests.map((q) => (
@@ -334,9 +358,6 @@ function RequestsPanel({
           다음 자동 실행 때 먼저 만들어요.
         </p>
       )}
-      <BottomSheet open={asking} onClose={stopAsking}>
-        {(titleId) => <RequestForm titleId={titleId} onRequest={onRequest} onDone={stopAsking} />}
-      </BottomSheet>
     </>
   );
 }
@@ -360,19 +381,10 @@ export function ReelsView({
   listOnly?: boolean;
 }) {
   const wide = useWide();
-  const [asking, setAsking] = useState(false);
-  const stopAsking = useCallback(() => setAsking(false), []);
   const ask = listOnly ? null : (
     <>
       {ops && <ChannelOpsCard ops={ops} folded={!wide} />}
-      <m.button
-        type="button"
-        className="reel-ask"
-        whileTap={{ scale: 0.97 }}
-        onClick={() => setAsking(true)}
-      >
-        <span aria-hidden>✨</span> 새로 만들어 줘
-      </m.button>
+      <AskReel onRequest={onRequest} />
       {requests.length > 0 && (
         <ul className="reel-requests" aria-label="요청한 릴스">
           {requests.map((q) => (
@@ -388,9 +400,6 @@ export function ReelsView({
           ))}
         </ul>
       )}
-      <BottomSheet open={asking} onClose={stopAsking}>
-        {(titleId) => <RequestForm titleId={titleId} onRequest={onRequest} onDone={stopAsking} />}
-      </BottomSheet>
     </>
   );
   const today = reels.filter((r) => isToday(r.createdAt, now));
@@ -527,30 +536,32 @@ const FORMAT_NAMES: Record<RequestFormat, string> = {
   top3: formatLabel('top3'),
 };
 
+const REQUEST_DRAFT = 'hq:reel-request';
+
 function RequestForm({
   titleId,
+  state,
   onRequest,
   onDone,
 }: {
   titleId: string;
-  onRequest: (input: ReelRequestInput) => Promise<void>;
+  state: SendState;
+  /** Resolves to whether it was sent. */
+  onRequest: (input: ReelRequestInput) => Promise<boolean>;
   onDone: () => void;
 }) {
-  const [topic, setTopic] = useState('');
-  const [format, setFormat] = useState<RequestFormat>('auto');
-  const [state, setState] = useState<'idle' | 'sending' | 'failed'>('idle');
+  const [{ topic, format }, setInput, clearInput] = useDraft<ReelRequestInput>(REQUEST_DRAFT, {
+    topic: '',
+    format: 'auto',
+  });
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (state === 'sending') return;
-    setState('sending');
-    try {
-      await onRequest({ topic: topic.trim(), format });
-      navigator.vibrate?.(10);
-      onDone();
-    } catch {
-      setState('failed');
-    }
+    if (!(await onRequest({ topic: topic.trim(), format }))) return;
+    clearInput();
+    navigator.vibrate?.(10);
+    onDone();
   };
 
   return (
@@ -565,7 +576,7 @@ function RequestForm({
           value={topic}
           maxLength={TOPIC_MAX}
           placeholder="비워 두면 오늘 화제에서 골라요"
-          onChange={(e) => setTopic(e.target.value)}
+          onChange={(e) => setInput((i) => ({ ...i, topic: e.target.value }))}
         />
       </label>
       <div className="segments reel-form__formats" role="radiogroup" aria-label="형식">
@@ -576,7 +587,7 @@ function RequestForm({
             role="radio"
             aria-checked={format === f}
             className={`segments__item ${format === f ? 'is-active' : ''}`}
-            onClick={() => setFormat(f)}
+            onClick={() => setInput((i) => ({ ...i, format: f }))}
           >
             {format === f && (
               <m.span layoutId="reel-form-pill" className="segments__pill" transition={spring} />

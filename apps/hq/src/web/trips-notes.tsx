@@ -2,7 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { formatDay, localDate, splitNote, type TripBooking } from '@mingdom/trips';
 import type { Entry, TripStore } from './trip-store.ts';
 import { EntryStatus } from './trips-entry-status.tsx';
-import { useDraft } from './trips-draft.ts';
+import { dropDraft, hasDraft, useDraft } from './trips-draft.ts';
 
 const label = (e: Entry) => e.body || e.title || e.url;
 
@@ -24,7 +24,10 @@ export function NotesPanel({
   /** Shown under the heading, e.g. my rating of the place. */
   extra?: ReactNode;
 }) {
-  const [writing, setWriting] = useState(!compact);
+  const [writing, setWriting] = useState(
+    // A note half written here is not hidden behind the button (#746).
+    () => !compact || hasDraft(`${store.id}:note:${scope}`),
+  );
   const items = store.entries.filter(
     (e) => e.scope === scope && (e.kind === 'note' || e.kind === 'link'),
   );
@@ -86,8 +89,10 @@ function NoteForm({ store, scope }: { store: TripStore; scope: string }) {
 }
 
 function NoteRow({ entry, store, tag }: { entry: Entry; store: TripStore; tag?: string }) {
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(entry.body);
+  // The same key once a note written offline is sent and gets its server id (#746).
+  const key = `${store.id}:edit:${entry.id.replace(/^q:/, '')}`;
+  const [editing, setEditing] = useState(() => hasDraft(key));
+  const [draft, setDraft, clearDraft] = useDraft(key, entry.body);
   const [error, setError] = useState<string | null>(null);
   const text = label(entry);
 
@@ -103,19 +108,32 @@ function NoteRow({ entry, store, tag }: { entry: Entry; store: TripStore; tag?: 
             onChange={(e) => setDraft(e.target.value)}
           />
         </label>
-        {error && <p className="notes__error">{error}</p>}
+        {error && (
+          <p className="notes__error" role="alert">
+            {error}
+          </p>
+        )}
         <div className="note__btns">
           <button
             type="button"
             onClick={async () => {
               const failed = await store.update(entry.id, { body: draft.trim() });
               setError(failed);
-              if (!failed) setEditing(false);
+              if (failed) return;
+              clearDraft();
+              setEditing(false);
             }}
           >
             수정 저장
           </button>
-          <button type="button" onClick={() => setEditing(false)}>
+          <button
+            type="button"
+            onClick={() => {
+              clearDraft();
+              setError(null);
+              setEditing(false);
+            }}
+          >
             취소
           </button>
         </div>
@@ -159,7 +177,7 @@ function NoteRow({ entry, store, tag }: { entry: Entry; store: TripStore; tag?: 
 
 /** "+ 내 장소 추가": a place of my own, e.g. a ramen shop found on a blog. */
 export function AddPlaceForm({ store, date }: { store: TripStore; date: string }) {
-  const [f, setF] = useDraft(`${store.id}:place:${date}`, {
+  const [f, setF, clearF] = useDraft(`${store.id}:place:${date}`, {
     title: '',
     time: '',
     body: '',
@@ -193,7 +211,7 @@ export function AddPlaceForm({ store, date }: { store: TripStore; date: string }
         });
         setError(failed);
         if (!failed) {
-          setF({ title: '', time: '', body: '', url: '' });
+          clearF();
           setOpen(false);
         }
       }}
@@ -247,8 +265,11 @@ export function AddPlaceForm({ store, date }: { store: TripStore; date: string }
 /** My own stars (1–5) and one line about a place, kept once per place. */
 export function ReviewForm({ store, scope }: { store: TripStore; scope: string }) {
   const existing = store.entries.find((e) => e.kind === 'review' && e.scope === scope);
-  const [rating, setRating] = useState(existing?.rating ?? 0);
-  const [body, setBody] = useState(existing?.body ?? '');
+  const key = `${store.id}:review:${scope}`;
+  const [{ rating, body }, setReview] = useDraft(key, {
+    rating: existing?.rating ?? 0,
+    body: existing?.body ?? '',
+  });
   const [error, setError] = useState<string | null>(null);
   if (store.status === 'offline')
     return <p className="notes__error">지금은 후기를 저장할 수 없어요.</p>;
@@ -263,6 +284,7 @@ export function ReviewForm({ store, scope }: { store: TripStore; scope: string }
           ? await store.update(existing.id, { rating, body: body.trim() })
           : await store.add({ kind: 'review', scope, rating, body: body.trim() });
         setError(failed);
+        if (!failed) dropDraft(key);
       }}
     >
       <div className="stars" role="group" aria-label="별점">
@@ -273,7 +295,7 @@ export function ReviewForm({ store, scope }: { store: TripStore; scope: string }
             aria-pressed={rating === n}
             aria-label={`별 ${n}개`}
             className={`star ${n <= rating ? 'is-on' : ''}`}
-            onClick={() => setRating(n)}
+            onClick={() => setReview((r) => ({ ...r, rating: n }))}
           >
             ★
           </button>
@@ -281,7 +303,11 @@ export function ReviewForm({ store, scope }: { store: TripStore; scope: string }
       </div>
       <label>
         <span>한 줄 후기</span>
-        <input value={body} maxLength={200} onChange={(e) => setBody(e.target.value)} />
+        <input
+          value={body}
+          maxLength={200}
+          onChange={(e) => setReview((r) => ({ ...r, body: e.target.value }))}
+        />
       </label>
       {error && (
         <p className="notes__error" role="alert">

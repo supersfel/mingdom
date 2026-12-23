@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { TASK_KINDS, TASK_TITLE_MAX, type NewTask, type TaskKind } from '../shared/tasks.ts';
 import type { IssueStatus } from '../shared/types.ts';
 import { STATUS_LABEL } from './tickets.tsx';
+import { useDraft, type SendState } from './trips-draft.ts';
 import { spring } from './ui.tsx';
 
 /** Dashboard to-dos (#11): add a one-line to-do, move one between columns. */
@@ -25,33 +26,36 @@ export async function moveTask(number: number, status: IssueStatus): Promise<voi
   if (!res.ok) throw new Error(String(res.status));
 }
 
+/** Where the to-do being typed is kept until it is added (#746). */
+export const TASK_DRAFT = 'hq:task';
+
 const KINDS = Object.keys(TASK_KINDS) as TaskKind[];
 
 export function TaskForm({
   titleId,
+  state,
   onAdd,
   onDone,
 }: {
   titleId: string;
-  onAdd: (task: NewTask) => Promise<void>;
+  state: SendState;
+  /** Resolves to whether it was added. */
+  onAdd: (task: NewTask) => Promise<boolean>;
   onDone: () => void;
 }) {
-  const [title, setTitle] = useState('');
-  const [kind, setKind] = useState<TaskKind>('feat');
-  const [state, setState] = useState<'idle' | 'sending' | 'failed'>('idle');
+  const [{ title, kind }, setTask, clearTask] = useDraft<NewTask>(TASK_DRAFT, {
+    title: '',
+    kind: 'feat',
+  });
   const empty = title.trim() === '';
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (empty || state === 'sending') return;
-    setState('sending');
-    try {
-      await onAdd({ title: title.trim(), kind });
-      navigator.vibrate?.(10);
-      onDone();
-    } catch {
-      setState('failed');
-    }
+    if (!(await onAdd({ title: title.trim(), kind }))) return;
+    clearTask();
+    navigator.vibrate?.(10);
+    onDone();
   };
 
   return (
@@ -65,7 +69,7 @@ export function TaskForm({
         maxLength={TASK_TITLE_MAX}
         placeholder="예: 여행 후보를 지도에 핀으로"
         enterKeyHint="done"
-        onChange={(e) => setTitle(e.target.value)}
+        onChange={(e) => setTask((t) => ({ ...t, title: e.target.value }))}
       />
       <div className="segments task-form__kinds" role="radiogroup" aria-label="종류">
         {KINDS.map((k) => (
@@ -75,7 +79,7 @@ export function TaskForm({
             role="radio"
             aria-checked={kind === k}
             className={`segments__item ${kind === k ? 'is-active' : ''}`}
-            onClick={() => setKind(k)}
+            onClick={() => setTask((t) => ({ ...t, kind: k }))}
           >
             {kind === k && (
               <m.span layoutId="task-kind-pill" className="segments__pill" transition={spring} />
