@@ -129,6 +129,39 @@ describe('いらすとや illustrations (#316)', () => {
     expect(pickIllust([queue], new Set(), 'お辞儀')).toBeUndefined();
   });
 
+  it('keeps gift boxes with a lettered のし紙 behind a plain one (#741)', () => {
+    // 2026-12-23: the thumbnail showed a big "お歳暮" on the box.
+    const box = ill('お歳暮のイラスト', undefined, 'のし紙が巻かれたお中元用の贈り物の箱 日本');
+    const man = ill('お歳暮を渡す人のイラスト', undefined, '箱に入ったお歳暮を渡している男性');
+    expect(pickIllust([box, man], new Set(), 'お歳暮')?.title).toBe(man.title);
+    const card = ill('プリペイドカードのイラスト', undefined, '「GIFT」と書かれた 贈り物');
+    const wrap = ill('風呂敷に包まれた箱のイラスト', undefined, '贈り物');
+    expect(pickIllust([card, wrap], new Set(), '贈り物')?.title).toBe(wrap.title);
+  });
+
+  it('never picks a greeting-card template or a drawing known to carry big letters (#741)', () => {
+    // "引越し" picked a postcard form full of text; the truck has "引越" painted on its side.
+    const form = ill('引越しのお知らせハガキのテンプレート「引越ししました」');
+    const truck = ill(
+      '引っ越しのトラックのイラスト',
+      'https://blogger.googleusercontent.com/img/b/x/s72-c/car_truck_hikkoshi.png',
+      '引越し業者のトラック',
+    );
+    const worker = ill('大きな荷物を運ぶ作業員のイラスト（笑顔）', undefined, '引越し 職業');
+    expect(pickIllust([form, truck, worker], new Set(), '引越し')?.title).toBe(worker.title);
+    expect(pickIllust([form, truck], new Set(), '引越し')).toBeUndefined();
+  });
+
+  it('never picks a lettered sign, told by the file name (#741)', () => {
+    // "宅配" picked a sign saying 置き配をお願いします above two small people.
+    const sign = ill(
+      '置き配のお願いのイラスト',
+      'https://blogger.googleusercontent.com/img/b/x/s72-c/message_okihai_onegai.png',
+      '宅配',
+    );
+    expect(pickIllust([sign], new Set(), '宅配')).toBeUndefined();
+  });
+
   it('prefers the whole word over a longer word that starts with it (#550)', () => {
     const essay = ill('反省文のイラスト');
     const sorry = ill('反省・後悔のイラスト（男性）');

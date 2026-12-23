@@ -70,6 +70,9 @@ export function pickIllust(
       !i.title.startsWith('いろいろな') &&
       // "…のイラスト文字": the post is Japanese lettering, unreadable in a Korean reel (#550)
       !i.title.endsWith('イラスト文字') &&
+      // Greeting-card forms are a page of text (#741: "引越し")
+      !i.title.includes('テンプレート') &&
+      !LETTERED.test(i.url) &&
       !/\/thumbnail_/.test(i.url) &&
       !used.has(i.url),
   );
@@ -86,10 +89,16 @@ export function pickIllust(
   );
 }
 
+/**
+ * Drawings that are big Japanese letters, told by the file name when the title does not say so
+ * (#741): signs (message_), lettering (text_), card forms (frame_), and the "引越" truck.
+ */
+const LETTERED = /\/(?:(?:message|text|frame)_[^/]*|car_truck_hikkoshi\.png)$/;
+
 /** School or child variants (#550): our stories are about grown-ups unless the search says so. */
 const YOUNG = /学生|生徒|子供|子ども|こども|学校|制服/;
-/** Pictures that are mostly Japanese writing: documents, signs, quoted messages. */
-const WRITING = /書類|メッセージ|文字/;
+/** Pictures with Japanese writing: documents, signs, quoted messages, のし紙 gift labels (#741). */
+const WRITING = /書類|メッセージ|文字|のし紙|書かれた/;
 const KANJI = /[㐀-鿿]/;
 /** A search about children or school keeps those variants (子育て, 幼稚園, 学生…). */
 const KID_WORD = /子|こども|学|園|生徒|制服/;

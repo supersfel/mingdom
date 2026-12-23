@@ -10,6 +10,7 @@ import {
   thumbUrl,
   type Found,
   type Photos,
+  previewLine,
   previewSummary,
 } from '../photos.ts';
 import type { Script } from '../script.ts';
@@ -176,7 +177,7 @@ export async function previewPics(script: Script): Promise<string[]> {
     try {
       const pick = pickIllust(await searchIllust(query), used, query);
       if (pick) used.add(pick.url);
-      out.push(`${key}: ${query} → ${pick ? pick.title : '맞는 그림 없음 → 검색어를 바꿔 주세요'}`);
+      out.push(previewLine(key, query, pick));
     } catch (e) {
       out.push(`${key}: ${query} → 검색 실패: ${(e as Error).message}`);
     }

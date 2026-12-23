@@ -1,3 +1,4 @@
+import { bigIllustUrl, type Illust } from './illust.ts';
 import type { Script } from './script.ts';
 
 /**
@@ -121,6 +122,10 @@ export function fillHook(photos: Photos, order: string[]): Photos {
   const first = order.map((k) => photos[k]).find(Boolean);
   return first ? { ...photos, hook: first } : photos;
 }
+
+/** One line of the dry run; the address lets us open the drawing and spot lettering (#741). */
+export const previewLine = (key: string, query: string, pick?: Illust) =>
+  `${key}: ${query} → ${pick ? `${pick.title} ${bigIllustUrl(pick.url)}` : '맞는 그림 없음 → 검색어를 바꿔 주세요'}`;
 
 /** Lines from a picture dry run that need a new search word (#708). */
 const PREVIEW_PROBLEM = /→ (맞는 그림 없음|검색 실패)/;
