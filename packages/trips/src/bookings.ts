@@ -128,18 +128,50 @@ const detailOf = (body: string) =>
 export const bookingScope = (b: Pick<TripBooking, 'id' | 'night'>) =>
   `${BOOKING_PREFIX}${b.night ?? b.id}`;
 
+const words = (title: string) => title.split(/[\s&·,()/]+/).filter(Boolean);
+
+/**
+ * The one booking a shorter name of mine means: "시라카와고 버스투어" is "시라카와고 & 히다 다카야마
+ * 버스투어" (#737). Two words or more, all of them in the title; if it fits two bookings, none.
+ */
+export function namedBooking<T extends { title: string }>(
+  name: string,
+  list: readonly T[],
+): T | undefined {
+  const mine = words(name);
+  if (mine.length < 2) return undefined;
+  const fits = list.filter((b) => {
+    const title = words(b.title);
+    return mine.every((w) => title.includes(w));
+  });
+  return fits.length === 1 ? fits[0] : undefined;
+}
+
 /**
  * Known bookings and saved ones as one list, oldest first. A saved entry in a known booking's scope
- * adds its booking number and link to it instead of showing twice.
+ * adds its booking number and link to it instead of showing twice. So does one I saved as "다른 예약"
+ * under a shorter name of the same booking, unless its date says otherwise (#737).
  */
 export function mergeBookings(
   known: readonly TripBooking[],
   saved: readonly SavedBooking[],
 ): BookingView[] {
   const used = new Set<string>();
+  const own = new Map(known.map((k) => [k.id, saved.find((s) => s.scope === bookingScope(k))]));
+  const named = new Map<string, SavedBooking>();
+  for (const e of saved) {
+    if (e.scope !== `${BOOKING_PREFIX}other`) continue;
+    const k = namedBooking(e.title, known);
+    const from = datesOf(e)[0];
+    if (!k || own.get(k.id) || named.has(k.id) || (from && from !== k.from)) continue;
+    named.set(k.id, e);
+  }
   const out: BookingView[] = known.map((k) => {
-    const e = saved.find((s) => s.scope === bookingScope(k));
+    const mine = named.get(k.id);
+    const e = own.get(k.id) ?? mine;
     if (e) used.add(e.id);
+    // What I wrote on my own entry is kept, after what the app knows.
+    const detail = [k.detail, mine && detailOf(mine.body)].filter(Boolean).join(' · ');
     const number = (e ? numberOf(e.body) : undefined) ?? k.number;
     return {
       key: k.id,
@@ -150,7 +182,7 @@ export function mergeBookings(
       to: k.to,
       ...(k.fromTime ? { fromTime: k.fromTime } : {}),
       ...(k.toTime ? { toTime: k.toTime } : {}),
-      ...(k.detail ? { detail: k.detail } : {}),
+      ...(detail ? { detail } : {}),
       ...(k.seat ? { seat: k.seat } : {}),
       ...(k.night ? { night: k.night } : {}),
       ...(k.stayId ? { stayId: k.stayId } : {}),

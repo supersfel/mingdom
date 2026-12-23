@@ -11,6 +11,7 @@ import {
   upcomingPayments,
   localDate,
   mergeBookings,
+  withTypedAmounts,
   parseBooking,
   type BookingView,
   type Stay,
@@ -39,10 +40,17 @@ export const shortDay = (iso: string) => {
   return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${DAY[d.getUTCDay()]})`;
 };
 
-/** Known and saved bookings as one list. */
+/** Known and saved bookings as one list, each with the amount I typed in 지출 if any (#737). */
 export function useBookings(store: TripStore, known: readonly TripBooking[] = []): BookingView[] {
   const saved = store.entries;
-  return useMemo(() => mergeBookings(known, saved.filter(isBooking)), [known, saved]);
+  return useMemo(
+    () =>
+      withTypedAmounts(
+        mergeBookings(known, saved.filter(isBooking)),
+        saved.filter((e) => e.kind === 'spend' && e.scope === 'trip'),
+      ),
+    [known, saved],
+  );
 }
 
 /** Save a booking entry; a hotel booking also marks its night group. Resolves to an error or null. */

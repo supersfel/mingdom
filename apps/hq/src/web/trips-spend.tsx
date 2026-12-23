@@ -2,12 +2,14 @@ import {
   RATE_SOURCE,
   formatDay,
   localDate,
+  matchPrepaid,
   moneyText,
   moneyLine,
   paidMoney,
   parseAmount,
   parseRate,
   parseSpend,
+  prepaidLabel,
   rateUrl,
   spendBody,
   sumTotals,
@@ -122,13 +124,17 @@ export function SpendView({
   // Prepaid bookings not typed yet count at their estimate (사용자 2026-12-14), marked 예상.
   const views = useBookings(store, bookings);
   const real = useMemo(() => store.entries.filter((e) => e.kind === 'spend'), [store.entries]);
-  const typed = (b: BookingView) => real.some((e) => e.scope === 'trip' && paidFor(b, e.title));
+  const typed = useMemo(() => matchPrepaid(views, real.filter(isPrepaid)), [views, real]);
   // Known from the confirmation mail (사용자 2026-12-15 기차): counts as paid, not 예상.
-  const known = views.filter((b) => b.paid && !typed(b));
-  const guessed = views.filter((b) => !b.paid && b.estimate && !typed(b));
+  const known = views.filter((b) => b.paid && !typed.has(b.key));
+  const guessed = views.filter((b) => !b.paid && b.estimate && !typed.has(b.key));
   const spends = useMemo(
     () => [
-      ...real,
+      // Under the booking's own name, so the breakdown says 버스투어 whatever I called it.
+      ...real.map((e) => {
+        const b = views.find((v) => typed.get(v.key) === e);
+        return b ? { ...e, title: prepaidLabel(b) } : e;
+      }),
       ...known.map((b) => ({
         kind: 'spend' as const,
         scope: 'trip',
@@ -142,7 +148,7 @@ export function SpendView({
         body: `₩${b.estimate!.krw}`,
       })),
     ],
-    [real, guessed, known],
+    [real, views, typed, guessed, known],
   );
   const totals = useMemo(() => sumTotals(spends), [spends]);
   // No day tabs (사용자 2026-12-14): a spend goes on the day I write it, and all of them stack below.
@@ -380,10 +386,11 @@ function prepaidHistory(
     e.created_at && !Number.isNaN(Date.parse(e.created_at))
       ? localDate(new Date(e.created_at))
       : null;
-  const prepaid = real.filter((e) => e.scope === 'trip');
+  const prepaid = real.filter(isPrepaid);
+  const mine = matchPrepaid(views, prepaid);
   const out: Paid[] = [];
   for (const b of views) {
-    const entry = prepaid.find((e) => paidFor(b, e.title));
+    const entry = mine.get(b.key);
     const typed = entry ? parseSpend(entry.body) : null;
     const money: Money | null =
       typed ?? (b.paid ? paidMoney(b.paid) : b.estimate ? { cur: 'KRW', n: b.estimate.krw } : null);
@@ -397,8 +404,9 @@ function prepaidHistory(
       guess: !typed && !b.paid,
     });
   }
+  const used = new Set(mine.values());
   for (const e of prepaid) {
-    if (views.some((b) => paidFor(b, e.title))) continue;
+    if (used.has(e)) continue;
     const money = parseSpend(e.body);
     if (money)
       out.push({
@@ -412,15 +420,7 @@ function prepaidHistory(
   }
   return out.sort((a, b) => (a.on && b.on ? b.on.localeCompare(a.on) : a.on ? -1 : b.on ? 1 : 0));
 }
-const prepaidLabel = (b: BookingView) => (b.kind === 'other' ? b.title : `${b.what} · ${b.title}`);
-/**
- * Whether a typed prepaid amount is this booking's: today's label, or an older one I typed before the
- * rows were renamed ("항공권 (인천↔나고야 왕복)", "숙소 · 아파 호텔 …").
- */
-const paidFor = (b: BookingView, title: string) =>
-  title === prepaidLabel(b) ||
-  (b.kind === 'flight' && /^항공/.test(title)) ||
-  (b.kind !== 'flight' && title.includes(b.title));
+const isPrepaid = (e: { scope: string }) => e.scope === 'trip';
 
 function Prepaid({
   store,
@@ -432,7 +432,9 @@ function Prepaid({
   rate: number | null;
 }) {
   const list = useBookings(store, bookings);
-  const paid = store.entries.filter((e) => e.kind === 'spend' && e.scope === 'trip');
+  const paid = store.entries.filter((e) => e.kind === 'spend' && isPrepaid(e));
+  const mine = matchPrepaid(list, paid);
+  const used = new Set(mine.values());
   const rows = list.map((b) => ({
     key: b.key,
     icon: ICON[b.kind],
@@ -441,9 +443,8 @@ function Prepaid({
     label: prepaidLabel(b),
     estimate: b.estimate,
     paid: b.paid,
-    b,
   }));
-  const extra = paid.filter((e) => !list.some((b) => paidFor(b, e.title)));
+  const extra = paid.filter((e) => !used.has(e));
   const [adding, setAdding] = useState(false);
   return (
     <section className="spend prepaid" aria-label="미리 낸 돈">
@@ -458,7 +459,7 @@ function Prepaid({
             label={r.label}
             estimate={r.estimate}
             paid={r.paid}
-            entry={paid.find((e) => paidFor(r.b, e.title))}
+            entry={mine.get(r.key)}
             rate={rate}
             store={store}
           />

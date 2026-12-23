@@ -2458,4 +2458,57 @@ describe('기차 예약 (사용자 2026-12-15 "당일 역에서 뭐 해야 하�
     expect(rows[2]).toHaveTextContent('항공권');
     expect(rows[2]).toHaveTextContent('예상');
   });
+
+  it('counts a booking I also wrote myself once, with my amount, and lists every amount (#737)', async () => {
+    const entry = (id: string, title: string, body: string, scope = 'trip') => ({
+      id,
+      kind: scope === 'trip' ? 'spend' : 'link',
+      scope,
+      title,
+      body,
+      url: scope === 'trip' ? '' : 'https://example.com/mine',
+      time: '',
+      rating: 0,
+      created_at: '2026-12-18T07:49:47.610Z',
+    });
+    stubApi({
+      entries: [
+        entry('l1', '시라카와고 버스투어', '', 'booking:other'),
+        entry('s1', '시라카와고 버스투어', '₩100500'),
+        entry('s2', '항공권', '₩790000'),
+        entry('s3', '항공 수하물', '₩50000'),
+      ],
+    });
+    const known = train.bookings ?? [];
+    const tour = {
+      id: 'tour',
+      kind: 'tour' as const,
+      title: '시라카와고 & 히다 다카야마 버스투어',
+      what: '버스투어',
+      from: '2027-01-13',
+      to: '2027-01-13',
+      estimate: { krw: 90264, basis: '상품 페이지' },
+    };
+    const flight = known.filter((b) => b.kind === 'flight');
+    show('2026-12-23', { ...train, bookings: [...flight, tour] });
+    const user = userEvent.setup();
+    await openTrip(user);
+    await goTo(user, '예약');
+    const cards = screen.getAllByRole('article', { name: /버스투어/ });
+    expect(cards).toHaveLength(1);
+    expect(cards[0]).toHaveTextContent('결제 완료 · 100,500원');
+    expect(within(cards[0]!).getByRole('link', { name: '예약 보기' })).toHaveAttribute(
+      'href',
+      'https://example.com/mine',
+    );
+    expect(screen.getByRole('article', { name: /항공/ })).toHaveTextContent('790,000원');
+
+    await goTo(user, '지출');
+    const pre = screen.getByRole('region', { name: '미리 낸 돈' });
+    expect(within(pre).getAllByText('버스투어')).toHaveLength(1);
+    expect(pre).toHaveTextContent('항공 수하물');
+    const whole = screen.getByRole('region', { name: '여행 전체 지출' });
+    expect(whole).toHaveTextContent('940,500원');
+    expect(whole).not.toHaveTextContent('예상');
+  });
 });
