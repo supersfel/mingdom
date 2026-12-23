@@ -336,9 +336,7 @@ export function LinkList({
           <li key={l.url}>
             <a href={l.url} target="_blank" rel="noreferrer noopener">
               <b>{l.label}</b>
-              <small>
-                {l.where} · {host(l.url)}
-              </small>
+              <small>{[l.where, host(l.url)].filter(Boolean).join(' · ')}</small>
             </a>
           </li>
         ))}

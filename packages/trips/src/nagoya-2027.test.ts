@@ -279,6 +279,12 @@ describe('확실한 정보로만 (사용자 2026-12-15 "전세탕은 예약도 �
     expect(inn.note).toMatch(/19:00/);
     expect(inn.note).toMatch(/14:20/);
     expect(inn.note).not.toMatch(/14:30|19:35|15:00~18:30/);
+    // The hotel card says the same as the timetable (#739).
+    const card = STAYS.find((s) => s.id === 'fugaku')!;
+    expect(card.access).toMatch(/14:20~18:30/);
+    expect(card.access).not.toMatch(/14:30|19:35/);
+    const day = JSON.stringify(TRIP.days.find((d) => d.date === '2027-01-14'));
+    expect(day).not.toMatch(/14:30 송영/);
   });
 
   it('starts lunch after the train back reaches Nagoya (12:04)', () => {

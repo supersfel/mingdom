@@ -116,3 +116,11 @@ describe('tasks and PR screens line up (#721)', () => {
     expect(topLevelRules(css, '.diff')[0]).toMatch(/align-items:\s*baseline/);
   });
 });
+
+describe('form fields use the app font (#739)', () => {
+  // Browsers give textarea a monospace font unless told otherwise: the 메모 box looked broken.
+  it('button, input, textarea and select inherit it', () => {
+    for (const tag of ['button', 'input', 'textarea', 'select'])
+      expect(topLevelRules(css, tag).join(''), tag).toMatch(/font(-family)?:\s*inherit/);
+  });
+});

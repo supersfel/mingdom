@@ -82,6 +82,13 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* Text boxes too: textarea is monospace by default (#739). Sizes stay with each screen. */
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
 button {
   font: inherit;
   color: inherit;

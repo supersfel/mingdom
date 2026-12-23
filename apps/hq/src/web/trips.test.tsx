@@ -1695,6 +1695,28 @@ describe('trips tab', () => {
       expect(rows[0]).toHaveTextContent(/걸어서 \d+분|이동 약 \d+분/);
     });
 
+    it('근처: the side panel on the open Fold is the nearest place, nothing before a search (#739)', async () => {
+      stubApi();
+      vi.stubGlobal('matchMedia', (q: string) => ({
+        matches: true,
+        media: q,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }));
+      const user = userEvent.setup();
+      show();
+      await openTrip(user);
+      await goTo(user, '지금 근처');
+      const side = screen.getByRole('complementary', { name: '자세히 보기' });
+      expect(side).toHaveTextContent('왼쪽에서 하나 고르면 여기 자세히 나와요');
+      await user.click(screen.getByRole('button', { name: '나고야역 기준' }));
+      const first = within(screen.getByRole('list', { name: '가까운 순' })).getAllByRole('button', {
+        name: /자세히 보기$/,
+      })[0]!;
+      const name = first.getAttribute('aria-label')!.replace(/ 자세히 보기$/, '');
+      expect(within(side).getByRole('article', { name })).toBeInTheDocument();
+    });
+
     it('근처: far from Japan says so, and 나고야역 can stand in', async () => {
       stubApi();
       vi.stubGlobal('navigator', {
