@@ -109,7 +109,7 @@ export function App() {
       // time asleep is only seen here as a long gap: it counts as paused too (#717).
       if (dt > ASLEEP_MS || gameRef.current.mold.closedAt !== null || foldedRef.current) {
         lastSpawn.current += dt;
-        update((g) => pauseCustomers(rollDay(g, day), dt));
+        update((g) => pauseCustomers(rollDay(g, day), dt, t));
         return;
       }
       const spawn = t - lastSpawn.current >= nextCustomerInMs(gameRef.current);

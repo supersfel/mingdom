@@ -375,10 +375,16 @@ export function needsRescue(g: GameState): boolean {
 export const rescue = (g: GameState): GameState =>
   needsRescue(g) ? { ...g, money: g.money + RESCUE_MONEY } : g;
 
-/** Customers do not wait while the mold is shut: push their arrival forward by `ms`. */
-export function pauseCustomers(g: GameState, ms: number): GameState {
+/**
+ * Customers do not wait while the mold is shut: push their arrival forward by `ms`, never past
+ * `now` (time already paused when the save was read must not count twice).
+ */
+export function pauseCustomers(g: GameState, ms: number, now = Infinity): GameState {
   if (g.customers.length === 0 || !(ms > 0)) return g;
-  return { ...g, customers: g.customers.map((c) => ({ ...c, arrivedAt: c.arrivedAt + ms })) };
+  return {
+    ...g,
+    customers: g.customers.map((c) => ({ ...c, arrivedAt: Math.min(now, c.arrivedAt + ms) })),
+  };
 }
 
 /** A just-right top layer in one go (over the filling only). */
