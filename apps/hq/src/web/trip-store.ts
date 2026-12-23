@@ -154,6 +154,14 @@ function readEntries(tripId: string): Entry[] {
   }
 }
 
+const keepEntries = (tripId: string, list: Entry[]) =>
+  store(entriesKey(tripId), JSON.stringify(list.filter((e) => !e.pending)));
+/** The list with this entry in it once (a reload may already have brought it). */
+const withEntry = (list: Entry[], entry: Entry) =>
+  list.some((e) => e.id === entry.id)
+    ? list.map((e) => (e.id === entry.id ? entry : e))
+    : [...list, entry];
+
 function readLocal(tripId: string): Course {
   try {
     return parseCourse(localStorage.getItem(localKey(tripId)), isKnownId);
@@ -193,6 +201,67 @@ export function useTripStore(tripId: string): TripStore {
   const [course, setCourseState] = useState<Course>(() => readLocal(tripId));
   const live = useRef(status);
   live.current = status;
+
+  /** Changes the list on screen, and the copy read when the app opens offline (#382, #745). */
+  const showEntries = useCallback(
+    (change: (list: Entry[]) => Entry[]) =>
+      setEntries((list) => {
+        const next = change(list);
+        // Before the first load the list is not whole yet; that load writes the copy.
+        if (live.current !== 'loading') keepEntries(tripId, next);
+        return next;
+      }),
+    [tripId],
+  );
+
+  // Counts what reached the server, so a list asked for before that is not shown over it (#745).
+  const changes = useRef(0);
+  // Waiting entries on their way (one request each), and the server id each one got.
+  const flights = useRef(new Map<string, ReturnType<typeof call>>());
+  const sentAs = useRef(new Map<string, string>());
+
+  /** Sends one waiting entry and takes only that one off the queue: others may join meanwhile. */
+  const sendQueued = useCallback(
+    (q: Queued) => {
+      const going = flights.current.get(q.id);
+      if (going) return going;
+      const flight = (async () => {
+        const sent = await call(tripId, '/entries', {
+          method: 'POST',
+          body: JSON.stringify(q.input),
+        });
+        if (sent.ok) {
+          const entry = sent.data as Entry;
+          sentAs.current.set(q.id, entry.id);
+          changes.current++;
+          writeQueue(
+            tripId,
+            readQueue(tripId).filter((x) => x.id !== q.id),
+          );
+          showEntries((list) => list.map((e) => (e.id === q.id ? entry : e)));
+        } else if (sent.error !== OFFLINE) {
+          // Refused: kept and shown with the reason, to send again or remove (#475). Never dropped:
+          // it was written by hand and exists nowhere else.
+          const failed = sent.error ?? OFFLINE;
+          writeQueue(
+            tripId,
+            readQueue(tripId).map((x) => (x.id === q.id ? { ...x, failed } : x)),
+          );
+          showEntries((list) => list.map((e) => (e.id === q.id ? { ...e, failed } : e)));
+        }
+        return sent;
+      })().finally(() => flights.current.delete(q.id));
+      flights.current.set(q.id, flight);
+      return flight;
+    },
+    [tripId, showEntries],
+  );
+
+  /** The id to change: a waiting entry that is being sent, or was, goes by its server id. */
+  const settledId = useCallback(async (id: string) => {
+    await flights.current.get(id);
+    return sentAs.current.get(id) ?? id;
+  }, []);
 
   const saveLocal = (next: Course) => {
     try {
@@ -276,35 +345,38 @@ export function useTripStore(tripId: string): TripStore {
 
   useEffect(() => {
     let stale = false;
+    const before = changes.current;
     void call(tripId, '').then(async (res) => {
       if (stale) return;
       if (!res.ok) {
         // Offline: show what this phone kept from last time, plus what waits to be sent.
-        setEntries((now) =>
-          now.length ? now : [...readEntries(tripId), ...readQueue(tripId).map(pendingEntry)],
-        );
+        const first = live.current === 'loading';
+        setEntries((now) => {
+          if (!first && now.length) return now;
+          const kept = [...readEntries(tripId), ...readQueue(tripId).map(pendingEntry)];
+          return [...kept, ...now.filter((e) => !kept.some((k) => k.id === e.id))];
+        });
         return setStatus('offline');
       }
       loadedAt.current = Date.now();
       const body = res.data as { entries?: Entry[]; course?: Course; version?: string };
       // Send what was written offline, in order; keep what still cannot go (#384).
       let saved = body.entries ?? [];
-      const left: Queued[] = [];
-      for (const q of readQueue(tripId)) {
-        const sent = await call(tripId, '/entries', {
-          method: 'POST',
-          body: JSON.stringify(q.input),
-        });
-        if (sent.ok) saved = [...saved, sent.data as Entry];
-        else if (sent.error === OFFLINE) left.push(q);
-        // Refused: kept and shown with the reason, to send again or remove (#475). Never dropped:
-        // it was written by hand and exists nowhere else.
-        else left.push({ ...q, failed: sent.error ?? OFFLINE });
+      let mine = 0;
+      for (const { id } of readQueue(tripId)) {
+        // As it is now: it may have been edited or removed while the one before was sent.
+        const q = readQueue(tripId).find((x) => x.id === id);
+        if (!q) continue;
+        const sent = await sendQueued(q);
+        if (stale) return;
+        if (!sent.ok) continue;
+        mine++;
+        saved = withEntry(saved, sent.data as Entry);
       }
-      writeQueue(tripId, left);
-      if (stale) return;
-      setEntries([...saved, ...left.map(pendingEntry)]);
-      store(entriesKey(tripId), JSON.stringify(saved));
+      // Something was saved or removed after this list was asked for: ask again (#745).
+      if (changes.current !== before + mine) return setAttempt((n) => n + 1);
+      setEntries([...saved, ...readQueue(tripId).map(pendingEntry)]);
+      keepEntries(tripId, saved);
       const remote = body.course ?? {};
       const version = typeof body.version === 'string' ? body.version : undefined;
       if (localStorage.getItem(dirtyKey(tripId))) {
@@ -360,17 +432,19 @@ export function useTripStore(tripId: string): TripStore {
         setEntries((list) => [...list, pendingEntry(q)]);
         return null;
       }
-      setEntries((list) => [...list, res.data as Entry]);
+      changes.current++;
+      showEntries((list) => withEntry(list, res.data as Entry));
       return null;
     },
-    [tripId],
+    [tripId, showEntries],
   );
 
   const update = useCallback(
     async (
-      id: string,
+      which: string,
       patch: Partial<Pick<Entry, 'title' | 'body' | 'url' | 'time' | 'rating'>>,
     ) => {
+      const id = await settledId(which);
       if (id.startsWith('q:')) {
         writeQueue(
           tripId,
@@ -386,14 +460,16 @@ export function useTripStore(tripId: string): TripStore {
         body: JSON.stringify(patch),
       });
       if (!res.ok) return res.error ?? OFFLINE;
-      setEntries((list) => list.map((e) => (e.id === id ? { ...e, ...patch } : e)));
+      changes.current++;
+      showEntries((list) => list.map((e) => (e.id === id ? { ...e, ...patch } : e)));
       return null;
     },
-    [tripId],
+    [tripId, showEntries, settledId],
   );
 
   const remove = useCallback(
-    async (id: string) => {
+    async (which: string) => {
+      const id = await settledId(which);
       if (id.startsWith('q:')) {
         // Not sent yet: only this phone has it.
         writeQueue(
@@ -405,7 +481,8 @@ export function useTripStore(tripId: string): TripStore {
       }
       const res = await call(tripId, `/entries/${id}`, { method: 'DELETE' });
       if (!res.ok) return res.error ?? OFFLINE;
-      setEntries((list) => list.filter((e) => e.id !== id));
+      changes.current++;
+      showEntries((list) => list.filter((e) => e.id !== id));
       // A deleted place of mine must also leave the course.
       setCourseState((c) => {
         const gone = `u:${id}`;
@@ -429,31 +506,10 @@ export function useTripStore(tripId: string): TripStore {
     async (id: string) => {
       const q = readQueue(tripId).find((x) => x.id === id);
       if (!q) return null;
-      const sent = await call(tripId, '/entries', {
-        method: 'POST',
-        body: JSON.stringify(q.input),
-      });
-      if (!sent.ok) {
-        const failed = sent.error === OFFLINE ? q.failed : (sent.error ?? OFFLINE);
-        writeQueue(
-          tripId,
-          readQueue(tripId).map((x) => (x.id === id ? { ...x, ...(failed ? { failed } : {}) } : x)),
-        );
-        if (failed) setEntries((list) => list.map((e) => (e.id === id ? { ...e, failed } : e)));
-        return sent.error ?? OFFLINE;
-      }
-      writeQueue(
-        tripId,
-        readQueue(tripId).filter((x) => x.id !== id),
-      );
-      setEntries((list) => {
-        const next = list.map((e) => (e.id === id ? (sent.data as Entry) : e));
-        store(entriesKey(tripId), JSON.stringify(next.filter((e) => !e.pending)));
-        return next;
-      });
-      return null;
+      const sent = await sendQueued(q);
+      return sent.ok ? null : (sent.error ?? OFFLINE);
     },
-    [tripId],
+    [tripId, sendQueued],
   );
 
   const places = useMemo(
