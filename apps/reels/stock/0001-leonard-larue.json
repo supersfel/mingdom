@@ -1,0 +1,123 @@
+{
+  "format": "life",
+  "title": "1만 4천 명을 구하고 바다를 떠난 선장, 51년 뒤 온 사람들",
+  "who": "1950년 12월, 메러디스 빅토리호 갑판",
+  "hook": {
+    "text": "1만 4천 명을 구하고 바다를 떠난 선장",
+    "highlight": "1만 4천 명",
+    "photo": "File:Refugees during the Hungnam evacuation, 1950.jpg",
+    "focus": "6% 53%",
+    "zoom": 2.6
+  },
+  "lines": [
+    {
+      "say": "1950년 12월, 흥남 부두에 피란민이 몰려듭니다.",
+      "show": "1950년 12월, 흥남 부두에 몰려든 피란민",
+      "mark": "흥남 부두",
+      "photo": "File:USS Begor (APD-127) off Hungnam on 24 December 1950 (80-G-K-11771).jpg",
+      "who": "1950년 12월 24일, 폭파되는 흥남항"
+    },
+    {
+      "say": "그 앞에 화물선 한 척. 선장은 서른여섯 살, 레너드 라루.",
+      "show": "화물선 선장, 서른여섯 살 레너드 라루",
+      "mark": "레너드 라루",
+      "photo": "File:Meredith Victory (IMO 5232593) Antwerp AS.1968.001.2413.jpg",
+      "who": "화물선 메러디스 빅토리호"
+    },
+    {
+      "say": "손님은 열두 명만 태우게 만든 배였습니다.",
+      "show": "손님은 12명만 태우게 만든 배",
+      "mark": "12명",
+      "focus": "50% 50%",
+      "zoom": 1.5
+    },
+    {
+      "say": "그런데 그는, 태울 수 있는 만큼 모두 태우기로 합니다.",
+      "show": "태울 수 있는 만큼 모두 태우기로 합니다",
+      "mark": "모두",
+      "photo": "File:Refugees during the Hungnam evacuation, 1950.jpg",
+      "who": "1950년 12월, 메러디스 빅토리호 갑판"
+    },
+    {
+      "say": "밤을 새워 배에 오른 사람이, 만 사천 명.",
+      "show": "밤을 새워 배에 오른 사람, 1만 4천 명",
+      "mark": "1만 4천 명",
+      "focus": "100% 70%",
+      "zoom": 1.6
+    },
+    {
+      "say": "물도 음식도 의사도 없이, 기뢰가 깔린 바다를 건넙니다.",
+      "show": "물도 음식도 의사도 없이, 기뢰밭을 건넙니다",
+      "mark": "기뢰밭",
+      "focus": "40% 20%",
+      "zoom": 1.5
+    },
+    {
+      "say": "크리스마스에 거제도에 닿았을 때, 숨진 사람은 한 명도 없었습니다.",
+      "show": "크리스마스, 거제도. 숨진 사람은 0명",
+      "mark": "숨진 사람은 0명",
+      "photo": "File:Geoje Coast.JPG",
+      "who": "거제도 앞바다"
+    },
+    {
+      "say": "오히려 아기 다섯이, 배에서 태어났죠.",
+      "show": "오히려 아기 다섯이 배에서 태어났습니다",
+      "mark": "아기 다섯",
+      "photo": "File:Refugees during the Hungnam evacuation, 1950.jpg",
+      "who": "1950년 12월, 메러디스 빅토리호 갑판",
+      "focus": "55% 75%",
+      "zoom": 2
+    },
+    {
+      "say": "전쟁이 끝나고, 선장은 바다를 떠나 미국의 수도원으로 들어갑니다.",
+      "show": "전쟁 뒤, 그는 수도원으로 들어갑니다",
+      "mark": "수도원",
+      "photo": "File:Meredith Victory (IMO 5232593) Antwerp AS.1968.001.2413.jpg",
+      "who": "화물선 메러디스 빅토리호"
+    },
+    {
+      "say": "2001년, 그 수도원이 문을 닫을 위기에 놓였을 때,",
+      "show": "2001년, 그 수도원이 문 닫을 위기에 놓이자",
+      "mark": "문 닫을 위기",
+      "focus": "100% 45%",
+      "zoom": 2.2
+    },
+    {
+      "say": "도우러 온 건, 한국의 수도자들이었습니다.",
+      "show": "도우러 온 건 한국의 수도자들이었습니다",
+      "mark": "한국의 수도자들",
+      "photo": "File:Refugees during the Hungnam evacuation, 1950.jpg",
+      "who": "1950년 12월, 메러디스 빅토리호 갑판",
+      "focus": "8% 55%",
+      "zoom": 1.7
+    }
+  ],
+  "take": {
+    "say": "저는 그날의 마음이, 51년 걸려 돌아왔다고 생각합니다.",
+    "show": "그날의 마음이 51년 걸려 돌아왔습니다"
+  },
+  "outro": {
+    "say": "혹시 가족 중에, 그 겨울 피란길에 오른 분이 계신가요?",
+    "show": "가족 중에 그 겨울 피란 온 분이 있나요?"
+  },
+  "facts": [
+    {
+      "claim": "승무원 35명·승객 12명용 배에 1만 4천 명 이상을 태우고 음식·물·보호 없이 기뢰밭을 지나, 사망자 없이 아기 5명 출생, 크리스마스에 거제도",
+      "url": "https://www.maritime.dot.gov/history/gallant-ship-award/ss-meredith-victory"
+    },
+    {
+      "claim": "레너드 라루 1914년 1월 14일생, 1954년 뉴저지 뉴턴 세인트폴 수도원 입회, 2001년 10월 14일 선종. 피란민 모두를 태우기로 결정",
+      "url": "https://en.wikipedia.org/wiki/Leonard_LaRue"
+    },
+    {
+      "claim": "의사도 음식·물도 없이 항해, 사망자 0·출생 5명, 쇠락한 수도원을 왜관 수도자들이 와서 되살림",
+      "url": "https://www.koreatimes.co.kr/amp/opinion/20200103/remembering-meredith-victory"
+    },
+    {
+      "claim": "2001년 문 닫을 위기의 뉴턴 수도원을 왜관수도원이 돕기로 결정, 라루 선종 두 달 뒤 한국인 수도자들 도착",
+      "url": "https://news2day.co.kr/article/20200115146522"
+    }
+  ],
+  "sources": ["미국 해사청", "코리아타임스", "뉴스투데이", "위키백과"],
+  "mood": "calm"
+}
