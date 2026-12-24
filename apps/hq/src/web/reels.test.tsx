@@ -306,6 +306,39 @@ describe('ReelsProject report (#321)', () => {
     expect(screen.getByRole('button', { name: /새로 만들어 줘/ })).toBeTruthy();
   });
 
+  describe('order of the cards (#761)', () => {
+    const labels = (root: Element | null | undefined) =>
+      [...(root?.querySelectorAll('section[aria-label]') ?? [])].map((el) =>
+        el.getAttribute('aria-label'),
+      );
+
+    it('cover: one column, reactions before the long video list', () => {
+      const { container } = show(<ReelsProject {...props} />);
+      expect(container.querySelectorAll('.rr__col')).toHaveLength(0);
+      const order = labels(container.querySelector('.rr'));
+      expect(order.slice(0, 3)).toEqual(['오늘 올리는 영상', '막힌 것', '반응']);
+      expect(order.slice(-3)).toEqual(['영상별 성과', '운영 결정', '연결된 곳']);
+    });
+
+    it('unfolded: two separate columns, so the video list never stretches the left one', () => {
+      vi.stubGlobal('matchMedia', () => ({
+        matches: true,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+      }));
+      try {
+        const { container } = show(<ReelsProject {...props} />);
+        const [left, right, ...rest] = container.querySelectorAll('.rr > .rr__col');
+        expect(rest).toHaveLength(0);
+        expect(labels(left).slice(0, 2)).toEqual(['오늘 올리는 영상', '막힌 것']);
+        expect(labels(left).slice(-2)).toEqual(['운영 결정', '연결된 곳']);
+        expect(labels(right)).toEqual(['반응', '영상별 성과']);
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+  });
+
   it('still says when the next video comes before the first daily report', () => {
     show(<ReelsProject {...props} ops={null} alerts={[]} />);
     // Without a plan, 1 a day: today's one is up, so tomorrow morning.
