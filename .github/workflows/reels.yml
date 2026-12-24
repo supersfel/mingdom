@@ -85,6 +85,10 @@ jobs:
           pnpm -s pics out/jobs/cloud.json --out out/pics-preview.md
           cat out/pics-preview.md >> "$GITHUB_STEP_SUMMARY"
           gh release upload reels-topics out/pics-preview.md --clobber
+          # 실화 인물은 장면마다 실제로 잘린 화면까지 한 장으로 (#755)
+          rm -f out/sheet.jpg
+          pnpm -s sheet out/jobs/cloud.json out/sheet.jpg
+          if [ -f out/sheet.jpg ]; then gh release upload reels-topics out/sheet.jpg --clobber; fi
 
       - name: 글꼴 (이모지·일본어 크레딧)
         if: env.SCRIPT_B64 != '' && env.PREVIEW != 'yes'

@@ -5,6 +5,7 @@
 export interface CommonsPhoto {
   url: string;
   credit: string;
+  ratio: number;
 }
 
 /** Fits the frame's width without a huge download. */
@@ -60,5 +61,9 @@ export function pickCommons(json: unknown): CommonsPhoto | null {
   const name = /^public domain|^pd/i.test(license) ? '퍼블릭 도메인' : license;
   const by = text('Artist').slice(0, 40);
   const known = by && !/unknown|미상/i.test(by);
-  return { url, credit: `사진: ${known ? by : 'Wikimedia Commons'} · ${name}` };
+  return {
+    url,
+    credit: `사진: ${known ? by : 'Wikimedia Commons'} · ${name}`,
+    ratio: info.width! / info.height!,
+  };
 }

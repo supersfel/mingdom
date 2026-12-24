@@ -25,6 +25,8 @@ export interface Line {
   focus?: string;
   /** Close-up on `focus`: 1 (whole width) to 3. */
   zoom?: number;
+  /** Life reels: whose photo this is, when not the subject ("남편 윌리엄 홀"); '' hides the name. */
+  who?: string;
 }
 
 /** Where a claim in a life reel was checked. */
@@ -329,6 +331,9 @@ function lifeErrors(x: Record<string, unknown>): string[] {
     )
   )
     errors.push('zoom은 1~3 숫자예요');
+  const names = (Array.isArray(x.lines) ? x.lines : []).filter(isObj).map((l) => l.who);
+  if (names.some((w) => w !== undefined && !(typeof w === 'string' && w.length <= 30)))
+    errors.push('줄 이름표(who)는 30자 이하 글자예요 (숨기려면 "")');
   // One picture held too long is where people leave.
   const still = shots.map(
     (s) => s.photo === undefined && s.focus === undefined && s.zoom === undefined,
@@ -373,6 +378,7 @@ export const SAMPLES: Record<Format, Script> = {
         mark: '조선 청년',
         photo:
           'File:Korean-Sohn-Kee-Chung-in-goal-during-the-1936-Summer-Olympics-352112398912.jpg',
+        who: '손기정 (1912~2002)',
         focus: '50% 0%',
       },
       {
@@ -402,6 +408,7 @@ export const SAMPLES: Record<Format, Script> = {
         show: '사인은 한글로 적었죠',
         mark: '한글로',
         photo: 'File:Sohn Kee-chung and Ernie Harper 1936.jpg',
+        who: '손기정 (1912~2002)',
         focus: '50% 0%',
       },
       {
@@ -409,6 +416,7 @@ export const SAMPLES: Record<Format, Script> = {
         show: '"손긔졍, KOREAN"',
         mark: 'KOREAN',
         photo: 'File:Sohn Kee-chung 1936b.jpg',
+        who: '손기정 (1912~2002)',
         focus: '20% 60%',
         zoom: 1.5,
       },
@@ -424,6 +432,7 @@ export const SAMPLES: Record<Format, Script> = {
         show: '1992년 8월 9일, 바르셀로나',
         mark: '8월 9일',
         photo: 'File:Sohn Kee-chung (Kitei Son) Marathon 1936 Summer Olympics.jpg',
+        who: '손기정 (1912~2002)',
         focus: '50% 0%',
       },
       {

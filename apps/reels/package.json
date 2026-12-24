@@ -11,6 +11,7 @@
     "make": "node --experimental-strip-types src/cli/make.ts",
     "pics": "node --experimental-strip-types src/cli/photos.ts",
     "collect": "node --experimental-strip-types src/cli/collect.ts",
+    "sheet": "node --experimental-strip-types src/cli/sheet.ts",
     "stock": "node --experimental-strip-types src/cli/stock.ts",
     "requests": "node --experimental-strip-types src/cli/requests.ts",
     "recent": "node --experimental-strip-types src/cli/recent.ts",

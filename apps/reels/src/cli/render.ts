@@ -53,6 +53,27 @@ export async function render(
   return out;
 }
 
+/** One still of a page-like composition (the life shot sheet, #755) as a JPEG. */
+export async function page(
+  id: string,
+  output: string,
+  inputProps: Record<string, unknown>,
+  publicDir: string,
+) {
+  const serveUrl = await bundleReels(publicDir);
+  const composition = await selectComposition({ serveUrl, id, inputProps, ...browser });
+  await renderStill({
+    ...browser,
+    composition,
+    serveUrl,
+    output,
+    inputProps,
+    imageFormat: 'jpeg',
+    jpegQuality: 80,
+  });
+  return output;
+}
+
 /** Still frames at the given seconds, to look at a reel without watching it. */
 export async function stills(
   id: string,
