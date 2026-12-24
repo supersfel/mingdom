@@ -5492,17 +5492,16 @@ button.meal-picks__label[aria-expanded='true'] {
 }
 
 /* ───────────── Reels report (#321) ───────────── */
-.rr {
+.rr,
+.rr__col {
   display: grid;
   gap: 12px;
   align-items: start;
+  min-width: 0;
 }
 @media (min-width: 600px) {
   .rr {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .rr-wide {
-    grid-row: span 3;
   }
 }
 .rr .ops {
