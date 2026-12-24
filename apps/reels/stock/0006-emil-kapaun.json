@@ -1,0 +1,123 @@
+{
+  "format": "life",
+  "title": "적군을 밀치고 부상병을 구한 신부, 70년 만의 귀향",
+  "who": "에밀 카폰 신부 (1916~1951)",
+  "hook": {
+    "text": "적군을 밀치고 부상병을 구한 신부",
+    "highlight": "적군을 밀치고",
+    "photo": "File:Chaplain Emil Kapaun in Korean War with pipe 1950.jpg"
+  },
+  "lines": [
+    {
+      "say": "1950년 11월, 평안북도 운산. 미군이 포위됩니다.",
+      "show": "1950년 11월 운산, 포위된 미군 부대",
+      "mark": "포위된",
+      "photo": "File:Emil Kapaun Mass.jpg",
+      "who": "1950년 10월, 지프에서 미사를 드리는 신부"
+    },
+    {
+      "say": "군종신부 에밀 카폰은, 부상병들과 남기로 합니다.",
+      "show": "신부 에밀 카폰은 부상병들과 남습니다",
+      "mark": "부상병들과",
+      "photo": "File:Emil Kapaun.jpg",
+      "who": "에밀 카폰 신부 (1916~1951)"
+    },
+    {
+      "say": "포로가 된 직후, 적군이 쓰러진 병사를 쏘려 하자,",
+      "show": "적군이 쓰러진 병사를 쏘려 하자",
+      "mark": "쏘려",
+      "focus": "60% 20%",
+      "zoom": 1.6,
+      "photo": "File:Capitao Dolan e Capitao Kapaun.jpg",
+      "who": "전장에서 부상병을 부축하는 신부(오른쪽)"
+    },
+    {
+      "say": "신부는 그 적군을 밀어내고, 병사를 데려갑니다.",
+      "show": "그 적군을 밀어내고 병사를 데려갑니다",
+      "mark": "밀어내고",
+      "photo": "File:Chaplain Emil Kapaun in Korean War with pipe 1950.jpg",
+      "who": "에밀 카폰 신부 (1916~1951)"
+    },
+    {
+      "say": "그리고 수용소까지 먼 길을, 부축하며 걸었죠.",
+      "show": "수용소까지 먼 길을 부축하며 걸었습니다",
+      "mark": "부축하며",
+      "photo": "File:Capitao Dolan e Capitao Kapaun.jpg",
+      "who": "전장에서 부상병을 부축하는 신부(오른쪽)"
+    },
+    {
+      "say": "수용소에서는 몰래 먹을 것을 구해 와, 나눠 줍니다.",
+      "show": "몰래 먹을 것을 구해 와 나눕니다",
+      "mark": "나눕니다",
+      "photo": "File:Padre Emil Kapaun e sua bicicleta.jpg",
+      "who": "자전거를 고치는 카폰 신부"
+    },
+    {
+      "say": "이듬해 5월, 그는 그곳에서 서른다섯에 숨집니다.",
+      "show": "이듬해 5월, 서른다섯에 숨집니다",
+      "mark": "서른다섯",
+      "photo": "File:Emil Kapaun.jpg",
+      "who": "에밀 카폰 신부 (1916~1951)"
+    },
+    {
+      "say": "62년 뒤, 미국은 그에게 최고 훈장을 바칩니다.",
+      "show": "62년 뒤, 미국 최고 훈장을 받습니다",
+      "mark": "최고 훈장",
+      "photo": "File:Father Emil Kapaun (center) poses for a picture with members of his congregation after celebrating his first mass as a priest at St. John Nepomucene Church in Pilsen, Kan., in 1940 130404-A-DU775-869.jpg",
+      "who": "1940년 고향 성당, 가운데가 카폰 신부"
+    },
+    {
+      "say": "그 자리엔, 그날의 부상병이 앉아 있었습니다.",
+      "show": "그 자리에 그날의 부상병이 있었습니다",
+      "mark": "그날의 부상병",
+      "photo": "File:Chaplain Emil Kapaun in Korean War with pipe 1950.jpg",
+      "who": "에밀 카폰 신부 (1916~1951)"
+    },
+    {
+      "say": "2021년, 이름 없던 유해가 그로 밝혀지고,",
+      "show": "2021년, 이름 없던 유해가 그로 밝혀지고",
+      "mark": "그로 밝혀지고",
+      "photo": "File:Emil Kapaun Mass.jpg",
+      "who": "1950년 10월, 지프에서 미사를 드리는 신부"
+    },
+    {
+      "say": "70년 만에, 신부는 고향으로 돌아왔습니다.",
+      "show": "70년 만에 고향으로 돌아왔습니다",
+      "mark": "고향으로",
+      "photo": "File:Emil Kapaun and his mother, Bessie, prior to his ordination to the priesthood, circa 1939 130404-A-DU775-267.jpg",
+      "who": "어머니와 함께, 1939년 무렵"
+    }
+  ],
+  "take": {
+    "say": "저는 그가 남았기에, 많은 이가 집에 갔다고 생각합니다.",
+    "show": "그가 남아서 많은 이가 집에 갔습니다"
+  },
+  "outro": {
+    "say": "여러분 곁에도, 끝까지 남아 준 사람이 있나요?",
+    "show": "끝까지 곁에 남아 준 사람이 있나요?"
+  },
+  "facts": [
+    {
+      "claim": "운산 전투에서 물러날 수 있었지만 부상병과 남기로 자원, 1951년 5월 23일 벽동 수용소에서 사망, 2013년 명예훈장, 2021년 3월 신원 확인",
+      "url": "https://www.army.mil/medalofhonor/kapaun/"
+    },
+    {
+      "claim": "허버트 밀러를 쏘려던 적군을 밀어내고 부축해 먼 길을 걸음, 밀러가 2013년 4월 11일 백악관 수여식에 참석",
+      "url": "https://obamawhitehouse.archives.gov/the-press-office/2013/04/11/remarks-president-presentation-medal-honor-chaplain-emil-j-kapaun-us-arm"
+    },
+    {
+      "claim": "수용소 밖으로 몰래 나가 옥수수·소금·콩을 구해 포로들과 나눔, 35세에 사망",
+      "url": "https://frkapaun.org/about/"
+    },
+    {
+      "claim": "2021년 9월 25일 유해가 고향 캔자스주 필슨으로 돌아옴",
+      "url": "https://www.army.mil/article/250616"
+    },
+    {
+      "claim": "1954년 돌려받은 신원 미상 유해로 하와이 국립묘지에 묻혀 있다가 확인됨",
+      "url": "https://en.wikipedia.org/wiki/Emil_Kapaun"
+    }
+  ],
+  "sources": ["미 육군", "백악관 기록", "카폰 신부 재단", "위키백과"],
+  "mood": "calm"
+}

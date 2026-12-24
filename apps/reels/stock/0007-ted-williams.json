@@ -1,0 +1,132 @@
+{
+  "format": "life",
+  "title": "불붙은 전투기에서 뛰어나온 4할 타자, 그리고 45년 뒤",
+  "who": "1953년, 전투기에 탄 테드 윌리엄스",
+  "hook": {
+    "text": "불붙은 전투기에서 뛰어나온 4할 타자",
+    "highlight": "4할 타자",
+    "photo": "File:Ted Williams Grumman F9F Panther 1953.jpg"
+  },
+  "lines": [
+    {
+      "say": "1952년, 최고의 타자가 다시 군대로 불려 갑니다.",
+      "show": "1952년, 다시 군대로 불려 간 최고의 타자",
+      "mark": "다시 군대로",
+      "photo": "File:Ted Williams, NPG 95 403 (cropped).jpg",
+      "who": "테드 윌리엄스 (1918~2002)"
+    },
+    {
+      "say": "메이저리그 마지막 4할 타자, 테드 윌리엄스.",
+      "show": "메이저리그 마지막 4할 타자, 테드 윌리엄스",
+      "mark": "마지막 4할 타자",
+      "photo": "File:Ted Williams 1942.jpg",
+      "who": "1942년의 테드 윌리엄스",
+      "focus": "50% 5%"
+    },
+    {
+      "say": "2차대전 때 이미, 세 시즌을 비운 뒤였죠.",
+      "show": "2차대전 때 이미 세 시즌을 비웠습니다",
+      "mark": "세 시즌",
+      "photo": "File:Ted Williams swearing into the Navy 1942.jpg",
+      "who": "1942년, 입대 선서를 하는 윌리엄스"
+    },
+    {
+      "say": "이번에 간 곳은, 전쟁 중인 한국의 하늘.",
+      "show": "이번에는 전쟁 중인 한국의 하늘",
+      "mark": "한국의 하늘",
+      "photo": "File:Ted Williams Grumman F9F Panther 1953.jpg",
+      "who": "1953년, 전투기에 탄 테드 윌리엄스"
+    },
+    {
+      "say": "1953년 2월, 평양 남쪽에서 전투기가 크게 부서집니다.",
+      "show": "1953년 2월, 평양 남쪽에서 크게 부서진 전투기",
+      "mark": "크게 부서진",
+      "focus": "50% 30%",
+      "zoom": 1.6
+    },
+    {
+      "say": "바퀴도 없이, 배를 깔고 활주로에 미끄러지죠.",
+      "show": "바퀴 없이, 배를 깔고 활주로에 내립니다",
+      "mark": "바퀴 없이",
+      "focus": "50% 40%",
+      "zoom": 1.15
+    },
+    {
+      "say": "불길 속에서, 그는 뛰어나와 달렸습니다.",
+      "show": "불길 속에서 뛰어나와 달렸습니다",
+      "mark": "뛰어나와",
+      "focus": "45% 30%",
+      "zoom": 2
+    },
+    {
+      "say": "그리고 바로 다음 날, 다시 출격합니다.",
+      "show": "그리고 바로 다음 날, 다시 출격합니다",
+      "mark": "바로 다음 날",
+      "photo": "File:Ted Williams (210331-N-N1526-004).jpg",
+      "who": "1953년, 병원선에 탄 윌리엄스",
+      "focus": "50% 10%",
+      "zoom": 1.2
+    },
+    {
+      "say": "그해 여름 야구장에 돌아온 그의 타율은, 4할 7리.",
+      "show": "그해 여름 돌아와 37경기, 타율 0.407",
+      "mark": "0.407",
+      "photo": "File:Ted Williams 1953 (2).jpg",
+      "who": "1953년의 테드 윌리엄스"
+    },
+    {
+      "say": "한국에서 그와 나란히 날던 동료, 존 글렌은,",
+      "show": "한국에서 나란히 날던 동료, 존 글렌은",
+      "mark": "존 글렌",
+      "photo": "File:Ted Williams and John Glenn 1998.jpg",
+      "who": "존 글렌 (1998년)",
+      "focus": "0% 25%",
+      "zoom": 2
+    },
+    {
+      "say": "훗날 지구를 돈 첫 미국인이 됩니다.",
+      "show": "훗날 지구를 돈 첫 미국인이 됩니다",
+      "mark": "첫 미국인",
+      "who": "존 글렌 (1998년)"
+    },
+    {
+      "say": "그리고 1998년, 백발의 두 사람은 다시 만났습니다.",
+      "show": "1998년, 77세와 80세가 되어 다시",
+      "mark": "다시",
+      "focus": "50% 50%",
+      "zoom": 1
+    }
+  ],
+  "take": {
+    "say": "저는 그의 가장 큰 기록이, 비워 둔 시즌이라고 생각합니다.",
+    "show": "가장 큰 기록은 비워 둔 시즌들입니다"
+  },
+  "outro": {
+    "say": "여러분도 아끼는 걸 두고, 떠나야 했던 적이 있나요?",
+    "show": "아끼는 걸 두고 떠나야 했던 적 있나요?"
+  },
+  "facts": [
+    {
+      "claim": "1941년 .406으로 마지막 4할 타자, 2차대전으로 3년 공백, 1952년 시즌 초 해병대가 다시 부름",
+      "url": "https://baseballhall.org/hall-of-famers/williams-ted"
+    },
+    {
+      "claim": "1953년 2월 불붙은 전투기로 동체 착륙한 뒤 뛰어내려 달아남, 한국 출격 절반쯤을 존 글렌의 요기로 비행",
+      "url": "https://baseballhall.org/discover/inside-pitch/ted-williams-crash-lands-in-Korea"
+    },
+    {
+      "claim": "2월 16일 평양 남쪽 목표 공격 중 손상, 바퀴를 내릴 수 없었음, 다음 날 다시 출격, 1953년 37경기 타율 .407",
+      "url": "https://www.historynet.com/ted-williams/"
+    },
+    {
+      "claim": "다음 날 아침 8시 8분 다시 출격, 복귀 뒤 91타수 타율 .407",
+      "url": "https://sabr.org/bioproj/person/ted-williams/"
+    },
+    {
+      "claim": "1998년 12월 11일 STS-95를 마친 존 글렌과 윌리엄스의 만남 (NASA 사진 설명)",
+      "url": "https://commons.wikimedia.org/wiki/File:Ted_Williams_and_John_Glenn_1998.jpg"
+    }
+  ],
+  "sources": ["미국 야구 명예의 전당", "히스토리넷", "SABR", "NASA"],
+  "mood": "calm"
+}
