@@ -163,7 +163,7 @@ export async function findPhotos(script: Script, dir: string): Promise<Photos> {
   );
 }
 
-const lifeShots = (script: Script) => [
+const lifePhotos = (script: Script) => [
   { key: 'hook', title: script.hook.photo },
   ...script.lines.map((l, i) => ({ key: `line${i}`, title: l.photo })),
 ];
@@ -196,7 +196,7 @@ export async function findCommons(script: Script, dir: string): Promise<Photos> 
   await mkdir(join(dir, 'img'), { recursive: true });
   const photos: Photos = {};
   const saved = new Map<string, Photos[string]>();
-  for (const { key, title } of lifeShots(script)) {
+  for (const { key, title } of lifePhotos(script)) {
     if (!title) continue;
     let photo = saved.get(title);
     if (!photo) {
@@ -206,7 +206,7 @@ export async function findCommons(script: Script, dir: string): Promise<Photos> 
       if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${title}`);
       const file = `img/${String(saved.size).padStart(2, '0')}.${ext}`;
       await writeFile(join(dir, file), Buffer.from(await res.arrayBuffer()));
-      photo = { file, credit: pick.credit };
+      photo = { file, credit: pick.credit, ratio: pick.ratio };
       saved.set(title, photo);
     }
     photos[key] = photo;
@@ -222,7 +222,7 @@ export async function previewPics(script: Script): Promise<string[]> {
   const used = new Set<string>();
   const out: string[] = [];
   if (script.format === 'life') {
-    for (const { key, title } of lifeShots(script)) {
+    for (const { key, title } of lifePhotos(script)) {
       if (!title) continue;
       const found = await commonsPhoto(title).catch((e: Error) => e);
       out.push(

@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { photoAt } from '../photos.ts';
+import type { Photo } from '../photos.ts';
+import { frameOf, glue, lifeShots, type Shot } from '../shots.ts';
 import { SAFE, VIDEO } from '../video.ts';
 import type { ReelProps } from './Card.tsx';
 import { HOOK, Marked, useBeat, usePop, useSeconds, Voice } from './common.tsx';
@@ -22,10 +24,11 @@ export function Life({ script, track, photos }: ReelProps) {
   const { key, clip, order } = useBeat(script, track);
   const photo = photoAt(photos, order, key);
   // Each new framing starts its own slow push-in.
-  const shot = shotOf(script, key);
-  const cut = track.clips.find((c) => c.key === shot.key)?.start ?? 0;
+  const shots = lifeShots(script);
+  const shot = shots.find((s) => s.key === key) ?? shots.at(-1)!;
+  const cut = track.clips.find((c) => c.key === shot.since)?.start ?? 0;
   const since = Math.max(0, t - cut);
-  const zoom = shot.zoom + 0.03 + Math.min(0.14, since * 0.018) + Math.max(0, 0.05 - since * 0.25);
+  const push = 0.03 + Math.min(0.14, since * 0.018) + Math.max(0, 0.05 - since * 0.25);
   const line = captionOf(script, key);
   const pop = usePop(clip.start, 18, 170);
   return (
@@ -62,43 +65,11 @@ export function Life({ script, track, photos }: ReelProps) {
         }}
       >
         <div>
-          <Marked text={script.hook.text} mark={script.hook.highlight} accent={GOLD} />
+          <Marked text={glue(script.hook.text)} mark={glue(script.hook.highlight)} accent={GOLD} />
         </div>
       </div>
-      <div
-        style={{
-          position: 'absolute',
-          top: PHOTO.top,
-          left: 0,
-          width: VIDEO.width,
-          height: PHOTO.height,
-          overflow: 'hidden',
-          background: '#000',
-          boxShadow: '0 0 60px rgba(0,0,0,0.6)',
-        }}
-      >
-        {photo && (
-          <Img
-            src={staticFile(photo.file)}
-            style={{
-              ...fill,
-              objectFit: 'cover',
-              objectPosition: shot.focus,
-              transform: `scale(${zoom})`,
-              transformOrigin: shot.focus,
-            }}
-          />
-        )}
-        {script.who && (
-          <span style={{ ...tag, left: 24, bottom: 22, fontSize: 34, fontWeight: 800 }}>
-            {script.who}
-          </span>
-        )}
-        {photo && (
-          <span style={{ ...tag, right: 16, top: 14, fontSize: 20, fontWeight: 700 }}>
-            {photo.credit}
-          </span>
-        )}
+      <div style={{ position: 'absolute', top: PHOTO.top, boxShadow: '0 0 60px rgba(0,0,0,0.6)' }}>
+        <PhotoFrame photo={photo} shot={shot} push={push} />
       </div>
       {key !== 'hook' && (
         <div
@@ -120,7 +91,7 @@ export function Life({ script, track, photos }: ReelProps) {
             transform: `translateY(${(1 - pop) * 18}px)`,
           }}
         >
-          <Marked text={line.text} mark={line.mark} accent={GOLD} />
+          <Marked text={glue(line.text)} mark={glue(line.mark)} accent={GOLD} />
         </div>
       )}
       <Voice track={track} format={script.format} />
@@ -137,25 +108,94 @@ const tag: CSSProperties = {
   fontFamily: HOOK.fontFamily,
 };
 
-/** The framing on screen during a beat: the last line (or the hook) that set a photo or a focus. */
-function shotOf(
-  script: ReelProps['script'],
-  key: string,
-): { key: string; focus: string; zoom: number } {
-  const shots = [
-    { key: 'hook', photo: script.hook.photo, focus: script.hook.focus, zoom: script.hook.zoom },
-    ...script.lines.map((l, i) => ({
-      key: `line${i}`,
-      photo: l.photo,
-      focus: l.focus,
-      zoom: l.zoom,
-    })),
-  ];
-  const at = shots.findIndex((s) => s.key === key);
-  const shot = shots
-    .slice(0, at < 0 ? shots.length : at + 1)
-    .findLast((s) => s.photo || s.focus || s.zoom);
-  return { key: shot?.key ?? 'hook', focus: shot?.focus ?? '50% 10%', zoom: shot?.zoom ?? 1 };
+/** The photo panel: cropped as the script asks, or the whole upright photo over its own blur. */
+export function PhotoFrame({
+  photo,
+  shot,
+  push = 0,
+}: {
+  photo: Photo | undefined;
+  shot: Shot;
+  push?: number;
+}) {
+  const { whole, focus, zoom } = frameOf(shot, photo);
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: VIDEO.width,
+        height: PHOTO.height,
+        overflow: 'hidden',
+        background: '#000',
+      }}
+    >
+      {photo && whole && (
+        <Img
+          src={staticFile(photo.file)}
+          style={{
+            ...fill,
+            objectFit: 'cover',
+            filter: 'blur(24px) brightness(0.55)',
+            transform: 'scale(1.1)',
+          }}
+        />
+      )}
+      {photo && (
+        <Img
+          src={staticFile(photo.file)}
+          style={{
+            ...fill,
+            objectFit: whole ? 'contain' : 'cover',
+            objectPosition: whole ? '50% 50%' : focus,
+            // The whole photo barely moves, so no edge is pushed out of the frame.
+            transform: `scale(${whole ? 1 + push * 0.2 : zoom + push})`,
+            transformOrigin: whole ? '50% 50%' : focus,
+          }}
+        />
+      )}
+      {shot.who && (
+        <span style={{ ...tag, left: 24, bottom: 22, fontSize: 34, fontWeight: 800 }}>
+          {shot.who}
+        </span>
+      )}
+      {photo && (
+        <span style={{ ...tag, right: 16, top: 14, fontSize: 20, fontWeight: 700 }}>
+          {photo.credit}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** Every beat's framing on one page (#755), to look at before a reel is made and uploaded. */
+export const SHEET = { columns: 3, scale: 0.34, caption: 64 } as const;
+export const sheetSize = (script: ReelProps['script']) => ({
+  width: Math.ceil(VIDEO.width * SHEET.scale) * SHEET.columns,
+  height:
+    Math.ceil((script.lines.length + 1) / SHEET.columns) *
+    (Math.ceil(PHOTO.height * SHEET.scale) + SHEET.caption),
+});
+export function LifeSheet({ script, photos }: ReelProps) {
+  const shots = lifeShots(script);
+  const order = shots.map((s) => s.key);
+  const width = Math.ceil(VIDEO.width * SHEET.scale);
+  const height = Math.ceil(PHOTO.height * SHEET.scale);
+  return (
+    <AbsoluteFill style={{ background: '#17120c', flexDirection: 'row', flexWrap: 'wrap' }}>
+      {shots.map((shot) => (
+        <div key={shot.key} style={{ width, height: height + SHEET.caption }}>
+          <div style={{ width, height, overflow: 'hidden' }}>
+            <div style={{ transform: `scale(${SHEET.scale})`, transformOrigin: '0 0' }}>
+              <PhotoFrame photo={photoAt(photos, order, shot.key)} shot={shot} push={0.08} />
+            </div>
+          </div>
+          <div style={{ ...HOOK, color: '#fff', fontSize: 19, padding: 6, fontWeight: 700 }}>
+            {shot.key === 'hook' ? `제목: ${script.hook.text}` : captionOf(script, shot.key).text}
+          </div>
+        </div>
+      ))}
+    </AbsoluteFill>
+  );
 }
 
 function captionOf(script: ReelProps['script'], key: string): { text: string; mark: string } {

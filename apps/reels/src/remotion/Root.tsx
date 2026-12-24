@@ -4,7 +4,7 @@ import { fakeTrack } from '../track.ts';
 import { frames, VIDEO } from '../video.ts';
 import type { ReelProps } from './Card.tsx';
 import { Feed } from './Feed.tsx';
-import { Life } from './Life.tsx';
+import { Life, LifeSheet, sheetSize } from './Life.tsx';
 import { Toon } from './Toon.tsx';
 
 const size = { fps: VIDEO.fps, width: VIDEO.width, height: VIDEO.height };
@@ -46,6 +46,14 @@ export function Root() {
         durationInFrames={frames(60)}
         defaultProps={{ script: SAMPLES.life, track: fakeTrack(SAMPLES.life), photos: {} }}
         calculateMetadata={length}
+      />
+      <Composition
+        id="LifeSheet"
+        component={LifeSheet}
+        {...size}
+        durationInFrames={1}
+        defaultProps={{ script: SAMPLES.life, track: fakeTrack(SAMPLES.life), photos: {} }}
+        calculateMetadata={({ props }) => sheetSize(props.script)}
       />
       <Composition
         id="Toon"
