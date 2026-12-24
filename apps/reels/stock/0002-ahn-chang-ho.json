@@ -1,0 +1,115 @@
+{
+  "format": "life",
+  "title": "막내아들이 평생 얼굴도 못 본 아버지, 그 이유",
+  "who": "안창호 (1878~1938)",
+  "hook": {
+    "text": "막내가 얼굴도 못 본 아버지",
+    "highlight": "얼굴도 못 본",
+    "photo": "File:Dosan Ahn Chang-ho in 1919.jpg",
+    "focus": "52% 12%",
+    "zoom": 1.35
+  },
+  "lines": [
+    {
+      "say": "1912년 미국, 사다리 위에서 오렌지를 따는 남자.",
+      "show": "1912년 미국, 오렌지를 따는 남자",
+      "mark": "오렌지",
+      "photo": "File:Dosan Ahn Chang Ho, picking oranges in Southern California.jpg",
+      "who": "안창호 (1878~1938)"
+    },
+    {
+      "say": "나라를 되찾으려던 독립운동가, 안창호입니다.",
+      "show": "나라를 되찾으려던 독립운동가, 안창호",
+      "mark": "안창호",
+      "focus": "50% 15%",
+      "zoom": 1.4
+    },
+    {
+      "say": "그는 이곳에서 한인들을 모아 마을을 꾸렸습니다.",
+      "show": "이곳에서 한인들을 모아 마을을 꾸렸습니다",
+      "mark": "마을",
+      "focus": "50% 22%",
+      "zoom": 1.1
+    },
+    {
+      "say": "곁에는 아내와 아이들이 있었습니다.",
+      "show": "곁에는 아내와 아이들이 있었습니다",
+      "mark": "아내와 아이들",
+      "photo": "File:Ahn Changho (Ahn Chang-ho, 안창호, 安昌浩)'s family, 1917.jpg",
+      "who": "안창호 가족, 1917년"
+    },
+    {
+      "say": "그런데 1926년, 그는 배를 타고 중국으로 떠납니다.",
+      "show": "1926년, 그는 배를 타고 중국으로 떠납니다",
+      "mark": "1926년",
+      "photo": "File:Ahnchanghopassport.jpg",
+      "who": "안창호의 여권 (1902년)"
+    },
+    {
+      "say": "아내의 배 속에는, 막내가 자라고 있었죠.",
+      "show": "아내의 배 속엔 막내가 있었습니다",
+      "mark": "막내",
+      "photo": "File:Ahn Changho (Ahn Chang-ho, 안창호, 安昌浩)'s family, 1917.jpg",
+      "who": "안창호 가족, 1917년",
+      "focus": "50% 15%",
+      "zoom": 1.3
+    },
+    {
+      "say": "그리고 그는, 끝내 돌아오지 못했습니다.",
+      "show": "그리고 끝내 돌아오지 못했습니다",
+      "mark": "돌아오지 못했습니다",
+      "photo": "File:Dosan Ahn Chang-ho in 1919.jpg"
+    },
+    {
+      "say": "상하이에서 붙잡혀 옥살이를 했고, 1938년 숨을 거뒀습니다.",
+      "show": "상하이에서 붙잡혔고, 1938년 숨을 거뒀습니다",
+      "mark": "1938년",
+      "focus": "50% 15%",
+      "zoom": 1.4
+    },
+    {
+      "say": "막내는 훗날 말했습니다. 아버지 얼굴을 한 번도 본 적이 없다고요.",
+      "show": "\"아버지 얼굴을 한 번도 본 적 없습니다\"",
+      "mark": "한 번도",
+      "photo": "File:Ahn Changho (Ahn Chang-ho, 안창호, 安昌浩)'s family, 1917.jpg",
+      "who": "안창호 가족, 1917년"
+    },
+    {
+      "say": "큰아들 필립은 할리우드 배우가 되었습니다.",
+      "show": "큰아들 필립은 할리우드 배우가 되었습니다",
+      "mark": "할리우드",
+      "focus": "52% 3%",
+      "zoom": 1.7
+    },
+    {
+      "say": "그리고 부모님을, 서울의 한 공원에 함께 모셨습니다.",
+      "show": "그리고 부모님을 서울에 함께 모셨습니다",
+      "mark": "함께",
+      "photo": "File:Dosan Ahn Chang-ho in 1919.jpg"
+    }
+  ],
+  "take": {
+    "say": "저는 그곳이, 이 가족이 늦게 되찾은 집이라고 생각합니다.",
+    "show": "늦게 되찾은 가족의 집이 아닐까요"
+  },
+  "outro": {
+    "say": "서울 도산공원, 가 보신 적 있으세요?",
+    "show": "서울 도산공원, 가 보셨나요?"
+  },
+  "facts": [
+    {
+      "claim": "1912년 리버사이드에서 오렌지 수확 사진, 1926년 배로 중국행, 1938년 3월 10일 사망, 큰아들 필립의 명예의 거리 별",
+      "url": "https://en.wikipedia.org/wiki/Ahn_Chang_Ho"
+    },
+    {
+      "claim": "상해에서 체포돼 미국에 돌아오지 못했고 막내 안필영은 아버지를 만난 적이 없음",
+      "url": "https://www.koreatimes.co.kr/lifestyle/others/20190303/interview-my-father-was-idealist-and-optimist"
+    },
+    {
+      "claim": "필립 안이 정부와 함께 도산공원을 만들고 부모를 함께 모심, 1926년 뒤로 부부가 다시 만나지 못함",
+      "url": "https://en.wikipedia.org/wiki/Philip_Ahn"
+    }
+  ],
+  "sources": ["위키백과", "코리아타임스"],
+  "mood": "calm"
+}
