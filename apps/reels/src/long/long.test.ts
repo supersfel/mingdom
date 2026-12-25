@@ -81,15 +81,67 @@ describe('YouTube description with chapters', () => {
 });
 
 describe('subtitles for long-form', () => {
+  const w = (text: string, start: number) => ({ text, start, end: start + 0.4 });
+  /** Words as the voice reports them: no punctuation, half a second apart. */
+  const said = (text: string) =>
+    text
+      .replace(/[.,?!]/g, '')
+      .split(' ')
+      .map((t, i) => w(t, i / 2));
+  const texts = (text: string, max?: number) =>
+    subtitleChunks(said(text), text, max).map((c) => c.text);
+
   it('groups words into readable chunks of up to maxChars, timed by the words', () => {
-    const w = (text: string, start: number) => ({ text, start, end: start + 0.4 });
-    const chunks = subtitleChunks(
-      [w('고라니는', 0), w('한국과', 0.5), w('중국에만', 1), w('사는', 1.5), w('사슴이에요', 2)],
-      8,
-    );
+    const text = '고라니는 한국과 중국에만 사는 사슴이에요';
+    const chunks = subtitleChunks(said(text), text, 8);
     expect(chunks.map((c) => c.text)).toEqual(['고라니는 한국과', '중국에만 사는', '사슴이에요']);
     expect(chunks[0]!.start).toBe(0);
     expect(chunks[0]!.end).toBe(1);
     expect(chunks.at(-1)!.end).toBe(2.4);
+  });
+  it('never leaves one word alone when the line can be split evenly', () => {
+    const chunks = texts('이렇게 냄새나는 나무를, 하필 사람이 제일 많이 다니는 길에 심었습니다.');
+    expect(chunks).toEqual([
+      '이렇게 냄새나는 나무를,',
+      '하필 사람이 제일 많이 다니는 길에 심었습니다.',
+    ]);
+  });
+  it('starts a new chunk at a new sentence and keeps the punctuation of the script', () => {
+    expect(texts('그것도 한두 그루가 아닙니다. 서울에만 십만 그루가 넘습니다.')).toEqual([
+      '그것도 한두 그루가 아닙니다.',
+      '서울에만 십만 그루가 넘습니다.',
+    ]);
+  });
+  it('does not start a chunk with a word that leans on the one before', () => {
+    const starts = [
+      '2013년 서울 세종로에 은행나무를 심을 때도 이 기술로 수나무를 골랐습니다.',
+      '여러분 동네의 은행나무는 그대로 두는 게 좋을까요, 바꾸는 게 좋을까요?',
+      '2004년에는 서울 가로수 열 그루 중 네 그루가 은행나무였습니다.',
+      '길에 심고 한참 뒤, 은행이 떨어지고 나서야 암나무인 걸 알게 된 거죠.',
+    ].flatMap((x) =>
+      texts(x)
+        .slice(1)
+        .map((c) => c.split(' ')[0]),
+    );
+    expect(starts.filter((x) => /^(때도|게|중|나서야)$/.test(x!))).toEqual([]);
+  });
+  it('follows the voice when it splits a written word in two', () => {
+    const chunks = subtitleChunks(
+      [w('1971', 0), w('년에', 0.5), w('정했어요', 1), w('왜일까요', 1.5)],
+      '1971년에 정했어요. 왜일까요?',
+      11,
+    );
+    expect(chunks).toEqual([
+      { text: '1971년에 정했어요.', start: 0, end: 1.5 },
+      { text: '왜일까요?', start: 1.5, end: 1.9 },
+    ]);
+  });
+  it('falls back to the spoken words when they do not match the script', () => {
+    const chunks = subtitleChunks([w('십만', 0), w('그루', 0.5)], '100,000그루');
+    expect(chunks).toEqual([{ text: '십만 그루', start: 0, end: 0.9 }]);
+    expect(subtitleChunks([], '아무 말')).toEqual([]);
+  });
+  it('keeps a word longer than the limit whole', () => {
+    expect(texts('가나다라마바사아자차 끝', 5)).toEqual(['가나다라마바사아자차', '끝']);
   });
 });
