@@ -53,9 +53,29 @@ const plain = (html: string) =>
 
 /** The picture and its credit, or null when it is missing, too small or not free to use. */
 export function pickCommons(json: unknown): CommonsPhoto | null {
-  const pages = (json as { query?: { pages?: Record<string, { imageinfo?: Info[] }> } } | null)
-    ?.query?.pages;
-  const info = Object.values(pages ?? {})[0]?.imageinfo?.[0];
+  return pick(pagesOf(json)[0]);
+}
+
+/** The usable pictures of a reply about many titles (`commonsUrl('File:A.jpg|File:B.jpg')`), by title. */
+export function pickAllCommons(json: unknown): Map<string, CommonsPhoto> {
+  const out = new Map<string, CommonsPhoto>();
+  for (const page of pagesOf(json)) {
+    const photo = pick(page);
+    if (photo && page.title) out.set(page.title, photo);
+  }
+  return out;
+}
+
+interface Page {
+  title?: string;
+  imageinfo?: Info[];
+}
+
+const pagesOf = (json: unknown): Page[] =>
+  Object.values((json as { query?: { pages?: Record<string, Page> } } | null)?.query?.pages ?? {});
+
+function pick(page: Page | undefined): CommonsPhoto | null {
+  const info = page?.imageinfo?.[0];
   const url = info?.thumburl ?? info?.url;
   if (!info || !url || !/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(url)) return null;
   if (Math.min(info.width ?? 0, info.height ?? 0) < MIN_SIDE) return null;

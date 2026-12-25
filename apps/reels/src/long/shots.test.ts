@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { checkLong, shotsOf, type LongLine, type LongScript } from './long.ts';
+import { checkLong, repeatErrors, shotsOf, type LongLine, type LongScript } from './long.ts';
 
 const line = (image: string, extra: Partial<LongLine> = {}): LongLine => ({
   say: '가'.repeat(60),
@@ -48,6 +48,31 @@ describe('one picture over several lines', () => {
       line('A'),
     ];
     expect(checkLong(script(broken))).toEqual([]);
+  });
+});
+
+describe('a picture that keeps coming back (#810)', () => {
+  it('may be shown twice; a run of lines over it counts once', () => {
+    const twice = [line('A'), line('A'), line('B'), line('A')];
+    expect(repeatErrors(script(twice))).toEqual([]);
+  });
+  it('is an error the third time, cuts included, and says where', () => {
+    const cuts = [{ image: 'File:A.jpg' }];
+    const thrice = [line('A'), line('B'), line('A'), line('C', { cuts })];
+    expect(repeatErrors(script(thrice))).toEqual([
+      '같은 사진이 3번 나와요 (2번까지): File:A.jpg (1장 1줄, 1장 3줄, 1장 4줄)',
+    ]);
+  });
+});
+
+describe('the words on a picture (#810)', () => {
+  it('may not differ for one picture: a swapped photo that kept the old words', () => {
+    const swapped = [line('A', { where: '브로모 화산' }), line('B'), line('A', { where: '논' })];
+    expect(repeatErrors(script(swapped))).toEqual([
+      '같은 사진인데 설명(where)이 달라요: File:A.jpg (브로모 화산 / 논)',
+    ]);
+    const same = [line('A', { where: '논' }), line('B'), line('A')];
+    expect(repeatErrors(script(same))).toEqual([]);
   });
 });
 

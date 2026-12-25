@@ -57,7 +57,7 @@
         },
         {
           "say": "그런데 여기에 1억 5,800만 명이 살아요. 우리나라 인구의 세 배입니다. 세계에서 땅이 가장 넓은 러시아보다도 사람이 많아요.",
-          "image": "File:JAKARTA (8540393087).jpg",
+          "image": "File:Halim Perdanakusuma Airport to Yogyakarta International Airport flight, 23 January 2023 50.jpg",
           "chart": {
             "kind": "bars",
             "title": "사는 사람",
@@ -78,7 +78,8 @@
                 "text": "약 5,200만"
               }
             ]
-          }
+          },
+          "where": "하늘에서 본 자카르타 · 2023년"
         },
         {
           "say": "바로 위에 있는 칼리만탄, 보르네오섬의 인도네시아 쪽 땅은 남한의 다섯 배가 넘습니다. 그런데 사는 사람은 1,800만 명이 안 돼요.",
@@ -126,8 +127,8 @@
         },
         {
           "say": "살기 편한 섬이라서 그럴까요? 자바에는 지금도 활동하는 화산만 서른 개가 넘게 있어요. 가장 큰 도시는 해마다 가라앉고 있고요.",
-          "image": "File:Raden Saleh - Merapi volcano, eruption at night, 1865.jpg",
-          "where": "라덴 살레가 그린 므라피 화산 (1865년)",
+          "image": "File:Amazing Bromo.jpg",
+          "where": "동부 자바 브로모 화산",
           "cuts": [
             {
               "image": "File:VOA People walk through Jakarta's flooded streets.jpg",
@@ -275,8 +276,8 @@
         },
         {
           "say": "그런데 이 화산에서 30킬로미터도 안 되는 곳에 큰 도시 족자카르타가 있습니다. 산자락에는 마을과 밭이 빽빽하고요. 도대체 왜 떠나지 않을까요?",
-          "image": "File:Mount Merapi from Borobudur.jpg",
-          "where": "보로부두르에서 본 므라피 화산",
+          "image": "File:104a Kaliurang Mt Merapi, Indonesia 1971 (51249665293).jpg",
+          "where": "므라피 화산 · 1971년",
           "cuts": [
             {
               "image": "File:Java ~ On the Road to the Dieng Plateau - 6217100483.jpg",
@@ -376,8 +377,8 @@
       "lines": [
         {
           "say": "그럼 옆 섬은 왜 비었을까요? 칼리만탄은 초록색 숲으로 덮여 있어서, 뭐든 잘 자랄 것처럼 보입니다.",
-          "image": "File:Indonesia nusantara oli2 20220426 lrg.jpg",
-          "where": "NASA 위성 · 동칼리만탄 (2022년)",
+          "image": "File:Peat Forest Swamp (10712654875).jpg",
+          "where": "칼리만탄의 늪 숲",
           "chart": {
             "kind": "region",
             "areas": [
@@ -397,8 +398,8 @@
         },
         {
           "say": "그런데 여기에는 활동하는 화산이 없어요. 아주 오래된 땅에 적도의 큰비가 쏟아지면서, 흙 속 영양분이 오랜 세월 씻겨 나갔습니다.",
-          "image": "File:Indonesia nusantara oli2 20220426 lrg.jpg",
-          "where": "NASA 위성 · 동칼리만탄 (2022년)"
+          "image": "File:Peat Forest Swamp (10712654875).jpg",
+          "where": "칼리만탄의 늪 숲"
         },
         {
           "say": "숲이 울창한 건 흙이 좋아서가 아니에요. 떨어진 잎이 썩자마자 나무가 그 영양분을 다시 빨아들이기 때문입니다. 나무를 베면 남는 게 별로 없어요.",
@@ -433,17 +434,24 @@
         },
         {
           "say": "물길만 4천 킬로미터 넘게 팠어요. 서울에서 부산을 여섯 번 왕복하는 거리입니다.",
-          "image": "File:Indonesia nusantara oli2 20220426 lrg.jpg",
+          "image": "File:Kalimantan deforestation and degradation 8 (10706239044).jpg",
           "chart": {
             "kind": "number",
             "value": "4,000km",
             "label": "2년 동안 판 물길의 길이"
-          }
+          },
+          "where": "그때 판 물길 · 2009년"
         },
         {
           "say": "결과는 실패였습니다. 늪의 바닥은 덜 썩은 식물이 쌓인 이탄이라 벼가 제대로 자라지 않았어요. 물을 뺀 땅은 바짝 말라서, 지금까지도 큰불이 되풀이됩니다.",
           "image": "File:Borneo fires October 2006.jpg",
-          "where": "NASA 위성 · 2006년 보르네오섬 산불"
+          "where": "NASA 위성 · 2006년 보르네오섬 산불",
+          "cuts": [
+            {
+              "image": "File:Kalimantan deforestation and degradation 7 (10706174785).jpg",
+              "where": "물이 빠지지 않게 막은 물길 · 2009년"
+            }
+          ]
         },
         {
           "say": "자바가 특별했던 거예요. 물론 화산이 전부는 아닙니다. 수마트라에도 화산이 많지만, 자바만큼 붐비지는 않거든요. 사람을 더 끌어모은 역사가 있었습니다.",
@@ -539,12 +547,12 @@
         },
         {
           "say": "독립한 뒤에도 수도는 그대로 자카르타였어요. 관청도, 공장도, 대학도, 일자리도 자바에 몰렸습니다. 흙이 불러 모은 사람들을, 이번에는 도시가 붙잡은 거예요.",
-          "image": "File:JAKARTA (8540393087).jpg",
-          "where": "자카르타",
+          "image": "File:Jakarta Skyline Part 2.jpg",
+          "where": "자카르타 도심 · 2008년",
           "cuts": [
             {
-              "image": "File:Aerial view of north jakarta.jpg",
-              "where": "자카르타 북쪽"
+              "image": "File:Pasar Mester Jatinegara - panoramio.jpg",
+              "where": "자카르타의 시장"
             }
           ]
         }
@@ -555,7 +563,7 @@
       "lines": [
         {
           "say": "섬이 너무 붐비자, 나라가 나섰습니다. 1905년부터 자바 사람들을 다른 섬으로 이사시키기 시작했어요. 독립한 뒤에도 이 일은 계속됐습니다.",
-          "image": "File:DSC00028 Java Ouest Kampung Naga Rice Field (6220094374).jpg",
+          "image": "File:114a Mt Merapi from Jogja, Indonesia 1971 (51249471586).jpg",
           "chart": {
             "kind": "region",
             "view": {
@@ -576,7 +584,8 @@
               },
               "label": "자바에서 다른 섬으로"
             }
-          }
+          },
+          "where": "족자카르타에서 본 므라피 화산 · 1971년"
         },
         {
           "say": "가장 많이 옮긴 때는 1979년부터 1984년까지예요. 다섯 해 남짓에 250만 명 가까이 떠났습니다. 대구 사람이 통째로 이사한 것보다 많아요.",
@@ -589,7 +598,7 @@
         },
         {
           "say": "그럼 자바는 한산해졌을까요? 1980년에 9,100만 명이던 인구는, 1990년에 1억 700만 명을 넘었습니다. 내보낸 것보다 훨씬 많이 늘어난 거예요.",
-          "image": "File:JAKARTA (8540393087).jpg",
+          "image": "File:Halim Perdanakusuma Airport to Yogyakarta International Airport flight, 23 January 2023 36.jpg",
           "chart": {
             "kind": "bars",
             "title": "자바섬 인구",
@@ -605,7 +614,8 @@
                 "text": "1억 700만"
               }
             ]
-          }
+          },
+          "where": "하늘에서 본 자카르타 · 2023년"
         },
         {
           "say": "떠난 사람들에게도 쉽지 않았어요. 자바의 화산 흙에서 농사짓던 방식이, 새 땅에서는 잘 통하지 않았거든요.",
@@ -657,7 +667,7 @@
       "lines": [
         {
           "say": "그렇게 자바에 남은 사람들은 자카르타로 모였어요. 유엔은 2025년에 자카르타와 그 주변을 세계에서 가장 큰 도시로 꼽았습니다. 4,200만 명 가까이 살아요.",
-          "image": "File:JAKARTA (8540393087).jpg",
+          "image": "File:Halim Perdanakusuma Airport to Yogyakarta International Airport flight, 23 January 2023 50.jpg",
           "chart": {
             "kind": "bars",
             "title": "도시에 사는 사람",
@@ -673,7 +683,8 @@
                 "text": "약 5,200만"
               }
             ]
-          }
+          },
+          "where": "하늘에서 본 자카르타 · 2023년"
         },
         {
           "say": "그런데 이 도시의 땅은 1년에 평균 3.5센티미터씩 꺼지고 있어요. 북쪽 바닷가에는 40년 동안 4미터나 내려앉은 곳도 있습니다. 건물 한 층이 넘는 높이죠.",
@@ -698,8 +709,8 @@
         },
         {
           "say": "가장 큰 이유로 꼽히는 건 지하수예요. 수돗물이 닿지 않는 집과 건물이 많아서, 다들 땅속 물을 퍼 올려 썼습니다. 물이 빠진 땅은 꺼지고, 그 위에서 건물이 눌러요.",
-          "image": "File:Aerial view of north jakarta.jpg",
-          "where": "자카르타 북쪽"
+          "image": "File:Jakarta slumhome 1.jpg",
+          "where": "자카르타 고가도로 아래 집 · 2004년"
         },
         {
           "say": "그래서 바다를 막는 벽을 쌓고 있습니다. 자바 북쪽 바닷가를 따라 500킬로미터짜리 벽을 세우겠다는 계획도 나왔어요. 서울에서 부산까지의 한 배 반입니다.",
@@ -727,8 +738,8 @@
         },
         {
           "say": "하지만 전문가들은 말해요. 지하수를 계속 퍼 쓰면, 벽이 있어도 땅은 그 뒤에서 계속 내려앉는다고요.",
-          "image": "File:VOA People walk through Jakarta's flooded streets.jpg",
-          "where": "자카르타 홍수"
+          "image": "File:Halim Perdanakusuma Airport to Yogyakarta International Airport flight, 23 January 2023 36.jpg",
+          "where": "하늘에서 본 자카르타 · 2023년"
         }
       ]
     },
@@ -737,8 +748,8 @@
       "lines": [
         {
           "say": "결국 2019년, 대통령이 발표합니다. 수도를 옮기겠다. 새 자리는 1,200킬로미터 넘게 떨어진 칼리만탄의 숲. 이름은 누산타라예요.",
-          "image": "File:Nusantara, June 2024.png",
-          "where": "누산타라 · 2024년 6월",
+          "image": "File:Peat Forest Swamp (10712654875).jpg",
+          "where": "칼리만탄의 늪 숲",
           "chart": {
             "kind": "region",
             "view": {
@@ -786,10 +797,6 @@
           "where": "NASA 위성 · 2022년 4월",
           "cuts": [
             {
-              "image": "File:Indonesia nusantara oli 20240219 lrg.jpg",
-              "where": "NASA 위성 · 2024년 2월"
-            },
-            {
               "image": "File:Nusantara, June 2024.png",
               "where": "누산타라 · 2024년 6월"
             }
@@ -797,7 +804,7 @@
         },
         {
           "say": "목표는 2029년까지 120만 명. 그런데 2026년 10월까지 새 도시로 옮겨 온 사람은 1만 명쯤입니다. 목표의 1퍼센트가 안 돼요.",
-          "image": "File:Nusantara, June 2024.png",
+          "image": "File:Indonesia nusantara oli2 20220426 lrg.jpg",
           "chart": {
             "kind": "bars",
             "title": "누산타라에 사는 사람",
@@ -865,8 +872,8 @@
         },
         {
           "say": "유령 도시가 될 거라는 걱정도 있고, 이제 시작이라는 기대도 있어요. 분명한 건 하나입니다. 건물을 옮기는 것보다, 사람을 옮기는 게 훨씬 어렵다는 거예요.",
-          "image": "File:Nusantara, June 2024.png",
-          "where": "누산타라 · 2024년 6월"
+          "image": "File:Indonesia nusantara oli 20240219 lrg.jpg",
+          "where": "NASA 위성 · 2024년 2월"
         }
       ]
     },
@@ -897,16 +904,16 @@
         },
         {
           "say": "화산이 좋은 흙을 만들고, 흙이 쌀을 키우고, 쌀이 사람을 모았습니다. 그 사람들이 도시와 일자리를 만들었고, 도시가 다시 사람을 불렀어요.",
-          "image": "File:DSC00020 Java Ouest Rice fields in Terrace Tasikmalaya (6226526696).jpg",
-          "where": "서자바 타시크말라야의 계단식 논",
+          "image": "File:Amazing Bromo.jpg",
+          "where": "동부 자바 브로모 화산",
           "cuts": [
             {
               "image": "File:Panoramic views of Borobudur.jpg",
               "where": "보로부두르 사원"
             },
             {
-              "image": "File:JAKARTA (8540393087).jpg",
-              "where": "자카르타"
+              "image": "File:Jakarta Skyline Part 2.jpg",
+              "where": "자카르타 도심 · 2008년"
             }
           ]
         },
