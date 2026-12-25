@@ -104,6 +104,8 @@ export async function makeLong(s: LongScript, dir: string, opts: { draft?: boole
   const credits = [...new Set(Object.values(photos).map((p) => p.credit))];
   const desc = description(s, chapterStarts(track.clips, s), credits);
   await writeFile(join(dir, 'description.txt'), desc);
+  // long:upload checks the video was made from the script as it is now.
+  await writeFile(join(dir, 'script.json'), JSON.stringify(s));
   return { out, minutes: track.duration / 60, desc };
 }
 

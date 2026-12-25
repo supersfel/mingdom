@@ -1,0 +1,60 @@
+import type { Privacy, UploadMetadata } from '../youtube.ts';
+import type { LongScript } from './long.ts';
+
+/** YouTube's limits. The description's is in bytes: Korean letters take three. */
+const TITLE_MAX = 100;
+const DESCRIPTION_MAX_BYTES = 5000;
+/** 27 = Education. */
+const CATEGORY = '27';
+/** Set in an episode's notes (.md) while the user has not said yes yet. */
+const WAITING = '사용자 확인 기다림';
+const UPLOADED = /^업로드: (https:\/\/youtu\.be\/[\w-]+)/m;
+
+/** Title and description of a long-form video. Never cuts: the photo credits come last. */
+export function longMetadata(
+  s: LongScript,
+  description: string,
+  privacy: Privacy = 'public',
+): UploadMetadata {
+  // YouTube rejects < and >.
+  const clean = (x: string) => x.replace(/[<>]/g, '').trim();
+  const title = clean(s.title);
+  const text = clean(description);
+  if (title.length > TITLE_MAX) throw new Error(`제목이 ${TITLE_MAX}자를 넘어요 (${title.length})`);
+  const bytes = Buffer.byteLength(text);
+  if (bytes > DESCRIPTION_MAX_BYTES)
+    throw new Error(`설명이 ${DESCRIPTION_MAX_BYTES}바이트를 넘어요 (${bytes}). 사진 수를 줄여요`);
+  return {
+    snippet: {
+      title,
+      description: text,
+      tags: [],
+      categoryId: CATEGORY,
+      defaultLanguage: 'ko',
+    },
+    status: { privacyStatus: privacy, selfDeclaredMadeForKids: false },
+  };
+}
+
+/** Why this episode must not go up now, or null when it may. `rendered` is the script it was made from. */
+export function uploadBlock(notes: string, script: string, rendered: string | null): string | null {
+  const url = UPLOADED.exec(notes)?.[1];
+  if (url) return `이미 올렸어요: ${url}`;
+  if (notes.includes(WAITING)) return '사용자 확인을 기다리는 편이에요';
+  const same = (a: string, b: string) =>
+    JSON.stringify(JSON.parse(a)) === JSON.stringify(JSON.parse(b));
+  if (rendered === null || !same(script, rendered))
+    return '렌더한 뒤에 대본이 바뀌었어요. long:make를 다시 돌려요';
+  return null;
+}
+
+/** The notes with the upload on the first line, where the next run looks. */
+export const withUploaded = (notes: string, id: string) =>
+  `업로드: https://youtu.be/${id}\n\n${notes}`;
+
+/** When the episode was started, from its file name: an older video may share the title. */
+export function episodeDate(file: string): string {
+  const m = /(\d{4})(\d{2})(\d{2})-[a-z0-9-]+\.json$/.exec(file);
+  if (!m) throw new Error('파일 이름 형식: long/<yyyymmdd>-<영어-slug>.json');
+  return `${m[1]}-${m[2]}-${m[3]}T00:00:00+09:00`;
+}
