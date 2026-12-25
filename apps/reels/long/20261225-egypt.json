@@ -1,0 +1,1053 @@
+{
+  "title": "1억 명이 땅의 5%에만 산다… 이집트는 왜 강 옆을 못 떠날까",
+  "hook": "한 도시에 7년 동안 비가 한 번도 오지 않았습니다. 그런데 이 나라에는 1억 명이 넘게 살아요. 이집트입니다.",
+  "cover": {
+    "map": {
+      "kind": "region",
+      "areas": ["EGY"],
+      "view": {
+        "lat": 26.8,
+        "lon": 24,
+        "span": 32
+      }
+    },
+    "at": "left",
+    "big": ["남한 10배 땅", "95%는 비었다"],
+    "small": "이집트는 왜 강 옆에만 살까?"
+  },
+  "chapters": [
+    {
+      "title": "남한 절반 땅에 1억 명",
+      "lines": [
+        {
+          "say": "이집트 땅은 약 100만 제곱킬로미터. 남한을 열 개 펼쳐 놓은 넓이예요.",
+          "image": "File:Nile River and delta from orbit.jpg",
+          "chart": {
+            "kind": "region",
+            "areas": ["EGY"],
+            "view": {
+              "lat": 26,
+              "lon": 30.8,
+              "span": 30
+            },
+            "korea": {
+              "lat": 26.5,
+              "lon": 28
+            },
+            "label": "남한이 10개 들어가요"
+          }
+        },
+        {
+          "say": "그런데 사람들 95퍼센트가 그중 5퍼센트 안팎에 모여 삽니다. 1억 명이 남한 절반쯤 되는 땅에 들어가 있는 셈이에요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["EGY"],
+            "view": {
+              "lat": 26,
+              "lon": 30.8,
+              "span": 30
+            },
+            "value": "95%는 빈 땅"
+          }
+        },
+        {
+          "say": "사람 사는 땅만 놓고 보면 1제곱킬로미터에 2천 명꼴. 빽빽하다는 우리나라의 네 배쯤입니다.",
+          "image": "File:Flight over Cairo (8689066453).jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "1km²에 사는 사람",
+            "items": [
+              {
+                "label": "이집트 (사람 사는 땅)",
+                "value": 2000,
+                "text": "약 2,000명"
+              },
+              {
+                "label": "한국",
+                "value": 516,
+                "text": "약 500명"
+              }
+            ]
+          }
+        },
+        {
+          "say": "밤에 우주에서 보면 더 또렷해요. 불빛이 강을 따라 한 줄로 이어지고, 양옆은 그냥 깜깜합니다.",
+          "image": "File:Nile River Delta at Night.JPG",
+          "cuts": [
+            {
+              "image": "File:Egypt’s Nile River stretches from Luxor to Cairo (iss073e0422271).jpg"
+            }
+          ]
+        },
+        {
+          "say": "카이로에서 아스완까지 강 골짜기만 800킬로미터쯤 돼요. 도시도 밭도 기찻길도, 거의 다 이 한 줄 위에 있습니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 27,
+              "lon": 32,
+              "span": 15
+            },
+            "line": {
+              "from": {
+                "name": "카이로",
+                "lat": 30.04,
+                "lon": 31.24
+              },
+              "to": {
+                "name": "아스완",
+                "lat": 24.09,
+                "lon": 32.9
+              },
+              "label": "강 골짜기 약 800km"
+            }
+          }
+        },
+        {
+          "say": "땅이 이렇게 남아도는데, 왜 1억 명이 강 옆을 떠나지 못할까요?",
+          "image": "File:Satellite picture of the Nile Delta, Egypt.jpg"
+        },
+        {
+          "say": "사실 떠나 보려고 했어요. 그것도 여러 번이요. 그 이야기는 조금 뒤에 하고, 먼저 하늘부터 볼게요.",
+          "image": "File:White Desert, Road through the desert, Egypt.jpg",
+          "where": "자료 사진 · 서부 사막 (백사막)"
+        }
+      ]
+    },
+    {
+      "title": "7년 동안 비가 안 온 도시",
+      "lines": [
+        {
+          "say": "남쪽 도시 아스완. 1년 내내 내리는 비를 다 모아도 1밀리미터가 안 됩니다.",
+          "image": "File:Aswan High Dam, Aswan, AG, EGY (48027097146).jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 26,
+              "lon": 30.8,
+              "span": 30
+            },
+            "areas": ["EGY"],
+            "pins": [
+              {
+                "name": "카이로",
+                "lat": 30.04,
+                "lon": 31.24
+              },
+              {
+                "name": "아스완",
+                "lat": 24.09,
+                "lon": 32.9
+              }
+            ]
+          }
+        },
+        {
+          "say": "서울에는 1년에 1,400밀리미터쯤 와요. 아스완에 천 년 넘게 내릴 비가, 서울에는 한 해에 오는 겁니다.",
+          "image": "File:Sinai Desert, Egypt, Road through the desert landscape.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "1년 동안 내리는 비",
+            "items": [
+              {
+                "label": "서울",
+                "value": 1400,
+                "text": "약 1,400mm"
+              },
+              {
+                "label": "아스완",
+                "value": 1,
+                "text": "1mm 미만"
+              }
+            ]
+          },
+          "where": "자료 사진 · 시나이반도"
+        },
+        {
+          "say": "2001년 초에는 이런 기록도 있었어요. 아스완에 마지막으로 비가 온 게 7년 전이었다고요.",
+          "image": "File:White Desert, Al-Farafra-Al-Bahariya road through the desert, Egypt.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "7년",
+            "label": "아스완에 비가 오지 않은 기간 (2001년 초 기준)"
+          },
+          "where": "자료 사진 · 서부 사막 (백사막)"
+        },
+        {
+          "say": "강 서쪽은 서부 사막입니다. 넓이가 68만 제곱킬로미터, 남한의 일곱 배에 가까워요. 나라의 3분의 2가 이 사막 하나예요.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 26.5,
+              "lon": 28,
+              "span": 20
+            },
+            "label": "서부 사막 · 남한의 7배 가까이"
+          }
+        },
+        {
+          "say": "사람이 사는 곳은 땅이 움푹 꺼져 지하수가 솟는 오아시스 몇 군데뿐입니다.",
+          "image": "File:Siwa Oasis, Western Desert, Egypt.jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 26.8,
+              "lon": 28.5,
+              "span": 22
+            },
+            "pins": [
+              {
+                "name": "시와",
+                "lat": 29.2,
+                "lon": 25.52
+              },
+              {
+                "name": "바하리야",
+                "lat": 28.35,
+                "lon": 28.87
+              },
+              {
+                "name": "파라프라",
+                "lat": 27.06,
+                "lon": 27.97
+              },
+              {
+                "name": "카르가",
+                "lat": 25.44,
+                "lon": 30.55
+              }
+            ]
+          },
+          "where": "자료 사진 · 시와 오아시스"
+        },
+        {
+          "say": "그중 시와는 카이로에서 직선으로 550킬로미터쯤 떨어져 있어요. 서울에서 부산을 지나 바다 한가운데까지 가는 거리인데, 사는 사람은 2만 5천 명 정도예요.",
+          "image": "File:Siwa Oasis homes (May 2007).jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 29,
+              "lon": 28.3,
+              "span": 16
+            },
+            "pins": [],
+            "line": {
+              "from": {
+                "name": "시와",
+                "lat": 29.2,
+                "lon": 25.52
+              },
+              "to": {
+                "name": "카이로",
+                "lat": 30.04,
+                "lon": 31.24
+              },
+              "label": "약 550km"
+            }
+          },
+          "where": "자료 사진 · 시와 오아시스"
+        }
+      ]
+    },
+    {
+      "title": "사하라가 초원이던 시절",
+      "lines": [
+        {
+          "say": "그런데 이 사막이 늘 사막이었던 건 아니에요. 1만 년 전쯤, 사하라에는 지금보다 비가 훨씬 많이 왔습니다.",
+          "image": "File:White Desert, Al-Farafra-Al-Bahariya road through the desert, Egypt.jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 21,
+              "lon": 16,
+              "span": 64
+            },
+            "label": "한때는 풀이 자라던 땅"
+          },
+          "where": "자료 사진 · 서부 사막 (백사막)"
+        },
+        {
+          "say": "지금은 사람이 거의 살지 않는 동쪽 사하라에서, 옛사람들이 살던 자리가 150곳 가까이 발굴됐어요.",
+          "image": "File:Siwa Oasis, Sahara Desert, Libyan Desert, Egypt.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "약 150곳",
+            "label": "동쪽 사하라에서 발굴한 옛 생활터"
+          },
+          "where": "자료 사진 · 시와 오아시스"
+        },
+        {
+          "say": "그러다 7천여 년 전부터 비가 차츰 줄어듭니다. 풀이 마르고, 물웅덩이가 사라졌죠.",
+          "image": "File:White Desert, Road through the desert, Egypt.jpg",
+          "where": "자료 사진 · 서부 사막 (백사막)"
+        },
+        {
+          "say": "사람들은 물이 남은 곳으로 옮겨 갔어요. 그 가운데 하나가 바로 나일강 골짜기입니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 25,
+              "lon": 29,
+              "span": 26
+            },
+            "line": {
+              "from": {
+                "name": "마르는 사하라",
+                "lat": 23.8,
+                "lon": 24.5
+              },
+              "to": {
+                "name": "나일강",
+                "lat": 25.7,
+                "lon": 32.6
+              },
+              "label": "물을 찾아서"
+            }
+          }
+        },
+        {
+          "say": "이집트 문명이 강가에서 태어난 데에는, 사막에서 밀려온 사람들의 몫도 있었다고 보는 연구자들이 있어요.",
+          "image": "File:Spelterini Cairo 1.jpg"
+        }
+      ]
+    },
+    {
+      "title": "남의 나라 비로 짓는 농사",
+      "lines": [
+        {
+          "say": "여기서 이상한 점이 하나 있죠. 비가 안 오는데, 강물은 어디서 올까요?",
+          "image": "File:Cruising the Nile, Qena, Egypt - panoramio (1).jpg"
+        },
+        {
+          "say": "답은 이집트 밖에 있어요. 나일강 물의 85퍼센트 이상이 남쪽 에티오피아 고원에서 시작됩니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 14.5,
+              "lon": 36,
+              "span": 64
+            },
+            "areas": ["ETH"],
+            "label": "강물의 85% 이상이 여기서"
+          }
+        },
+        {
+          "say": "고원에 여름비가 쏟아지면, 그 물이 사막을 가로질러 이집트까지 내려와요. 직선으로만 2천 킬로미터가 넘는 길입니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 20.5,
+              "lon": 34,
+              "span": 48
+            },
+            "line": {
+              "from": {
+                "name": "타나호",
+                "lat": 12,
+                "lon": 37.3
+              },
+              "to": {
+                "name": "카이로",
+                "lat": 30.04,
+                "lon": 31.24
+              },
+              "label": "직선으로 약 2,100km"
+            }
+          }
+        },
+        {
+          "say": "그래서 옛날 나일강은 해마다 여름이면 넘쳤어요. 이집트 하늘은 맑은데 강이 불어나는 거죠.",
+          "image": "File:Spelterini Cairo 2.jpg"
+        },
+        {
+          "say": "물이 빠진 자리에는 상류에서 실려 온 검은 흙이 남았습니다. 거름을 따로 안 줘도 되는, 농사에 딱 좋은 흙이었어요.",
+          "image": "File:Farmers on the Nile - panoramio.jpg"
+        },
+        {
+          "say": "옛 이집트 사람들은 이 땅을 케메트, 검은 땅이라고 불렀어요. 그 바깥 사막은 데슈레트, 붉은 땅이라고 했고요.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 26.3,
+              "lon": 32,
+              "span": 9
+            },
+            "label": "검은 땅과 붉은 땅"
+          }
+        },
+        {
+          "say": "홍수는 달력이기도 했어요. 물이 넘치는 철, 씨 뿌리는 철, 거두는 철. 한 해를 이렇게 셋으로 나눴죠.",
+          "image": "File:Spelterini Cairo 2.jpg",
+          "chart": {
+            "kind": "timeline",
+            "at": 0,
+            "items": [
+              {
+                "when": "아케트",
+                "what": "물이 넘치는 철"
+              },
+              {
+                "when": "페레트",
+                "what": "씨 뿌리는 철"
+              },
+              {
+                "when": "셰무",
+                "what": "거두는 철"
+              }
+            ]
+          }
+        },
+        {
+          "say": "밭이 물에 잠긴 동안에는 농사를 쉴 수밖에 없으니, 나라가 벌이는 큰 공사에 나가 일하기도 했습니다.",
+          "image": "File:Spelterini Cairo Necropolis.jpg"
+        },
+        {
+          "say": "강이 얼마나 넘치느냐가 그해 농사를 정했습니다. 그래서 물 높이를 재는 우물까지 만들었어요. 나일로미터라고 합니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 26.3,
+              "lon": 31.8,
+              "span": 27
+            },
+            "pins": [
+              {
+                "name": "트무이스 유적",
+                "lat": 30.93,
+                "lon": 31.52
+              },
+              {
+                "name": "엘레판티네 섬",
+                "lat": 24.09,
+                "lon": 32.89
+              }
+            ]
+          }
+        },
+        {
+          "say": "한 유적에서는 물이 3미터쯤 차면 풍년으로 봤어요. 이 숫자로 세금까지 매겼습니다.",
+          "image": "File:Farmers on the Nile - panoramio (1).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "약 3m",
+            "label": "풍년을 알리던 물 높이 (트무이스 유적)"
+          }
+        },
+        {
+          "say": "너무 적어도 굶고, 너무 많아도 마을이 잠겼어요. 파라오 시대에는 다섯 해에 한 번꼴로 물이 모자라거나 넘쳤던 걸로 추정합니다.",
+          "image": "File:Spelterini Cairo 1.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "5년에 1번",
+            "label": "홍수가 모자라거나 지나쳤던 해 (추정)"
+          }
+        }
+      ]
+    },
+    {
+      "title": "바닷가는 왜 비었을까",
+      "lines": [
+        {
+          "say": "그럼 바닷가는 어떨까요? 이집트는 지중해와 홍해를 끼고 있어서, 해안선이 2,900킬로미터나 됩니다.",
+          "image": "File:Nile River and delta from orbit.jpg",
+          "chart": {
+            "kind": "region",
+            "areas": ["EGY"],
+            "view": {
+              "lat": 26,
+              "lon": 30.8,
+              "span": 30
+            },
+            "label": "해안선 2,900km 이상"
+          }
+        },
+        {
+          "say": "우리나라라면 항구와 도시가 줄줄이 있을 자리예요. 그런데 여기는 강이 닿는 삼각주 말고는 큰 도시가 드뭅니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 27.5,
+              "lon": 32.5,
+              "span": 22
+            },
+            "pins": [
+              {
+                "name": "알렉산드리아",
+                "lat": 31.2,
+                "lon": 29.92
+              },
+              {
+                "name": "후르가다",
+                "lat": 27.26,
+                "lon": 33.81
+              }
+            ]
+          }
+        },
+        {
+          "say": "문제는 또 물입니다. 지중해 바닷가도 1년 비가 200밀리미터를 넘기 어려워요. 홍해 쪽에는 1년 내내 흐르는 강이 하나도 없고요.",
+          "image": "File:Sinai Desert, Egypt, Road through the desert landscape.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "1년 동안 내리는 비",
+            "items": [
+              {
+                "label": "서울",
+                "value": 1400,
+                "text": "약 1,400mm"
+              },
+              {
+                "label": "지중해 바닷가",
+                "value": 200,
+                "text": "많아야 약 200mm"
+              }
+            ]
+          },
+          "where": "자료 사진 · 시나이반도"
+        },
+        {
+          "say": "바닷물은 마실 수도, 밭에 줄 수도 없죠. 바다가 있어도 민물이 없으면 큰 도시는 버티기 어렵습니다.",
+          "image": "File:Nile River and delta from orbit.jpg"
+        },
+        {
+          "say": "반대로 강이 부채처럼 갈라지는 삼각주는, 위에서 보면 사막 속에 핀 꽃 같아요. 카이로에서 바다까지 160킬로미터가 온통 초록입니다.",
+          "image": "File:Nile River and delta from orbit.jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 30.7,
+              "lon": 31.2,
+              "span": 8
+            },
+            "line": {
+              "from": {
+                "name": "카이로",
+                "lat": 30.04,
+                "lon": 31.24
+              },
+              "to": {
+                "name": "지중해",
+                "lat": 31.48,
+                "lon": 31.2
+              },
+              "label": "남북 약 160km"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "강을 멈춰 세운 댐",
+      "lines": [
+        {
+          "say": "20세기에 이집트는 큰 결심을 합니다. 해마다 넘치는 강을 아예 멈춰 세우기로 한 거예요.",
+          "image": "File:A-view-of-the-Aswan-Dam-in-Egypt-1964-352106802447.jpeg"
+        },
+        {
+          "say": "1800년 무렵 250만 명쯤이던 인구가 빠르게 불어나면서, 한 해 한 번 넘치는 물로는 모자랐거든요.",
+          "image": "File:Spelterini Cairo 2.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "이집트 인구",
+            "items": [
+              {
+                "label": "1800년 무렵",
+                "value": 2.5,
+                "text": "약 250만 명"
+              },
+              {
+                "label": "2026년 5월",
+                "value": 109,
+                "text": "1억 900만 명"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그렇게 1970년에 완공된 게 아스완 하이댐입니다. 높이 111미터, 길이는 3.8킬로미터예요.",
+          "image": "File:Aswan High Dam, Aswan, AG, EGY (48027097146).jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 24,
+              "lon": 32.9,
+              "span": 6
+            },
+            "pins": [
+              {
+                "name": "아스완 하이댐",
+                "lat": 23.97,
+                "lon": 32.88
+              }
+            ]
+          }
+        },
+        {
+          "say": "댐 뒤로 호수가 생겼어요. 길이가 480킬로미터 가까이 됩니다. 서울에서 부산까지 직선거리보다 훨씬 길죠.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 22.6,
+              "lon": 31.8,
+              "span": 10
+            },
+            "line": {
+              "from": {
+                "name": "하이댐",
+                "lat": 23.97,
+                "lon": 32.88
+              },
+              "to": {
+                "name": "호수 남쪽 끝 (대략)",
+                "lat": 21,
+                "lon": 30.6
+              },
+              "label": "물길로 약 480km"
+            }
+          }
+        },
+        {
+          "say": "넓이로는 서울의 여덟 배가 넘습니다. 그 자리에 있던 마을들이 물에 잠겼고, 누비아 사람 수만 명이 고향을 떠나야 했어요.",
+          "image": "File:BarragemAssuão.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "서울의 8배",
+            "label": "하이댐이 만든 호수의 넓이"
+          }
+        },
+        {
+          "say": "3천 년 넘은 아부심벨 신전도 잠길 뻔했어요. 바위를 수십 톤짜리 덩어리로 잘라, 더 높은 곳에 다시 쌓았습니다.",
+          "image": "File:Großer Tempel (Abu Simbel) 01.jpg",
+          "cuts": [
+            {
+              "image": "File:Kleiner Tempel (Abu Simbel) 02.jpg"
+            }
+          ]
+        },
+        {
+          "say": "댐 덕분에 한 해에 여러 번 농사를 짓게 됐고, 전기도 얻었어요. 완공 무렵에는 이 댐이 나라 전기의 절반을 만들기도 했습니다.",
+          "image": "File:Power plant, Aswan High Dam, Aswan, Egypt.jpg"
+        },
+        {
+          "say": "대신 잃은 것도 있습니다. 해마다 공짜로 오던 검은 흙이 댐에 막혔어요. 지금은 그 자리를 비료로 채웁니다.",
+          "image": "File:Farmers on the Nile - panoramio (1).jpg"
+        }
+      ]
+    },
+    {
+      "title": "사막으로 가자, 두 번의 도전",
+      "lines": [
+        {
+          "say": "물을 손에 쥐었으니, 이제 사막으로 나갈 차례죠. 1997년, 이집트는 거대한 계획을 발표합니다.",
+          "image": "File:Siwa Oasis, Sahara Desert, Egypt.jpg",
+          "where": "자료 사진 · 시와 오아시스"
+        },
+        {
+          "say": "호수의 물을 퍼 올려 사막에 두 번째 나일강을 만들겠다는 거였어요. 토슈카 계획입니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 23.6,
+              "lon": 31,
+              "span": 9
+            },
+            "pins": [
+              {
+                "name": "토슈카",
+                "lat": 23.1,
+                "lon": 30.9
+              },
+              {
+                "name": "하이댐",
+                "lat": 23.97,
+                "lon": 32.88
+              }
+            ],
+            "label": "사막에 두 번째 나일강을"
+          }
+        },
+        {
+          "say": "목표는 국민의 20퍼센트를 새 골짜기로 옮기는 것. 세계에서 손꼽히게 큰 펌프장도 지었습니다.",
+          "image": "File:BarragemAssuão.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "국민의 20%",
+            "label": "새 골짜기로 옮기려던 사람"
+          }
+        },
+        {
+          "say": "결과는 어땠을까요? 2012년에 확인된 농지는 목표의 10분의 1도 안 됐어요. 새 도시 자리에는 환영 간판만 서 있었습니다.",
+          "image": "File:Siwa Oasis, Outskirts, Libyan Desert, Egypt.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "토슈카 농지 (2012년)",
+            "items": [
+              {
+                "label": "목표",
+                "value": 100,
+                "text": "100%"
+              },
+              {
+                "label": "실제",
+                "value": 10,
+                "text": "10% 미만"
+              }
+            ]
+          },
+          "where": "자료 사진 · 시와 오아시스"
+        },
+        {
+          "say": "소금기 많은 땅, 모자란 돈, 그리고 여름이면 40도를 훌쩍 넘는 더위. 물길만 낸다고 사람이 따라오지는 않았던 거예요. 이 사업은 최근에 다시 추진되고 있습니다.",
+          "image": "File:White Desert, Al-Farafra-Al-Bahariya road, Egypt.jpg",
+          "where": "자료 사진 · 서부 사막 (백사막)"
+        },
+        {
+          "say": "두 번째 도전은 지금도 진행 중이에요. 카이로에서 동쪽으로 45킬로미터, 사막 한가운데에 새 행정수도를 짓고 있습니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 30.1,
+              "lon": 31.6,
+              "span": 3
+            },
+            "pins": [
+              {
+                "name": "카이로",
+                "lat": 30.04,
+                "lon": 31.24
+              },
+              {
+                "name": "새 행정수도",
+                "lat": 30,
+                "lon": 31.75
+              }
+            ]
+          }
+        },
+        {
+          "say": "2017년에는 맨땅이던 곳에, 몇 년 만에 도로와 건물이 빼곡히 들어섰어요. 위성사진으로 봐도 완전히 다른 곳입니다.",
+          "image": "File:Constructing Egypt’s New Capital (153237 - 20170814).jpg",
+          "where": "NASA 위성 · 2017년",
+          "cuts": [
+            {
+              "image": "File:Constructing Egypt’s New Capital (153237 - 2 20240809).jpg",
+              "where": "NASA 위성 · 2024년"
+            }
+          ]
+        },
+        {
+          "say": "계획한 인구는 650만 명. 그런데 2026년에 전해진 실제 주민은 3만 명 정도예요. 계획의 1퍼센트가 안 됩니다.",
+          "image": "File:Constructing Egypt’s New Capital (153237 - 2 20240809).jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "새 행정수도 인구",
+            "items": [
+              {
+                "label": "계획",
+                "value": 650,
+                "text": "650만 명"
+              },
+              {
+                "label": "2026년",
+                "value": 3,
+                "text": "약 3만 명"
+              }
+            ]
+          }
+        },
+        {
+          "say": "사막에 도시를 세우려면 물도, 길도, 일자리도 전부 새로 끌어와야 해요. 강가에는 이미 다 있는 것들이죠.",
+          "image": "File:Sinai Desert, Egypt, Road, rocky peaks.jpg",
+          "where": "자료 사진 · 시나이반도"
+        },
+        {
+          "say": "수십 년 동안 전국에 지은 새 도시를 다 합쳐도, 2023년 말 기준 사는 사람은 170만 명. 나라 인구의 1.7퍼센트입니다.",
+          "image": "File:Flight over Cairo (8689066453).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "1.7%",
+            "label": "새 도시에 사는 사람의 비율 (2023년 말)"
+          }
+        }
+      ]
+    },
+    {
+      "title": "집이 밭을 먹는다",
+      "lines": [
+        {
+          "say": "카이로와 그 주변에만 2천만 명이 훌쩍 넘게 삽니다. 우리나라 사람 열 명 가운데 네 명이 한 도시에 모여 사는 것과 비슷한 규모예요.",
+          "image": "File:The Cairo metropolitan area is split by the Nile River at the base of the Nile Delta (iss074e0043697).jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 30.05,
+              "lon": 31.3,
+              "span": 3
+            },
+            "pins": [
+              {
+                "name": "카이로",
+                "lat": 30.04,
+                "lon": 31.24
+              }
+            ],
+            "label": "2천만 명이 넘는 도시"
+          }
+        },
+        {
+          "say": "사람들이 사막으로 가지 않으니, 강가는 점점 더 붐빕니다. 2026년 5월에 1억 900만 명을 넘었고, 아홉 달 만에 100만 명이 늘었어요.",
+          "image": "File:Aerial photograph of Cairo 2008-07-16.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "9개월에 100만 명",
+            "label": "2025년 8월 → 2026년 5월"
+          }
+        },
+        {
+          "say": "늘어난 사람들이 살 집은 어디에 지을까요? 물과 길과 일자리가 있는 곳, 바로 밭 위입니다.",
+          "image": "File:Farmers on the Nile - panoramio (1).jpg",
+          "cuts": [
+            {
+              "image": "File:Flight over Cairo (8689066453).jpg"
+            }
+          ]
+        },
+        {
+          "say": "농사지을 수 있는 땅은 국토의 4퍼센트뿐인데, 도시가 넓어지면서 10년마다 그 땅의 2퍼센트쯤이 사라지고 있어요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["EGY"],
+            "view": {
+              "lat": 26,
+              "lon": 30.8,
+              "span": 30
+            },
+            "value": "농지는 4%"
+          }
+        },
+        {
+          "say": "파라오의 나라, 한때 로마를 먹여 살리던 곡창이 지금은 세계에서 손꼽히는 밀 수입국입니다.",
+          "image": "File:Cairo, Egypt.jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 36.5,
+              "lon": 22,
+              "span": 40
+            },
+            "line": {
+              "from": {
+                "name": "알렉산드리아",
+                "lat": 31.2,
+                "lon": 29.92
+              },
+              "to": {
+                "name": "로마",
+                "lat": 41.9,
+                "lon": 12.5
+              },
+              "label": "옛날엔 밀을 보내던 길"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "상류에 생긴 또 하나의 댐",
+      "lines": [
+        {
+          "say": "그리고 강 위쪽에서 새로운 걱정이 생겼어요. 2025년 9월, 에티오피아가 청나일강에 아프리카에서 가장 큰 수력댐을 열었습니다.",
+          "image": "File:ISS035-E-007148 Nile - Sinai - Dead Sea - Wide Angle View.jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 15,
+              "lon": 35,
+              "span": 68
+            },
+            "areas": ["ETH"],
+            "pins": [
+              {
+                "name": "르네상스댐",
+                "lat": 11.21,
+                "lon": 35.09
+              },
+              {
+                "name": "카이로",
+                "lat": 30.04,
+                "lon": 31.24
+              }
+            ]
+          }
+        },
+        {
+          "say": "이 댐이 담을 수 있는 물은 740억 세제곱미터. 이집트가 한 해 동안 쓰기로 한 나일강 물보다 많아요.",
+          "image": "File:BarragemAssuão.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "물의 양 (세제곱미터)",
+            "items": [
+              {
+                "label": "르네상스댐",
+                "value": 740,
+                "text": "740억"
+              },
+              {
+                "label": "이집트의 한 해 몫",
+                "value": 555,
+                "text": "555억"
+              }
+            ]
+          }
+        },
+        {
+          "say": "에티오피아에게는 전기 없이 사는 수천만 명을 위한 댐이고, 이집트에게는 쓰는 물 대부분이 걸린 문제예요.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 15.5,
+              "lon": 35,
+              "span": 72
+            },
+            "areas": ["EGY", "ETH"],
+            "label": "한 강, 두 나라의 사정"
+          }
+        },
+        {
+          "say": "지금도 이집트 사람 한 명에게 돌아가는 물은 1년에 550세제곱미터 안팎. 물이 부족하다고 보는 기준의 절반 정도입니다.",
+          "image": "File:Cairo, Egypt, pictured at night from space (iss074e0790404).jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "한 사람이 1년에 쓸 수 있는 물",
+            "items": [
+              {
+                "label": "부족하다고 보는 기준",
+                "value": 1000,
+                "text": "1,000㎥"
+              },
+              {
+                "label": "이집트",
+                "value": 560,
+                "text": "약 550㎥"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "사막 속에 떠 있는 긴 섬",
+      "lines": [
+        {
+          "say": "자, 처음 질문으로 돌아가 볼게요. 이집트는 왜 땅의 95퍼센트를 비워 뒀을까요?",
+          "image": "File:Nile River Delta at Night.JPG",
+          "chart": {
+            "kind": "region",
+            "areas": ["EGY"],
+            "view": {
+              "lat": 26,
+              "lon": 30.8,
+              "span": 30
+            },
+            "label": "왜 95%를 비워 뒀을까요?"
+          }
+        },
+        {
+          "say": "비워 둔 게 아니에요. 비가 오지 않고, 바닷가에도 민물이 없고, 물을 끌어가도 사람이 따라오지 않았습니다.",
+          "image": "File:White Desert, Road through the desert, Egypt.jpg",
+          "cuts": [
+            {
+              "image": "File:Sinai Desert, Egypt, Road through the desert landscape.jpg",
+              "where": "자료 사진 · 시나이반도"
+            }
+          ],
+          "where": "자료 사진 · 서부 사막 (백사막)"
+        },
+        {
+          "say": "그러니까 이집트는 남한 열 배짜리 넓은 나라라기보다, 사막이라는 바다에 떠 있는 가늘고 긴 섬에 가까워요.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 27.2,
+              "lon": 31.5,
+              "span": 13
+            },
+            "label": "사막에 떠 있는 긴 섬"
+          }
+        },
+        {
+          "say": "5천 년 전에도, 지금도, 이집트의 지도는 결국 강이 그리고 있습니다.",
+          "image": "File:Satellite picture of the Nile Delta, Egypt.jpg"
+        },
+        {
+          "say": "여러분이라면 붐비는 강가와 텅 빈 사막 새 도시, 어디에서 살고 싶으세요? 댓글로 알려 주세요.",
+          "image": "File:Cairo, Egypt, pictured at night from space (iss074e0790404).jpg",
+          "cuts": [
+            {
+              "image": "File:White Desert, Al-Farafra-Al-Bahariya road through the desert, Egypt.jpg",
+              "where": "자료 사진 · 서부 사막 (백사막)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "독일 경제협력개발부, Egypt: Social situation",
+      "url": "https://www.bmz.de/en/countries/egypt/social-situation-51244"
+    },
+    {
+      "title": "Egyptian Streets, 이집트 인구 1억 900만 명 (CAPMAS, 2026)",
+      "url": "https://egyptianstreets.com/?p=103704"
+    },
+    {
+      "title": "NASA Earth Observatory, The Nile Delta's Disappearing Farmland",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-nile-deltas-disappearing-farmland-149183/"
+    },
+    {
+      "title": "NASA Earth Observatory, Nile River Delta at Night",
+      "url": "https://earthobservatory.nasa.gov/images/46820/nile-river-delta-at-night"
+    },
+    {
+      "title": "National Geographic, 나일로미터 발견 (2016)",
+      "url": "https://www.nationalgeographic.com/history/article/160517-nilometer-discovered-ancient-egypt-nile-river-archaeology"
+    },
+    {
+      "title": "The Conversation, Nile basin at a turning point",
+      "url": "https://theconversation.com/nile-basin-at-a-turning-point-as-ethiopian-dam-starts-operations-178267"
+    },
+    {
+      "title": "CBC, Ethiopia's dam of dreams (2025)",
+      "url": "https://www.cbc.ca/lite/story/1.7629171"
+    },
+    {
+      "title": "Marsad Omran, 새 도시 인구 (2024)",
+      "url": "https://marsadomran.info/en/2024/11/3588/"
+    },
+    {
+      "title": "NPR, Mubarak's dream in Egypt's desert (2012)",
+      "url": "https://www.npr.org/2012/07/10/155027725/mubaraks-dream-remains-just-that-in-egypts-desert"
+    },
+    {
+      "title": "The National, Egypt’s new Nile Valley (2012)",
+      "url": "https://thenationalnews.com/world/mena/egypt-s-new-nile-valley-grand-plan-gone-bad-1.402214"
+    },
+    {
+      "title": "AFP·Jakarta Post, Aswan High Dam (2021)",
+      "url": "https://www.thejakartapost.com/life/2021/01/14/aswan-high-dam-nassers-dream-nubian-nightmare-"
+    },
+    {
+      "title": "Al Jazeera, 이집트 인구 1억 명 (2020)",
+      "url": "https://www.aljazeera.com/news/2020/2/12/egypts-booming-population-hits-100-million"
+    },
+    {
+      "title": "Wikipedia, Geography of Egypt",
+      "url": "https://en.wikipedia.org/wiki/Geography_of_Egypt"
+    },
+    {
+      "title": "Wikipedia, New Administrative Capital",
+      "url": "https://en.wikipedia.org/wiki/New_Administrative_Capital"
+    }
+  ]
+}
