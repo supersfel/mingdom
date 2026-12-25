@@ -110,6 +110,16 @@ describe('YouTube description with chapters', () => {
     expect(d).toContain('https://a.example/3');
     expect(d).toContain('사진: A · CC BY 4.0');
   });
+
+  it('opens the description with the question viewers answer in the comments (#821)', () => {
+    const ask = '당신이라면 어디서 멈추시겠습니까?';
+    expect(
+      description({ ...ok, ask }, [0], [])
+        .split('\n')
+        .slice(0, 2),
+    ).toEqual([ask, ok.hook]);
+    expect(description(ok, [0], []).split('\n')[0]).toBe(ok.hook);
+  });
 });
 
 describe('subtitles for long-form', () => {

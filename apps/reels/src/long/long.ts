@@ -73,6 +73,8 @@ export interface LongScript {
   title: string;
   /** The first sentence: why keep watching. */
   hook: string;
+  /** The question viewers answer in the comments; first line of the description (#821). */
+  ask?: string;
   chapters: LongChapter[];
   sources: { title: string; url: string }[];
   /** The look of every AI scene in this episode (#780), e.g. "Cinematic digital painting, warm light". */
@@ -359,6 +361,7 @@ export const sourceLines = (s: LongScript) => s.sources.map((x) => `${x.title} â
 /** The description: hook, chapter list, sources and photo credits. */
 export function description(s: LongScript, starts: number[], credits: string[]): string {
   return [
+    ...(s.ask ? [s.ask] : []),
     s.hook,
     '',
     ...s.chapters.map((c, i) => `${stamp(starts[i] ?? 0)} ${c.title}`),

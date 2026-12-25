@@ -3,7 +3,8 @@
  * cover still and a YouTube description with chapters, sources and photo credits.
  *   pnpm --filter reels long:make <script.json> [outDir] [--draft] [--look]
  */
-import { copyFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 import {
@@ -20,6 +21,7 @@ import {
 } from '../long/long.ts';
 import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
 import { coverClash } from '../long/cover.ts';
+import { eachLimit, keep } from '../long/keep.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { parseBoundaries, timeline } from '../voice.ts';
@@ -35,6 +37,10 @@ const VOICE = 'ko-KR-InJoonNeural';
 /** Breath between lines; a longer one before a chapter card. */
 const GAP = 0.35;
 const CHAPTER_PAUSE = 0.8;
+/** Voice connections open at once. */
+const SPEAKERS = 3;
+/** Photos and voice clips kept between runs. */
+const KEPT = join(homedir(), '.mingdom', 'long-kept');
 
 const escapeXml = (s: string) =>
   s.replace(
@@ -76,12 +82,20 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
         await copyFile(await sceneImage(scenePrompt(style, image)), join(dir, `${file}.jpg`));
         p = { file: `${file}.jpg`, credit: AI_CREDIT, ratio: SCENE_RATIO };
       } else {
-        const pick = await commonsPhoto(image, key === WORLD.key ? WORLD.width : LONG_VIDEO_WIDTH);
-        const res = await wiki(pick.url);
-        const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
-        if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${image}`);
-        await writeFile(join(dir, `${file}.${ext}`), Buffer.from(await res.arrayBuffer()));
-        p = { file: `${file}.${ext}`, credit: pick.credit, ratio: pick.ratio };
+        const width = key === WORLD.key ? WORLD.width : LONG_VIDEO_WIDTH;
+        const kept = await keep(join(KEPT, 'photo'), `${width}|${image}`, async () => {
+          const pick = await commonsPhoto(image, width);
+          const res = await wiki(pick.url);
+          const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
+          if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${image}`);
+          return {
+            data: Buffer.from(await res.arrayBuffer()),
+            ext,
+            meta: { credit: pick.credit, ratio: pick.ratio },
+          };
+        });
+        await copyFile(kept.file, join(dir, `${file}.${kept.ext}`));
+        p = { file: `${file}.${kept.ext}`, ...kept.meta };
       }
       saved.set(image, p);
     }
@@ -90,34 +104,51 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
   return photos;
 }
 
+/** One line read aloud, kept by what is said and how. */
+async function speak(tts: () => Promise<MsEdgeTTS>, text: string, tmp: string) {
+  return keep(join(KEPT, 'voice'), `${VOICE}|${LONG_RATE}|${text}`, async () => {
+    await mkdir(tmp, { recursive: true });
+    const r = await (await tts()).toFile(tmp, escapeXml(text), { rate: LONG_RATE });
+    const words = r.metadataFilePath
+      ? parseBoundaries(JSON.parse(await readFile(r.metadataFilePath, 'utf8')))
+      : [];
+    const data = await readFile(r.audioFilePath);
+    await rm(tmp, { recursive: true, force: true });
+    if (!data.length || !words.length) throw new Error(`음성을 만들지 못했어요: ${text}`);
+    return { data, ext: 'mp3', meta: { words } };
+  });
+}
+
 async function narrate(s: LongScript, dir: string): Promise<Track> {
   await mkdir(join(dir, 'voice'), { recursive: true });
-  const tts = new MsEdgeTTS();
-  await tts.setMetadata(VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, {
-    wordBoundaryEnabled: true,
-  });
   const lines = linesOf(s);
-  const clips: Track['clips'] = [];
+  // One connection per worker, opened only when a line is not kept yet.
+  const open: Promise<MsEdgeTTS>[] = [];
+  const speaker = (w: number) => () =>
+    (open[w] ??= (async () => {
+      const tts = new MsEdgeTTS();
+      await tts.setMetadata(VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, {
+        wordBoundaryEnabled: true,
+      });
+      return tts;
+    })());
   const lengths: number[] = [];
+  let clips: Track['clips'];
   try {
-    for (const [i, l] of lines.entries()) {
-      const tmp = join(dir, 'voice', `tmp-${i}`);
-      await mkdir(tmp, { recursive: true });
-      const r = await tts.toFile(tmp, escapeXml(l.text), { rate: LONG_RATE });
+    clips = await eachLimit(lines, SPEAKERS, async (l, i, w) => {
+      const kept = await speak(speaker(w), l.text, join(dir, 'voice', `tmp-${i}`));
       const file = `voice/${String(i).padStart(3, '0')}.mp3`;
-      await rename(r.audioFilePath, join(dir, file));
-      const words = r.metadataFilePath
-        ? parseBoundaries(JSON.parse(await readFile(r.metadataFilePath, 'utf8')))
-        : [];
-      await rm(tmp, { recursive: true, force: true });
+      await copyFile(kept.file, join(dir, file));
+      const { words } = kept.meta;
       const nextIsChapter = /^c\d+$/.test(lines[i + 1]?.key ?? '');
       // A chapter title stays on screen a little longer than it takes to say.
       const hold = /^c\d+$/.test(l.key) ? 1.2 : 0;
-      lengths.push((words.at(-1)?.end ?? 1) + hold + (nextIsChapter ? CHAPTER_PAUSE : 0));
-      clips.push({ key: l.key, file, words, start: 0, end: 0 });
-    }
+      lengths[i] = words.at(-1)!.end + hold + (nextIsChapter ? CHAPTER_PAUSE : 0);
+      return { key: l.key, file, words, start: 0, end: 0 };
+    });
   } finally {
-    tts.close();
+    for (const tts of await Promise.allSettled(open))
+      if (tts.status === 'fulfilled') tts.value.close();
   }
   const placed = timeline(lengths, GAP);
   placed.forEach((p, i) => Object.assign(clips[i]!, p));
