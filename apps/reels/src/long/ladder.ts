@@ -20,7 +20,12 @@ export interface Ladder {
   steps: LadderStep[];
   /** The world's colour at the start and at the end, e.g. sunlit sea to black ("#3fa7d6", "#02040a"). */
   colors?: [string, string];
+  /** The journey climbs (sky, heat): the gauge fills from the bottom up, not down like the sea (#823). */
+  up?: boolean;
 }
+
+/** How far down the screen a level sits, 0 (top) to 1 (bottom). */
+export const downScreen = (l: Pick<Ladder, 'up'>, level: number) => (l.up ? 1 - level : level);
 
 interface WithLadder {
   ladder?: Ladder;
@@ -38,6 +43,7 @@ export function ladderErrors(s: WithLadder): string[] {
   const errs: string[] = [];
   const steps = Array.isArray(l.steps) ? l.steps : [];
   if (!l.title?.trim()) errs.push('사다리에 title이 필요해요');
+  if (l.up !== undefined && typeof l.up !== 'boolean') errs.push('사다리 up은 true나 false예요');
   if (steps.length < LADDER_STEPS.min || steps.length > LADDER_STEPS.max)
     errs.push(
       `사다리 단계는 ${LADDER_STEPS.min}~${LADDER_STEPS.max}개예요 (지금 ${steps.length}개)`,

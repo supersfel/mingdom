@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { colorAt, ladderErrors, shadeAt, stepsByLine, type Ladder } from './ladder.ts';
+import { colorAt, downScreen, ladderErrors, shadeAt, stepsByLine, type Ladder } from './ladder.ts';
 
 const ladder: Ladder = {
   title: '바다 깊이',
@@ -15,6 +15,14 @@ const lines = (steps: (number | undefined)[]) => [
 ];
 
 describe('ladder (#817)', () => {
+  it('goes down the screen, or up it when the journey climbs (#823)', () => {
+    expect([0, 0.3, 1].map((lv) => downScreen(ladder, lv))).toEqual([0, 0.3, 1]);
+    expect([0, 0.25, 1].map((lv) => downScreen({ ...ladder, up: true }, lv))).toEqual([1, 0.75, 0]);
+  });
+  it('takes only true or false for up', () => {
+    const odd = { ...ladder, up: 'yes' as unknown as boolean };
+    expect(ladderErrors({ ladder: odd, chapters: lines([0, 1, 2, 3]) }).join()).toContain('up');
+  });
   it('is optional', () => {
     expect(ladderErrors({ chapters: lines([undefined]) })).toEqual([]);
   });
