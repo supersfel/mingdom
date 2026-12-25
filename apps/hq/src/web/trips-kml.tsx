@@ -1,4 +1,4 @@
-import { STAYS, tripKml, type Place } from '@mingdom/trips';
+import { tripKml, type GoogleList, type Place, type Stay } from '@mingdom/trips';
 import { useState } from 'react';
 
 /**
@@ -9,19 +9,22 @@ import { useState } from 'react';
 export function GooglePins({
   places,
   picks,
-  list,
+  stays,
+  lists,
 }: {
   places: readonly Place[];
   picks: readonly string[];
-  /** My saved Google Maps list (#452): when there is one, it is the main action. */
-  list?: { name: string; url: string; count: number } | undefined;
+  /** Booked hotels only (#778). */
+  stays: readonly Stay[];
+  /** My saved Google Maps lists (#452, #778): when there are some, they are the main action. */
+  lists?: readonly GoogleList[] | undefined;
 }) {
   const [open, setOpen] = useState(false);
-  const [file, setFile] = useState(!list);
+  const [file, setFile] = useState(!lists?.length);
   const pinned = places.filter((p) => p.coord).length;
   const download = () => {
     const url = URL.createObjectURL(
-      new Blob([tripKml({ places, picks, stays: STAYS })], {
+      new Blob([tripKml({ places, picks, stays })], {
         type: 'application/vnd.google-earth.kml+xml',
       }),
     );
@@ -32,20 +35,30 @@ export function GooglePins({
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setOpen(true);
   };
-  if (list && !file)
+  if (lists?.length && !file)
     return (
       <section className="gpins" aria-label="구글 지도에 핀 찍기">
-        <div className="gpins__head">
-          <div>
-            <p className="gpins__title">📍 내 구글맵에 다 저장해 뒀어요</p>
-            <p className="gpins__sub">
-              후보·숙소 {list.count}곳 · 구글맵 앱 → 저장됨 → “{list.name}”. 핀을 누르면 한글 메모와
-              후기·사진이 나와요
-            </p>
-          </div>
-          <a className="gpins__btn" href={list.url} target="_blank" rel="noreferrer noopener">
-            내 구글맵 ‘{list.name}’ 열기
-          </a>
+        <div>
+          <p className="gpins__title">📍 내 구글맵에 종류별로 저장해 뒀어요</p>
+          <p className="gpins__sub">누르면 그 종류만 지도에 보여요. 숙소는 예약한 곳만 있어요</p>
+        </div>
+        <div className="gpins__lists">
+          {lists.map((l) => (
+            <a
+              key={l.url}
+              className="gpins__list"
+              href={l.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={`구글맵에서 ${l.kind} ${l.count}곳 열기`}
+            >
+              <span className="gpins__icon" aria-hidden="true">
+                {l.icon}
+              </span>
+              <b>{l.kind}</b>
+              <span className="gpins__count">{l.count}곳</span>
+            </a>
+          ))}
         </div>
         <button type="button" className="gpins__how" onClick={() => setFile(true)}>
           다른 구글 계정이면 파일로 받기
@@ -57,7 +70,9 @@ export function GooglePins({
       <div className="gpins__head">
         <div>
           <p className="gpins__title">📍 구글 지도에 후보 핀 찍기</p>
-          <p className="gpins__sub">후보 {pinned}곳 + 숙소, 한글 이름·설명·구글 후기 링크까지</p>
+          <p className="gpins__sub">
+            후보 {pinned}곳 + 예약한 숙소, 한글 이름·설명·구글 후기 링크까지
+          </p>
         </div>
         <button type="button" className="gpins__btn" onClick={download}>
           파일 받기

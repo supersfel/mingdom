@@ -6397,13 +6397,40 @@ button.meal-picks__label[aria-expanded='true'] {
   font-size: 14px;
   font-weight: 800;
 }
-/* The list link looks like the button (#452). */
-a.gpins__btn {
-  display: inline-flex;
+/* One tile per saved Google Maps list (#778): 2×2 on the cover screen, one row unfolded. */
+.gpins__lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.gpins__list {
+  display: flex;
   align-items: center;
-  max-width: 50%;
-  text-align: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
   text-decoration: none;
+  transition: transform 0.15s ease;
+}
+.gpins__list:active {
+  transform: scale(0.97);
+}
+.gpins__icon {
+  font-size: 22px;
+}
+.gpins__count {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--sub);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gpins__list {
+    transition: none;
+  }
 }
 .gpins__btn:active {
   transform: scale(0.97);

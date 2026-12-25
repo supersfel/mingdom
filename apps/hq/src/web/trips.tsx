@@ -1,6 +1,7 @@
 import { m } from 'motion/react';
 import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
+  bookedStays,
   addToDay,
   areaLabel,
   dayBudgets,
@@ -43,6 +44,7 @@ import {
   type PlaceArea,
   type Status,
   type PlanItem,
+  type Stay,
   type Trip,
   type TimelineEntry,
   type TripBooking,
@@ -314,7 +316,8 @@ function TripDetail({ trip, today, onBack }: { trip: Trip; today: string; onBack
           budgets={budgets}
           near={view === 'near'}
           dates={trip.days.map((d) => d.date)}
-          googleList={trip.googleList}
+          googleLists={trip.googleLists}
+          booked={bookedStays(trip.stays?.list ?? [], trip.bookings ?? [])}
         />
       ) : view === 'stay' && trip.stays ? (
         <StaysView store={store} stays={trip.stays} bookings={trip.bookings ?? []} />
@@ -361,7 +364,8 @@ function Candidates({
   budgets,
   near = false,
   dates,
-  googleList,
+  googleLists,
+  booked,
 }: {
   date: string;
   /** Every trip date: rows say which of them a place is closed (no day picker on 후보). */
@@ -370,7 +374,9 @@ function Candidates({
   budgets: DayBudget[];
   /** 후보 › 지금 근처: only what is close and open now. */
   near?: boolean;
-  googleList?: Trip['googleList'];
+  googleLists?: Trip['googleLists'];
+  /** Hotels already booked: the only ones the map file carries (#778). */
+  booked: readonly Stay[];
 }) {
   const [area, setArea] = useState<PlaceArea | null>(null);
   const [onlyPicked, setOnlyPicked] = useState(false);
@@ -446,7 +452,9 @@ function Candidates({
             )}
           </div>
         )}
-        {!near && <GooglePins places={store.places} picks={picks} list={googleList} />}
+        {!near && (
+          <GooglePins places={store.places} picks={picks} stays={booked} lists={googleLists} />
+        )}
         {!near && (
           <div className="segments places__view" role="radiogroup" aria-label="보기">
             {(['rank', 'kind', 'map'] as const).map((v) => (

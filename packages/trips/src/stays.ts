@@ -380,3 +380,12 @@ export function markBooked(course: Course, night: StayNight['id'], booked: boole
   if (!id) return course;
   return { ...course, [STAY_KEY(night)]: booked ? [id, 'booked'] : [id] };
 }
+
+/** The hotels that are actually booked, out of every candidate (#778). */
+export function bookedStays(
+  stays: readonly Stay[],
+  bookings: readonly { stayId?: string }[],
+): Stay[] {
+  const ids = new Set(bookings.map((b) => b.stayId));
+  return stays.filter((s) => ids.has(s.id));
+}

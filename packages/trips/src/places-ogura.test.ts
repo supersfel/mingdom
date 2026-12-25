@@ -7,11 +7,15 @@ describe('오구라 토스트 (#569, 사용자 2026-12-17 "오구라 토스트�
     expect(ogura.map((p) => p.id).sort()).toEqual(['compal-meichika', 'compal-osu']);
     expect(ogura.find((p) => p.id === 'compal-osu')!.slot).toBe('morning');
   });
-  it('gives each one hours, an official or guide source, and a GSI coordinate', () => {
+  it('names a branch that is open: 메이치카점 closed for good (#778)', () => {
+    expect(ogura.map((p) => p.ja).join()).toContain('サンロード店');
+    expect(PLACES.some((p) => /メイチカ店|메이치카점/.test(p.ja + p.name))).toBe(false);
+  });
+  it('gives each one hours, an official or guide source, and a GSI or OpenStreetMap coordinate', () => {
     for (const p of ogura) {
       expect(p.hours).toMatch(/8:00/);
       expect(p.sources?.length).toBeGreaterThan(0);
-      expect(p.coord?.source).toMatch(/gsi\.go\.jp/);
+      expect(p.coord?.source).toMatch(/gsi\.go\.jp|openstreetmap\.org/);
     }
   });
 });

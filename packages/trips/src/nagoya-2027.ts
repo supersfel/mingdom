@@ -11,12 +11,37 @@ export const NAGOYA_2027: Trip = {
   emoji: '♨️',
   title: '나고야',
   subtitle: '나고야 · 게로 온천 4박 5일',
-  // 내 구글맵 저장 목록 (#452, 2026-12-16 Claude가 PC 브라우저로 저장): 후보·숙소 65곳 + 유튜브픽 11곳·이비스 (#570, 2026-12-17) = 77곳, 한글 메모. 비공개라 다른 사람은 못 봐요.
-  googleList: {
-    name: '나고야 여행',
-    url: 'https://www.google.com/maps/@35.6,137.0,8z/data=!4m3!11m2!2sj6XTmtsy0H3YHnf6wtW7Gg!3e3',
-    count: 77,
-  },
+  // 내 구글맵 저장 목록 (#452, 종류별로 나눔 #778, 2026-12-25 Claude가 PC 브라우저로 저장). 숙소는 예약한 곳만. 비공개라 다른 사람은 못 봐요.
+  googleLists: [
+    {
+      kind: '맛집',
+      icon: '🍜',
+      name: '나고야 맛집',
+      url: 'https://www.google.com/maps/@35.17,136.9,11z/data=!4m3!11m2!2snFGGqqnuTOz0-lJMJYLQtw!3e3',
+      count: 24,
+    },
+    {
+      kind: '카페',
+      icon: '☕',
+      name: '나고야 카페',
+      url: 'https://www.google.com/maps/@35.17,136.9,11z/data=!4m3!11m2!2sgXTA5Yeb_FRul5nsqM_YmQ!3e3',
+      count: 8,
+    },
+    {
+      kind: '여행지',
+      icon: '🏯',
+      name: '나고야 여행지',
+      url: 'https://www.google.com/maps/@35.17,136.9,11z/data=!4m3!11m2!2sj6XTmtsy0H3YHnf6wtW7Gg!3e3',
+      count: 34,
+    },
+    {
+      kind: '숙소',
+      icon: '🏨',
+      name: '나고야 숙소 (예약함)',
+      url: 'https://www.google.com/maps/@35.17,136.9,11z/data=!4m3!11m2!2sk0F8rwYv1TDaXmiyHc3Zyw!3e3',
+      count: 3,
+    },
+  ],
   stays: {
     nights: STAY_NIGHTS,
     list: STAYS,

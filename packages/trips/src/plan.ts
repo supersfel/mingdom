@@ -63,6 +63,15 @@ export interface Day {
   area?: PlaceArea;
 }
 
+/** One saved list in the user's Google Maps: `name` and `icon` are what the Maps app shows. */
+export interface GoogleList {
+  kind: '맛집' | '카페' | '여행지' | '숙소';
+  icon: string;
+  name: string;
+  url: string;
+  count: number;
+}
+
 export interface Trip {
   id: string;
   emoji: string;
@@ -74,10 +83,10 @@ export interface Trip {
   /** Where to sleep: night groups and hotel candidates (사용자 2026-12-10). */
   stays?: { nights: StayNight[]; list: Stay[] };
   /**
-   * The user's own Google Maps saved list with every candidate and hotel (#452), opened in the
-   * Google Maps app with one tap. Private to the user's account: the link shows nothing to others.
+   * The user's own Google Maps saved lists, one per kind so each can be shown alone (#452, #778).
+   * Opened with one tap; private to the user's account: the links show nothing to others.
    */
-  googleList?: { name: string; url: string; count: number };
+  googleLists?: GoogleList[];
   /** Already booked and paid, known from the chat (사용자 2026-12-14). */
   bookings?: TripBooking[];
 }
