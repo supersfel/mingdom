@@ -7,6 +7,7 @@ import {
   storyErrors,
   chapterStarts,
   description,
+  SAMPLE_LONG,
   estimateMinutes,
   linesOf,
   chartSeconds,
@@ -329,5 +330,38 @@ describe('subtitle highlights (#819)', () => {
       { text: ' 끝까지 갑니다', hot: false },
     ]);
     expect(highlightParts('숫자 없음')).toEqual([{ text: '숫자 없음', hot: false }]);
+  });
+});
+
+describe('photo credits in the description (#827)', () => {
+  const credits = (...c: string[]) =>
+    description(SAMPLE_LONG, [0], c).split('사진 (Wikimedia Commons)\n')[1];
+  it('leaves out where a photographer lives', () => {
+    expect(credits('사진: Greg Schechter from San Francisco, USA · CC BY 2.0')).toBe(
+      'CC BY 2.0: Greg Schechter',
+    );
+  });
+  it('names an agency once, however its public domain photos are signed', () => {
+    expect(
+      credits(
+        '사진: NASA/JPL-Caltech · 퍼블릭 도메인',
+        '사진: NASA, ESA and The Hubble Heritage Team ( · 퍼블릭 도메인',
+        '사진: U.S. Air Force photo/Staff Sgt. Jim Arao · 퍼블릭 도메인',
+        '사진: Staff Sgt. Nika Glover, U.S. Air Force · 퍼블릭 도메인',
+      ),
+    ).toBe('퍼블릭 도메인: NASA / U.S. Air Force');
+  });
+  it('keeps only the name of "I, …, took this photograph"', () => {
+    expect(
+      credits(
+        '사진: I, Alfred Leitner, took this photograph  · 퍼블릭 도메인',
+        '사진: [I, Alfred Leitner, took this photograph · 퍼블릭 도메인',
+      ),
+    ).toBe('퍼블릭 도메인: Alfred Leitner');
+  });
+  it('never shortens an agency on a licence that asks for the name', () => {
+    expect(credits('사진: ESA/NASA/JPL-Caltech · CC BY 4.0')).toBe(
+      'CC BY 4.0: ESA/NASA/JPL-Caltech',
+    );
   });
 });

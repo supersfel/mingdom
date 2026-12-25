@@ -95,6 +95,17 @@ export function stepsByLine(s: WithLadder): Map<string, { step: number; from: nu
   return out;
 }
 
+/** The same for the world behind: a chapter title stands where the last line left us, not at the start (#827). */
+export function worldByLine(s: WithLadder): Map<string, { step: number; from: number }> {
+  const out = stepsByLine(s);
+  let now = 0;
+  s.chapters.forEach((c, ci) => {
+    out.set(`c${ci}`, { step: now, from: now });
+    c.lines.forEach((_, li) => (now = out.get(`c${ci}l${li}`)?.step ?? now));
+  });
+  return out;
+}
+
 /** The world's colour position at a gauge level, evenly between the steps around it. */
 export function shadeAt(l: Pick<Ladder, 'steps'>, level: number): number {
   const at = (x: LadderStep) => x.shade ?? x.level;

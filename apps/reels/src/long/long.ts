@@ -358,6 +358,23 @@ export function chapterStarts(clips: { key: string; start: number }[], s: LongSc
 export const SOURCES_HEAD = '참고 자료';
 export const sourceLines = (s: LongScript) => s.sources.map((x) => `${x.title} – ${x.url}`);
 
+/** Agencies whose public domain photos are signed in a dozen ways; the full signature stays on screen. */
+const AGENCIES: [RegExp, string][] = [
+  [/^NASA\b/, 'NASA'],
+  [/\bU\.?S\.? Air Force\b/, 'U.S. Air Force'],
+  [/National Science Foundation?\b|^NSF\b/, 'NSF'],
+];
+
+/** Who to thank, without where they live ("… from Milwaukee, WI, USA") or how they say it. */
+function shortCredit(who: string, licence: string): string {
+  const agency = licence === '퍼블릭 도메인' && AGENCIES.find(([r]) => r.test(who));
+  if (agency) return agency[1];
+  return who
+    .replace(/^\[?I, (.+?), took this photograph.*$/, '$1')
+    .replace(/ from [^/]+$/, '')
+    .trim();
+}
+
 /** "사진: A · CC0" lines as one line per licence: YouTube takes 5,000 bytes, a hundred photos need more. */
 function groupCredits(credits: string[]): string[] {
   const by = new Map<string, string[]>();
@@ -370,7 +387,7 @@ function groupCredits(credits: string[]): string[] {
         .trim(),
       c.slice(cut + 3),
     ];
-    by.set(licence, [...(by.get(licence) ?? []), who]);
+    by.set(licence, [...(by.get(licence) ?? []), shortCredit(who, licence)]);
   }
   return [...by].map(([licence, who]) => `${licence}: ${[...new Set(who)].join(' / ')}`);
 }

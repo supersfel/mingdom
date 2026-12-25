@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { colorAt, downScreen, ladderErrors, shadeAt, stepsByLine, type Ladder } from './ladder.ts';
+import {
+  colorAt,
+  downScreen,
+  ladderErrors,
+  shadeAt,
+  stepsByLine,
+  worldByLine,
+  type Ladder,
+} from './ladder.ts';
 
 const ladder: Ladder = {
   title: '바다 깊이',
@@ -50,6 +58,14 @@ describe('ladder (#817)', () => {
       ['c0l3', { step: 1, from: 0 }],
     ]);
   });
+});
+
+it('keeps the world where we are while a chapter title is up (#827)', () => {
+  const chapters = [...lines([0, 1]), ...lines([undefined, 2])];
+  expect([...worldByLine({ ladder, chapters })].filter(([key]) => /^c\d+$/.test(key))).toEqual([
+    ['c0', { step: 0, from: 0 }],
+    ['c1', { step: 1, from: 1 }],
+  ]);
 });
 
 describe('ladder colours', () => {
