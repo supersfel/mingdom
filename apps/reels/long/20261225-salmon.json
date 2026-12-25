@@ -1,0 +1,1218 @@
+{
+  "title": "죽은 연어 21만 마리를 20년 동안 한쪽에만 던졌더니",
+  "hook": "알래스카의 작은 개울. 사람들이 죽은 연어를 던지고 있습니다.",
+  "chapters": [
+    {
+      "title": "왼쪽으로만 던질 것",
+      "lines": [
+        {
+          "say": "죽은 연어를 세고 나면, 갈고리로 찍어 강가로 던집니다. 그런데 규칙이 하나 있습니다.",
+          "image": "File:20230831-FS-AG-chugach-sockeye-salmon-0012 (53305700381).jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Fish salmon spawning sockeye redd (22531093053).jpg",
+              "where": "자료 사진 · 홍연어"
+            }
+          ]
+        },
+        {
+          "say": "무조건 왼쪽으로만 던질 것.",
+          "image": "File:Salmon carcass (8387745668).jpg",
+          "where": "자료 사진 · 미국 알래스카"
+        },
+        {
+          "say": "여름마다 사람들이 개울을 걸으며 이 일을 되풀이합니다. 무려 20년 동안요.",
+          "image": "File:Spawning Sockeye Salmon (40408473531).jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Red salmon or sockeye salmon in spawning bed.jpg",
+              "where": "홍연어"
+            }
+          ]
+        },
+        {
+          "say": "그렇게 한쪽 강가에 쌓인 연어가 21만 7천 마리.",
+          "image": "File:Fish salmon spawning sockeye redd (22531093053).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "217,055마리",
+            "label": "20년 동안 한쪽 강가로 던진 죽은 연어"
+          }
+        },
+        {
+          "say": "그리고 20년 뒤, 그 강가의 나무들에서 이상한 게 발견됩니다.",
+          "image": "File:Porcupine climbing white spruce in riparian forest along Kanuti River (53710384309).jpg",
+          "where": "흰가문비나무를 오르는 호저 · 알래스카",
+          "cuts": [
+            {
+              "image": "File:Snowy boreal forest (51267438559).jpg",
+              "where": "자료 사진 · 알래스카의 숲"
+            }
+          ]
+        },
+        {
+          "say": "무슨 일이 있었던 걸까요? 이 이야기는 끝에서 다시 하겠습니다.",
+          "image": "File:Snowy boreal forest (51267438559).jpg",
+          "where": "자료 사진 · 알래스카의 숲"
+        },
+        {
+          "say": "그 전에 먼저 풀어야 할 수수께끼가 있거든요. 이 개울에는 왜 해마다 연어가 죽어 있을까요?",
+          "image": "File:Chum salmon running - Olympic National Forest - October 2017 01.jpg",
+          "where": "강에서 죽은 연어들 · 미국 워싱턴주",
+          "cuts": [
+            {
+              "image": "File:Chinook salmon carcass (51162449448).jpg",
+              "where": "왕연어"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "돌아오면 죽는 물고기",
+      "lines": [
+        {
+          "say": "폭포를 뛰어넘고, 곰을 피하고, 수천 킬로미터를 헤엄쳐 옵니다.",
+          "image": "File:Adult sockeye salmon encounter a waterfall on their way up river to spawn.jpg",
+          "where": "자료 사진 · 미국 알래스카",
+          "cuts": [
+            {
+              "image": "File:Bear grabs salmon (51101257951).jpg",
+              "where": "알래스카 불곰"
+            },
+            {
+              "image": "File:Salmon Jumping on Duckabush River-Olympic (22969322113).jpg",
+              "where": "미국 워싱턴주"
+            }
+          ]
+        },
+        {
+          "say": "그렇게 고향에 도착한 연어는 알을 낳고, 얼마 안 가 죽습니다.",
+          "image": "File:Adult sockeye salmon encounter a waterfall on their way up river to spawn.jpg",
+          "where": "자료 사진 · 미국 알래스카",
+          "cuts": [
+            {
+              "image": "File:Spawning sockeye red salmon fish.jpg",
+              "where": "홍연어"
+            },
+            {
+              "image": "File:Chinook salmon carcass (51162449448).jpg",
+              "where": "왕연어"
+            }
+          ]
+        },
+        {
+          "say": "운 나쁜 몇 마리가 아닙니다. 거의 전부가 그렇습니다.",
+          "image": "File:Chum salmon running - Olympic National Forest - October 2017 01.jpg",
+          "where": "산란을 마친 연어들 · 미국 워싱턴주"
+        },
+        {
+          "say": "우리나라 동해안으로 돌아오는 연어도 마찬가지입니다.",
+          "image": "File:Chum salmon running - Olympic National Forest - October 2017 01.jpg",
+          "where": "산란을 마친 연어들 · 미국 워싱턴주",
+          "cuts": [
+            {
+              "image": "File:Oncorhynchus keta 336279549.jpg",
+              "where": "연어(첨연어)"
+            }
+          ]
+        },
+        {
+          "say": "흔히 이렇게 말하죠. 너무 먼 길을 와서 지쳐 죽는 거라고요.",
+          "image": "File:July 2010, Spawning male sockeye (6990781448).jpg",
+          "where": "홍연어"
+        },
+        {
+          "say": "반은 맞는 말입니다. 그런데 이 설명으로는 풀리지 않는 실험이 하나 있습니다.",
+          "image": "File:July 2010, Spawning male sockeye (6990781448).jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Adult sockeye salmon encounter a waterfall on their way up river to spawn.jpg",
+              "where": "자료 사진 · 미국 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "1961년, 한 과학자가 연어에게 알 낳을 준비를 못 하게 했더니,",
+          "image": "File:Sockeye salmon and arctic char.jpg",
+          "where": "홍연어"
+        },
+        {
+          "say": "죽어야 할 나이를 훌쩍 넘겨 살아남은 겁니다.",
+          "image": "File:Sockeye salmon and arctic char.jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Spawning Sockeye Salmon (40363945582).jpg",
+              "where": "홍연어"
+            }
+          ]
+        },
+        {
+          "say": "그렇다면 연어를 죽이는 건 정말 먼 길일까요, 아니면 연어 자신일까요?",
+          "image": "File:Zombie Fish (Kokanee Salmon) (22583777446).jpg",
+          "where": "코카니 · 호수에 사는 홍연어",
+          "cuts": [
+            {
+              "image": "File:Adult sockeye salmon encounter a waterfall on their way up river to spawn.jpg",
+              "where": "자료 사진 · 미국 알래스카"
+            },
+            {
+              "image": "File:Zombie Fish (Kokanee Salmon) (21987508584).jpg",
+              "where": "산란 뒤의 코카니"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "5센티미터짜리의 가출",
+      "lines": [
+        {
+          "say": "이야기는 강바닥 자갈 속에서 시작합니다.",
+          "image": "File:Atlantic salmon redd.jpg",
+          "where": "갓 깨어난 대서양연어"
+        },
+        {
+          "say": "가을에 낳은 알은 겨울을 자갈 틈에서 보내고, 새끼로 깨어납니다.",
+          "image": "File:Atlantic salmon redd.jpg",
+          "chart": {
+            "kind": "timeline",
+            "at": 0,
+            "items": [
+              {
+                "when": "가을",
+                "what": "강바닥 자갈 속에 알"
+              },
+              {
+                "when": "이듬해 봄",
+                "what": "5cm쯤 자라 바다로"
+              },
+              {
+                "when": "3~5년",
+                "what": "북태평양에서 성장"
+              },
+              {
+                "when": "다시 가을",
+                "what": "태어난 강으로 돌아와 산란"
+              }
+            ]
+          }
+        },
+        {
+          "say": "배에 달린 노른자를 다 먹고 나면, 그제야 자갈 밖으로 나옵니다.",
+          "image": "File:Juvenile Salmon (51162380538).jpg",
+          "where": "어린 연어",
+          "cuts": [
+            {
+              "image": "File:Atlantic salmon redd.jpg",
+              "where": "갓 깨어난 대서양연어"
+            }
+          ]
+        },
+        {
+          "say": "강원도 양양 남대천에서는 해마다 봄, 이런 어린 연어를 강에 풀어 줍니다.",
+          "image": "File:Fall Chinook fry at Spring Creek (52827656244).jpg",
+          "where": "자료 사진 · 미국의 어린 왕연어",
+          "cuts": [
+            {
+              "image": "File:Quinault NFH chum salmon fry transfer.png",
+              "where": "자료 사진 · 미국의 연어 부화장"
+            }
+          ]
+        },
+        {
+          "say": "크기는 겨우 5센티미터쯤. 어른 새끼손가락만 합니다.",
+          "image": "File:Fall Chinook fry at Spring Creek (52827656244).jpg",
+          "chart": {
+            "kind": "timeline",
+            "at": 1,
+            "items": [
+              {
+                "when": "가을",
+                "what": "강바닥 자갈 속에 알"
+              },
+              {
+                "when": "이듬해 봄",
+                "what": "5cm쯤 자라 바다로"
+              },
+              {
+                "when": "3~5년",
+                "what": "북태평양에서 성장"
+              },
+              {
+                "when": "다시 가을",
+                "what": "태어난 강으로 돌아와 산란"
+              }
+            ]
+          }
+        },
+        {
+          "say": "한두 달 강에 머물며 조금 더 자란 뒤, 바다로 나갑니다.",
+          "image": "File:Fall Chinook fry at Spring Creek (52827656244).jpg",
+          "where": "자료 사진 · 미국의 어린 왕연어",
+          "cuts": [
+            {
+              "image": "File:Waves from the Shallow Bering Sea Lap up Against the Untouched Coastline (9514199534).jpg",
+              "where": "자료 사진 · 베링해"
+            }
+          ]
+        },
+        {
+          "say": "홋카이도 앞바다를 지나 베링해와 북태평양까지 갑니다.",
+          "image": "File:Waves from the Shallow Bering Sea Lap up Against the Untouched Coastline (9514199534).jpg",
+          "where": "베링해",
+          "chart": {
+            "kind": "map",
+            "stops": [
+              {
+                "name": "양양 남대천",
+                "lat": 38.1,
+                "lon": 128.63
+              },
+              {
+                "name": "홋카이도",
+                "lat": 42.5,
+                "lon": 145.5
+              },
+              {
+                "name": "베링해",
+                "lat": 57.5,
+                "lon": -178
+              },
+              {
+                "name": "북태평양",
+                "lat": 50,
+                "lon": -160
+              }
+            ]
+          }
+        },
+        {
+          "say": "남대천에서 9천 킬로미터나 떨어진 바다입니다.",
+          "image": "File:Waves from the Shallow Bering Sea Lap up Against the Untouched Coastline (9514199534).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "9,000km",
+            "label": "남대천과 연어가 자라는 북태평양 사이 (YTN)"
+          }
+        },
+        {
+          "say": "거기서 3년에서 5년을 살며, 70센티미터가 넘는 어른이 됩니다.",
+          "image": "File:Bering Sea Storm (5188612724).jpg",
+          "chart": {
+            "kind": "timeline",
+            "at": 2,
+            "items": [
+              {
+                "when": "가을",
+                "what": "강바닥 자갈 속에 알"
+              },
+              {
+                "when": "이듬해 봄",
+                "what": "5cm쯤 자라 바다로"
+              },
+              {
+                "when": "3~5년",
+                "what": "북태평양에서 성장"
+              },
+              {
+                "when": "다시 가을",
+                "what": "태어난 강으로 돌아와 산란"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그리고 어느 가을, 떠났던 바로 그 강으로 돌아옵니다.",
+          "image": "File:Oncorhynchus keta 336279549.jpg",
+          "where": "연어(첨연어)",
+          "cuts": [
+            {
+              "image": "File:Chum salmon leaping (6088542755).jpg",
+              "where": "연어(첨연어)"
+            }
+          ]
+        },
+        {
+          "say": "국내로 돌아오는 연어는 한 해 만 마리 안팎. 대부분 남대천으로 옵니다.",
+          "image": "File:Oncorhynchus keta 336279549.jpg",
+          "where": "연어(첨연어)",
+          "cuts": [
+            {
+              "image": "File:Chum salmon Grovers Creek Hatchery.png",
+              "where": "연어(첨연어)"
+            }
+          ]
+        },
+        {
+          "say": "물론 대부분은 돌아오지 못합니다.",
+          "image": "File:Feeding tule fall Chinook fry (52730384393).jpg",
+          "where": "어린 왕연어 떼",
+          "cuts": [
+            {
+              "image": "File:Bald eagles eating salmon (39714826931).jpg",
+              "where": "흰머리수리"
+            }
+          ]
+        },
+        {
+          "say": "암컷 한 마리가 낳는 알은 천오백 개에서 많게는 만 개.",
+          "image": "File:Feeding tule fall Chinook fry (52730384393).jpg",
+          "where": "어린 왕연어 떼"
+        },
+        {
+          "say": "그중 어른이 되어 돌아오는 건 많아야 열 마리 정도입니다.",
+          "image": "File:Feeding tule fall Chinook fry (52730384393).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "0~10마리",
+            "label": "알 1,500~10,000개 가운데 어른이 되는 수 (미국 지질조사국)"
+          }
+        }
+      ]
+    },
+    {
+      "title": "9천 킬로미터를 어떻게 찾아올까",
+      "lines": [
+        {
+          "say": "여기서 첫 번째 수수께끼. 표지판도 없는 바다에서 길을 어떻게 찾을까요?",
+          "image": "File:Bering Sea Sunrise (8287968367).jpg",
+          "where": "베링해",
+          "cuts": [
+            {
+              "image": "File:Bering Sea Storm (5188612724).jpg",
+              "where": "베링해"
+            }
+          ]
+        },
+        {
+          "say": "2013년, 연구진은 캐나다 프레이저강의 홍연어 기록을 뒤졌습니다.",
+          "image": "File:Vancouver Island by Aqua, 2020-07-26.jpg",
+          "where": "캐나다 밴쿠버섬 · NASA 위성"
+        },
+        {
+          "say": "56년 치 어획 기록이었습니다.",
+          "image": "File:Vancouver Island by Aqua, 2020-07-26.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "56년 치",
+            "label": "연구에 쓴 홍연어 어획 기록"
+          }
+        },
+        {
+          "say": "강 앞을 커다란 섬이 막고 있어서, 연어는 북쪽이나 남쪽으로 돌아가야 합니다.",
+          "image": "File:Vancouver Island by Aqua, 2020-07-26.jpg",
+          "where": "캐나다 밴쿠버섬 · NASA 위성",
+          "cuts": [
+            {
+              "image": "File:Aerial view of the Fraser River delta.jpg",
+              "where": "캐나다 프레이저강 하구"
+            }
+          ]
+        },
+        {
+          "say": "어느 쪽으로 갈지는 해마다 달랐는데, 그 답이 지구 자기장에 있었습니다.",
+          "image": "File:Vancouver Island by Aqua, 2020-07-26.jpg",
+          "where": "캐나다 밴쿠버섬 · NASA 위성"
+        },
+        {
+          "say": "어릴 때 떠난 강어귀의 자기장과, 더 비슷한 쪽을 고르는 경향이 있었던 겁니다.",
+          "image": "File:Aerial view of the Fraser River delta.jpg",
+          "where": "캐나다 프레이저강 하구",
+          "cuts": [
+            {
+              "image": "File:Vancouver Island by Aqua, 2020-07-26.jpg",
+              "where": "캐나다 밴쿠버섬 · NASA 위성"
+            }
+          ]
+        },
+        {
+          "say": "고향의 자기장을 몸으로 기억하고 있었다는 뜻이죠.",
+          "image": "File:Aerial view of the Fraser River delta.jpg",
+          "where": "캐나다 프레이저강 하구"
+        },
+        {
+          "say": "하지만 자기장은 큰 방향만 알려 줍니다. 수많은 물줄기 가운데 딱 하나는 어떻게 고를까요?",
+          "image": "File:Chum salmon leaping (6088542755).jpg",
+          "where": "연어(첨연어)",
+          "cuts": [
+            {
+              "image": "File:Ketchikan Salmon Spawning (10569193004).jpg",
+              "where": "알래스카 케치칸"
+            },
+            {
+              "image": "File:Salmon pool beneath a waterfall they'll jump on their way to spawn NPS Photo Russ Taylor (30548272158).jpg",
+              "where": "알래스카"
+            }
+          ]
+        },
+        {
+          "say": "답은 냄새입니다. 미국의 과학자 아서 해슬러가 고향 산에 올랐다가 떠올린 생각이었죠.",
+          "image": "File:Coho Spawning on the Salmon River (16335492972).jpg",
+          "where": "은연어",
+          "cuts": [
+            {
+              "image": "File:Mendenhall splendor (8054746004).jpg",
+              "where": "자료 사진 · 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "꽃과 이끼 냄새를 맡는 순간, 잊었던 어린 시절이 한꺼번에 떠올랐던 겁니다.",
+          "image": "File:Coho Spawning on the Salmon River (16335492972).jpg",
+          "where": "은연어",
+          "cuts": [
+            {
+              "image": "File:Coho Spawning on the Salmon River (16335492972).jpg",
+              "where": "은연어"
+            }
+          ]
+        },
+        {
+          "say": "혹시 연어도 고향의 냄새를 기억하는 게 아닐까?",
+          "image": "File:Coho Spawning on the Salmon River (16335492972).jpg",
+          "where": "은연어"
+        },
+        {
+          "say": "1953년, 그는 두 갈래로 갈라지는 개울에서 연어를 잡아 절반의 코를 막았습니다.",
+          "image": "File:Salmon Jumping on Duckabush River-Olympic (22969322113).jpg",
+          "where": "자료 사진 · 미국 워싱턴주"
+        },
+        {
+          "say": "그리고 갈림길 아래에 다시 풀어 줬습니다. 결과는 이랬습니다.",
+          "image": "File:Salmon Jumping on Duckabush River-Olympic (22969322113).jpg",
+          "where": "자료 사진 · 미국 워싱턴주",
+          "cuts": [
+            {
+              "image": "File:Chum Salmon (6255248864).jpg",
+              "where": "연어(첨연어)"
+            }
+          ]
+        },
+        {
+          "say": "멀쩡한 연어는 73마리 중 8마리만 길을 잘못 들었습니다. 코를 막은 쪽은 70마리 중 28마리였습니다.",
+          "image": "File:Salmon Jumping on Duckabush River-Olympic (22969322113).jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "다른 물줄기로 들어간 연어 (1953년)",
+            "items": [
+              {
+                "label": "코가 멀쩡한 연어",
+                "value": 11,
+                "text": "73마리 중 8마리"
+              },
+              {
+                "label": "코를 막은 연어",
+                "value": 40,
+                "text": "70마리 중 28마리"
+              }
+            ]
+          }
+        },
+        {
+          "say": "냄새를 못 맡으니, 집 앞에서 헤맨 겁니다.",
+          "image": "File:Sockeye salmon spawning in Adams river.jpg",
+          "where": "홍연어"
+        },
+        {
+          "say": "어린 시절의 물 냄새를 몇 년 동안이나 품고 있었던 거죠.",
+          "image": "File:Sockeye salmon spawning in Adams river.jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Juvenile Salmon (51162380538).jpg",
+              "where": "어린 연어"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "자기 몸을 태워서 올라간다",
+      "lines": [
+        {
+          "say": "강어귀에 닿은 연어에게는 이제 이상한 일이 벌어집니다.",
+          "image": "File:Chum salmon Allison Springs Creek.png",
+          "where": "연어(첨연어)"
+        },
+        {
+          "say": "먹는 걸 멈춥니다. 대부분은 강에 들어온 뒤로 먹이를 먹지 않습니다.",
+          "image": "File:Chum salmon Allison Springs Creek.png",
+          "where": "연어(첨연어)",
+          "cuts": [
+            {
+              "image": "File:Oncorhynchus keta 336279549.jpg",
+              "where": "연어(첨연어)"
+            }
+          ]
+        },
+        {
+          "say": "그런데 이제부터가 가장 힘든 길이죠. 물살을 거스르고, 폭포를 넘어야 합니다.",
+          "image": "File:Bear grabs salmon (51101257951).jpg",
+          "where": "알래스카 불곰",
+          "cuts": [
+            {
+              "image": "File:Salmon Jumping on Duckabush River-Olympic (22969322113).jpg",
+              "where": "미국 워싱턴주"
+            }
+          ]
+        },
+        {
+          "say": "폭포 위에는 곰이 줄지어 기다립니다.",
+          "image": "File:Lots and lots of bears at Brooks Falls (cropped).jpg",
+          "where": "알래스카 브룩스 폭포",
+          "cuts": [
+            {
+              "image": "File:Bears on Brooks Falls (2ad2bce3-1dd8-b71c-07aa-52e8e06d4d62).jpg",
+              "where": "알래스카 브룩스 폭포"
+            },
+            {
+              "image": "File:Bear captures salmon (51101346544).jpg",
+              "where": "알래스카 불곰"
+            }
+          ]
+        },
+        {
+          "say": "그럼 이 힘은 어디서 날까요? 자기 몸입니다.",
+          "image": "File:Lots and lots of bears at Brooks Falls (cropped).jpg",
+          "where": "알래스카 브룩스 폭포"
+        },
+        {
+          "say": "바다에서 쌓아 둔 지방을 태우고, 그다음엔 근육을, 내장까지 끌어다 씁니다.",
+          "image": "File:Salmon pool beneath a waterfall they'll jump on their way to spawn NPS Photo Russ Taylor (30548272158).jpg",
+          "where": "연어가 오르는 강 · 알래스카",
+          "cuts": [
+            {
+              "image": "File:July 2010, Spawning male sockeye (6990781448).jpg",
+              "where": "홍연어"
+            },
+            {
+              "image": "File:Chum Salmon (6255248864).jpg",
+              "where": "연어(첨연어)"
+            }
+          ]
+        },
+        {
+          "say": "단 하나, 끝까지 아끼는 곳이 있습니다. 알과 정자를 만드는 기관입니다.",
+          "image": "File:Salmon pool beneath a waterfall they'll jump on their way to spawn NPS Photo Russ Taylor (30548272158).jpg",
+          "where": "연어가 오르는 강 · 알래스카",
+          "cuts": [
+            {
+              "image": "File:Coho Spawning on the Salmon River (16335492972).jpg",
+              "where": "은연어"
+            }
+          ]
+        },
+        {
+          "say": "모습도 바뀝니다. 은빛이던 몸이 붉게 물들고,",
+          "image": "File:July 2010, Spawning male sockeye (6990781448).jpg",
+          "where": "홍연어 수컷"
+        },
+        {
+          "say": "수컷은 턱이 갈고리처럼 휘고 이빨이 드러납니다. 다른 수컷과 싸우기 위해서입니다.",
+          "image": "File:Zombie Fish (Kokanee Salmon) (22583777446).jpg",
+          "where": "코카니 수컷",
+          "cuts": [
+            {
+              "image": "File:Sockeye salmon and arctic char.jpg",
+              "where": "홍연어"
+            }
+          ]
+        },
+        {
+          "say": "우리나라에 오는 연어는 이렇게 붉은 얼룩무늬가 생깁니다.",
+          "image": "File:Chum salmon Grovers Creek Hatchery.png",
+          "where": "연어(첨연어)",
+          "cuts": [
+            {
+              "image": "File:Chum salmon Allison Springs Creek.png",
+              "where": "연어(첨연어)"
+            }
+          ]
+        },
+        {
+          "say": "드디어 고향. 암컷은 꼬리로 자갈을 파서 둥지를 만듭니다.",
+          "image": "File:Spawning Sockeye Salmon (40408473531).jpg",
+          "where": "홍연어"
+        },
+        {
+          "say": "알을 낳으면 수컷이 정자를 뿌리고, 암컷은 다시 자갈을 덮습니다.",
+          "image": "File:Spawning Sockeye Salmon (40408473531).jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Sockeye salmon and arctic char.jpg",
+              "where": "홍연어"
+            }
+          ]
+        },
+        {
+          "say": "힘이 남으면 조금 위로 올라가 또 하나를 팝니다. 몸이 다할 때까지요.",
+          "image": "File:Spawning Sockeye Salmon (40408473531).jpg",
+          "chart": {
+            "kind": "timeline",
+            "at": 3,
+            "items": [
+              {
+                "when": "가을",
+                "what": "강바닥 자갈 속에 알"
+              },
+              {
+                "when": "이듬해 봄",
+                "what": "5cm쯤 자라 바다로"
+              },
+              {
+                "when": "3~5년",
+                "what": "북태평양에서 성장"
+              },
+              {
+                "when": "다시 가을",
+                "what": "태어난 강으로 돌아와 산란"
+              }
+            ]
+          }
+        },
+        {
+          "say": "이쯤 되면 이런 생각이 듭니다. 역시 지쳐서 죽는 거구나.",
+          "image": "File:Chum Salmon (6255248864).jpg",
+          "where": "연어(첨연어)",
+          "cuts": [
+            {
+              "image": "File:Chum salmon running - Olympic National Forest - October 2017 01.jpg",
+              "where": "미국 워싱턴주"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "죽음을 미룬 연어",
+      "lines": [
+        {
+          "say": "그런데 1961년, 스탠퍼드대학교의 로버트슨은 다른 의심을 했습니다.",
+          "image": "File:Zombie Fish (Kokanee Salmon) (22583777446).jpg",
+          "where": "코카니 · 호수에 사는 홍연어",
+          "cuts": [
+            {
+              "image": "File:Red salmon or sockeye salmon in spawning bed.jpg",
+              "where": "자료 사진 · 홍연어"
+            }
+          ]
+        },
+        {
+          "say": "그는 코카니라는 연어를 골랐습니다. 평생 호수에서만 사는 홍연어입니다.",
+          "image": "File:Zombie Fish (Kokanee Salmon) (22583777446).jpg",
+          "where": "코카니 · 호수에 사는 홍연어"
+        },
+        {
+          "say": "바다까지 먼 길을 갈 필요가 없는 연어죠. 그런데도 알을 낳으면 죽습니다.",
+          "image": "File:Zombie Fish (Kokanee Salmon) (22583777446).jpg",
+          "where": "코카니 · 호수에 사는 홍연어",
+          "cuts": [
+            {
+              "image": "File:Zombie Fish (Kokanee Salmon) (21987508584).jpg",
+              "where": "산란 뒤의 코카니"
+            }
+          ]
+        },
+        {
+          "say": "로버트슨은 두 살짜리 168마리에게 수술을 했습니다.",
+          "image": "File:Red salmon or sockeye salmon in spawning bed.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "168마리",
+            "label": "거세 수술을 받은 두 살 코카니 (1961년)"
+          }
+        },
+        {
+          "say": "알이나 정자를 만드는 기관을, 자라기 전에 떼어 낸 겁니다.",
+          "image": "File:Red salmon or sockeye salmon in spawning bed.jpg",
+          "where": "자료 사진 · 홍연어",
+          "cuts": [
+            {
+              "image": "File:Spawning Sockeye Salmon (40408473531).jpg",
+              "where": "자료 사진 · 홍연어"
+            }
+          ]
+        },
+        {
+          "say": "수술을 받지 않은 연어들은 제때 성숙했고, 모두 죽었습니다.",
+          "image": "File:Red salmon or sockeye salmon in spawning bed.jpg",
+          "where": "자료 사진 · 홍연어",
+          "cuts": [
+            {
+              "image": "File:20230831-FS-AG-chugach-sockeye-salmon-0012 (53305700381).jpg",
+              "where": "자료 사진 · 홍연어"
+            }
+          ]
+        },
+        {
+          "say": "하지만 수술받은 연어 가운데 일부는 그 뒤로도 계속 살았습니다.",
+          "image": "File:Spawning sockeye red salmon fish.jpg",
+          "where": "자료 사진 · 홍연어"
+        },
+        {
+          "say": "가장 오래 산 기록이 4.8년에서 8.5년으로 늘었습니다.",
+          "image": "File:Spawning sockeye red salmon fish.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "코카니의 가장 긴 수명 (1961년 실험)",
+            "items": [
+              {
+                "label": "그대로 둔 연어",
+                "value": 4.8,
+                "text": "4.8년"
+              },
+              {
+                "label": "거세한 연어",
+                "value": 8.5,
+                "text": "8.5년"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그러니까 연어를 죽인 건 거리만이 아니었습니다. 번식할 준비 자체였습니다.",
+          "image": "File:Spawning sockeye red salmon fish.jpg",
+          "where": "자료 사진 · 홍연어",
+          "cuts": [
+            {
+              "image": "File:Adult sockeye salmon encounter a waterfall on their way up river to spawn.jpg",
+              "where": "자료 사진 · 미국 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "때가 되면 연어의 몸에서는 코르티솔이라는 호르몬이 크게 늘어납니다.",
+          "image": "File:Coho salmon carcass closeup in the Arcata Field Office (33618130858).jpg",
+          "where": "은연어"
+        },
+        {
+          "say": "우리가 스트레스를 받을 때 나오는 바로 그 호르몬입니다.",
+          "image": "File:Coho salmon carcass closeup in the Arcata Field Office (33618130858).jpg",
+          "where": "은연어"
+        },
+        {
+          "say": "이게 지나치게 많아지면 조직이 상하고, 병을 막는 힘도 무너집니다.",
+          "image": "File:Coho salmon carcass closeup in the Arcata Field Office (33618130858).jpg",
+          "where": "은연어",
+          "cuts": [
+            {
+              "image": "File:Chinook salmon carcass (51162449448).jpg",
+              "where": "왕연어"
+            }
+          ]
+        },
+        {
+          "say": "그래서 산란할 무렵의 연어는 살아 있는데도 몸이 헐고 병에 쉽게 걸립니다.",
+          "image": "File:Zombie Fish (Kokanee Salmon) (21987508584).jpg",
+          "where": "산란 뒤의 코카니"
+        },
+        {
+          "say": "미국에서는 이런 연어를 좀비 물고기라고 부르기도 합니다.",
+          "image": "File:Zombie Fish (Kokanee Salmon) (21987508584).jpg",
+          "where": "산란 뒤의 코카니"
+        },
+        {
+          "say": "미국 해양대기청의 한 연구자는 이걸 스위치에 빗댔습니다.",
+          "image": "File:Chinook salmon carcass (51162449448).jpg",
+          "where": "왕연어"
+        },
+        {
+          "say": "몸을 고치고 지키던 스위치가 꺼지고, 그 뒤로 빠르게 무너진다는 겁니다.",
+          "image": "File:Chinook salmon carcass (51162449448).jpg",
+          "where": "왕연어",
+          "cuts": [
+            {
+              "image": "File:20230831-FS-AG-chugach-sockeye-salmon-0012 (53305700381).jpg",
+              "where": "홍연어"
+            },
+            {
+              "image": "File:Salmon carcass (8387745668).jpg",
+              "where": "자료 사진 · 미국 알래스카"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "그런데 안 죽는 연어도 있다",
+      "lines": [
+        {
+          "say": "그럼 모든 연어가 그럴까요? 아닙니다. 대서양연어는 다릅니다.",
+          "image": "File:Atlantic salmon - DPLA - 2a23cafdaeef7831cef1de11c44dc5ef.jpg",
+          "where": "대서양연어 그림 · 미국 어류야생동물국"
+        },
+        {
+          "say": "알을 낳고도 살아남아 바다로 돌아갔다가, 다시 올 수 있습니다.",
+          "image": "File:Atlantic salmon - DPLA - 2a23cafdaeef7831cef1de11c44dc5ef.jpg",
+          "where": "대서양연어 그림 · 미국 어류야생동물국",
+          "cuts": [
+            {
+              "image": "File:Waves from the Shallow Bering Sea Lap up Against the Untouched Coastline (9514199534).jpg",
+              "where": "자료 사진 · 베링해"
+            }
+          ]
+        },
+        {
+          "say": "다만 실제로 또 돌아오는 건 미국에서 100마리 중 5마리도 안 됩니다.",
+          "image": "File:Atlantic salmon - DPLA - 2a23cafdaeef7831cef1de11c44dc5ef.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "5% 미만",
+            "label": "다시 알을 낳으러 돌아오는 대서양연어 (미국 해양대기청)"
+          }
+        },
+        {
+          "say": "그리고 이 대서양연어가, 우리가 초밥집에서 흔히 만나는 그 연어입니다.",
+          "image": "File:Salmon Sushi in Singapore.jpg"
+        },
+        {
+          "say": "노르웨이에서 비행기를 타고 이틀 안에 옵니다.",
+          "image": "File:Salmon Sushi in Singapore.jpg",
+          "chart": {
+            "kind": "map",
+            "stops": [
+              {
+                "name": "노르웨이",
+                "lat": 60.4,
+                "lon": 5.3
+              },
+              {
+                "name": "한국",
+                "lat": 37.5,
+                "lon": 127
+              }
+            ]
+          }
+        },
+        {
+          "say": "2025년 한 해 노르웨이에서 들어온 연어만 3만 2천 톤이 넘습니다.",
+          "image": "File:Salmon Sushi in Singapore.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "32,603톤",
+            "label": "한국이 수입한 노르웨이 연어 (2025년)"
+          }
+        },
+        {
+          "say": "대부분 바다 위 가두리에서 사료를 먹고 자란 양식 연어죠.",
+          "image": "File:Salmon Sushi (3332911172).jpg"
+        },
+        {
+          "say": "폭포를 넘어 본 적도, 고향 강을 찾아가 본 적도 없는 연어인 셈입니다.",
+          "image": "File:Salmon Sushi (3332911172).jpg"
+        },
+        {
+          "say": "그럼 태평양의 연어들은 왜 다음을 남겨 두지 않을까요?",
+          "image": "File:Sockeye salmon on spawning grounds redd sockeye redd.jpg",
+          "where": "홍연어"
+        },
+        {
+          "say": "학자들은 계산의 문제로 봅니다. 바다까지 돌아가 살아남고, 또 올라올 가능성이 아주 낮다면,",
+          "image": "File:Sockeye salmon on spawning grounds redd sockeye redd.jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Lots and lots of bears at Brooks Falls (cropped).jpg",
+              "where": "알래스카 브룩스 폭포"
+            },
+            {
+              "image": "File:Adult sockeye salmon encounter a waterfall on their way up river to spawn.jpg",
+              "where": "자료 사진 · 미국 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "다음을 위해 힘을 아끼는 것보다, 이번 한 번에 전부 쏟는 쪽이 새끼를 더 남긴다는 거죠.",
+          "image": "File:Spawning Sockeye Salmon (40363945582).jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Spawning Sockeye Salmon (40408473531).jpg",
+              "where": "홍연어"
+            }
+          ]
+        },
+        {
+          "say": "연어의 죽음은 실패가 아니라, 몽땅 걸어 버린 전략이었던 셈입니다.",
+          "image": "File:Spawning Sockeye Salmon (40363945582).jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Sockeye salmon and arctic char.jpg",
+              "where": "홍연어"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "왼쪽 나무에게 생긴 일",
+      "lines": [
+        {
+          "say": "그런데 이야기는 연어가 죽은 뒤에도 끝나지 않습니다.",
+          "image": "File:Salmon carcass (8387745668).jpg",
+          "where": "자료 사진 · 미국 알래스카"
+        },
+        {
+          "say": "이제 처음의 그 개울로 돌아가 보겠습니다. 알래스카의 핸슨 크리크입니다.",
+          "image": "File:Salmon carcass (8387745668).jpg",
+          "chart": {
+            "kind": "map",
+            "stops": [
+              {
+                "name": "시애틀 · 워싱턴대",
+                "lat": 47.65,
+                "lon": -122.3
+              },
+              {
+                "name": "핸슨 크리크",
+                "lat": 59.3,
+                "lon": -158.7
+              }
+            ]
+          }
+        },
+        {
+          "say": "깊이가 10센티미터쯤밖에 안 되는 얕은 개울입니다.",
+          "image": "File:Fish salmon spawning sockeye redd (22531093053).jpg",
+          "where": "자료 사진 · 홍연어"
+        },
+        {
+          "say": "여기에 해마다 홍연어가 만 마리 넘게 올라옵니다.",
+          "image": "File:Fish salmon spawning sockeye redd (22531093053).jpg",
+          "where": "자료 사진 · 홍연어"
+        },
+        {
+          "say": "워싱턴대 연구진은 1990년대부터 이 개울을 걸으며 죽은 연어를 셌습니다.",
+          "image": "File:20230831-FS-AG-chugach-sockeye-salmon-0012 (53305700381).jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Red salmon or sockeye salmon in spawning bed.jpg",
+              "where": "자료 사진 · 홍연어"
+            }
+          ]
+        },
+        {
+          "say": "문제는 어제 센 연어를 오늘 또 셀 수 있다는 거였죠.",
+          "image": "File:20230831-FS-AG-chugach-sockeye-salmon-0012 (53305700381).jpg",
+          "where": "홍연어"
+        },
+        {
+          "say": "그래서 센 연어는 물 밖으로 던졌습니다. 책임자인 톰 퀸 교수는 이왕이면 왼쪽으로만 던지자고 했죠.",
+          "image": "File:20230831-FS-AG-chugach-sockeye-salmon-0012 (53305700381).jpg",
+          "where": "홍연어"
+        },
+        {
+          "say": "언젠가 차이가 보일지도 모르니까요. 그렇게 20년, 약 270톤이 쌓였습니다.",
+          "image": "File:Snowy boreal forest (51267438559).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "약 270톤",
+            "label": "20년 동안 왼쪽 강가로 던진 연어의 무게"
+          }
+        },
+        {
+          "say": "2018년, 연구진은 양쪽 강가의 가문비나무 나이테를 비교했습니다.",
+          "image": "File:Porcupine climbing white spruce in riparian forest along Kanuti River (53710384309).jpg",
+          "where": "흰가문비나무를 오르는 호저 · 알래스카"
+        },
+        {
+          "say": "연어를 던진 쪽 나무가, 그 20년 동안 더 빨리 자라 있었습니다.",
+          "image": "File:Porcupine climbing white spruce in riparian forest along Kanuti River (53710384309).jpg",
+          "where": "흰가문비나무를 오르는 호저 · 알래스카"
+        },
+        {
+          "say": "바늘잎에서는 바다에서 온 질소가 나왔습니다. 연어가 나무의 거름이 된 겁니다.",
+          "image": "File:Porcupine climbing white spruce in riparian forest along Kanuti River (53710384309).jpg",
+          "where": "흰가문비나무를 오르는 호저 · 알래스카"
+        },
+        {
+          "say": "물론 나무가 갑자기 거인이 된 건 아닙니다. 흙과 기온도 함께 영향을 주니까요.",
+          "image": "File:Mendenhall splendor (8054746004).jpg",
+          "where": "자료 사진 · 알래스카"
+        },
+        {
+          "say": "원래 이 일은 곰이 해 왔습니다. 잡은 연어를 숲으로 끌고 가 먹고 남기거든요.",
+          "image": "File:A grizzly bear shuffles along the edge of the Noatak River in September, looking for one of the many salmon carcasses that wash (391fcfe9-1dd8-b71c-07f9-e21e1f0a0428).jpg",
+          "where": "죽은 연어를 찾는 곰 · 알래스카",
+          "cuts": [
+            {
+              "image": "File:Brown bear resting with a salmon (2aff216d-1dd8-b71c-07ad-2d774524e181).JPG",
+              "where": "연어를 먹은 불곰 · 알래스카"
+            },
+            {
+              "image": "File:Bear captures salmon (51101346544).jpg",
+              "where": "알래스카 불곰"
+            }
+          ]
+        },
+        {
+          "say": "새들도 모여듭니다. 연어가 돌아오는 계절은 숲 전체의 잔칫날입니다.",
+          "image": "File:Bald eagles eating salmon (39714826931).jpg",
+          "where": "흰머리수리",
+          "cuts": [
+            {
+              "image": "File:Bald Eagles Congregated on Lower McDonald Creek to Eat Salmon (54136233319).jpg",
+              "where": "흰머리수리"
+            }
+          ]
+        },
+        {
+          "say": "그리고 물속에 남은 몸은, 이듬해 깨어날 새끼들의 강을 기름지게 합니다.",
+          "image": "File:Spotted sandpiper forages over salmon carcass (20523908700).jpg",
+          "where": "연어 사체를 뒤지는 도요새 · 알래스카",
+          "cuts": [
+            {
+              "image": "File:Fall Chinook fry at Spring Creek (52827656244).jpg",
+              "where": "자료 사진 · 어린 왕연어"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "다시, 가을 강으로",
+      "lines": [
+        {
+          "say": "연어는 왜 고향에 돌아오자마자 죽을까요?",
+          "image": "File:Sockeye salmon spawning in Adams river.jpg",
+          "where": "홍연어"
+        },
+        {
+          "say": "먼 길에 지친 것도 맞습니다. 먹지도 않고 제 몸을 태우며 왔으니까요.",
+          "image": "File:Sockeye salmon spawning in Adams river.jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Salmon Jumping on Duckabush River-Olympic (22969322113).jpg",
+              "where": "미국 워싱턴주"
+            }
+          ]
+        },
+        {
+          "say": "하지만 그보다 깊은 이유는, 몸이 처음부터 한 번에 다 쓰도록 만들어졌기 때문입니다.",
+          "image": "File:Sockeye salmon and arctic char.jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Spawning sockeye red salmon fish.jpg",
+              "where": "홍연어"
+            }
+          ]
+        },
+        {
+          "say": "그 한 번을 위해 자기장을 읽고, 냄새를 더듬고, 폭포를 넘은 겁니다.",
+          "image": "File:Sockeye salmon and arctic char.jpg",
+          "where": "홍연어",
+          "cuts": [
+            {
+              "image": "File:Adult sockeye salmon encounter a waterfall on their way up river to spawn.jpg",
+              "where": "자료 사진 · 미국 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "가을에 강원도 남대천에 가시면, 물살을 거슬러 오르는 연어를 볼 수 있습니다.",
+          "image": "File:Chum salmon Grovers Creek Hatchery.png",
+          "where": "연어(첨연어)",
+          "cuts": [
+            {
+              "image": "File:Chum salmon leaping (6088542755).jpg",
+              "where": "연어(첨연어)"
+            }
+          ]
+        },
+        {
+          "say": "몸에 붉은 얼룩이 있고 지느러미가 해졌다면, 거의 다 온 연어입니다.",
+          "image": "File:Chum salmon Grovers Creek Hatchery.png",
+          "where": "연어(첨연어)"
+        },
+        {
+          "say": "그리고 그 발밑 자갈 속에서는, 다음 연어가 고향의 물 냄새를 외우고 있을 겁니다.",
+          "image": "File:Juvenile Salmon (51162380538).jpg",
+          "where": "어린 연어",
+          "cuts": [
+            {
+              "image": "File:Atlantic salmon redd.jpg",
+              "where": "갓 깨어난 대서양연어"
+            }
+          ]
+        },
+        {
+          "say": "여러분에게도 맡는 순간 돌아가게 되는 고향 냄새가 있나요? 댓글로 들려주세요.",
+          "image": "File:Juvenile Salmon (51162380538).jpg",
+          "where": "어린 연어"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Why do salmon change color and die after they spawn? (USGS)",
+      "url": "https://www.usgs.gov/faqs/why-do-salmon-change-color-and-die-after-they-spawn"
+    },
+    {
+      "title": "Questions and Answers about Salmon (USGS)",
+      "url": "https://www.usgs.gov/centers/wfrc/science/questions-and-answers-about-salmon"
+    },
+    {
+      "title": "Robertson 1961, 코카니 연어의 수명 연장 (PNAS)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC221495/"
+    },
+    {
+      "title": "Reproductive Suicide (Frontiers, 2021)",
+      "url": "https://www.frontiersin.org/journals/cell-and-developmental-biology/articles/10.3389/fcell.2021.688788/full"
+    },
+    {
+      "title": "Why Do Pacific Salmon Die After Spawning? (Bay Nature)",
+      "url": "https://baynature.org/2013/11/21/pacific-salmon-die-spawning/"
+    },
+    {
+      "title": "The Salmon Life Cycle (미국 국립공원청)",
+      "url": "https://www.nps.gov/olym/learn/nature/the-salmon-life-cycle.htm"
+    },
+    {
+      "title": "자기장으로 고향을 찾는 연어 (ScienceDaily, 2013)",
+      "url": "https://www.sciencedaily.com/releases/2013/02/130207131713.htm"
+    },
+    {
+      "title": "해슬러의 연어 냄새 실험 (Brigham Young University)",
+      "url": "https://lifesciences.byu.edu/magazine/no-place-like-home"
+    },
+    {
+      "title": "What Does Home Smell Like? (Smithsonian Magazine)",
+      "url": "https://www.smithsonianmag.com/arts-culture/what-does-home-smell-like-16588384/"
+    },
+    {
+      "title": "Atlantic Salmon (미국 해양대기청)",
+      "url": "https://www.fisheries.noaa.gov/species/atlantic-salmon"
+    },
+    {
+      "title": "20년 동안 던진 연어와 나무의 성장 (워싱턴대, 2018)",
+      "url": "https://www.washington.edu/news/2018/10/23/sockeye-carcasses-tossed-on-shore-over-two-decades-spur-tree-growth/"
+    },
+    {
+      "title": "양양 연어 산업과 남대천 (서울신문, 2025)",
+      "url": "https://m.go.seoul.co.kr/news/2025/02/18/20250218029002"
+    },
+    {
+      "title": "고향으로 돌아온 연어 (YTN, 2022)",
+      "url": "https://www.ytn.co.kr/_ln/0115_202210290843411566"
+    },
+    {
+      "title": "어린 연어 방류와 이동 경로 (부산일보, 2017)",
+      "url": "https://www.busan.com/view/busan/view.php?code=20170320000041"
+    },
+    {
+      "title": "노르웨이 연어 양식 (중앙일보, 2026)",
+      "url": "https://v.daum.net/v/77Z8KJvmCq"
+    }
+  ]
+}
