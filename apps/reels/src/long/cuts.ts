@@ -24,10 +24,11 @@ export function cutsOf(
 ): Cut[] {
   const index = new Map(clips.map((c, i) => [c.key, i]));
   const startOf = (shot: LongShot | undefined) => {
-    const i = index.get(shot?.from ?? '');
+    // A line's first picture comes in with `from`; the later ones share the line's own time.
+    const i = index.get((shot?.part ? shot.line : shot?.from) ?? '');
     if (shot === undefined || i === undefined) return duration;
     const start = clips[i]!.start;
-    return start + (shot.at ?? 0) * ((clips[i + 1]?.start ?? duration) - start);
+    return start + (shot.part / shot.parts) * ((clips[i + 1]?.start ?? duration) - start);
   };
   return shots.flatMap((shot, i) => {
     const start = startOf(shot);

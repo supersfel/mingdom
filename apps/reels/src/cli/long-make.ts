@@ -3,7 +3,7 @@
  * cover still and a YouTube description with chapters, sources and photo credits.
  *   pnpm --filter reels long:make <script.json> [outDir] [--draft] [--look]
  */
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 import {
@@ -12,10 +12,12 @@ import {
   description,
   LONG_RATE,
   linesOf,
+  scenePrompt,
   shotsOf,
   WORLD,
   type LongScript,
 } from '../long/long.ts';
+import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { parseBoundaries, timeline } from '../voice.ts';
@@ -41,18 +43,24 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
   await mkdir(join(dir, 'img'), { recursive: true });
   const saved = new Map<string, Photos[string]>();
   const photos: Photos = {};
+  const style = s.style ?? DEFAULT_STYLE;
   const maps = s.chapters.some((c) => c.lines.some((l) => l.chart?.kind === 'map'));
-  const wanted = [...shotsOf(s), ...(maps ? [{ key: WORLD.key, image: WORLD.image }] : [])];
-  for (const { key, image } of wanted) {
+  const world = { key: WORLD.key, kind: 'photo' as const, image: WORLD.image };
+  for (const { key, kind, image } of [...shotsOf(s), ...(maps ? [world] : [])]) {
     let p = saved.get(image);
     if (!p) {
-      const pick = await commonsPhoto(image, key === WORLD.key ? WORLD.width : LONG_VIDEO_WIDTH);
-      const res = await wiki(pick.url);
-      const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
-      if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${image}`);
-      const file = `img/${String(saved.size).padStart(3, '0')}.${ext}`;
-      await writeFile(join(dir, file), Buffer.from(await res.arrayBuffer()));
-      p = { file, credit: pick.credit, ratio: pick.ratio };
+      const file = `img/${String(saved.size).padStart(3, '0')}`;
+      if (kind === 'scene') {
+        await copyFile(await sceneImage(scenePrompt(style, image)), join(dir, `${file}.jpg`));
+        p = { file: `${file}.jpg`, credit: AI_CREDIT, ratio: SCENE_RATIO };
+      } else {
+        const pick = await commonsPhoto(image, key === WORLD.key ? WORLD.width : LONG_VIDEO_WIDTH);
+        const res = await wiki(pick.url);
+        const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
+        if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${image}`);
+        await writeFile(join(dir, `${file}.${ext}`), Buffer.from(await res.arrayBuffer()));
+        p = { file: `${file}.${ext}`, credit: pick.credit, ratio: pick.ratio };
+      }
       saved.set(image, p);
     }
     photos[key] = p;
@@ -125,7 +133,9 @@ export async function makeLong(
   const out = join(dir, 'long.mp4');
   const thumb = { file: join(dir, 'thumb.jpg'), at: 1 };
   await render('Long', out, { script: s, track, photos }, dir, thumb, CRF);
-  const credits = [...new Set(Object.values(photos).map((p) => p.credit))];
+  const credits = [...new Set(Object.values(photos).map((p) => p.credit))].filter(
+    (c) => c !== AI_CREDIT,
+  );
   const desc = description(s, chapterStarts(track.clips, s), credits);
   await writeFile(join(dir, 'description.txt'), desc);
   // long:upload checks the video was made from the script as it is now.

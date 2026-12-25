@@ -24,6 +24,7 @@ export function longMetadata(
   const bytes = Buffer.byteLength(text);
   if (bytes > DESCRIPTION_MAX_BYTES)
     throw new Error(`설명이 ${DESCRIPTION_MAX_BYTES}바이트를 넘어요 (${bytes}). 사진 수를 줄여요`);
+  const drawn = s.chapters.some((c) => c.lines.some((l) => l.scene || l.shots?.length));
   return {
     snippet: {
       title,
@@ -32,7 +33,11 @@ export function longMetadata(
       categoryId: CATEGORY,
       defaultLanguage: 'ko',
     },
-    status: { privacyStatus: privacy, selfDeclaredMadeForKids: false },
+    status: {
+      privacyStatus: privacy,
+      selfDeclaredMadeForKids: false,
+      ...(drawn ? { containsSyntheticMedia: true } : {}),
+    },
   };
 }
 

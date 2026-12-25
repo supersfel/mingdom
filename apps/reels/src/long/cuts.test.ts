@@ -26,16 +26,33 @@ const clips = [
 
 describe('several pictures in one line', () => {
   const s = script([line('A', { cuts: [cut('B', '알래스카')] }), line('B'), line('C')]);
+  const shot = { line: 'c0l0', from: 'hook', part: 0, parts: 2, kind: 'photo' };
   it('are shots of their own, and the last one runs on into the next line', () => {
     expect(shotsOf(s)).toEqual([
-      { key: 'c0l0', from: 'hook', image: 'File:A.jpg' },
-      { key: 'c0l0#1', from: 'c0l0', at: 0.5, image: 'File:B.jpg', where: '알래스카' },
-      { key: 'c0l2', from: 'c0l2', image: 'File:C.jpg' },
+      { ...shot, key: 'c0l0', image: 'File:A.jpg' },
+      { ...shot, key: 'c0l0s1', part: 1, image: 'File:B.jpg', where: '알래스카' },
+      {
+        key: 'c0l2',
+        line: 'c0l2',
+        from: 'c0l2',
+        part: 0,
+        parts: 1,
+        kind: 'photo',
+        image: 'File:C.jpg',
+      },
+    ]);
+  });
+  it('may follow AI scenes', () => {
+    const mixed = script([{ say: '가', shots: ['river', 'bear'], cuts: [cut('B')] }]);
+    expect(shotsOf(mixed).map((x) => [x.key, x.kind, x.image])).toEqual([
+      ['c0l0', 'scene', 'river'],
+      ['c0l0s1', 'scene', 'bear'],
+      ['c0l0s2', 'photo', 'File:B.jpg'],
     ]);
   });
   it('split the time of the line evenly', () => {
     const cuts = cutsOf(shotsOf(s), [...clips, { key: 'c0l2', start: 11 }], 13);
-    expect(cuts.find((c) => c.key === 'c0l0#1')).toMatchObject({ start: 7, end: 11 });
+    expect(cuts.find((c) => c.key === 'c0l0s1')).toMatchObject({ start: 7, end: 11 });
     expect(cuts.at(-1)).toMatchObject({ key: 'c0l2', start: 11, end: 13 });
   });
   it('are checked like the main picture, and at most 4 fit', () => {
