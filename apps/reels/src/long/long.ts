@@ -4,6 +4,7 @@
  * Commons photo named exactly, so no wrong picture slips in) and the sources the facts came from.
  */
 import { coverError, type LongCover } from './cover.ts';
+import { ladderErrors, type Ladder } from './ladder.ts';
 
 export interface MapStop {
   name: string;
@@ -58,6 +59,8 @@ export interface LongLine extends Partial<LongPicture> {
   /** Optional short on-screen note (a number, a name) over the picture. */
   note?: string;
   chart?: LongChart;
+  /** The ladder step this line reaches (#817); it holds until the next one. */
+  step?: number;
 }
 
 export interface LongChapter {
@@ -76,6 +79,8 @@ export interface LongScript {
   style?: string;
   /** The first screen and thumbnail: a map with a big number (#800). */
   cover?: LongCover;
+  /** A thought experiment pushed step by step to the end (#817, ADR 0012). */
+  ladder?: Ladder;
 }
 
 /** The equirectangular satellite world under every map (NASA, public domain). */
@@ -211,6 +216,8 @@ export function checkLong(s: LongScript): string[] {
   if (cover) errs.push(cover);
   errs.push(...stillErrors(s));
   errs.push(...storyErrors(s));
+  errs.push(...ladderErrors(s));
+  errs.push(...longLineErrors(s));
   return errs;
 }
 
@@ -532,5 +539,23 @@ export function storyErrors(s: Pick<LongScript, 'chapters'>): string[] {
     errs.push(
       `문장 ${sentences}개 중 ${explainer}개가 "~에요/~해요"로 끝나요. 해설체(~습니다/~죠/~까요)로 써요 (${Math.round(MAX_EXPLAINER_SHARE * 100)}%까지)`,
     );
+  return errs;
+}
+
+/** On a ladder episode no picture should hold a whole long line: past this many seconds, two pictures (#817). */
+export const LADDER_LINE_SECONDS = 7;
+
+export function longLineErrors(s: Pick<LongScript, 'ladder' | 'chapters'>): string[] {
+  if (!s.ladder) return [];
+  const errs: string[] = [];
+  s.chapters.forEach((c, ci) =>
+    c.lines.forEach((l, li) => {
+      const sec = (l.say ?? '').replace(/\s/g, '').length / LONG_SYLLABLES_PER_SECOND;
+      if (sec > LADDER_LINE_SECONDS && picturesOf(l).length < 2)
+        errs.push(
+          `${ci + 1}장 ${li + 1}줄: 약 ${Math.round(sec)}초짜리 줄이에요. 사진을 2장 이상 (cuts) 붙여요`,
+        );
+    }),
+  );
   return errs;
 }

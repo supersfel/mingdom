@@ -1,0 +1,124 @@
+{
+  "title": "바다 밑으로 끝까지 내려가면 무엇이 있을까?",
+  "hook": "지금부터 바다 밑으로 11킬로미터, 끝까지 내려가 보겠습니다.",
+  "ladder": {
+    "title": "바다 깊이",
+    "steps": [
+      {
+        "value": "0m",
+        "label": "수면",
+        "level": 0
+      },
+      {
+        "value": "40m",
+        "label": "레저 잠수의 끝",
+        "level": 0.08
+      },
+      {
+        "value": "200m",
+        "label": "햇빛의 끝",
+        "level": 0.18
+      },
+      {
+        "value": "1,000m",
+        "label": "완전한 어둠",
+        "level": 0.32
+      },
+      {
+        "value": "3,800m",
+        "label": "타이타닉",
+        "level": 0.5
+      },
+      {
+        "value": "6,000m",
+        "label": "심해 평원",
+        "level": 0.7
+      },
+      {
+        "value": "10,935m",
+        "label": "챌린저 해연",
+        "level": 1
+      }
+    ],
+    "colors": ["#3fa7d6", "#010309"]
+  },
+  "chapters": [
+    {
+      "title": "출발",
+      "lines": [
+        {
+          "say": "가는 길에 우리는 햇빛이 완전히 사라지는 선을 지나고, 타이타닉이 누워 있는 바닥을 스쳐 갑니다.",
+          "image": "File:HIHWNMS Humpback Whale Underwater (49530678743).jpg",
+          "cuts": [
+            {
+              "image": "File:Titanic wreck bow.jpg"
+            }
+          ]
+        },
+        {
+          "say": "마지막에는 에베레스트를 거꾸로 넣어도 2킬로미터가 남는 구멍 앞에 서게 되죠.",
+          "image": "File:Bathyscaphe Trieste.jpg"
+        },
+        {
+          "say": "그 바닥에서는 무엇이 우리를 기다리고 있을까요?",
+          "image": "File:Melanocetus murrayi (Murrays abyssal anglerfish).jpg"
+        },
+        {
+          "say": "우리가 탈 잠수정은 어떤 압력에도 찌그러지지 않습니다. 우리는 내려가기만 하면 됩니다.",
+          "image": "File:Bathyscaphe Trieste sphere.jpg",
+          "step": 0
+        },
+        {
+          "say": "출발점은 수면입니다. 햇빛이 쏟아지고, 귀에는 파도 소리뿐이죠.",
+          "image": "File:Bathyscaphe Trieste with USS Lewis (DE-535) over the Marianas Trench, 23 January 1960 (NH 96797).jpg",
+          "cuts": [
+            {
+              "image": "File:Humpback Whale Underwater (37209287981).jpg"
+            }
+          ]
+        },
+        {
+          "say": "조금만 내려가도 몸이 먼저 알아챕니다. 10미터 내려갈 때마다, 공기 한 겹 무게만큼 몸을 누르는 힘이 더해지기 때문입니다.",
+          "image": "File:Bathyscaphe Trieste sphere.jpg",
+          "cuts": [
+            {
+              "image": "File:NOAA divers coral reef Pagan 2022.png"
+            }
+          ]
+        },
+        {
+          "say": "수심 40미터. 공기통을 메고 내려가는 레저 잠수는 보통 여기서 멈춥니다.",
+          "image": "File:Corals and diver in deep blue at Halahi Reef, Red Sea, Egypt -SCUBA -UNDERWATER -PICTURES (6412299407).jpg",
+          "step": 1
+        },
+        {
+          "say": "그런데 이 깊이에서는 이상한 일이 일어납니다. 빨간색이 사라지죠. 바닷물이 빨간빛부터 먼저 삼켜 버리기 때문입니다.",
+          "image": "File:Corals and diver in deep blue at Halahi Reef, Red Sea, Egypt -SCUBA -UNDERWATER -PICTURES (6412299407).jpg",
+          "cuts": [
+            {
+              "image": "File:Humpback Whale underwater shot.jpg"
+            }
+          ]
+        },
+        {
+          "say": "하지만 우리는 멈추지 않습니다. 다음은 햇빛이 끝나는 선입니다.",
+          "image": "File:Humpback anglerfish.png"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOAA Ocean Exploration: How deep is the ocean?",
+      "url": "https://oceanexplorer.noaa.gov/facts/ocean-depth.html"
+    },
+    {
+      "title": "NOAA: Light in the ocean",
+      "url": "https://oceanexplorer.noaa.gov/facts/light.html"
+    },
+    {
+      "title": "Wikipedia: Challenger Deep",
+      "url": "https://en.wikipedia.org/wiki/Challenger_Deep"
+    }
+  ]
+}
