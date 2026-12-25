@@ -172,6 +172,11 @@ export function checkLong(s: LongScript): string[] {
   const errs: string[] = [];
   if (!s.title?.trim()) errs.push('제목이 없어요');
   if (!s.hook?.trim()) errs.push('첫 문장(hook)이 없어요');
+  // #794: the cover holds the screen while the hook is read; past ~7 seconds it goes dead.
+  else if (s.hook.length > HOOK_MAX)
+    errs.push(
+      `첫 문장(hook)이 길어요 (${s.hook.length}자, ${HOOK_MAX}자까지). 나머지는 1장 첫 줄로 옮겨 그림을 붙여요`,
+    );
   const m = estimateMinutes(s);
   if (m < LONG_LIMITS.minMinutes || m > LONG_LIMITS.maxMinutes)
     errs.push(
@@ -190,6 +195,12 @@ export function checkLong(s: LongScript): string[] {
         if (bad) errs.push(`${ci + 1}장 ${li + 1}줄: ${bad}`);
       }
       if (!l.say?.trim()) errs.push(`${ci + 1}장 ${li + 1}줄: 말할 내용이 없어요`);
+      // #794: the same map on two lines in a row reads as one long still.
+      const prev = c.lines[li - 1]?.chart;
+      if (l.chart?.kind === 'region' && prev?.kind === 'region' && sameMap(l.chart, prev))
+        errs.push(
+          `${ci + 1}장 ${li + 1}줄: 앞 줄과 같은 지도예요. view를 바꾸거나 사진·숫자로 바꿔요`,
+        );
       errs.push(...pictureErrors(l).map((e) => `${ci + 1}장 ${li + 1}줄: ${e}`));
       // The hook, the cover and the chapter card show this picture before the map comes in.
       if (li === 0 && l.chart?.kind === 'region' && !picturesOf(l).length)
@@ -266,11 +277,27 @@ export function shotsOf(s: LongScript): LongShot[] {
   return shots;
 }
 
-/** Everything read aloud, in order: the hook, then each chapter's title and lines. */
+/** Two region charts over the same ground: same areas and the same view. */
+function sameMap(a: RegionChart, b: RegionChart): boolean {
+  return (
+    JSON.stringify([...(a.areas ?? [])].sort()) === JSON.stringify([...(b.areas ?? [])].sort()) &&
+    JSON.stringify(a.view ?? null) === JSON.stringify(b.view ?? null)
+  );
+}
+
+/** Longest hook: about 7 seconds read aloud, how long the cover may hold the screen (#794). */
+export const HOOK_MAX = 60;
+
+/** How long a chart stays up: on a long line it gives way to the line's photo, so nothing sits still past 6 s (#794). */
+export function chartSeconds(lineSec: number, hasPicture: boolean): number {
+  return hasPicture && lineSec > 8 ? 6 : lineSec;
+}
+
+/** Everything read aloud, in order: the hook, then each chapter's lines. Chapter titles are read from the second chapter on; the first follows the hook without a card (#794). */
 export function linesOf(s: LongScript): { key: string; text: string; chapter: number }[] {
   const out = [{ key: 'hook', text: s.hook, chapter: -1 }];
   s.chapters.forEach((c, ci) => {
-    out.push({ key: `c${ci}`, text: c.title, chapter: ci });
+    if (ci > 0) out.push({ key: `c${ci}`, text: c.title, chapter: ci });
     c.lines.forEach((l, li) => out.push({ key: `c${ci}l${li}`, text: l.say, chapter: ci }));
   });
   return out;

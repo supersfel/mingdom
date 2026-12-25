@@ -35,14 +35,14 @@ const pill = (size: number, color = '#fff'): React.CSSProperties => ({
  * up and its outline draws itself, South Korea drops in true to size, pins pop one by one, the
  * distance line draws, and the frame keeps pushing in slowly.
  */
-export function RegionMap({ data, zoom = 1.07 }: { data: RegionData; zoom?: number }) {
+export function RegionMap({ data, zoom = 1.12 }: { data: RegionData; zoom?: number }) {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
   const pop = (at: number) =>
     spring({ frame: frame - at * fps, fps, config: { damping: 14, stiffness: 160 } });
-  const draw = interpolate(t, [0.1, 1.3], [1, 0], clamp);
-  const fill = interpolate(t, [0.6, 1.4], [0, 0.42], clamp);
+  const draw = interpolate(t, [0, 0.7], [1, 0], clamp);
+  const fill = interpolate(t, [0.15, 0.6], [0, 0.42], clamp);
   const push = interpolate(frame, [0, Math.max(1, durationInFrames)], [1, zoom]);
   const origin = data.center
     ? `${(data.center.x / 19.2).toFixed(1)}% ${(data.center.y / 10.8).toFixed(1)}%`
@@ -133,7 +133,12 @@ export function RegionMap({ data, zoom = 1.07 }: { data: RegionData; zoom?: numb
         {data.pins.map((p, i) => (
           <div
             key={p.name}
-            style={{ ...pill(48), left: p.x, top: p.y + 58, opacity: pop(0.5 + i * 0.35) }}
+            style={{
+              ...pill(48),
+              left: p.x,
+              top: p.y > 820 ? p.y - 64 : p.y + 58,
+              opacity: pop(0.5 + i * 0.35),
+            }}
           >
             {p.name}
           </div>
