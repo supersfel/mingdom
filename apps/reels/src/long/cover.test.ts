@@ -58,3 +58,26 @@ describe('coverClash: the country stays clear of the words', () => {
     expect(coverClash([box(1100, 60, 1400, 1000)], 'left')).toMatch(/자막/);
   });
 });
+
+describe('a photo cover (#821)', () => {
+  const photo = 'File:Deep sea.jpg';
+  const words = { at: 'left', big: ['10,935m', '바다의 끝'], small: '있어선 안 될 것이 있었다' };
+
+  it('takes one Commons photo instead of a map', () => {
+    expect(coverError({ photo, ...words })).toBeNull();
+    expect(coverError({ photo: 'deep.jpg', ...words })).toMatch(/File:/);
+  });
+
+  it('takes a map or a photo, not both and not neither', () => {
+    expect(coverError(words)).toMatch(/지도|사진/);
+    expect(coverError({ photo, map: { kind: 'region', areas: ['CHL'] }, ...words })).toMatch(
+      /하나/,
+    );
+  });
+
+  it('still keeps the words inside their place', () => {
+    expect(
+      coverError({ photo, ...words, small: '거기 있어서는 절대로 안 될 물건이 있었다' }),
+    ).toMatch(/길어요/);
+  });
+});

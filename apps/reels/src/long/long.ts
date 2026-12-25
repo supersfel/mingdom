@@ -157,7 +157,7 @@ function chartError(x: unknown): string | null {
   return 'chart는 number·bars·timeline·map·region 중 하나예요';
 }
 
-const PHOTO = /^File:.+\.(jpe?g|png|webp|tiff?)$/i;
+export const PHOTO = /^File:.+\.(jpe?g|png|webp|tiff?)$/i;
 /** Most extra photos of one line; more would flash by. */
 const MAX_CUTS = 4;
 

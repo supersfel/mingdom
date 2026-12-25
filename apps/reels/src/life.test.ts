@@ -90,6 +90,24 @@ describe('life pictures', () => {
       '사진: Kim & Co · CC BY 4.0',
     );
   });
+  it('never credits "null": Ifremer photos name their archive in the title (#821)', () => {
+    const by = (title: string) =>
+      pickCommons(
+        reply({
+          title,
+          imageinfo: [
+            {
+              url: 'https://upload.wikimedia.org/a.jpg',
+              width: 1920,
+              height: 1080,
+              extmetadata: { LicenseShortName: { value: 'CC BY 4.0' }, Artist: { value: 'null' } },
+            },
+          ],
+        }),
+      )?.credit;
+    expect(by('File:Vers géants (Ifremer 00530-64220).jpg')).toBe('사진: Ifremer · CC BY 4.0');
+    expect(by('File:A.jpg')).toBe('사진: Wikimedia Commons · CC BY 4.0');
+  });
   it('refuses share-alike, unknown, missing and tiny pictures', () => {
     for (const l of ['CC BY-SA 4.0', 'CC BY-NC 2.0', 'Fair use', ''])
       expect(pickCommons(reply(page('File:A.jpg', l)))).toBeNull();

@@ -1,7 +1,13 @@
 {
-  "title": "바다 밑으로 끝까지 내려가면 무엇이 있을까?",
+  "title": "바다 끝까지 내려가면 벌어지는 일 (수심 10,935m)",
   "hook": "지금부터 당신은, 에베레스트를 통째로 넣어도 잠기는 바다의 끝까지 내려갑니다.",
   "ask": "당신이라면 어디서 멈추시겠습니까? 타이타닉, 물고기의 끝, 아니면 바닥까지? 댓글로 남겨 주십시오.",
+  "cover": {
+    "photo": "File:Deep Discoverer seabed Puerto Rico 11 April 2025.png",
+    "at": "left",
+    "big": ["10,935m", "바다의 끝"],
+    "small": "있어선 안 될 것이 있었다"
+  },
   "ladder": {
     "title": "바다 깊이",
     "colors": ["#3fa7d6", "#010309"],
@@ -9,47 +15,56 @@
       {
         "value": "0m",
         "label": "수면",
-        "level": 0
+        "level": 0,
+        "shade": 0
       },
       {
         "value": "40m",
         "label": "취미 잠수의 끝",
-        "level": 0.09
+        "level": 0.09,
+        "shade": 0.12
       },
       {
         "value": "200m",
-        "label": "햇빛이 약해지는 선",
-        "level": 0.2
+        "label": "햇빛의 끝자락",
+        "level": 0.2,
+        "shade": 0.5
       },
       {
         "value": "1,000m",
         "label": "영원한 밤",
-        "level": 0.32
+        "level": 0.32,
+        "shade": 0.88
       },
       {
         "value": "2,500m",
         "label": "끓지 않는 물",
-        "level": 0.44
+        "level": 0.44,
+        "shade": 0.92
       },
       {
         "value": "3,800m",
         "label": "타이타닉",
-        "level": 0.55
+        "level": 0.55,
+        "shade": 0.94
       },
       {
         "value": "6,000m",
-        "label": "눈 내리는 평원",
-        "level": 0.7
+        "label": "눈 오는 평원",
+        "level": 0.7,
+        "shade": 0.96
       },
       {
         "value": "8,336m",
         "label": "물고기의 끝",
-        "level": 0.85
+        "level": 0.85,
+        "shade": 0.98
       },
       {
         "value": "10,935m",
         "label": "챌린저 해연",
-        "level": 1
+        "level": 1,
+        "shade": 1
       }
     ]
   },
@@ -359,8 +374,8 @@
           ],
           "chart": {
             "kind": "number",
-            "value": "4마리 중 3마리",
-            "label": "물속에서 빛을 내는 동물 · 미국 몬터레이만 연구소"
+            "value": "4분의 3",
+            "label": "빛을 낼 수 있는 물속 동물 · 몬터레이만 연구소"
           }
         },
         {
@@ -739,8 +754,8 @@
           ],
           "chart": {
             "kind": "number",
-            "value": "백만 년에 몇 mm",
-            "label": "망간단괴가 자라는 속도"
+            "value": "몇 mm",
+            "label": "느린 망간단괴가 백만 년 동안 자라는 두께"
           }
         },
         {
@@ -798,9 +813,9 @@
           "chart": {
             "kind": "region",
             "view": {
-              "lat": 23,
+              "lat": 19,
               "lon": 136,
-              "span": 58
+              "span": 72
             },
             "pins": [
               {
@@ -879,14 +894,13 @@
           "step": 7
         },
         {
-          "say": "이빨이 무시무시한 괴물이었을까요? 아닙니다. 올챙이처럼 생긴, 말랑말랑한 꼼치였습니다. 그것도 어린 녀석이었죠.",
+          "say": "이빨이 무시무시한 괴물이었을까요? 아닙니다.",
+          "image": "File:Expl2182 (9734084945).jpg"
+        },
+        {
+          "say": "올챙이처럼 생긴, 말랑말랑한 꼼치였습니다. 그것도 어린 녀석이었죠.",
           "image": "File:Pseudoliparis swirei.png",
-          "where": "마리아나 해구의 꼼치",
-          "cuts": [
-            {
-              "image": "File:Bathynomus giganteus hi-res.jpg"
-            }
-          ]
+          "where": "마리아나 해구의 꼼치"
         },
         {
           "say": "가장 단단한 놈이 아니라, 가장 말랑한 놈이 이긴 겁니다.",

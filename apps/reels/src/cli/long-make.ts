@@ -1,7 +1,7 @@
 /**
  * Long-form knowledge video (#767): script JSON → Commons photos + calm narration → 16:9 mp4,
  * cover still and a YouTube description with chapters, sources and photo credits.
- *   pnpm --filter reels long:make <script.json> [outDir] [--draft] [--look]
+ *   pnpm --filter reels long:make <script.json> [outDir] [--draft] [--look] [--at 0,2.5,5]
  */
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
@@ -51,7 +51,7 @@ const escapeXml = (s: string) =>
 /** Satellite crops and outlines for every region chart (#789), keyed like the lines. */
 async function regionsFor(s: LongScript, dir: string): Promise<Record<string, RegionData>> {
   const out: Record<string, RegionData> = {};
-  if (s.cover) {
+  if (s.cover?.map) {
     await mkdir(join(dir, 'img'), { recursive: true });
     out.hook = await regionData(s.cover.map, dir, 'img/map-hook.jpg');
     const clash = coverClash(out.hook.areas, s.cover.at);
@@ -74,7 +74,12 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
   const style = s.style ?? DEFAULT_STYLE;
   const maps = s.chapters.some((c) => c.lines.some((l) => l.chart?.kind === 'map'));
   const world = { key: WORLD.key, kind: 'photo' as const, image: WORLD.image };
-  for (const { key, kind, image } of [...shotsOf(s), ...(maps ? [world] : [])]) {
+  const cover = s.cover?.photo && { key: 'cover', kind: 'photo' as const, image: s.cover.photo };
+  for (const { key, kind, image } of [
+    ...shotsOf(s),
+    ...(maps ? [world] : []),
+    ...(cover ? [cover] : []),
+  ]) {
     let p = saved.get(image);
     if (!p) {
       const file = `img/${String(saved.size).padStart(3, '0')}`;
@@ -163,12 +168,12 @@ const LOOKS = 24;
 
 /**
  * `draft` skips the length/chapter/source minimums, to try the look on a short sample.
- * `look` saves still frames instead of the half-hour render, to check pictures first.
+ * `look` saves still frames instead of the half-hour render, to check pictures first; `at` picks the seconds.
  */
 export async function makeLong(
   s: LongScript,
   dir: string,
-  opts: { draft?: boolean; look?: boolean } = {},
+  opts: { draft?: boolean; look?: boolean; at?: number[] } = {},
 ) {
   const errs = [...checkLong(s), ...repeatErrors(s)].filter(
     (e) => !opts.draft || !/^(길이가|챕터가|참고 자료가|\d+단계)/.test(e),
@@ -179,15 +184,19 @@ export async function makeLong(
   const regions = await regionsFor(s, dir);
   const photos = await photosFor(s, dir);
   const track = await narrate(s, dir);
-  if (opts.look) {
+  if (opts.look || opts.at) {
     const charts = s.chapters.flatMap((c, ci) =>
       c.lines.flatMap((l, li) => (l.chart ? [`c${ci}l${li}`] : [])),
     );
-    const at = [
-      ...(s.cover ? [1, 2, Math.ceil(COVER_READY), 7] : []),
-      ...Array.from({ length: LOOKS }, (_, i) => (track.duration * (i + 0.5)) / LOOKS),
-      ...track.clips.filter((c) => charts.includes(c.key)).map((c) => Math.max(c.start, c.end - 1)),
-    ].map((x) => Math.round(x));
+    const at =
+      opts.at?.filter((x) => x >= 0 && x < track.duration) ??
+      [
+        ...(s.cover ? [1, 2, Math.ceil(COVER_READY), 7] : []),
+        ...Array.from({ length: LOOKS }, (_, i) => (track.duration * (i + 0.5)) / LOOKS),
+        ...track.clips
+          .filter((c) => charts.includes(c.key))
+          .map((c) => Math.max(c.start, c.end - 1)),
+      ].map((x) => Math.round(x));
     const files = await stills(
       'Long',
       dir,
@@ -224,10 +233,15 @@ if (process.argv[1]?.endsWith('long-make.ts')) {
   const file = process.argv[2];
   if (!file) throw new Error('사용법: long:make <script.json> [outDir]');
   const s = JSON.parse(await readFile(file, 'utf8')) as LongScript;
-  const rest = process.argv.slice(3).filter((a) => !a.startsWith('--'));
+  const args = process.argv.slice(3);
+  const k = args.indexOf('--at');
+  const at = k < 0 ? undefined : args.splice(k, 2)[1]?.split(',').map(Number);
+  if (k >= 0 && !at?.every(Number.isFinite)) throw new Error('--at 뒤에는 초를 적어요 (0,2.5,5)');
+  const rest = args.filter((a) => !a.startsWith('--'));
   const r = await makeLong(s, resolve(rest[0] ?? 'out/long'), {
     draft: process.argv.includes('--draft'),
     look: process.argv.includes('--look'),
+    ...(at && { at }),
   });
   console.log(`${r.out} (${r.minutes.toFixed(1)}분)`);
 }

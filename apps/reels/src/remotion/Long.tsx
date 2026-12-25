@@ -30,7 +30,7 @@ import type { Track } from '../track.ts';
 import { FONT } from './fonts.ts';
 import { RegionMap } from './RegionMap.tsx';
 import { Gauge, GAUGE_SECONDS, Journey, LadderHud } from './Ladder.tsx';
-import { stepsByLine } from '../long/ladder.ts';
+import { shadeAt, stepsByLine } from '../long/ladder.ts';
 import type { RegionData } from '../cli/long-map.ts';
 
 /** Horizontal full HD for long-form (#767). */
@@ -236,7 +236,15 @@ const { gold: GOLD, dim: DIM } = CHART_COLORS;
 const OPENING_STEP = 0.9;
 
 /** The first screen (#800): the country lights up and its big numbers pop in beside it. */
-function Opening({ cover, data }: { cover: LongCover; data: RegionData }) {
+function Opening({
+  cover,
+  data,
+  photo,
+}: {
+  cover: LongCover;
+  data: RegionData | undefined;
+  photo: Photos[string] | undefined;
+}) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { x, y, w, h } = COVER_BOXES[cover.at];
@@ -247,6 +255,8 @@ function Opening({ cover, data }: { cover: LongCover; data: RegionData }) {
       config: { damping: 15, stiffness: 150 },
     });
   const top = cover.at === 'top';
+  // Growing from the words' side pushes the photo's subject away from them.
+  const zoom = 1.25 + (0.015 * frame) / fps;
   const row = (i: number): React.CSSProperties => ({
     opacity: Math.min(1, pop(i)),
     scale: `${0.85 + 0.15 * pop(i)}`,
@@ -258,7 +268,22 @@ function Opening({ cover, data }: { cover: LongCover; data: RegionData }) {
   });
   return (
     <AbsoluteFill>
-      <RegionMap data={data} zoom={1.05} />
+      {data && <RegionMap data={data} zoom={1.05} />}
+      {photo && (
+        <>
+          <Img
+            src={staticFile(photo.file)}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transform: `scale(${zoom})`,
+              transformOrigin: { left: '6% 55%', right: '94% 55%', top: '50% 94%' }[cover.at],
+            }}
+          />
+          <Credit>{photo.credit}</Credit>
+        </>
+      )}
       <div
         style={{
           position: 'absolute',
@@ -488,6 +513,7 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
   const world = photos[WORLD.key];
   const steps = stepsByLine(script);
   const colors = script.ladder?.colors;
+  const opened = regions?.hook ?? photos.cover;
   return (
     <AbsoluteFill style={{ background: '#111' }}>
       {/* #817: the world we travel through, under the photo cards. */}
@@ -499,7 +525,8 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
           const from = Math.round(clip.start * fps);
           const end = Math.round((next ? next.start : track.duration) * fps);
           const at = steps.get(l.key);
-          const lv = (n: number | undefined) => script.ladder!.steps[Math.max(n ?? 0, 0)]!.level;
+          const lv = (n: number | undefined) =>
+            shadeAt(script.ladder!, script.ladder!.steps[Math.max(n ?? 0, 0)]!.level);
           return (
             <Sequence key={`j-${l.key}`} from={from} durationInFrames={Math.max(1, end - from)}>
               <Journey colors={colors} from={lv(at?.from)} to={lv(at?.step)} />
@@ -590,10 +617,10 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
               </Sequence>
             )}
             {chapter && <ChapterCard index={+chapter[1]!} title={l.text} />}
-            {l.key === 'hook' && script.cover && regions?.hook && (
-              <Opening cover={script.cover} data={regions.hook} />
+            {l.key === 'hook' && script.cover && opened && (
+              <Opening cover={script.cover} data={regions?.hook} photo={photos.cover} />
             )}
-            {l.key === 'hook' && !(script.cover && regions?.hook) && (
+            {l.key === 'hook' && !(script.cover && opened) && (
               <AbsoluteFill
                 style={{
                   justifyContent: 'center',

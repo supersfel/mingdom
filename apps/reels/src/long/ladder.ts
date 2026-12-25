@@ -10,6 +10,8 @@ export interface LadderStep {
   label: string;
   /** Where it sits on the gauge, 0 (start) to 1 (the end). The writer picks the scale. */
   level: number;
+  /** How far the world's colour has turned, 0 to 1, when it differs from the gauge: the sea is black long before the bottom (#821). */
+  shade?: number;
 }
 
 export interface Ladder {
@@ -26,6 +28,9 @@ interface WithLadder {
 }
 
 export const LADDER_STEPS = { min: 4, max: 12 };
+/** Longest "value · label" of the ladder on the right; a longer one covers the picture (#821). */
+export const STEP_NAME_MAX = 16;
+export const stepName = (x: LadderStep) => `${x.value} · ${x.label}`;
 
 export function ladderErrors(s: WithLadder): string[] {
   const l = s.ladder;
@@ -39,6 +44,11 @@ export function ladderErrors(s: WithLadder): string[] {
     );
   if (steps.some((x) => !x?.value?.trim() || !x?.label?.trim()))
     errs.push('사다리 단계마다 value와 label이 필요해요');
+  for (const x of steps)
+    if (stepName(x).length > STEP_NAME_MAX)
+      errs.push(`사다리 단계 이름이 길어 사진을 가려요 (${STEP_NAME_MAX}자까지): ${stepName(x)}`);
+  if (steps.some((x) => x.shade !== undefined && !(x.shade >= 0 && x.shade <= 1)))
+    errs.push('사다리 shade는 0~1이에요');
   const rising = steps.every(
     (x, i) => x.level >= 0 && x.level <= 1 && (i === 0 || x.level > steps[i - 1]!.level),
   );
@@ -77,6 +87,16 @@ export function stepsByLine(s: WithLadder): Map<string, { step: number; from: nu
     }),
   );
   return out;
+}
+
+/** The world's colour position at a gauge level, evenly between the steps around it. */
+export function shadeAt(l: Pick<Ladder, 'steps'>, level: number): number {
+  const at = (x: LadderStep) => x.shade ?? x.level;
+  const next = l.steps.findIndex((x) => x.level >= level);
+  if (next === 0) return at(l.steps[0]!);
+  if (next < 0) return at(l.steps.at(-1)!);
+  const [a, b] = [l.steps[next - 1]!, l.steps[next]!];
+  return at(a) + ((at(b) - at(a)) * (level - a.level)) / (b.level - a.level);
 }
 
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));

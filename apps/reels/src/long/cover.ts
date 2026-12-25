@@ -1,11 +1,14 @@
 /**
  * The first screen and thumbnail of a map explainer (#800): the country it is about with a big
- * number beside it, instead of a landscape photo that says nothing about the question.
+ * number beside it, instead of a landscape photo that says nothing about the question. A ladder
+ * episode has no country, so it takes one telling photo instead (#821).
  */
-import { regionError, type RegionChart } from './long.ts';
+import { PHOTO, regionError, type RegionChart } from './long.ts';
 
 export interface LongCover {
-  map: RegionChart;
+  map?: RegionChart;
+  /** Instead of a map: one Commons photo over the whole frame, its subject away from the words. */
+  photo?: string;
   /** Where the words go: the side of the frame the country leaves free. */
   at: 'left' | 'right' | 'top';
   /** One or two big lines ("길이 4,300km", "폭 175km"). */
@@ -39,10 +42,17 @@ const filled = (x: unknown): x is string => typeof x === 'string' && x.trim().le
 /** Why this cannot be the first screen, or null. Takes unknown: scripts are hand-written JSON. */
 export function coverError(x: unknown): string | null {
   const c = (x ?? {}) as Record<string, unknown>;
-  const map = (c.map ?? {}) as Record<string, unknown>;
-  if (map.kind !== 'region') return '첫 화면에는 지역 지도(map, kind: region)가 필요해요';
-  const bad = regionError(map);
-  if (bad) return `첫 화면 ${bad}`;
+  if (c.photo !== undefined) {
+    if (c.map !== undefined) return '첫 화면은 지도(map)와 사진(photo) 중 하나만 써요';
+    if (typeof c.photo !== 'string' || !PHOTO.test(c.photo))
+      return '첫 화면 사진은 Commons 파일 이름(File:…)으로 적어요';
+  } else {
+    const map = (c.map ?? {}) as Record<string, unknown>;
+    if (map.kind !== 'region')
+      return '첫 화면에는 지역 지도(map, kind: region)나 사진(photo)이 필요해요';
+    const bad = regionError(map);
+    if (bad) return `첫 화면 ${bad}`;
+  }
   if (typeof c.at !== 'string' || !Object.hasOwn(COVER_BOXES, c.at))
     return '첫 화면 at은 left·right·top 중 하나예요';
   const room = COVER_BOXES[c.at as LongCover['at']].w;
