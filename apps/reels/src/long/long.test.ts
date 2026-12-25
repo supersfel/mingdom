@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkLong,
+  numbersIn,
+  storyErrors,
   chapterStarts,
   description,
   estimateMinutes,
@@ -227,5 +229,46 @@ describe('shot list with AI scenes (#780)', () => {
       ]),
     );
     expect(shots.map((s) => s.key)).toEqual(['c0l0', 'c0l2']);
+  });
+});
+
+describe('story, not a fact list (#813)', () => {
+  it('counts numbers in a line', () => {
+    expect(numbersIn('1883년에 3만 6천 명, 4,800킬로미터')).toBe(4);
+    expect(numbersIn('그 순간 해리는 아무것도 하지 못했습니다.')).toBe(0);
+  });
+  it('flags a line with more than two numbers', () => {
+    const errs = storyErrors({
+      chapters: [{ title: 't', lines: [{ say: '1883년에 3만 명, 4,800킬로미터였습니다.' }] }],
+    });
+    expect(errs.join()).toContain('숫자');
+  });
+  it('flags a chapter with more numbers than lines', () => {
+    const errs = storyErrors({
+      chapters: [
+        {
+          title: 't',
+          lines: [
+            { say: '1년에 2번 왔습니다.' },
+            { say: '3명이 4번 봤습니다.' },
+            { say: '그날 밤이었죠.' },
+          ],
+        },
+      ],
+    });
+    expect(errs.join()).toContain('1장');
+  });
+  it('flags explainer endings (~에요/~해요) over the narrator voice', () => {
+    const errs = storyErrors({
+      chapters: [{ title: 't', lines: [{ say: '자바섬이에요. 사람이 많아요. 화산이 있죠.' }] }],
+    });
+    expect(errs.join()).toContain('해설체');
+    expect(
+      storyErrors({
+        chapters: [
+          { title: 't', lines: [{ say: '그 순간이었습니다. 볼드모트는 얼어붙었죠. 왜였을까요?' }] },
+        ],
+      }),
+    ).toEqual([]);
   });
 });

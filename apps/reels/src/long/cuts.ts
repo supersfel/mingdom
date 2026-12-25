@@ -2,7 +2,7 @@
 import type { LongShot, MapStop } from './long.ts';
 
 /** No picture keeps the same framing longer than this (seconds): viewers called stills boring. */
-export const MAX_STILL = 5;
+export const MAX_STILL = 3;
 /** Framings a long shot steps through; Long.tsx says what each looks like. */
 export const VIEWS = 4;
 

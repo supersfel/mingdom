@@ -52,7 +52,9 @@ describe('several pictures in one line', () => {
   });
   it('split the time of the line evenly', () => {
     const cuts = cutsOf(shotsOf(s), [...clips, { key: 'c0l2', start: 11 }], 13);
-    expect(cuts.find((c) => c.key === 'c0l0s1')).toMatchObject({ start: 7, end: 11 });
+    const second = cuts.filter((c) => c.key === 'c0l0s1');
+    expect(second[0]).toMatchObject({ start: 7 });
+    expect(second.at(-1)).toMatchObject({ end: 11 });
     expect(cuts.at(-1)).toMatchObject({ key: 'c0l2', start: 11, end: 13 });
   });
   it('are checked like the main picture, and at most 4 fit', () => {
@@ -68,7 +70,7 @@ describe('several pictures in one line', () => {
 describe('a picture that stays', () => {
   const cuts = cutsOf(shotsOf(script([line('A'), line('A')])), clips, 21);
   it('is reframed before it has been still for too long, with no gap', () => {
-    expect(cuts.length).toBe(5);
+    expect(cuts.length).toBe(Math.ceil(21 / MAX_STILL));
     expect(cuts[0]!.start).toBe(0);
     expect(cuts.at(-1)!.end).toBe(21);
     cuts.forEach((c, i) => {

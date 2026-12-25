@@ -210,6 +210,7 @@ export function checkLong(s: LongScript): string[] {
   const cover = s.cover === undefined ? null : coverError(s.cover);
   if (cover) errs.push(cover);
   errs.push(...stillErrors(s));
+  errs.push(...storyErrors(s));
   return errs;
 }
 
@@ -484,4 +485,52 @@ export function shotTimes(start: number, end: number, n: number): number[] {
 /** The full prompt: the episode's look first (same style all video long), then the scene. */
 export function scenePrompt(style: string, scene: string): string {
   return `${style}. ${scene}. Wide cinematic composition, subject centered, no text, no letters, no captions, no watermark.`;
+}
+
+/** Numbers said in a line: each run of digits ("3만 6천" counts as two, "4,800" as one). */
+export function numbersIn(say: string): number {
+  return say.match(/\d[\d,.]*/g)?.length ?? 0;
+}
+
+/** Most numbers one line may carry: past this it is a fact list, not a story (#813). */
+export const MAX_LINE_NUMBERS = 2;
+/** Share of sentences that may end like an explainer (~에요/~해요) rather than a narrator (~습니다/~죠). */
+export const MAX_EXPLAINER_SHARE = 0.4;
+
+const EXPLAINER_END = /(에요|예요|해요|돼요|아요|어요|여요|네요|래요|세요)$/;
+
+/**
+ * The benchmark (#813, 「덤블도어 vs 볼드모트」 69만) tells a story in a narrator's voice:
+ * few numbers, scenes and people. Ours read like an AI listing facts. These catch the symptoms.
+ */
+export function storyErrors(s: Pick<LongScript, 'chapters'>): string[] {
+  const errs: string[] = [];
+  let sentences = 0;
+  let explainer = 0;
+  s.chapters.forEach((c, ci) => {
+    let total = 0;
+    c.lines.forEach((l, li) => {
+      const n = numbersIn(l.say ?? '');
+      total += n;
+      if (n > MAX_LINE_NUMBERS)
+        errs.push(
+          `${ci + 1}장 ${li + 1}줄: 숫자가 ${n}개예요 (${MAX_LINE_NUMBERS}개까지). 숫자 대신 장면이나 비교 하나로 말해요`,
+        );
+      for (const raw of (l.say ?? '').split(/[.!?]+/)) {
+        const t = raw.trim().replace(/[,"'”’)\s]+$/, '');
+        if (!t) continue;
+        sentences++;
+        if (EXPLAINER_END.test(t)) explainer++;
+      }
+    });
+    if (c.lines.length > 0 && total > c.lines.length)
+      errs.push(
+        `${ci + 1}장: 숫자가 ${total}개로 줄 수(${c.lines.length})보다 많아요. 사실 나열이 아니라 이야기로 써요`,
+      );
+  });
+  if (sentences > 0 && explainer / sentences > MAX_EXPLAINER_SHARE)
+    errs.push(
+      `문장 ${sentences}개 중 ${explainer}개가 "~에요/~해요"로 끝나요. 해설체(~습니다/~죠/~까요)로 써요 (${Math.round(MAX_EXPLAINER_SHARE * 100)}%까지)`,
+    );
+  return errs;
 }
