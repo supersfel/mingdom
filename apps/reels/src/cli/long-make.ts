@@ -18,6 +18,7 @@ import {
   type LongScript,
 } from '../long/long.ts';
 import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
+import { coverClash } from '../long/cover.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { parseBoundaries, timeline } from '../voice.ts';
@@ -43,6 +44,12 @@ const escapeXml = (s: string) =>
 /** Satellite crops and outlines for every region chart (#789), keyed like the lines. */
 async function regionsFor(s: LongScript, dir: string): Promise<Record<string, RegionData>> {
   const out: Record<string, RegionData> = {};
+  if (s.cover) {
+    await mkdir(join(dir, 'img'), { recursive: true });
+    out.hook = await regionData(s.cover.map, dir, 'img/map-hook.jpg');
+    const clash = coverClash(out.hook.areas, s.cover.at);
+    if (clash) throw new Error(clash);
+  }
   for (const [ci, c] of s.chapters.entries())
     for (const [li, l] of c.lines.entries())
       if (l.chart?.kind === 'region') {
@@ -116,6 +123,9 @@ async function narrate(s: LongScript, dir: string): Promise<Track> {
   return { clips, duration: (placed.at(-1)?.end ?? 0) + 1.5 };
 }
 
+/** Seconds into the hook when the opening map and its words are all in (Long.tsx, Opening). */
+const COVER_READY = 3.2;
+
 /** Frames `look` saves: enough to see most scenes and every map and chart. */
 const LOOKS = 24;
 
@@ -131,14 +141,16 @@ export async function makeLong(
   const errs = checkLong(s).filter((e) => !opts.draft || !/^(길이가|챕터가|참고 자료가)/.test(e));
   if (errs.length) throw new Error(`롱폼 대본 오류: ${errs.join(' / ')}`);
   await mkdir(dir, { recursive: true });
-  const photos = await photosFor(s, dir);
+  // The maps first: a cover that hides its country fails before anything is downloaded.
   const regions = await regionsFor(s, dir);
+  const photos = await photosFor(s, dir);
   const track = await narrate(s, dir);
   if (opts.look) {
     const charts = s.chapters.flatMap((c, ci) =>
       c.lines.flatMap((l, li) => (l.chart ? [`c${ci}l${li}`] : [])),
     );
     const at = [
+      ...(s.cover ? [1, 2, Math.ceil(COVER_READY), 7] : []),
       ...Array.from({ length: LOOKS }, (_, i) => (track.duration * (i + 0.5)) / LOOKS),
       ...track.clips.filter((c) => charts.includes(c.key)).map((c) => Math.max(c.start, c.end - 1)),
     ].map((x) => Math.round(x));
@@ -152,7 +164,12 @@ export async function makeLong(
     return { out: `${files.length}장: ${dir}`, minutes: track.duration / 60, desc: '' };
   }
   const out = join(dir, 'long.mp4');
-  const thumb = { file: join(dir, 'thumb.jpg'), at: 1 };
+  const thumb = {
+    file: join(dir, 'thumb.jpg'),
+    at: s.cover ? COVER_READY : 1,
+    // The cover's thumbnail goes without subtitles.
+    props: s.cover ? { still: true } : {},
+  };
   await render('Long', out, { script: s, track, photos, regions }, dir, thumb, CRF);
   const credits = [...new Set(Object.values(photos).map((p) => p.credit))].filter(
     (c) => c !== AI_CREDIT,

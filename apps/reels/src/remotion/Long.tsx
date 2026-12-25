@@ -5,11 +5,13 @@ import {
   Img,
   interpolate,
   Sequence,
+  spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
 import { cutsOf, mapView } from '../long/cuts.ts';
+import { COVER_BOXES, COVER_TYPE, type LongCover } from '../long/cover.ts';
 import {
   linesOf,
   shotsOf,
@@ -35,6 +37,8 @@ export interface LongProps {
   photos: Photos;
   /** Region maps by line key (#789), made by long:make before rendering. */
   regions?: Record<string, RegionData>;
+  /** For the thumbnail: no subtitles. */
+  still?: boolean;
   [key: string]: unknown;
 }
 
@@ -180,6 +184,74 @@ function ChapterCard({ index, title }: { index: number; title: string }) {
 }
 
 const { gold: GOLD, dim: DIM } = CHART_COLORS;
+
+/** When each line of the opening comes in: with the outline, then one by one. */
+const OPENING_STEP = 0.9;
+
+/** The first screen (#800): the country lights up and its big numbers pop in beside it. */
+function Opening({ cover, data }: { cover: LongCover; data: RegionData }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { x, y, w, h } = COVER_BOXES[cover.at];
+  const pop = (i: number) =>
+    spring({
+      frame: frame - (0.4 + i * OPENING_STEP) * fps,
+      fps,
+      config: { damping: 15, stiffness: 150 },
+    });
+  const top = cover.at === 'top';
+  const row = (i: number): React.CSSProperties => ({
+    opacity: Math.min(1, pop(i)),
+    scale: `${0.85 + 0.15 * pop(i)}`,
+    transformOrigin: top ? '50% 50%' : '0 50%',
+    background: 'rgba(0,0,0,0.72)',
+    padding: `4px ${COVER_TYPE.pad}px`,
+    borderRadius: 26,
+    whiteSpace: 'nowrap',
+  });
+  return (
+    <AbsoluteFill>
+      <RegionMap data={data} zoom={1.05} />
+      <div
+        style={{
+          position: 'absolute',
+          left: x,
+          top: y,
+          width: w,
+          height: h,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: top ? 'center' : 'flex-start',
+          justifyContent: 'center',
+          gap: COVER_TYPE.gap,
+          fontFamily: FONT,
+          fontWeight: 900,
+          letterSpacing: '-0.04em',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: top ? 'row' : 'column',
+            alignItems: 'flex-start',
+            gap: COVER_TYPE.gap,
+          }}
+        >
+          {cover.big.map((b, i) => (
+            <div key={b} style={{ ...row(i), fontSize: COVER_TYPE.big, color: i ? '#fff' : GOLD }}>
+              {b}
+            </div>
+          ))}
+        </div>
+        {cover.small && (
+          <div style={{ ...row(cover.big.length), fontSize: COVER_TYPE.small, color: '#fff' }}>
+            {cover.small}
+          </div>
+        )}
+      </div>
+    </AbsoluteFill>
+  );
+}
 
 /** The world from above, with the way between the stops drawing itself. */
 function WorldMap({ stops, file, credit }: { stops: MapStop[]; file: string; credit: string }) {
@@ -361,7 +433,7 @@ function Credit({ children }: { children: string }) {
 }
 
 /** The long-form explainer: one picture per line, chapter cards, subtitles and credits. */
-export function Long({ script, track, photos, regions }: LongProps) {
+export function Long({ script, track, photos, regions, still }: LongProps) {
   const { fps } = useVideoConfig();
   const lines = linesOf(script);
   const byKey = new Map(track.clips.map((c) => [c.key, c]));
@@ -429,7 +501,10 @@ export function Long({ script, track, photos, regions }: LongProps) {
               <Chart chart={said.chart} />
             )}
             {chapter && <ChapterCard index={+chapter[1]!} title={l.text} />}
-            {l.key === 'hook' && (
+            {l.key === 'hook' && script.cover && regions?.hook && (
+              <Opening cover={script.cover} data={regions.hook} />
+            )}
+            {l.key === 'hook' && !(script.cover && regions?.hook) && (
               <AbsoluteFill
                 style={{
                   justifyContent: 'center',
@@ -477,7 +552,7 @@ export function Long({ script, track, photos, regions }: LongProps) {
                   {note}
                 </div>
               )}
-              {!chapter && <Subtitle words={clip.words} text={l.text} />}
+              {!chapter && !still && <Subtitle words={clip.words} text={l.text} />}
             </Sequence>
           </Sequence>
         );

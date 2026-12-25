@@ -888,5 +888,19 @@
       "title": "World Bank – Better air quality in Ulaanbaatar begins in ger areas",
       "url": "https://www.worldbank.org/en/news/feature/2018/06/26/better-air-quality-in-ulaanbaatar-begins-in-ger-areas"
     }
-  ]
+  ],
+  "cover": {
+    "map": {
+      "kind": "region",
+      "areas": ["MNG"],
+      "view": {
+        "lat": 49.5,
+        "lon": 103.5,
+        "span": 50
+      }
+    },
+    "at": "top",
+    "big": ["한반도 7배 땅", "350만 명"],
+    "small": "몽골은 왜 이렇게 텅 비었을까?"
+  }
 }
