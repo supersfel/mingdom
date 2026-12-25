@@ -43,15 +43,30 @@ export function toXY(b: Box, lon: number, lat: number, w: number, h: number) {
   };
 }
 
-/** One SVG path for all rings; points within ~1.5 px of the last kept one are dropped. */
+/** The outline is 4 px wide and glows: detail finer than that only turns coasts white. */
+const DETAIL = 4;
+/** Islands smaller than this many pixels are left out, their outlines being all there is to see. */
+const SPECK = 16;
+
+/** One SVG path for all rings, without points and islands too fine for the outline. */
 export function pathOf(b: Box, rings: LonLat[][], w: number, h: number): string {
+  const size = (ring: LonLat[]) => {
+    const { west, east, south, north } = boxOf([ring]);
+    return Math.max(
+      ((east - west) / (b.east - b.west)) * w,
+      ((north - south) / (b.north - b.south)) * h,
+    );
+  };
+  const sizes = rings.map(size);
+  const biggest = sizes.reduce((a, x) => Math.max(a, x), 0);
   return rings
+    .filter((_, i) => sizes[i]! >= SPECK || sizes[i] === biggest)
     .map((ring) => {
       const pts: { x: number; y: number }[] = [];
       for (const [lon, lat] of ring) {
         const p = toXY(b, lon, lat, w, h);
         const last = pts.at(-1);
-        if (!last || Math.abs(p.x - last.x) + Math.abs(p.y - last.y) >= 1.5) pts.push(p);
+        if (!last || Math.abs(p.x - last.x) + Math.abs(p.y - last.y) >= DETAIL) pts.push(p);
       }
       const [a, z] = [pts[0], pts.at(-1)];
       if (pts.length > 1 && a && z && a.x === z.x && a.y === z.y) pts.pop();
@@ -89,4 +104,22 @@ export function moveShape(rings: LonLat[][], [lat, lon]: [number, number]): LonL
   const cy = (b.south + b.north) / 2;
   const k = Math.cos(rad(cy)) / Math.cos(rad(lat));
   return rings.map((r) => r.map(([x, y]) => [lon + (x - cx) * k, lat + (y - cy)] as LonLat));
+}
+
+/** A name whose UTF-8 bytes were read as Latin-1 ("RegiÃ³n"), put right; any other name as it is. */
+function repaired(name: string): string {
+  try {
+    const bytes = Uint8Array.from(name, (c) => {
+      if (c.charCodeAt(0) > 255) throw new RangeError();
+      return c.charCodeAt(0);
+    });
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    return name;
+  }
+}
+
+/** Whether a geoBoundaries name is the one a script asks for (Chile's come garbled). */
+export function sameArea(served: string, asked: string): boolean {
+  return repaired(served).toLowerCase() === asked.toLowerCase();
 }

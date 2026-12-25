@@ -14,6 +14,7 @@ import {
   moveShape,
   pathOf,
   ringsOf,
+  sameArea,
   toXY,
   viewBox,
   type Box,
@@ -69,7 +70,7 @@ export async function areaRings(spec: string): Promise<LonLat[][]> {
     features: { properties: { shapeName: string }; geometry: Parameters<typeof ringsOf>[0] }[];
   };
   const hits = name
-    ? fc.features.filter((f) => f.properties.shapeName.toLowerCase() === name.toLowerCase())
+    ? fc.features.filter((f) => sameArea(f.properties.shapeName, name))
     : fc.features;
   if (!hits.length) {
     const names = fc.features.map((f) => f.properties.shapeName).join(', ');
