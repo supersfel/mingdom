@@ -24,7 +24,7 @@ interface Pin {
 }
 
 /**
- * Every candidate and hotel as a KML file for Google My Maps (내 지도 → 가져오기), so they show as
+ * Every candidate and the given hotels as a KML file for Google My Maps (내 지도 → 가져오기), so they show as
  * pins in the Google Maps app (사용자 2026-12-14: "구글 지도 들어가면 후보들 다 핀으로"). Korean
  * names, a short description, and a link to the real Google place for its reviews.
  */

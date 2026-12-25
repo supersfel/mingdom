@@ -123,11 +123,22 @@ const trip: Trip = {
       stayId: 'apa-ekimae',
     },
   ],
-  googleList: {
-    name: '나고야 여행',
-    url: 'https://www.google.com/maps/@/data=!4m3!11m2!2sTEST!3e3',
-    count: 66,
-  },
+  googleLists: [
+    {
+      kind: '맛집',
+      icon: '🍜',
+      name: '나고야 맛집',
+      url: 'https://www.google.com/maps/@/data=!4m3!11m2!2sFOOD!3e3',
+      count: 24,
+    },
+    {
+      kind: '숙소',
+      icon: '🏨',
+      name: '나고야 숙소 (예약함)',
+      url: 'https://www.google.com/maps/@/data=!4m3!11m2!2sSTAY!3e3',
+      count: 3,
+    },
+  ],
   packing: [
     { id: 'passport', text: '여권', why: '유효기간 확인' },
     { id: 'yen', text: '엔화' },
@@ -1878,6 +1889,9 @@ describe('trips tab', () => {
     expect(click).toHaveBeenCalled();
     const kml = await made[0]!.text();
     expect(kml).toContain('<name>나고야성</name>');
+    // Only the hotel that is booked, not every candidate (#778).
+    expect(kml).toContain('<Folder><name>🏨 숙소</name><Placemark><name>아파 호텔');
+    expect(kml).not.toContain('유노시마칸');
     expect(kml).toContain('구글 후기: https://www.google.com/maps/search/');
     // How to import it, right there.
     expect(within(card).getByRole('link', { name: '구글 내 지도' })).toHaveAttribute(
@@ -1887,17 +1901,22 @@ describe('trips tab', () => {
     click.mockRestore();
   });
 
-  it('opens my saved Google Maps list in one tap, the file import folded away (#452)', async () => {
+  it('opens each of my Google Maps lists in one tap, the file import folded away (#452, #778)', async () => {
     stubApi();
     const user = userEvent.setup();
     show();
     await openTrip(user);
     await goTo(user, '장소');
     const card = screen.getByRole('region', { name: '구글 지도에 핀 찍기' });
-    expect(
-      within(card).getByRole('link', { name: /내 구글맵 ‘나고야 여행’ 열기/ }),
-    ).toHaveAttribute('href', 'https://www.google.com/maps/@/data=!4m3!11m2!2sTEST!3e3');
-    expect(card).toHaveTextContent('66곳');
+    expect(within(card).getAllByRole('link')).toHaveLength(2);
+    expect(within(card).getByRole('link', { name: '구글맵에서 맛집 24곳 열기' })).toHaveAttribute(
+      'href',
+      'https://www.google.com/maps/@/data=!4m3!11m2!2sFOOD!3e3',
+    );
+    expect(within(card).getByRole('link', { name: '구글맵에서 숙소 3곳 열기' })).toHaveAttribute(
+      'href',
+      'https://www.google.com/maps/@/data=!4m3!11m2!2sSTAY!3e3',
+    );
     expect(within(card).queryByRole('button', { name: '파일 받기' })).toBeNull();
     await user.click(within(card).getByRole('button', { name: /파일로 받기/ }));
     expect(within(card).getByRole('button', { name: '파일 받기' })).toBeInTheDocument();
