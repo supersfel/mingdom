@@ -87,7 +87,9 @@ function pick(page: Page | undefined): CommonsPhoto | null {
   if (!FREE.test(license) || /\b(sa|nc|nd)\b/i.test(license)) return null;
   if (AI_MADE.test(text('Categories')) || DISTRUSTED.test(text('Artist'))) return null;
   const name = /^public domain|^pd/i.test(license) ? '퍼블릭 도메인' : license;
-  const by = text('Artist').slice(0, 40);
+  // Some uploads carry the word "null" for the author; Ifremer's archive is named in the title (#821).
+  const artist = text('Artist').replace(/^null$/i, '');
+  const by = (artist || (/\(Ifremer /.test(page?.title ?? '') ? 'Ifremer' : '')).slice(0, 40);
   const known = by && !/unknown|미상/i.test(by);
   return {
     url,

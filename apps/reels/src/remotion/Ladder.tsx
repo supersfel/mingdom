@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { colorAt, type Ladder } from '../long/ladder.ts';
+import { colorAt, shadeAt, stepName, type Ladder } from '../long/ladder.ts';
 import { FONT } from './fonts.ts';
 
 const GOLD = '#ffcf4a';
@@ -28,6 +28,7 @@ export function Gauge({ ladder, step, from }: { ladder: Ladder; step: number; fr
     extrapolateRight: 'clamp',
     easing: Easing.inOut(Easing.cubic),
   });
+  const shade = shadeAt(ladder, level);
   const yOf = (lv: number) => TRACK.top + TRACK.height * lv;
   const pop = spring({ frame: frame - Math.round(1.1 * fps), fps, config: { damping: 12 } });
   const s = ladder.steps[step]!;
@@ -36,7 +37,7 @@ export function Gauge({ ladder, step, from }: { ladder: Ladder; step: number; fr
     <AbsoluteFill
       style={{
         background: ladder.colors
-          ? `linear-gradient(180deg, ${colorAt(ladder.colors, Math.max(0, level - 0.1))}, ${colorAt(ladder.colors, Math.min(1, level + 0.25))})`
+          ? `linear-gradient(180deg, ${colorAt(ladder.colors, Math.max(0, shade - 0.1))}, ${colorAt(ladder.colors, Math.min(1, shade + 0.25))})`
           : BG,
         fontFamily: FONT,
       }}
@@ -184,7 +185,7 @@ export function LadderHud({ ladder, step, fade }: { ladder: Ladder; step: number
                 border: '2px solid currentColor',
               }}
             />
-            {i <= step ? `${x.value} · ${x.label}` : '???'}
+            {i <= step ? stepName(x) : '???'}
           </div>
         );
       })}

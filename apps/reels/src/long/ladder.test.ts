@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { colorAt, ladderErrors, stepsByLine, type Ladder } from './ladder.ts';
+import { colorAt, ladderErrors, shadeAt, stepsByLine, type Ladder } from './ladder.ts';
 
 const ladder: Ladder = {
   title: '바다 깊이',
@@ -58,5 +58,42 @@ describe('colorAt', () => {
     expect(colorAt(['#000000', '#ffffff'], 0)).toBe('rgb(0,0,0)');
     expect(colorAt(['#000000', '#ffffff'], 0.5)).toBe('rgb(128,128,128)');
     expect(colorAt(['#3fa7d6', '#02040a'], 1)).toBe('rgb(2,4,10)');
+  });
+});
+
+describe('shadeAt: how dark the world is, apart from the gauge (#821)', () => {
+  const sea: Ladder = {
+    ...ladder,
+    steps: ladder.steps.map((s, i) => ({ ...s, shade: [0, 0.5, 0.9, 1][i]! })),
+  };
+
+  it('follows the steps, evenly in between', () => {
+    expect(shadeAt(sea, 0)).toBe(0);
+    expect(shadeAt(sea, 0.3)).toBeCloseTo(0.5);
+    expect(shadeAt(sea, 0.5)).toBeCloseTo(0.7);
+    expect(shadeAt(sea, 1)).toBe(1);
+  });
+
+  it('is the level itself for a ladder without shades', () => {
+    expect(shadeAt(ladder, 0.3)).toBeCloseTo(0.3);
+    expect(shadeAt(ladder, 0.62)).toBeCloseTo(0.62);
+  });
+
+  it('refuses a shade outside 0~1', () => {
+    const bad = { ...ladder, steps: ladder.steps.map((s) => ({ ...s, shade: 1.2 })) };
+    expect(ladderErrors({ ladder: bad, chapters: lines([0, 1, 2, 3]) }).join()).toContain('shade');
+  });
+});
+
+describe('the ladder on the right (#821)', () => {
+  it('refuses a step name so long it covers the picture', () => {
+    const long = {
+      ...ladder,
+      steps: ladder.steps.map((s, i) => (i === 1 ? { ...s, label: '햇빛이 약해지는 선' } : s)),
+    };
+    expect(ladderErrors({ ladder: long, chapters: lines([0, 1, 2, 3]) }).join()).toContain(
+      '200m · 햇빛이 약해지는 선',
+    );
+    expect(ladderErrors({ ladder, chapters: lines([0, 1, 2, 3]) })).toEqual([]);
   });
 });

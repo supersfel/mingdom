@@ -1,0 +1,1254 @@
+{
+  "title": "바다 끝까지 내려가면 벌어지는 일 (수심 10,935m)",
+  "hook": "지금부터 당신은, 에베레스트를 통째로 넣어도 잠기는 바다의 끝까지 내려갑니다.",
+  "ask": "당신이라면 어디서 멈추시겠습니까? 타이타닉, 물고기의 끝, 아니면 바닥까지? 댓글로 남겨 주십시오.",
+  "cover": {
+    "photo": "File:Deep Discoverer seabed Puerto Rico 11 April 2025.png",
+    "at": "left",
+    "big": ["10,935m", "바다의 끝"],
+    "small": "있어선 안 될 것이 있었다"
+  },
+  "ladder": {
+    "title": "바다 깊이",
+    "colors": ["#3fa7d6", "#010309"],
+    "steps": [
+      {
+        "value": "0m",
+        "label": "수면",
+        "level": 0,
+        "shade": 0
+      },
+      {
+        "value": "40m",
+        "label": "취미 잠수의 끝",
+        "level": 0.09,
+        "shade": 0.12
+      },
+      {
+        "value": "200m",
+        "label": "햇빛의 끝자락",
+        "level": 0.2,
+        "shade": 0.5
+      },
+      {
+        "value": "1,000m",
+        "label": "영원한 밤",
+        "level": 0.32,
+        "shade": 0.88
+      },
+      {
+        "value": "2,500m",
+        "label": "끓지 않는 물",
+        "level": 0.44,
+        "shade": 0.92
+      },
+      {
+        "value": "3,800m",
+        "label": "타이타닉",
+        "level": 0.55,
+        "shade": 0.94
+      },
+      {
+        "value": "6,000m",
+        "label": "눈 오는 평원",
+        "level": 0.7,
+        "shade": 0.96
+      },
+      {
+        "value": "8,336m",
+        "label": "물고기의 끝",
+        "level": 0.85,
+        "shade": 0.98
+      },
+      {
+        "value": "10,935m",
+        "label": "챌린저 해연",
+        "level": 1,
+        "shade": 1
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "출발",
+      "lines": [
+        {
+          "say": "내려가는 길에 당신은 햇빛이 완전히 사라지는 선을 지나고, 타이타닉이 누워 있는 바닥을 스쳐 갑니다.",
+          "image": "File:Deep Discoverer rippled bedforms April 2015.png",
+          "where": "자료 사진 · 미국 해양대기청 무인 잠수정",
+          "cuts": [
+            {
+              "image": "File:Titanic wreck bow.jpg"
+            }
+          ]
+        },
+        {
+          "say": "400도인데도 끓지 않는 물을 만나고, 세상에서 가장 깊은 곳에 사는 물고기와 눈을 마주치죠.",
+          "image": "File:Cheminée hydrothermale active (Ifremer 00702-81415).jpg",
+          "cuts": [
+            {
+              "image": "File:Liparidae (10.1007-s12526-022-01294-0) Figure 8.png",
+              "where": "꼼치류 · 칠레 앞바다 6,025m"
+            }
+          ]
+        },
+        {
+          "say": "그리고 마지막 바닥에서는, 절대 거기 있어서는 안 될 물건 하나가 당신을 기다리고 있습니다.",
+          "image": "File:Deep Discoverer in deep water off Puerto Rico April 2015.png",
+          "where": "자료 사진 · 미국 해양대기청 무인 잠수정",
+          "cuts": [
+            {
+              "image": "File:Deep Discoverer seabed Puerto Rico 11 April 2025.png",
+              "where": "자료 사진 · 미국 해양대기청 무인 잠수정"
+            }
+          ]
+        },
+        {
+          "say": "도대체 그 어둠 속에, 무엇이 떨어져 있는 걸까요?",
+          "image": "File:Deep Discoverer off Puerto Rico April 2015.png",
+          "where": "자료 사진 · 미국 해양대기청 무인 잠수정"
+        },
+        {
+          "say": "당신은 지금 잠수정 안에 있습니다. 어떤 압력에도 찌그러지지 않는 잠수정이죠. 당신은 창밖만 보면 됩니다.",
+          "image": "File:Expl1846 - Flickr - NOAA Photo Library.jpg",
+          "where": "자료 사진 · 잠수정의 창",
+          "cuts": [
+            {
+              "image": "File:Expl1874 - Flickr - NOAA Photo Library.jpg",
+              "where": "자료 사진 · 유인 잠수정 앨빈호"
+            }
+          ],
+          "step": 0
+        },
+        {
+          "say": "출발점은 수면입니다. 햇빛이 쏟아지고, 들리는 건 파도 소리뿐이죠.",
+          "image": "File:Blue ocean surface (Unsplash).jpg",
+          "cuts": [
+            {
+              "image": "File:Marianas Trench Swim Call aboard USS Wayne E. Meyer (DDG 108) 170213-N-RM689-322.jpg"
+            }
+          ]
+        },
+        {
+          "say": "해치가 닫히고, 물이 창문을 덮습니다. 이제 돌아올 때까지 바깥 공기는 없습니다.",
+          "image": "File:Expl1190 - Flickr - NOAA Photo Library.jpg",
+          "where": "자료 사진 · 유인 잠수정 앨빈호",
+          "cuts": [
+            {
+              "image": "File:Expl2100 - Flickr - NOAA Photo Library.jpg"
+            }
+          ]
+        },
+        {
+          "say": "조금만 내려가도 고래가 옆을 지나갑니다. 아직은 모든 것이 파랗고, 환하고, 평화롭습니다.",
+          "image": "File:Humpback Whale underwater shot.jpg",
+          "cuts": [
+            {
+              "image": "File:Humpback Whale Underwater (37209287981).jpg"
+            }
+          ]
+        },
+        {
+          "say": "그런데 몸은 먼저 알아챕니다. 10미터 내려갈 때마다, 머리 위 하늘 전체의 무게가 한 번씩 더 얹히기 때문입니다.",
+          "image": "File:Corals and diver in deep blue at Halahi Reef, Red Sea, Egypt -SCUBA -UNDERWATER -PICTURES (6412299407).jpg",
+          "cuts": [
+            {
+              "image": "File:Corl0612 (27688525674).jpg",
+              "where": "자료 사진 · 조사 잠수"
+            }
+          ]
+        },
+        {
+          "say": "수심 40미터. 공기통을 멘 취미 잠수는 보통 여기서 멈춥니다.",
+          "image": "File:NOAA divers coral reef Pagan 2022.png",
+          "cuts": [
+            {
+              "image": "File:Corals and diver in deep blue at Halahi Reef, Red Sea, Egypt -SCUBA -UNDERWATER -PICTURES (6412299407).jpg"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "say": "당신이 빨간 장갑을 끼고 있다면, 지금 손을 한번 보십시오. 빨갛지 않습니다. 거무스름하게 보이죠.",
+          "image": "File:Kakuk challenger-line-hires2.jpg",
+          "cuts": [
+            {
+              "image": "File:Corl0612 (27688525674).jpg",
+              "where": "자료 사진 · 조사 잠수"
+            }
+          ]
+        },
+        {
+          "say": "바닷물이 빨간빛부터 먼저 삼켜 버렸기 때문입니다. 색이 하나씩 사라지고, 끝까지 남는 건 파란색입니다.",
+          "image": "File:Acropora coral ffs.jpg",
+          "cuts": [
+            {
+              "image": "File:Humpback Whale Underwater (37209287981).jpg"
+            }
+          ]
+        },
+        {
+          "say": "이 사실을 꼭 기억해 두십시오. 저 아래 사는 동물들에게는, 이게 목숨이 걸린 문제가 되거든요.",
+          "image": "File:Expl5475.jpg",
+          "cuts": [
+            {
+              "image": "File:Humpback anglerfish.png",
+              "where": "심해 아귀 그림"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "햇빛이 약해지는 선",
+      "lines": [
+        {
+          "say": "창밖이 파랑에서 남색으로, 남색에서 검정으로 넘어갑니다. 눈앞에 있는 손도 점점 흐릿해지죠.",
+          "image": "File:0b4a8510 by vitaly sokol-dbw3sol.jpg",
+          "cuts": [
+            {
+              "image": "File:HIHWNMS Humpback Whale Underwater (49530678743).jpg"
+            }
+          ]
+        },
+        {
+          "say": "수심 200미터. 햇빛으로 살아가는 식물의 세상은 여기서 끝납니다.",
+          "image": "File:Deep Discoverer Guayanilla Canyon 16 April 2015.png",
+          "where": "자료 사진 · 미국 해양대기청 무인 잠수정",
+          "step": 2
+        },
+        {
+          "say": "그런데 공기통만 메고 이 선을 넘어간 사람이 있습니다. 넘어간 정도가 아니라, 훨씬 더 내려갔습니다.",
+          "image": "File:TechDiving NOAA.jpg",
+          "where": "자료 사진 · 기술 잠수",
+          "cuts": [
+            {
+              "image": "File:Kakuk challenger-line-hires2.jpg"
+            }
+          ]
+        },
+        {
+          "say": "이집트의 잠수부 아흐메드 가브르. 2014년 홍해에서 그가 닿은 깊이는 332미터였습니다. 남산 서울타워를 세워도 꼭대기까지 잠기는 깊이죠.",
+          "image": "File:TechDiving NOAA.jpg",
+          "where": "자료 사진 · 기술 잠수",
+          "cuts": [
+            {
+              "image": "File:A massive humpback whale glides directly beneath the camera.jpg"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "332m",
+            "label": "공기통 잠수 세계 기록 · 2014년"
+          }
+        },
+        {
+          "say": "내려가는 데는 12분 남짓이 걸렸습니다. 라면 하나 끓여 먹을 시간이죠.",
+          "image": "File:Expl2100 - Flickr - NOAA Photo Library.jpg"
+        },
+        {
+          "say": "그런데 올라오는 데는 반나절이 넘게 걸렸습니다. 서두르면 몸속에 녹아든 기체가, 흔들어 딴 탄산음료처럼 거품이 되기 때문입니다.",
+          "image": "File:Expl1931 - Flickr - NOAA Photo Library.jpg",
+          "cuts": [
+            {
+              "image": "File:Marianas Trench Swim Call aboard USS Wayne E. Meyer (DDG 108) 170213-N-RM689-046.jpg"
+            }
+          ],
+          "chart": {
+            "kind": "bars",
+            "title": "내려갈 때와 올라올 때",
+            "items": [
+              {
+                "label": "내려갈 때",
+                "value": 0.2,
+                "text": "12분"
+              },
+              {
+                "label": "올라올 때",
+                "value": 13.6,
+                "text": "13시간 넘게"
+              }
+            ]
+          }
+        },
+        {
+          "say": "깊은 바다는 들어오는 건 허락해도, 나가는 건 쉽게 허락하지 않습니다.",
+          "image": "File:0b4a8510 by vitaly sokol-dbw4sol.jpg"
+        },
+        {
+          "say": "그럼 이 선 아래는 텅 비어 있을까요? 전쟁 중이던 사람들도 그렇게 생각했다가 깜짝 놀란 적이 있습니다.",
+          "image": "File:Deep Discoverer squid Puerto Rico 14 April 2015.png",
+          "cuts": [
+            {
+              "image": "File:Deep Discoverer rippled bedforms April 2015.png",
+              "where": "자료 사진 · 미국 해양대기청 무인 잠수정"
+            }
+          ]
+        },
+        {
+          "say": "제2차 세계대전 때, 잠수함을 찾으려고 바다에 소리를 쏘았더니 이상한 바닥이 나타났습니다. 있을 리 없는, 얕은 바닥이었죠.",
+          "image": "File:Bathyscaphe Trieste with USS Lewis (DE-535) over the Marianas Trench on 23 January 1960 (USN 710619).jpg",
+          "where": "자료 사진 · 1960년 미 해군 구축함",
+          "cuts": [
+            {
+              "image": "File:Deep Discoverer shipwreck Gulf of Mexico 16 May 2019.png",
+              "where": "자료 사진 · 멕시코만의 침몰선"
+            }
+          ]
+        },
+        {
+          "say": "더 이상한 건 그다음이었습니다. 밤이 되자, 그 바닥이 움직이기 시작했습니다.",
+          "image": "File:Bathyscaphe Trieste with USS Lewis (DE-535) over the Marianas Trench on 23 January 1960 (USN 710619).jpg",
+          "where": "자료 사진 · 1960년 미 해군 구축함",
+          "cuts": [
+            {
+              "image": "File:Deep Discoverer off Puerto Rico April 2015.png",
+              "where": "자료 사진 · 미국 해양대기청 무인 잠수정"
+            }
+          ]
+        },
+        {
+          "say": "정체는 바닥이 아니라 생물이었습니다. 소리를 튕겨 낼 만큼 빽빽하게 모인 물고기와 오징어, 새우 떼였죠.",
+          "image": "File:Deep Discoverer squid Puerto Rico 14 April 2015.png",
+          "cuts": [
+            {
+              "image": "File:Expn7516 (38827990355).jpg"
+            }
+          ]
+        },
+        {
+          "say": "이들은 낮에는 어둠 속에 숨어 있다가, 밤마다 먹이를 찾아 위로 올라옵니다. 무게로 따지면 지구에서 가장 큰 이동입니다.",
+          "image": "File:Benthocodon hyalinus Chukchi Borderlands.jpg",
+          "cuts": [
+            {
+              "image": "File:Expl2182 (9734084945).jpg"
+            }
+          ]
+        },
+        {
+          "say": "매일 밤, 당신이 잠든 사이에 벌어지는 일입니다.",
+          "image": "File:Bioluminescence in San Diego.jpg",
+          "where": "자료 사진 · 빛나는 파도, 미국 샌디에이고"
+        }
+      ]
+    },
+    {
+      "title": "스스로 빛나는 세계",
+      "lines": [
+        {
+          "say": "이제 잠수정의 불을 꺼 보겠습니다. 아무것도 보이지 않습니다.",
+          "image": "File:Expn7516 (38827990355).jpg"
+        },
+        {
+          "say": "그런데 저 멀리서, 파란 점 하나가 깜빡입니다. 하나, 둘, 그리고 수십 개.",
+          "image": "File:Hatchetfish bioluminescence.jpg",
+          "where": "빛을 내는 도끼고기",
+          "cuts": [
+            {
+              "image": "File:Expl2337 - Flickr - NOAA Photo Library.jpg"
+            }
+          ]
+        },
+        {
+          "say": "수심 1,000미터. 햇빛은 여기까지도 닿지 못합니다. 한낮에도, 한여름에도 영원한 밤이죠.",
+          "image": "File:Expl2337 - Flickr - NOAA Photo Library.jpg",
+          "cuts": [
+            {
+              "image": "File:Hatchetfish bioluminescence.jpg",
+              "where": "빛을 내는 도끼고기"
+            }
+          ],
+          "step": 3
+        },
+        {
+          "say": "그래서 이곳의 동물들은, 직접 빛을 만들기로 했습니다.",
+          "image": "File:Expl2336 - Flickr - NOAA Photo Library.jpg"
+        },
+        {
+          "say": "미국 연구진이 17년 동안 찍은 영상에서 물속을 떠다니는 동물을 세어 보니, 넷 중 셋이 빛을 낼 수 있었습니다.",
+          "image": "File:Expl2335 - Flickr - NOAA Photo Library.jpg",
+          "cuts": [
+            {
+              "image": "File:Benthocodon hyalinus Chukchi Borderlands.jpg"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "4분의 3",
+            "label": "빛을 낼 수 있는 물속 동물 · 몬터레이만 연구소"
+          }
+        },
+        {
+          "say": "여기서 빛나는 건 특별한 재주가 아닙니다. 못 빛나는 쪽이 이상한 거죠.",
+          "image": "File:Hydromedusa genus Crossota Puerto Rico 13 April 2025.png"
+        },
+        {
+          "say": "어떤 빛은 미끼입니다. 깜깜한 곳에서 작은 불빛을 따라간 물고기는, 불빛 뒤의 이빨을 보지 못합니다.",
+          "image": "File:Fish4105 - Flickr - NOAA Photo Library.jpg",
+          "where": "용물고기의 발광 미끼",
+          "cuts": [
+            {
+              "image": "File:Humpback anglerfish.png",
+              "where": "심해 아귀 그림"
+            }
+          ]
+        },
+        {
+          "say": "어떤 빛은 변장입니다. 배에서 희미한 빛을 내서, 아래에서 올려다보는 적에게 자기 그림자를 지워 버리죠.",
+          "image": "File:Expl2336 - Flickr - NOAA Photo Library.jpg",
+          "cuts": [
+            {
+              "image": "File:Expl2335 - Flickr - NOAA Photo Library.jpg"
+            }
+          ]
+        },
+        {
+          "say": "그럼 빛을 못 내는 동물은 어떻게 숨을까요? 여기서, 아까 기억해 두라고 한 것이 나옵니다.",
+          "image": "File:Expl5475.jpg",
+          "cuts": [
+            {
+              "image": "File:MARUM Tiere 01 HiRes.jpg"
+            }
+          ]
+        },
+        {
+          "say": "빨간색입니다. 빨간빛이 닿지 않는 이곳에서, 빨간 몸은 검은 몸과 똑같습니다.",
+          "image": "File:Expl0393 - Flickr - NOAA Photo Library.jpg",
+          "cuts": [
+            {
+              "image": "File:Expl5493.jpg"
+            }
+          ]
+        },
+        {
+          "say": "당신의 조명 앞에서는 불타는 듯 새빨갛지만, 불을 끄는 순간 이 동물은 세상에서 사라집니다.",
+          "image": "File:Benthoctopus.jpg",
+          "cuts": [
+            {
+              "image": "File:Enypniastes eximia Puerto Rico.jpg"
+            }
+          ]
+        },
+        {
+          "say": "어쩌면 이 해파리는, 당신을 만나기 전까지 한 번도 빨간색이었던 적이 없는지도 모릅니다.",
+          "image": "File:Hydromedusa genus Crossota Puerto Rico 13 April 2025.png",
+          "cuts": [
+            {
+              "image": "File:Expl0393 - Flickr - NOAA Photo Library.jpg"
+            }
+          ]
+        },
+        {
+          "say": "지금 창문에 걸리는 힘은, 손톱만 한 넓이에 약 100킬로그램입니다. 손톱 위에 씨름 선수 한 명이 올라선 셈이죠.",
+          "image": "File:Expl1846 - Flickr - NOAA Photo Library.jpg",
+          "where": "자료 사진 · 잠수정의 창",
+          "cuts": [
+            {
+              "image": "File:Expl1874 - Flickr - NOAA Photo Library.jpg",
+              "where": "자료 사진 · 유인 잠수정 앨빈호"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "끓지 않는 물",
+      "lines": [
+        {
+          "say": "그런데 이 어둠 속으로, 숨을 참고 내려오는 동물이 있습니다. 당신처럼 공기를 마시는 포유류입니다.",
+          "image": "File:0b4a8510 by vitaly sokol-dbw4sol.jpg",
+          "cuts": [
+            {
+              "image": "File:0b4a8510 by vitaly sokol-dbw12sol.jpg"
+            }
+          ]
+        },
+        {
+          "say": "향유고래입니다. 먹이를 찾아, 빛도 없는 곳까지 곤두박질치죠.",
+          "image": "File:0b4a8510 by vitaly sokol-dbw3sol.jpg"
+        },
+        {
+          "say": "그러나 챔피언은 따로 있습니다. 민부리고래라는 조용한 고래입니다.",
+          "image": "File:Cuvier’s Beaked Whale (Ziphius cavirostris).jpg",
+          "where": "민부리고래"
+        },
+        {
+          "say": "과학자들이 몸에 기록 장치를 붙여 봤더니, 2,992미터까지 내려갔습니다. 한라산을 통째로 넣고도 1킬로미터가 남는 깊이입니다.",
+          "image": "File:Cuvier’s Beaked Whale (Ziphius cavirostris).jpg",
+          "where": "민부리고래",
+          "cuts": [
+            {
+              "image": "File:0b4a8510 by vitaly sokol-dbw9sol.jpg"
+            }
+          ],
+          "chart": {
+            "kind": "bars",
+            "title": "얼마나 깊을까",
+            "items": [
+              {
+                "label": "한라산 높이",
+                "value": 1947,
+                "text": "1,947m"
+              },
+              {
+                "label": "민부리고래의 잠수",
+                "value": 2992,
+                "text": "2,992m"
+              }
+            ]
+          }
+        },
+        {
+          "say": "가장 긴 잠수는 두 시간을 훌쩍 넘겼습니다. 영화 한 편이 끝날 때까지 숨을 참은 겁니다.",
+          "image": "File:0b4a8510 by vitaly sokol-dbw9sol.jpg",
+          "cuts": [
+            {
+              "image": "File:0b4a8510 by vitaly sokol-dbw12sol.jpg"
+            }
+          ]
+        },
+        {
+          "say": "수심 2,500미터. 창밖에 갑자기 검은 연기가 보입니다. 바다 밑에서, 연기가 나고 있습니다.",
+          "image": "File:MARUM Schwarzer Raucher.jpg",
+          "cuts": [
+            {
+              "image": "File:Sully Vent.jpg"
+            }
+          ],
+          "step": 4
+        },
+        {
+          "say": "굴뚝에서 뿜어져 나오는 건 연기가 아니라 물입니다. 온도는 약 400도. 납도 녹일 만큼 뜨거운 물이죠.",
+          "image": "File:Cheminée hydrothermale active (Ifremer 00702-81415).jpg",
+          "cuts": [
+            {
+              "image": "File:Expl1373 - Flickr - NOAA Photo Library.jpg"
+            }
+          ]
+        },
+        {
+          "say": "냄비 속 물은 100도면 끓습니다. 그런데 이 물은 네 배나 뜨거운데도 끓지 않습니다.",
+          "image": "File:Chimney-hires.jpg",
+          "cuts": [
+            {
+              "image": "File:Five towers hirez.jpg"
+            }
+          ]
+        },
+        {
+          "say": "위에서 누르는 바닷물이 너무 무거워서, 물이 수증기로 부풀 틈조차 주지 않기 때문입니다.",
+          "image": "File:Expl1373 - Flickr - NOAA Photo Library.jpg",
+          "cuts": [
+            {
+              "image": "File:Chimney-hires.jpg"
+            }
+          ]
+        },
+        {
+          "say": "1977년, 과학자들이 잠수정을 타고 이런 곳을 처음 찾아갔습니다. 찾던 건 뜨거운 물이었지, 생물이 아니었죠.",
+          "image": "File:Expl1190 - Flickr - NOAA Photo Library.jpg",
+          "where": "자료 사진 · 유인 잠수정 앨빈호",
+          "cuts": [
+            {
+              "image": "File:Alvin (DSV-2) and Atlantis II(1).jpg",
+              "where": "자료 사진 · 유인 잠수정 앨빈호"
+            }
+          ]
+        },
+        {
+          "say": "그런데 창밖에 정원이 있었습니다. 사람 키만 한 관벌레들이 붉은 꽃처럼 피어 있었죠.",
+          "image": "File:Riftia tube worms Galapagos 2011.jpg",
+          "cuts": [
+            {
+              "image": "File:Riftia tube worm colony Galapagos 2011.jpg"
+            }
+          ]
+        },
+        {
+          "say": "입도 없고, 위장도 없습니다. 몸속에 사는 세균이, 땅속에서 나온 독한 물질로 밥을 지어 줍니다.",
+          "image": "File:Campagne HOT - Faune abyssale sur des vers géants (Riftia Pachyptila) (Ifremer 00530-64220 - 52391).jpg",
+          "cuts": [
+            {
+              "image": "File:Campagne HOT - Faune abyssale sur des vers géants (Riftia Pachyptila) (Ifremer 00530-64220 - 52392).jpg"
+            }
+          ]
+        },
+        {
+          "say": "햇빛이 없으면 생태계도 없다. 그때까지의 상식이, 이 깊이에서 무너졌습니다.",
+          "image": "File:MARUM Schwarzer Raucher Fauna.jpg",
+          "cuts": [
+            {
+              "image": "File:Dense mass of anomuran crab Kiwa around deep-sea hydrothermal vent.jpg"
+            }
+          ]
+        },
+        {
+          "say": "일부 과학자들은 지구의 첫 생명도 이런 굴뚝 곁에서 시작됐을지 모른다고 봅니다. 아직은 가설이죠.",
+          "image": "File:Five towers hirez.jpg",
+          "cuts": [
+            {
+              "image": "File:MARUM-HTQ-08-HiRes.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "타이타닉",
+      "lines": [
+        {
+          "say": "다시 내려갑니다. 창밖에는 아무것도 없습니다. 한참 동안, 정말 아무것도 없습니다.",
+          "image": "File:Deep Discoverer ferromanganese nodules North Atlantic 2021.png",
+          "where": "자료 사진 · 미국 해양대기청 무인 잠수정",
+          "cuts": [
+            {
+              "image": "File:Benthocodon hyalinus.jpg"
+            }
+          ]
+        },
+        {
+          "say": "그러다 조명 끝에, 자연이 만들지 않은 선 하나가 걸립니다.",
+          "image": "File:Deep Discoverer shipwreck Gulf of Mexico 16 May 2019.png",
+          "where": "자료 사진 · 멕시코만의 침몰선"
+        },
+        {
+          "say": "수심 약 3,800미터. 타이타닉입니다.",
+          "image": "File:Titanic wreck bow.jpg",
+          "step": 5
+        },
+        {
+          "say": "1912년 봄, 세상에서 가장 큰 배가 이 바닥까지 가라앉았습니다. 그리고 73년 동안, 정확히 어디 있는지 아무도 몰랐죠.",
+          "image": "File:RMS Titanic 3.jpg",
+          "where": "타이타닉호, 1912년",
+          "cuts": [
+            {
+              "image": "File:The Black Sea is blue (AP4P0834) (11194872836).jpg"
+            }
+          ]
+        },
+        {
+          "say": "마침내 카메라가 배를 찾아냈습니다. 선장의 방에는, 욕조가 아직 그 자리에 있었습니다.",
+          "image": "File:Captain Smith's bathroom.jpg"
+        },
+        {
+          "say": "그런데 이 배는 지금, 먹히고 있습니다.",
+          "image": "File:Detached rusticles hires.jpg"
+        },
+        {
+          "say": "범인은 쇠를 먹는 세균입니다. 고드름처럼 늘어진 저 녹 덩어리가, 바로 세균들의 집이죠.",
+          "image": "File:Detached rusticles hires.jpg",
+          "cuts": [
+            {
+              "image": "File:Captain Smith's bathroom.jpg"
+            }
+          ]
+        },
+        {
+          "say": "그중에는 이 배에서 처음 발견된 종도 있습니다. 이름은 할로모나스 티타니카이. 배의 이름을 그대로 물려받았습니다.",
+          "image": "File:Neocrinus decorus.jpg",
+          "cuts": [
+            {
+              "image": "File:Expl2140 (9664132717).jpg"
+            }
+          ]
+        },
+        {
+          "say": "가라앉지 않는 배라고 불리던 타이타닉을, 눈에 보이지도 않는 생물이 천천히 지워 가고 있는 겁니다.",
+          "image": "File:RMS Titanic 3.jpg",
+          "where": "타이타닉호, 1912년",
+          "cuts": [
+            {
+              "image": "File:Expl0355 - Flickr - NOAA Photo Library.jpg",
+              "where": "자료 사진 · 바다 밑 관측 장비"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "눈 내리는 평원",
+      "lines": [
+        {
+          "say": "이번에는 창밖에 눈이 내립니다. 잘못 본 게 아닙니다. 하얀 눈송이가 쉬지 않고 떨어집니다.",
+          "image": "File:Marinesnow-splash.jpg",
+          "cuts": [
+            {
+              "image": "File:Cheminée hydrothermale sous une pluie de neige marine (Ifremer 00401-51200).jpg"
+            }
+          ]
+        },
+        {
+          "say": "바다 눈이라고 부릅니다. 죽은 플랑크톤과 배설물, 먼지가 엉겨 붙은 덩어리죠. 낭만은 여기까지입니다.",
+          "image": "File:Cheminée hydrothermale sous une pluie de neige marine (Ifremer 00401-51200).jpg",
+          "cuts": [
+            {
+              "image": "File:Marinesnow-splash.jpg"
+            }
+          ]
+        },
+        {
+          "say": "어떤 눈송이는 바닥에 닿기까지 몇 주가 걸립니다. 당신이 보는 저 눈은, 지난달의 바다 표면인 셈입니다.",
+          "image": "File:Expl6397 (9734406439).jpg",
+          "cuts": [
+            {
+              "image": "File:The Black Sea is blue (AP4P0834) (11194872836).jpg"
+            }
+          ]
+        },
+        {
+          "say": "이 아래 동물 대부분은 이 눈을 먹고 삽니다. 위층 식탁에서 떨어진 부스러기로 버티는 겁니다.",
+          "image": "File:Expl5493.jpg",
+          "cuts": [
+            {
+              "image": "File:Enypniastes eximia Puerto Rico.jpg"
+            }
+          ]
+        },
+        {
+          "say": "가끔은 잔치가 열립니다. 고래 한 마리가 통째로 떨어지는 날이죠.",
+          "image": "File:Whalefall hires.jpg"
+        },
+        {
+          "say": "살이 사라지고 뼈만 남아도 잔치는 끝나지 않습니다. 그 뼈에 기대어 온갖 동물이 수십 년을 살아갑니다.",
+          "image": "File:MBNMS Whale Fall Octopuses (49050941487).jpg",
+          "where": "미국 몬터레이만의 고래 뼈",
+          "cuts": [
+            {
+              "image": "File:Whalefall hires.jpg"
+            }
+          ]
+        },
+        {
+          "say": "수심 6,000미터. 끝이 보이지 않는 평원입니다.",
+          "image": "File:2015-04-14 18-20-14 Sonne SO239 157ROV11 Logo original.jpg",
+          "step": 6
+        },
+        {
+          "say": "바닥에 검은 감자 같은 것이 잔뜩 깔려 있습니다. 그냥 돌일까요?",
+          "image": "File:2015-04-02 00-29-58 sonne so239 082rov06 nurlogo original(1).jpg",
+          "cuts": [
+            {
+              "image": "File:Cook-Islands nodule 0.jpg"
+            }
+          ]
+        },
+        {
+          "say": "망간단괴라는 금속 덩어리입니다. 상어 이빨이나 조개껍데기 한 조각을 씨앗 삼아, 조금씩 자랍니다.",
+          "image": "File:2015-09-09 19-00-51 Sonne SO242-2 176 Logo original(1).jpg",
+          "where": "무인 잠수정이 집은 망간단괴",
+          "cuts": [
+            {
+              "image": "File:Coupe transversale d'un nodule polymétallique (Ifremer 00562-67399).jpg",
+              "where": "망간단괴를 자른 면"
+            }
+          ]
+        },
+        {
+          "say": "자라는 속도가 기가 막힙니다. 느린 것은 백만 년에 몇 밀리미터. 당신 손톱이 한 달 동안 자라는 만큼을, 백만 년에 걸쳐 자랍니다.",
+          "image": "File:Nodules polymétalliques (Ifremer 00968-108015 - 57008).jpg",
+          "cuts": [
+            {
+              "image": "File:Coupe transversale d'un nodule polymétallique (Ifremer 00562-67399).jpg",
+              "where": "망간단괴를 자른 면"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "몇 mm",
+            "label": "느린 망간단괴가 백만 년 동안 자라는 두께"
+          }
+        },
+        {
+          "say": "창밖의 저 감자 한 알은, 인류가 나타나기 훨씬 전부터 저 자리에 놓여 있었는지도 모릅니다.",
+          "image": "File:2015-03-25 23-17-04 sonne so239 041rov03 nurlogo original(1).jpg",
+          "cuts": [
+            {
+              "image": "File:2019-05-13 22-18-17 Sonne SO268-2 193ROV30 OnlyLogo klein original(1).jpg"
+            }
+          ]
+        },
+        {
+          "say": "그 위로 하얀 유령 같은 문어가 헤엄쳐 갑니다. 귀처럼 생긴 지느러미 때문에, 덤보라고 부르죠.",
+          "image": "File:Grimpoteuthis bathynectes.jpg",
+          "cuts": [
+            {
+              "image": "File:Dumbo-hires.jpg"
+            }
+          ]
+        },
+        {
+          "say": "여기가 바다의 바닥일까요? 대부분의 바다에서는 그렇습니다. 하지만 어떤 곳에는, 바닥에 틈이 나 있습니다.",
+          "image": "File:Mar22-1-hires.jpg",
+          "cuts": [
+            {
+              "image": "File:2015-04-14 18-20-14 Sonne SO239 157ROV11 Logo original.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "물고기의 끝",
+      "lines": [
+        {
+          "say": "해구입니다. 지구의 껍질 한 장이 다른 한 장 밑으로 파고들면서 생긴, 길고 깊은 골짜기죠.",
+          "image": "File:Pseudoliparis swirei in Mariana Trench map.jpg",
+          "where": "마리아나 해구 깊이 지도",
+          "cuts": [
+            {
+              "image": "File:Deep Discoverer ferromanganese nodules North Atlantic 2021.png",
+              "where": "자료 사진 · 미국 해양대기청 무인 잠수정"
+            }
+          ]
+        },
+        {
+          "say": "당신이 들어가는 틈은 마리아나 해구. 서울에서 직선으로 약 3,300킬로미터, 괌에서 멀지 않은 바다 밑입니다.",
+          "image": "File:Marianas Trench Swim Call aboard USS Wayne E. Meyer (DDG 108) 170213-N-RM689-322.jpg",
+          "cuts": [
+            {
+              "image": "File:Pseudoliparis swirei in Mariana Trench map.jpg",
+              "where": "마리아나 해구 깊이 지도"
+            }
+          ],
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 19,
+              "lon": 136,
+              "span": 72
+            },
+            "pins": [
+              {
+                "name": "서울",
+                "lat": 37.57,
+                "lon": 126.98
+              },
+              {
+                "name": "챌린저 해연",
+                "lat": 11.37,
+                "lon": 142.59
+              }
+            ],
+            "line": {
+              "from": {
+                "name": "서울",
+                "lat": 37.57,
+                "lon": 126.98
+              },
+              "to": {
+                "name": "챌린저 해연",
+                "lat": 11.37,
+                "lon": 142.59
+              },
+              "label": "약 3,300km"
+            }
+          }
+        },
+        {
+          "say": "여기서부터 물고기가 점점 사라집니다. 몸을 이루는 단백질이, 이 압력에서는 제 모양을 지키지 못하거든요.",
+          "image": "File:Expl6396 (9737645228).jpg",
+          "cuts": [
+            {
+              "image": "File:Expl6389 (9737643762).jpg"
+            }
+          ]
+        },
+        {
+          "say": "그래서 깊이 사는 물고기일수록 몸속에 특별한 물질을 채웁니다. 단백질이 찌그러지지 않게 받쳐 주는 버팀목이죠.",
+          "image": "File:Campagne BIOZAIRE 2 - Poisson trépied ou poisson tripode (Ifremer 00574-68561).jpg",
+          "cuts": [
+            {
+              "image": "File:Ipnops meadi.jpg"
+            }
+          ]
+        },
+        {
+          "say": "문제는 그 버팀목에도 한계가 있다는 겁니다. 과학자들의 계산으로는 8,400미터쯤. 그 아래로는 물고기가 살 수 없다는 뜻입니다.",
+          "image": "File:Chimère sur le site hydrothermal Lucky Strike (Ifremer 00544-65545).jpg",
+          "cuts": [
+            {
+              "image": "File:MARUM Tiere 01 HiRes.jpg"
+            }
+          ]
+        },
+        {
+          "say": "정말일까요? 과학자들은 미끼를 단 카메라를 해구 속으로 떨어뜨렸습니다.",
+          "image": "File:Expl0355 - Flickr - NOAA Photo Library.jpg",
+          "where": "자료 사진 · 바다 밑 관측 장비",
+          "cuts": [
+            {
+              "image": "File:Deep Discoverer manipulator arm NOAAS Okeanos Explorer (R 337) 25 April 2015.png",
+              "where": "자료 사진 · 미국 해양대기청 무인 잠수정"
+            }
+          ]
+        },
+        {
+          "say": "8,336미터. 일본 앞바다의 깊은 해구에서, 작은 물고기 한 마리가 카메라 앞을 지나갔습니다.",
+          "image": "File:Liparidae (10.1007-s12526-022-01294-0) Figure 8.png",
+          "where": "꼼치류 · 칠레 앞바다 6,025m",
+          "cuts": [
+            {
+              "image": "File:Expl6397 (9734406439).jpg"
+            }
+          ],
+          "step": 7
+        },
+        {
+          "say": "이빨이 무시무시한 괴물이었을까요? 아닙니다.",
+          "image": "File:Expl2182 (9734084945).jpg"
+        },
+        {
+          "say": "올챙이처럼 생긴, 말랑말랑한 꼼치였습니다. 그것도 어린 녀석이었죠.",
+          "image": "File:Pseudoliparis swirei.png",
+          "where": "마리아나 해구의 꼼치"
+        },
+        {
+          "say": "가장 단단한 놈이 아니라, 가장 말랑한 놈이 이긴 겁니다.",
+          "image": "File:Pseudoliparis swirei.png",
+          "where": "마리아나 해구의 꼼치"
+        },
+        {
+          "say": "이보다 아래에서는, 아직 어떤 물고기도 카메라에 찍힌 적이 없습니다. 당신은 지금 물고기의 끝을 지나고 있습니다.",
+          "image": "File:Expn0031 (14318884118).jpg",
+          "cuts": [
+            {
+              "image": "File:Deep Discoverer Guayanilla Canyon 16 April 2015.png",
+              "where": "자료 사진 · 미국 해양대기청 무인 잠수정"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "바닥",
+      "lines": [
+        {
+          "say": "9,000미터쯤에서 갑자기, 쾅 하는 소리가 들립니다. 창에 금이 가는 소리입니다.",
+          "image": "File:Bathyscaphe Trieste sphere.jpg",
+          "where": "트리에스테호의 조종실"
+        },
+        {
+          "say": "당신의 잠수정은 괜찮습니다. 이건 1960년, 처음으로 여기를 지나가던 두 사람이 들은 소리입니다.",
+          "image": "File:Bathyscaphe Trieste.jpg",
+          "where": "트리에스테호",
+          "cuts": [
+            {
+              "image": "File:Bathyscaphe Trieste with USS Lewis (DE-535) over the Marianas Trench, 23 January 1960 (NH 96797).jpg",
+              "where": "1960년 1월 23일 · 잠수 직전의 트리에스테호"
+            }
+          ]
+        },
+        {
+          "say": "트리에스테호에 탄 자크 피카르와 돈 월시. 바깥쪽 창 하나에 금이 갔는데도, 두 사람은 계속 내려갔습니다.",
+          "image": "File:USN 1044872 Bathyscaphe Trieste.tif",
+          "where": "돈 월시와 트리에스테호 승조원",
+          "cuts": [
+            {
+              "image": "File:Bathyscaphe Trieste sphere.jpg",
+              "where": "트리에스테호의 조종실"
+            }
+          ]
+        },
+        {
+          "say": "거의 다섯 시간 만에 바닥에 닿았고, 고작 20분을 머물렀습니다. 그리고 50년 넘게, 그 바닥에 다시 간 사람은 없었습니다.",
+          "image": "File:Bathyscaphe Trieste with USS Lewis (DE-535) over the Marianas Trench, 23 January 1960 (NH 96797).jpg",
+          "where": "1960년 1월 23일 · 잠수 직전의 트리에스테호",
+          "cuts": [
+            {
+              "image": "File:Don Walsh and James Cameron in front of the Bathyscaph Trieste.jpg",
+              "where": "제임스 캐머런과 돈 월시(오른쪽)"
+            }
+          ]
+        },
+        {
+          "say": "10,935미터. 챌린저 해연. 더 내려갈 곳이 없습니다.",
+          "image": "File:Deep Discoverer seabed Puerto Rico 11 April 2025.png",
+          "where": "자료 사진 · 미국 해양대기청 무인 잠수정",
+          "step": 8
+        },
+        {
+          "say": "이제 손톱만 한 넓이를 누르는 힘이 1톤을 넘습니다. 손톱 하나 위에, 승용차 한 대가 올라선 겁니다.",
+          "image": "File:Bathyscaphe Trieste.jpg",
+          "where": "트리에스테호",
+          "cuts": [
+            {
+              "image": "File:Deep Discoverer recovery NOAAS Okeanos Explorer (R 337) April 2015.png",
+              "where": "자료 사진 · 미국 해양대기청 무인 잠수정"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "1톤",
+            "label": "손톱만 한 넓이(1㎠)를 누르는 힘"
+          }
+        },
+        {
+          "say": "에베레스트를 이 바닥에 세워도, 꼭대기는 수면에서 2킬로미터나 아래에 잠깁니다.",
+          "image": "File:Everest.jpg",
+          "cuts": [
+            {
+              "image": "File:Alpenglow on Everest.jpg"
+            }
+          ],
+          "chart": {
+            "kind": "bars",
+            "title": "에베레스트를 세워 보면",
+            "items": [
+              {
+                "label": "에베레스트",
+                "value": 8849,
+                "text": "8,849m"
+              },
+              {
+                "label": "챌린저 해연",
+                "value": 10935,
+                "text": "10,935m"
+              }
+            ]
+          }
+        },
+        {
+          "say": "이런 곳에 생물이 있을까요? 그런데 조명 앞으로, 무언가 톡톡 튀어 갑니다.",
+          "image": "File:Deep Discoverer muddy ooze 27 April 2015.png"
+        },
+        {
+          "say": "옆새우입니다. 이 바닥에 사는 한 종은, 진흙에서 알루미늄을 뽑아 껍데기에 두른다는 연구가 있습니다.",
+          "image": "File:Eurythenes plasticus (10.11646-zootaxa.4748.1.9) Figure 4 (cropped-female).jpg",
+          "where": "마리아나 해구 6,865m의 옆새우",
+          "cuts": [
+            {
+              "image": "File:Deep Discoverer muddy ooze 27 April 2015.png"
+            }
+          ]
+        },
+        {
+          "say": "압력에 녹아 버릴 껍데기를, 금속 막으로 지키는 겁니다. 말하자면 갑옷을 입은 새우죠.",
+          "image": "File:Eurythenes plasticus (10.11646-zootaxa.4748.1.9) Figure 4 (cropped-male).jpg",
+          "where": "마리아나 해구 6,010m의 옆새우"
+        },
+        {
+          "say": "그리고 이제, 거기 있어서는 안 될 물건을 볼 차례입니다.",
+          "image": "File:Deep Discoverer in deep water off Puerto Rico April 2015.png",
+          "where": "자료 사진 · 미국 해양대기청 무인 잠수정"
+        },
+        {
+          "say": "지구에서 가장 깊은 해구, 10,898미터. 카메라에 찍힌 것은 비닐봉지였습니다.",
+          "image": "File:Deep Discoverer manipulator arm NOAAS Okeanos Explorer (R 337) 25 April 2015.png",
+          "where": "자료 사진 · 미국 해양대기청 무인 잠수정",
+          "cuts": [
+            {
+              "image": "File:Deep Discoverer recovery NOAAS Okeanos Explorer (R 337) April 2015.png",
+              "where": "자료 사진 · 미국 해양대기청 무인 잠수정"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "비닐봉지",
+            "label": "마리아나 해구 10,898m에서 확인"
+          }
+        },
+        {
+          "say": "그걸로 끝이 아닙니다. 이 해구에서 새로 발견된 옆새우의 배 속에서, 가느다란 실 한 가닥이 나왔습니다. 페트병과 비슷한 플라스틱이었습니다.",
+          "image": "File:Eurythenes plasticus (10.11646-zootaxa.4748.1.9) Figure 3.jpg",
+          "where": "옆새우 배 속에서 나온 미세 플라스틱",
+          "cuts": [
+            {
+              "image": "File:Eurythenes plasticus (10.11646-zootaxa.4748.1.9) Figure 4 (cropped-female).jpg",
+              "where": "마리아나 해구 6,865m의 옆새우"
+            }
+          ]
+        },
+        {
+          "say": "과학자들은 이 새로운 동물에게 이런 이름을 붙였습니다. 에우리테네스 플라스티쿠스. 플라스틱에서 따온 이름이죠.",
+          "image": "File:Eurythenes plasticus (10.11646-zootaxa.4748.1.9) Figure 3.jpg",
+          "where": "옆새우 배 속에서 나온 미세 플라스틱",
+          "cuts": [
+            {
+              "image": "File:Eurythenes plasticus (10.11646-zootaxa.4748.1.9) Figure 4 (cropped-male).jpg",
+              "where": "마리아나 해구 6,010m의 옆새우"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "플라스티쿠스",
+            "label": "플라스틱에서 따온 새 종의 이름 · 2020년"
+          }
+        },
+        {
+          "say": "인류가 거의 가 본 적 없는 곳에, 인류의 쓰레기는 이미 도착해 있었던 겁니다.",
+          "image": "File:Blue ocean surface (Unsplash).jpg",
+          "cuts": [
+            {
+              "image": "File:Marianas Trench Swim Call aboard USS Wayne E. Meyer (DDG 108) 170213-N-RM689-046.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "다시 위로",
+      "lines": [
+        {
+          "say": "이제 올라갑니다. 검은 물이 남색이 되고, 남색이 다시 파랑이 됩니다.",
+          "image": "File:HIHWNMS Humpback Whale Underwater (49530678743).jpg",
+          "cuts": [
+            {
+              "image": "File:Humpback Whale underwater shot.jpg"
+            }
+          ]
+        },
+        {
+          "say": "달에 발을 디딘 사람은 열두 명입니다. 이 바닥에 다녀온 사람도, 2022년까지 겨우 스물일곱 명이었습니다.",
+          "image": "File:Photo of Dr. Dawn Wright with Snoopy at Challenger Deep 071222 in the submersible DSV Limiting Factor.jpg",
+          "where": "2022년 · 챌린저 해연의 던 라이트",
+          "cuts": [
+            {
+              "image": "File:Don Walsh and James Cameron in front of the Bathyscaph Trieste.jpg",
+              "where": "제임스 캐머런과 돈 월시(오른쪽)"
+            }
+          ],
+          "chart": {
+            "kind": "bars",
+            "title": "직접 가 본 사람",
+            "items": [
+              {
+                "label": "달 표면",
+                "value": 12,
+                "text": "12명"
+              },
+              {
+                "label": "바다의 가장 깊은 바닥",
+                "value": 27,
+                "text": "27명 (2022년)"
+              }
+            ]
+          }
+        },
+        {
+          "say": "깊은 바다의 바닥 가운데 사람이 눈으로 본 곳은, 전체의 0.001퍼센트도 안 됩니다. 축구장에서 종이 한 장만큼만 들춰 본 셈이죠.",
+          "image": "File:Cook-Islands nodule 0.jpg",
+          "cuts": [
+            {
+              "image": "File:MARUM sea anemone.jpg"
+            }
+          ]
+        },
+        {
+          "say": "그러니 오늘 당신이 지나온 풍경은, 바다가 숨기고 있는 것의 첫 장면쯤 됩니다.",
+          "image": "File:MARUM sea anemone.jpg",
+          "cuts": [
+            {
+              "image": "File:Mar22-1-hires.jpg"
+            }
+          ]
+        },
+        {
+          "say": "마지막으로 하나만 묻겠습니다. 정말로 이 잠수정에 탈 수 있다면, 당신은 어디서 멈추시겠습니까?",
+          "image": "File:Alvin (DSV-2) and Atlantis II(2).jpg",
+          "where": "자료 사진 · 유인 잠수정 앨빈호",
+          "cuts": [
+            {
+              "image": "File:Expl1931 - Flickr - NOAA Photo Library.jpg"
+            }
+          ]
+        },
+        {
+          "say": "타이타닉 앞에서 멈출지, 물고기의 끝까지 갈지, 아니면 바닥까지 갈지. 댓글로 남겨 주십시오.",
+          "image": "File:Detached rusticles hires.jpg",
+          "cuts": [
+            {
+              "image": "File:Alvin (DSV-2) and Atlantis II(1).jpg",
+              "where": "자료 사진 · 유인 잠수정 앨빈호"
+            }
+          ]
+        },
+        {
+          "say": "다음에는 반대로 가 보겠습니다. 하늘 위로, 끝까지.",
+          "image": "File:Alpenglow on Everest.jpg"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOAA Ocean Exploration: 바닷속 빛의 층",
+      "url": "https://oceanexplorer.noaa.gov/facts/light-distributed.html"
+    },
+    {
+      "title": "NOAA Ocean Exploration: 심해 동물은 왜 빨간색일까",
+      "url": "https://oceanexplorer.noaa.gov/facts/red-color.html"
+    },
+    {
+      "title": "기네스 세계 기록: 가장 깊은 스쿠버 잠수",
+      "url": "https://www.guinnessworldrecords.com/world-records/deepest-scuba-dive-male"
+    },
+    {
+      "title": "NOAA Ocean Exploration: 심해 산란층",
+      "url": "https://oceanexplorer.noaa.gov/facts/dsl.html"
+    },
+    {
+      "title": "Martini & Haddock (2017): 빛을 내는 동물의 비율",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5379559/"
+    },
+    {
+      "title": "Schorr 외 (2014): 민부리고래의 잠수 기록",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24670984/"
+    },
+    {
+      "title": "NOAA Ocean Service: 열수 분출구",
+      "url": "https://oceanservice.noaa.gov/facts/vents.html"
+    },
+    {
+      "title": "우즈홀 해양연구소: 1977년의 발견",
+      "url": "https://www.whoi.edu/feature/history-hydrothermal-vents/discovery/1977.html"
+    },
+    {
+      "title": "NOAA Ocean Today: 타이타닉 침몰지",
+      "url": "https://oceantoday.noaa.gov/fullmoon-titanicwrecksite/welcome.html"
+    },
+    {
+      "title": "NOAA Ocean Service: 바다 눈",
+      "url": "https://oceanservice.noaa.gov/facts/marinesnow.html"
+    },
+    {
+      "title": "NOAA Ocean Service: 고래 낙하",
+      "url": "https://oceanservice.noaa.gov/facts/whale-fall.html"
+    },
+    {
+      "title": "GEOMAR: 망간단괴",
+      "url": "https://www.geomar.de/en/discover/marine-resources/manganese-nodules"
+    },
+    {
+      "title": "런던 자연사박물관: 가장 깊은 곳에서 찍힌 물고기",
+      "url": "https://www.nhm.ac.uk/discover/news/2023/april/deepest-ever-fish-filmed-depth-8336-metres.html"
+    },
+    {
+      "title": "IEEE Spectrum: 돈 월시가 말하는 1960년 잠수",
+      "url": "https://spectrum.ieee.org/don-walsh-describes-the-trip-to-the-bottom-of-the-mariana-trench"
+    },
+    {
+      "title": "Wikipedia: Challenger Deep",
+      "url": "https://en.wikipedia.org/wiki/Challenger_Deep"
+    },
+    {
+      "title": "Kobayashi 외 (2019): 옆새우의 알루미늄 막",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6449124/"
+    },
+    {
+      "title": "Jamieson 외 (2019): 해구 옆새우와 미세 플라스틱",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6408374/"
+    },
+    {
+      "title": "Wikipedia: Eurythenes plasticus",
+      "url": "https://en.wikipedia.org/wiki/Eurythenes_plasticus"
+    },
+    {
+      "title": "Wikipedia: 챌린저 해연에 간 사람들",
+      "url": "https://en.wikipedia.org/wiki/List_of_people_who_descended_to_Challenger_Deep"
+    },
+    {
+      "title": "NPR (2025): 사람이 본 심해 바닥은 0.001%",
+      "url": "https://www.npr.org/2025/05/07/nx-s1-5387502/deep-seafloor-ocean-mapped-rhode-island"
+    }
+  ]
+}

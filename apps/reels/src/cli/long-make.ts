@@ -1,9 +1,10 @@
 /**
  * Long-form knowledge video (#767): script JSON → Commons photos + calm narration → 16:9 mp4,
  * cover still and a YouTube description with chapters, sources and photo credits.
- *   pnpm --filter reels long:make <script.json> [outDir] [--draft] [--look]
+ *   pnpm --filter reels long:make <script.json> [outDir] [--draft] [--look] [--at 0,2.5,5]
  */
-import { copyFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 import {
@@ -20,6 +21,7 @@ import {
 } from '../long/long.ts';
 import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
 import { coverClash } from '../long/cover.ts';
+import { eachLimit, keep } from '../long/keep.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { parseBoundaries, timeline } from '../voice.ts';
@@ -35,6 +37,12 @@ const VOICE = 'ko-KR-InJoonNeural';
 /** Breath between lines; a longer one before a chapter card. */
 const GAP = 0.35;
 const CHAPTER_PAUSE = 0.8;
+/** Voice connections open at once. */
+const SPEAKERS = 3;
+/** Photos and voice clips kept between runs. */
+const KEPT = join(homedir(), '.mingdom', 'long-kept');
+/** Raise when the licence or credit rules in commons.ts change, so kept photos are checked again. */
+const PHOTO_RULES = 1;
 
 const escapeXml = (s: string) =>
   s.replace(
@@ -45,7 +53,7 @@ const escapeXml = (s: string) =>
 /** Satellite crops and outlines for every region chart (#789), keyed like the lines. */
 async function regionsFor(s: LongScript, dir: string): Promise<Record<string, RegionData>> {
   const out: Record<string, RegionData> = {};
-  if (s.cover) {
+  if (s.cover?.map) {
     await mkdir(join(dir, 'img'), { recursive: true });
     out.hook = await regionData(s.cover.map, dir, 'img/map-hook.jpg');
     const clash = coverClash(out.hook.areas, s.cover.at);
@@ -68,7 +76,12 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
   const style = s.style ?? DEFAULT_STYLE;
   const maps = s.chapters.some((c) => c.lines.some((l) => l.chart?.kind === 'map'));
   const world = { key: WORLD.key, kind: 'photo' as const, image: WORLD.image };
-  for (const { key, kind, image } of [...shotsOf(s), ...(maps ? [world] : [])]) {
+  const cover = s.cover?.photo && { key: 'cover', kind: 'photo' as const, image: s.cover.photo };
+  for (const { key, kind, image } of [
+    ...shotsOf(s),
+    ...(maps ? [world] : []),
+    ...(cover ? [cover] : []),
+  ]) {
     let p = saved.get(image);
     if (!p) {
       const file = `img/${String(saved.size).padStart(3, '0')}`;
@@ -76,12 +89,24 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
         await copyFile(await sceneImage(scenePrompt(style, image)), join(dir, `${file}.jpg`));
         p = { file: `${file}.jpg`, credit: AI_CREDIT, ratio: SCENE_RATIO };
       } else {
-        const pick = await commonsPhoto(image, key === WORLD.key ? WORLD.width : LONG_VIDEO_WIDTH);
-        const res = await wiki(pick.url);
-        const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
-        if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${image}`);
-        await writeFile(join(dir, `${file}.${ext}`), Buffer.from(await res.arrayBuffer()));
-        p = { file: `${file}.${ext}`, credit: pick.credit, ratio: pick.ratio };
+        const width = key === WORLD.key ? WORLD.width : LONG_VIDEO_WIDTH;
+        const kept = await keep(
+          join(KEPT, 'photo'),
+          `${PHOTO_RULES}|${width}|${image}`,
+          async () => {
+            const pick = await commonsPhoto(image, width);
+            const res = await wiki(pick.url);
+            const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
+            if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${image}`);
+            return {
+              data: Buffer.from(await res.arrayBuffer()),
+              ext,
+              meta: { credit: pick.credit, ratio: pick.ratio },
+            };
+          },
+        );
+        await copyFile(kept.file, join(dir, `${file}.${kept.ext}`));
+        p = { file: `${file}.${kept.ext}`, ...kept.meta };
       }
       saved.set(image, p);
     }
@@ -90,34 +115,51 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
   return photos;
 }
 
+/** One line read aloud, kept by what is said and how. */
+async function speak(tts: () => Promise<MsEdgeTTS>, text: string, tmp: string) {
+  return keep(join(KEPT, 'voice'), `${VOICE}|${LONG_RATE}|${text}`, async () => {
+    await mkdir(tmp, { recursive: true });
+    const r = await (await tts()).toFile(tmp, escapeXml(text), { rate: LONG_RATE });
+    const words = r.metadataFilePath
+      ? parseBoundaries(JSON.parse(await readFile(r.metadataFilePath, 'utf8')))
+      : [];
+    const data = await readFile(r.audioFilePath);
+    await rm(tmp, { recursive: true, force: true });
+    if (!data.length || !words.length) throw new Error(`음성을 만들지 못했어요: ${text}`);
+    return { data, ext: 'mp3', meta: { words } };
+  });
+}
+
 async function narrate(s: LongScript, dir: string): Promise<Track> {
   await mkdir(join(dir, 'voice'), { recursive: true });
-  const tts = new MsEdgeTTS();
-  await tts.setMetadata(VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, {
-    wordBoundaryEnabled: true,
-  });
   const lines = linesOf(s);
-  const clips: Track['clips'] = [];
+  // One connection per worker, opened only when a line is not kept yet.
+  const open: Promise<MsEdgeTTS>[] = [];
+  const speaker = (w: number) => () =>
+    (open[w] ??= (async () => {
+      const tts = new MsEdgeTTS();
+      await tts.setMetadata(VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, {
+        wordBoundaryEnabled: true,
+      });
+      return tts;
+    })());
   const lengths: number[] = [];
+  let clips: Track['clips'];
   try {
-    for (const [i, l] of lines.entries()) {
-      const tmp = join(dir, 'voice', `tmp-${i}`);
-      await mkdir(tmp, { recursive: true });
-      const r = await tts.toFile(tmp, escapeXml(l.text), { rate: LONG_RATE });
+    clips = await eachLimit(lines, SPEAKERS, async (l, i, w) => {
+      const kept = await speak(speaker(w), l.text, join(dir, 'voice', `tmp-${i}`));
       const file = `voice/${String(i).padStart(3, '0')}.mp3`;
-      await rename(r.audioFilePath, join(dir, file));
-      const words = r.metadataFilePath
-        ? parseBoundaries(JSON.parse(await readFile(r.metadataFilePath, 'utf8')))
-        : [];
-      await rm(tmp, { recursive: true, force: true });
+      await copyFile(kept.file, join(dir, file));
+      const { words } = kept.meta;
       const nextIsChapter = /^c\d+$/.test(lines[i + 1]?.key ?? '');
       // A chapter title stays on screen a little longer than it takes to say.
       const hold = /^c\d+$/.test(l.key) ? 1.2 : 0;
-      lengths.push((words.at(-1)?.end ?? 1) + hold + (nextIsChapter ? CHAPTER_PAUSE : 0));
-      clips.push({ key: l.key, file, words, start: 0, end: 0 });
-    }
+      lengths[i] = words.at(-1)!.end + hold + (nextIsChapter ? CHAPTER_PAUSE : 0);
+      return { key: l.key, file, words, start: 0, end: 0 };
+    });
   } finally {
-    tts.close();
+    for (const tts of await Promise.allSettled(open))
+      if (tts.status === 'fulfilled') tts.value.close();
   }
   const placed = timeline(lengths, GAP);
   placed.forEach((p, i) => Object.assign(clips[i]!, p));
@@ -132,12 +174,12 @@ const LOOKS = 24;
 
 /**
  * `draft` skips the length/chapter/source minimums, to try the look on a short sample.
- * `look` saves still frames instead of the half-hour render, to check pictures first.
+ * `look` saves still frames instead of the half-hour render, to check pictures first; `at` picks the seconds.
  */
 export async function makeLong(
   s: LongScript,
   dir: string,
-  opts: { draft?: boolean; look?: boolean } = {},
+  opts: { draft?: boolean; look?: boolean; at?: number[] } = {},
 ) {
   const errs = [...checkLong(s), ...repeatErrors(s)].filter(
     (e) => !opts.draft || !/^(길이가|챕터가|참고 자료가|\d+단계)/.test(e),
@@ -148,15 +190,19 @@ export async function makeLong(
   const regions = await regionsFor(s, dir);
   const photos = await photosFor(s, dir);
   const track = await narrate(s, dir);
-  if (opts.look) {
+  if (opts.look || opts.at) {
     const charts = s.chapters.flatMap((c, ci) =>
       c.lines.flatMap((l, li) => (l.chart ? [`c${ci}l${li}`] : [])),
     );
-    const at = [
-      ...(s.cover ? [1, 2, Math.ceil(COVER_READY), 7] : []),
-      ...Array.from({ length: LOOKS }, (_, i) => (track.duration * (i + 0.5)) / LOOKS),
-      ...track.clips.filter((c) => charts.includes(c.key)).map((c) => Math.max(c.start, c.end - 1)),
-    ].map((x) => Math.round(x));
+    const at =
+      opts.at?.filter((x) => x >= 0 && x < track.duration) ??
+      [
+        ...(s.cover ? [1, 2, Math.ceil(COVER_READY), 7] : []),
+        ...Array.from({ length: LOOKS }, (_, i) => (track.duration * (i + 0.5)) / LOOKS),
+        ...track.clips
+          .filter((c) => charts.includes(c.key))
+          .map((c) => Math.max(c.start, c.end - 1)),
+      ].map((x) => Math.round(x));
     const files = await stills(
       'Long',
       dir,
@@ -193,10 +239,15 @@ if (process.argv[1]?.endsWith('long-make.ts')) {
   const file = process.argv[2];
   if (!file) throw new Error('사용법: long:make <script.json> [outDir]');
   const s = JSON.parse(await readFile(file, 'utf8')) as LongScript;
-  const rest = process.argv.slice(3).filter((a) => !a.startsWith('--'));
+  const args = process.argv.slice(3);
+  const k = args.indexOf('--at');
+  const at = k < 0 ? undefined : args.splice(k, 2)[1]?.split(',').map(Number);
+  if (k >= 0 && !at?.every(Number.isFinite)) throw new Error('--at 뒤에는 초를 적어요 (0,2.5,5)');
+  const rest = args.filter((a) => !a.startsWith('--'));
   const r = await makeLong(s, resolve(rest[0] ?? 'out/long'), {
     draft: process.argv.includes('--draft'),
     look: process.argv.includes('--look'),
+    ...(at && { at }),
   });
   console.log(`${r.out} (${r.minutes.toFixed(1)}분)`);
 }
