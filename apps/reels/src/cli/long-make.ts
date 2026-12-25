@@ -41,6 +41,8 @@ const CHAPTER_PAUSE = 0.8;
 const SPEAKERS = 3;
 /** Photos and voice clips kept between runs. */
 const KEPT = join(homedir(), '.mingdom', 'long-kept');
+/** Raise when the licence or credit rules in commons.ts change, so kept photos are checked again. */
+const PHOTO_RULES = 1;
 
 const escapeXml = (s: string) =>
   s.replace(
@@ -88,17 +90,21 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
         p = { file: `${file}.jpg`, credit: AI_CREDIT, ratio: SCENE_RATIO };
       } else {
         const width = key === WORLD.key ? WORLD.width : LONG_VIDEO_WIDTH;
-        const kept = await keep(join(KEPT, 'photo'), `${width}|${image}`, async () => {
-          const pick = await commonsPhoto(image, width);
-          const res = await wiki(pick.url);
-          const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
-          if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${image}`);
-          return {
-            data: Buffer.from(await res.arrayBuffer()),
-            ext,
-            meta: { credit: pick.credit, ratio: pick.ratio },
-          };
-        });
+        const kept = await keep(
+          join(KEPT, 'photo'),
+          `${PHOTO_RULES}|${width}|${image}`,
+          async () => {
+            const pick = await commonsPhoto(image, width);
+            const res = await wiki(pick.url);
+            const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
+            if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${image}`);
+            return {
+              data: Buffer.from(await res.arrayBuffer()),
+              ext,
+              meta: { credit: pick.credit, ratio: pick.ratio },
+            };
+          },
+        );
         await copyFile(kept.file, join(dir, `${file}.${kept.ext}`));
         p = { file: `${file}.${kept.ext}`, ...kept.meta };
       }
