@@ -169,6 +169,8 @@ export async function makeLong(
     at: s.cover ? COVER_READY : 1,
     // The cover's thumbnail goes without subtitles.
     props: s.cover ? { still: true } : {},
+    // 1280×720, the size YouTube asks for.
+    scale: 2 / 3,
   };
   await render('Long', out, { script: s, track, photos, regions }, dir, thumb, CRF);
   const credits = [...new Set(Object.values(photos).map((p) => p.credit))].filter(
