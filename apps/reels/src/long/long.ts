@@ -3,21 +3,33 @@
  * "왜 ~일까?" channels. A script is a hook, chapters of narrated lines (each over a Wikimedia
  * Commons photo named exactly, so no wrong picture slips in) and the sources the facts came from.
  */
-/** A number, bars or a timeline drawn over the line's dimmed picture. */
+export interface MapStop {
+  name: string;
+  lat: number;
+  lon: number;
+}
+
+/** A number, bars or a timeline over the line's dimmed picture, or a map with the way between places. */
 export type LongChart =
   | { kind: 'number'; value: string; label: string }
   | { kind: 'bars'; title: string; items: { label: string; value: number; text: string }[] }
-  | { kind: 'timeline'; items: { when: string; what: string }[]; at: number };
+  | { kind: 'timeline'; items: { when: string; what: string }[]; at: number }
+  | { kind: 'map'; stops: MapStop[] };
 
-export interface LongLine {
-  /** What the narrator says. */
-  say: string;
+export interface LongPicture {
   /** Exact Commons file title, e.g. "File:Water deer.jpg". */
   image: string;
-  /** Optional short on-screen note (a number, a name) over the picture. */
-  note?: string;
   /** What the picture really shows when it is only an illustration ("자료 사진 · 독일 뮌헨"). */
   where?: string;
+}
+
+export interface LongLine extends LongPicture {
+  /** What the narrator says. */
+  say: string;
+  /** More pictures while the line is said, each for an even share of it. */
+  cuts?: LongPicture[];
+  /** Optional short on-screen note (a number, a name) over the picture. */
+  note?: string;
   chart?: LongChart;
 }
 
@@ -34,6 +46,13 @@ export interface LongScript {
   chapters: LongChapter[];
   sources: { title: string; url: string }[];
 }
+
+/** The equirectangular satellite world under every map (NASA, public domain). */
+export const WORLD = {
+  key: 'world',
+  image: 'File:Whole world - land and oceans.jpg',
+  width: 8192,
+} as const;
 
 /** Narration speed for long-form: calmer than shorts (Edge TTS rate). */
 export const LONG_RATE = '+15%';
@@ -66,7 +85,29 @@ function chartError(x: unknown): string | null {
     const ok = items.every((i) => text(i?.when) && text(i?.what));
     return fits && ok && items[c.at as number] ? null : '연표 chart에는 2~5칸과 at이 필요해요';
   }
-  return 'chart는 number·bars·timeline 중 하나예요';
+  if (c.kind === 'map') {
+    const list = (Array.isArray(c.stops) ? c.stops : []) as Record<string, unknown>[];
+    const on = (v: unknown, max: number) => typeof v === 'number' && Math.abs(v) <= max;
+    const ok = list.every((s) => text(s?.name) && on(s?.lat, 90) && on(s?.lon, 180));
+    return ok && list.length >= 2 && list.length <= 5
+      ? null
+      : '지도 chart에는 이름·위도·경도가 있는 곳 2~5개가 필요해요';
+  }
+  return 'chart는 number·bars·timeline·map 중 하나예요';
+}
+
+/** Most extra pictures of one line; more would flash by. */
+const MAX_CUTS = 4;
+
+/** What is wrong with a line's pictures. */
+function pictureErrors(l: LongLine): string[] {
+  if (!l.image) return ['사진이 없어요'];
+  const cuts: unknown = l.cuts ?? [];
+  if (!Array.isArray(cuts)) return ['cuts는 사진 목록이어야 해요'];
+  const errs = cuts.length > MAX_CUTS ? [`cuts는 ${MAX_CUTS}장까지예요`] : [];
+  if ([l, ...cuts].some((p) => !/^File:.+\.(jpe?g|png|webp|tiff?)$/i.test(p?.image ?? '')))
+    errs.push('사진은 Commons 파일 이름(File:…)으로 적어요');
+  return errs;
 }
 
 /** What is wrong with a script, in Korean; empty when it can be made. */
@@ -92,9 +133,7 @@ export function checkLong(s: LongScript): string[] {
         if (bad) errs.push(`${ci + 1}장 ${li + 1}줄: ${bad}`);
       }
       if (!l.say?.trim()) errs.push(`${ci + 1}장 ${li + 1}줄: 말할 내용이 없어요`);
-      if (!l.image) errs.push(`${ci + 1}장 ${li + 1}줄: 사진이 없어요`);
-      else if (!/^File:.+\.(jpe?g|png|webp|tiff?)$/i.test(l.image))
-        errs.push(`${ci + 1}장 ${li + 1}줄: 사진은 Commons 파일 이름(File:…)으로 적어요`);
+      errs.push(...pictureErrors(l).map((e) => `${ci + 1}장 ${li + 1}줄: ${e}`));
     }),
   );
   errs.push(...stillErrors(s));
@@ -111,7 +150,9 @@ function stillErrors(s: LongScript): string[] {
   s.chapters.forEach((c, ci) =>
     c.lines.forEach((l, li) => {
       run = l.chart ? 0 : l.image === last ? run + 1 : 1;
-      last = l.image;
+      const cut = l.cuts?.at?.(-1)?.image;
+      if (cut) run = 1;
+      last = cut ?? l.image;
       if (l.image && run === MAX_SAME + 1)
         errs.push(`${ci + 1}장 ${li + 1}줄: 같은 사진이 ${MAX_SAME}줄 넘게 이어져요`);
     }),
@@ -120,11 +161,14 @@ function stillErrors(s: LongScript): string[] {
 }
 
 export interface LongShot {
-  /** The line whose picture it is. */
+  /** The line whose picture it is, "c0l0#1" for its first extra one. */
   key: string;
   /** The clip it comes in with: a chapter card already shows its first line's picture. */
   from: string;
+  /** How far into that clip, 0..1, for a line's extra pictures. */
+  at?: number;
   image: string;
+  where?: string;
 }
 
 /** Pictures in order, a run of lines over the same one counted once so its drift never restarts. */
@@ -132,10 +176,14 @@ export function shotsOf(s: LongScript): LongShot[] {
   const shots: LongShot[] = [];
   s.chapters.forEach((c, ci) =>
     c.lines.forEach((l, li) => {
-      if (shots.at(-1)?.image === l.image) return;
       const key = `c${ci}l${li}`;
       const from = li > 0 ? key : ci > 0 ? `c${ci}` : 'hook';
-      shots.push({ key, from, image: l.image });
+      const all = [l, ...(l.cuts ?? [])];
+      all.forEach(({ image, where }, n) => {
+        if (shots.at(-1)?.image === image) return;
+        const when = n ? { key: `${key}#${n}`, from: key, at: n / all.length } : { key, from };
+        shots.push({ ...when, image, ...(where && { where }) });
+      });
     }),
   );
   return shots;
