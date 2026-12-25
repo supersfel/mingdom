@@ -27,7 +27,7 @@ import {
 
 const UA = 'mingdom-reels/0.1 (+https://github.com/supersfel/mingdom)';
 const MAX_BYTES = 8_000_000;
-const TYPES: Record<string, string> = {
+export const TYPES: Record<string, string> = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
   'image/webp': 'webp',
@@ -169,7 +169,7 @@ const lifePhotos = (script: Script) => [
 ];
 
 /** Wikimedia answers 429 to quick bursts: one request at a time, waiting when asked to. */
-async function wiki(url: string): Promise<Response> {
+export async function wiki(url: string): Promise<Response> {
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(url, {
       headers: { 'user-agent': UA },
@@ -180,7 +180,7 @@ async function wiki(url: string): Promise<Response> {
   }
 }
 
-async function commonsPhoto(title: string) {
+export async function commonsPhoto(title: string) {
   const res = await wiki(commonsUrl(title));
   if (!res.ok) throw new Error(`사진 정보를 못 받았어요 (${res.status}): ${title}`);
   const pick = pickCommons(await res.json());
