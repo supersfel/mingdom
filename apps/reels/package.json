@@ -29,6 +29,7 @@
     "toon:grow": "node --experimental-strip-types src/cli/toon-grow.ts",
     "long:make": "node --experimental-strip-types src/cli/long-make.ts",
     "long:pics": "node --experimental-strip-types src/cli/long-pics.ts",
+    "long:gather": "node --experimental-strip-types src/cli/long-gather.ts",
     "long:upload": "node --experimental-strip-types src/cli/long-upload.ts",
     "long:bench": "node --experimental-strip-types src/cli/long-bench.ts"
   },
@@ -46,6 +47,7 @@
     "@remotion/cli": "4.0.548",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
+    "sharp": "0.35.5",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.169.1"
