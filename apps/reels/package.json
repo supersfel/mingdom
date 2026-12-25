@@ -26,7 +26,9 @@
     "youtube:secrets": "node --experimental-strip-types src/cli/youtube-secrets.ts",
     "deploy": "wrangler deploy",
     "unpublish": "node --experimental-strip-types src/cli/unpublish.ts",
-    "toon:grow": "node --experimental-strip-types src/cli/toon-grow.ts"
+    "toon:grow": "node --experimental-strip-types src/cli/toon-grow.ts",
+    "long:make": "node --experimental-strip-types src/cli/long-make.ts",
+    "long:pics": "node --experimental-strip-types src/cli/long-pics.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
