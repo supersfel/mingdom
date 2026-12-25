@@ -1,0 +1,886 @@
+{
+  "title": "한반도 7배 땅에 350만 명, 몽골은 왜 이렇게 텅 비었을까",
+  "hook": "서울에서 비행기로 세 시간 반. 끝없는 초원 위에 하얀 천막 몇 채가 점처럼 박혀 있습니다. 몽골입니다.",
+  "chapters": [
+    {
+      "title": "남한 열다섯 개 넓이에 부산 인구",
+      "lines": [
+        {
+          "say": "몽골 땅은 156만 제곱킬로미터. 남한을 열다섯 개 넘게 펼쳐 놓아도 남는 넓이예요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "korea": {
+              "lat": 46.5,
+              "lon": 103.5
+            },
+            "label": "남한이 15개 넘게 들어가요"
+          }
+        },
+        {
+          "say": "그런데 이 넓은 땅에 사는 사람은 350만 명 남짓. 부산 인구보다 조금 많은 정도입니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "value": "350만 명"
+          }
+        },
+        {
+          "say": "1제곱킬로미터에 두 명꼴. 우리나라는 같은 넓이에 500명이 넘게 삽니다.",
+          "image": "File:Camels in Gobi Desert 02.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "1km²에 사는 사람",
+            "items": [
+              {
+                "label": "몽골",
+                "value": 2.3,
+                "text": "약 2명"
+              },
+              {
+                "label": "한국",
+                "value": 516,
+                "text": "500명 넘게"
+              }
+            ]
+          }
+        },
+        {
+          "say": "더 이상한 건, 그나마 있는 사람도 한곳에 몰려 있다는 거예요. 수도 울란바토르 한 곳에 몽골 사람 거의 절반이 삽니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG:Ulaanbaatar"],
+            "view": {
+              "lat": 47.9,
+              "lon": 107,
+              "span": 9
+            },
+            "pins": [
+              {
+                "name": "울란바토르",
+                "lat": 47.92,
+                "lon": 106.92
+              }
+            ],
+            "label": "몽골 사람 거의 절반이 여기에"
+          }
+        },
+        {
+          "say": "한때 세계를 호령하던 나라가, 왜 이렇게 텅 비었을까요? 그리고 사람들은 왜 하필 그 추운 수도로 몰려들까요?",
+          "image": "File:Settlement on the Mongolian steppes (2541042210).jpg",
+          "cuts": [
+            {
+              "image": "File:View of Ulaanbaatar 02.jpg"
+            }
+          ]
+        },
+        {
+          "say": "답을 찾으려면, 먼저 이 땅이 어떤 곳인지부터 봐야 해요.",
+          "image": "File:Mongolian nature steppe and mountain.jpg"
+        }
+      ]
+    },
+    {
+      "title": "농사를 허락하지 않는 땅",
+      "lines": [
+        {
+          "say": "몽골은 서쪽 끝에서 동쪽 끝까지 약 2,400킬로미터. 서울에서 도쿄까지 두 번 가는 거리입니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "line": {
+              "from": {
+                "name": "서쪽 끝",
+                "lat": 49.1,
+                "lon": 87.8
+              },
+              "to": {
+                "name": "동쪽 끝",
+                "lat": 46.7,
+                "lon": 119.9
+              },
+              "label": "약 2,400km"
+            }
+          }
+        },
+        {
+          "say": "그 남쪽은 고비 사막이에요. 1년 내내 내리는 비와 눈을 다 합쳐도 200밀리미터가 안 되는 곳이 대부분입니다. 서울의 7분의 1도 안 되죠.",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "MNG:Ömnögovi",
+              "MNG:Dornogovi",
+              "MNG:Dundgovi",
+              "MNG:Govi-Altai",
+              "MNG:Bayankhongor"
+            ],
+            "view": {
+              "lat": 46.6,
+              "lon": 103.5,
+              "span": 34
+            },
+            "label": "고비 사막"
+          }
+        },
+        {
+          "say": "모래언덕보다 자갈과 마른 풀이 끝없이 이어지는 땅. 낙타처럼 가뭄에 강한 동물이라야 버팁니다.",
+          "image": "File:Camels in Gobi Desert 03.jpg",
+          "cuts": [
+            {
+              "image": "File:Yurt in Gobi Desert.jpg"
+            }
+          ]
+        },
+        {
+          "say": "봄이면 이 마른 땅에서 일어난 모래가 바람을 타고 우리나라까지 날아와요. 봄마다 겪는 황사의 고향 가운데 하나가 바로 여기입니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 42,
+              "lon": 115,
+              "span": 48
+            },
+            "line": {
+              "from": {
+                "name": "고비 사막",
+                "lat": 43,
+                "lon": 106
+              },
+              "to": {
+                "name": "서울",
+                "lat": 37.55,
+                "lon": 126.98
+              },
+              "label": "황사가 오는 길"
+            },
+            "pins": [
+              {
+                "name": "고비 사막",
+                "lat": 43,
+                "lon": 106
+              },
+              {
+                "name": "서울",
+                "lat": 37.55,
+                "lon": 126.98
+              }
+            ]
+          }
+        },
+        {
+          "say": "북쪽은 시베리아와 맞닿은 산과 숲이에요. 비는 조금 더 오지만, 이번에는 추위가 문제입니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG:Hovsgel", "MNG:Selenge", "MNG:Bulgan", "MNG:Khentii"],
+            "view": {
+              "lat": 48.5,
+              "lon": 104,
+              "span": 34
+            },
+            "label": "시베리아와 맞닿은 북쪽"
+          }
+        },
+        {
+          "say": "게다가 나라 전체가 높아요. 평균 높이가 해발 1,580미터. 북한산 두 개를 포개 놓은 높이에 가깝습니다.",
+          "image": "File:Mongolian nature steppe and mountain.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "1,580m",
+            "label": "몽골 땅의 평균 높이"
+          }
+        },
+        {
+          "say": "그 한가운데 있는 울란바토르는 세계에서 가장 추운 수도로 꼽힙니다. 1년 평균 기온이 영하인 수도는 여기 말고 찾기 어려워요.",
+          "image": "File:Ulaanbaatar skyline (2536894811).jpg",
+          "cuts": [
+            {
+              "image": "File:Snow in Mongolia (MODIS 2017-01-19).jpg"
+            }
+          ]
+        },
+        {
+          "say": "1월 평균 기온은 영하 21도 안팎. 가장 추운 날이 아니라, 밤낮을 다 합친 평균이 그렇습니다.",
+          "image": "File:View of Ulaanbaatar 01.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "영하 21도",
+            "label": "울란바토르 1월 평균 기온"
+          }
+        },
+        {
+          "say": "초원 대부분에서 서리가 내리지 않는 날은 1년에 백 일 정도예요. 씨를 뿌리고 거두기에는 너무 짧죠.",
+          "image": "File:Tree on the Mongolian steppe (June 1997).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "약 100일",
+            "label": "1년 중 서리가 없는 기간"
+          }
+        },
+        {
+          "say": "그래서 이 넓은 땅에서 밭으로 쓰는 곳은 1퍼센트가 안 됩니다. 0.7퍼센트예요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "value": "밭은 0.7%"
+          }
+        },
+        {
+          "say": "농사를 못 지으면 쌀도 밀도 쌓아 둘 수가 없습니다. 한곳에 큰 마을이 생기기 어려운 이유예요.",
+          "image": "File:Mongolian nature steppe house.jpg"
+        }
+      ]
+    },
+    {
+      "title": "풀을 따라 움직이는 사람들",
+      "lines": [
+        {
+          "say": "대신 이 땅에 넘치는 게 하나 있어요. 풀입니다. 사람은 풀을 못 먹지만, 양과 염소는 먹죠.",
+          "image": "File:Sheep herd (2540223383).jpg"
+        },
+        {
+          "say": "그래서 몽골 사람들은 오래전부터 땅에 붙어 살지 않고, 가축과 함께 풀을 따라 움직였어요.",
+          "image": "File:Mongolian horse 14.JPG",
+          "cuts": [
+            {
+              "image": "File:Yurt in Gobi Desert.jpg"
+            }
+          ]
+        },
+        {
+          "say": "2025년 말 기준 몽골의 가축은 5,810만 마리. 사람 한 명당 열여섯 마리꼴입니다.",
+          "image": "File:Sheep herd (2540223383).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "5,810만 마리",
+            "label": "몽골의 가축 (2025년 말)"
+          }
+        },
+        {
+          "say": "한곳에 오래 머물면 풀이 바닥나요. 여름에 머무는 곳과 겨울에 머무는 곳이 따로 있어야 합니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG:Övörkhangai"],
+            "pins": [
+              {
+                "name": "여름 목초지 (예)",
+                "lat": 46.9,
+                "lon": 102.6
+              },
+              {
+                "name": "겨울 목초지 (예)",
+                "lat": 45.4,
+                "lon": 103.4
+              }
+            ],
+            "label": "풀을 따라 옮겨 다니는 삶"
+          }
+        },
+        {
+          "say": "천막집 게르가 둥글고 가벼운 것도 그래서예요. 접어서 싣고 떠날 수 있어야 하니까요.",
+          "image": "File:Yurt in Gobi Desert.jpg"
+        },
+        {
+          "say": "한 가족이 먹고사는 데 이렇게 넓은 땅이 필요하니, 사람이 빽빽하게 모여 살 수가 없었던 거죠.",
+          "image": "File:Settlement on the Mongolian steppes (2541042210).jpg"
+        }
+      ]
+    },
+    {
+      "title": "세계를 가졌던 나라의 인구",
+      "lines": [
+        {
+          "say": "그런데 이 적은 사람들이 한때 세계에서 가장 큰 제국을 만들었습니다. 칭기즈칸의 몽골 제국이에요.",
+          "image": "File:Genghis Khan Equestrian Statue.jpg"
+        },
+        {
+          "say": "말을 탄 군대는 서쪽으로 헝가리, 동쪽으로는 고려까지 닿았습니다.",
+          "image": "File:Mongolian nature steppe and mountain.jpg",
+          "chart": {
+            "kind": "map",
+            "stops": [
+              {
+                "name": "헝가리",
+                "lat": 47.5,
+                "lon": 19.04
+              },
+              {
+                "name": "카라코룸",
+                "lat": 47.2,
+                "lon": 102.83
+              },
+              {
+                "name": "고려",
+                "lat": 37.97,
+                "lon": 126.55
+              }
+            ]
+          }
+        },
+        {
+          "say": "가장 넓었을 때가 약 2,400만 제곱킬로미터. 남한의 240배로, 하나로 이어진 땅으로는 역사상 가장 큰 제국입니다.",
+          "image": "File:Monument to Genghis Khan.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "남한의 240배",
+            "label": "몽골 제국이 가장 넓었을 때"
+          }
+        },
+        {
+          "say": "하지만 땅이 넓어졌다고 초원에 비가 더 오지는 않았어요. 제국이 무너진 뒤에도 초원은 여전히 가축을 따라 사는 땅이었습니다.",
+          "image": "File:Mongolian nature steppe and mountain.jpg"
+        },
+        {
+          "say": "1918년, 몽골에서 처음으로 인구를 셌습니다. 몽골 사람은 고작 65만 명이 채 안 됐어요. 지금의 전주 인구와 비슷한 숫자예요.",
+          "image": "File:Monument to Genghis Khan.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "64만 7,500명",
+            "label": "1918년 첫 인구 조사의 몽골 사람"
+          }
+        },
+        {
+          "say": "이 무렵 인구가 오히려 줄고 있었다는 연구도 있어요. 병이 많고 먹을 것이 모자랐던 데다, 결혼하지 않는 승려가 아주 많았거든요.",
+          "image": "File:Mongolian nature steppe house.jpg"
+        },
+        {
+          "say": "당시 남자 셋 중 하나가 절에 살았다고 전해집니다. 절과 사원만 천 곳 가까이 됐다고 해요.",
+          "image": "File:Mongolian nature steppe and mountain.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "3명 중 1명",
+            "label": "절에서 살던 남자 (전해지는 숫자)"
+          }
+        },
+        {
+          "say": "인구가 빠르게 불어난 건 1950년대 뒤부터예요. 병원이 생기고 아이들이 덜 죽으면서, 1989년에는 200만 명을 넘어섰습니다.",
+          "image": "File:View of Ulaanbaatar 03.jpg",
+          "chart": {
+            "kind": "timeline",
+            "items": [
+              {
+                "when": "1918년",
+                "what": "약 65만 명"
+              },
+              {
+                "when": "1989년",
+                "what": "200만 명 넘음"
+              },
+              {
+                "when": "2024년",
+                "what": "약 350만 명"
+              }
+            ],
+            "at": 1
+          }
+        },
+        {
+          "say": "그러니까 몽골은 사람이 빠져나가 빈 게 아니에요. 처음부터 적었고, 이제 겨우 여기까지 늘어난 나라입니다.",
+          "image": "File:Mongolian horse 14.JPG"
+        }
+      ]
+    },
+    {
+      "title": "국경 하나 건너면 2,400만 명",
+      "lines": [
+        {
+          "say": "그런데 이상한 점이 하나 있어요. 바로 아래, 고비 사막 건너편은 사정이 전혀 다릅니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG", "CHN:Inner Mongolia Autonomous Region"],
+            "view": {
+              "lat": 45,
+              "lon": 107,
+              "span": 48
+            },
+            "label": "국경 남쪽은 중국 내몽골"
+          }
+        },
+        {
+          "say": "중국 땅인 내몽골이에요. 넓이는 몽골보다 좁은데, 사는 사람은 2,400만 명. 몽골의 일곱 배쯤 됩니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHN:Inner Mongolia Autonomous Region"],
+            "view": {
+              "lat": 45,
+              "lon": 107,
+              "span": 48
+            },
+            "value": "2,400만 명"
+          }
+        },
+        {
+          "say": "이름은 똑같이 몽골인데, 왜 이렇게 차이가 날까요?",
+          "image": "File:Herding horses, Inner Mongolia Oct 2001 a.jpg"
+        },
+        {
+          "say": "내몽골에 사는 사람은 대부분 한족이에요. 2020년 조사에서 한족이 약 1,890만 명, 몽골족은 약 425만 명이었습니다.",
+          "image": "File:Herding sheep, Inner Mongolia Oct 2001.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "내몽골에 사는 사람 (2020년)",
+            "items": [
+              {
+                "label": "한족",
+                "value": 1890,
+                "text": "약 1,890만 명"
+              },
+              {
+                "label": "몽골족",
+                "value": 425,
+                "text": "약 425만 명"
+              }
+            ]
+          }
+        },
+        {
+          "say": "인구가 많은 중국 안쪽과 이어져 있으니 사람이 들어와 살 수 있었던 거죠. 그래도 내몽골의 몽골족만 세어도, 몽골 전체 인구보다 많습니다.",
+          "image": "File:Herding horses, Inner Mongolia Oct 2001 c.jpg"
+        }
+      ]
+    },
+    {
+      "title": "바다로 가는 길이 없다",
+      "lines": [
+        {
+          "say": "몽골에는 없는 게 하나 더 있어요. 바다입니다. 북쪽은 러시아, 남쪽은 중국. 이웃이 딱 둘뿐이에요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "view": {
+              "lat": 45,
+              "lon": 107,
+              "span": 60
+            },
+            "label": "이웃은 러시아와 중국뿐"
+          }
+        },
+        {
+          "say": "울란바토르에서 가까운 큰 항구, 중국 톈진까지는 직선으로만 약 1,300킬로미터. 서울에서 부산을 두 번 왕복하는 거리예요.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 43.5,
+              "lon": 112,
+              "span": 34
+            },
+            "pins": [
+              {
+                "name": "울란바토르",
+                "lat": 47.92,
+                "lon": 106.92
+              },
+              {
+                "name": "톈진항",
+                "lat": 38.98,
+                "lon": 117.75
+              }
+            ],
+            "line": {
+              "from": {
+                "name": "울란바토르",
+                "lat": 47.92,
+                "lon": 106.92
+              },
+              "to": {
+                "name": "톈진항",
+                "lat": 38.98,
+                "lon": 117.75
+              },
+              "label": "직선으로 약 1,300km"
+            }
+          }
+        },
+        {
+          "say": "기차로 가도 국경에서 한 번 멈춥니다. 몽골과 중국은 선로 폭이 달라서, 짐을 옮겨 싣거나 바퀴를 바꿔야 하거든요.",
+          "image": "File:View of Ulaanbaatar 02.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "기차 선로의 폭",
+            "items": [
+              {
+                "label": "몽골",
+                "value": 1520,
+                "text": "1,520mm"
+              },
+              {
+                "label": "중국",
+                "value": 1435,
+                "text": "1,435mm"
+              }
+            ]
+          }
+        },
+        {
+          "say": "물건을 만들어 배로 수출하는, 우리나라 같은 방식은 쓰기 어려운 거죠. 공장이 없으면 공장 도시도 생기지 않습니다.",
+          "image": "File:Ulaanbaatar skyline (2536894811).jpg"
+        }
+      ]
+    },
+    {
+      "title": "사막 밑에 묻힌 보물",
+      "lines": [
+        {
+          "say": "대신 땅속에는 어마어마한 자원이 묻혀 있어요. 고비 사막 한가운데, 오유톨고이라는 구리 광산입니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG:Ömnögovi"],
+            "view": {
+              "lat": 44,
+              "lon": 106,
+              "span": 18
+            },
+            "pins": [
+              {
+                "name": "오유톨고이",
+                "lat": 43,
+                "lon": 106.85
+              }
+            ],
+            "label": "중국 국경에서 80km"
+          }
+        },
+        {
+          "say": "회사는 2030년쯤이면 세계에서 네 번째로 큰 구리 광산이 될 거라고 내다봅니다.",
+          "image": "File:Oyu Tolgoi 23.JPG",
+          "cuts": [
+            {
+              "image": "File:Oyu Tolgoi 07.JPG"
+            }
+          ]
+        },
+        {
+          "say": "그런데 몽골 정부가 가진 몫은 34퍼센트. 나머지 66퍼센트는 다국적 광산 회사 리오틴토 쪽이 갖고 있어요.",
+          "image": "File:Oyu Tolgoi 12.JPG",
+          "chart": {
+            "kind": "bars",
+            "title": "오유톨고이 광산의 몫",
+            "items": [
+              {
+                "label": "리오틴토",
+                "value": 66,
+                "text": "66%"
+              },
+              {
+                "label": "몽골 정부",
+                "value": 34,
+                "text": "34%"
+              }
+            ]
+          }
+        },
+        {
+          "say": "파낸 자원이 가는 곳도 거의 한 나라예요. 2024년 몽골 수출의 91퍼센트가 중국으로 갔습니다.",
+          "image": "File:Oyu Tolgoi 07.JPG",
+          "chart": {
+            "kind": "number",
+            "value": "91%",
+            "label": "몽골 수출 중 중국으로 간 몫 (2024년)"
+          }
+        },
+        {
+          "say": "게다가 광산은 돈은 벌어도 사람을 많이 모으지는 못해요. 기계가 일하는 사막 한가운데에, 수십만 명이 사는 도시가 들어서지는 않으니까요.",
+          "image": "File:Oyu Tolgoi 23.JPG"
+        }
+      ]
+    },
+    {
+      "title": "겨울 재난, 조드",
+      "lines": [
+        {
+          "say": "그럼 초원에 남은 사람들은 어떨까요? 이 삶에는 무서운 적이 있습니다. 몽골 사람들이 조드라고 부르는 겨울 재난이에요.",
+          "image": "File:Dust on snow in western Mongolia (MODIS 2018-03-31).jpg"
+        },
+        {
+          "say": "여름 가뭄으로 풀이 모자란 데다, 겨울에 폭설과 한파가 덮치면 가축이 떼로 굶어 죽습니다.",
+          "image": "File:Sheep herd (2540223383).jpg",
+          "cuts": [
+            {
+              "image": "File:Snow in Mongolia (MODIS 2017-01-19).jpg"
+            }
+          ]
+        },
+        {
+          "say": "2010년 조드 때는 천만 마리가 넘게 죽었어요. 나라 전체 가축의 4분의 1에 가까운 숫자입니다.",
+          "image": "File:Dust on snow in western Mongolia (MODIS 2018-03-31).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "1,030만 마리",
+            "label": "2010년 조드로 죽은 가축"
+          }
+        },
+        {
+          "say": "그리고 2024년 겨울, 다시 700만 마리가 넘는 가축이 죽었습니다. 열 마리 중 한 마리가 넘어요.",
+          "image": "File:Snow in Mongolia (MODIS 2017-01-19).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "700만 마리 넘게",
+            "label": "2023~24년 겨울 조드로 죽은 가축"
+          }
+        },
+        {
+          "say": "유목민에게 가축은 통장이고, 월급이고, 밥상이에요. 하룻밤 사이에 그 전부가 사라지는 겁니다.",
+          "image": "File:Camel in Gobi Desert 01.jpg"
+        },
+        {
+          "say": "그래서 초원의 삶은 빠르게 줄고 있어요. 1999년에는 두 집 중 한 집이 목축으로 먹고살았는데, 20년 뒤에는 네 집 중 한 집이 됐습니다.",
+          "image": "File:Mongolian horse 14.JPG",
+          "chart": {
+            "kind": "bars",
+            "title": "목축이 본업인 집",
+            "items": [
+              {
+                "label": "1999년",
+                "value": 50,
+                "text": "약 50%"
+              },
+              {
+                "label": "2019년 무렵",
+                "value": 25,
+                "text": "약 25%"
+              }
+            ]
+          }
+        },
+        {
+          "say": "가축을 잃은 가족이 갈 곳은 많지 않아요. 일자리와 학교, 병원이 있는 수도로 향합니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "line": {
+              "from": {
+                "name": "동부 초원",
+                "lat": 47.5,
+                "lon": 114.5
+              },
+              "to": {
+                "name": "울란바토르",
+                "lat": 47.92,
+                "lon": 106.92
+              },
+              "label": "수도로"
+            },
+            "pins": [
+              {
+                "name": "울란바토르",
+                "lat": 47.92,
+                "lon": 106.92
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "한 도시에 몰린 절반",
+      "lines": [
+        {
+          "say": "1989년에는 몽골 사람 네 명 중 한 명이 울란바토르에 살았어요. 지금은 두 명 중 한 명에 가깝습니다.",
+          "image": "File:View of Ulaanbaatar 01.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "울란바토르에 사는 몽골 사람",
+            "items": [
+              {
+                "label": "1989년",
+                "value": 26.8,
+                "text": "약 27%"
+              },
+              {
+                "label": "최근",
+                "value": 47,
+                "text": "약 47%"
+              }
+            ]
+          }
+        },
+        {
+          "say": "사람 수로 보면 더 놀라워요. 1989년에 54만 명이던 도시가 지금은 160만 명을 넘습니다. 한 세대 만에 세 배가 된 거예요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG:Ulaanbaatar"],
+            "view": {
+              "lat": 47.9,
+              "lon": 107,
+              "span": 9
+            },
+            "label": "1989년 54만 명 → 지금 160만 명 넘게"
+          }
+        },
+        {
+          "say": "도시가 넘치자, 시는 2017년에 아예 이사를 막았습니다. 지방에서 올라와도 주소를 옮겨 주지 않은 거예요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG:Ulaanbaatar"],
+            "view": {
+              "lat": 47.75,
+              "lon": 107.3,
+              "span": 4.2
+            },
+            "pins": [
+              {
+                "name": "울란바토르",
+                "lat": 47.92,
+                "lon": 106.92
+              }
+            ],
+            "label": "2017~2020년, 이사 금지"
+          }
+        },
+        {
+          "say": "사람이 덜 왔을까요? 아니요. 국제이주기구가 조사해 보니, 서류에서만 줄고 실제로는 더 많이 들어왔습니다.",
+          "image": "File:View of Ulaanbaatar 03.jpg"
+        },
+        {
+          "say": "등록을 못 한 사람들은 병원이나 복지 같은 도움만 받기 어려워졌죠. 결국 시는 이사 금지를 다시는 하지 않겠다고 했어요.",
+          "image": "File:Ger district of Nalaikh.jpg"
+        },
+        {
+          "say": "새로 온 사람들은 도시 가장자리에 게르를 칩니다. 산비탈을 따라 끝없이 늘어선 이곳을 게르 지구라고 불러요. 시민의 절반 안팎이 여기 삽니다.",
+          "image": "File:Ger district of Ulaanbaatar.jpg"
+        },
+        {
+          "say": "난방이 들어오지 않는 집이 많아 겨울이면 석탄을 때며 버팁니다. 세계은행은 이곳의 겨울 초미세먼지가 국제 기준의 백 배를 넘기도 한다고 했어요.",
+          "image": "File:Ger district of Nalaikh.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "100배 넘게",
+            "label": "게르 지구의 겨울 초미세먼지 (국제 기준 대비)"
+          }
+        },
+        {
+          "say": "2019년부터는 원탄, 그러니까 가공하지 않은 석탄을 때는 게 금지됐어요. 공기가 나아졌다는 연구도 있지만, 겨울 하늘은 아직 뿌옇습니다.",
+          "image": "File:Ulaanbaatar skyline (2536894811).jpg"
+        }
+      ]
+    },
+    {
+      "title": "몽골이 비어 있는 진짜 이유",
+      "lines": [
+        {
+          "say": "이제 답을 모아 볼까요? 비가 적고 겨울이 길어서 농사를 짓기 어렵고, 풀을 따라 움직이려면 한 가족에게 넓은 땅이 필요했어요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "korea": {
+              "lat": 46.5,
+              "lon": 103.5
+            },
+            "label": "넓지만, 붙잡아 두지 못하는 땅"
+          }
+        },
+        {
+          "say": "바다가 없어 공장 도시가 자라기 힘들었고, 땅속 보물은 돈은 돼도 사람을 모으지는 못했습니다.",
+          "image": "File:Oyu Tolgoi 12.JPG",
+          "cuts": [
+            {
+              "image": "File:Camels in Gobi Desert 02.jpg"
+            }
+          ]
+        },
+        {
+          "say": "그리고 초원의 삶이 무너질 때마다, 사람들은 하나뿐인 큰 도시로 모여들었죠.",
+          "image": "File:Ger district of Ulaanbaatar.jpg"
+        },
+        {
+          "say": "넓은 땅은 점점 비고, 한 도시는 터질 듯이 차오르는 나라. 몽골이 텅 빈 건 땅이 버려져서가 아니라, 그 땅에서 살아가는 데 그만큼의 넓이가 필요했기 때문이에요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "value": "350만 명"
+          }
+        },
+        {
+          "say": "여러분이라면 끝없는 초원과 북적이는 도시, 어디에서 살고 싶으세요?",
+          "image": "File:Yurt in Gobi Desert.jpg",
+          "cuts": [
+            {
+              "image": "File:View of Ulaanbaatar 02.jpg"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Bank via FRED – Population, Total for Mongolia",
+      "url": "https://fred.stlouisfed.org/series/POPTOTMNA647NWDB"
+    },
+    {
+      "title": "FAO – Grasslands of the World: Mongolia",
+      "url": "https://www.fao.org/4/y8344e/y8344e0e.htm"
+    },
+    {
+      "title": "World Bank via TheGlobalEconomy – Arable land, Mongolia",
+      "url": "https://www.theglobaleconomy.com/Mongolia/arable_land_percent/"
+    },
+    {
+      "title": "Wikipedia – Geography of Mongolia",
+      "url": "https://en.wikipedia.org/wiki/Geography_of_Mongolia"
+    },
+    {
+      "title": "서울신문 – 모래폭풍, 24시간이면 한국 온다 (2021)",
+      "url": "https://seoul.co.kr/news/society/2021/03/17/20210317500212"
+    },
+    {
+      "title": "Climate-Data.org – Ulaanbaatar climate",
+      "url": "https://en.climate-data.org/asia/mongolia/ulaanbaatar/ulaanbaatar-490/"
+    },
+    {
+      "title": "ikon.mn – 2025년 말 몽골 가축 조사 (몽골어)",
+      "url": "https://ikon.mn/n/3ke9"
+    },
+    {
+      "title": "Guinness World Records – Largest contiguous empire",
+      "url": "https://www.guinnessworldrecords.com/world-records/86621-largest-empire-contiguous"
+    },
+    {
+      "title": "News.mn – First census of Mongolia (1918)",
+      "url": "https://news.mn/en/?p=786069"
+    },
+    {
+      "title": "Library of Congress Country Studies – Mongolia: Population",
+      "url": "https://countrystudies.us/mongolia/37.htm"
+    },
+    {
+      "title": "Library of Congress Country Studies – Mongolia: The Society",
+      "url": "https://countrystudies.us/mongolia/36.htm"
+    },
+    {
+      "title": "China Daily – Inner Mongolia, 2020 census",
+      "url": "https://regional.chinadaily.com.cn/innermongolia/2021-05/21/c_630471.htm"
+    },
+    {
+      "title": "WTO – Mongolia trade profile",
+      "url": "https://ttd.wto.org/en/profiles/mongolia"
+    },
+    {
+      "title": "Rio Tinto – Oyu Tolgoi",
+      "url": "https://www.riotinto.com/en/mn/oyu-tolgoi"
+    },
+    {
+      "title": "UN Mongolia – Supporting Herders in Crisis (2023–2024 dzud)",
+      "url": "https://mongolia.un.org/en/node/271202"
+    },
+    {
+      "title": "UN Mongolia – Dzud Response Plan 2024",
+      "url": "https://mongolia.un.org/en/264825-mongolia-dzud-response-plan-march-2024-update"
+    },
+    {
+      "title": "NPR – A Vanishing Lifestyle: Mongolia herding",
+      "url": "https://apps.npr.org/dailygraphics/graphics/mongolia-herding-line-20190710/"
+    },
+    {
+      "title": "Wikipedia – Ulaanbaatar",
+      "url": "https://en.wikipedia.org/wiki/Ulaanbaatar"
+    },
+    {
+      "title": "IOM – Ban on moving to the capital hurt migrants",
+      "url": "https://www.iom.int/news/mongolias-ban-moving-overcrowded-capital-hurt-migrants-iom-research"
+    },
+    {
+      "title": "World Bank – Better air quality in Ulaanbaatar begins in ger areas",
+      "url": "https://www.worldbank.org/en/news/feature/2018/06/26/better-air-quality-in-ulaanbaatar-begins-in-ger-areas"
+    }
+  ]
+}
