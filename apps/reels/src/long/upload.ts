@@ -1,5 +1,5 @@
 import type { Privacy, UploadMetadata } from '../youtube.ts';
-import type { LongScript } from './long.ts';
+import { SOURCES_HEAD, sourceLines, type LongScript } from './long.ts';
 
 /** YouTube's limits. The description's is in bytes: Korean letters take three. */
 const TITLE_MAX = 100;
@@ -46,11 +46,21 @@ export function uploadBlock(notes: string, script: string, rendered: string | nu
   const url = UPLOADED.exec(notes)?.[1];
   if (url) return `이미 올렸어요: ${url}`;
   if (notes.includes(WAITING)) return '사용자 확인을 기다리는 편이에요';
-  const same = (a: string, b: string) =>
-    JSON.stringify(JSON.parse(a)) === JSON.stringify(JSON.parse(b));
+  // The sources are only in the description, which withSources() keeps up to date.
+  const video = (x: string) => JSON.stringify({ ...JSON.parse(x), sources: undefined });
+  const same = (a: string, b: string) => video(a) === video(b);
   if (rendered === null || !same(script, rendered))
     return '렌더한 뒤에 대본이 바뀌었어요. long:make를 다시 돌려요';
   return null;
+}
+
+/** The rendered description with the script's sources as they are now (a source may be added later). */
+export function withSources(description: string, s: LongScript): string {
+  const lines = description.split('\n');
+  const from = lines.indexOf(SOURCES_HEAD);
+  const to = lines.indexOf('', from);
+  if (from < 0 || to < 0) throw new Error(`설명에 '${SOURCES_HEAD}' 목록이 없어요`);
+  return [...lines.slice(0, from + 1), ...sourceLines(s), ...lines.slice(to)].join('\n');
 }
 
 /** The notes with the upload on the first line, where the next run looks. */
