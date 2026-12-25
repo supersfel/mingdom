@@ -29,7 +29,8 @@
     "toon:grow": "node --experimental-strip-types src/cli/toon-grow.ts",
     "long:make": "node --experimental-strip-types src/cli/long-make.ts",
     "long:pics": "node --experimental-strip-types src/cli/long-pics.ts",
-    "long:upload": "node --experimental-strip-types src/cli/long-upload.ts"
+    "long:upload": "node --experimental-strip-types src/cli/long-upload.ts",
+    "long:bench": "node --experimental-strip-types src/cli/long-bench.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
