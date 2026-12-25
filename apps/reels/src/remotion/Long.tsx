@@ -9,7 +9,16 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { linesOf, shotsOf, subtitleChunks, type LongChart, type LongScript } from '../long/long.ts';
+import { cutsOf, mapView } from '../long/cuts.ts';
+import {
+  linesOf,
+  shotsOf,
+  subtitleChunks,
+  WORLD,
+  type LongChart,
+  type LongScript,
+  type MapStop,
+} from '../long/long.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { FONT } from './fonts.ts';
@@ -25,23 +34,35 @@ export interface LongProps {
 }
 
 const FADE = 0.5;
+/** Between pictures: quick, so it reads as a cut. */
+const CUT = 0.12;
+
+/** How each view (cuts.ts) frames the picture: how close, and around which point. */
+const FRAMES = [
+  { zoom: 1.03, at: '50% 50%' },
+  { zoom: 1.45, at: '30% 40%' },
+  { zoom: 1.2, at: '70% 60%' },
+  { zoom: 1.6, at: '62% 38%' },
+];
 
 interface PictureProps {
   file: string;
   ratio: number | undefined;
   length: number;
-  side: number;
+  view: number;
 }
 
 /** The picture of a line, slowly drifting in (Ken Burns), so a still never looks frozen. */
-function Picture({ file, ratio, length, side }: PictureProps) {
+function Picture({ file, ratio, length, view }: PictureProps) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const k = Math.min(1, t / Math.max(length, 1));
-  const scale = 1.04 + 0.08 * k;
-  const x = side * 2.5 * k;
-  const opacity = interpolate(t, [0, FADE], [0, 1], { extrapolateRight: 'clamp' });
+  const wide = (ratio ?? 0) >= 1.2;
+  const { zoom, at } = FRAMES[view]!;
+  // Upright photos stay whole, so they only step in a little.
+  const scale = (wide ? zoom : 1 + (zoom - 1) / 3) + 0.07 * k;
+  const opacity = interpolate(t, [0, CUT], [0, 1], { extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill style={{ opacity, background: '#111' }}>
       {/* Behind photos that do not fill the frame. Blurred at a tenth of the size, then scaled:
@@ -74,8 +95,9 @@ function Picture({ file, ratio, length, side }: PictureProps) {
           width: '100%',
           height: '100%',
           // Wide photos fill the frame; upright ones stay whole.
-          objectFit: (ratio ?? 0) >= 1.2 ? 'cover' : 'contain',
-          transform: `scale(${scale}) translateX(${x}%)`,
+          objectFit: wide ? 'cover' : 'contain',
+          transform: `scale(${scale})`,
+          transformOrigin: at,
         }}
       />
     </AbsoluteFill>
@@ -155,8 +177,99 @@ function ChapterCard({ index, title }: { index: number; title: string }) {
 const GOLD = '#ffd46b';
 const DIM = '#b9b5a8';
 
+/** The world from above, with the way between the stops drawing itself. */
+function WorldMap({ stops, file, credit }: { stops: MapStop[]; file: string; credit: string }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const { width, height } = LONG_VIDEO;
+  const v = useMemo(() => mapView(stops, width, height), [stops, width, height]);
+  const go = interpolate(t, [0.3, 2.6], [0, v.points.length - 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const legs = v.points.slice(1).map((b, i) => {
+    const a = v.points[i]!;
+    const bend = Math.hypot(b.x - a.x, b.y - a.y) * 0.18;
+    return `M${a.x} ${a.y}Q${(a.x + b.x) / 2} ${(a.y + b.y) / 2 - bend} ${b.x} ${b.y}`;
+  });
+  return (
+    <AbsoluteFill style={{ background: '#0a1420', overflow: 'hidden' }}>
+      <AbsoluteFill style={{ scale: `${1 + 0.008 * Math.min(t, 8)}` }}>
+        {v.lefts.map((left) => (
+          <Img
+            key={left}
+            src={staticFile(file)}
+            style={{
+              position: 'absolute',
+              left,
+              top: v.top,
+              width: 360 * v.scale,
+              height: 180 * v.scale,
+              maxWidth: 'none',
+              filter: 'brightness(0.85)',
+            }}
+          />
+        ))}
+        <svg width={width} height={height} style={{ position: 'absolute' }}>
+          {legs.map((d, i) => (
+            <path
+              key={d}
+              d={d}
+              fill="none"
+              stroke="#ff4d3d"
+              strokeWidth={12}
+              strokeLinecap="round"
+              pathLength={1}
+              strokeDasharray="1 2"
+              // Past its own length while not begun, so the round end does not show as a dot.
+              strokeDashoffset={go > i ? 1 - Math.min(1, go - i) : 1.5}
+            />
+          ))}
+          {v.points.map((p, i) => (
+            <circle
+              key={p.name}
+              cx={p.x}
+              cy={p.y}
+              r={go >= i ? 20 : 0}
+              fill="#ff4d3d"
+              stroke="#fff"
+              strokeWidth={6}
+            />
+          ))}
+        </svg>
+        {v.points.map(
+          (p, i) =>
+            go >= i && (
+              <div
+                key={p.name}
+                style={{
+                  position: 'absolute',
+                  left: p.x,
+                  top: p.y + 34,
+                  translate: '-50% 0',
+                  whiteSpace: 'nowrap',
+                  fontFamily: FONT,
+                  fontWeight: 900,
+                  fontSize: 52,
+                  color: '#fff',
+                  background: 'rgba(0,0,0,0.78)',
+                  padding: '6px 22px',
+                  borderRadius: 14,
+                }}
+              >
+                {p.name}
+              </div>
+            ),
+        )}
+      </AbsoluteFill>
+      <Credit>{credit}</Credit>
+    </AbsoluteFill>
+  );
+}
+
 /** Over the line's own picture, darkened enough for every colour here to read. */
-function Chart({ chart: c }: { chart: LongChart }) {
+function Chart({ chart: c }: { chart: Exclude<LongChart, { kind: 'map' }> }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const k = interpolate(frame / fps, [0, 0.6], [0, 1], { extrapolateRight: 'clamp' });
@@ -222,41 +335,69 @@ function Chart({ chart: c }: { chart: LongChart }) {
   );
 }
 
+function Credit({ children }: { children: string }) {
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        right: 24,
+        top: 18,
+        fontFamily: FONT,
+        fontWeight: 700,
+        fontSize: 20,
+        color: '#fff',
+        background: 'rgba(0,0,0,0.55)',
+        padding: '3px 10px',
+        borderRadius: 6,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
 /** The long-form explainer: one picture per line, chapter cards, subtitles and credits. */
 export function Long({ script, track, photos }: LongProps) {
   const { fps } = useVideoConfig();
   const lines = linesOf(script);
   const byKey = new Map(track.clips.map((c) => [c.key, c]));
-  const shots = shotsOf(script);
-  const startOf = (key: string | undefined) => byKey.get(key ?? '')?.start ?? track.duration;
-  // A line with several scenes shares its own time evenly; the first still comes in with `from`.
-  const lineIndex = new Map(lines.map((l, i) => [l.key, i]));
-  const shotStart = (shot: (typeof shots)[number] | undefined) => {
-    if (!shot) return track.duration;
-    if (!shot.part) return startOf(shot.from);
-    const begin = startOf(shot.line);
-    const end = startOf(lines[(lineIndex.get(shot.line) ?? -2) + 1]?.key);
-    return begin + ((end - begin) * shot.part) / shot.parts;
-  };
+  const cuts = cutsOf(shotsOf(script), track.clips, track.duration);
+  const world = photos[WORLD.key];
   return (
     <AbsoluteFill style={{ background: '#111' }}>
-      {shots.map((shot, i) => {
-        const photo = photos[shot.key];
-        const start = shotStart(shot);
-        const length = shotStart(shots[i + 1]) - start;
+      {cuts.map((cut) => {
+        const photo = photos[cut.key];
+        const from = Math.round(cut.start * fps);
         return (
           photo && (
             <Sequence
-              key={shot.key}
-              from={Math.round(start * fps)}
-              durationInFrames={Math.max(1, Math.round((length + FADE) * fps))}
+              key={cut.start}
+              from={from}
+              durationInFrames={Math.max(1, Math.round((cut.end + CUT) * fps) - from)}
             >
               <Picture
                 file={photo.file}
                 ratio={photo.ratio}
-                length={length}
-                side={i % 2 ? 1 : -1}
+                length={cut.end - cut.start}
+                view={cut.view}
               />
+            </Sequence>
+          )
+        );
+      })}
+      {/* Each picture's own credit, under the cards and charts that cover the picture. */}
+      {cuts.map((cut) => {
+        const credit = photos[cut.key]?.credit;
+        const from = Math.round(cut.start * fps);
+        return (
+          credit && (
+            <Sequence
+              key={cut.start}
+              from={from}
+              durationInFrames={Math.max(1, Math.round(cut.end * fps) - from)}
+              layout="none"
+            >
+              <Credit>{cut.where ? `${cut.where} · ${credit}` : credit}</Credit>
             </Sequence>
           )
         );
@@ -272,10 +413,12 @@ export function Long({ script, track, photos }: LongProps) {
         const line = /^c(\d+)l(\d+)$/.exec(l.key);
         const said = line ? script.chapters[+line[1]!]?.lines[+line[2]!] : undefined;
         const note = said?.note;
-        const credit = photos[l.key]?.credit;
         return (
           <Sequence key={l.key} from={from} durationInFrames={dur}>
-            {said?.chart && <Chart chart={said.chart} />}
+            {said?.chart?.kind === 'map' && world && (
+              <WorldMap stops={said.chart.stops} file={world.file} credit={world.credit} />
+            )}
+            {said?.chart && said.chart.kind !== 'map' && <Chart chart={said.chart} />}
             {chapter && <ChapterCard index={+chapter[1]!} title={l.text} />}
             {l.key === 'hook' && (
               <AbsoluteFill
@@ -326,24 +469,6 @@ export function Long({ script, track, photos }: LongProps) {
                 </div>
               )}
               {!chapter && <Subtitle words={clip.words} text={l.text} />}
-              {credit && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    right: 24,
-                    top: 18,
-                    fontFamily: FONT,
-                    fontWeight: 700,
-                    fontSize: 20,
-                    color: '#fff',
-                    background: 'rgba(0,0,0,0.55)',
-                    padding: '3px 10px',
-                    borderRadius: 6,
-                  }}
-                >
-                  {said?.where ? `${said.where} · ${credit}` : credit}
-                </div>
-              )}
             </Sequence>
           </Sequence>
         );

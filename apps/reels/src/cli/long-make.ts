@@ -1,7 +1,7 @@
 /**
  * Long-form knowledge video (#767): script JSON → Commons photos + calm narration → 16:9 mp4,
  * cover still and a YouTube description with chapters, sources and photo credits.
- *   pnpm --filter reels long:make <script.json> [outDir] [--draft]
+ *   pnpm --filter reels long:make <script.json> [outDir] [--draft] [--look]
  */
 import { copyFile, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -12,8 +12,9 @@ import {
   description,
   LONG_RATE,
   linesOf,
-  picturesOf,
   scenePrompt,
+  shotsOf,
+  WORLD,
   type LongScript,
 } from '../long/long.ts';
 import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
@@ -21,7 +22,7 @@ import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { parseBoundaries, timeline } from '../voice.ts';
 import { commonsPhoto, TYPES, wiki } from './photos.ts';
-import { render } from './render.ts';
+import { render, stills } from './render.ts';
 
 /** Photos fill a full HD frame here, not a 1080px-wide short. */
 const LONG_VIDEO_WIDTH = 1920;
@@ -43,32 +44,27 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
   const saved = new Map<string, Photos[string]>();
   const photos: Photos = {};
   const style = s.style ?? DEFAULT_STYLE;
-  for (const [ci, c] of s.chapters.entries())
-    for (const [li, l] of c.lines.entries())
-      for (const [k, pic] of picturesOf(l).entries()) {
-        const id = pic.kind === 'photo' ? pic.title : pic.prompt;
-        let p = saved.get(id);
-        if (!p) {
-          const file = `img/${String(saved.size).padStart(3, '0')}`;
-          if (pic.kind === 'scene') {
-            await copyFile(
-              await sceneImage(scenePrompt(style, pic.prompt)),
-              join(dir, `${file}.jpg`),
-            );
-            p = { file: `${file}.jpg`, credit: AI_CREDIT, ratio: SCENE_RATIO };
-          } else {
-            const pick = await commonsPhoto(pic.title, LONG_VIDEO_WIDTH);
-            const res = await wiki(pick.url);
-            const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
-            if (!res.ok || !ext)
-              throw new Error(`사진을 받지 못했어요 (${res.status}): ${pic.title}`);
-            await writeFile(join(dir, `${file}.${ext}`), Buffer.from(await res.arrayBuffer()));
-            p = { file: `${file}.${ext}`, credit: pick.credit, ratio: pick.ratio };
-          }
-          saved.set(id, p);
-        }
-        photos[k ? `c${ci}l${li}s${k}` : `c${ci}l${li}`] = p;
+  const maps = s.chapters.some((c) => c.lines.some((l) => l.chart?.kind === 'map'));
+  const world = { key: WORLD.key, kind: 'photo' as const, image: WORLD.image };
+  for (const { key, kind, image } of [...shotsOf(s), ...(maps ? [world] : [])]) {
+    let p = saved.get(image);
+    if (!p) {
+      const file = `img/${String(saved.size).padStart(3, '0')}`;
+      if (kind === 'scene') {
+        await copyFile(await sceneImage(scenePrompt(style, image)), join(dir, `${file}.jpg`));
+        p = { file: `${file}.jpg`, credit: AI_CREDIT, ratio: SCENE_RATIO };
+      } else {
+        const pick = await commonsPhoto(image, key === WORLD.key ? WORLD.width : LONG_VIDEO_WIDTH);
+        const res = await wiki(pick.url);
+        const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
+        if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${image}`);
+        await writeFile(join(dir, `${file}.${ext}`), Buffer.from(await res.arrayBuffer()));
+        p = { file: `${file}.${ext}`, credit: pick.credit, ratio: pick.ratio };
       }
+      saved.set(image, p);
+    }
+    photos[key] = p;
+  }
   return photos;
 }
 
@@ -106,13 +102,34 @@ async function narrate(s: LongScript, dir: string): Promise<Track> {
   return { clips, duration: (placed.at(-1)?.end ?? 0) + 1.5 };
 }
 
-/** `draft` skips the length/chapter/source minimums, to try the look on a short sample. */
-export async function makeLong(s: LongScript, dir: string, opts: { draft?: boolean } = {}) {
+/** Frames `look` saves: enough to see most scenes and every map and chart. */
+const LOOKS = 24;
+
+/**
+ * `draft` skips the length/chapter/source minimums, to try the look on a short sample.
+ * `look` saves still frames instead of the half-hour render, to check pictures first.
+ */
+export async function makeLong(
+  s: LongScript,
+  dir: string,
+  opts: { draft?: boolean; look?: boolean } = {},
+) {
   const errs = checkLong(s).filter((e) => !opts.draft || !/^(길이가|챕터가|참고 자료가)/.test(e));
   if (errs.length) throw new Error(`롱폼 대본 오류: ${errs.join(' / ')}`);
   await mkdir(dir, { recursive: true });
   const photos = await photosFor(s, dir);
   const track = await narrate(s, dir);
+  if (opts.look) {
+    const charts = s.chapters.flatMap((c, ci) =>
+      c.lines.flatMap((l, li) => (l.chart ? [`c${ci}l${li}`] : [])),
+    );
+    const at = [
+      ...Array.from({ length: LOOKS }, (_, i) => (track.duration * (i + 0.5)) / LOOKS),
+      ...track.clips.filter((c) => charts.includes(c.key)).map((c) => Math.max(c.start, c.end - 1)),
+    ].map((x) => Math.round(x));
+    const files = await stills('Long', dir, [...new Set(at)], { script: s, track, photos }, dir);
+    return { out: `${files.length}장: ${dir}`, minutes: track.duration / 60, desc: '' };
+  }
   const out = join(dir, 'long.mp4');
   const thumb = { file: join(dir, 'thumb.jpg'), at: 1 };
   await render('Long', out, { script: s, track, photos }, dir, thumb, CRF);
@@ -133,6 +150,7 @@ if (process.argv[1]?.endsWith('long-make.ts')) {
   const rest = process.argv.slice(3).filter((a) => !a.startsWith('--'));
   const r = await makeLong(s, resolve(rest[0] ?? 'out/long'), {
     draft: process.argv.includes('--draft'),
+    look: process.argv.includes('--look'),
   });
   console.log(`${r.out} (${r.minutes.toFixed(1)}분)`);
 }
