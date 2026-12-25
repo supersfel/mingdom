@@ -3,6 +3,12 @@
  * "왜 ~일까?" channels. A script is a hook, chapters of narrated lines (each over a Wikimedia
  * Commons photo named exactly, so no wrong picture slips in) and the sources the facts came from.
  */
+/** A number, bars or a timeline drawn over the line's dimmed picture. */
+export type LongChart =
+  | { kind: 'number'; value: string; label: string }
+  | { kind: 'bars'; title: string; items: { label: string; value: number; text: string }[] }
+  | { kind: 'timeline'; items: { when: string; what: string }[]; at: number };
+
 export interface LongLine {
   /** What the narrator says. */
   say: string;
@@ -10,6 +16,9 @@ export interface LongLine {
   image: string;
   /** Optional short on-screen note (a number, a name) over the picture. */
   note?: string;
+  /** What the picture really shows when it is only an illustration ("자료 사진 · 독일 뮌헨"). */
+  where?: string;
+  chart?: LongChart;
 }
 
 export interface LongChapter {
@@ -38,6 +47,28 @@ export function estimateMinutes(s: LongScript): number {
   return linesOf(s).reduce((n, l) => n + syllables(l.text), 0) / LONG_SYLLABLES_PER_SECOND / 60;
 }
 
+const text = (x: unknown): boolean => typeof x === 'string' && x.trim().length > 0;
+
+/** Why a chart cannot be drawn, or null. Takes unknown: scripts are hand-written JSON. */
+function chartError(x: unknown): string | null {
+  const c = (x ?? {}) as Record<string, unknown>;
+  const items = (Array.isArray(c.items) ? c.items : []) as Record<string, unknown>[];
+  const fits = items.length >= 2 && items.length <= 5;
+  if (c.kind === 'number')
+    return text(c.value) && text(c.label) ? null : '숫자 chart에는 value와 label이 필요해요';
+  if (c.kind === 'bars') {
+    const ok = items.every((i) => text(i?.label) && text(i?.text) && Number(i?.value) >= 0);
+    return fits && ok && text(c.title) && items.some((i) => Number(i.value) > 0)
+      ? null
+      : '막대 chart에는 제목과 값 2~5개가 필요해요';
+  }
+  if (c.kind === 'timeline') {
+    const ok = items.every((i) => text(i?.when) && text(i?.what));
+    return fits && ok && items[c.at as number] ? null : '연표 chart에는 2~5칸과 at이 필요해요';
+  }
+  return 'chart는 number·bars·timeline 중 하나예요';
+}
+
 /** What is wrong with a script, in Korean; empty when it can be made. */
 export function checkLong(s: LongScript): string[] {
   const errs: string[] = [];
@@ -56,13 +87,58 @@ export function checkLong(s: LongScript): string[] {
     if (!/^https:\/\//.test(src.url)) errs.push(`참고 자료 주소는 https여야 해요: ${src.url}`);
   s.chapters.forEach((c, ci) =>
     c.lines.forEach((l, li) => {
+      if (l.chart !== undefined) {
+        const bad = chartError(l.chart);
+        if (bad) errs.push(`${ci + 1}장 ${li + 1}줄: ${bad}`);
+      }
       if (!l.say?.trim()) errs.push(`${ci + 1}장 ${li + 1}줄: 말할 내용이 없어요`);
       if (!l.image) errs.push(`${ci + 1}장 ${li + 1}줄: 사진이 없어요`);
       else if (!/^File:.+\.(jpe?g|png|webp|tiff?)$/i.test(l.image))
         errs.push(`${ci + 1}장 ${li + 1}줄: 사진은 Commons 파일 이름(File:…)으로 적어요`);
     }),
   );
+  errs.push(...stillErrors(s));
   return errs;
+}
+
+/** Longest run of lines over one picture (about 15 seconds); a chart in between counts as a cut. */
+const MAX_SAME = 3;
+
+function stillErrors(s: LongScript): string[] {
+  const errs: string[] = [];
+  let run = 0;
+  let last = '';
+  s.chapters.forEach((c, ci) =>
+    c.lines.forEach((l, li) => {
+      run = l.chart ? 0 : l.image === last ? run + 1 : 1;
+      last = l.image;
+      if (l.image && run === MAX_SAME + 1)
+        errs.push(`${ci + 1}장 ${li + 1}줄: 같은 사진이 ${MAX_SAME}줄 넘게 이어져요`);
+    }),
+  );
+  return errs;
+}
+
+export interface LongShot {
+  /** The line whose picture it is. */
+  key: string;
+  /** The clip it comes in with: a chapter card already shows its first line's picture. */
+  from: string;
+  image: string;
+}
+
+/** Pictures in order, a run of lines over the same one counted once so its drift never restarts. */
+export function shotsOf(s: LongScript): LongShot[] {
+  const shots: LongShot[] = [];
+  s.chapters.forEach((c, ci) =>
+    c.lines.forEach((l, li) => {
+      if (shots.at(-1)?.image === l.image) return;
+      const key = `c${ci}l${li}`;
+      const from = li > 0 ? key : ci > 0 ? `c${ci}` : 'hook';
+      shots.push({ key, from, image: l.image });
+    }),
+  );
+  return shots;
 }
 
 /** Everything read aloud, in order: the hook, then each chapter's title and lines. */

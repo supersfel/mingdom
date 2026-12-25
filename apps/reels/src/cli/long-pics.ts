@@ -6,6 +6,21 @@
 import { commonsUrl, pickCommons } from '../commons.ts';
 import { wiki } from './photos.ts';
 
+interface SearchReply {
+  error?: { info?: string };
+  query?: { search?: { title: string }[] };
+}
+
+/** File titles of a search. Commons answers 200 with an error inside when busy: wait and retry. */
+export async function searchTitles(ask: () => Promise<unknown>, wait = 4000): Promise<string[]> {
+  for (let attempt = 1; ; attempt++) {
+    const r = (await ask()) as SearchReply;
+    if (!r.error) return r.query?.search?.map((x) => x.title) ?? [];
+    if (attempt === 4) throw new Error(`위키미디어 검색이 바빠요: ${r.error.info ?? ''}`);
+    await new Promise((done) => setTimeout(done, wait * attempt));
+  }
+}
+
 export async function findLongPics(q: string, n = 30): Promise<string[]> {
   const u = new URL('https://commons.wikimedia.org/w/api.php');
   u.search = new URLSearchParams({
@@ -16,11 +31,7 @@ export async function findLongPics(q: string, n = 30): Promise<string[]> {
     srsearch: `${q} filetype:bitmap`,
     srlimit: String(n),
   }).toString();
-  const res = await wiki(u.href);
-  const titles: string[] =
-    ((await res.json()) as { query?: { search?: { title: string }[] } }).query?.search?.map(
-      (x) => x.title,
-    ) ?? [];
+  const titles = await searchTitles(async () => (await wiki(u.href)).json());
   const out: string[] = [];
   for (const t of titles) {
     const p = pickCommons(await (await wiki(commonsUrl(t))).json());

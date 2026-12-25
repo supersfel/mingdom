@@ -1,0 +1,755 @@
+{
+  "title": "가을마다 욕먹는 은행나무, 왜 이렇게 많이 심었을까",
+  "hook": "가을이면 우리는 땅을 보고 걷습니다. 은행을 밟지 않으려고요.",
+  "chapters": [
+    {
+      "title": "가을마다 욕먹는 나무",
+      "lines": [
+        {
+          "say": "한 번 밟으면 그 냄새가 신발에 붙어서 집까지 따라옵니다.",
+          "image": "File:Ginkgo leaves and fruit, Munich.jpg",
+          "where": "자료 사진 · 독일 뮌헨"
+        },
+        {
+          "say": "그런데 이상하지 않으신가요?",
+          "image": "File:Ginkgo leaves and fruit, Munich.jpg",
+          "where": "자료 사진 · 독일 뮌헨"
+        },
+        {
+          "say": "이렇게 냄새나는 나무를, 하필 사람이 제일 많이 다니는 길에 심었습니다.",
+          "image": "File:Ginkgo trees in autumn 2025.jpg"
+        },
+        {
+          "say": "그것도 한두 그루가 아닙니다. 서울에만 십만 그루가 넘습니다.",
+          "image": "File:Ginkgo trees in autumn 2025.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "102,794그루",
+            "label": "서울의 은행나무 가로수 (2024년)"
+          }
+        },
+        {
+          "say": "실수였을까요, 아니면 다 이유가 있었을까요?",
+          "image": "File:Seoul CBD along Sejongdaero.jpg",
+          "where": "서울 세종대로"
+        },
+        {
+          "say": "이 질문을 따라가다 보면 뜻밖의 이야기들이 나옵니다.",
+          "image": "File:Seoul CBD along Sejongdaero.jpg",
+          "where": "서울 세종대로"
+        },
+        {
+          "say": "공룡이 살던 시대, 거의 사라질 뻔한 나무, 그리고 원자폭탄까지요.",
+          "image": "File:Ginkgo biloba (55601494147).jpg"
+        },
+        {
+          "say": "오늘은 발밑의 그 냄새에서 시작해 보겠습니다.",
+          "image": "File:Ginkgo biloba (55601494147).jpg"
+        }
+      ]
+    },
+    {
+      "title": "냄새의 정체",
+      "lines": [
+        {
+          "say": "먼저 오해 하나부터 풀겠습니다. 우리가 밟는 그건 열매가 아닙니다.",
+          "image": "File:Female Ginkgo biloba (Rentilly) fruits1.jpg"
+        },
+        {
+          "say": "살구처럼 생겼지만, 정확히는 씨앗을 감싸고 있는 겉껍질입니다.",
+          "image": "File:Female Ginkgo biloba (Rentilly) fruits1.jpg"
+        },
+        {
+          "say": "은행나무는 꽃 피고 열매 맺는 나무들과는 다른 갈래의 식물이거든요.",
+          "image": "File:Ginkgo biloba (ginkgo), close-up of fan-shaped leaves on a branch (SaatPilot).jpg"
+        },
+        {
+          "say": "말랑한 겉껍질 안에 딱딱한 껍데기가 있고, 그 안에 우리가 먹는 알맹이가 있습니다.",
+          "image": "File:De binnenkant van de ginnanvrucht.jpg"
+        },
+        {
+          "say": "냄새는 이 말랑한 겉껍질에서 납니다. 범인은 부티르산이라는 물질입니다.",
+          "image": "File:Ginkgo colored leaves and ripe fruit Dec 4 2023.jpg"
+        },
+        {
+          "say": "밟는 순간 이 껍질이 터지면서 냄새가 퍼지는 거죠.",
+          "image": "File:Ginkgo colored leaves and ripe fruit Dec 4 2023.jpg"
+        },
+        {
+          "say": "상한 버터에서 나는 냄새와 같은 성분입니다.",
+          "image": "File:Ginkgo colored leaves and ripe fruit Dec 4 2023.jpg"
+        },
+        {
+          "say": "예일대에서 은행나무를 연구한 피터 크레인은 더 솔직하게 말했습니다.",
+          "image": "File:Ginkgo biloba - Fallen leaves - 2024 Pisa.jpg",
+          "where": "자료 사진 · 이탈리아 피사"
+        },
+        {
+          "say": "토한 냄새 같다고요.",
+          "image": "File:Ginkgo biloba - Fallen leaves - 2024 Pisa.jpg",
+          "where": "자료 사진 · 이탈리아 피사"
+        },
+        {
+          "say": "그리고 이 냄새는 모든 은행나무에서 나지 않습니다.",
+          "image": "File:Ginkgo Trees (23792069945).jpg"
+        },
+        {
+          "say": "은행나무는 암나무와 수나무가 따로 있고, 씨앗은 암나무에만 달립니다.",
+          "image": "File:Ginkgo Trees (23792069945).jpg"
+        },
+        {
+          "say": "서울의 은행나무 가운데 암나무는 네 그루 중 한 그루꼴입니다.",
+          "image": "File:Ginkgo Trees (23792069945).jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "서울의 은행나무 가로수 (2024년)",
+            "items": [
+              {
+                "label": "암나무",
+                "value": 25127,
+                "text": "25,127그루"
+              },
+              {
+                "label": "그 밖의 나무",
+                "value": 77667,
+                "text": "77,667그루"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그러니까 온 거리의 냄새를, 넷 중 하나가 만들고 있는 셈입니다.",
+          "image": "File:Ginkgo Trees (23792069945).jpg"
+        }
+      ]
+    },
+    {
+      "title": "누구 좋으라고 나는 냄새일까",
+      "lines": [
+        {
+          "say": "그런데 나무는 왜 하필 이런 냄새를 만들었을까요?",
+          "image": "File:Ginkgo biloba 53229705.jpg"
+        },
+        {
+          "say": "과일이 달콤한 건 동물에게 먹히기 위해서입니다. 씨앗을 멀리 옮겨 주니까요.",
+          "image": "File:Ginkgo biloba 53229705.jpg"
+        },
+        {
+          "say": "크레인은 은행의 냄새도 마찬가지일 거라고 봅니다.",
+          "image": "File:Gingko biloba seeds.jpg"
+        },
+        {
+          "say": "우리에겐 고약해도, 어떤 동물에게는 맛있는 냄새였을 거라는 겁니다.",
+          "image": "File:Gingko biloba seeds.jpg"
+        },
+        {
+          "say": "문제는 그 동물이 누구냐는 겁니다. 아직도 살아 있을까요?",
+          "image": "File:Ginkgo Tree in Sarukawa 2008.jpg",
+          "where": "자료 사진 · 일본"
+        },
+        {
+          "say": "혹시 공룡이 아니었을까? 이런 상상도 자주 나옵니다.",
+          "image": "File:Ginkgo Tree in Sarukawa 2008.jpg",
+          "where": "자료 사진 · 일본"
+        },
+        {
+          "say": "하지만 크레인은, 훨씬 나중에 사라진 포유류 쪽이 더 그럴듯하다고 말합니다.",
+          "image": "File:Ginkgo Tree in Sarukawa 2008.jpg",
+          "where": "자료 사진 · 일본"
+        },
+        {
+          "say": "지금도 오소리 같은 동물이 은행을 먹었다는 기록은 있습니다.",
+          "image": "File:Badger 25-07-09.jpg",
+          "where": "유럽오소리"
+        },
+        {
+          "say": "하지만 이 냄새에 딱 맞는 원래 손님은 이미 멸종했을지도 모릅니다.",
+          "image": "File:Badger 25-07-09.jpg",
+          "where": "유럽오소리"
+        },
+        {
+          "say": "확인된 사실은 아니고, 아직은 흥미로운 가설입니다.",
+          "image": "File:20131029Ginkgo Staden1.jpg"
+        },
+        {
+          "say": "만약 맞다면, 은행나무는 오지 않을 손님을 위해 해마다 상을 차리고 있는 셈입니다.",
+          "image": "File:Ginkgo biloba leaves in fall color.jpg"
+        }
+      ]
+    },
+    {
+      "title": "2억 년을 버틴 외톨이",
+      "lines": [
+        {
+          "say": "이 나무가 그만큼 오래된 나무이기 때문입니다.",
+          "image": "File:Ginkgo biloba leaves in fall color.jpg",
+          "chart": {
+            "kind": "timeline",
+            "at": 0,
+            "items": [
+              {
+                "when": "2억 년 전",
+                "what": "은행잎을 닮은 화석"
+              },
+              {
+                "when": "약 6,500만 년 전",
+                "what": "씨앗 달린 모양까지 지금과 같은 화석"
+              },
+              {
+                "when": "빙하기",
+                "what": "중국 몇 곳만 남고 사라짐"
+              },
+              {
+                "when": "약 1,000년 전",
+                "what": "사람이 심기 시작"
+              }
+            ]
+          }
+        },
+        {
+          "say": "2억 년도 더 된 화석에서, 지금과 아주 비슷한 은행잎이 나옵니다.",
+          "image": "File:Ginkgo biloba leaves in fall color.jpg"
+        },
+        {
+          "say": "6천5백만 년쯤 전 화석은, 씨앗이 달린 모양까지 지금과 똑같았습니다.",
+          "image": "File:Ginkgo biloba leaves in fall color.jpg",
+          "chart": {
+            "kind": "timeline",
+            "at": 1,
+            "items": [
+              {
+                "when": "2억 년 전",
+                "what": "은행잎을 닮은 화석"
+              },
+              {
+                "when": "약 6,500만 년 전",
+                "what": "씨앗 달린 모양까지 지금과 같은 화석"
+              },
+              {
+                "when": "빙하기",
+                "what": "중국 몇 곳만 남고 사라짐"
+              },
+              {
+                "when": "약 1,000년 전",
+                "what": "사람이 심기 시작"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그래서 은행나무를 살아 있는 화석이라고 부릅니다.",
+          "image": "File:Ginkgo leaves (Vaires) 1.jpg"
+        },
+        {
+          "say": "그런데 더 놀라운 건, 이 나무에게 가족이 없다는 겁니다.",
+          "image": "File:Ginkgo leaves (Vaires) 1.jpg"
+        },
+        {
+          "say": "은행나무문이라는 큰 무리에, 지금 살아 있는 종은 은행나무 하나뿐입니다.",
+          "image": "File:Ginkgo leaves (Vaires) 1.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "단 1종",
+            "label": "은행나무문에서 지금 살아 있는 식물"
+          }
+        },
+        {
+          "say": "소나무와 잣나무는 서로 친척이지만, 은행나무에게는 가까운 친척이 하나도 없습니다.",
+          "image": "File:Ginkgo leaves (Vaires) 1.jpg"
+        },
+        {
+          "say": "1896년 일본의 한 식물원에서는 이 나무의 오래된 비밀이 또 하나 드러났습니다.",
+          "image": "File:Koishikawa Botanical Gardens, Tokyo - entryway.jpg",
+          "where": "도쿄 고이시카와 식물원"
+        },
+        {
+          "say": "히라세 사쿠고로라는 연구자가 은행나무에서 헤엄치는 정자를 찾아낸 겁니다.",
+          "image": "File:Koishikawa Botanical Garden (9164840187).jpg",
+          "where": "고이시카와 식물원"
+        },
+        {
+          "say": "고사리나 이끼처럼 아주 오래된 식물에게서나 보던 방식이었습니다.",
+          "image": "File:Koishikawa Botanical Garden (9164840187).jpg",
+          "where": "고이시카와 식물원"
+        },
+        {
+          "say": "그때 연구한 나무는 약 3백 살로, 지금도 그 식물원에 서 있습니다.",
+          "image": "File:Koishikawa Botanical Garden (9164838325).jpg",
+          "where": "고이시카와 식물원"
+        }
+      ]
+    },
+    {
+      "title": "사람이 살린 나무",
+      "lines": [
+        {
+          "say": "그렇게 오래 버틴 나무도 한 번은 거의 사라질 뻔했습니다.",
+          "image": "File:Koishikawa Botanical Garden (9164838325).jpg",
+          "where": "고이시카와 식물원",
+          "chart": {
+            "kind": "timeline",
+            "at": 2,
+            "items": [
+              {
+                "when": "2억 년 전",
+                "what": "은행잎을 닮은 화석"
+              },
+              {
+                "when": "약 6,500만 년 전",
+                "what": "씨앗 달린 모양까지 지금과 같은 화석"
+              },
+              {
+                "when": "빙하기",
+                "what": "중국 몇 곳만 남고 사라짐"
+              },
+              {
+                "when": "약 1,000년 전",
+                "what": "사람이 심기 시작"
+              }
+            ]
+          }
+        },
+        {
+          "say": "한때 북반구 넓은 땅에 퍼져 있던 은행나무 무리는 조금씩 줄어들었습니다.",
+          "image": "File:Koishikawa Botanical Garden (9164838325).jpg",
+          "where": "고이시카와 식물원"
+        },
+        {
+          "say": "빙하기가 끝날 무렵에는 중국의 몇몇 곳에만 남아 있었습니다.",
+          "image": "File:Koishikawa Botanical Garden (9164838325).jpg",
+          "where": "고이시카와 식물원"
+        },
+        {
+          "say": "2019년 연구진이 전 세계 은행나무 545그루의 유전자를 조사했습니다.",
+          "image": "File:Koishikawa Botanical Garden (9164838325).jpg",
+          "where": "고이시카와 식물원",
+          "chart": {
+            "kind": "number",
+            "value": "545그루",
+            "label": "유전자를 조사한 전 세계 은행나무 (2019년)"
+          }
+        },
+        {
+          "say": "그 결과 은행나무가 빙하기를 견딘 피난처가 중국에 세 곳 있었다고 봤습니다.",
+          "image": "File:Koishikawa Botanical Garden (9164838325).jpg",
+          "where": "고이시카와 식물원"
+        },
+        {
+          "say": "그 뒤 은행나무를 세계로 퍼뜨린 건 동물도 바람도 아닌, 사람이었습니다.",
+          "image": "File:Raw ginkgo nuts.jpg"
+        },
+        {
+          "say": "크레인은 약 천 년 전 중국에서 사람들이 은행을 먹으려고 심기 시작했다고 봅니다.",
+          "image": "File:Raw ginkgo nuts.jpg",
+          "chart": {
+            "kind": "timeline",
+            "at": 3,
+            "items": [
+              {
+                "when": "2억 년 전",
+                "what": "은행잎을 닮은 화석"
+              },
+              {
+                "when": "약 6,500만 년 전",
+                "what": "씨앗 달린 모양까지 지금과 같은 화석"
+              },
+              {
+                "when": "빙하기",
+                "what": "중국 몇 곳만 남고 사라짐"
+              },
+              {
+                "when": "약 1,000년 전",
+                "what": "사람이 심기 시작"
+              }
+            ]
+          }
+        },
+        {
+          "say": "지금 거리에서 보는 은행나무는, 그렇게 사람 손을 거쳐 퍼진 나무들입니다.",
+          "image": "File:Feuilles de Gingko Biloba.jpg"
+        },
+        {
+          "say": "그 고약한 껍질 속의 고소한 알맹이가 나무를 살린 겁니다.",
+          "image": "File:Peeled ginkgo nuts.jpg"
+        },
+        {
+          "say": "참, 은행에는 독성도 있어서 한꺼번에 많이 드시면 안 됩니다.",
+          "image": "File:Kushiyaki- ginkgo nuts.jpg"
+        },
+        {
+          "say": "꼭 익혀서, 어른은 하루 열 알, 아이는 두세 알 안쪽이 권장량입니다.",
+          "image": "File:Kushiyaki- ginkgo nuts.jpg"
+        },
+        {
+          "say": "길에서는 흔하지만, 은행나무는 국제 멸종위기 목록에 위기종으로 올라 있습니다.",
+          "image": "File:Ginkgo biloba, 2022-11-03, Allegheny Cemetery, 01.jpg",
+          "where": "자료 사진 · 미국 피츠버그"
+        },
+        {
+          "say": "야생에서 저절로 자라는 은행나무는 그만큼 드물기 때문입니다.",
+          "image": "File:Ginkgo biloba, 2022-11-03, Allegheny Cemetery, 01.jpg",
+          "where": "자료 사진 · 미국 피츠버그"
+        }
+      ]
+    },
+    {
+      "title": "원자폭탄을 견딘 나무",
+      "lines": [
+        {
+          "say": "이 나무가 얼마나 질긴지 보여 주는 이야기가 있습니다.",
+          "image": "File:Ginkgo biloba bark detail.jpg"
+        },
+        {
+          "say": "1945년 8월 6일, 일본 히로시마에 원자폭탄이 떨어졌습니다.",
+          "image": "File:Hiroshima Gokoku Shrine after the atomic bombing of Hiroshima.jpg",
+          "where": "폭격 뒤의 히로시마 고코쿠 신사"
+        },
+        {
+          "say": "수많은 사람이 목숨을 잃었고, 도시는 잿더미가 됐습니다.",
+          "image": "File:Hiroshima Gokoku Shrine after the atomic bombing of Hiroshima.jpg",
+          "where": "폭격 뒤의 히로시마 고코쿠 신사"
+        },
+        {
+          "say": "폭발 중심에서 1킬로미터 남짓 떨어진 절도 무너졌습니다.",
+          "image": "File:Hiroshima Gokoku Shrine after the atomic bombing of Hiroshima.jpg",
+          "where": "폭격 뒤의 히로시마 고코쿠 신사",
+          "chart": {
+            "kind": "number",
+            "value": "약 1.1km",
+            "label": "폭발 중심에서 절의 은행나무까지"
+          }
+        },
+        {
+          "say": "그런데 절 앞에 까맣게 탄 은행나무에서, 다시 새순이 돋았습니다.",
+          "image": "File:Hiroshima Gokoku Shrine after the atomic bombing of Hiroshima.jpg",
+          "where": "폭격 뒤의 히로시마 고코쿠 신사"
+        },
+        {
+          "say": "나중에 절을 새로 지을 때, 사람들은 이 나무를 베지 않기로 했습니다.",
+          "image": "File:City of Hiroshima 1952 SLNSW FL9760667.jpg",
+          "where": "1952년의 히로시마"
+        },
+        {
+          "say": "대신 나무를 감싸도록 건물의 계단을 양쪽으로 나눠 지었습니다.",
+          "image": "File:City of Hiroshima 1952 SLNSW FL9760667.jpg",
+          "where": "1952년의 히로시마"
+        },
+        {
+          "say": "1923년 도쿄 일대를 불태운 대지진 뒤에도, 은행나무는 다시 자라났다고 합니다.",
+          "image": "File:City of Hiroshima 1952 SLNSW FL9760667.jpg",
+          "where": "1952년의 히로시마"
+        },
+        {
+          "say": "오래 사는 비결을 연구한 결과도 있습니다. 열다섯 살부터 667살까지 비교했는데요.",
+          "image": "File:Jahnishausen-Ginkgo-200 Jahre-alt.JPG",
+          "where": "독일의 200살 은행나무"
+        },
+        {
+          "say": "6백 살 된 나무의 세포에서도 늙어 가는 뚜렷한 흔적을 찾지 못했습니다.",
+          "image": "File:Jahnishausen-Ginkgo-200 Jahre-alt.JPG",
+          "where": "독일의 200살 은행나무"
+        },
+        {
+          "say": "죽지 않는다는 뜻은 아닙니다. 다만 늙어서 죽는 일은 드물다는 겁니다.",
+          "image": "File:Jahnishausen-Ginkgo-200 Jahre-alt.JPG",
+          "where": "독일의 200살 은행나무"
+        },
+        {
+          "say": "경기도 양평 용문사에는 1,100살로 추정되는 은행나무가 있습니다.",
+          "image": "File:Jahnishausen-Ginkgo-200 Jahre-alt.JPG",
+          "where": "독일의 200살 은행나무",
+          "chart": {
+            "kind": "number",
+            "value": "42m",
+            "label": "양평 용문사 은행나무의 높이"
+          }
+        },
+        {
+          "say": "신라의 마의태자가 나라를 잃고 금강산으로 가다 심었다는 전설도 있고요.",
+          "image": "File:GingkoLeaf.jpg"
+        },
+        {
+          "say": "일본군이 절을 불태웠을 때도 이 나무만은 타지 않았다는 이야기가 전해집니다.",
+          "image": "File:GingkoLeaf.jpg"
+        }
+      ]
+    },
+    {
+      "title": "서울이 이 나무를 고른 이유",
+      "lines": [
+        {
+          "say": "이제 처음 질문으로 돌아가 보겠습니다. 왜 하필 은행나무였을까요?",
+          "image": "File:1971년 광화문 종합청사.jpg",
+          "where": "1971년 서울 광화문"
+        },
+        {
+          "say": "1971년 4월, 서울시는 은행나무를 서울을 대표하는 나무로 정했습니다.",
+          "image": "File:1971년 광화문 종합청사.jpg",
+          "where": "1971년 서울 광화문"
+        },
+        {
+          "say": "아름답고, 오래 살고, 공해와 병충해에 강하다는 이유였습니다.",
+          "image": "File:1971년 광화문 종합청사.jpg",
+          "where": "1971년 서울 광화문"
+        },
+        {
+          "say": "사실 길가는 나무에게 아주 가혹한 곳입니다.",
+          "image": "File:Taepyeongno in 2001.jpg",
+          "where": "2001년 서울 태평로"
+        },
+        {
+          "say": "뿌리는 숨쉬기 어렵고, 매연을 마시고, 겨울이면 소금까지 뒤집어씁니다.",
+          "image": "File:Taepyeongno in 2001.jpg",
+          "where": "2001년 서울 태평로"
+        },
+        {
+          "say": "그런 곳에서 은행나무는 벌레도 잘 꼬이지 않고 묵묵히 버텨 냅니다.",
+          "image": "File:Ginkgo trees in autumn colours along a street near Miyakezaka in Chiyoda, Tokyo.jpg",
+          "where": "도쿄의 은행나무 가로수"
+        },
+        {
+          "say": "2004년에는 서울 가로수 열 그루 중 네 그루가 은행나무였습니다.",
+          "image": "File:Ginkgo trees in autumn colours along a street near Miyakezaka in Chiyoda, Tokyo.jpg",
+          "where": "도쿄의 은행나무 가로수",
+          "chart": {
+            "kind": "bars",
+            "title": "서울의 가로수 (2004년)",
+            "items": [
+              {
+                "label": "은행나무",
+                "value": 42.2,
+                "text": "42.2%"
+              },
+              {
+                "label": "플라타너스",
+                "value": 37.1,
+                "text": "37.1%"
+              },
+              {
+                "label": "나머지 전부",
+                "value": 20.7,
+                "text": "20.7%"
+              }
+            ]
+          }
+        },
+        {
+          "say": "매연 가득한 도시에서 살아남을 나무를 찾다 보니, 가장 오래 살아남은 나무를 고른 겁니다.",
+          "image": "File:Ginkgo trees in autumn colours along a street near Miyakezaka in Chiyoda, Tokyo.jpg",
+          "where": "도쿄의 은행나무 가로수"
+        },
+        {
+          "say": "여름에는 그늘을 만들어 뜨거워진 도시를 식혀 주기도 하고요.",
+          "image": "File:Ginkgo trees in autumn colours along a street near Miyakezaka in Chiyoda, Tokyo.jpg",
+          "where": "도쿄의 은행나무 가로수"
+        },
+        {
+          "say": "뉴욕과 도쿄의 거리에도 은행나무가 많은 이유가 비슷합니다.",
+          "image": "File:Akihabara 20211126 02.jpg",
+          "where": "도쿄 아키하바라"
+        }
+      ]
+    },
+    {
+      "title": "왜 암나무까지 심었을까",
+      "lines": [
+        {
+          "say": "그럼 이런 생각이 드실 겁니다. 냄새 안 나는 수나무만 심으면 됐잖아요?",
+          "image": "File:Ginkgo biloba (ginkgo), young ginkgo tree with fan-shaped leaves and developing seed-bearing structures (SaatPilot).jpg"
+        },
+        {
+          "say": "맞습니다. 그런데 그게 안 됐습니다.",
+          "image": "File:Ginkgo biloba (ginkgo), young ginkgo tree with fan-shaped leaves and developing seed-bearing structures (SaatPilot).jpg"
+        },
+        {
+          "say": "은행나무는 씨앗이 달릴 만큼 자라기 전에는 암수를 구별하기가 어렵습니다.",
+          "image": "File:Ginkgo biloba (ginkgo), tree with a spreading crown in a park (SaatPilot).jpg"
+        },
+        {
+          "say": "그래서 예전에는 암수를 모른 채 그냥 심는 일이 많았습니다.",
+          "image": "File:Ginkgo biloba (ginkgo), tree with a spreading crown in a park (SaatPilot).jpg"
+        },
+        {
+          "say": "길에 심고 한참 뒤, 은행이 떨어지고 나서야 암나무인 걸 알게 된 거죠.",
+          "image": "File:Ginkgo leaves and fruit, Munich.jpg",
+          "where": "자료 사진 · 독일 뮌헨"
+        },
+        {
+          "say": "이 문제를 푼 곳이 바로 우리나라 국립산림과학원입니다.",
+          "image": "File:Ginkgo leaves and fruit, Munich.jpg",
+          "where": "자료 사진 · 독일 뮌헨",
+          "chart": {
+            "kind": "number",
+            "value": "2011년",
+            "label": "어린잎 DNA로 암수를 가리는 기술 개발"
+          }
+        },
+        {
+          "say": "어린나무의 잎에서 유전자를 분석해, 암수를 미리 가려내는 방법을 만들었습니다.",
+          "image": "File:Ginkgo leaves and fruit, Munich.jpg",
+          "where": "자료 사진 · 독일 뮌헨"
+        },
+        {
+          "say": "2013년 서울 세종로에 은행나무를 심을 때도 이 기술로 수나무를 골랐습니다.",
+          "image": "File:Sejong-daero in September 2020.jpg",
+          "where": "2020년 서울 세종대로"
+        },
+        {
+          "say": "뉴욕시도 은행나무를 새로 심을 때는 수나무만 고르는 방침을 두었습니다.",
+          "image": "File:Ginkgo biloba (55601494147).jpg"
+        },
+        {
+          "say": "이제는 처음부터 냄새 없는 은행나무 길을 만들 수 있게 된 겁니다.",
+          "image": "File:Ginkgo biloba (55601494147).jpg"
+        }
+      ]
+    },
+    {
+      "title": "벨까, 둘까",
+      "lines": [
+        {
+          "say": "남은 건 이미 심어 놓은 암나무들입니다.",
+          "image": "File:Ginkgo biloba (2943652337).jpg"
+        },
+        {
+          "say": "서울 강남구는 은행을 치우는 데만 해마다 폐기물이 4.9톤 나온다고 했습니다.",
+          "image": "File:Ginkgo biloba (2943652337).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "4.9톤",
+            "label": "강남구가 한 해에 치우는 은행 폐기물 (2023년 발표)"
+          }
+        },
+        {
+          "say": "그래서 은행이 떨어지기 전에 미리 털고, 일부는 수나무로 바꿔 심습니다.",
+          "image": "File:Ginkgo biloba (2943652337).jpg"
+        },
+        {
+          "say": "2026년에는 서울에서 7백 그루 넘는 은행나무를 바꿀 계획이 알려져 논란이 됐습니다.",
+          "image": "File:Seoul city center - panoramio.jpg",
+          "where": "서울 도심"
+        },
+        {
+          "say": "한 동네 주민이 이웃들에게 의견을 물었는데, 답한 83명 중 61명이 같은 쪽이었습니다.",
+          "image": "File:Seoul city center - panoramio.jpg",
+          "where": "서울 도심",
+          "chart": {
+            "kind": "bars",
+            "title": "은행나무를 없애는 것에 대해 (주민 83명)",
+            "items": [
+              {
+                "label": "반대·다른 방법",
+                "value": 61,
+                "text": "61명"
+              },
+              {
+                "label": "그 밖의 답",
+                "value": 22,
+                "text": "22명"
+              }
+            ]
+          }
+        },
+        {
+          "say": "없애는 데 반대하거나, 열매를 치우는 다른 방법이 좋다고요.",
+          "image": "File:Seoul city center - panoramio.jpg",
+          "where": "서울 도심"
+        },
+        {
+          "say": "작은 조사라 모두의 뜻이라고 할 수는 없지만, 생각해 볼 만합니다.",
+          "image": "File:Seoul city center - panoramio.jpg",
+          "where": "서울 도심"
+        },
+        {
+          "say": "제 생각은 이렇습니다. 새로 심을 때는 수나무로 심으면 됩니다.",
+          "image": "File:Ginkgo Trees (23792069945).jpg"
+        },
+        {
+          "say": "하지만 수십 년을 자란 나무를 한 달 냄새 때문에 베는 건 아깝습니다.",
+          "image": "File:Ginkgo Trees (23792069945).jpg"
+        },
+        {
+          "say": "빙하기를 견디고, 사람 손에 겨우 살아남아 우리 동네까지 온 나무니까요.",
+          "image": "File:Ginkgo trees in autumn 2025.jpg"
+        },
+        {
+          "say": "다음 가을에 은행을 밟으시면, 화가 나더라도 한 번만 올려다봐 주세요.",
+          "image": "File:Jeju street with Ginkgo trees - panoramio.jpg",
+          "where": "제주의 은행나무 길"
+        },
+        {
+          "say": "여러분 동네의 은행나무는 그대로 두는 게 좋을까요, 바꾸는 게 좋을까요?",
+          "image": "File:Jeju street with Ginkgo trees - panoramio.jpg",
+          "where": "제주의 은행나무 길"
+        },
+        {
+          "say": "댓글로 의견 남겨 주세요. 끝까지 봐 주셔서 고맙습니다.",
+          "image": "File:Jeju street with Ginkgo trees - panoramio.jpg",
+          "where": "제주의 은행나무 길"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "경향신문 「서울에 왜 유독 많을까」",
+      "url": "https://khan.co.kr/article/202610010934001"
+    },
+    {
+      "title": "하버드대 아널드 수목원",
+      "url": "https://arboretum.harvard.edu/stories/stop-and-smell-the-ginkgo-seeds"
+    },
+    {
+      "title": "예일대 E360 피터 크레인 인터뷰",
+      "url": "https://e360.yale.edu/features/peter_crane_history_of_ginkgo_earths_oldest_tree"
+    },
+    {
+      "title": "PNAS 2020 은행나무 장수 연구",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6995005"
+    },
+    {
+      "title": "도쿄대 이학부",
+      "url": "https://www.s.u-tokyo.ac.jp/en/rigakuru/feature/GzVMRLy5/"
+    },
+    {
+      "title": "Nature Communications 2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6744486"
+    },
+    {
+      "title": "Inverse 피터 크레인 인터뷰",
+      "url": "https://www.inverse.com/article/47833-hiroshima-gingko-trees-atomic-bomb"
+    },
+    {
+      "title": "큐 왕립식물원 POWO",
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:262125-1/general-information"
+    },
+    {
+      "title": "위키트리(식약처 권고 인용)",
+      "url": "https://www.wikitree.co.kr/articles/897160"
+    },
+    {
+      "title": "The Ginkgo Pages 히로시마",
+      "url": "https://kwanten.home.xs4all.nl/hiroshima.htm"
+    },
+    {
+      "title": "한국민족문화대백과사전",
+      "url": "https://encykorea.aks.ac.kr/Article/E0039483"
+    },
+    {
+      "title": "서울시 내 손안에 서울",
+      "url": "https://mediahub.seoul.go.kr/archives/144926"
+    },
+    {
+      "title": "대한민국 정책브리핑",
+      "url": "https://www.korea.kr/news/reporterView.do?newsId=148803445"
+    },
+    {
+      "title": "강남구청",
+      "url": "https://www.gangnam.go.kr/board/B_000031/1073276/view.do?mid=ID01"
+    },
+    {
+      "title": "머니투데이",
+      "url": "https://www.mt.co.kr/society/2026/07/29/2026072910395465698"
+    }
+  ]
+}

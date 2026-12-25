@@ -8,7 +8,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { linesOf, subtitleChunks, type LongScript } from '../long/long.ts';
+import { linesOf, shotsOf, subtitleChunks, type LongChart, type LongScript } from '../long/long.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { FONT } from './fonts.ts';
@@ -25,8 +25,15 @@ export interface LongProps {
 
 const FADE = 0.5;
 
+interface PictureProps {
+  file: string;
+  ratio: number | undefined;
+  length: number;
+  side: number;
+}
+
 /** The picture of a line, slowly drifting in (Ken Burns), so a still never looks frozen. */
-function Picture({ file, length, side }: { file: string; length: number; side: number }) {
+function Picture({ file, ratio, length, side }: PictureProps) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -36,19 +43,28 @@ function Picture({ file, length, side }: { file: string; length: number; side: n
   const opacity = interpolate(t, [0, FADE], [0, 1], { extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill style={{ opacity, background: '#111' }}>
-      {/* Blurred fill behind portrait photos, sharp photo on top. */}
-      <Img
-        src={staticFile(file)}
+      {/* Behind photos that do not fill the frame. Blurred at a tenth of the size, then scaled:
+          a full-frame blur is most of the render time of a 15,000-frame video. */}
+      <div
         style={{
           position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          filter: 'blur(40px) brightness(0.55)',
-          transform: 'scale(1.2)',
+          width: LONG_VIDEO.width / 10,
+          height: LONG_VIDEO.height / 10,
+          overflow: 'hidden',
+          transform: 'scale(10)',
+          transformOrigin: '0 0',
         }}
-      />
+      >
+        <Img
+          src={staticFile(file)}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            filter: 'blur(4px) brightness(0.5)',
+          }}
+        />
+      </div>
       <Img
         src={staticFile(file)}
         style={{
@@ -56,7 +72,8 @@ function Picture({ file, length, side }: { file: string; length: number; side: n
           inset: 0,
           width: '100%',
           height: '100%',
-          objectFit: 'contain',
+          // Wide photos fill the frame; upright ones stay whole.
+          objectFit: (ratio ?? 0) >= 1.2 ? 'cover' : 'contain',
           transform: `scale(${scale}) translateX(${x}%)`,
         }}
       />
@@ -132,37 +149,121 @@ function ChapterCard({ index, title }: { index: number; title: string }) {
   );
 }
 
+const GOLD = '#ffd46b';
+const DIM = '#b9b5a8';
+
+/** Over the line's own picture, darkened enough for every colour here to read. */
+function Chart({ chart: c }: { chart: LongChart }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const k = interpolate(frame / fps, [0, 0.6], [0, 1], { extrapolateRight: 'clamp' });
+  return (
+    <AbsoluteFill
+      style={{
+        background: 'rgba(8,9,12,0.86)',
+        justifyContent: 'center',
+        padding: '0 160px 150px',
+        fontFamily: FONT,
+        fontWeight: 800,
+        color: '#fff',
+        letterSpacing: '-0.03em',
+        wordBreak: 'keep-all',
+      }}
+    >
+      {c.kind === 'number' && (
+        <div style={{ textAlign: 'center' }}>
+          <div style={{ fontWeight: 900, fontSize: 210, color: GOLD, scale: `${0.92 + 0.08 * k}` }}>
+            {c.value}
+          </div>
+          <div style={{ fontSize: 58 }}>{c.label}</div>
+        </div>
+      )}
+      {c.kind === 'bars' && (
+        <>
+          <div style={{ fontWeight: 900, fontSize: 60, marginBottom: 48 }}>{c.title}</div>
+          {c.items.map((i, n) => (
+            <div
+              key={i.label}
+              style={{ display: 'flex', alignItems: 'center', marginBottom: 30, fontSize: 44 }}
+            >
+              <div style={{ width: 380 }}>{i.label}</div>
+              <div
+                style={{
+                  width: 860 * k * (i.value / Math.max(...c.items.map((x) => x.value))),
+                  height: 76,
+                  borderRadius: 14,
+                  background: n === 0 ? GOLD : '#8d8a80',
+                }}
+              />
+              <div style={{ marginLeft: 28, whiteSpace: 'nowrap' }}>{i.text}</div>
+            </div>
+          ))}
+        </>
+      )}
+      {c.kind === 'timeline' &&
+        c.items.map((i, n) => (
+          <div
+            key={i.when}
+            style={{
+              display: 'flex',
+              marginBottom: 34,
+              fontSize: 52,
+              color: n === c.at ? '#fff' : DIM,
+            }}
+          >
+            <div style={{ width: 480, color: n === c.at ? GOLD : DIM }}>{i.when}</div>
+            <div>{i.what}</div>
+          </div>
+        ))}
+    </AbsoluteFill>
+  );
+}
+
 /** The long-form explainer: one picture per line, chapter cards, subtitles and credits. */
 export function Long({ script, track, photos }: LongProps) {
   const { fps } = useVideoConfig();
   const lines = linesOf(script);
   const byKey = new Map(track.clips.map((c) => [c.key, c]));
-  // A chapter title shows over its first line's picture; the hook over the very first picture.
-  const pictureOf = (key: string): string | undefined => {
-    const own = photos[key]?.file;
-    if (own) return own;
-    const m = /^c(\d+)$/.exec(key);
-    if (m) return photos[`c${m[1]}l0`]?.file;
-    if (key === 'hook') return photos['c0l0']?.file;
-    return undefined;
-  };
+  const shots = shotsOf(script);
+  const startOf = (key: string | undefined) => byKey.get(key ?? '')?.start ?? track.duration;
   return (
     <AbsoluteFill style={{ background: '#111' }}>
+      {shots.map((shot, i) => {
+        const photo = photos[shot.key];
+        const start = startOf(shot.from);
+        const length = startOf(shots[i + 1]?.from) - start;
+        return (
+          photo && (
+            <Sequence
+              key={shot.key}
+              from={Math.round(start * fps)}
+              durationInFrames={Math.max(1, Math.round((length + FADE) * fps))}
+            >
+              <Picture
+                file={photo.file}
+                ratio={photo.ratio}
+                length={length}
+                side={i % 2 ? 1 : -1}
+              />
+            </Sequence>
+          )
+        );
+      })}
       {lines.map((l, i) => {
         const clip = byKey.get(l.key);
         if (!clip) return null;
         const next = byKey.get(lines[i + 1]?.key ?? '');
         const end = next ? next.start : track.duration;
         const from = Math.round(clip.start * fps);
-        const dur = Math.max(1, Math.round((end - clip.start) * fps) + Math.round(FADE * fps));
-        const file = pictureOf(l.key);
+        const dur = Math.max(1, Math.round((end - clip.start) * fps));
         const chapter = /^c(\d+)$/.exec(l.key);
         const line = /^c(\d+)l(\d+)$/.exec(l.key);
-        const note = line ? script.chapters[+line[1]!]?.lines[+line[2]!]?.note : undefined;
+        const said = line ? script.chapters[+line[1]!]?.lines[+line[2]!] : undefined;
+        const note = said?.note;
         const credit = photos[l.key]?.credit;
         return (
           <Sequence key={l.key} from={from} durationInFrames={dur}>
-            {file && <Picture file={file} length={end - clip.start} side={i % 2 ? 1 : -1} />}
+            {said?.chart && <Chart chart={said.chart} />}
             {chapter && <ChapterCard index={+chapter[1]!} title={l.text} />}
             {l.key === 'hook' && (
               <AbsoluteFill
@@ -180,6 +281,8 @@ export function Long({ script, track, photos }: LongProps) {
                     color: '#fff',
                     maxWidth: 1600,
                     textAlign: 'center',
+                    wordBreak: 'keep-all',
+                    textWrap: 'balance',
                     lineHeight: 1.2,
                     letterSpacing: '-0.03em',
                     background: 'rgba(0,0,0,0.7)',
@@ -225,7 +328,7 @@ export function Long({ script, track, photos }: LongProps) {
                   borderRadius: 6,
                 }}
               >
-                {credit}
+                {said?.where ? `${said.where} · ${credit}` : credit}
               </div>
             )}
           </Sequence>
