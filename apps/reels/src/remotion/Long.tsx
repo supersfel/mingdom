@@ -22,6 +22,8 @@ import {
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { FONT } from './fonts.ts';
+import { RegionMap } from './RegionMap.tsx';
+import type { RegionData } from '../cli/long-map.ts';
 
 /** Horizontal full HD for long-form (#767). */
 export const LONG_VIDEO = { width: 1920, height: 1080, fps: 30 } as const;
@@ -30,6 +32,8 @@ export interface LongProps {
   script: LongScript;
   track: Track;
   photos: Photos;
+  /** Region maps by line key (#789), made by long:make before rendering. */
+  regions?: Record<string, RegionData>;
   [key: string]: unknown;
 }
 
@@ -357,7 +361,7 @@ function Credit({ children }: { children: string }) {
 }
 
 /** The long-form explainer: one picture per line, chapter cards, subtitles and credits. */
-export function Long({ script, track, photos }: LongProps) {
+export function Long({ script, track, photos, regions }: LongProps) {
   const { fps } = useVideoConfig();
   const lines = linesOf(script);
   const byKey = new Map(track.clips.map((c) => [c.key, c]));
@@ -418,7 +422,12 @@ export function Long({ script, track, photos }: LongProps) {
             {said?.chart?.kind === 'map' && world && (
               <WorldMap stops={said.chart.stops} file={world.file} credit={world.credit} />
             )}
-            {said?.chart && said.chart.kind !== 'map' && <Chart chart={said.chart} />}
+            {said?.chart?.kind === 'region' && regions?.[l.key] && (
+              <RegionMap data={regions[l.key]!} />
+            )}
+            {said?.chart && said.chart.kind !== 'map' && said.chart.kind !== 'region' && (
+              <Chart chart={said.chart} />
+            )}
             {chapter && <ChapterCard index={+chapter[1]!} title={l.text} />}
             {l.key === 'hook' && (
               <AbsoluteFill

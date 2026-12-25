@@ -22,6 +22,7 @@ import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { parseBoundaries, timeline } from '../voice.ts';
 import { commonsPhoto, TYPES, wiki } from './photos.ts';
+import { MAP_CREDITS, regionData, type RegionData } from './long-map.ts';
 import { render, stills } from './render.ts';
 
 /** Photos fill a full HD frame here, not a 1080px-wide short. */
@@ -38,6 +39,19 @@ const escapeXml = (s: string) =>
     /[<>&'"]/g,
     (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]!,
   );
+
+/** Satellite crops and outlines for every region chart (#789), keyed like the lines. */
+async function regionsFor(s: LongScript, dir: string): Promise<Record<string, RegionData>> {
+  const out: Record<string, RegionData> = {};
+  for (const [ci, c] of s.chapters.entries())
+    for (const [li, l] of c.lines.entries())
+      if (l.chart?.kind === 'region') {
+        const key = `c${ci}l${li}`;
+        await mkdir(join(dir, 'img'), { recursive: true });
+        out[key] = await regionData(l.chart, dir, `img/map-${key}.jpg`);
+      }
+  return out;
+}
 
 async function photosFor(s: LongScript, dir: string): Promise<Photos> {
   await mkdir(join(dir, 'img'), { recursive: true });
@@ -118,6 +132,7 @@ export async function makeLong(
   if (errs.length) throw new Error(`롱폼 대본 오류: ${errs.join(' / ')}`);
   await mkdir(dir, { recursive: true });
   const photos = await photosFor(s, dir);
+  const regions = await regionsFor(s, dir);
   const track = await narrate(s, dir);
   if (opts.look) {
     const charts = s.chapters.flatMap((c, ci) =>
@@ -127,16 +142,25 @@ export async function makeLong(
       ...Array.from({ length: LOOKS }, (_, i) => (track.duration * (i + 0.5)) / LOOKS),
       ...track.clips.filter((c) => charts.includes(c.key)).map((c) => Math.max(c.start, c.end - 1)),
     ].map((x) => Math.round(x));
-    const files = await stills('Long', dir, [...new Set(at)], { script: s, track, photos }, dir);
+    const files = await stills(
+      'Long',
+      dir,
+      [...new Set(at)],
+      { script: s, track, photos, regions },
+      dir,
+    );
     return { out: `${files.length}장: ${dir}`, minutes: track.duration / 60, desc: '' };
   }
   const out = join(dir, 'long.mp4');
   const thumb = { file: join(dir, 'thumb.jpg'), at: 1 };
-  await render('Long', out, { script: s, track, photos }, dir, thumb, CRF);
+  await render('Long', out, { script: s, track, photos, regions }, dir, thumb, CRF);
   const credits = [...new Set(Object.values(photos).map((p) => p.credit))].filter(
     (c) => c !== AI_CREDIT,
   );
-  const desc = description(s, chapterStarts(track.clips, s), credits);
+  const desc = [
+    description(s, chapterStarts(track.clips, s), credits),
+    ...(Object.keys(regions).length ? ['', ...MAP_CREDITS] : []),
+  ].join('\n');
   await writeFile(join(dir, 'description.txt'), desc);
   // long:upload checks the video was made from the script as it is now.
   await writeFile(join(dir, 'script.json'), JSON.stringify(s));
