@@ -1,0 +1,1608 @@
+{
+  "title": "온도를 끝까지 낮추면 벌어지는 일 (우주보다 차가운 방이 지구에 있다)",
+  "hook": "지금부터 당신의 방을 끝까지 차갑게 만듭니다. 마지막에는, 우주보다 차가워집니다.",
+  "ask": "당신이라면 어디까지 버텨 보시겠습니까? 사람이 사는 영하 67도 마을, 남극 기지, 아니면 명왕성까지? 댓글로 남겨 주십시오.",
+  "cover": {
+    "photo": "File:The Frozen Rose.jpg",
+    "at": "left",
+    "big": ["-273.15℃", "온도의 끝"],
+    "small": "우주보다 차가운 방"
+  },
+  "ladder": {
+    "title": "온도",
+    "colors": ["#8a4531", "#02050f"],
+    "steps": [
+      {
+        "value": "36.5℃",
+        "label": "당신의 체온",
+        "level": 0,
+        "shade": 0
+      },
+      {
+        "value": "0℃",
+        "label": "얼음",
+        "level": 0.08,
+        "shade": 0.15
+      },
+      {
+        "value": "-40℃",
+        "label": "온도계의 끝",
+        "level": 0.17,
+        "shade": 0.3
+      },
+      {
+        "value": "-67.7℃",
+        "label": "사람의 마을",
+        "level": 0.26,
+        "shade": 0.42
+      },
+      {
+        "value": "-89.2℃",
+        "label": "남극 기록",
+        "level": 0.35,
+        "shade": 0.52
+      },
+      {
+        "value": "-183℃",
+        "label": "파란 산소",
+        "level": 0.45,
+        "shade": 0.62
+      },
+      {
+        "value": "-196℃",
+        "label": "공기 웅덩이",
+        "level": 0.54,
+        "shade": 0.7
+      },
+      {
+        "value": "-235℃",
+        "label": "명왕성",
+        "level": 0.63,
+        "shade": 0.8
+      },
+      {
+        "value": "-249℃",
+        "label": "달의 그늘",
+        "level": 0.72,
+        "shade": 0.86
+      },
+      {
+        "value": "-269℃",
+        "label": "헬륨",
+        "level": 0.81,
+        "shade": 0.92
+      },
+      {
+        "value": "-271℃",
+        "label": "벽 타는 액체",
+        "level": 0.9,
+        "shade": 0.96
+      },
+      {
+        "value": "-273.15℃",
+        "label": "끝",
+        "level": 1,
+        "shade": 1
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "title": "다이얼을 돌리다",
+      "lines": [
+        {
+          "say": "내려가는 길에 당신은, 당신이 마시던 산소가 파란 물로 변하는 것을 보게 됩니다.",
+          "image": "File:Liquid oxygen in a beaker (cropped).jpg",
+          "where": "액체 산소",
+          "cuts": [
+            {
+              "image": "File:Liquid oxygen in a beaker.jpg",
+              "where": "액체 산소"
+            }
+          ]
+        },
+        {
+          "say": "컵에 담아 둔 액체가, 벽을 타고 기어 나와 탈출하는 것도 보게 되죠.",
+          "image": "File:Liquid helium Rollin film.jpg",
+          "where": "벽을 타고 넘어온 액체 헬륨",
+          "cuts": [
+            {
+              "image": "File:Liquid Helium.jpg",
+              "where": "끓는 액체 헬륨"
+            }
+          ]
+        },
+        {
+          "say": "그리고 마지막 방에서는, 원자 수천 개가 하나로 합쳐져 버립니다.",
+          "image": "File:Quantum Physics; Bose Einstein condensate (5940505475).jpg",
+          "where": "1995년 원자들이 하나로 뭉친 순간의 측정 그림",
+          "cuts": [
+            {
+              "image": "File:Laser used to cool atoms with light.jpg",
+              "where": "원자를 식히는 레이저"
+            }
+          ]
+        },
+        {
+          "say": "온도에는 왜 끝이 있을까요? 그리고 그 끝에 닿으면, 무슨 일이 벌어질까요?",
+          "image": "File:Arc Of Creation (220498305).jpeg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:Boomerang nebula - ALMA-HST-- Potw1724a.tif",
+              "where": "부메랑 성운"
+            }
+          ]
+        },
+        {
+          "say": "당신은 지금 작은 방 안에 있습니다. 벽에는 온도 다이얼이 하나 달려 있죠. 어떤 추위도 견디는 옷을 입었으니, 당신은 보기만 하면 됩니다.",
+          "image": "File:Cryogenics 005.jpg",
+          "where": "자료 사진 · 저온 실험실의 계기판",
+          "cuts": [
+            {
+              "image": "File:Cryogenics 009.jpg",
+              "where": "자료 사진 · 저온 연구실"
+            }
+          ],
+          "step": 0
+        },
+        {
+          "say": "출발점은 당신의 체온입니다. 이 따뜻함의 정체부터 알고 가야 합니다.",
+          "image": "File:Termoimágenes 4 (2784767950).jpg",
+          "where": "사람의 온기 · 적외선 사진",
+          "cuts": [
+            {
+              "image": "File:Mano en el espectro visible y en el infrarrojo térmico.jpg",
+              "where": "손의 온기 · 적외선 사진"
+            }
+          ]
+        },
+        {
+          "say": "당신의 몸을 이루는 원자들은 지금 이 순간에도 쉬지 않고 떨고 있습니다. 그 떨림이 바로 열입니다.",
+          "image": "File:FEMA - 30426 - Thermal Imaging for Emergency Responders Took Kit.jpg",
+          "where": "적외선 카메라",
+          "cuts": [
+            {
+              "image": "File:Real snowflake - Flickr - Alexey Kljatov (5).jpg",
+              "where": "눈 결정"
+            }
+          ]
+        },
+        {
+          "say": "그러니까 차갑게 만든다는 건, 무언가를 넣는 게 아닙니다. 그 떨림을 하나씩 멈춰 세우는 일이죠.",
+          "image": "File:Neve - Snow (8745218887).jpg",
+          "where": "옷에 내린 눈송이",
+          "cuts": [
+            {
+              "image": "File:Real snowflake - Flickr - Alexey Kljatov (1).jpg",
+              "where": "눈 결정"
+            }
+          ]
+        },
+        {
+          "say": "이제 다이얼을 돌립니다.",
+          "image": "File:Alba dal vetro ghiacciato.jpg",
+          "where": "언 유리창 너머의 새벽"
+        },
+        {
+          "say": "0도. 물이 얼음이 됩니다. 떨리던 물 분자들이, 서로 손을 잡고 멈춰 섭니다.",
+          "image": "File:I is for Icecube (50869079828).jpg",
+          "where": "얼음",
+          "cuts": [
+            {
+              "image": "File:Real Snowflake 2023-11-21 8419-30 - Flickr - Alexey Kljatov.jpg",
+              "where": "눈 결정"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "say": "대부분의 동물에게는 여기가 끝입니다. 몸속에 얼음이 생기면, 세포가 찢어지니까요.",
+          "image": "File:Frozen (15304608573).jpg",
+          "where": "얼음에 갇힌 꽃",
+          "cuts": [
+            {
+              "image": "File:2021-12-25 Findlingsgarten Königslutter Eiskristalle 01.jpg",
+              "where": "서리가 붙은 나뭇가지"
+            }
+          ]
+        },
+        {
+          "say": "그런데 알래스카의 숲에, 이 규칙을 어기는 동물이 있습니다.",
+          "image": "File:Denali and Wonder Lake with Musher Landscape (6919153466).jpg",
+          "where": "미국 알래스카",
+          "cuts": [
+            {
+              "image": "File:Ranasylvatica.JPG",
+              "where": "북미숲개구리"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "얼었다가 살아난 심장",
+      "lines": [
+        {
+          "say": "북미숲개구리입니다. 어른 손가락 두 마디만 한, 평범한 개구리죠.",
+          "image": "File:Lithobates sylvaticus (Woodfrog).jpg",
+          "where": "북미숲개구리",
+          "cuts": [
+            {
+              "image": "File:Lithobates sylvaticus 217229206.jpg",
+              "where": "북미숲개구리"
+            }
+          ]
+        },
+        {
+          "say": "겨울이 오면 이 개구리는 땅속 깊이 숨지 않습니다. 낙엽 아래에 웅크리고, 그대로 얼어 버립니다.",
+          "image": "File:Lithobates sylvaticus 217229019.jpg",
+          "where": "북미숲개구리",
+          "cuts": [
+            {
+              "image": "File:2021-12-25 Findlingsgarten Königslutter Eiskristalle 02.jpg",
+              "where": "땅에서 솟은 서릿발"
+            }
+          ]
+        },
+        {
+          "say": "몸속의 물이 절반 넘게 얼음이 됩니다. 눈동자까지 하얗게 얼죠.",
+          "image": "File:Waldfrosch (Lithobates sylvaticus), Kopf.jpg",
+          "where": "북미숲개구리",
+          "cuts": [
+            {
+              "image": "File:Airplane view (34015691552).jpg",
+              "where": "유리에 핀 성에"
+            }
+          ]
+        },
+        {
+          "say": "숨을 쉬지 않습니다. 심장도 뛰지 않습니다. 돌을 깎아 만든 개구리처럼, 딱딱합니다.",
+          "image": "File:Lithobates sylvaticus - Wood Frog 01.jpg",
+          "where": "북미숲개구리",
+          "cuts": [
+            {
+              "image": "File:Frozen Bubbles.jpg",
+              "where": "얼음에 갇힌 거품"
+            }
+          ]
+        },
+        {
+          "say": "누가 봐도 죽은 겁니다. 이 상태로 몇 달이 지나갑니다.",
+          "image": "File:Wonder Lake with Musher Landscape (6919201260).jpg",
+          "where": "미국 알래스카",
+          "cuts": [
+            {
+              "image": "File:Alatna Valley (05) Reading tracks on the frozen River.jpg",
+              "where": "얼어붙은 호수 · 미국 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "그리고 봄. 얼음이 녹기 시작하면, 멈췄던 심장이 다시 뜁니다.",
+          "image": "File:063 366 - Wood Frog - Lithobates sylvaticus with Northern Frog-biting Mosquito - Culex territans, Lake Accotink Park, Springfield, Virginia, March 3, 2024 (53565225117).jpg",
+          "where": "북미숲개구리",
+          "cuts": [
+            {
+              "image": "File:Byron Maiden (57229148).jpeg",
+              "where": "언 나뭇가지"
+            }
+          ]
+        },
+        {
+          "say": "비밀은 설탕입니다. 얼기 직전에 간이 포도당을 쏟아 내서, 세포 안을 시럽처럼 진하게 만들죠.",
+          "image": "File:Lithobates sylvaticus (wood frog).jpg",
+          "where": "북미숲개구리",
+          "cuts": [
+            {
+              "image": "File:Adam Jaime 2016-08-04 (Unsplash dmkmrNptMpw).jpg",
+              "where": "자료 사진 · 얼음 잔"
+            }
+          ]
+        },
+        {
+          "say": "세포 바깥은 얼어도, 안쪽은 얼지 않습니다. 이 개구리는 영하 16도까지 버텨 냈습니다.",
+          "image": "File:Ranasylvatica.JPG",
+          "where": "북미숲개구리",
+          "cuts": [
+            {
+              "image": "File:Frozen Bubbles.jpg",
+              "where": "얼음에 갇힌 거품"
+            }
+          ]
+        },
+        {
+          "say": "집에 있는 냉동실이 영하 18도쯤 됩니다. 거의 냉동실에서 겨울을 나고, 봄에 걸어 나오는 셈입니다.",
+          "image": "File:Surf Market - April 2023 - Sarah Stierch 06.jpg",
+          "where": "자료 사진 · 냉동식품 매장",
+          "cuts": [
+            {
+              "image": "File:Lithobates sylvaticus 217229206.jpg",
+              "where": "북미숲개구리"
+            }
+          ]
+        },
+        {
+          "say": "하지만 개구리의 기적은 여기까지입니다. 다이얼은 이제 겨우, 몇 칸 돌아갔을 뿐입니다.",
+          "image": "File:\"Over the Hills and Far Away.\" Glen Alps, Chugach Mountains, Alaska (5491475819).jpg",
+          "where": "겨울 산 · 미국 알래스카",
+          "cuts": [
+            {
+              "image": "File:Dia intérieur.JPG",
+              "where": "자료 사진 · 냉동식품 매장"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "온도계가 얼어붙다",
+      "lines": [
+        {
+          "say": "방 안의 벽이 하얗게 변합니다. 숨을 내쉬면, 입김이 곧바로 얼음 가루가 됩니다.",
+          "image": "File:500px photo (41353892).jpeg",
+          "where": "언 유리창",
+          "cuts": [
+            {
+              "image": "File:Closeup of ice crystals on a spruce bough (25822a92-1dd8-b71c-072b-b0c0de03d2be).jpg",
+              "where": "눈 얼음이 붙은 나뭇가지"
+            }
+          ]
+        },
+        {
+          "say": "영하 40도. 여기는 조금 특별한 숫자입니다.",
+          "image": "File:20170116-DSC03007-Панорама-Edit 02.jpg",
+          "where": "자료 사진 · 러시아의 겨울 강가",
+          "cuts": [
+            {
+              "image": "File:Real snowflake - Flickr - Alexey Kljatov (2).jpg",
+              "where": "눈 결정"
+            }
+          ],
+          "step": 2
+        },
+        {
+          "say": "미국 사람은 화씨를 쓰고, 우리는 섭씨를 씁니다. 늘 숫자가 어긋나죠. 그런데 딱 이 온도에서, 두 숫자가 똑같아집니다.",
+          "image": "File:Anders Celsius - Litografi.png",
+          "where": "안데르스 셀시우스",
+          "cuts": [
+            {
+              "image": "File:Alaska mid-winter WL.jpg",
+              "where": "한겨울의 앵커리지 · 미국 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "섭씨로도 영하 40도, 화씨로도 영하 40도. 누구와 이야기해도 통하는 추위인 겁니다.",
+          "image": "File:Alaska trucking.jpg",
+          "where": "눈보라 속의 트럭 · 미국 알래스카",
+          "cuts": [
+            {
+              "image": "File:Anders-Celsius.jpeg",
+              "where": "안데르스 셀시우스"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "-40",
+            "label": "섭씨와 화씨가 똑같아지는 온도"
+          }
+        },
+        {
+          "say": "그런데 당신이 들고 있던 수은 온도계가, 조금 전부터 움직이지 않습니다.",
+          "image": "File:HGmer.JPG",
+          "where": "수은",
+          "cuts": [
+            {
+              "image": "File:-Polytrichum 3- -First Snow 2- (51713733115).jpg",
+              "where": "서리 맞은 이끼"
+            }
+          ]
+        },
+        {
+          "say": "고장이 아닙니다. 온도계 속의 수은이 얼어 버린 겁니다.",
+          "image": "File:2017-08-31 11-42-31 mercure.jpg",
+          "where": "수은 방울",
+          "cuts": [
+            {
+              "image": "File:2017-08-31 11-44-39 mercure.jpg",
+              "where": "수은 방울"
+            }
+          ]
+        },
+        {
+          "say": "옛날 사람들은 수은이 얼지 않는 금속이라고 믿었습니다. 언제나 물처럼 흘렀으니까요.",
+          "image": "File:2017-08-31 11-44-39 mercure.jpg",
+          "where": "수은 방울",
+          "cuts": [
+            {
+              "image": "File:HGmer.JPG",
+              "where": "수은"
+            }
+          ]
+        },
+        {
+          "say": "1759년 겨울, 러시아 상트페테르부르크에서 요제프 브라운이라는 학자가 실험을 하고 있었습니다.",
+          "image": "File:20170116-DSC03007-Панорама-Edit 01.jpg",
+          "where": "자료 사진 · 러시아의 겨울 강가",
+          "cuts": [
+            {
+              "image": "File:Fishing I guess (2400483738).jpg",
+              "where": "자료 사진 · 러시아의 겨울"
+            }
+          ]
+        },
+        {
+          "say": "눈에 산을 섞어 온도를 떨어뜨리고, 온도계를 꽂았죠. 그런데 수은이 내려가다가, 갑자기 멈춰 버립니다.",
+          "image": "File:Real snowflake - Flickr - Alexey Kljatov (5).jpg",
+          "where": "눈 결정",
+          "cuts": [
+            {
+              "image": "File:-Polytrichum 3- -First Snow 2- (51713733115).jpg",
+              "where": "서리 맞은 이끼"
+            }
+          ]
+        },
+        {
+          "say": "그는 온도계의 유리를 깨뜨렸습니다. 안에서 나온 건, 반짝이는 단단한 금속 덩어리였습니다.",
+          "image": "File:Airplane view (34015691552).jpg",
+          "where": "유리에 핀 성에",
+          "cuts": [
+            {
+              "image": "File:Cloudy ice cubes.jpg",
+              "where": "얼음"
+            }
+          ]
+        },
+        {
+          "say": "두드리면 납처럼 펴졌습니다. 흐르던 금속이, 진짜 금속이 된 순간입니다.",
+          "image": "File:Ice Cube (22699287466).jpg",
+          "where": "얼음",
+          "cuts": [
+            {
+              "image": "File:20170116-DSC03007-Панорама-Edit 04.jpg",
+              "where": "자료 사진 · 러시아의 겨울 강가"
+            }
+          ]
+        },
+        {
+          "say": "이 수은을 꼭 기억해 두십시오. 한참 아래에서, 믿기 힘든 모습으로 다시 만나게 됩니다.",
+          "image": "File:2014-365-80 The Subtle Texture of Ice and Light (13333636123).jpg",
+          "where": "고드름",
+          "cuts": [
+            {
+              "image": "File:2013-365-11 Time Drips Away (8371644905).jpg",
+              "where": "고드름"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "그래도 사람이 산다",
+      "lines": [
+        {
+          "say": "이쯤 되면 사람은 도저히 살 수 없을 것 같습니다. 그런데 창밖에, 굴뚝 연기가 보입니다.",
+          "image": "File:Chukhlomskoe lake.jpg",
+          "where": "영하 30도의 호수 · 러시아",
+          "cuts": [
+            {
+              "image": "File:20170116-DSC03007-Панорама-Edit 04.jpg",
+              "where": "자료 사진 · 러시아의 겨울 강가"
+            }
+          ]
+        },
+        {
+          "say": "영하 67.7도. 러시아 시베리아의 오이먀콘 마을에서 실제로 잰 온도입니다. 1933년의 일이죠.",
+          "image": "File:Poimali olenia.jpg",
+          "where": "시베리아의 순록",
+          "cuts": [
+            {
+              "image": "File:20170116-DSC03007-Панорама-Edit 01.jpg",
+              "where": "자료 사진 · 러시아의 겨울 강가"
+            }
+          ],
+          "step": 3
+        },
+        {
+          "say": "사람이 눌러사는 마을 가운데, 가장 추운 곳으로 꼽힙니다. 지금도 수백 명이 여기서 살아갑니다.",
+          "image": "File:Tarasun.jpg",
+          "where": "야쿠트 사람들의 집",
+          "cuts": [
+            {
+              "image": "File:Poimali olenia.jpg",
+              "where": "시베리아의 순록"
+            }
+          ]
+        },
+        {
+          "say": "밖에 세워 둔 차는 시동을 끄지 않습니다. 한번 꺼지면, 다시 걸리지 않으니까요.",
+          "image": "File:Alaska trucking.jpg",
+          "where": "눈보라 속의 트럭 · 미국 알래스카",
+          "cuts": [
+            {
+              "image": "File:Fishing I guess (2400483738).jpg",
+              "where": "자료 사진 · 러시아의 겨울"
+            }
+          ]
+        },
+        {
+          "say": "밖에 잠깐만 서 있어도, 속눈썹에 하얀 얼음이 맺힙니다. 눈을 깜빡이면, 위아래가 달라붙을 것만 같죠.",
+          "image": "File:500px photo (41353892).jpeg",
+          "where": "언 유리창",
+          "cuts": [
+            {
+              "image": "File:2021-12-25 Findlingsgarten Königslutter Eiskristalle 01.jpg",
+              "where": "서리가 붙은 나뭇가지"
+            }
+          ]
+        },
+        {
+          "say": "화장실은 대부분 집 밖에 있습니다. 땅이 얼어붙어서, 수도관을 묻기가 어렵기 때문입니다.",
+          "image": "File:Russischer Photograph - Das Innere eines Jakuten-Hauses (Zeno Fotografie).jpg",
+          "where": "야쿠트 사람들의 집 안",
+          "cuts": [
+            {
+              "image": "File:Alaska Highway bridge over Tanana River.jpg",
+              "where": "미국 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "마을이 생긴 이유도 뜻밖입니다. 겨울에도 얼지 않는 샘이 있어서, 순록을 치던 사람들이 들르던 곳이었죠.",
+          "image": "File:Tarasun.jpg",
+          "where": "야쿠트 사람들의 집",
+          "cuts": [
+            {
+              "image": "File:20170116-DSC03007-Панорама-Edit 02.jpg",
+              "where": "자료 사진 · 러시아의 겨울 강가"
+            }
+          ]
+        },
+        {
+          "say": "세상에서 가장 추운 마을이, 얼지 않는 물 덕분에 생긴 셈입니다.",
+          "image": "File:Brücke mit Eiszapfen VGBF8799.jpg",
+          "where": "고드름",
+          "cuts": [
+            {
+              "image": "File:IMt McKinley south face, from the Parks Highway.jpg",
+              "where": "미국 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "그런데 이보다 더 추운 곳에서, 발전소가 타 버린 채 겨울을 난 사람들이 있습니다.",
+          "image": "File:428-GX-K-102549 (24246019512).jpg",
+          "where": "보스토크 기지 · 남극",
+          "cuts": [
+            {
+              "image": "File:Amundsen-Scott marsstation ray h.jpg",
+              "where": "남극점 기지의 오로라"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "불 꺼진 남극 기지",
+      "lines": [
+        {
+          "say": "남극 한가운데, 보스토크 기지입니다. 바다에서 천 킬로미터 넘게 떨어진 얼음 벌판이죠.",
+          "image": "File:Russian station Vostok.jpg",
+          "where": "보스토크 기지 · 남극",
+          "cuts": [
+            {
+              "image": "File:AntarcticaDomeCSnow.jpg",
+              "where": "남극의 얼음 벌판"
+            }
+          ]
+        },
+        {
+          "say": "겨울이 오면 비행기도 올 수 없습니다. 연료가 얼어 버리거든요. 여덟 달 동안, 완전히 갇히는 겁니다.",
+          "image": "File:2018Oct14-Basler-Pole-close-HR.jpg",
+          "where": "남극점 기지의 비행기",
+          "cuts": [
+            {
+              "image": "File:428-GX-K-102671 (23727431743).jpg",
+              "where": "보스토크 기지 · 남극"
+            }
+          ]
+        },
+        {
+          "say": "1982년 4월의 새벽, 이 기지의 발전소에 불이 났습니다.",
+          "image": "File:428-GX-K-102503 (24058682070).jpg",
+          "where": "보스토크 기지 · 남극",
+          "cuts": [
+            {
+              "image": "File:Lidar measurement and aurora at Dome C.jpg",
+              "where": "남극의 밤하늘"
+            }
+          ]
+        },
+        {
+          "say": "한 사람이 목숨을 잃었고, 발전기는 모두 타 버렸습니다. 불빛도, 난로도, 무전기도 꺼졌습니다.",
+          "image": "File:428-GX-K-102549 (24246019512).jpg",
+          "where": "보스토크 기지 · 남극",
+          "cuts": [
+            {
+              "image": "File:Amundsen-Scott dome Aurora 1.jpg",
+              "where": "남극점 기지의 오로라"
+            }
+          ]
+        },
+        {
+          "say": "밖은 한겨울로 접어들고 있었습니다. 눈을 녹일 불이 없으니, 마실 물조차 없었죠.",
+          "image": "File:2017-02-19 13-13-24 water provisioning at vostok base IMG 3096.jpg",
+          "where": "눈을 잘라 물을 만드는 대원 · 보스토크 기지",
+          "cuts": [
+            {
+              "image": "File:ConcordiaFromTower.jpg",
+              "where": "콩코르디아 기지 · 남극"
+            }
+          ]
+        },
+        {
+          "say": "살아남은 사람들은 창고를 뒤졌습니다. 그리고 얼음을 뚫을 때 쓰던, 낡은 엔진 하나를 찾아냅니다.",
+          "image": "File:2017-02-19 13-14-39 water provisioning at vostok base IMG 3102.jpg",
+          "where": "보스토크 기지 · 남극",
+          "cuts": [
+            {
+              "image": "File:Cryogenics 009.jpg",
+              "where": "자료 사진 · 저온 연구실"
+            }
+          ]
+        },
+        {
+          "say": "다 닳은 고물이었습니다. 그 엔진이, 기적처럼 다시 돌아갔습니다.",
+          "image": "File:2017-02-19 13-14-45 water provisioning at vostok base IMG 3103.jpg",
+          "where": "보스토크 기지 · 남극",
+          "cuts": [
+            {
+              "image": "File:2017-02-19 13-13-24 water provisioning at vostok base IMG 3096.jpg",
+              "where": "눈을 잘라 물을 만드는 대원 · 보스토크 기지"
+            }
+          ]
+        },
+        {
+          "say": "불이 난 지 227일째. 마침내 해안에서 출발한 트랙터가 도착했습니다. 열아홉 명이, 모두 살아 있었습니다.",
+          "image": "File:DomeCTraverse.jpg",
+          "where": "짐을 나르는 트랙터 · 남극",
+          "cuts": [
+            {
+              "image": "File:Amundsen–Scott South Pole Station (25812130277).jpg",
+              "where": "남극점"
+            }
+          ]
+        },
+        {
+          "say": "그런데 진짜 놀라운 일은 바로 다음 해에 일어납니다.",
+          "image": "File:Amundsen–Scott South Pole Station 08.jpg",
+          "where": "남극점 기지",
+          "cuts": [
+            {
+              "image": "File:Amundsen–Scott South Pole Station 03.jpg",
+              "where": "남극점"
+            }
+          ]
+        },
+        {
+          "say": "영하 89.2도. 같은 기지에서, 지구에서 직접 잰 가장 낮은 온도가 기록됩니다.",
+          "image": "File:Russian station Vostok.jpg",
+          "where": "보스토크 기지 · 남극",
+          "cuts": [
+            {
+              "image": "File:Concordia Station at Dome C.jpg",
+              "where": "콩코르디아 기지 · 남극"
+            }
+          ],
+          "step": 4
+        },
+        {
+          "say": "이 추위가 한 해만 일찍 왔다면, 어떻게 됐을까요?",
+          "image": "File:Amundsen–Scott South Pole Station 11.jpg",
+          "where": "남극점 기지",
+          "cuts": [
+            {
+              "image": "File:Amundsen-Scott marsstation ray h.jpg",
+              "where": "남극점 기지의 오로라"
+            }
+          ]
+        },
+        {
+          "say": "더 이상한 이야기가 남아 있습니다. 지구에서 가장 추운 이 기지의 바로 밑에, 호수가 있습니다.",
+          "image": "File:428-GX-K-102671 (23727431743).jpg",
+          "where": "보스토크 기지 · 남극",
+          "cuts": [
+            {
+              "image": "File:AntarcticaDomeCSnow.jpg",
+              "where": "남극의 얼음 벌판"
+            }
+          ]
+        },
+        {
+          "say": "얼음을 4킬로미터 가까이 파고 내려가면, 거대한 물이 출렁입니다. 두꺼운 얼음이 이불처럼 덮고, 짓누르고 있어서 얼지 않는 겁니다.",
+          "image": "File:2017-02-19 13-13-58 water provisioning at vostok base IMG 3098.jpg",
+          "where": "눈을 잘라 물을 만드는 대원 · 보스토크 기지",
+          "cuts": [
+            {
+              "image": "File:Concordia Station at Dome C.jpg",
+              "where": "콩코르디아 기지 · 남극"
+            }
+          ]
+        },
+        {
+          "say": "지구가 만들 수 있는 추위는 거의 여기까지입니다. 이제부터는, 지구에 없는 겨울입니다.",
+          "image": "File:Amundsen–Scott South Pole Station 17.jpg",
+          "where": "남극점의 햇무리",
+          "cuts": [
+            {
+              "image": "File:Amundsen–Scott South Pole Station (39788197125).jpg",
+              "where": "남극점"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "공기가 비처럼 내린다",
+      "lines": [
+        {
+          "say": "방 안에 드라이아이스가 하얗게 쌓입니다. 당신의 숨에 섞여 있던, 이산화탄소가 얼어붙은 겁니다.",
+          "image": "File:Dry Ice Vapor (17304510479).jpg",
+          "where": "드라이아이스",
+          "cuts": [
+            {
+              "image": "File:Sublimation of dry ice pouring a solution of NaOH on it.jpg",
+              "where": "드라이아이스"
+            }
+          ]
+        },
+        {
+          "say": "이 얼음은 녹아도 물이 되지 않습니다. 곧바로 연기처럼 사라지죠.",
+          "image": "File:DryIceSublimation.JPG",
+          "where": "드라이아이스 안개",
+          "cuts": [
+            {
+              "image": "File:To be continued - Flickr - Robert Couse-Baker.jpg",
+              "where": "드라이아이스 안개"
+            }
+          ]
+        },
+        {
+          "say": "다이얼을 한참 더 돌립니다. 이제 얼음이 아니라, 공기 자체가 이상해지기 시작합니다.",
+          "image": "File:Singing metal.jpg",
+          "where": "드라이아이스 안개",
+          "cuts": [
+            {
+              "image": "File:Dry Ice and Water.jpg",
+              "where": "드라이아이스 안개"
+            }
+          ]
+        },
+        {
+          "say": "영하 183도. 방 한쪽에 세워 둔 산소통 속에서, 기체가 액체로 변합니다. 그런데 그 액체가, 파란색입니다.",
+          "image": "File:Liquid oxygen in a beaker.jpg",
+          "where": "액체 산소",
+          "cuts": [
+            {
+              "image": "File:Liquid oxygen in a beaker 3.jpg",
+              "where": "액체 산소"
+            }
+          ],
+          "step": 5
+        },
+        {
+          "say": "당신이 방금까지 마시던 바로 그 산소입니다. 모이고 차가워지면, 산소는 이렇게 하늘색 물이 됩니다.",
+          "image": "File:Liquid oxygen in a beaker (cropped).jpg",
+          "where": "액체 산소",
+          "cuts": [
+            {
+              "image": "File:Cryogenics, Life source to the flying force 131001-F-RY372-079.jpg",
+              "where": "액체 산소"
+            }
+          ]
+        },
+        {
+          "say": "여기에 자석을 가져다 대면, 더 이상한 일이 벌어집니다. 파란 물이, 자석에 달라붙습니다.",
+          "image": "File:Liquid oxygen in a beaker 3.jpg",
+          "where": "액체 산소",
+          "cuts": [
+            {
+              "image": "File:Oxygen, what the body needs (17148052439).jpg",
+              "where": "액체 산소를 다루는 사람"
+            }
+          ]
+        },
+        {
+          "say": "로켓은 이 파란 액체를 싣고 날아갑니다. 우주에는 불을 태울 공기가 없으니까요.",
+          "image": "File:Cryogenics helps pilots breathe easy across AOR 160805-F-ES117-138.jpg",
+          "where": "액체 산소를 옮기는 손",
+          "cuts": [
+            {
+              "image": "File:Cryogenics, Life source to the flying force 131001-F-RY372-079.jpg",
+              "where": "액체 산소"
+            }
+          ]
+        },
+        {
+          "say": "영하 196도. 이번에는 질소입니다. 공기의 대부분을 차지하는 기체죠.",
+          "image": "File:Fog formation.jpg",
+          "where": "액체 질소 시범",
+          "cuts": [
+            {
+              "image": "File:Extreme overclocking.jpg",
+              "where": "액체 질소를 다루는 사람"
+            }
+          ],
+          "step": 6
+        },
+        {
+          "say": "이제 방 안의 공기가 비처럼 내립니다. 천장까지 가득 찼던 공기가, 바닥에 고이죠.",
+          "image": "File:Evaporation of liquid nitrogen.jpg",
+          "where": "액체 질소 시범",
+          "cuts": [
+            {
+              "image": "File:Singing metal.jpg",
+              "where": "드라이아이스 안개"
+            }
+          ]
+        },
+        {
+          "say": "얼마나 고였을까요? 작은 방 하나를 채운 공기가, 겨우 3밀리미터 깊이의 웅덩이가 됩니다.",
+          "image": "File:Dry ice sublimation.jpg",
+          "where": "드라이아이스 안개",
+          "cuts": [
+            {
+              "image": "File:Dry Ice and Water.jpg",
+              "where": "드라이아이스 안개"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "3mm",
+            "label": "작은 방의 공기가 전부 물이 됐을 때의 깊이"
+          }
+        },
+        {
+          "say": "발목은커녕, 신발 밑창도 다 적시지 못합니다. 우리는 이렇게 텅 빈 것 속에서 숨 쉬고 있었던 겁니다.",
+          "image": "File:Fall 2007 028 - Flickr - GregTheBusker.jpg",
+          "where": "드라이아이스 안개",
+          "cuts": [
+            {
+              "image": "File:To be continued - Flickr - Robert Couse-Baker.jpg",
+              "where": "드라이아이스 안개"
+            }
+          ]
+        },
+        {
+          "say": "꽃을 이 액체에 담갔다 떨어뜨리면, 유리처럼 산산조각이 납니다. 부드러움도, 결국은 열이었던 거죠.",
+          "image": "File:Frozen (15738218239).jpg",
+          "where": "얼음에 갇힌 꽃",
+          "cuts": [
+            {
+              "image": "File:Frozen (15302017454).jpg",
+              "where": "얼음에 갇힌 꽃"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "명왕성보다 추운 곳",
+      "lines": [
+        {
+          "say": "방은 이제 텅 비었습니다. 여기서부터는 창문을 열고, 우주로 나가 보겠습니다.",
+          "image": "File:Another Milky Way Shot.jpg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:Comet NEOWISE - 50668678147.jpg",
+              "where": "은하수"
+            }
+          ]
+        },
+        {
+          "say": "영하 235도쯤. 태양계의 끝자락, 명왕성입니다.",
+          "image": "File:Pluto - A world in the Kuiper Belt - NASA's New Horizons - 2015 (53388250354).png",
+          "where": "명왕성 · 뉴허라이즌스",
+          "cuts": [
+            {
+              "image": "File:PIA19948-NH-Pluto-Norgay-Hillary-Mountains-2050714.jpg",
+              "where": "해 질 녘의 명왕성"
+            }
+          ],
+          "step": 7
+        },
+        {
+          "say": "2015년, 탐사선이 처음으로 이곳을 가까이에서 찍었습니다. 그런데 표면에, 하얀 하트가 있었습니다.",
+          "image": "File:Pluto - A world in the Kuiper Belt - NASA's New Horizons - 2015 (53388250354).png",
+          "where": "명왕성 · 뉴허라이즌스",
+          "cuts": [
+            {
+              "image": "File:Pluto's Surface Composition (SVS30618 - pluto false color 20150714).png",
+              "where": "명왕성 · 뉴허라이즌스 (색 강조)"
+            }
+          ]
+        },
+        {
+          "say": "이 하트의 정체가 뭘까요? 방금 당신의 방에 비처럼 내렸던, 그 질소입니다.",
+          "image": "File:NH-Pluto-SphericalMosaic-20150910.jpg",
+          "where": "명왕성 · 뉴허라이즌스",
+          "cuts": [
+            {
+              "image": "File:Pluto - Nasa’s New Horizons 2015 (51360086408).png",
+              "where": "명왕성의 얼음 벌판"
+            }
+          ]
+        },
+        {
+          "say": "당신이 숨 쉬던 공기가, 여기서는 얼음 벌판이 되어 있습니다. 그것도 천천히 흐르는 빙하죠.",
+          "image": "File:Valley Glaciers on Pluto - PIA19944.jpg",
+          "where": "명왕성의 얼음 벌판",
+          "cuts": [
+            {
+              "image": "File:Pluto - Nasa’s New Horizons 2015 (51360086408).png",
+              "where": "명왕성의 얼음 벌판"
+            }
+          ]
+        },
+        {
+          "say": "옆에 솟은 산은 물입니다. 물로 된 얼음이, 이 추위에서는 바위처럼 단단해지거든요.",
+          "image": "File:PIA19947-NH-Pluto-Norgay-Hillary-Mountains-20150714.jpg",
+          "where": "명왕성의 얼음 산",
+          "cuts": [
+            {
+              "image": "File:This is Pluto - Nasa’s New Horizons 2015 (51359117312).png",
+              "where": "명왕성의 얼음 산"
+            }
+          ]
+        },
+        {
+          "say": "질소가 빙하가 되고, 물이 산이 되는 곳. 이보다 추운 데가 태양계에 또 있을까요?",
+          "image": "File:Pluto's Majestic Mountains and Frozen Plains.jpg",
+          "where": "명왕성의 얼음 산",
+          "cuts": [
+            {
+              "image": "File:Pluto's Majestic Mountains, Frozen Plains and Foggy Hazes.jpg",
+              "where": "명왕성의 안개"
+            }
+          ]
+        },
+        {
+          "say": "있습니다. 명왕성보다 훨씬 가까운 곳에. 오늘 밤에도, 당신은 그걸 볼 수 있습니다.",
+          "image": "File:NorthPoleRotatedContrastUnannotated CLEAN.jpg",
+          "where": "명왕성의 북극",
+          "cuts": [
+            {
+              "image": "File:Pluto - Surface Diversity.jpg",
+              "where": "명왕성의 땅"
+            }
+          ]
+        },
+        {
+          "say": "달입니다.",
+          "image": "File:The Moon 2024-05-15 01-17 UTC.jpg",
+          "where": "달"
+        },
+        {
+          "say": "영하 249도. 달의 북극 근처, 에르미트 구덩이에서 잰 온도입니다. 태양계에서 잰 것 가운데, 가장 차갑습니다.",
+          "image": "File:Hermite-clem1.jpg",
+          "where": "달의 에르미트 구덩이",
+          "cuts": [
+            {
+              "image": "File:Full moon in night sky - India.jpg",
+              "where": "달"
+            }
+          ],
+          "step": 8
+        },
+        {
+          "say": "달의 낮은 펄펄 끓을 만큼 뜨겁습니다. 그런데 이 구덩이의 바닥에는, 햇빛이 한 번도 닿지 않습니다.",
+          "image": "File:Hubble Image Overlaid on Modeling of Apollo 17 Landing Site (opo0529h).jpg",
+          "where": "달의 땅",
+          "cuts": [
+            {
+              "image": "File:The Moon's North Pole.jpg",
+              "where": "달의 북극"
+            }
+          ]
+        },
+        {
+          "say": "덮어 줄 공기도 없으니, 온기가 전부 우주로 새어 나갑니다. 아주 오래된, 영원한 그늘인 거죠.",
+          "image": "File:Hermite-clem1.jpg",
+          "where": "달의 에르미트 구덩이",
+          "cuts": [
+            {
+              "image": "File:Lunar Orbiter 4 FRAME 4190 H3 p14l.png",
+              "where": "달의 에르미트 구덩이"
+            }
+          ]
+        },
+        {
+          "say": "추위는 태양에서 먼 곳에 있는 게 아니었습니다. 빛이 닿지 않는 곳에 있었죠.",
+          "image": "File:The third quarter Moon rises above Earth (iss071e406275).jpg",
+          "where": "우주에서 본 달",
+          "cuts": [
+            {
+              "image": "File:Full moon in night sky - India.jpg",
+              "where": "달"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "마지막 기체와 사라진 저항",
+      "lines": [
+        {
+          "say": "이제 거의 모든 것이 얼었습니다. 그런데 끝까지 버티는 기체가 하나 있습니다.",
+          "image": "File:Comet NEOWISE - 50668678147.jpg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:Another Milky Way Shot.jpg",
+              "where": "은하수"
+            }
+          ]
+        },
+        {
+          "say": "놀이공원 풍선 속의 그 기체. 헬륨입니다.",
+          "image": "File:I'm about to break free. - Flickr - Fayez Closed Account..jpg",
+          "where": "헬륨 풍선"
+        },
+        {
+          "say": "백여 년 전, 과학자들은 이 마지막 기체를 액체로 만들려고 경쟁했습니다. 영국의 듀어도, 끝내 실패했죠.",
+          "image": "File:Henry Jamyn Brooks - A Friday Evening Discourse at the Royal Institution; Sir James Dewar on Liquid Hydrogen, 1904.jpg",
+          "where": "저온 실험을 보여 주는 제임스 듀어",
+          "cuts": [
+            {
+              "image": "File:Looking down Rue du Gros-Horloge, with balloons, Rouen, 2024.jpg",
+              "where": "헬륨 풍선"
+            }
+          ]
+        },
+        {
+          "say": "1908년 여름, 네덜란드의 카메를링 오너스가 해냅니다. 유리그릇 속에서, 투명한 액체가 찰랑였습니다.",
+          "image": "File:Ehrenfest Lorentz Bohr Kamerlingh Onnes.jpg",
+          "where": "오너스의 저온 실험실 · 1919년",
+          "cuts": [
+            {
+              "image": "File:Heike Kamerlingh Onnes, 1926.jpg",
+              "where": "카메를링 오너스"
+            }
+          ]
+        },
+        {
+          "say": "영하 269도. 당시 지구에서 가장 차가운 곳은, 그의 실험실이었습니다.",
+          "image": "File:Liquid helium lambda point transition.jpg",
+          "where": "끓는 액체 헬륨",
+          "cuts": [
+            {
+              "image": "File:Cryogenics 004.jpg",
+              "where": "자료 사진 · 저온 연구실"
+            }
+          ],
+          "step": 9
+        },
+        {
+          "say": "그는 이 추위 속에 금속을 넣어 보기로 합니다. 고른 것은, 바로 수은이었습니다.",
+          "image": "File:Cryogenics 003.jpg",
+          "where": "자료 사진 · 저온 연구실",
+          "cuts": [
+            {
+              "image": "File:2017-08-31 11-44-39 mercure.jpg",
+              "where": "수은 방울"
+            }
+          ]
+        },
+        {
+          "say": "아까 온도계 속에서 얼어붙었던 그 금속 말입니다.",
+          "image": "File:2017-08-31 11-42-31 mercure.jpg",
+          "where": "수은 방울"
+        },
+        {
+          "say": "전기는 금속 속을 지나갈 때, 늘 조금씩 막힙니다. 그래서 전선은 따뜻해지죠. 이걸 저항이라고 합니다.",
+          "image": "File:Collision chamber wiring, CERN.jpg",
+          "where": "거대 강입자 가속기의 전선",
+          "cuts": [
+            {
+              "image": "File:Cryogenics 004.jpg",
+              "where": "자료 사진 · 저온 연구실"
+            }
+          ]
+        },
+        {
+          "say": "그런데 이 온도에서, 수은의 저항이 갑자기 사라져 버렸습니다. 줄어든 게 아닙니다. 없어진 겁니다.",
+          "image": "File:Cryogenics 013.jpg",
+          "where": "자료 사진 · 저온 연구실",
+          "cuts": [
+            {
+              "image": "File:Superconductor.jpg",
+              "where": "초전도체 위에 뜬 자석"
+            }
+          ]
+        },
+        {
+          "say": "그날 그의 공책에는 짧은 한마디가 적혀 있었습니다. 수은, 거의 영.",
+          "image": "File:Ehrenfest Lorentz Bohr Kamerlingh Onnes.jpg",
+          "where": "오너스의 저온 실험실 · 1919년",
+          "cuts": [
+            {
+              "image": "File:1911 Solvay conference.jpg",
+              "where": "1911년 솔베이 회의"
+            }
+          ]
+        },
+        {
+          "say": "초전도입니다. 이 상태의 물질 위에 자석을 놓으면, 둥둥 떠오릅니다.",
+          "image": "File:Floating Magnet..jpg",
+          "where": "영하 269도 납 그릇 위에 뜬 자석",
+          "cuts": [
+            {
+              "image": "File:Superconductor.jpg",
+              "where": "초전도체 위에 뜬 자석"
+            }
+          ]
+        },
+        {
+          "say": "먼 나라 이야기 같으십니까? 큰 병원의 엠알아이 기계 안에도, 이 온도의 헬륨이 들어 있습니다.",
+          "image": "File:08.15 總統出席「質子治療中心大樓開幕暨醫護宿舍大樓動土典禮」 - 55465159853.jpg",
+          "where": "자료 사진 · 병원 검사 장비",
+          "cuts": [
+            {
+              "image": "File:08.15 總統出席「質子治療中心大樓開幕暨醫護宿舍大樓動土典禮」 - 55465159868.jpg",
+              "where": "자료 사진 · 병원 검사 장비"
+            }
+          ]
+        },
+        {
+          "say": "당신이 검사대에 누웠을 때, 한 뼘쯤 너머에는 명왕성보다 훨씬 차가운 방이 있었던 겁니다.",
+          "image": "File:08.15 總統出席「質子治療中心大樓開幕暨醫護宿舍大樓動土典禮」 - 55465159868.jpg",
+          "where": "자료 사진 · 병원 검사 장비",
+          "cuts": [
+            {
+              "image": "File:Liquid Helium (5633215176).jpg",
+              "where": "액체 헬륨 통"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "우주보다 차가운 곳",
+      "lines": [
+        {
+          "say": "그럼 우주는 얼마나 차가울까요? 그 답은, 비둘기 똥에서 나왔습니다.",
+          "image": "File:Cerro Armazones at night (eso1018f).jpg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:2017-04-08 Pigeons.jpg",
+              "where": "자료 사진 · 비둘기"
+            }
+          ]
+        },
+        {
+          "say": "1964년, 미국의 두 과학자가 커다란 안테나로 하늘을 듣고 있었습니다. 그런데 잡음이 사라지지 않았죠.",
+          "image": "File:Horn Antenna-in Holmdel, New Jersey.jpeg",
+          "where": "홀름델 안테나 · 미국 뉴저지",
+          "cuts": [
+            {
+              "image": "File:Arc Of Creation (220498305).jpeg",
+              "where": "은하수"
+            }
+          ]
+        },
+        {
+          "say": "안테나 안에는 비둘기가 살고 있었습니다. 둘은 비둘기를 내보내고, 똥을 박박 닦아 냈습니다.",
+          "image": "File:Blue Pigeon.jpg",
+          "where": "자료 사진 · 비둘기",
+          "cuts": [
+            {
+              "image": "File:Birds (11547688944).jpg",
+              "where": "자료 사진 · 비둘기"
+            }
+          ]
+        },
+        {
+          "say": "그래도 잡음은 그대로였습니다. 어느 쪽을 봐도, 똑같이 들려왔죠.",
+          "image": "File:10 Pigeons Watching The Sunset (explored 11-07-21) - Flickr - Drew de F Fawkes.jpg",
+          "where": "자료 사진 · 비둘기",
+          "cuts": [
+            {
+              "image": "File:Cerro Armazones at night (eso1018f).jpg",
+              "where": "은하수"
+            }
+          ]
+        },
+        {
+          "say": "그건 우주가 태어날 때 남은 온기였습니다. 아무것도 없는 우주조차, 영하 270도의 미지근함을 품고 있는 겁니다.",
+          "image": "File:Cosmic Microwave Background (CMB).jpeg",
+          "where": "우주 배경 복사 지도",
+          "cuts": [
+            {
+              "image": "File:Planck Microwave All Sky (AllSky-10 Micro05-10mm-Planck-Radio-multiband).jpg",
+              "where": "마이크로파로 본 하늘"
+            }
+          ]
+        },
+        {
+          "say": "이제 다이얼을 한 칸 더 돌립니다. 여기부터는, 우주보다 차갑습니다.",
+          "image": "File:Cosmic Microwave Background (CMB).jpeg",
+          "where": "우주 배경 복사 지도",
+          "cuts": [
+            {
+              "image": "File:ELT site testing — Cerro Armazones by night (armazonesmoonlighthd).jpg",
+              "where": "은하수"
+            }
+          ]
+        },
+        {
+          "say": "영하 271도. 끓던 헬륨이, 갑자기 조용해집니다. 거품이 하나도 없습니다.",
+          "image": "File:Liquid helium lambda point transition.jpg",
+          "where": "끓는 액체 헬륨",
+          "cuts": [
+            {
+              "image": "File:Liquid Helium Superfluid Phase.tif",
+              "where": "끓기를 멈춘 액체 헬륨"
+            }
+          ],
+          "step": 10
+        },
+        {
+          "say": "그러더니 액체가 움직이기 시작합니다. 컵의 벽을 타고, 위로 올라갑니다.",
+          "image": "File:Liquid helium Rollin film.jpg",
+          "where": "벽을 타고 넘어온 액체 헬륨"
+        },
+        {
+          "say": "눈에 보이지 않을 만큼 얇게 벽을 넘어서, 바깥으로 한 방울씩 떨어집니다. 컵이 빌 때까지, 멈추지 않습니다.",
+          "image": "File:Liquid Helium (5633217506).jpg",
+          "where": "액체 헬륨 통",
+          "cuts": [
+            {
+              "image": "File:Liquid Helium Superfluid Phase.tif",
+              "where": "끓기를 멈춘 액체 헬륨"
+            }
+          ]
+        },
+        {
+          "say": "액체 안의 마찰이 사라진 겁니다. 이런 상태를 초유체라고 부릅니다.",
+          "image": "File:Liquid Helium.jpg",
+          "where": "끓는 액체 헬륨",
+          "cuts": [
+            {
+              "image": "File:PIA23001.tif",
+              "where": "저온 원자 실험실의 시험 장치"
+            }
+          ]
+        },
+        {
+          "say": "스위스와 프랑스의 국경 밑에는, 이 온도로 식힌 기계가 있습니다. 둘레가 27킬로미터나 되죠.",
+          "image": "File:LHC, dipole.jpg",
+          "where": "거대 강입자 가속기의 터널",
+          "cuts": [
+            {
+              "image": "File:Accélérateur de science.jpg",
+              "where": "거대 강입자 가속기의 자석"
+            }
+          ]
+        },
+        {
+          "say": "거대 강입자 가속기입니다. 서울 지하철 2호선의 절반이 넘는 길이를 따라, 우주보다 차가운 자석이 늘어서 있는 겁니다.",
+          "image": "File:Closer look at an lhc dipole magnet in belgrade.jpg",
+          "where": "거대 강입자 가속기의 자석 단면",
+          "cuts": [
+            {
+              "image": "File:LHC helium tanks.jpg",
+              "where": "가속기의 헬륨 탱크"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "끝에서 만난 것",
+      "lines": [
+        {
+          "say": "자연이 만든 곳 중에도, 우주보다 차가운 데가 딱 하나 알려져 있습니다. 부메랑 성운입니다.",
+          "image": "File:Boomerang nebula.jpg",
+          "where": "부메랑 성운",
+          "cuts": [
+            {
+              "image": "File:Boomerang nebula - ALMA-HST-- Potw1724a.tif",
+              "where": "부메랑 성운"
+            }
+          ]
+        },
+        {
+          "say": "영하 272도. 죽어 가는 별이 가스를 엄청난 속도로 내뿜고, 가스는 퍼지면서 식어 버립니다.",
+          "image": "File:Boomerang HST big.jpg",
+          "where": "부메랑 성운",
+          "cuts": [
+            {
+              "image": "File:Ghostly 'Boomerang'.jpg",
+              "where": "부메랑 성운"
+            }
+          ]
+        },
+        {
+          "say": "자연이 갈 수 있었던 건, 우리가 아는 한 여기까지입니다. 남은 건 단 1도. 이 마지막 한 칸은, 사람이 갔습니다.",
+          "image": "File:The Boomerang Nebula - the coolest place in the Universe? (heic0301a).tiff",
+          "where": "부메랑 성운",
+          "cuts": [
+            {
+              "image": "File:Hubble catches scattered light from the Boomerang Nebula (opo0525a).jpg",
+              "where": "부메랑 성운"
+            }
+          ]
+        },
+        {
+          "say": "이상하게도, 과학자들은 여기서 레이저를 씁니다. 뜨거운 빛으로 식히는 거죠.",
+          "image": "File:Adjusting the model of a helicopter rotor in preparation for taking measurements.jpg",
+          "where": "자료 사진 · 레이저 실험",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 2587 Laser Diagnostic Equipment.jpg",
+              "where": "자료 사진 · 레이저 실험"
+            }
+          ]
+        },
+        {
+          "say": "날아오는 원자에 정면으로 빛을 쏘면, 원자가 느려집니다. 떨림이 줄면, 그게 곧 차가워지는 거니까요.",
+          "image": "File:Laser used to cool atoms with light.jpg",
+          "where": "원자를 식히는 레이저",
+          "cuts": [
+            {
+              "image": "File:Setup to generate an extremely precise Wavelength of Infrared light.jpg",
+              "where": "레이저 장치"
+            }
+          ]
+        },
+        {
+          "say": "1995년, 미국의 한 실험실에서 원자 2천 개가 거의 멈춰 섰습니다.",
+          "image": "File:Bose-Einstein condensate, a cloud of super-cooled Rubidium atoms in a Laser trap on an Optical table - In a game of catch & release, the atoms will shoot up a 30 ft. tall Atomic fountain - Stanford.jpg",
+          "where": "원자를 식히는 레이저 장치",
+          "cuts": [
+            {
+              "image": "File:Quantum Physics; Bose Einstein condensate (5940505475).jpg",
+              "where": "1995년 원자들이 하나로 뭉친 순간의 측정 그림"
+            }
+          ]
+        },
+        {
+          "say": "그 순간, 원자들이 서로를 구별할 수 없게 됩니다. 수천 개가, 마치 원자 하나처럼 움직이기 시작했습니다.",
+          "image": "File:Quantum Physics; Bose Einstein condensate (5940505475).jpg",
+          "where": "1995년 원자들이 하나로 뭉친 순간의 측정 그림",
+          "cuts": [
+            {
+              "image": "File:Northrop Grumman CRS-24 Science (jsc2026e014319).jpg",
+              "where": "저온 원자 실험실의 부품"
+            }
+          ]
+        },
+        {
+          "say": "아인슈타인이 칠십 년 전에 예언했던, 새로운 물질의 상태였습니다.",
+          "image": "File:EinsteinEhrenfestKamerlingh-OnnesWeiss.jpg",
+          "where": "카메를링 오너스와 아인슈타인",
+          "cuts": [
+            {
+              "image": "File:1911 Solvay conference.jpg",
+              "where": "1911년 솔베이 회의"
+            }
+          ]
+        },
+        {
+          "say": "지금은 우주정거장에도 이런 상자가 있습니다. 바깥의 우주보다, 상자 속이 훨씬 더 차갑죠.",
+          "image": "File:Cold Atom Laboratory during upgrades on ISS.jpg",
+          "where": "우주정거장의 저온 원자 실험실",
+          "cuts": [
+            {
+              "image": "File:Cold Atom Lab Unloading on ISS (2019-12-09).jpg",
+              "where": "우주정거장의 저온 원자 실험실"
+            }
+          ]
+        },
+        {
+          "say": "그리고 2021년, 독일의 연구팀이 원자 구름을 높은 탑에서 떨어뜨리며 기록을 세웁니다.",
+          "image": "File:The Cold Atom Lab Science Module and Instrument Final Assembly.jpg",
+          "where": "저온 원자 실험실을 옮기는 사람들",
+          "cuts": [
+            {
+              "image": "File:Cold Atom Laboratory Team Displays Ground-Based Testbed.jpg",
+              "where": "저온 원자 실험실 연구팀"
+            }
+          ]
+        },
+        {
+          "say": "절대 영도까지 남은 온도는, 1도를 백억으로 나눈 것보다도 작았습니다. 2초 남짓한 순간이었죠.",
+          "image": "File:Astronaut Jessica Meir Assists With Hardware Updates for NASA’s Cold Atom Lab (PIA26725).jpg",
+          "where": "우주정거장의 저온 원자 실험실",
+          "cuts": [
+            {
+              "image": "File:Pia22562-16.jpg",
+              "where": "저온 원자 실험실"
+            }
+          ]
+        },
+        {
+          "say": "그 2초 동안, 우리가 아는 우주에서 가장 차가운 곳은 지구였습니다.",
+          "image": "File:The third quarter Moon rises above Earth (iss071e406275).jpg",
+          "where": "우주에서 본 달",
+          "cuts": [
+            {
+              "image": "File:ESO’s ELT home in the desert (potw2127a).jpg",
+              "where": "은하수"
+            }
+          ]
+        },
+        {
+          "say": "영하 273.15도. 온도의 끝, 절대 영도입니다.",
+          "image": "File:The Frozen Rose.jpg",
+          "where": "서리 맞은 장미",
+          "cuts": [
+            {
+              "image": "File:Real snowflake - Flickr - Alexey Kljatov (1).jpg",
+              "where": "눈 결정"
+            }
+          ],
+          "step": 11
+        },
+        {
+          "say": "다이얼은 여기서 멈춥니다. 그리고 바늘은, 이 눈금에 영원히 닿지 못합니다.",
+          "image": "File:Alba dal vetro ghiacciato.jpg",
+          "where": "언 유리창 너머의 새벽",
+          "cuts": [
+            {
+              "image": "File:Frozen (15304608573).jpg",
+              "where": "얼음에 갇힌 꽃"
+            }
+          ]
+        },
+        {
+          "say": "마지막 떨림을 빼앗으려면, 끝없는 힘이나 끝없는 시간이 필요하기 때문입니다. 계산으로도 증명됐죠.",
+          "image": "File:Real Snowflake 2023-11-21 8419-30 - Flickr - Alexey Kljatov.jpg",
+          "where": "눈 결정",
+          "cuts": [
+            {
+              "image": "File:Planck Microwave All Sky (AllSky-10 Micro05-10mm-Planck-Radio-multiband).jpg",
+              "where": "마이크로파로 본 하늘"
+            }
+          ]
+        },
+        {
+          "say": "설령 닿는다고 해도, 원자는 완전히 멈추지 않습니다. 꾹꾹 눌러 주지 않는 한 헬륨은 끝까지 얼지 않고, 가늘게 떨고 있을 겁니다.",
+          "image": "File:Liquid helium superfluid phase.jpg",
+          "where": "끓기를 멈춘 액체 헬륨",
+          "cuts": [
+            {
+              "image": "File:Real snowflake - Flickr - Alexey Kljatov (2).jpg",
+              "where": "눈 결정"
+            }
+          ]
+        },
+        {
+          "say": "끝까지 차갑게 만들어 봤더니, 알게 된 건 이겁니다. 이 우주에, 완전히 멈춘 것은 하나도 없습니다.",
+          "image": "File:ELT site testing — Cerro Armazones by night (armazonesmoonlighthd).jpg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:Galactic gas makes a getaway.jpg",
+              "where": "은하"
+            }
+          ]
+        },
+        {
+          "say": "다시 손을 비벼 보십시오. 그 따뜻함은, 당신의 원자들이 지금도 춤추고 있다는 뜻입니다.",
+          "image": "File:Termoimágenes 4 (2784767950).jpg",
+          "where": "사람의 온기 · 적외선 사진",
+          "cuts": [
+            {
+              "image": "File:Mano en el espectro visible y en el infrarrojo térmico.jpg",
+              "where": "손의 온기 · 적외선 사진"
+            }
+          ]
+        },
+        {
+          "say": "당신이라면 어디까지 버텨 보시겠습니까? 사람이 사는 시베리아 마을, 남극 기지, 아니면 명왕성까지? 댓글로 남겨 주십시오.",
+          "image": "File:Chukhlomskoe lake.jpg",
+          "where": "영하 30도의 호수 · 러시아",
+          "cuts": [
+            {
+              "image": "File:2007 Snow-Hill-Island Luyten-De-Hauwere-Emperor-Penguin-05.jpg",
+              "where": "황제펭귄 · 남극"
+            }
+          ]
+        },
+        {
+          "say": "다음에는 소리를 끝까지 키워 보겠습니다. 어느 선을 넘으면, 소리는 더 이상 소리가 아니게 됩니다.",
+          "image": "File:C2023 A3 Tsuchinshan ATLAS and Milky Way.jpg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:ESO’s ELT home in the desert (potw2127a).jpg",
+              "where": "은하수"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "미국 국립공원관리청: 얼었다 살아나는 숲개구리",
+      "url": "https://www.nps.gov/gaar/learn/nature/wood-frog-page-2.htm"
+    },
+    {
+      "title": "마이애미대: 영하 16도를 버틴 알래스카 개구리",
+      "url": "https://miamioh.edu/news/top-stories/2013/08/frog.html"
+    },
+    {
+      "title": "Blagden (1783): 수은이 언 역사",
+      "url": "https://jimclifford.ca/philosophical-transactions-ocr-1665-1869/articles/jstor-106497/"
+    },
+    {
+      "title": "기네스: 가장 추운 마을",
+      "url": "https://www.guinnessworldrecords.com/world-records/lowest-temperature-inhabited"
+    },
+    {
+      "title": "Wikipedia: Oymyakon",
+      "url": "https://en.wikipedia.org/wiki/Oymyakon"
+    },
+    {
+      "title": "The Conversation: 1982년 보스토크의 겨울",
+      "url": "https://theconversation.com/building-a-telescope-in-the-coldest-place-on-earth-21482"
+    },
+    {
+      "title": "세계기상기구: 영하 89.2도",
+      "url": "https://wmo.int/asu-map?map=Temp_020"
+    },
+    {
+      "title": "Wikipedia: Lake Vostok",
+      "url": "https://en.wikipedia.org/wiki/Lake_Vostok"
+    },
+    {
+      "title": "퍼듀대: 파란 액체 산소와 자석",
+      "url": "https://chemed.chem.purdue.edu/genchem/demosheets/8.6.html"
+    },
+    {
+      "title": "NASA JPL: 명왕성의 질소 빙하",
+      "url": "https://www.jpl.nasa.gov/images/pia19944-valley-glaciers-on-pluto/"
+    },
+    {
+      "title": "NASA: 달의 에르미트 구덩이",
+      "url": "https://science.nasa.gov/image-detail/hermite"
+    },
+    {
+      "title": "Physics Today: 초전도의 발견",
+      "url": "https://physicstoday.aip.org/features/the-discovery-of-superconductivity"
+    },
+    {
+      "title": "미국물리학회: 초유체의 발견",
+      "url": "https://www.aps.org/apsnews/2006/01/discovery-superfluidit-1938"
+    },
+    {
+      "title": "스미스소니언: 비둘기와 빅뱅",
+      "url": "https://www.smithsonianmag.com/smithsonian-institution/how-scientists-confirmed-big-bang-theory-owe-it-all-to-a-pigeon-trap-180949741/"
+    },
+    {
+      "title": "CERN: 가속기의 저온 장치",
+      "url": "https://home.cern/science/engineering/cryogenics-low-temperatures-high-performance/"
+    },
+    {
+      "title": "NASA JPL: 부메랑 성운",
+      "url": "https://www.jpl.nasa.gov/news/ghostly-specter-haunts-the-coldest-place-in-the-universe/"
+    },
+    {
+      "title": "노벨상: 보스-아인슈타인 응축",
+      "url": "https://www.nobelprize.org/prizes/physics/2001/press-release/"
+    },
+    {
+      "title": "Physics World: 38피코켈빈",
+      "url": "https://physicsworld.com/a/bose-einstein-condensates-hit-record-low-temperature/"
+    },
+    {
+      "title": "Phys.org: 절대 영도에 닿을 수 없는 이유",
+      "url": "https://phys.org/news/2017-03-physicists-impossible-cool-absolute.html"
+    }
+  ]
+}

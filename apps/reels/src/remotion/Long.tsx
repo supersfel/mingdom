@@ -30,7 +30,7 @@ import type { Track } from '../track.ts';
 import { FONT } from './fonts.ts';
 import { RegionMap } from './RegionMap.tsx';
 import { Gauge, GAUGE_SECONDS, Journey, LadderHud } from './Ladder.tsx';
-import { shadeAt, stepsByLine } from '../long/ladder.ts';
+import { shadeAt, stepsByLine, worldByLine } from '../long/ladder.ts';
 import type { RegionData } from '../cli/long-map.ts';
 
 /** Horizontal full HD for long-form (#767). */
@@ -512,6 +512,7 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
   const cuts = cutsOf(shotsOf(script), track.clips, track.duration);
   const world = photos[WORLD.key];
   const steps = stepsByLine(script);
+  const places = worldByLine(script);
   const colors = script.ladder?.colors;
   const opened = regions?.hook ?? photos.cover;
   return (
@@ -524,7 +525,7 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
           const next = byKey.get(lines[i + 1]?.key ?? '');
           const from = Math.round(clip.start * fps);
           const end = Math.round((next ? next.start : track.duration) * fps);
-          const at = steps.get(l.key);
+          const at = places.get(l.key);
           const lv = (n: number | undefined) =>
             shadeAt(script.ladder!, script.ladder!.steps[Math.max(n ?? 0, 0)]!.level);
           return (
