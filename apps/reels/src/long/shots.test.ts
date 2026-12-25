@@ -65,6 +65,17 @@ describe('a picture that keeps coming back (#810)', () => {
   });
 });
 
+describe('the words on a picture (#810)', () => {
+  it('may not differ for one picture: a swapped photo that kept the old words', () => {
+    const swapped = [line('A', { where: '브로모 화산' }), line('B'), line('A', { where: '논' })];
+    expect(repeatErrors(script(swapped))).toEqual([
+      '같은 사진인데 설명(where)이 달라요: File:A.jpg (브로모 화산 / 논)',
+    ]);
+    const same = [line('A', { where: '논' }), line('B'), line('A')];
+    expect(repeatErrors(script(same))).toEqual([]);
+  });
+});
+
 describe('charts', () => {
   const check = (c: unknown) =>
     checkLong(script([line('A', { chart: c } as Partial<LongLine>), line('B')])).join();
