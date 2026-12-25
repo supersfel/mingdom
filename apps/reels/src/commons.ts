@@ -14,6 +14,13 @@ const WIDTH = 1280;
 const MIN_SIDE = 330;
 /** Reusable in an edited video with a credit. Share-alike would bind the whole video: left out. */
 const FREE = /^(public domain|pd\b.*|cc0.*|cc by \d(\.\d)?.*)$/i;
+/** A made-up picture in a true story. Commons only knows when the uploader says so. */
+const AI_MADE = /\bAI[- ]generated\b|\bgenerated (by|with|using)\b/i;
+/**
+ * Left out by hand: a ginkgo with male flowers and seeds on one branch, dated November (#767).
+ * No such tree fits what the video says, so none of this uploader's photos are used.
+ */
+const DISTRUSTED = /SaatPilot/i;
 
 export function commonsUrl(title: string, width: number = WIDTH): string {
   const u = new URL('https://commons.wikimedia.org/w/api.php');
@@ -58,6 +65,7 @@ export function pickCommons(json: unknown): CommonsPhoto | null {
   };
   const license = text('LicenseShortName');
   if (!FREE.test(license) || /\b(sa|nc|nd)\b/i.test(license)) return null;
+  if (AI_MADE.test(text('Categories')) || DISTRUSTED.test(text('Artist'))) return null;
   const name = /^public domain|^pd/i.test(license) ? '퍼블릭 도메인' : license;
   const by = text('Artist').slice(0, 40);
   const known = by && !/unknown|미상/i.test(by);

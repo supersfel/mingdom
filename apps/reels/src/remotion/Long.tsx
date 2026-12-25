@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import {
   AbsoluteFill,
   Audio,
@@ -81,11 +82,13 @@ function Picture({ file, ratio, length, side }: PictureProps) {
   );
 }
 
-function Subtitle({ words }: { words: Track['clips'][number]['words'] }) {
+function Subtitle({ words, text }: { words: Track['clips'][number]['words']; text: string }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const now = subtitleChunks(words ?? []).find((c) => t >= c.start && t < c.end + 0.3);
+  const chunks = useMemo(() => subtitleChunks(words ?? [], text), [words, text]);
+  // The last one that has begun: the 0.3 s it lingers must not hold back the next.
+  const now = chunks.findLast((c) => t >= c.start && t < c.end + 0.3);
   if (!now) return null;
   return (
     <div
@@ -312,7 +315,7 @@ export function Long({ script, track, photos }: LongProps) {
                 {note}
               </div>
             )}
-            {!chapter && <Subtitle words={clip.words} />}
+            {!chapter && <Subtitle words={clip.words} text={l.text} />}
             {credit && (
               <div
                 style={{

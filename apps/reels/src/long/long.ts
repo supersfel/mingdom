@@ -182,19 +182,75 @@ export function description(s: LongScript, starts: number[], credits: string[]):
   ].join('\n');
 }
 
-/** Subtitle chunks: whole words up to `maxChars` letters, each shown until the next begins. */
-export function subtitleChunks(
-  words: { text: string; start: number; end: number }[],
-  maxChars = 22,
-): { text: string; start: number; end: number }[] {
-  const out: { text: string; start: number; end: number }[] = [];
-  for (const w of words) {
+type Timed = { text: string; start: number; end: number };
+
+/** What the voice says of a text: letters and digits only. */
+const letters = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, '');
+
+/**
+ * The script's own words (with punctuation) timed by the spoken ones, matched letter by letter:
+ * the voice reports words without punctuation and may cut one written word in two.
+ */
+function timedWords(words: Timed[], text: string): Timed[] {
+  const byLetter = words.flatMap((w) => [...letters(w.text)].map(() => w));
+  if (letters(text) !== words.map((w) => letters(w.text)).join('')) return words;
+  const out: Timed[] = [];
+  let at = 0;
+  for (const token of text.split(/\s+/).filter(Boolean)) {
+    const n = [...letters(token)].length;
     const last = out.at(-1);
-    if (last && (last.text + w.text).replace(/\s/g, '').length <= maxChars) {
-      last.text = `${last.text} ${w.text}`;
-      last.end = w.end;
-    } else out.push({ ...w });
+    if (n) out.push({ text: token, start: byLetter[at]!.start, end: byLetter[at + n - 1]!.end });
+    else if (last) last.text = `${last.text} ${token}`;
+    at += n;
   }
+  return out;
+}
+
+/** Cost of one more chunk, and what ending it at a comma saves. */
+const CHUNK_COST = 100;
+const COMMA_SAVES = 60;
+/** Words that lean on the one before (심을 때, 두는 게, 열 그루 중) cost extra to start a chunk. */
+const LEANS =
+  /^(때|게|것|걸|건|거|겁|수|중|뒤|전|채|적|줄|만큼|뿐|위해|대해|나서|때문)(에|에는|에도|는|은|도|만|이|를|의|죠|니다|입니다|서|야|에요|예요)?[.,?!]?$/;
+const LEAN_COST = 80;
+
+/** Splits one sentence into the fewest, evenest chunks, so no word is left on its own. */
+function splitEvenly(words: Timed[], maxChars: number): Timed[] {
+  // best[i]: the cheapest way to show the first i words; `from` is where its last chunk starts.
+  const best = [{ cost: 0, from: 0 }];
+  for (let i = 1; i <= words.length; i++) {
+    let pick = { cost: Infinity, from: i - 1 };
+    const saves = i < words.length && words[i - 1]!.text.endsWith(',') ? COMMA_SAVES : 0;
+    const leans = LEANS.test(words[i]?.text ?? '') ? LEAN_COST : 0;
+    for (let from = i - 1, chars = 0; from >= 0; from--) {
+      chars += words[from]!.text.length;
+      if (chars > maxChars && from < i - 1) break;
+      const cost =
+        best[from]!.cost + CHUNK_COST - saves + leans + Math.max(0, maxChars - chars) ** 2;
+      if (cost < pick.cost) pick = { cost, from };
+    }
+    best.push(pick);
+  }
+  const out: Timed[] = [];
+  for (let i = words.length; i > 0; i = best[i]!.from) {
+    const part = words.slice(best[i]!.from, i);
+    const text = part.map((w) => w.text).join(' ');
+    out.unshift({ text, start: part[0]!.start, end: part.at(-1)!.end });
+  }
+  return out;
+}
+
+/**
+ * Subtitle chunks of a line: whole words up to `maxChars` letters, a new chunk for each sentence,
+ * each shown until the next begins.
+ */
+export function subtitleChunks(words: Timed[], text: string, maxChars = 24): Timed[] {
+  const sentences: Timed[][] = [[]];
+  for (const w of timedWords(words, text)) {
+    sentences.at(-1)!.push(w);
+    if (/[.?!]["'”’)]*$/.test(w.text)) sentences.push([]);
+  }
+  const out = sentences.flatMap((s) => splitEvenly(s, maxChars));
   for (let i = 0; i < out.length - 1; i++) out[i]!.end = out[i + 1]!.start;
   return out;
 }
