@@ -184,6 +184,9 @@ export function checkLong(s: LongScript): string[] {
       }
       if (!l.say?.trim()) errs.push(`${ci + 1}장 ${li + 1}줄: 말할 내용이 없어요`);
       errs.push(...pictureErrors(l).map((e) => `${ci + 1}장 ${li + 1}줄: ${e}`));
+      // The hook, the cover and the chapter card show this picture before the map comes in.
+      if (li === 0 && l.chart?.kind === 'region' && !picturesOf(l).length)
+        errs.push(`${ci + 1}장 첫 줄: 지도에도 사진(image)이 필요해요 (없으면 제목 화면이 까매요)`);
     }),
   );
   errs.push(...stillErrors(s));
