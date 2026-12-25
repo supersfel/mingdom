@@ -384,6 +384,20 @@ describe('photo credits in the description (#827)', () => {
       ),
     ).toBe('퍼블릭 도메인: Alfred Leitner');
   });
+  it('names the Air Force, NIST, the land bureau and parks however they sign (#831)', () => {
+    expect(
+      credits(
+        '사진: USAF / Judson Brohmer · 퍼블릭 도메인',
+        '사진: TSgt. Michael Haggerty, USAF · 퍼블릭 도메인',
+        '사진: United States Air Force · 퍼블릭 도메인',
+        '사진: Credit: N. Phillips/NIST · 퍼블릭 도메인',
+        '사진: National Institute of Standards and Tech · 퍼블릭 도메인',
+        '사진: Bureau of Land Management (BLM) Arizona · 퍼블릭 도메인',
+        '사진: Joshua Tree National Park · 퍼블릭 도메인',
+      ),
+    ).toBe('퍼블릭 도메인: U.S. Air Force / NIST / BLM / NPS');
+  });
+
   it('never shortens an agency on a licence that asks for the name', () => {
     expect(credits('사진: ESA/NASA/JPL-Caltech · CC BY 4.0')).toBe(
       'CC BY 4.0: ESA/NASA/JPL-Caltech',

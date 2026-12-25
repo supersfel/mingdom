@@ -361,14 +361,16 @@ export const sourceLines = (s: LongScript) => s.sources.map((x) => `${x.title} â
 /** Agencies whose public domain photos are signed in a dozen ways; the full signature stays on screen. */
 const AGENCIES: [RegExp, string][] = [
   [/\bNASA\b/, 'NASA'],
-  [/\bU\.?S\.? Air Force\b/, 'U.S. Air Force'],
+  [/\bU\.?S\.? Air Force\b|\bUSAF\b|\bUnited States Air Force\b/, 'U.S. Air Force'],
   [/\bU\.?S\.? Space Force\b/, 'U.S. Space Force'],
   [
     /\bU\.?S\.? Navy\b|\bUSN\b|^MCSN\b|^Official Navy Page\b|^Mass Communication Specialist\b/,
     'U.S. Navy',
   ],
   [/\bDepartment of Defense\b/, 'U.S. DoD'],
-  [/\bNational Park Se/, 'NPS'],
+  [/\bNational Park Se|\bNational Park$/, 'NPS'],
+  [/\bNIST\b|\bNational Institute of Standards\b/, 'NIST'],
+  [/\bBureau of Land Management\b/, 'BLM'],
   [/\bNational Weather Service\b/, 'NWS'],
   [/\bLibrary of Congress\b|\bPPOC\b/, 'Library of Congress'],
   [/National Science Foundation?\b|^NSF\b/, 'NSF'],
