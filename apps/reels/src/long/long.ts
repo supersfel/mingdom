@@ -358,6 +358,23 @@ export function chapterStarts(clips: { key: string; start: number }[], s: LongSc
 export const SOURCES_HEAD = '참고 자료';
 export const sourceLines = (s: LongScript) => s.sources.map((x) => `${x.title} – ${x.url}`);
 
+/** "사진: A · CC0" lines as one line per licence: YouTube takes 5,000 bytes, a hundred photos need more. */
+function groupCredits(credits: string[]): string[] {
+  const by = new Map<string, string[]>();
+  for (const c of credits) {
+    const cut = c.lastIndexOf(' · ');
+    const [who, licence] = [
+      c
+        .slice(0, cut)
+        .replace(/^사진: /, '')
+        .trim(),
+      c.slice(cut + 3),
+    ];
+    by.set(licence, [...(by.get(licence) ?? []), who]);
+  }
+  return [...by].map(([licence, who]) => `${licence}: ${[...new Set(who)].join(' / ')}`);
+}
+
 /** The description: hook, chapter list, sources and photo credits. */
 export function description(s: LongScript, starts: number[], credits: string[]): string {
   return [
@@ -369,7 +386,7 @@ export function description(s: LongScript, starts: number[], credits: string[]):
     SOURCES_HEAD,
     ...sourceLines(s),
     '',
-    ...(credits.length ? ['사진 (Wikimedia Commons)', ...credits] : []),
+    ...(credits.length ? ['사진 (Wikimedia Commons)', ...groupCredits(credits)] : []),
     ...(s.chapters.some((c) => c.lines.some((l) => l.scene || l.shots?.length))
       ? ['', '장면 그림은 AI(FLUX.2)로 그렸어요. 사실 관계는 위 참고 자료를 따랐어요.']
       : []),
@@ -381,13 +398,44 @@ type Timed = { text: string; start: number; end: number };
 /** What the voice says of a text: letters and digits only. */
 const letters = (s: string) => s.replace(/[^\p{L}\p{N}]/gu, '');
 
+/** Least share of the script's letters the voice must report for its times to be trusted. */
+const HEARD = 0.8;
+
+/**
+ * The spoken word behind each letter of the script, or null when they say different things. The
+ * voice sometimes reports a word that is not there ("해구 서구 서울에서", #821), so the letters are
+ * matched as the longest run in common; one that was not heard goes with the letter before it.
+ */
+function align(script: string[], heard: { letter: string; w: Timed }[]): Timed[] | null {
+  const [n, m] = [script.length, heard.length];
+  // common[i][j]: letters in common from script i and heard j on.
+  const common = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      common[i]![j] =
+        script[i] === heard[j]!.letter
+          ? common[i + 1]![j + 1]! + 1
+          : Math.max(common[i + 1]![j]!, common[i]![j + 1]!);
+  if (!n || common[0]![0]! < n * HEARD) return null;
+  const out: Timed[] = [];
+  let j = 0;
+  for (let i = 0; i < n; i++) {
+    while (j < m && script[i] !== heard[j]!.letter && common[i]![j + 1]! >= common[i + 1]![j]!) j++;
+    const hit = j < m && script[i] === heard[j]!.letter;
+    out.push(hit ? heard[j]!.w : (out.at(-1) ?? heard[0]!.w));
+    if (hit) j++;
+  }
+  return out;
+}
+
 /**
  * The script's own words (with punctuation) timed by the spoken ones, matched letter by letter:
  * the voice reports words without punctuation and may cut one written word in two.
  */
 function timedWords(words: Timed[], text: string): Timed[] {
-  const byLetter = words.flatMap((w) => [...letters(w.text)].map(() => w));
-  if (letters(text) !== words.map((w) => letters(w.text)).join('')) return words;
+  const heard = words.flatMap((w) => [...letters(w.text)].map((letter) => ({ letter, w })));
+  const byLetter = align([...letters(text)], heard);
+  if (!byLetter) return words;
   const out: Timed[] = [];
   let at = 0;
   for (const token of text.split(/\s+/).filter(Boolean)) {

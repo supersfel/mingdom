@@ -108,7 +108,13 @@ describe('YouTube description with chapters', () => {
     expect(d).toContain('00:00 챕터 1');
     expect(d).toContain('02:10 챕터 2');
     expect(d).toContain('https://a.example/3');
-    expect(d).toContain('사진: A · CC BY 4.0');
+    expect(d).toContain('CC BY 4.0: A');
+  });
+
+  it('groups photo credits by licence, so a hundred photos fit in the description (#821)', () => {
+    const d = description(ok, [0], ['사진: A · CC BY 4.0', '사진: B · CC0', '사진: C · CC BY 4.0']);
+    expect(d).toContain('CC BY 4.0: A / C\nCC0: B');
+    expect(d).not.toContain('사진: A');
   });
 
   it('opens the description with the question viewers answer in the comments (#821)', () => {
@@ -132,6 +138,20 @@ describe('subtitles for long-form', () => {
       .map((t, i) => w(t, i / 2));
   const texts = (text: string, max?: number) =>
     subtitleChunks(said(text), text, max).map((c) => c.text);
+
+  it("shows the script even when the voice reports a word that isn't there (#821)", () => {
+    const text = '마리아나 해구. 서울에서 멀어요.';
+    const spoken = ['마리아나', '해구', '서', '구', '서울에서', '멀어요'].map((x, i) => w(x, i));
+    const chunks = subtitleChunks(spoken, text, 20);
+    expect(chunks.map((c) => c.text)).toEqual(['마리아나 해구.', '서울에서 멀어요.']);
+    expect(chunks[1]!.end).toBeCloseTo(5.4);
+    expect(chunks[1]!.start).toBeGreaterThanOrEqual(2);
+  });
+  it('keeps the spoken words when they say something else altogether', () => {
+    expect(subtitleChunks([w('안녕하세요', 0)], '전혀 다른 글').map((c) => c.text)).toEqual([
+      '안녕하세요',
+    ]);
+  });
 
   it('groups words into readable chunks of up to maxChars, timed by the words', () => {
     const text = '고라니는 한국과 중국에만 사는 사슴이에요';
