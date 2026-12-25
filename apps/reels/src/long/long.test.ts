@@ -351,6 +351,31 @@ describe('photo credits in the description (#827)', () => {
       ),
     ).toBe('퍼블릭 도메인: NASA / U.S. Air Force');
   });
+  it('names the Navy, the Space Force and NASA however they sign (#829)', () => {
+    expect(
+      credits(
+        '사진: U.S. Navy photo by Mass Communication Sp · 퍼블릭 도메인',
+        '사진: Official Navy Page from United States of · 퍼블릭 도메인',
+        '사진: Mass Communication Specialist Ryan D. Mc · 퍼블릭 도메인',
+        '사진: U.S. Space Force photo by Airman 1st Cla · 퍼블릭 도메인',
+        '사진: (Credit: NASA/CXC/IoA/J.Sanders et al.) · 퍼블릭 도메인',
+        '사진: Perseus Cluster: X-ray: NASA/CXC/SAO/V.  · 퍼블릭 도메인',
+      ),
+    ).toBe('퍼블릭 도메인: U.S. Navy / U.S. Space Force / NASA');
+    expect(
+      credits(
+        '사진: MCSN Andrew Schneider · 퍼블릭 도메인',
+        '사진: PH1 Dave McLean, USN · 퍼블릭 도메인',
+        '사진: U.S. Department of Defense Current Photo · 퍼블릭 도메인',
+        '사진: Photo by Hallie Larsen, National Park Se · 퍼블릭 도메인',
+        '사진: Bob Hyatt, U.S. National Weather Service · 퍼블릭 도메인',
+        '사진: Miscellaneous Items in High Demand, PPOC · 퍼블릭 도메인',
+      ),
+    ).toBe('퍼블릭 도메인: U.S. Navy / U.S. DoD / NPS / NWS / Library of Congress');
+    expect(credits('사진: U.S. Navy photo by A. Kim · CC BY 2.0')).toBe(
+      'CC BY 2.0: U.S. Navy photo by A. Kim',
+    );
+  });
   it('keeps only the name of "I, …, took this photograph"', () => {
     expect(
       credits(
