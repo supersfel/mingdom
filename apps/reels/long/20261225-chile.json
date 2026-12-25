@@ -1,0 +1,1005 @@
+{
+  "title": "폭은 175km, 길이는 4,300km… 칠레는 왜 이렇게 길쭉할까",
+  "hook": "길이는 4,300킬로미터인데, 폭은 평균 175킬로미터. 누가 지도를 잘못 자른 것처럼 생긴 나라가 있습니다. 칠레입니다.",
+  "chapters": [
+    {
+      "title": "서울에서 부산까지, 열세 번",
+      "lines": [
+        {
+          "say": "북쪽 끝에서 남쪽 끝까지, 서울에서 부산 가는 직선거리를 열세 번 이어 붙인 길이예요.",
+          "image": "File:Part of the Andes Mountain in Chile.jpg",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL"],
+            "view": {
+              "lat": -37,
+              "lon": -72,
+              "span": 78
+            },
+            "line": {
+              "from": {
+                "name": "북쪽 끝",
+                "lat": -17.5,
+                "lon": -69.5
+              },
+              "to": {
+                "name": "남쪽 끝",
+                "lat": -55.9,
+                "lon": -67.3
+              },
+              "label": "약 4,300km"
+            }
+          }
+        },
+        {
+          "say": "그런데 옆으로는 서울에서 대전을 조금 지나면 끝입니다. 가장 넓은 곳도 350킬로미터 안팎이에요.",
+          "image": "File:Part of the Andes Mountain in Chile.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "칠레의 길이와 폭",
+            "items": [
+              {
+                "label": "남북 길이",
+                "value": 4300,
+                "text": "약 4,300km"
+              },
+              {
+                "label": "평균 폭",
+                "value": 175,
+                "text": "약 175km"
+              }
+            ]
+          }
+        },
+        {
+          "say": "얼마나 긴지, 이 나라를 북반구로 옮겨 볼까요? 베트남 한가운데서 시작해, 모스크바와 같은 위도에서 끝납니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 36,
+              "lon": 108,
+              "span": 98
+            },
+            "pins": [
+              {
+                "name": "서울",
+                "lat": 37.57,
+                "lon": 126.98
+              }
+            ],
+            "line": {
+              "from": {
+                "name": "베트남 중부",
+                "lat": 17.5,
+                "lon": 106.5
+              },
+              "to": {
+                "name": "모스크바와 같은 위도",
+                "lat": 55.9,
+                "lon": 106.5
+              },
+              "label": "칠레의 남북 길이"
+            },
+            "label": "북반구로 옮긴 칠레"
+          }
+        },
+        {
+          "say": "그래서 한 나라 안에, 비가 거의 오지 않는 사막과, 빙하가 바다로 흘러드는 땅이 같이 있어요.",
+          "image": "File:Atacama Desert Landscape (iced moment 870-CC).jpg",
+          "cuts": [
+            {
+              "image": "File:View of Grey Glacier in Torres del Paine National Park, Chilean Patagonia.jpg"
+            }
+          ]
+        },
+        {
+          "say": "땅 넓이는 남한의 일곱 배가 넘습니다. 그런데 누가 봐도 이상한 모양이죠. 왜 옆으로는 조금도 못 넓히고, 위아래로만 이렇게 길어졌을까요?",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL"],
+            "korea": {
+              "lat": -36,
+              "lon": -88
+            },
+            "view": {
+              "lat": -37,
+              "lon": -72,
+              "span": 78
+            },
+            "label": "남한의 7배가 넘는 넓이"
+          }
+        },
+        {
+          "say": "답은 두 가지예요. 옆을 막은 벽이 있었고, 위아래를 차지한 전쟁이 있었습니다.",
+          "image": "File:A view towards Torres Del Paine.jpg",
+          "cuts": [
+            {
+              "image": "File:Harbor of Valparaiso, Chile LCCN2016821516.jpg",
+              "where": "자료 사진 · 1910년 무렵의 발파라이소항"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "옆으로 못 가는 이유, 산과 바다",
+      "lines": [
+        {
+          "say": "먼저 동쪽입니다. 나라 전체를 따라 안데스산맥이 서 있어요. 여기가 아르헨티나와의 국경입니다.",
+          "image": "File:Chile and Argentina (MODIS 2018-12-07).jpg",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL"],
+            "view": {
+              "lat": -37,
+              "lon": -72,
+              "span": 78
+            },
+            "pins": [
+              {
+                "name": "아콩카과산",
+                "lat": -32.65,
+                "lon": -70.01
+              }
+            ],
+            "label": "오른쪽 끝이 전부 안데스산맥"
+          }
+        },
+        {
+          "say": "가장 높은 아콩카과산은 6,960미터가 넘습니다. 한라산을 세 개 반 쌓은 높이예요.",
+          "image": "File:Part of the Andes Mountain in Chile.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "산의 높이",
+            "items": [
+              {
+                "label": "아콩카과산",
+                "value": 6961,
+                "text": "6,960m 넘게"
+              },
+              {
+                "label": "한라산",
+                "value": 1947,
+                "text": "1,947m"
+              }
+            ]
+          }
+        },
+        {
+          "say": "이 산은 수도 산티아고에서 직선으로 겨우 110킬로미터 거리에 있어요. 도시 뒤로 눈 덮인 벽이 서 있는 셈입니다.",
+          "image": "File:Skyline of Santiago, Chile.jpg"
+        },
+        {
+          "say": "그럼 서쪽은 어떨까요? 바로 태평양입니다. 해안에서 조금만 나가면, 바다 밑이 깊은 골짜기로 뚝 떨어져요.",
+          "image": "File:Valparaíso Skyline (232242693).jpg",
+          "cuts": [
+            {
+              "image": "File:Templeman y Almirante Montt, Valparaíso.jpg"
+            }
+          ]
+        },
+        {
+          "say": "페루 칠레 해구예요. 가장 깊은 곳은 8,065미터. 동쪽은 7천 미터 가까운 산, 서쪽은 8천 미터 넘는 바다. 칠레는 그 사이에 낀 좁은 선반 같은 땅입니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -28,
+              "lon": -70,
+              "span": 28
+            },
+            "areas": [
+              "CHL:Región de Antofagasta",
+              "CHL:Región de Atacama",
+              "CHL:Región de Coquimbo"
+            ],
+            "pins": [
+              {
+                "name": "가장 깊은 곳 8,065m",
+                "lat": -23.18,
+                "lon": -71.31
+              },
+              {
+                "name": "아콩카과산",
+                "lat": -32.65,
+                "lon": -70.01
+              }
+            ],
+            "label": "산과 해구 사이의 좁은 땅"
+          }
+        },
+        {
+          "say": "우연이 아니에요. 바다 밑의 판이 남아메리카 대륙 밑으로 파고들면서, 바다 쪽은 깊이 꺼지고 땅 쪽은 솟아올랐습니다.",
+          "image": "File:Part of the Andes Mountain in Chile.jpg"
+        },
+        {
+          "say": "그 힘은 지금도 멈추지 않았어요. 1960년 5월, 칠레 남부에서 규모 9.5의 지진이 났습니다. 지금까지 기계로 잰 지진 가운데 가장 컸어요.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -38,
+              "lon": -74,
+              "span": 34
+            },
+            "pins": [
+              {
+                "name": "발디비아",
+                "lat": -39.81,
+                "lon": -73.25
+              }
+            ],
+            "label": "1960년 5월 22일, 규모 9.5",
+            "areas": ["CHL:Región de Los Ríos"]
+          }
+        },
+        {
+          "say": "쓰나미는 태평양을 건너 15시간 만에 하와이, 22시간 만에 일본에 닿았습니다. 지구 반대편의 땅이 흔들린 건데도요.",
+          "image": "File:Valparaíso Skyline (232242693).jpg",
+          "chart": {
+            "kind": "map",
+            "stops": [
+              {
+                "name": "칠레 남부",
+                "lat": -39.8,
+                "lon": -73.2
+              },
+              {
+                "name": "하와이",
+                "lat": 19.7,
+                "lon": -155.1
+              },
+              {
+                "name": "일본",
+                "lat": 38.3,
+                "lon": 141.5
+              }
+            ]
+          }
+        },
+        {
+          "say": "그러니까 칠레를 좁게 만든 힘과, 칠레를 흔드는 힘은 같은 힘이에요.",
+          "image": "File:Santiago desde el Cerro Blanco.jpg"
+        }
+      ]
+    },
+    {
+      "title": "처음엔 이렇게 길지 않았다",
+      "lines": [
+        {
+          "say": "여기까지는 폭 이야기예요. 그런데 길이는 전혀 다른 이야기입니다. 칠레는 처음부터 길지 않았거든요.",
+          "image": "File:Harbor of Valparaiso, Chile LCCN2016821516.jpg",
+          "where": "자료 사진 · 1910년 무렵의 발파라이소항"
+        },
+        {
+          "say": "1818년 스페인에서 독립했을 때, 칠레가 실제로 다스린 땅은 지금의 가운데 3분의 1쯤이었어요.",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "CHL:Región de Atacama",
+              "CHL:Región de Coquimbo",
+              "CHL:Región de Valparaíso",
+              "CHL:Región Metropolitana de Santiago",
+              "CHL:Región del Libertador Bernardo O'Higgins",
+              "CHL:Región del Maule",
+              "CHL:Región de Ñuble",
+              "CHL:Región del Bío-Bío"
+            ],
+            "view": {
+              "lat": -37,
+              "lon": -72,
+              "span": 78
+            },
+            "label": "독립 무렵의 칠레 (대략)"
+          }
+        },
+        {
+          "say": "산과 바다 사이에 놓인 기름진 골짜기, 중앙 계곡이 이 나라의 심장이었습니다. 지금도 칠레 사람 대부분이 이 언저리에 살아요.",
+          "image": "File:Winery Valle Colchagua Chile - panoramio (1).jpg"
+        },
+        {
+          "say": "그 북쪽 사막에는 볼리비아와 페루가 있었습니다. 지금은 바다가 없는 볼리비아도, 그때는 태평양 바닷가를 갖고 있었어요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["BOL", "CHL:Región de Antofagasta"],
+            "view": {
+              "lat": -20,
+              "lon": -67,
+              "span": 36
+            },
+            "label": "바다가 있던 시절의 볼리비아 (대략)"
+          }
+        },
+        {
+          "say": "남쪽에는 스페인이 2백 년 넘게 굴복시키지 못한 사람들이 있었고, 그 아래는 어느 나라 땅인지도 분명하지 않았죠.",
+          "image": "File:A view towards Torres Del Paine.jpg"
+        },
+        {
+          "say": "그런데 1880년대가 되면 칠레는 거의 지금 모양이 됩니다. 그사이 무슨 일이 있었을까요? 북쪽부터 가 보겠습니다.",
+          "image": "File:Harbor of Valparaiso, Chile LCCN2016821516.jpg",
+          "where": "자료 사진 · 1910년 무렵의 발파라이소항",
+          "chart": {
+            "kind": "timeline",
+            "items": [
+              {
+                "when": "1818년",
+                "what": "독립"
+              },
+              {
+                "when": "1843년",
+                "what": "마젤란 해협 진출"
+              },
+              {
+                "when": "1879년",
+                "what": "태평양 전쟁"
+              },
+              {
+                "when": "1880년대",
+                "what": "거의 지금 모양"
+              }
+            ],
+            "at": 3
+          }
+        }
+      ]
+    },
+    {
+      "title": "북쪽: 비가 안 와서 생긴 보물",
+      "lines": [
+        {
+          "say": "북쪽은 아타카마 사막입니다. 극지방을 빼면 세계에서 가장 메마른 사막이에요.",
+          "image": "File:El Valle de la Luna (Chile).jpg",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "CHL:Región de Arica y Parinacota",
+              "CHL:Región de Tarapacá",
+              "CHL:Región de Antofagasta"
+            ],
+            "view": {
+              "lat": -23,
+              "lon": -70,
+              "span": 30
+            },
+            "pins": [
+              {
+                "name": "아리카",
+                "lat": -18.48,
+                "lon": -70.32
+              }
+            ],
+            "label": "아타카마 사막"
+          }
+        },
+        {
+          "say": "국경 도시 아리카에 1년 동안 내리는 비는 평균 3밀리미터도 안 됩니다. 서울에 한 해 내리는 비의 몇백 분의 1이에요.",
+          "image": "File:Arica - Chile - panoramio.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "3mm도 안 돼요",
+            "label": "아리카의 1년 평균 강수량"
+          }
+        },
+        {
+          "say": "이유는 또 산과 바다예요. 동쪽에서 오는 비구름은 안데스가 막고, 서쪽 앞바다에는 찬 해류가 흘러서 비구름이 잘 생기지 않습니다.",
+          "image": "File:Desert landscape (malin 2709).jpg",
+          "cuts": [
+            {
+              "image": "File:Atacama Desert Landscape (iced moment 870-CC).jpg"
+            }
+          ]
+        },
+        {
+          "say": "쓸모없어 보이는 땅이죠. 그런데 비가 안 온 덕분에 남은 게 있었어요. 물에 아주 잘 녹는 광물, 초석입니다.",
+          "image": "File:El Valle de la Luna (Chile).jpg"
+        },
+        {
+          "say": "비가 왔다면 벌써 씻겨 내려갔을 거예요. 초석은 비료와 화약의 원료였습니다. 19세기에는 사막에 깔린 돈이나 마찬가지였죠.",
+          "image": "File:Atacama Desert Landscape (iced moment 870-CC).jpg"
+        },
+        {
+          "say": "문제는 그 땅이 칠레 땅이 아니었다는 거예요. 안토파가스타는 볼리비아, 타라파카는 페루 땅이었습니다. 그런데 캐는 회사와 일꾼은 상당수가 칠레 쪽이었어요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL:Región de Tarapacá", "CHL:Región de Antofagasta"],
+            "view": {
+              "lat": -22,
+              "lon": -69,
+              "span": 24
+            },
+            "pins": [
+              {
+                "name": "타라파카 (페루)",
+                "lat": -20.2,
+                "lon": -69.8
+              },
+              {
+                "name": "안토파가스타 (볼리비아)",
+                "lat": -23.65,
+                "lon": -70.4
+              }
+            ],
+            "label": "1870년대의 초석 땅"
+          }
+        },
+        {
+          "say": "1878년 볼리비아가 칠레 회사에 세금을 더 물립니다. 세금을 올리지 않겠다던 약속과 다르다며 회사는 버텼고, 이듬해 칠레군이 안토파가스타에 상륙했어요.",
+          "image": "File:Harbor of Valparaiso, Chile LCCN2016821516.jpg",
+          "where": "자료 사진 · 1910년 무렵의 발파라이소항"
+        },
+        {
+          "say": "볼리비아와 페루는 비밀 동맹을 맺고 있었습니다. 1대 2의 전쟁, 태평양 전쟁이 시작됐어요. 그리고 칠레가 이겼습니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["BOL", "PER"],
+            "view": {
+              "lat": -16,
+              "lon": -71,
+              "span": 50
+            },
+            "label": "칠레 대 볼리비아·페루 (지금 국경)"
+          }
+        },
+        {
+          "say": "볼리비아는 바닷가를 통째로 잃었어요. 페루도 타라파카를 내줬습니다. 칠레 지도는 여기서 위로 확 길어집니다.",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "CHL:Región de Arica y Parinacota",
+              "CHL:Región de Tarapacá",
+              "CHL:Región de Antofagasta"
+            ],
+            "view": {
+              "lat": -37,
+              "lon": -72,
+              "span": 78
+            },
+            "label": "전쟁 뒤 늘어난 북쪽"
+          }
+        },
+        {
+          "say": "이 사막은 정말 돈이 됐어요. 1880년부터 40년 동안, 초석에 매긴 세금이 나라 살림의 절반 가까이를 채웠습니다.",
+          "image": "File:Atacama Desert Landscape (iced moment 870-CC).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "절반 가까이",
+            "label": "정부 수입에서 초석 세금의 몫 (1880~1920년)"
+          }
+        },
+        {
+          "say": "하지만 독일 과학자들이 공기에서 비료 원료를 뽑아내자, 초석의 시대는 끝났어요. 사막에는 버려진 초석 마을 170여 곳이 남았습니다.",
+          "image": "File:Desert landscape (malin 2709).jpg"
+        },
+        {
+          "say": "그런데 이 사막에는 다음 보물이 또 있었어요. 구리입니다. 지금 세계에서 캐는 구리의 약 4분의 1이 칠레에서 나와요.",
+          "image": "File:Chuquicamata-Chile-2009.JPG",
+          "cuts": [
+            {
+              "image": "File:Chuquicamata-Chili-Leftovers-2009.JPG"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "약 24%",
+            "label": "세계 구리 생산에서 칠레의 몫"
+          }
+        }
+      ]
+    },
+    {
+      "title": "바다를 잃은 나라의 해군",
+      "lines": [
+        {
+          "say": "잠깐, 볼리비아는 그 뒤에 어떻게 됐을까요? 1904년 조약으로 바다 없는 나라가 됐습니다.",
+          "image": "File:El Valle de la Luna (Chile).jpg",
+          "chart": {
+            "kind": "region",
+            "areas": ["BOL"],
+            "view": {
+              "lat": -18,
+              "lon": -65,
+              "span": 36
+            },
+            "label": "바다가 없는 나라, 볼리비아"
+          }
+        },
+        {
+          "say": "그런데 볼리비아에는 지금도 해군이 있어요. 2018년 기준으로 약 5천 명. 호수와 강에서 훈련하면서, 언젠가 바다를 되찾겠다는 마음을 지키고 있습니다.",
+          "chart": {
+            "kind": "number",
+            "value": "약 5,000명",
+            "label": "바다 없는 볼리비아의 해군 (2018년)"
+          },
+          "image": "File:El Valle de la Luna (Chile).jpg"
+        },
+        {
+          "say": "국제사법재판소까지 갔지만, 2018년 재판부는 12대 3으로 칠레에 협상할 의무가 없다고 판단했어요. 긴 나라의 북쪽 끝은, 누군가에게는 잃어버린 바다입니다.",
+          "image": "File:Arica - Chile - panoramio.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "2018년 국제사법재판소 판결",
+            "items": [
+              {
+                "label": "협상 의무 없다",
+                "value": 12,
+                "text": "12명"
+              },
+              {
+                "label": "의무 있다",
+                "value": 3,
+                "text": "3명"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "남쪽: 2백 년 넘게 멈춘 국경",
+      "lines": [
+        {
+          "say": "이제 남쪽입니다. 가운데 칠레에서 내려가면 비오비오강이 나와요. 오랫동안 이 강이 국경이었습니다.",
+          "image": "File:Contao Carretera Austral (105263231).jpeg",
+          "where": "자료 사진 · 칠레 남부",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL:Región de La Araucanía"],
+            "view": {
+              "lat": -38,
+              "lon": -72.5,
+              "span": 16
+            },
+            "pins": [
+              {
+                "name": "비오비오강 하구",
+                "lat": -36.82,
+                "lon": -73.15
+              }
+            ],
+            "label": "강 남쪽은 마푸체의 땅"
+          }
+        },
+        {
+          "say": "강 건너에는 마푸체 사람들이 살았어요. 잉카 제국도 이들의 땅을 다 차지하지 못했고, 스페인도 마찬가지였습니다.",
+          "image": "File:Contao Carretera Austral (105263231).jpeg",
+          "where": "자료 사진 · 칠레 남부"
+        },
+        {
+          "say": "1598년, 마푸체가 크게 들고일어나 강 남쪽에 있던 스페인 도시 일곱 곳을 무너뜨렸어요. 스페인은 결국 강을 경계로 인정하고 물러섭니다.",
+          "image": "File:Leones Glacier Lake, Patagonia, Chile.jpg",
+          "where": "자료 사진 · 칠레 남부",
+          "chart": {
+            "kind": "number",
+            "value": "도시 7곳",
+            "label": "1598년 봉기로 스페인이 잃은 강 남쪽 도시"
+          }
+        },
+        {
+          "say": "남아메리카 대부분을 차지한 스페인이, 이 땅만은 2백 년 넘게 다스리지 못한 거예요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL:Región de La Araucanía"],
+            "view": {
+              "lat": -37,
+              "lon": -72,
+              "span": 78
+            },
+            "pins": [
+              {
+                "name": "산티아고",
+                "lat": -33.45,
+                "lon": -70.66
+              }
+            ],
+            "label": "스페인이 다스리지 못한 땅"
+          }
+        },
+        {
+          "say": "독립한 칠레도 처음 50년은 그대로 두었습니다. 그런데 밀 값이 오르고 농사지을 땅이 필요해지자 생각이 달라졌어요.",
+          "image": "File:Winery Valle Colchagua Chile - panoramio (1).jpg"
+        },
+        {
+          "say": "1861년부터 군대가 요새를 지으며 내려갔고, 1883년에 점령이 끝났습니다. 싸움과 굶주림, 천연두로 수천 명이 목숨을 잃었어요.",
+          "image": "File:Leones Glacier Lake, Patagonia, Chile.jpg",
+          "where": "자료 사진 · 칠레 남부",
+          "chart": {
+            "kind": "timeline",
+            "items": [
+              {
+                "when": "1598년",
+                "what": "마푸체 대봉기"
+              },
+              {
+                "when": "1861년",
+                "what": "칠레군 남하 시작"
+              },
+              {
+                "when": "1883년",
+                "what": "점령 끝"
+              }
+            ],
+            "at": 2
+          }
+        },
+        {
+          "say": "마푸체는 사라지지 않았습니다. 지금도 칠레 인구의 약 9퍼센트예요. 땅을 돌려 달라는 목소리도 아직 이어지고 있습니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL:Región de La Araucanía"],
+            "view": {
+              "lat": -38.5,
+              "lon": -72.5,
+              "span": 12
+            },
+            "value": "인구의 약 9%"
+          }
+        }
+      ]
+    },
+    {
+      "title": "배 한 척으로 차지한 땅끝",
+      "lines": [
+        {
+          "say": "그보다 더 남쪽, 지구의 끝에 가까운 곳은 뜻밖의 방법으로 칠레 땅이 됐어요. 배 한 척이었습니다.",
+          "image": "File:Magellan Strait (158124001).jpeg",
+          "where": "자료 사진 · 지금의 마젤란 해협",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL:Región de Magallanes y Antártica Chilena"],
+            "view": {
+              "lat": -52.5,
+              "lon": -71,
+              "span": 22
+            },
+            "label": "남아메리카의 땅끝"
+          }
+        },
+        {
+          "say": "파나마 운하가 없던 시절, 대서양에서 태평양으로 가는 배는 대륙 끝을 돌아야 했어요. 그 지름길이 570킬로미터 길이의 마젤란 해협입니다.",
+          "image": "File:USS America transits Strait of Magellan 140820-N-MZ309-157.jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -53,
+              "lon": -71,
+              "span": 15
+            },
+            "pins": [
+              {
+                "name": "마젤란 해협",
+                "lat": -52.6,
+                "lon": -69.8
+              },
+              {
+                "name": "푼타아레나스",
+                "lat": -53.16,
+                "lon": -70.91
+              }
+            ],
+            "label": "두 바다를 잇는 570km"
+          }
+        },
+        {
+          "say": "1843년, 칠레는 작은 범선 안쿠드호를 보냅니다. 탄 사람은 스물한 명. 그해 9월 해협에 도착해 요새를 짓고, 칠레 땅이라고 선언했어요.",
+          "image": "File:Magellan Strait (158124001).jpeg",
+          "where": "자료 사진 · 지금의 마젤란 해협"
+        },
+        {
+          "say": "영국이나 프랑스가 먼저 차지할까 봐 서둘렀다는 이야기도 있습니다. 이 요새가 자리를 옮겨 지금의 도시 푼타아레나스가 됐어요.",
+          "image": "File:Punta Arenas - BIrds on pier.jpg"
+        },
+        {
+          "say": "그리고 1881년, 아르헨티나와 국경을 정합니다. 안데스에서 가장 높고, 물줄기를 양쪽으로 가르는 봉우리를 따라 선을 긋기로 했어요.",
+          "image": "File:Part of the Andes Mountain in Chile.jpg",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL", "ARG"],
+            "view": {
+              "lat": -37,
+              "lon": -72,
+              "span": 78
+            },
+            "label": "안데스를 따라 그은 국경"
+          }
+        },
+        {
+          "say": "칠레는 해협을 지켰지만, 산맥 동쪽의 넓은 파타고니아는 아르헨티나 땅이 됐습니다. 하필 북쪽에서 전쟁을 하던 때였어요.",
+          "image": "File:A view towards Torres Del Paine.jpg"
+        },
+        {
+          "say": "이렇게 북쪽은 전쟁으로, 남쪽은 점령과 배 한 척으로. 위아래로는 늘어났는데, 옆은 산맥에서 멈췄습니다. 지금의 긴 칠레가 완성된 거예요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL"],
+            "view": {
+              "lat": -37,
+              "lon": -72,
+              "span": 78
+            },
+            "value": "4,300km"
+          }
+        }
+      ]
+    },
+    {
+      "title": "이렇게 길면 생기는 일",
+      "lines": [
+        {
+          "say": "그럼 이렇게 긴 나라에 살면 어떨까요? 우선 비가 이렇게 다릅니다. 북쪽 아리카는 거의 0, 산티아고는 286밀리미터, 남쪽 푸에르토몬트는 1,500밀리미터가 넘어요.",
+          "image": "File:Santiago desde el Cerro Blanco.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "1년 평균 강수량",
+            "items": [
+              {
+                "label": "아리카",
+                "value": 2.3,
+                "text": "3mm 미만"
+              },
+              {
+                "label": "산티아고",
+                "value": 286,
+                "text": "약 286mm"
+              },
+              {
+                "label": "푸에르토몬트",
+                "value": 1566,
+                "text": "약 1,566mm"
+              }
+            ]
+          }
+        },
+        {
+          "say": "시계도 달라요. 겨울이 되면 남쪽 끝 두 지역은 산티아고보다 한 시간 빠릅니다. 같은 경도인데도요.",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "CHL:Región de Magallanes y Antártica Chilena",
+              "CHL:Región de Aysén del Gral.Ibañez del Campo"
+            ],
+            "view": {
+              "lat": -37,
+              "lon": -72,
+              "span": 78
+            },
+            "pins": [
+              {
+                "name": "산티아고",
+                "lat": -33.45,
+                "lon": -70.66
+              }
+            ],
+            "label": "겨울에는 1시간 빠른 남쪽"
+          }
+        },
+        {
+          "say": "길은 중간에 끊깁니다. 남쪽으로 내려가는 아우스트랄 도로는 1,240킬로미터인데, 다 달리려면 배를 세 번 타야 해요.",
+          "image": "File:Carretera Austral APU.jpg",
+          "cuts": [
+            {
+              "image": "File:Old Bridge on Carretera Austral (3184411261).jpg"
+            }
+          ]
+        },
+        {
+          "say": "그 길도 땅끝까지는 못 갑니다. 빙하와 피오르가 막고 있거든요. 배를 타지 않고 차로만 푼타아레나스에 가려면 아르헨티나로 나갔다가 다시 들어와야 해요.",
+          "image": "File:Wild Stretch of Carretera Austral (3260745786).jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -50,
+              "lon": -72,
+              "span": 32
+            },
+            "areas": [
+              "CHL:Región de Magallanes y Antártica Chilena",
+              "CHL:Región de Aysén del Gral.Ibañez del Campo"
+            ],
+            "pins": [
+              {
+                "name": "도로가 끝나는 곳",
+                "lat": -48.47,
+                "lon": -72.56
+              },
+              {
+                "name": "푼타아레나스",
+                "lat": -53.16,
+                "lon": -70.91
+              }
+            ],
+            "label": "빙하가 길을 막은 구간"
+          }
+        },
+        {
+          "say": "사람은 가운데에 몰려 있습니다. 2024년 조사에서 1,848만 명 중 740만 명, 열에 넷이 수도권에 살았어요. 남쪽 아이센에는 10만 명뿐이고요.",
+          "image": "File:Skyline of Santiago, Chile.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "사는 사람 (2024년 조사)",
+            "items": [
+              {
+                "label": "산티아고 수도권",
+                "value": 740,
+                "text": "740만 명"
+              },
+              {
+                "label": "아이센",
+                "value": 10,
+                "text": "10만 명"
+              }
+            ]
+          }
+        },
+        {
+          "say": "좋은 점도 있어요. 19세기 유럽 포도밭을 망친 뿌리 벌레가 칠레에는 아직 자리 잡지 못했습니다. 사막과 산맥, 바다로 둘러싸인 덕분이라고들 해요.",
+          "image": "File:Winery Valle Colchagua Chile - panoramio (1).jpg"
+        },
+        {
+          "say": "메마른 북쪽 하늘은 천문학자들의 보물이 됐습니다. 지름 39미터, 세계에서 가장 큰 광학 망원경이 지금 아타카마에 지어지고 있어요.",
+          "image": "File:Star Trails over Atacama Desert Cacti.jpg",
+          "cuts": [
+            {
+              "image": "File:ALMA’s dishes huddle together in the desolate landscape of Chile’s Atacama Desert (ann16035b).jpg",
+              "where": "자료 사진 · 아타카마의 ALMA 전파망원경"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "칠레가 길쭉한 진짜 이유",
+      "lines": [
+        {
+          "say": "이제 답을 모아 볼까요? 폭을 정한 건 자연입니다. 동쪽은 안데스, 서쪽은 태평양. 옆으로는 갈 곳이 없었어요.",
+          "image": "File:Chile and Argentina (MODIS 2018-12-07).jpg",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL"],
+            "view": {
+              "lat": -37,
+              "lon": -72,
+              "span": 78
+            },
+            "label": "폭은 자연이 정했고"
+          }
+        },
+        {
+          "say": "길이를 정한 건 사람이에요. 초석을 두고 벌인 전쟁, 마푸체 땅의 점령, 그리고 해협으로 떠난 배 한 척. 모두 19세기, 수십 년 사이에 벌어진 일입니다.",
+          "image": "File:Harbor of Valparaiso, Chile LCCN2016821516.jpg",
+          "where": "자료 사진 · 1910년 무렵의 발파라이소항",
+          "cuts": [
+            {
+              "image": "File:Magellan Strait (158124001).jpeg",
+              "where": "자료 사진 · 지금의 마젤란 해협"
+            }
+          ]
+        },
+        {
+          "say": "지도에서는 재미있는 모양이지만, 그 선 하나하나에는 바다를 잃은 나라와 땅을 잃은 사람들이 있었어요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["CHL"],
+            "view": {
+              "lat": -37,
+              "lon": -72,
+              "span": 78
+            },
+            "pins": [
+              {
+                "name": "볼리비아",
+                "lat": -19,
+                "lon": -65
+              },
+              {
+                "name": "마푸체 땅",
+                "lat": -38.5,
+                "lon": -72.5
+              }
+            ]
+          }
+        },
+        {
+          "say": "여러분이라면 별이 쏟아지는 북쪽 사막과 빙하가 있는 남쪽 땅끝, 어디부터 가 보고 싶으세요?",
+          "image": "File:Star Trails over Atacama Desert Cacti.jpg",
+          "cuts": [
+            {
+              "image": "File:A view towards Torres Del Paine.jpg"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Slate – Why Is Chile So Long and Skinny? (2010)",
+      "url": "https://slate.com/news-and-politics/2010/03/why-is-chile-so-long-and-skinny.html"
+    },
+    {
+      "title": "Wikipedia – Chile",
+      "url": "https://en.wikipedia.org/wiki/Chile"
+    },
+    {
+      "title": "Wikipedia – Geography of Chile",
+      "url": "https://en.wikipedia.org/wiki/Geography_of_Chile"
+    },
+    {
+      "title": "Wikipedia – Peru–Chile Trench",
+      "url": "https://en.wikipedia.org/wiki/Peru%E2%80%93Chile_Trench"
+    },
+    {
+      "title": "USGS Circular 1187 – Surviving a Tsunami: Lessons from Chile, Hawaii, and Japan",
+      "url": "https://pubs.usgs.gov/circ/c1187/"
+    },
+    {
+      "title": "History.com – The Driest Place on Earth: Atacama Desert",
+      "url": "https://www.history.com/articles/driest-place-earth-atacama-desert"
+    },
+    {
+      "title": "Origins (Ohio State University) – The War of the Pacific",
+      "url": "https://origins.osu.edu/read/war-pacific-and-fate-south-america"
+    },
+    {
+      "title": "Wikipedia – War of the Pacific",
+      "url": "https://en.wikipedia.org/wiki/War_of_the_Pacific"
+    },
+    {
+      "title": "Library of Congress Country Studies – Chile: Evolution of the Economy",
+      "url": "https://countrystudies.us/chile/57.htm"
+    },
+    {
+      "title": "U.S. International Trade Administration – Chile: Mining",
+      "url": "https://www.trade.gov/country-commercial-guides/chile-mining"
+    },
+    {
+      "title": "NPR – Top U.N. Court Dashes Bolivia’s Hopes of Ocean Access (2018)",
+      "url": "https://www.npr.org/2018/10/01/653409183/top-u-n-court-dashes-landlocked-bolivias-hopes-of-ocean-access"
+    },
+    {
+      "title": "Wikipedia – Bolivian Navy",
+      "url": "https://en.wikipedia.org/wiki/Bolivian_Navy"
+    },
+    {
+      "title": "Memoria Chilena – Ocupación de la Araucanía",
+      "url": "https://www.memoriachilena.gob.cl/602/w3-article-3630.html"
+    },
+    {
+      "title": "Wikipedia – Arauco War",
+      "url": "https://en.wikipedia.org/wiki/Arauco_War"
+    },
+    {
+      "title": "Wikipedia – Occupation of Araucanía",
+      "url": "https://en.wikipedia.org/wiki/Occupation_of_Araucan%C3%ADa"
+    },
+    {
+      "title": "Wikipedia – Strait of Magellan",
+      "url": "https://en.wikipedia.org/wiki/Strait_of_Magellan"
+    },
+    {
+      "title": "Wikipedia – Boundary Treaty of 1881",
+      "url": "https://en.wikipedia.org/wiki/Boundary_Treaty_of_1881_between_Chile_and_Argentina"
+    },
+    {
+      "title": "Wikipedia – Carretera Austral",
+      "url": "https://en.wikipedia.org/wiki/Carretera_Austral"
+    },
+    {
+      "title": "Wikipedia – Time in Chile",
+      "url": "https://en.wikipedia.org/wiki/Time_in_Chile"
+    },
+    {
+      "title": "Wikipedia – 2024 Chilean census",
+      "url": "https://en.wikipedia.org/wiki/2024_Chilean_census"
+    },
+    {
+      "title": "En Cancha – Censo 2024 (INE)",
+      "url": "https://www.encancha.cl/enlahora/nacional/2025/03/27/resultados-censo-2024-estas-son-las-tres-regiones-de-chile-donde-vive-menos-gente/"
+    },
+    {
+      "title": "Wikipedia – Chilean wine",
+      "url": "https://en.wikipedia.org/wiki/Chilean_wine"
+    },
+    {
+      "title": "ESO – Extremely Large Telescope",
+      "url": "https://elt.eso.org/about/facts/"
+    }
+  ]
+}
