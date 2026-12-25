@@ -1,0 +1,137 @@
+{
+  "format": "life",
+  "title": "하루 51번 포화 속을 오간 하사, 사람이 아니었습니다",
+  "who": "군마 레클리스 (1948년 무렵~1968)",
+  "hook": {
+    "text": "하루 51번 포화 속을 오간 하사",
+    "highlight": "하루 51번",
+    "photo": "File:Reckless with hat.jpeg",
+    "focus": "30% 10%",
+    "zoom": 1.3
+  },
+  "lines": [
+    {
+      "say": "1952년 서울, 경마장의 한 소년이 아끼던 말을 팝니다.",
+      "show": "1952년 서울, 한 소년이 아끼던 말을 팝니다",
+      "mark": "아끼던 말",
+      "photo": "File:Reckless in Training, circa 1953 (12836197443).jpg",
+      "who": "1953년 무렵, 훈련 중인 레클리스"
+    },
+    {
+      "say": "지뢰에 다리를 잃은 누이에게, 의족을 사 주려고요.",
+      "show": "지뢰에 다리를 잃은 누이의 의족을 사려고",
+      "mark": "누이의 의족",
+      "who": "1953년 무렵, 훈련 중인 레클리스",
+      "focus": "60% 10%",
+      "zoom": 1.8
+    },
+    {
+      "say": "250달러를 낸 사람은, 미 해병대 중위였죠.",
+      "show": "250달러를 낸 사람은 미 해병대 중위",
+      "mark": "250달러",
+      "photo": "File:Reckless with Sgt. Latham.jpg",
+      "who": "훈련을 맡은 레이섬 중사와 레클리스"
+    },
+    {
+      "say": "아침해라 불리던 말은, 레클리스가 됩니다.",
+      "show": "‘아침해’라 불리던 말은 ‘레클리스’로",
+      "mark": "아침해",
+      "who": "훈련을 맡은 레이섬 중사와 레클리스",
+      "focus": "45% 5%",
+      "zoom": 1.9
+    },
+    {
+      "say": "두어 번만 함께 걸으면, 그다음은 혼자 찾아갔어요.",
+      "show": "두어 번 함께 걸으면, 그다음은 혼자서",
+      "mark": "혼자서",
+      "photo": "File:Reckless Carrying Ammunition, 1953 (12836194333).jpg",
+      "who": "1953년, 탄약을 나르는 레클리스"
+    },
+    {
+      "say": "1953년 3월, 연천의 네바다 전초 전투.",
+      "show": "1953년 3월, 연천 네바다 전초 전투",
+      "mark": "네바다 전초",
+      "photo": "File:Sgt Reckless with recoilless-rifle.jpg",
+      "who": "무반동총 옆에 선 레클리스"
+    },
+    {
+      "say": "포탄이 쏟아지는 산길을, 하루에 쉰한 번 오갑니다.",
+      "show": "포탄이 쏟아지는 산길을 하루에 51번",
+      "mark": "하루에 51번",
+      "who": "무반동총 옆에 선 레클리스",
+      "focus": "0% 0%",
+      "zoom": 1.5
+    },
+    {
+      "say": "올라갈 땐 포탄을, 내려올 땐 다친 병사를 실었죠.",
+      "show": "올라갈 땐 포탄을, 내려올 땐 다친 병사를",
+      "mark": "다친 병사",
+      "photo": "File:Reckless Carrying Ammunition, 1953 (12836194333).jpg",
+      "who": "1953년, 탄약을 나르는 레클리스",
+      "focus": "45% 35%",
+      "zoom": 1.7
+    },
+    {
+      "say": "두 번이나 다쳤지만, 멈추지 않았습니다.",
+      "show": "두 번이나 다쳤지만 멈추지 않았습니다",
+      "mark": "두 번이나",
+      "photo": "File:Sgt reckless with communication wire.jpg",
+      "who": "통신선을 나르는 레클리스"
+    },
+    {
+      "say": "1959년, 해병대는 이 말을 정식으로 하사에 올립니다.",
+      "show": "1959년, 해병대가 정식으로 하사 진급",
+      "mark": "하사 진급",
+      "photo": "File:Staff Sergeant Reckless.jpg",
+      "who": "1959년 8월, 진급식의 레클리스"
+    },
+    {
+      "say": "그리고 1968년, 미국에서 눈을 감았죠.",
+      "show": "그리고 1968년, 미국에서 눈을 감았습니다",
+      "mark": "1968년",
+      "photo": "File:SSgt Reckless, Camp Pendleton, circa 1959 (15455698659).jpg",
+      "who": "1959년 무렵, 미국 캠프 펜들턴"
+    },
+    {
+      "say": "한국을 떠난 지 70년, 어미의 고향 제주에 동상이 섰습니다.",
+      "show": "떠난 지 70년, 어미의 고향 제주에 동상이",
+      "mark": "제주에 동상이",
+      "photo": "File:Staff Sgt. Reckless Monument Dedication 130726-M-ML300-306.jpg",
+      "who": "2013년, 미국 해병대 박물관의 동상",
+      "focus": "35% 10%",
+      "zoom": 1.2
+    }
+  ],
+  "take": {
+    "say": "말은 계급을 몰랐겠지만, 사람들은 고마움을 잊지 않았습니다.",
+    "show": "계급은 몰랐어도, 고마움은 남았습니다"
+  },
+  "outro": {
+    "say": "여러분 곁에도 고마운 동물이 있나요?",
+    "show": "여러분 곁에도 고마운 동물이 있나요?"
+  },
+  "facts": [
+    {
+      "claim": "1952년 10월 서울 경마장의 어린 마부가 지뢰로 다리를 잃은 누이의 의족 값을 마련하려고 250달러에 팖, 산 사람은 페더슨 중위, 원래 이름 아침해, 두어 번 데려가면 혼자 감, 1959년 8월 31일 진급, 1968년 5월 13일 죽음",
+      "url": "https://en.wikipedia.org/wiki/Sergeant_Reckless"
+    },
+    {
+      "claim": "누이의 의족을 위해 아끼던 말을 250달러에 팖, 하루 51번 대부분 혼자 386발(약 9,000파운드) 운반, 다친 병사를 싣고 내려옴, 파편에 두 번 다침",
+      "url": "https://historynet.com/sgt-reckless-the-four-legged-hero-of-the-korean-war/"
+    },
+    {
+      "claim": "하루 51번 단독 운반, 두 번 다치고도 멈추지 않음, 1959년 하사(Staff Sergeant) 정식 진급",
+      "url": "https://www.mpva.go.kr/english/contents.do?key=2013"
+    },
+    {
+      "claim": "본래 이름 아침해, 연천 백학면 네바다 전초 전투, 의족을 사려고 말을 팖, 두어 번 동행하면 혼자 길을 찾음",
+      "url": "https://www.gg.go.kr/myggd/vol180/sub2_3.html"
+    },
+    {
+      "claim": "2024년 10월 26일 어미의 고향 제주(렛츠런파크 제주)에서 동상 제막, 70년 만의 귀향",
+      "url": "https://m.seoul.co.kr/news/2024/10/27/20241027500002"
+    }
+  ],
+  "sources": ["국가보훈부", "경기도", "히스토리넷", "서울신문"],
+  "mood": "calm"
+}
