@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkLong,
+  highlightParts,
   longLineErrors,
   numbersIn,
   storyErrors,
@@ -287,5 +288,16 @@ describe('ladder episodes keep pictures moving (#817)', () => {
     const two = { ...long, cuts: [{ image: 'File:B.jpg' }] };
     expect(longLineErrors({ ladder, chapters: [{ title: 't', lines: [two] }] })).toEqual([]);
     expect(longLineErrors({ chapters: [{ title: 't', lines: [long] }] })).toEqual([]);
+  });
+});
+
+describe('subtitle highlights (#819)', () => {
+  it('marks the words that carry a number', () => {
+    expect(highlightParts('지금부터 11킬로미터, 끝까지 갑니다')).toEqual([
+      { text: '지금부터 ', hot: false },
+      { text: '11킬로미터,', hot: true },
+      { text: ' 끝까지 갑니다', hot: false },
+    ]);
+    expect(highlightParts('숫자 없음')).toEqual([{ text: '숫자 없음', hot: false }]);
   });
 });

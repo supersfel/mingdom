@@ -13,6 +13,7 @@ import {
 import { cutsOf, mapView } from '../long/cuts.ts';
 import { COVER_BOXES, COVER_TYPE, type LongCover } from '../long/cover.ts';
 import {
+  highlightParts,
   linesOf,
   shotsOf,
   subtitleChunks,
@@ -182,7 +183,15 @@ function Subtitle({ words, text }: { words: Track['clips'][number]['words']; tex
           letterSpacing: '-0.02em',
         }}
       >
-        {now.text}
+        {highlightParts(now.text).map((p, i) =>
+          p.hot ? (
+            <span key={i} style={{ color: '#ffcf4a' }}>
+              {p.text}
+            </span>
+          ) : (
+            p.text
+          ),
+        )}
       </span>
     </div>
   );

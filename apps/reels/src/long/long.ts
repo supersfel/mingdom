@@ -559,3 +559,17 @@ export function longLineErrors(s: Pick<LongScript, 'ladder' | 'chapters'>): stri
   );
   return errs;
 }
+
+/** Subtitle pieces, the words that carry a number marked hot so they stand out (#819, like the benchmarks). */
+export function highlightParts(text: string): { text: string; hot: boolean }[] {
+  const out: { text: string; hot: boolean }[] = [];
+  for (const piece of text.split(/(\s+)/)) {
+    if (!piece) continue;
+    const hot = /\d/.test(piece);
+    const last = out.at(-1);
+    // Spaces and plain words run together; each number word stands alone.
+    if (last && !last.hot && !hot) last.text += piece;
+    else out.push({ text: piece, hot });
+  }
+  return out;
+}
