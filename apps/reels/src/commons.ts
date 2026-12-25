@@ -15,7 +15,7 @@ const MIN_SIDE = 330;
 /** Reusable in an edited video with a credit. Share-alike would bind the whole video: left out. */
 const FREE = /^(public domain|pd\b.*|cc0.*|cc by \d(\.\d)?.*)$/i;
 
-export function commonsUrl(title: string): string {
+export function commonsUrl(title: string, width: number = WIDTH): string {
   const u = new URL('https://commons.wikimedia.org/w/api.php');
   u.search = new URLSearchParams({
     action: 'query',
@@ -23,7 +23,7 @@ export function commonsUrl(title: string): string {
     titles: title,
     prop: 'imageinfo',
     iiprop: 'url|size|extmetadata',
-    iiurlwidth: String(WIDTH),
+    iiurlwidth: String(width),
   }).toString();
   return u.href;
 }

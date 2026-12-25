@@ -19,6 +19,8 @@ icon: 🎬
 
 ## 주요 결정
 
+- **지식 롱폼 시범** (#767, 2026-12-25, [ADR 0012](../../docs/decisions/0012-reels-longform.md)): `pnpm long`이 출처 있는 8~15분 16:9 영상·썸네일·설명란 파일을 만든다(업로드 안 함). 첫 편은 은행나무(`long/ginkgo.json`). 절차는 `.claude/skills/reels-long`.
+
 - **방향 전환: 커뮤 논쟁 → 실화 인물** (#749, 2026-12-23, [ADR 0011](../../docs/decisions/0011-reels-true-stories.md)): 새 형식 `life`(`src/remotion/Life.tsx`). 위키미디어 공용의 실제 사진(`src/commons.ts`, 파일 이름 지정·라이선스 검사, 하나라도 못 받으면 멈춤), 근거 2곳 이상(`facts`), 45~60초, 차분한 목소리. 확인된 대본은 `stock/`에 쌓고 `pnpm -s stock`이 다음 것을 고른다.
 - **실제로 본 비율** (#749): `ops:report`가 `engagedViews`를 함께 기록하고 수익 조건 진행률도 이것으로 계산한다. 쇼츠 조회수는 바로 넘긴 것도 센다.
 

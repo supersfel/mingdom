@@ -180,8 +180,8 @@ async function wiki(url: string): Promise<Response> {
   }
 }
 
-async function commonsPhoto(title: string) {
-  const res = await wiki(commonsUrl(title));
+async function commonsPhoto(title: string, width?: number) {
+  const res = await wiki(commonsUrl(title, width));
   if (!res.ok) throw new Error(`사진 정보를 못 받았어요 (${res.status}): ${title}`);
   const pick = pickCommons(await res.json());
   if (!pick) throw new Error(`쓸 수 없는 사진이에요 (없음·너무 작음·라이선스): ${title}`);
@@ -192,15 +192,23 @@ async function commonsPhoto(title: string) {
  * The exact photos of a life reel (#749). Unlike a search, a missing one stops the run: a true
  * story must not go out over the wrong picture or a blank frame.
  */
-export async function findCommons(script: Script, dir: string): Promise<Photos> {
+export const findCommons = (script: Script, dir: string): Promise<Photos> =>
+  saveCommons(lifePhotos(script), dir);
+
+/** Downloads each named Commons file once and hands it to every beat that asks for it. */
+export async function saveCommons(
+  wanted: { key: string; title: string | undefined }[],
+  dir: string,
+  width?: number,
+): Promise<Photos> {
   await mkdir(join(dir, 'img'), { recursive: true });
   const photos: Photos = {};
   const saved = new Map<string, Photos[string]>();
-  for (const { key, title } of lifePhotos(script)) {
+  for (const { key, title } of wanted) {
     if (!title) continue;
     let photo = saved.get(title);
     if (!photo) {
-      const pick = await commonsPhoto(title);
+      const pick = await commonsPhoto(title, width);
       const res = await wiki(pick.url);
       const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
       if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${title}`);
