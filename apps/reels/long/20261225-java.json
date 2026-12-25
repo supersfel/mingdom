@@ -1,0 +1,1002 @@
+{
+  "title": "섬이 1만 7천 개인데 절반이 한 섬에 산다… 인도네시아는 왜 자바섬에 몰려 살까",
+  "hook": "섬이 1만 7천 개나 되는 나라에서, 1억 5천만 명이 넘는 사람이 한 섬에 모여 삽니다. 게다가 그 섬의 가장 큰 도시는 지금 가라앉고 있어요. 인도네시아입니다.",
+  "cover": {
+    "map": {
+      "kind": "region",
+      "areas": [
+        "IDN:Banten",
+        "IDN:West Java",
+        "IDN:Central Java",
+        "IDN:East Java",
+        "IDN:Special Region of Yogyakarta",
+        "IDN:Jakarta Special Capital Region"
+      ],
+      "view": {
+        "lat": -6.4,
+        "lon": 110,
+        "span": 19
+      }
+    },
+    "at": "top",
+    "big": ["땅은 7%", "사람은 56%"],
+    "small": "인도네시아는 왜 한 섬에 몰려 살까?"
+  },
+  "chapters": [
+    {
+      "title": "러시아보다 사람이 많은 섬",
+      "lines": [
+        {
+          "say": "자바섬입니다. 크기는 남한의 1.3배쯤이에요. 인도네시아 땅 전체로 보면 7퍼센트밖에 안 됩니다.",
+          "image": "File:JAKARTA (8540393087).jpg",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "IDN:Banten",
+              "IDN:West Java",
+              "IDN:Central Java",
+              "IDN:East Java",
+              "IDN:Special Region of Yogyakarta",
+              "IDN:Jakarta Special Capital Region"
+            ],
+            "view": {
+              "lat": -5.4,
+              "lon": 110,
+              "span": 19
+            },
+            "korea": {
+              "lat": -3.1,
+              "lon": 114.6
+            },
+            "label": "남한의 1.3배"
+          }
+        },
+        {
+          "say": "그런데 여기에 1억 5,800만 명이 살아요. 우리나라 인구의 세 배입니다. 세계에서 땅이 가장 넓은 러시아보다도 사람이 많아요.",
+          "image": "File:JAKARTA (8540393087).jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "사는 사람",
+            "items": [
+              {
+                "label": "자바섬",
+                "value": 158,
+                "text": "1억 5,800만"
+              },
+              {
+                "label": "러시아",
+                "value": 146,
+                "text": "1억 4,600만"
+              },
+              {
+                "label": "한국",
+                "value": 51.7,
+                "text": "약 5,200만"
+              }
+            ]
+          }
+        },
+        {
+          "say": "바로 위에 있는 칼리만탄, 보르네오섬의 인도네시아 쪽 땅은 남한의 다섯 배가 넘습니다. 그런데 사는 사람은 1,800만 명이 안 돼요.",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "IDN:West Kalimantan",
+              "IDN:Central Kalimantan",
+              "IDN:South Kalimantan",
+              "IDN:East Kalimantan",
+              "IDN:North Kalimantan"
+            ],
+            "view": {
+              "lat": -1.5,
+              "lon": 114,
+              "span": 28
+            },
+            "value": "1,800만 명 미만"
+          }
+        },
+        {
+          "say": "1제곱킬로미터에 사는 사람을 세어 보면 칼리만탄은 33명, 자바는 1,190명쯤 됩니다. 서른다섯 배가 넘는 차이예요.",
+          "image": "File:DSC00028 Java Ouest Kampung Naga Rice Field (6220094374).jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "1제곱킬로미터에 사는 사람",
+            "items": [
+              {
+                "label": "자바섬",
+                "value": 1192,
+                "text": "약 1,190명"
+              },
+              {
+                "label": "한국",
+                "value": 515,
+                "text": "약 515명"
+              },
+              {
+                "label": "칼리만탄",
+                "value": 33,
+                "text": "약 33명"
+              }
+            ]
+          }
+        },
+        {
+          "say": "살기 편한 섬이라서 그럴까요? 자바에는 지금도 활동하는 화산만 서른 개가 넘게 있어요. 가장 큰 도시는 해마다 가라앉고 있고요.",
+          "image": "File:Raden Saleh - Merapi volcano, eruption at night, 1865.jpg",
+          "where": "라덴 살레가 그린 므라피 화산 (1865년)",
+          "cuts": [
+            {
+              "image": "File:VOA People walk through Jakarta's flooded streets.jpg",
+              "where": "자카르타 홍수"
+            }
+          ]
+        },
+        {
+          "say": "나라에서는 100년 넘게 사람을 다른 섬으로 옮기려 했습니다. 이제는 수도까지 옮기려고 해요. 그래도 사람들은 자바에 남았습니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -3,
+              "lon": 112,
+              "span": 26
+            },
+            "line": {
+              "from": {
+                "name": "자카르타",
+                "lat": -6.2,
+                "lon": 106.85
+              },
+              "to": {
+                "name": "누산타라",
+                "lat": -0.97,
+                "lon": 116.7
+              },
+              "label": "수도를 옮기려는 길"
+            }
+          }
+        },
+        {
+          "say": "화산이 터지고 수도가 가라앉는데, 왜 1억 5천만 명은 이 섬에 모여 살까요? 답은 뜻밖에도, 그 위험한 산에서 시작됩니다.",
+          "image": "File:Mount Merapi from Borobudur.jpg",
+          "where": "보로부두르에서 본 므라피 화산"
+        }
+      ]
+    },
+    {
+      "title": "불을 뿜는 산들의 섬",
+      "lines": [
+        {
+          "say": "자바의 남쪽 바다 밑에서는, 거대한 판이 섬 아래로 파고들고 있어요. 그래서 섬을 따라 화산이 줄지어 솟았습니다.",
+          "image": "File:Merapi Volcano, Java (3791).jpg",
+          "where": "우주에서 본 므라피 화산",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "IDN:Banten",
+              "IDN:West Java",
+              "IDN:Central Java",
+              "IDN:East Java",
+              "IDN:Special Region of Yogyakarta",
+              "IDN:Jakarta Special Capital Region"
+            ],
+            "view": {
+              "lat": -7.6,
+              "lon": 110,
+              "span": 16
+            },
+            "label": "섬을 따라 늘어선 화산"
+          }
+        },
+        {
+          "say": "1883년에는 자바 바로 옆 크라카타우섬이 폭발했어요. 화산과 해일로 3만 6천 명 넘게 숨졌습니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -6.3,
+              "lon": 106.3,
+              "span": 10
+            },
+            "pins": [
+              {
+                "name": "크라카타우",
+                "lat": -6.1,
+                "lon": 105.42
+              },
+              {
+                "name": "자카르타",
+                "lat": -6.2,
+                "lon": 106.85
+              }
+            ]
+          }
+        },
+        {
+          "say": "그 소리는 4,800킬로미터 떨어진 인도양의 섬에서도 들렸다고 해요. 서울에서 난 소리가 자카르타 가까이까지 들린 셈입니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -10,
+              "lon": 84,
+              "span": 68
+            },
+            "line": {
+              "from": {
+                "name": "로드리게스섬",
+                "lat": -19.7,
+                "lon": 63.42
+              },
+              "to": {
+                "name": "크라카타우",
+                "lat": -6.1,
+                "lon": 105.42
+              },
+              "label": "약 4,800km"
+            }
+          }
+        },
+        {
+          "say": "먼 옛날 일만은 아니에요. 섬 한가운데 있는 므라피 화산은, 작은 분화를 2, 3년에 한 번꼴로 합니다.",
+          "image": "File:Raden Saleh - Merapi volcano, eruption at night, 1865.jpg",
+          "where": "라덴 살레가 그린 므라피 화산 (1865년)",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -7.7,
+              "lon": 110.4,
+              "span": 3
+            },
+            "pins": [
+              {
+                "name": "므라피 화산",
+                "lat": -7.54,
+                "lon": 110.446
+              },
+              {
+                "name": "족자카르타",
+                "lat": -7.797,
+                "lon": 110.37
+              }
+            ]
+          }
+        },
+        {
+          "say": "2010년 분화 때는 353명이 숨지고, 35만 명이 집을 떠나 피해야 했어요.",
+          "image": "File:2010 Eruption at Mount Merapi, Indonesia (MODIS).jpg",
+          "where": "NASA 위성 · 2010년 므라피 분화",
+          "chart": {
+            "kind": "number",
+            "value": "35만 명",
+            "label": "2010년 므라피 분화 때 피난한 사람"
+          }
+        },
+        {
+          "say": "그런데 이 화산에서 30킬로미터도 안 되는 곳에 큰 도시 족자카르타가 있습니다. 산자락에는 마을과 밭이 빽빽하고요. 도대체 왜 떠나지 않을까요?",
+          "image": "File:Mount Merapi from Borobudur.jpg",
+          "where": "보로부두르에서 본 므라피 화산",
+          "cuts": [
+            {
+              "image": "File:Java ~ On the Road to the Dieng Plateau - 6217100483.jpg",
+              "where": "자료 사진 · 자바 디엥고원 가는 길"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "화산이 주는 선물",
+      "lines": [
+        {
+          "say": "비밀은 흙에 있어요. 화산재에는 식물이 먹고 자라는 영양분이 듬뿍 들어 있습니다.",
+          "image": "File:DSC000099 Java Centre Dieng Table Rice fields Sculpture (6220093190).jpg",
+          "where": "자바 디엥고원의 밭"
+        },
+        {
+          "say": "더운 나라에서는 큰비가 흙 속 영양분을 자꾸 씻어 내려요. 그런데 자바에서는 화산이 새 재를 다시 덮어 줍니다. 땅에 비료를 뿌려 주는 셈이죠.",
+          "image": "File:DSC00020 Java Ouest Rice fields in Terrace Tasikmalaya (6226526696).jpg",
+          "where": "서자바 타시크말라야의 계단식 논"
+        },
+        {
+          "say": "비도 넉넉하고, 산에서 내려오는 물도 있어요. 화산 사이사이 평평한 땅마다 논이 들어섰습니다.",
+          "image": "File:DSC00028 Java Ouest Kampung Naga Rice Field (6220094374).jpg",
+          "where": "서자바의 논",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "IDN:Banten",
+              "IDN:West Java",
+              "IDN:Central Java",
+              "IDN:East Java",
+              "IDN:Special Region of Yogyakarta",
+              "IDN:Jakarta Special Capital Region"
+            ],
+            "view": {
+              "lat": -7.2,
+              "lon": 110,
+              "span": 14
+            },
+            "label": "화산 사이마다 논과 도시"
+          }
+        },
+        {
+          "say": "쌀은 같은 넓이의 땅에서 많은 사람을 먹일 수 있는 곡식이에요. 대신 손이 많이 갑니다. 그러니 쌀이 나는 곳에 사람이 모이고, 사람이 모이면 논이 더 늘었어요.",
+          "image": "File:A female farmer is planting rice seedlings.jpg",
+          "where": "모를 심는 농부",
+          "cuts": [
+            {
+              "image": "File:KITLV - 155148 - Kurkdjian, Atelier - Soerabaia-Java - Farmers working in the rice fields in Java - 1900.tif",
+              "where": "1900년 무렵 자바의 논"
+            }
+          ]
+        },
+        {
+          "say": "천이백 년쯤 전, 자바 사람들은 이 힘으로 보로부두르를 쌓았습니다. 지금도 세계에서 가장 큰 불교 사원이에요. 들어간 돌만 5만 5천 세제곱미터입니다.",
+          "image": "File:Panoramic views of Borobudur.jpg",
+          "where": "보로부두르 사원"
+        },
+        {
+          "say": "농사만 겨우 짓는 곳에서는 이런 걸 만들 수 없어요. 먹고 남을 만큼 쌀이 났다는 뜻입니다. 그리고 이 사원 바로 옆에도, 므라피 화산이 있어요.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -7.65,
+              "lon": 110.32,
+              "span": 2.1
+            },
+            "pins": [
+              {
+                "name": "보로부두르",
+                "lat": -7.61,
+                "lon": 110.2
+              },
+              {
+                "name": "므라피 화산",
+                "lat": -7.54,
+                "lon": 110.446
+              }
+            ]
+          }
+        },
+        {
+          "say": "지금도 자바의 세 지방에서만, 인도네시아 벼의 절반쯤이 나옵니다. 땅은 7퍼센트인데 말이에요.",
+          "image": "File:DSC00020 Java Ouest Rice fields in Terrace Tasikmalaya (6226526696).jpg",
+          "chart": {
+            "kind": "number",
+            "value": "벼의 절반",
+            "label": "동·서·중부 자바 세 지방의 몫 (2025년)"
+          }
+        }
+      ]
+    },
+    {
+      "title": "숲은 울창한데 농사가 안 되는 섬",
+      "lines": [
+        {
+          "say": "그럼 옆 섬은 왜 비었을까요? 칼리만탄은 초록색 숲으로 덮여 있어서, 뭐든 잘 자랄 것처럼 보입니다.",
+          "image": "File:Indonesia nusantara oli2 20220426 lrg.jpg",
+          "where": "NASA 위성 · 동칼리만탄 (2022년)",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "IDN:West Kalimantan",
+              "IDN:Central Kalimantan",
+              "IDN:South Kalimantan",
+              "IDN:East Kalimantan",
+              "IDN:North Kalimantan"
+            ],
+            "view": {
+              "lat": -1.5,
+              "lon": 114,
+              "span": 28
+            },
+            "label": "초록색인데 사람이 적은 땅"
+          }
+        },
+        {
+          "say": "그런데 여기에는 활동하는 화산이 없어요. 아주 오래된 땅에 적도의 큰비가 쏟아지면서, 흙 속 영양분이 오랜 세월 씻겨 나갔습니다.",
+          "image": "File:Indonesia nusantara oli2 20220426 lrg.jpg",
+          "where": "NASA 위성 · 동칼리만탄 (2022년)"
+        },
+        {
+          "say": "숲이 울창한 건 흙이 좋아서가 아니에요. 떨어진 잎이 썩자마자 나무가 그 영양분을 다시 빨아들이기 때문입니다. 나무를 베면 남는 게 별로 없어요.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 0,
+              "lon": 114.5,
+              "span": 14
+            },
+            "label": "영양분은 흙보다 나무에"
+          }
+        },
+        {
+          "say": "1996년, 정부는 이 섬에서 큰 실험을 합니다. 늪과 숲 100만 헥타르를 논으로 바꾸겠다고 했어요. 서울의 열여섯 배입니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["IDN:Central Kalimantan"],
+            "view": {
+              "lat": -2,
+              "lon": 113.8,
+              "span": 14
+            },
+            "pins": [
+              {
+                "name": "논으로 바꾸려던 곳",
+                "lat": -2.5,
+                "lon": 114.35
+              }
+            ]
+          }
+        },
+        {
+          "say": "물길만 4천 킬로미터 넘게 팠어요. 서울에서 부산을 여섯 번 왕복하는 거리입니다.",
+          "image": "File:Indonesia nusantara oli2 20220426 lrg.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "4,000km",
+            "label": "2년 동안 판 물길의 길이"
+          }
+        },
+        {
+          "say": "결과는 실패였습니다. 늪의 바닥은 덜 썩은 식물이 쌓인 이탄이라 벼가 제대로 자라지 않았어요. 물을 뺀 땅은 바짝 말라서, 지금까지도 큰불이 되풀이됩니다.",
+          "image": "File:Borneo fires October 2006.jpg",
+          "where": "NASA 위성 · 2006년 보르네오섬 산불"
+        },
+        {
+          "say": "자바가 특별했던 거예요. 물론 화산이 전부는 아닙니다. 수마트라에도 화산이 많지만, 자바만큼 붐비지는 않거든요. 사람을 더 끌어모은 역사가 있었습니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -3,
+              "lon": 106,
+              "span": 32
+            },
+            "areas": [
+              "IDN:Banten",
+              "IDN:West Java",
+              "IDN:Central Java",
+              "IDN:East Java",
+              "IDN:Special Region of Yogyakarta",
+              "IDN:Jakarta Special Capital Region"
+            ],
+            "pins": [
+              {
+                "name": "수마트라",
+                "lat": -0.5,
+                "lon": 102
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "모든 길이 자바로 이어진 이유",
+      "lines": [
+        {
+          "say": "1619년, 네덜란드 사람들이 지금의 자카르타 자리에 바타비아라는 도시를 세웁니다. 이 섬들을 다스리는 중심이 자바에 생긴 거예요.",
+          "image": "File:Gezicht in vogelvlucht op de stad Batavia, 1629 Batavia (titel op object) Het Fort Batavia, RP-P-OB-75.467.jpg",
+          "where": "1629년의 바타비아",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -4,
+              "lon": 112,
+              "span": 40
+            },
+            "pins": [
+              {
+                "name": "바타비아 (지금의 자카르타)",
+                "lat": -6.2,
+                "lon": 106.85
+              }
+            ]
+          }
+        },
+        {
+          "say": "1815년 무렵 자바에는 500만 명쯤 살았던 것으로 추정해요. 200년 남짓 만에 서른 배가 됐습니다.",
+          "image": "File:KITLV - 155148 - Kurkdjian, Atelier - Soerabaia-Java - Farmers working in the rice fields in Java - 1900.tif",
+          "where": "1900년 무렵 자바의 논",
+          "chart": {
+            "kind": "bars",
+            "title": "자바섬 인구",
+            "items": [
+              {
+                "label": "1815년",
+                "value": 5,
+                "text": "약 500만"
+              },
+              {
+                "label": "1961년",
+                "value": 63,
+                "text": "6,300만"
+              },
+              {
+                "label": "1990년",
+                "value": 107.6,
+                "text": "1억 700만"
+              },
+              {
+                "label": "2025년",
+                "value": 158,
+                "text": "1억 5,800만"
+              }
+            ]
+          }
+        },
+        {
+          "say": "섬 안의 전쟁이 잦아들고, 논이 넓어지고, 카사바와 옥수수 같은 새 작물이 들어왔어요.",
+          "image": "File:DSC000099 Java Centre Dieng Table Rice fields Sculpture (6220093190).jpg",
+          "where": "자바 디엥고원의 밭"
+        },
+        {
+          "say": "아픈 이유도 있습니다. 식민지 정부가 세금과 일을 무겁게 매기자, 일손을 늘리려고 아이를 더 낳았다고 보는 연구자들도 있어요.",
+          "image": "File:Batavia - Townhall 1770.jpg",
+          "where": "1770년 바타비아 시청"
+        },
+        {
+          "say": "독립한 뒤에도 수도는 그대로 자카르타였어요. 관청도, 공장도, 대학도, 일자리도 자바에 몰렸습니다. 흙이 불러 모은 사람들을, 이번에는 도시가 붙잡은 거예요.",
+          "image": "File:JAKARTA (8540393087).jpg",
+          "where": "자카르타",
+          "cuts": [
+            {
+              "image": "File:Aerial view of north jakarta.jpg",
+              "where": "자카르타 북쪽"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "100년 넘게 사람을 내보냈지만",
+      "lines": [
+        {
+          "say": "섬이 너무 붐비자, 나라가 나섰습니다. 1905년부터 자바 사람들을 다른 섬으로 이사시키기 시작했어요. 독립한 뒤에도 이 일은 계속됐습니다.",
+          "image": "File:DSC00028 Java Ouest Kampung Naga Rice Field (6220094374).jpg",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -3,
+              "lon": 110,
+              "span": 26
+            },
+            "line": {
+              "from": {
+                "name": "중부 자바",
+                "lat": -7.2,
+                "lon": 110
+              },
+              "to": {
+                "name": "수마트라",
+                "lat": -2.5,
+                "lon": 103
+              },
+              "label": "자바에서 다른 섬으로"
+            }
+          }
+        },
+        {
+          "say": "가장 많이 옮긴 때는 1979년부터 1984년까지예요. 다섯 해 남짓에 250만 명 가까이 떠났습니다. 대구 사람이 통째로 이사한 것보다 많아요.",
+          "image": "File:Java ~ On the Road to the Dieng Plateau - 6217100483.jpg",
+          "chart": {
+            "kind": "number",
+            "value": "약 250만 명",
+            "label": "1979~1984년에 다른 섬으로 옮긴 사람"
+          }
+        },
+        {
+          "say": "그럼 자바는 한산해졌을까요? 1980년에 9,100만 명이던 인구는, 1990년에 1억 700만 명을 넘었습니다. 내보낸 것보다 훨씬 많이 늘어난 거예요.",
+          "image": "File:JAKARTA (8540393087).jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "자바섬 인구",
+            "items": [
+              {
+                "label": "1980년",
+                "value": 91.3,
+                "text": "9,100만"
+              },
+              {
+                "label": "1990년",
+                "value": 107.6,
+                "text": "1억 700만"
+              }
+            ]
+          }
+        },
+        {
+          "say": "떠난 사람들에게도 쉽지 않았어요. 자바의 화산 흙에서 농사짓던 방식이, 새 땅에서는 잘 통하지 않았거든요.",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "IDN:West Kalimantan",
+              "IDN:Central Kalimantan",
+              "IDN:South Kalimantan",
+              "IDN:East Kalimantan",
+              "IDN:North Kalimantan"
+            ],
+            "view": {
+              "lat": -1.5,
+              "lon": 114,
+              "span": 28
+            },
+            "label": "자바와 다른 흙"
+          }
+        },
+        {
+          "say": "원래 그 섬에 살던 사람들은 땅과 숲을 잃었다고 느꼈습니다. 갈등이 쌓여 많은 사람이 희생된 곳도 있어요.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -4,
+              "lon": 112,
+              "span": 26
+            },
+            "pins": [
+              {
+                "name": "칼리만탄",
+                "lat": -1,
+                "lon": 113.5
+              },
+              {
+                "name": "자바",
+                "lat": -7.3,
+                "lon": 110
+              }
+            ],
+            "label": "옮겨 간 사람과 살던 사람"
+          }
+        }
+      ]
+    },
+    {
+      "title": "1년에 3.5센티미터씩 꺼지는 도시",
+      "lines": [
+        {
+          "say": "그렇게 자바에 남은 사람들은 자카르타로 모였어요. 유엔은 2025년에 자카르타와 그 주변을 세계에서 가장 큰 도시로 꼽았습니다. 4,200만 명 가까이 살아요.",
+          "image": "File:JAKARTA (8540393087).jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "도시에 사는 사람",
+            "items": [
+              {
+                "label": "자카르타와 주변",
+                "value": 41.9,
+                "text": "약 4,200만"
+              },
+              {
+                "label": "한국 전체",
+                "value": 51.7,
+                "text": "약 5,200만"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그런데 이 도시의 땅은 1년에 평균 3.5센티미터씩 꺼지고 있어요. 북쪽 바닷가에는 40년 동안 4미터나 내려앉은 곳도 있습니다. 건물 한 층이 넘는 높이죠.",
+          "image": "File:Aerial view of north jakarta.jpg",
+          "where": "자카르타 북쪽",
+          "chart": {
+            "kind": "number",
+            "value": "최대 4m",
+            "label": "40년 동안 가라앉은 깊이 (북쪽 일부)"
+          }
+        },
+        {
+          "say": "도시의 40퍼센트쯤은 이미 바다보다 낮다고 해요. 큰비가 오거나 바닷물이 차오르면, 물이 빠질 데가 없습니다.",
+          "image": "File:VOA A car tries to drive through Jakarta's flooded streets.jpg",
+          "where": "자카르타 홍수",
+          "cuts": [
+            {
+              "image": "File:VOA People walk through Jakarta's flooded streets.jpg",
+              "where": "자카르타 홍수"
+            }
+          ]
+        },
+        {
+          "say": "가장 큰 이유로 꼽히는 건 지하수예요. 수돗물이 닿지 않는 집과 건물이 많아서, 다들 땅속 물을 퍼 올려 썼습니다. 물이 빠진 땅은 꺼지고, 그 위에서 건물이 눌러요.",
+          "image": "File:Aerial view of north jakarta.jpg",
+          "where": "자카르타 북쪽"
+        },
+        {
+          "say": "그래서 바다를 막는 벽을 쌓고 있습니다. 자바 북쪽 바닷가를 따라 500킬로미터짜리 벽을 세우겠다는 계획도 나왔어요. 서울에서 부산까지의 한 배 반입니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -6.4,
+              "lon": 109.6,
+              "span": 16
+            },
+            "line": {
+              "from": {
+                "name": "반텐",
+                "lat": -5.95,
+                "lon": 106.1
+              },
+              "to": {
+                "name": "동자바",
+                "lat": -6.85,
+                "lon": 112.6
+              },
+              "label": "벽 500km 계획"
+            }
+          }
+        },
+        {
+          "say": "하지만 전문가들은 말해요. 지하수를 계속 퍼 쓰면, 벽이 있어도 땅은 그 뒤에서 계속 내려앉는다고요.",
+          "image": "File:VOA People walk through Jakarta's flooded streets.jpg",
+          "where": "자카르타 홍수"
+        }
+      ]
+    },
+    {
+      "title": "정글에 세운 새 수도",
+      "lines": [
+        {
+          "say": "결국 2019년, 대통령이 발표합니다. 수도를 옮기겠다. 새 자리는 1,200킬로미터 넘게 떨어진 칼리만탄의 숲. 이름은 누산타라예요.",
+          "image": "File:Nusantara, June 2024.png",
+          "where": "누산타라 · 2024년 6월",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -3,
+              "lon": 112,
+              "span": 24
+            },
+            "line": {
+              "from": {
+                "name": "자카르타",
+                "lat": -6.2,
+                "lon": 106.85
+              },
+              "to": {
+                "name": "누산타라",
+                "lat": -0.97,
+                "lon": 116.7
+              },
+              "label": "1,200km 넘게"
+            }
+          }
+        },
+        {
+          "say": "이곳을 고른 이유 가운데 하나는 지진과 해일, 화산의 위험이 비교적 적다는 거였어요. 농사에는 아쉬웠던 화산 없는 땅이, 이번에는 장점이 된 겁니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["IDN:East Kalimantan"],
+            "view": {
+              "lat": -0.5,
+              "lon": 115.5,
+              "span": 18
+            },
+            "pins": [
+              {
+                "name": "누산타라",
+                "lat": -0.97,
+                "lon": 116.7
+              }
+            ]
+          }
+        },
+        {
+          "say": "2022년에 공사가 시작됐고, 숲 한가운데에 대통령궁과 관청, 아파트가 들어섰습니다. 잡아 둔 땅만 서울의 네 배예요.",
+          "image": "File:Indonesia nusantara oli2 20220426 lrg.jpg",
+          "where": "NASA 위성 · 2022년 4월",
+          "cuts": [
+            {
+              "image": "File:Indonesia nusantara oli 20240219 lrg.jpg",
+              "where": "NASA 위성 · 2024년 2월"
+            },
+            {
+              "image": "File:Nusantara, June 2024.png",
+              "where": "누산타라 · 2024년 6월"
+            }
+          ]
+        },
+        {
+          "say": "목표는 2029년까지 120만 명. 그런데 2026년 10월까지 새 도시로 옮겨 온 사람은 1만 명쯤입니다. 목표의 1퍼센트가 안 돼요.",
+          "image": "File:Nusantara, June 2024.png",
+          "chart": {
+            "kind": "bars",
+            "title": "누산타라에 사는 사람",
+            "items": [
+              {
+                "label": "2029년 목표",
+                "value": 120,
+                "text": "120만 명"
+              },
+              {
+                "label": "2026년",
+                "value": 1,
+                "text": "약 1만 명"
+              }
+            ]
+          }
+        },
+        {
+          "say": "대통령이 바뀐 뒤에는 예산도 확 줄었어요. 2024년에 43조 루피아를 썼는데, 2026년에는 6조 루피아 남짓입니다.",
+          "image": "File:Indonesia nusantara oli 20240219 lrg.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "새 수도에 쓰는 돈 (루피아)",
+            "items": [
+              {
+                "label": "2024년",
+                "value": 43,
+                "text": "43조"
+              },
+              {
+                "label": "2025년",
+                "value": 13,
+                "text": "13조"
+              },
+              {
+                "label": "2026년",
+                "value": 6.3,
+                "text": "6조 3천억"
+              }
+            ]
+          }
+        },
+        {
+          "say": "정부는 2028년에 이곳을 정치 수도로 만들겠다고 해요. 하지만 헌법재판소는, 대통령이 따로 명령을 내리기 전까지 수도는 자카르타라고 했습니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": -4,
+              "lon": 112,
+              "span": 25
+            },
+            "pins": [
+              {
+                "name": "아직 수도, 자카르타",
+                "lat": -6.2,
+                "lon": 106.85
+              },
+              {
+                "name": "누산타라",
+                "lat": -0.97,
+                "lon": 116.7
+              }
+            ]
+          }
+        },
+        {
+          "say": "유령 도시가 될 거라는 걱정도 있고, 이제 시작이라는 기대도 있어요. 분명한 건 하나입니다. 건물을 옮기는 것보다, 사람을 옮기는 게 훨씬 어렵다는 거예요.",
+          "image": "File:Nusantara, June 2024.png",
+          "where": "누산타라 · 2024년 6월"
+        }
+      ]
+    },
+    {
+      "title": "사람이 사람을 부른 섬",
+      "lines": [
+        {
+          "say": "자, 처음 질문으로 돌아가 볼게요. 1억 5천만 명은 왜 위험한 섬에 모여 살까요?",
+          "image": "File:Mount Merapi from Borobudur.jpg",
+          "where": "보로부두르에서 본 므라피 화산",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "IDN:Banten",
+              "IDN:West Java",
+              "IDN:Central Java",
+              "IDN:East Java",
+              "IDN:Special Region of Yogyakarta",
+              "IDN:Jakarta Special Capital Region"
+            ],
+            "view": {
+              "lat": -7,
+              "lon": 110,
+              "span": 16
+            },
+            "label": "왜 이 섬일까요?"
+          }
+        },
+        {
+          "say": "화산이 좋은 흙을 만들고, 흙이 쌀을 키우고, 쌀이 사람을 모았습니다. 그 사람들이 도시와 일자리를 만들었고, 도시가 다시 사람을 불렀어요.",
+          "image": "File:DSC00020 Java Ouest Rice fields in Terrace Tasikmalaya (6226526696).jpg",
+          "where": "서자바 타시크말라야의 계단식 논",
+          "cuts": [
+            {
+              "image": "File:Panoramic views of Borobudur.jpg",
+              "where": "보로부두르 사원"
+            },
+            {
+              "image": "File:JAKARTA (8540393087).jpg",
+              "where": "자카르타"
+            }
+          ]
+        },
+        {
+          "say": "위험한데도 모여 산 게 아니에요. 사람을 위협하는 바로 그 산이, 천 년 넘게 사람을 먹여 살린 겁니다.",
+          "image": "File:Raden Saleh - Merapi volcano, eruption at night, 1865.jpg",
+          "where": "라덴 살레가 그린 므라피 화산 (1865년)"
+        },
+        {
+          "say": "여러분이라면 가라앉는 큰 도시와 정글 속 텅 빈 새 수도, 어디에서 살고 싶으세요? 댓글로 알려 주세요.",
+          "image": "File:Aerial view of north jakarta.jpg",
+          "where": "자카르타 북쪽",
+          "cuts": [
+            {
+              "image": "File:Nusantara, June 2024.png",
+              "where": "누산타라 · 2024년 6월"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "GoodStats, 자바섬 인구 55.65% (인도네시아 통계청 SUPAS 2025)",
+      "url": "https://data.goodstats.id/statistic/55-penduduk-indonesia-tinggal-di-jawa-pada-2025-GBagI"
+    },
+    {
+      "title": "GoodStats, 2025년 지방별 벼 생산량",
+      "url": "https://data.goodstats.id/statistic/7-provinsi-dengan-produksi-padi-tertinggi-2025-h6nui"
+    },
+    {
+      "title": "Christian Science Monitor, 므라피 곁을 떠나지 않는 이유 (2010)",
+      "url": "https://www.csmonitor.com/World/Asia-Pacific/2010/1104/Mount-Merapi-erupts-again-why-locals-don-t-leave"
+    },
+    {
+      "title": "Uncharted Territories, Why Is Java So Weird?",
+      "url": "https://unchartedterritories.tomaspueyo.com/p/why-is-java-so-weird"
+    },
+    {
+      "title": "The Jakarta Post·ANN, Jakarta sinks deeper (2026)",
+      "url": "https://asianews.network/jakarta-sinks-deeper-as-subsidence-worsens-flood-risks"
+    },
+    {
+      "title": "ABC News, Inside the ghost city (2026)",
+      "url": "https://www.abc.net.au/news/2026-10-19/indonesias-new-capital-nusantara-not-living-up-to-promise/107255734"
+    },
+    {
+      "title": "NPR, Indonesia's capital of the future (2026)",
+      "url": "https://www.npr.org/2026/04/16/g-s1-117409/indonesia-capital-nusantara-future-faces-doubts-present"
+    },
+    {
+      "title": "Wikipedia, Java",
+      "url": "https://en.wikipedia.org/wiki/Java"
+    },
+    {
+      "title": "Wikipedia, Indonesia",
+      "url": "https://en.wikipedia.org/wiki/Indonesia"
+    },
+    {
+      "title": "Wikipedia, Kalimantan",
+      "url": "https://en.wikipedia.org/wiki/Kalimantan"
+    },
+    {
+      "title": "Wikipedia, Demographics of Russia",
+      "url": "https://en.wikipedia.org/wiki/Demographics_of_Russia"
+    },
+    {
+      "title": "Wikipedia, 1883 eruption of Krakatoa",
+      "url": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+    },
+    {
+      "title": "Wikipedia, Mount Merapi",
+      "url": "https://en.wikipedia.org/wiki/Mount_Merapi"
+    },
+    {
+      "title": "Wikipedia, Borobudur",
+      "url": "https://en.wikipedia.org/wiki/Borobudur"
+    },
+    {
+      "title": "Wikipedia, Mega Rice Project",
+      "url": "https://en.wikipedia.org/wiki/Mega_Rice_Project"
+    },
+    {
+      "title": "Wikipedia, Transmigration program",
+      "url": "https://en.wikipedia.org/wiki/Transmigration_program"
+    },
+    {
+      "title": "Wikipedia, Jakarta",
+      "url": "https://en.wikipedia.org/wiki/Jakarta"
+    },
+    {
+      "title": "Wikipedia, Nusantara",
+      "url": "https://en.wikipedia.org/wiki/Nusantara_(city)"
+    }
+  ]
+}
