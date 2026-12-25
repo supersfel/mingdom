@@ -7,6 +7,7 @@ import { Feed } from './Feed.tsx';
 import { Life, LifeSheet, sheetSize } from './Life.tsx';
 import { Toon } from './Toon.tsx';
 import { Long, LONG_VIDEO, type LongProps } from './Long.tsx';
+import { TeaserVideo, type TeaserProps } from './Teaser.tsx';
 import { SAMPLE_LONG } from '../long/long.ts';
 
 const size = { fps: VIDEO.fps, width: VIDEO.width, height: VIDEO.height };
@@ -64,6 +65,22 @@ export function Root() {
         durationInFrames={frames(30)}
         defaultProps={{ script: SAMPLES.toon, track: fakeTrack(SAMPLES.toon), photos: {} }}
         calculateMetadata={length}
+      />
+      <Composition
+        id="Teaser"
+        component={TeaserVideo}
+        {...size}
+        durationInFrames={frames(50)}
+        defaultProps={
+          {
+            teaser: { title: '', head: { text: '', mark: '' }, lines: [], end: '' },
+            track: { clips: [], duration: 50 },
+            photos: {},
+          } as TeaserProps
+        }
+        calculateMetadata={({ props }: { props: TeaserProps }) => ({
+          durationInFrames: Math.max(1, frames(props.track.duration)),
+        })}
       />
       <Composition
         id="Long"

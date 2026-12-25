@@ -70,6 +70,20 @@ async function regionsFor(s: LongScript, dir: string): Promise<Record<string, Re
   return out;
 }
 
+/** A checked Commons photo at this width, downloaded once and kept. */
+export const keptPhoto = (image: string, width = LONG_VIDEO_WIDTH) =>
+  keep(join(KEPT, 'photo'), `${PHOTO_RULES}|${width}|${image}`, async () => {
+    const pick = await commonsPhoto(image, width);
+    const res = await wiki(pick.url);
+    const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
+    if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${image}`);
+    return {
+      data: Buffer.from(await res.arrayBuffer()),
+      ext,
+      meta: { credit: pick.credit, ratio: pick.ratio },
+    };
+  });
+
 async function photosFor(s: LongScript, dir: string): Promise<Photos> {
   await mkdir(join(dir, 'img'), { recursive: true });
   const saved = new Map<string, Photos[string]>();
@@ -91,21 +105,7 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
         p = { file: `${file}.jpg`, credit: AI_CREDIT, ratio: SCENE_RATIO };
       } else {
         const width = key === WORLD.key ? WORLD.width : LONG_VIDEO_WIDTH;
-        const kept = await keep(
-          join(KEPT, 'photo'),
-          `${PHOTO_RULES}|${width}|${image}`,
-          async () => {
-            const pick = await commonsPhoto(image, width);
-            const res = await wiki(pick.url);
-            const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
-            if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${image}`);
-            return {
-              data: Buffer.from(await res.arrayBuffer()),
-              ext,
-              meta: { credit: pick.credit, ratio: pick.ratio },
-            };
-          },
-        );
+        const kept = await keptPhoto(image, width);
         await copyFile(kept.file, join(dir, `${file}.${kept.ext}`));
         p = { file: `${file}.${kept.ext}`, ...kept.meta };
       }
@@ -117,10 +117,10 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
 }
 
 /** One line read aloud, kept by what is said and how. */
-async function speak(tts: () => Promise<MsEdgeTTS>, text: string, tmp: string) {
-  return keep(join(KEPT, 'voice'), `${VOICE}|${LONG_RATE}|${text}`, async () => {
+async function speak(tts: () => Promise<MsEdgeTTS>, text: string, tmp: string, rate: string) {
+  return keep(join(KEPT, 'voice'), `${VOICE}|${rate}|${text}`, async () => {
     await mkdir(tmp, { recursive: true });
-    const r = await (await tts()).toFile(tmp, escapeXml(text), { rate: LONG_RATE });
+    const r = await (await tts()).toFile(tmp, escapeXml(text), { rate });
     const words = r.metadataFilePath
       ? parseBoundaries(JSON.parse(await readFile(r.metadataFilePath, 'utf8')))
       : [];
@@ -131,9 +131,13 @@ async function speak(tts: () => Promise<MsEdgeTTS>, text: string, tmp: string) {
   });
 }
 
-async function narrate(s: LongScript, dir: string): Promise<Track> {
+/** Reads the lines aloud, a few at a time. `hold(i)` is extra silence after line i. */
+export async function voiceClips(
+  lines: { key: string; text: string }[],
+  dir: string,
+  opts: { rate: string; gap: number; hold?: (i: number) => number },
+): Promise<Track> {
   await mkdir(join(dir, 'voice'), { recursive: true });
-  const lines = linesOf(s);
   // One connection per worker, opened only when a line is not kept yet.
   const open: Promise<MsEdgeTTS>[] = [];
   const speaker = (w: number) => () =>
@@ -148,23 +152,28 @@ async function narrate(s: LongScript, dir: string): Promise<Track> {
   let clips: Track['clips'];
   try {
     clips = await eachLimit(lines, SPEAKERS, async (l, i, w) => {
-      const kept = await speak(speaker(w), l.text, join(dir, 'voice', `tmp-${i}`));
+      const kept = await speak(speaker(w), l.text, join(dir, 'voice', `tmp-${i}`), opts.rate);
       const file = `voice/${String(i).padStart(3, '0')}.mp3`;
       await copyFile(kept.file, join(dir, file));
       const { words } = kept.meta;
-      const nextIsChapter = /^c\d+$/.test(lines[i + 1]?.key ?? '');
-      // A chapter title stays on screen a little longer than it takes to say.
-      const hold = /^c\d+$/.test(l.key) ? 1.2 : 0;
-      lengths[i] = words.at(-1)!.end + hold + (nextIsChapter ? CHAPTER_PAUSE : 0);
+      lengths[i] = words.at(-1)!.end + (opts.hold?.(i) ?? 0);
       return { key: l.key, file, words, start: 0, end: 0 };
     });
   } finally {
     for (const tts of await Promise.allSettled(open))
       if (tts.status === 'fulfilled') tts.value.close();
   }
-  const placed = timeline(lengths, GAP);
+  const placed = timeline(lengths, opts.gap);
   placed.forEach((p, i) => Object.assign(clips[i]!, p));
   return { clips, duration: (placed.at(-1)?.end ?? 0) + 1.5 };
+}
+
+function narrate(s: LongScript, dir: string): Promise<Track> {
+  const lines = linesOf(s);
+  const chapter = (i: number) => /^c\d+$/.test(lines[i]?.key ?? '');
+  // A chapter title stays on screen a little longer than it takes to say.
+  const hold = (i: number) => (chapter(i) ? 1.2 : 0) + (chapter(i + 1) ? CHAPTER_PAUSE : 0);
+  return voiceClips(lines, dir, { rate: LONG_RATE, gap: GAP, hold });
 }
 
 /** Seconds into the hook when the opening map and its words are all in (Long.tsx, Opening). */
