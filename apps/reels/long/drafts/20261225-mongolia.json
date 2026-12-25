@@ -1,0 +1,309 @@
+{
+  "title": "한반도 7배 땅에 350만 명, 몽골은 왜 이렇게 텅 비었을까",
+  "hook": "서울에서 비행기로 세 시간 반. 끝없는 초원 위에 하얀 천막 몇 채가 점처럼 박혀 있습니다. 몽골입니다.",
+  "chapters": [
+    {
+      "title": "남한 열다섯 개 넓이에 부산 인구",
+      "lines": [
+        {
+          "say": "몽골 땅은 156만 제곱킬로미터. 남한을 열다섯 개 넘게 펼쳐 놓아도 남는 넓이예요.",
+          "image": "File:Yurt in Gobi Desert.jpg",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "korea": {
+              "lat": 46.5,
+              "lon": 103.5
+            },
+            "label": "남한이 15개 넘게 들어가요"
+          }
+        },
+        {
+          "say": "서쪽 끝에서 동쪽 끝까지는 약 2,400킬로미터. 서울에서 도쿄까지 두 번 가는 거리죠.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "line": {
+              "from": {
+                "name": "서쪽 끝",
+                "lat": 49.1,
+                "lon": 87.8
+              },
+              "to": {
+                "name": "동쪽 끝",
+                "lat": 46.7,
+                "lon": 119.9
+              },
+              "label": "약 2,400km"
+            }
+          }
+        },
+        {
+          "say": "그런데 이 넓은 땅에 사는 사람은 350만 명 남짓. 부산 인구보다 조금 많은 정도입니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "value": "350만 명"
+          }
+        },
+        {
+          "say": "1제곱킬로미터에 두 명꼴. 우리나라는 같은 넓이에 500명이 넘게 삽니다.",
+          "image": "File:Camels in Gobi Desert 02.jpg",
+          "chart": {
+            "kind": "bars",
+            "title": "1km²에 사는 사람",
+            "items": [
+              {
+                "label": "몽골",
+                "value": 2.3,
+                "text": "약 2명"
+              },
+              {
+                "label": "한국",
+                "value": 516,
+                "text": "500명 넘게"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그나마 있는 사람도 한곳에 몰려 있어요. 수도 울란바토르 한 곳에 몽골 사람 거의 절반이 삽니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG:Ulaanbaatar"],
+            "view": {
+              "lat": 47.9,
+              "lon": 107,
+              "span": 9
+            },
+            "pins": [
+              {
+                "name": "울란바토르",
+                "lat": 47.92,
+                "lon": 106.92
+              }
+            ],
+            "label": "몽골 사람 거의 절반이 여기에"
+          }
+        },
+        {
+          "say": "땅도 넓고 지하자원도 많은 나라가, 왜 이렇게 텅 비어 있을까요? 그리고 사람들은 왜 하필 그 추운 수도 한 곳으로 몰려들까요?",
+          "image": "File:Ger district of Ulaanbaatar.jpg"
+        }
+      ]
+    },
+    {
+      "title": "남쪽은 사막, 북쪽은 얼음",
+      "lines": [
+        {
+          "say": "몽골 남쪽은 고비 사막입니다. 1년 동안 내리는 비가 200밀리미터도 안 되는 곳이 많아요. 서울의 7분의 1도 안 되죠.",
+          "chart": {
+            "kind": "region",
+            "areas": [
+              "MNG:Ömnögovi",
+              "MNG:Dornogovi",
+              "MNG:Dundgovi",
+              "MNG:Govi-Altai",
+              "MNG:Bayankhongor"
+            ],
+            "view": {
+              "lat": 46.6,
+              "lon": 103.5,
+              "span": 34
+            },
+            "label": "고비 사막"
+          }
+        },
+        {
+          "say": "모래언덕보다 자갈과 마른 풀이 끝없이 이어지는 땅. 낙타가 아니면 버티기 어렵습니다.",
+          "image": "File:Camels in Gobi Desert 03.jpg"
+        },
+        {
+          "say": "북쪽은 시베리아와 맞닿은 산과 숲이에요. 겨울이 길고, 땅이 꽁꽁 얼어붙습니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG:Hovsgel", "MNG:Selenge", "MNG:Bulgan", "MNG:Khentii"],
+            "view": {
+              "lat": 48.5,
+              "lon": 104,
+              "span": 34
+            },
+            "label": "시베리아와 맞닿은 북쪽"
+          }
+        },
+        {
+          "say": "그 한가운데 있는 울란바토르는 세계에서 가장 추운 수도입니다.",
+          "image": "File:Ulaanbaatar skyline (2536894811).jpg"
+        },
+        {
+          "say": "1년 평균 기온이 영하. 1월 평균 기온은 영하 20도 아래로 떨어집니다.",
+          "chart": {
+            "kind": "number",
+            "value": "영하 21도",
+            "label": "울란바토르 1월 평균 기온"
+          },
+          "image": "File:Ulaanbaatar skyline (2536894811).jpg"
+        },
+        {
+          "say": "비는 적고 겨울은 길다 보니, 농사를 지어 한곳에 눌러살기가 어려운 땅이 대부분이에요.",
+          "image": "File:Yurt in Gobi Desert.jpg"
+        }
+      ]
+    },
+    {
+      "title": "사람보다 가축이 많은 나라",
+      "lines": [
+        {
+          "say": "그래서 몽골 사람들은 오래전부터 땅에 붙어 살지 않고, 가축과 함께 풀을 따라 움직였어요.",
+          "image": "File:Sheep herd (2540223383).jpg"
+        },
+        {
+          "say": "지금도 몽골의 가축은 6천만 마리가 넘습니다. 사람 한 명당 열여덟 마리꼴이에요.",
+          "chart": {
+            "kind": "number",
+            "value": "6,470만 마리",
+            "label": "몽골의 가축 (2023년 말)"
+          },
+          "image": "File:Herding sheep, Inner Mongolia Oct 2001.jpg",
+          "where": "자료 사진 · 중국 내몽골"
+        },
+        {
+          "say": "한곳에 오래 머물면 풀이 바닥나요. 그래서 한 가족이 쓰는 땅이 넓을 수밖에 없고, 마을이 생기기 어렵죠.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG:Övörkhangai"],
+            "pins": [
+              {
+                "name": "한 가족의 여름 목초지",
+                "lat": 46.3,
+                "lon": 102.8
+              },
+              {
+                "name": "겨울 목초지",
+                "lat": 45.4,
+                "lon": 103.6
+              }
+            ],
+            "label": "풀을 따라 옮겨 다니는 삶"
+          }
+        }
+      ]
+    },
+    {
+      "title": "겨울 재난, 조드",
+      "lines": [
+        {
+          "say": "그런데 이 삶에는 무서운 적이 있습니다. 몽골 사람들이 조드라고 부르는 겨울 재난이에요.",
+          "image": "File:Camel in Gobi Desert 01.jpg"
+        },
+        {
+          "say": "여름 가뭄으로 풀이 모자란 데다, 겨울에 폭설과 한파가 덮치면 가축이 떼로 굶어 죽습니다.",
+          "image": "File:Sheep herd (2540223383).jpg"
+        },
+        {
+          "say": "2024년 겨울에는 가축 810만 마리가 죽었어요. 몽골 전체 가축의 8분의 1입니다.",
+          "chart": {
+            "kind": "number",
+            "value": "810만 마리",
+            "label": "2023~24년 겨울 조드로 죽은 가축"
+          },
+          "image": "File:Camels in Gobi Desert 02.jpg"
+        },
+        {
+          "say": "가축을 잃은 가족이 갈 곳은 하나뿐이었어요. 일자리와 학교, 병원이 있는 수도입니다.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "pins": [
+              {
+                "name": "울란바토르",
+                "lat": 47.92,
+                "lon": 106.92
+              }
+            ],
+            "line": {
+              "from": {
+                "name": "동부 초원",
+                "lat": 47.5,
+                "lon": 114.5
+              },
+              "to": {
+                "name": "울란바토르",
+                "lat": 47.92,
+                "lon": 106.92
+              },
+              "label": "수도로"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "한 도시에 몰린 절반",
+      "lines": [
+        {
+          "say": "그렇게 사람이 모인 울란바토르의 인구는 이제 160만 명 안팎. 몽골 사람 거의 절반이에요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG:Ulaanbaatar"],
+            "view": {
+              "lat": 47.75,
+              "lon": 107.3,
+              "span": 4.2
+            },
+            "value": "160만 명"
+          }
+        },
+        {
+          "say": "도시 가장자리에는 천막집 게르가 산비탈을 따라 끝없이 늘어서 있어요. 이른바 게르 지구입니다.",
+          "image": "File:Ger district of Ulaanbaatar.jpg"
+        },
+        {
+          "say": "수도관도 난방도 없는 집이 많아서, 겨울이면 석탄과 나무를 때 버팁니다. 그 연기 때문에 울란바토르의 겨울 공기는 세계에서 손꼽히게 나빠요.",
+          "image": "File:Ger district of Nalaikh.jpg",
+          "where": "자료 사진 · 울란바토르 날라이흐 구"
+        },
+        {
+          "say": "넓은 땅은 점점 비고, 한 도시는 터질 듯이 차오르는 나라. 몽골이 비어 있는 건 땅이 넓어서가 아니라, 그 땅이 사람을 오래 붙잡아 두지 못해서예요.",
+          "chart": {
+            "kind": "region",
+            "areas": ["MNG"],
+            "korea": {
+              "lat": 46.5,
+              "lon": 103.5
+            },
+            "pins": [
+              {
+                "name": "울란바토르",
+                "lat": 47.92,
+                "lon": 106.92
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "CIA World Factbook – Mongolia",
+      "url": "https://www.cia.gov/the-world-factbook/countries/mongolia/"
+    },
+    {
+      "title": "IFRC Final Report – Mongolia Cold Wave (Dzud) 2024",
+      "url": "https://reliefweb.int/report/mongolia/final-report-mongolia-cold-wave-dzud-mdrmn020"
+    },
+    {
+      "title": "Al Jazeera – Harsh Mongolian winter leaves 4.7m animals dead (2024)",
+      "url": "https://www.aljazeera.com/news/2024/3/19/harsh-mongolian-winter-leaves-4-7m-animals-dead-red-cross-issues-appeal"
+    },
+    {
+      "title": "World Bank via FRED – Population, Total for Mongolia",
+      "url": "https://fred.stlouisfed.org/series/POPTOTMNA647NWDB"
+    },
+    {
+      "title": "Climate-Data.org – Ulaanbaatar climate",
+      "url": "https://en.climate-data.org/asia/mongolia/ulaanbaatar/ulaanbaatar-490/"
+    }
+  ]
+}

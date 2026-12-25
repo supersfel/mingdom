@@ -14,7 +14,28 @@ export type LongChart =
   | { kind: 'number'; value: string; label: string }
   | { kind: 'bars'; title: string; items: { label: string; value: number; text: string }[] }
   | { kind: 'timeline'; items: { when: string; what: string }[]; at: number }
-  | { kind: 'map'; stops: MapStop[] };
+  | { kind: 'map'; stops: MapStop[] }
+  | RegionChart;
+
+/**
+ * A satellite map of a region (#789): what the well-doing channels show instead of AI pictures.
+ * Areas are ISO3 countries ("AUS") or their states ("AUS:Western Australia", geoBoundaries names).
+ */
+export interface RegionChart {
+  kind: 'region';
+  /** Center and width in degrees; else the box around the areas and pins. */
+  view?: { lat: number; lon: number; span: number };
+  areas?: string[];
+  /** Where to lay South Korea, true to size ("남한이 25개 들어가요"). */
+  korea?: { lat: number; lon: number };
+  pins?: MapStop[];
+  /** A measured line between two places, e.g. 2,300 km. */
+  line?: { from: MapStop; to: MapStop; label: string };
+  /** A short caption on the map ("왜 이렇게 비어 있을까요?"). */
+  label?: string;
+  /** A big number over the first area ("300만 명"). */
+  value?: string;
+}
 
 export interface LongPicture {
   /** Exact Commons file title, e.g. "File:Water deer.jpg" — for real people, places and things. */
@@ -99,7 +120,27 @@ function chartError(x: unknown): string | null {
       ? null
       : '지도 chart에는 이름·위도·경도가 있는 곳 2~5개가 필요해요';
   }
-  return 'chart는 number·bars·timeline·map 중 하나예요';
+  if (c.kind === 'region') {
+    const on = (v: unknown, max: number) => typeof v === 'number' && Math.abs(v) <= max;
+    const place = (p: unknown) => {
+      const q = (p ?? {}) as Record<string, unknown>;
+      return on(q.lat, 90) && on(q.lon, 180);
+    };
+    const areas = (Array.isArray(c.areas) ? c.areas : []) as unknown[];
+    const pins = (Array.isArray(c.pins) ? c.pins : []) as Record<string, unknown>[];
+    const v = c.view as Record<string, unknown> | undefined;
+    const line = c.line as Record<string, unknown> | undefined;
+    const ok =
+      (v ? place(v) && Number(v.span) > 0 && Number(v.span) <= 360 : areas.length || pins.length) &&
+      areas.every((a) => typeof a === 'string' && /^[A-Z]{3}(:.+)?$/.test(a)) &&
+      pins.every((p) => text(p?.name) && place(p)) &&
+      (c.korea === undefined || place(c.korea)) &&
+      (line === undefined || (place(line.from) && place(line.to) && text(line.label)));
+    return ok
+      ? null
+      : '지역 지도 chart: view 또는 areas·pins, areas는 "AUS" 또는 "AUS:주 이름", 곳마다 위도·경도';
+  }
+  return 'chart는 number·bars·timeline·map·region 중 하나예요';
 }
 
 const PHOTO = /^File:.+\.(jpe?g|png|webp|tiff?)$/i;
@@ -108,6 +149,7 @@ const MAX_CUTS = 4;
 
 /** What is wrong with a line's pictures. */
 function pictureErrors(l: LongLine): string[] {
+  if (l.chart?.kind === 'region' && !l.image) return [];
   if (!l.image && !l.scene && !l.shots?.length)
     return ['사진이 없어요 (scene·shots·image 중 하나)'];
   const cuts: unknown = l.cuts ?? [];
