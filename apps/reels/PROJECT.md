@@ -104,5 +104,6 @@ icon: 🎬
 - 8~15분 가로(1920×1080) 지식 영상: `src/long/long.ts`(대본 형식·검사·설명란), `src/remotion/Long.tsx`, `pnpm long:make`, `pnpm long:pics`, `pnpm long:upload`(사용자 확인 전이거나 렌더 뒤 대본이 바뀌었으면 안 올림)
 - 사진은 Wikimedia Commons에서 정확한 파일 이름으로만 써요(CC0·퍼블릭 도메인·CC BY). 목소리는 Edge TTS InJoon +15%
 - 화면(#767, 2026-12-25): 줄마다 `chart`(숫자·막대·연표)와 `where`(자료 사진이 어디인지). 같은 사진이 이어지면 한 장면으로 묶음(`shotsOf`), 3줄 넘으면 대본 검사에서 막음. 8분 영상이 769MB라 롱폼만 crf 24
+- 첫 화면·썸네일(#800): 대본의 `cover`로 강조한 나라와 큰 숫자를 띄움(`src/long/cover.ts`). 글자·자막이 나라를 가리거나 줄이 길면 렌더 전에 멈춤. 없으면 예전처럼 사진 위 제목
 - 시범 1편: 은행나무(`long/20261225-ginkgo.json`), 사용자 확인 기다리는 중
 - 에피소드: `long/`. autopilot이 `.claude/skills/longform` 단계로 이어서 만들어요

@@ -35,7 +35,7 @@ const pill = (size: number, color = '#fff'): React.CSSProperties => ({
  * up and its outline draws itself, South Korea drops in true to size, pins pop one by one, the
  * distance line draws, and the frame keeps pushing in slowly.
  */
-export function RegionMap({ data }: { data: RegionData }) {
+export function RegionMap({ data, zoom = 1.07 }: { data: RegionData; zoom?: number }) {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
@@ -43,7 +43,7 @@ export function RegionMap({ data }: { data: RegionData }) {
     spring({ frame: frame - at * fps, fps, config: { damping: 14, stiffness: 160 } });
   const draw = interpolate(t, [0.1, 1.3], [1, 0], clamp);
   const fill = interpolate(t, [0.6, 1.4], [0, 0.42], clamp);
-  const push = interpolate(frame, [0, Math.max(1, durationInFrames)], [1, 1.07]);
+  const push = interpolate(frame, [0, Math.max(1, durationInFrames)], [1, zoom]);
   const origin = data.center
     ? `${(data.center.x / 19.2).toFixed(1)}% ${(data.center.y / 10.8).toFixed(1)}%`
     : '50% 50%';

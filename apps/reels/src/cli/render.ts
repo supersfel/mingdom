@@ -25,7 +25,7 @@ export async function render(
   out: string,
   inputProps: Record<string, unknown> = {},
   publicDir?: string,
-  thumb?: { file: string; at: number },
+  thumb?: { file: string; at: number; props?: Record<string, unknown> },
   crf = 18,
 ) {
   const serveUrl = await bundleReels(publicDir);
@@ -45,7 +45,7 @@ export async function render(
       composition,
       serveUrl,
       output: thumb.file,
-      inputProps,
+      inputProps: { ...inputProps, ...thumb.props },
       imageFormat: 'jpeg',
       jpegQuality: 82,
       scale: 0.5,

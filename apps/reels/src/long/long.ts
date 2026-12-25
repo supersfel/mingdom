@@ -3,6 +3,8 @@
  * "왜 ~일까?" channels. A script is a hook, chapters of narrated lines (each over a Wikimedia
  * Commons photo named exactly, so no wrong picture slips in) and the sources the facts came from.
  */
+import { coverError, type LongCover } from './cover.ts';
+
 export interface MapStop {
   name: string;
   lat: number;
@@ -72,6 +74,8 @@ export interface LongScript {
   sources: { title: string; url: string }[];
   /** The look of every AI scene in this episode (#780), e.g. "Cinematic digital painting, warm light". */
   style?: string;
+  /** The first screen and thumbnail: a map with a big number (#800). */
+  cover?: LongCover;
 }
 
 /** The equirectangular satellite world under every map (NASA, public domain). */
@@ -94,6 +98,28 @@ export function estimateMinutes(s: LongScript): number {
 }
 
 const text = (x: unknown): boolean => typeof x === 'string' && x.trim().length > 0;
+
+/** Why a region map cannot be drawn, or null. */
+export function regionError(c: Record<string, unknown>): string | null {
+  const on = (v: unknown, max: number) => typeof v === 'number' && Math.abs(v) <= max;
+  const place = (p: unknown) => {
+    const q = (p ?? {}) as Record<string, unknown>;
+    return on(q.lat, 90) && on(q.lon, 180);
+  };
+  const areas = (Array.isArray(c.areas) ? c.areas : []) as unknown[];
+  const pins = (Array.isArray(c.pins) ? c.pins : []) as Record<string, unknown>[];
+  const v = c.view as Record<string, unknown> | undefined;
+  const line = c.line as Record<string, unknown> | undefined;
+  const ok =
+    (v ? place(v) && Number(v.span) > 0 && Number(v.span) <= 360 : areas.length || pins.length) &&
+    areas.every((a) => typeof a === 'string' && /^[A-Z]{3}(:.+)?$/.test(a)) &&
+    pins.every((p) => text(p?.name) && place(p)) &&
+    (c.korea === undefined || place(c.korea)) &&
+    (line === undefined || (place(line.from) && place(line.to) && text(line.label)));
+  return ok
+    ? null
+    : '지역 지도 chart: view 또는 areas·pins, areas는 "AUS" 또는 "AUS:주 이름", 곳마다 위도·경도';
+}
 
 /** Why a chart cannot be drawn, or null. Takes unknown: scripts are hand-written JSON. */
 function chartError(x: unknown): string | null {
@@ -120,26 +146,7 @@ function chartError(x: unknown): string | null {
       ? null
       : '지도 chart에는 이름·위도·경도가 있는 곳 2~5개가 필요해요';
   }
-  if (c.kind === 'region') {
-    const on = (v: unknown, max: number) => typeof v === 'number' && Math.abs(v) <= max;
-    const place = (p: unknown) => {
-      const q = (p ?? {}) as Record<string, unknown>;
-      return on(q.lat, 90) && on(q.lon, 180);
-    };
-    const areas = (Array.isArray(c.areas) ? c.areas : []) as unknown[];
-    const pins = (Array.isArray(c.pins) ? c.pins : []) as Record<string, unknown>[];
-    const v = c.view as Record<string, unknown> | undefined;
-    const line = c.line as Record<string, unknown> | undefined;
-    const ok =
-      (v ? place(v) && Number(v.span) > 0 && Number(v.span) <= 360 : areas.length || pins.length) &&
-      areas.every((a) => typeof a === 'string' && /^[A-Z]{3}(:.+)?$/.test(a)) &&
-      pins.every((p) => text(p?.name) && place(p)) &&
-      (c.korea === undefined || place(c.korea)) &&
-      (line === undefined || (place(line.from) && place(line.to) && text(line.label)));
-    return ok
-      ? null
-      : '지역 지도 chart: view 또는 areas·pins, areas는 "AUS" 또는 "AUS:주 이름", 곳마다 위도·경도';
-  }
+  if (c.kind === 'region') return regionError(c);
   return 'chart는 number·bars·timeline·map·region 중 하나예요';
 }
 
@@ -189,6 +196,8 @@ export function checkLong(s: LongScript): string[] {
         errs.push(`${ci + 1}장 첫 줄: 지도에도 사진(image)이 필요해요 (없으면 제목 화면이 까매요)`);
     }),
   );
+  const cover = s.cover === undefined ? null : coverError(s.cover);
+  if (cover) errs.push(cover);
   errs.push(...stillErrors(s));
   return errs;
 }

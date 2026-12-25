@@ -1001,5 +1001,19 @@
       "title": "ESO – Extremely Large Telescope",
       "url": "https://elt.eso.org/about/facts/"
     }
-  ]
+  ],
+  "cover": {
+    "map": {
+      "kind": "region",
+      "areas": ["CHL"],
+      "view": {
+        "lat": -41,
+        "lon": -84,
+        "span": 92
+      }
+    },
+    "at": "left",
+    "big": ["길이 4,300km", "평균 폭 175km"],
+    "small": "칠레는 왜 이렇게 길쭉할까?"
+  }
 }
