@@ -140,7 +140,7 @@ export async function makeLong(
   opts: { draft?: boolean; look?: boolean } = {},
 ) {
   const errs = [...checkLong(s), ...repeatErrors(s)].filter(
-    (e) => !opts.draft || !/^(길이가|챕터가|참고 자료가)/.test(e),
+    (e) => !opts.draft || !/^(길이가|챕터가|참고 자료가|\d+단계)/.test(e),
   );
   if (errs.length) throw new Error(`롱폼 대본 오류: ${errs.join(' / ')}`);
   await mkdir(dir, { recursive: true });

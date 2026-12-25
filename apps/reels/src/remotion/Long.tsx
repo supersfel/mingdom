@@ -28,6 +28,8 @@ import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { FONT } from './fonts.ts';
 import { RegionMap } from './RegionMap.tsx';
+import { Gauge, GAUGE_SECONDS, Journey, LadderHud } from './Ladder.tsx';
+import { stepsByLine } from '../long/ladder.ts';
 import type { RegionData } from '../cli/long-map.ts';
 
 /** Horizontal full HD for long-form (#767). */
@@ -61,10 +63,12 @@ interface PictureProps {
   ratio: number | undefined;
   length: number;
   view: number;
+  /** On a ladder episode (#817): a framed card over the journey instead of the whole screen. */
+  card?: boolean;
 }
 
 /** The picture of a line, slowly drifting in (Ken Burns), so a still never looks frozen. */
-function Picture({ file, ratio, length, view }: PictureProps) {
+function Picture({ file, ratio, length, view, card }: PictureProps) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -74,6 +78,38 @@ function Picture({ file, ratio, length, view }: PictureProps) {
   // Upright photos stay whole, so they only step in a little.
   const scale = (wide ? zoom : 1 + (zoom - 1) / 3) + 0.07 * k;
   const opacity = interpolate(t, [0, CUT], [0, 1], { extrapolateRight: 'clamp' });
+  const cardWidth = wide ? 1380 : Math.min(1380, Math.round(776 * Math.max(ratio ?? 0.75, 0.5)));
+  if (card)
+    return (
+      <AbsoluteFill style={{ opacity }}>
+        <div
+          style={{
+            position: 'absolute',
+            // Upright photos get a card of their own shape, so there are no black bars.
+            left: 100 + (1380 - cardWidth) / 2,
+            top: 80,
+            width: cardWidth,
+            height: 776,
+            borderRadius: 28,
+            overflow: 'hidden',
+            background: '#000',
+            boxShadow: '0 30px 80px rgba(0,0,0,0.55)',
+            transform: `translateY(${(1 - k) * 10}px)`,
+          }}
+        >
+          <Img
+            src={staticFile(file)}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transform: `scale(${scale})`,
+              transformOrigin: at,
+            }}
+          />
+        </div>
+      </AbsoluteFill>
+    );
   return (
     <AbsoluteFill style={{ opacity, background: '#111' }}>
       {/* Behind photos that do not fill the frame. Blurred at a tenth of the size, then scaled:
@@ -441,8 +477,26 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
   const byKey = new Map(track.clips.map((c) => [c.key, c]));
   const cuts = cutsOf(shotsOf(script), track.clips, track.duration);
   const world = photos[WORLD.key];
+  const steps = stepsByLine(script);
+  const colors = script.ladder?.colors;
   return (
     <AbsoluteFill style={{ background: '#111' }}>
+      {/* #817: the world we travel through, under the photo cards. */}
+      {colors &&
+        lines.map((l, i) => {
+          const clip = byKey.get(l.key);
+          if (!clip) return null;
+          const next = byKey.get(lines[i + 1]?.key ?? '');
+          const from = Math.round(clip.start * fps);
+          const end = Math.round((next ? next.start : track.duration) * fps);
+          const at = steps.get(l.key);
+          const lv = (n: number | undefined) => script.ladder!.steps[Math.max(n ?? 0, 0)]!.level;
+          return (
+            <Sequence key={`j-${l.key}`} from={from} durationInFrames={Math.max(1, end - from)}>
+              <Journey colors={colors} from={lv(at?.from)} to={lv(at?.step)} />
+            </Sequence>
+          );
+        })}
       {cuts.map((cut) => {
         const photo = photos[cut.key];
         const from = Math.round(cut.start * fps);
@@ -458,6 +512,7 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
                 ratio={photo.ratio}
                 length={cut.end - cut.start}
                 view={cut.view}
+                card={!!colors}
               />
             </Sequence>
           )
@@ -491,6 +546,9 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
         const line = /^c(\d+)l(\d+)$/.exec(l.key);
         const said = line ? script.chapters[+line[1]!]?.lines[+line[2]!] : undefined;
         const note = said?.note;
+        const at = steps.get(l.key);
+        const climb = at && at.step !== at.from && script.ladder ? at : undefined;
+        const gauge = climb ? Math.min(dur, Math.round(GAUGE_SECONDS * fps)) : 0;
         return (
           <Sequence key={l.key} from={from} durationInFrames={dur}>
             {/* #794: on a long line the chart gives way to the line's photo so nothing sits still. */}
@@ -511,6 +569,17 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
                 <Chart chart={said.chart} />
               )}
             </Sequence>
+            {/* #817: a new step takes the screen with the gauge, then the ladder stays on the right. */}
+            {climb && script.ladder && (
+              <Sequence durationInFrames={gauge} layout="none">
+                <Gauge ladder={script.ladder} step={climb.step} from={climb.from} />
+              </Sequence>
+            )}
+            {at && script.ladder && !still && dur > gauge && (
+              <Sequence from={gauge} layout="none">
+                <LadderHud ladder={script.ladder} step={at.step} fade={gauge > 0} />
+              </Sequence>
+            )}
             {chapter && <ChapterCard index={+chapter[1]!} title={l.text} />}
             {l.key === 'hook' && script.cover && regions?.hook && (
               <Opening cover={script.cover} data={regions.hook} />

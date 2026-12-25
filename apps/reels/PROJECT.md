@@ -102,6 +102,7 @@ icon: 🎬
 ## 지식 롱폼 (#767)
 
 - **형식 전환(#813, 2026-12-26)**: 위성 지도 해설 → 사다리 사고 실험 + 코드로 그린 장면 (ADR 0012). 대본 검사 `storyErrors`(해설체, 한 줄 숫자 2개, 장마다 숫자 ≤ 줄 수), 한 구도 3초. 사실 나열체 대본 6편은 `long/drafts/`로 접음
+- **사다리 엔진(#817, 2026-12-26)**: 대본 `ladder`(단계·level·colors)와 줄 `step`. 단계가 바뀌면 3초 게이지 화면(`Gauge`), 오른쪽 사다리(`LadderHud`), 깊이에 따라 색이 바뀌는 배경(`Journey`) 위 사진 카드. 7초 넘는 줄은 사진 2장(`longLineErrors`). 시범: `long/drafts/20261226-sea-ch1-sample.json`
 
 - 8~15분 가로(1920×1080) 지식 영상: `src/long/long.ts`(대본 형식·검사·설명란), `src/remotion/Long.tsx`, `pnpm long:make`, `pnpm long:pics`, `pnpm long:upload`(사용자 확인 전이거나 렌더 뒤 대본이 바뀌었으면 안 올림)
 - 사진은 Wikimedia Commons에서 정확한 파일 이름으로만 써요(CC0·퍼블릭 도메인·CC BY). 목소리는 Edge TTS InJoon +15%

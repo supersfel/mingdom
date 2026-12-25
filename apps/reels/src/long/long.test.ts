@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkLong,
+  longLineErrors,
   numbersIn,
   storyErrors,
   chapterStarts,
@@ -270,5 +271,21 @@ describe('story, not a fact list (#813)', () => {
         ],
       }),
     ).toEqual([]);
+  });
+});
+
+describe('ladder episodes keep pictures moving (#817)', () => {
+  const ladder = {
+    title: '깊이',
+    steps: [0, 0.3, 0.6, 1].map((level, i) => ({ value: `${i}`, label: `단계${i}`, level })),
+  };
+  it('want a second picture on a line longer than about 7 seconds', () => {
+    const long = { say: '가'.repeat(50), image: 'File:A.jpg' };
+    expect(longLineErrors({ ladder, chapters: [{ title: 't', lines: [long] }] }).join()).toContain(
+      '1장 1줄',
+    );
+    const two = { ...long, cuts: [{ image: 'File:B.jpg' }] };
+    expect(longLineErrors({ ladder, chapters: [{ title: 't', lines: [two] }] })).toEqual([]);
+    expect(longLineErrors({ chapters: [{ title: 't', lines: [long] }] })).toEqual([]);
   });
 });
