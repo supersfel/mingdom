@@ -83,3 +83,12 @@ describe('scripts in long/', () => {
     }
   });
 });
+
+describe('first line of a chapter', () => {
+  const map = { kind: 'region' as const, areas: ['MNG'] };
+  it('needs a picture even under a map: the hook, cover and chapter card sit on it', () => {
+    const bare: LongLine = { say: '가'.repeat(60), chart: map };
+    expect(checkLong(script([bare, line('B')])).join()).toContain('1장 첫 줄');
+    expect(checkLong(script([line('A', { chart: map }), bare]))).toEqual([]);
+  });
+});

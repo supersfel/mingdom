@@ -7,6 +7,7 @@
       "lines": [
         {
           "say": "몽골 땅은 156만 제곱킬로미터. 남한을 열다섯 개 넘게 펼쳐 놓아도 남는 넓이예요.",
+          "image": "File:Yurt in Gobi Desert.jpg",
           "chart": {
             "kind": "region",
             "areas": ["MNG"],
@@ -85,6 +86,7 @@
       "lines": [
         {
           "say": "몽골은 서쪽 끝에서 동쪽 끝까지 약 2,400킬로미터. 서울에서 도쿄까지 두 번 가는 거리입니다.",
+          "image": "File:Camels in Gobi Desert 03.jpg",
           "chart": {
             "kind": "region",
             "areas": ["MNG"],
@@ -327,7 +329,7 @@
         },
         {
           "say": "하지만 땅이 넓어졌다고 초원에 비가 더 오지는 않았어요. 제국이 무너진 뒤에도 초원은 여전히 가축을 따라 사는 땅이었습니다.",
-          "image": "File:Mongolian nature steppe and mountain.jpg"
+          "image": "File:Settlement on the Mongolian steppes (2541042210).jpg"
         },
         {
           "say": "1918년, 몽골에서 처음으로 인구를 셌습니다. 몽골 사람은 고작 65만 명이 채 안 됐어요. 지금의 전주 인구와 비슷한 숫자예요.",
@@ -384,6 +386,7 @@
       "lines": [
         {
           "say": "그런데 이상한 점이 하나 있어요. 바로 아래, 고비 사막 건너편은 사정이 전혀 다릅니다.",
+          "image": "File:Herding horses, Inner Mongolia Oct 2001 c.jpg",
           "chart": {
             "kind": "region",
             "areas": ["MNG", "CHN:Inner Mongolia Autonomous Region"],
@@ -443,6 +446,7 @@
       "lines": [
         {
           "say": "몽골에는 없는 게 하나 더 있어요. 바다입니다. 북쪽은 러시아, 남쪽은 중국. 이웃이 딱 둘뿐이에요.",
+          "image": "File:View of Ulaanbaatar 02.jpg",
           "chart": {
             "kind": "region",
             "areas": ["MNG"],
@@ -521,6 +525,7 @@
       "lines": [
         {
           "say": "대신 땅속에는 어마어마한 자원이 묻혀 있어요. 고비 사막 한가운데, 오유톨고이라는 구리 광산입니다.",
+          "image": "File:Oyu Tolgoi 23.JPG",
           "chart": {
             "kind": "region",
             "areas": ["MNG:Ömnögovi"],
@@ -758,6 +763,7 @@
       "lines": [
         {
           "say": "이제 답을 모아 볼까요? 비가 적고 겨울이 길어서 농사를 짓기 어렵고, 풀을 따라 움직이려면 한 가족에게 넓은 땅이 필요했어요.",
+          "image": "File:Settlement on the Mongolian steppes (2541042210).jpg",
           "chart": {
             "kind": "region",
             "areas": ["MNG"],
