@@ -22,6 +22,7 @@ import {
 import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
 import { coverClash } from '../long/cover.ts';
 import { eachLimit, keep } from '../long/keep.ts';
+import { longMetadata } from '../long/upload.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { parseBoundaries, timeline } from '../voice.ts';
@@ -190,6 +191,15 @@ export async function makeLong(
   const regions = await regionsFor(s, dir);
   const photos = await photosFor(s, dir);
   const track = await narrate(s, dir);
+  const credits = [...new Set(Object.values(photos).map((p) => p.credit))].filter(
+    (c) => c !== AI_CREDIT,
+  );
+  const desc = [
+    description(s, chapterStarts(track.clips, s), credits),
+    ...(Object.keys(regions).length ? ['', ...MAP_CREDITS] : []),
+  ].join('\n');
+  // Too long for YouTube is known before the ten-minute render, not at upload time (#823).
+  if (!opts.draft) longMetadata(s, desc);
   if (opts.look || opts.at) {
     const charts = s.chapters.flatMap((c, ci) =>
       c.lines.flatMap((l, li) => (l.chart ? [`c${ci}l${li}`] : [])),
@@ -222,13 +232,6 @@ export async function makeLong(
     scale: 2 / 3,
   };
   await render('Long', out, { script: s, track, photos, regions }, dir, thumb, CRF);
-  const credits = [...new Set(Object.values(photos).map((p) => p.credit))].filter(
-    (c) => c !== AI_CREDIT,
-  );
-  const desc = [
-    description(s, chapterStarts(track.clips, s), credits),
-    ...(Object.keys(regions).length ? ['', ...MAP_CREDITS] : []),
-  ].join('\n');
   await writeFile(join(dir, 'description.txt'), desc);
   // long:upload checks the video was made from the script as it is now.
   await writeFile(join(dir, 'script.json'), JSON.stringify(s));

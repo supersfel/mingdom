@@ -529,7 +529,12 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
             shadeAt(script.ladder!, script.ladder!.steps[Math.max(n ?? 0, 0)]!.level);
           return (
             <Sequence key={`j-${l.key}`} from={from} durationInFrames={Math.max(1, end - from)}>
-              <Journey colors={colors} from={lv(at?.from)} to={lv(at?.step)} />
+              <Journey
+                colors={colors}
+                up={!!script.ladder?.up}
+                from={lv(at?.from)}
+                to={lv(at?.step)}
+              />
             </Sequence>
           );
         })}

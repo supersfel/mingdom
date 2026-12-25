@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { colorAt, shadeAt, stepName, type Ladder } from '../long/ladder.ts';
+import { colorAt, downScreen, shadeAt, stepName, type Ladder } from '../long/ladder.ts';
 import { FONT } from './fonts.ts';
 
 const GOLD = '#ffcf4a';
@@ -29,7 +29,7 @@ export function Gauge({ ladder, step, from }: { ladder: Ladder; step: number; fr
     easing: Easing.inOut(Easing.cubic),
   });
   const shade = shadeAt(ladder, level);
-  const yOf = (lv: number) => TRACK.top + TRACK.height * lv;
+  const yOf = (lv: number) => TRACK.top + TRACK.height * downScreen(ladder, lv);
   const pop = spring({ frame: frame - Math.round(1.1 * fps), fps, config: { damping: 12 } });
   const s = ladder.steps[step]!;
   return (
@@ -37,7 +37,7 @@ export function Gauge({ ladder, step, from }: { ladder: Ladder; step: number; fr
     <AbsoluteFill
       style={{
         background: ladder.colors
-          ? `linear-gradient(180deg, ${colorAt(ladder.colors, Math.max(0, shade - 0.1))}, ${colorAt(ladder.colors, Math.min(1, shade + 0.25))})`
+          ? `linear-gradient(${ladder.up ? 0 : 180}deg, ${colorAt(ladder.colors, Math.max(0, shade - 0.1))}, ${colorAt(ladder.colors, Math.min(1, shade + 0.25))})`
           : BG,
         fontFamily: FONT,
       }}
@@ -54,7 +54,7 @@ export function Gauge({ ladder, step, from }: { ladder: Ladder; step: number; fr
           background: 'rgba(5,8,16,0.6)',
         }}
       />
-      {/* The track, filled down to where we are: deeper / higher / hotter goes down the screen. */}
+      {/* The track, filled to where we are: down the screen, or up it when the journey climbs. */}
       <div
         style={{
           position: 'absolute',
@@ -69,9 +69,11 @@ export function Gauge({ ladder, step, from }: { ladder: Ladder; step: number; fr
       >
         <div
           style={{
+            position: 'absolute',
+            [ladder.up ? 'bottom' : 'top']: 0,
             width: '100%',
             height: `${level * 100}%`,
-            background: `linear-gradient(180deg, #4fc3ff, ${GOLD})`,
+            background: `linear-gradient(${ladder.up ? 0 : 180}deg, #4fc3ff, ${GOLD})`,
           }}
         />
       </div>
@@ -161,34 +163,36 @@ export function LadderHud({ ladder, step, fade }: { ladder: Ladder; step: number
       <div style={{ fontSize: 24, fontWeight: 700, color: '#b9c3d6', marginBottom: 8 }}>
         {ladder.title}
       </div>
-      {ladder.steps.map((x, i) => {
-        const now = i === step;
-        return (
-          <div
-            key={i}
-            style={{
-              display: 'flex',
-              gap: 14,
-              alignItems: 'center',
-              fontSize: now ? 30 : 24,
-              fontWeight: now ? 900 : 600,
-              lineHeight: 1.5,
-              color: now ? GOLD : i < step ? '#9aa3b5' : '#5d6578',
-            }}
-          >
-            <span
+      <div style={{ display: 'flex', flexDirection: ladder.up ? 'column-reverse' : 'column' }}>
+        {ladder.steps.map((x, i) => {
+          const now = i === step;
+          return (
+            <div
+              key={i}
               style={{
-                width: 14,
-                height: 14,
-                borderRadius: 7,
-                background: now ? GOLD : i < step ? '#9aa3b5' : 'transparent',
-                border: '2px solid currentColor',
+                display: 'flex',
+                gap: 14,
+                alignItems: 'center',
+                fontSize: now ? 30 : 24,
+                fontWeight: now ? 900 : 600,
+                lineHeight: 1.5,
+                color: now ? GOLD : i < step ? '#9aa3b5' : '#5d6578',
               }}
-            />
-            {i <= step ? stepName(x) : '???'}
-          </div>
-        );
-      })}
+            >
+              <span
+                style={{
+                  width: 14,
+                  height: 14,
+                  borderRadius: 7,
+                  background: now ? GOLD : i < step ? '#9aa3b5' : 'transparent',
+                  border: '2px solid currentColor',
+                }}
+              />
+              {i <= step ? stepName(x) : '???'}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -199,10 +203,12 @@ export function LadderHud({ ladder, step, fade }: { ladder: Ladder; step: number
  */
 export function Journey({
   colors,
+  up = false,
   from,
   to,
 }: {
   colors: [string, string];
+  up?: boolean;
   from: number;
   to: number;
 }) {
@@ -216,12 +222,14 @@ export function Journey({
   const top = colorAt(colors, Math.max(0, level - 0.08));
   const bottom = colorAt(colors, Math.min(1, level + 0.08));
   return (
-    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${top}, ${bottom})` }}>
+    <AbsoluteFill style={{ background: `linear-gradient(${up ? 0 : 180}deg, ${top}, ${bottom})` }}>
       {Array.from({ length: 40 }, (_, i) => {
         // Fixed per speck, so frames agree: x, speed, size from the index.
         const x = (i * 197) % 1920;
         const speed = 20 + ((i * 37) % 50);
-        const y = 1080 - ((((i * 263) % 1080) + t * speed) % 1180);
+        // Specks go by the other way: up as we sink, down as we climb.
+        const gone = (((i * 263) % 1080) + t * speed) % 1180;
+        const y = up ? gone - 100 : 1080 - gone;
         const r = 2 + (i % 4);
         return (
           <div
