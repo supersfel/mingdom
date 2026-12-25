@@ -1,6 +1,7 @@
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { statsFromApi } from '../youtube.ts';
-import { recentUploads, videoStats } from './youtube-io.ts';
+import { recentUploads, videoStats, setThumbnail } from './youtube-io.ts';
 
 // YouTube takes at most 50 ids a call; the channel passes that within weeks (#730).
 describe('videoStats (#730)', () => {
@@ -44,5 +45,16 @@ describe('recentUploads (#735)', () => {
   it('throws when it cannot tell, so the caller does not upload blindly', async () => {
     const fetchImpl = vi.fn(async () => new Response('', { status: 503 }));
     await expect(recentUploads('t', 'UCabc', fetchImpl)).rejects.toThrow('uploads failed: 503');
+  });
+});
+
+describe('setThumbnail (#767)', () => {
+  it('sends the picture for that video, and says so when YouTube refuses', async () => {
+    const jpeg = fileURLToPath(import.meta.url);
+    const ok = vi.fn(async (_url: string | URL | Request) => Response.json({}));
+    await setThumbnail('t', 'abc', jpeg, ok);
+    expect(new URL(String(ok.mock.calls[0]![0])).searchParams.get('videoId')).toBe('abc');
+    const no = vi.fn(async () => new Response('', { status: 403 }));
+    await expect(setThumbnail('t', 'abc', jpeg, no)).rejects.toThrow('thumbnail failed: 403');
   });
 });

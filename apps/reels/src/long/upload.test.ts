@@ -1,0 +1,33 @@
+import { describe, expect, it } from 'vitest';
+import { SAMPLE_LONG } from './long.ts';
+import { episodeDate, longMetadata, uploadBlock, withUploaded } from './upload.ts';
+
+describe('uploading a long-form video (#767)', () => {
+  it('is a public education video, not a Short', () => {
+    const m = longMetadata(SAMPLE_LONG, '설명 <b>\n사진: A · CC BY 4.0');
+    expect(m.snippet.title).toBe(SAMPLE_LONG.title);
+    expect(m.snippet.description).toBe('설명 b\n사진: A · CC BY 4.0');
+    expect(m.snippet.categoryId).toBe('27');
+    expect(m.status.privacyStatus).toBe('public');
+    expect(longMetadata(SAMPLE_LONG, '', 'private').status.privacyStatus).toBe('private');
+  });
+  it('refuses a too long title or description instead of cutting the photo credits', () => {
+    expect(() => longMetadata({ ...SAMPLE_LONG, title: '가'.repeat(101) }, '')).toThrow(/제목/);
+    expect(() => longMetadata(SAMPLE_LONG, '가'.repeat(1667))).toThrow(/설명/);
+    expect(() => longMetadata(SAMPLE_LONG, '가'.repeat(1666))).not.toThrow();
+  });
+  it('waits for the user, and never posts an episode twice', () => {
+    const s = '{"title":"a"}';
+    expect(uploadBlock('# a\n- 단계: 5 점검 끝', s, '{ "title": "a" }')).toBeNull();
+    expect(uploadBlock('- 단계: **사용자 확인 기다림**', s, s)).toMatch(/확인/);
+    expect(uploadBlock(withUploaded('# a', 'abc_-1'), s, s)).toContain('https://youtu.be/abc_-1');
+  });
+  it('refuses a video made from an older script', () => {
+    expect(uploadBlock('', '{"title":"b"}', '{"title":"a"}')).toMatch(/다시/);
+    expect(uploadBlock('', '{"title":"b"}', null)).toMatch(/다시/);
+  });
+  it('reads the start date from the file name', () => {
+    expect(episodeDate('long/20261225-ginkgo.json')).toBe('2026-12-25T00:00:00+09:00');
+    expect(() => episodeDate('long/ginkgo.json')).toThrow(/형식/);
+  });
+});

@@ -28,7 +28,8 @@
     "unpublish": "node --experimental-strip-types src/cli/unpublish.ts",
     "toon:grow": "node --experimental-strip-types src/cli/toon-grow.ts",
     "long:make": "node --experimental-strip-types src/cli/long-make.ts",
-    "long:pics": "node --experimental-strip-types src/cli/long-pics.ts"
+    "long:pics": "node --experimental-strip-types src/cli/long-pics.ts",
+    "long:upload": "node --experimental-strip-types src/cli/long-upload.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",

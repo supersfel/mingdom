@@ -111,6 +111,23 @@ export async function uploadVideo(
   return video.id;
 }
 
+/** Sets a video's own cover (thumbnails.set, 50 quota units). */
+export async function setThumbnail(
+  token: string,
+  videoId: string,
+  jpeg: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<void> {
+  const url = new URL('https://www.googleapis.com/upload/youtube/v3/thumbnails/set');
+  url.search = new URLSearchParams({ videoId }).toString();
+  const res = await fetchImpl(url, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'image/jpeg' },
+    body: await readFile(jpeg),
+  });
+  if (!res.ok) throw new Error(`thumbnail failed: ${res.status}`);
+}
+
 /** The most ids videos.list takes at once. */
 const IDS_PER_CALL = 50;
 
