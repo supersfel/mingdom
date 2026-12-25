@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { SAMPLE_LONG } from './long.ts';
-import { episodeDate, longMetadata, uploadBlock, withUploaded } from './upload.ts';
+import { description, SAMPLE_LONG } from './long.ts';
+import { episodeDate, longMetadata, uploadBlock, withSources, withUploaded } from './upload.ts';
 
 describe('uploading a long-form video (#767)', () => {
   it('is a public education video, not a Short', () => {
@@ -25,6 +25,20 @@ describe('uploading a long-form video (#767)', () => {
   it('refuses a video made from an older script', () => {
     expect(uploadBlock('', '{"title":"b"}', '{"title":"a"}')).toMatch(/다시/);
     expect(uploadBlock('', '{"title":"b"}', null)).toMatch(/다시/);
+  });
+  it('needs no new render when only the sources changed: they are not in the video (#804)', () => {
+    const old = '{"title":"a","sources":[]}';
+    const now = '{"title":"a","sources":[{"title":"b","url":"https://b.kr"}]}';
+    expect(uploadBlock('', now, old)).toBeNull();
+    expect(uploadBlock('', now.replace('"a"', '"c"'), old)).toMatch(/다시/);
+  });
+  it('puts the sources of today into the description and keeps the rest', () => {
+    const src = (n: string) => ({ title: n, url: `https://${n}.kr` });
+    const make = (...n: string[]) => ({ ...SAMPLE_LONG, sources: n.map(src) });
+    const text = (...n: string[]) => `${description(make(...n), [0], ['사진: A'])}\n\n지도: NASA`;
+    expect(withSources(text('a'), make('b$&', 'c'))).toBe(text('b$&', 'c'));
+    expect(withSources(text('a'), make('a'))).toBe(text('a'));
+    expect(() => withSources('목록 없는 설명', make('a'))).toThrow(/참고 자료/);
   });
   it('reads the start date from the file name', () => {
     expect(episodeDate('long/20261225-ginkgo.json')).toBe('2026-12-25T00:00:00+09:00');

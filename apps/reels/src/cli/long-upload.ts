@@ -6,7 +6,13 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import type { LongScript } from '../long/long.ts';
-import { episodeDate, longMetadata, uploadBlock, withUploaded } from '../long/upload.ts';
+import {
+  episodeDate,
+  longMetadata,
+  uploadBlock,
+  withSources,
+  withUploaded,
+} from '../long/upload.ts';
 import { findUploaded } from '../youtube.ts';
 import {
   accessToken,
@@ -27,7 +33,8 @@ async function main(file: string, dir: string, privacy: 'public' | 'private') {
   ]);
   const block = uploadBlock(notes, script, rendered);
   if (block) return console.log(`롱폼 업로드 안 함: ${block}`);
-  const meta = longMetadata(JSON.parse(script) as LongScript, description, privacy);
+  const s = JSON.parse(script) as LongScript;
+  const meta = longMetadata(s, withSources(description, s), privacy);
   const token = await accessToken();
   const already = findUploaded(
     await recentUploads(token, await myChannelId(token)),

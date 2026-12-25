@@ -292,6 +292,10 @@ export function chapterStarts(clips: { key: string; start: number }[], s: LongSc
   );
 }
 
+/** The line above the sources in the description. */
+export const SOURCES_HEAD = '참고 자료';
+export const sourceLines = (s: LongScript) => s.sources.map((x) => `${x.title} – ${x.url}`);
+
 /** The description: hook, chapter list, sources and photo credits. */
 export function description(s: LongScript, starts: number[], credits: string[]): string {
   return [
@@ -299,8 +303,8 @@ export function description(s: LongScript, starts: number[], credits: string[]):
     '',
     ...s.chapters.map((c, i) => `${stamp(starts[i] ?? 0)} ${c.title}`),
     '',
-    '참고 자료',
-    ...s.sources.map((x) => `${x.title} – ${x.url}`),
+    SOURCES_HEAD,
+    ...sourceLines(s),
     '',
     ...(credits.length ? ['사진 (Wikimedia Commons)', ...credits] : []),
     ...(s.chapters.some((c) => c.lines.some((l) => l.scene || l.shots?.length))
