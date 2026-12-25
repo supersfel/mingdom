@@ -31,3 +31,12 @@ describe('uploading a long-form video (#767)', () => {
     expect(() => episodeDate('long/ginkgo.json')).toThrow(/형식/);
   });
 });
+
+describe('AI scene disclosure (#780)', () => {
+  it("tells YouTube when the video has AI-drawn scenes (its 'altered or synthetic' label)", () => {
+    const drawn = structuredClone(SAMPLE_LONG);
+    drawn.chapters[0]!.lines[0] = { say: 'x', scene: 'a farm' };
+    expect(longMetadata(drawn, '').status.containsSyntheticMedia).toBe(true);
+    expect(longMetadata(SAMPLE_LONG, '').status.containsSyntheticMedia).toBeUndefined();
+  });
+});

@@ -229,12 +229,21 @@ export function Long({ script, track, photos }: LongProps) {
   const byKey = new Map(track.clips.map((c) => [c.key, c]));
   const shots = shotsOf(script);
   const startOf = (key: string | undefined) => byKey.get(key ?? '')?.start ?? track.duration;
+  // A line with several scenes shares its own time evenly; the first still comes in with `from`.
+  const lineIndex = new Map(lines.map((l, i) => [l.key, i]));
+  const shotStart = (shot: (typeof shots)[number] | undefined) => {
+    if (!shot) return track.duration;
+    if (!shot.part) return startOf(shot.from);
+    const begin = startOf(shot.line);
+    const end = startOf(lines[(lineIndex.get(shot.line) ?? -2) + 1]?.key);
+    return begin + ((end - begin) * shot.part) / shot.parts;
+  };
   return (
     <AbsoluteFill style={{ background: '#111' }}>
       {shots.map((shot, i) => {
         const photo = photos[shot.key];
-        const start = startOf(shot.from);
-        const length = startOf(shots[i + 1]?.from) - start;
+        const start = shotStart(shot);
+        const length = shotStart(shots[i + 1]) - start;
         return (
           photo && (
             <Sequence

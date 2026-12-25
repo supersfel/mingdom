@@ -12,8 +12,12 @@ export type LongChart =
 export interface LongLine {
   /** What the narrator says. */
   say: string;
-  /** Exact Commons file title, e.g. "File:Water deer.jpg". */
-  image: string;
+  /** Exact Commons file title, e.g. "File:Water deer.jpg" — for real people and places. */
+  image?: string;
+  /** An AI-drawn scene (English prompt, #780): the default picture for long-form. */
+  scene?: string;
+  /** Several AI scenes for one line, shown one after another (a cut every few seconds). */
+  shots?: string[];
   /** Optional short on-screen note (a number, a name) over the picture. */
   note?: string;
   /** What the picture really shows when it is only an illustration ("자료 사진 · 독일 뮌헨"). */
@@ -33,6 +37,8 @@ export interface LongScript {
   hook: string;
   chapters: LongChapter[];
   sources: { title: string; url: string }[];
+  /** The look of every AI scene in this episode (#780), e.g. "Cinematic digital painting, warm light". */
+  style?: string;
 }
 
 /** Narration speed for long-form: calmer than shorts (Edge TTS rate). */
@@ -92,8 +98,9 @@ export function checkLong(s: LongScript): string[] {
         if (bad) errs.push(`${ci + 1}장 ${li + 1}줄: ${bad}`);
       }
       if (!l.say?.trim()) errs.push(`${ci + 1}장 ${li + 1}줄: 말할 내용이 없어요`);
-      if (!l.image) errs.push(`${ci + 1}장 ${li + 1}줄: 사진이 없어요`);
-      else if (!/^File:.+\.(jpe?g|png|webp|tiff?)$/i.test(l.image))
+      if (!l.image && !l.scene && !l.shots?.length)
+        errs.push(`${ci + 1}장 ${li + 1}줄: 사진이 없어요 (scene·shots·image 중 하나)`);
+      else if (l.image && !/^File:.+\.(jpe?g|png|webp|tiff?)$/i.test(l.image))
         errs.push(`${ci + 1}장 ${li + 1}줄: 사진은 Commons 파일 이름(File:…)으로 적어요`);
     }),
   );
@@ -107,7 +114,7 @@ const MAX_SAME = 3;
 function stillErrors(s: LongScript): string[] {
   const errs: string[] = [];
   let run = 0;
-  let last = '';
+  let last: string | undefined = '';
   s.chapters.forEach((c, ci) =>
     c.lines.forEach((l, li) => {
       run = l.chart ? 0 : l.image === last ? run + 1 : 1;
@@ -120,22 +127,39 @@ function stillErrors(s: LongScript): string[] {
 }
 
 export interface LongShot {
-  /** The line whose picture it is. */
+  /** The picture's key in `photos`: the line's key, plus "s<n>" for its later scenes. */
   key: string;
+  /** The line it belongs to. */
+  line: string;
   /** The clip it comes in with: a chapter card already shows its first line's picture. */
   from: string;
+  /** Which of the line's pictures this is, and how many it has (they share the line evenly). */
+  part: number;
+  parts: number;
+  /** What it shows: a Commons title or a scene prompt. */
   image: string;
 }
 
-/** Pictures in order, a run of lines over the same one counted once so its drift never restarts. */
+/** Pictures in order, a run of lines over the same photo counted once so its drift never restarts. */
 export function shotsOf(s: LongScript): LongShot[] {
   const shots: LongShot[] = [];
   s.chapters.forEach((c, ci) =>
     c.lines.forEach((l, li) => {
-      if (shots.at(-1)?.image === l.image) return;
-      const key = `c${ci}l${li}`;
-      const from = li > 0 ? key : ci > 0 ? `c${ci}` : 'hook';
-      shots.push({ key, from, image: l.image });
+      const pics = picturesOf(l);
+      const line = `c${ci}l${li}`;
+      const from = li > 0 ? line : ci > 0 ? `c${ci}` : 'hook';
+      pics.forEach((p, k) => {
+        const image = p.kind === 'photo' ? p.title : p.prompt;
+        if (pics.length === 1 && p.kind === 'photo' && shots.at(-1)?.image === image) return;
+        shots.push({
+          key: k ? `${line}s${k}` : line,
+          line,
+          from,
+          part: k,
+          parts: pics.length,
+          image,
+        });
+      });
     }),
   );
   return shots;
@@ -177,8 +201,10 @@ export function description(s: LongScript, starts: number[], credits: string[]):
     '참고 자료',
     ...s.sources.map((x) => `${x.title} – ${x.url}`),
     '',
-    '사진 (Wikimedia Commons)',
-    ...credits,
+    ...(credits.length ? ['사진 (Wikimedia Commons)', ...credits] : []),
+    ...(s.chapters.some((c) => c.lines.some((l) => l.scene || l.shots?.length))
+      ? ['', '장면 그림은 AI(FLUX.2)로 그렸어요. 사실 관계는 위 참고 자료를 따랐어요.']
+      : []),
   ].join('\n');
 }
 
@@ -267,3 +293,26 @@ export const SAMPLE_LONG: LongScript = {
   ],
   sources: [],
 };
+
+export type Shot = { kind: 'scene'; prompt: string } | { kind: 'photo'; title: string };
+
+/** The pictures of one line, in order (#780): its AI scenes, else its Commons photo. */
+export function picturesOf(l: Pick<LongLine, 'image' | 'scene' | 'shots'>): Shot[] {
+  if (l.shots?.length) return l.shots.map((prompt) => ({ kind: 'scene', prompt }));
+  if (l.scene) return [{ kind: 'scene', prompt: l.scene }];
+  return l.image ? [{ kind: 'photo', title: l.image }] : [];
+}
+
+/** When each of `n` shots starts within a line spoken from `start` to `end`. */
+export function shotTimes(start: number, end: number, n: number): number[] {
+  const step = (end - start) / Math.max(1, n);
+  return Array.from(
+    { length: Math.max(1, n) },
+    (_, i) => Math.round((start + i * step) * 1000) / 1000,
+  );
+}
+
+/** The full prompt: the episode's look first (same style all video long), then the scene. */
+export function scenePrompt(style: string, scene: string): string {
+  return `${style}. ${scene}. Wide cinematic composition, subject centered, no text, no letters, no captions, no watermark.`;
+}
