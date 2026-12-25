@@ -1,0 +1,66 @@
+{
+  "title": "바다 제일 밑바닥에서 찍힌 뜻밖의 물건",
+  "head": {
+    "text": "바다 제일 밑바닥에 있어선 안 될 물건",
+    "mark": "있어선 안 될 물건"
+  },
+  "lines": [
+    {
+      "say": "바다에서 가장 깊은 바닥에서, 절대 있어선 안 될 물건이 찍혔습니다.",
+      "image": "File:Deep Discoverer seabed Puerto Rico 11 April 2025.png",
+      "where": "자료 사진"
+    },
+    {
+      "say": "직접 내려가 보죠. 수심 200미터. 햇빛으로 사는 식물은 여기까지입니다.",
+      "image": "File:HIHWNMS Humpback Whale Underwater (49530678743).jpg",
+      "step": 2
+    },
+    {
+      "say": "1,000미터. 한낮에도 캄캄합니다. 그래서 동물들이 스스로 빛을 내죠.",
+      "image": "File:Hatchetfish bioluminescence.jpg",
+      "where": "빛을 내는 도끼고기",
+      "step": 3
+    },
+    {
+      "say": "2,500미터. 400도인데도 끓지 않는 물이 솟아오릅니다.",
+      "image": "File:MARUM Schwarzer Raucher.jpg",
+      "step": 4
+    },
+    {
+      "say": "3,800미터. 타이타닉입니다. 이 배는 지금, 세균에게 먹히고 있습니다.",
+      "image": "File:Titanic wreck bow.jpg",
+      "step": 5
+    },
+    {
+      "say": "6,000미터. 귀가 달린 하얀 문어가, 유령처럼 지나갑니다.",
+      "image": "File:Grimpoteuthis bathynectes.jpg",
+      "where": "덤보문어",
+      "step": 6
+    },
+    {
+      "say": "8,336미터. 가장 깊이 찍힌 물고기는 괴물이 아니라, 말랑말랑한 어린 꼼치였죠.",
+      "image": "File:Liparidae (10.1007-s12526-022-01294-0) Figure 8.png",
+      "where": "꼼치류 · 칠레 앞바다",
+      "at": "86% 62%",
+      "zoom": 1.75,
+      "step": 7
+    },
+    {
+      "say": "그리고 10,935미터. 2022년까지 여기 다녀온 사람은 스물일곱 명뿐입니다.",
+      "image": "File:Bathyscaphe Trieste.jpg",
+      "where": "1960년 처음 다녀온 트리에스테호",
+      "step": 8
+    },
+    {
+      "say": "그런데 이 해구의 바닥에, 우리가 매일 쓰는 물건이 떨어져 있었습니다.",
+      "image": "File:Deep Discoverer manipulator arm NOAAS Okeanos Explorer (R 337) 25 April 2015.png",
+      "where": "자료 사진"
+    },
+    {
+      "say": "무엇이었는지는, 채널에 있는 전체 영상에서 확인해 보십시오.",
+      "image": "File:Deep Discoverer in deep water off Puerto Rico April 2015.png",
+      "where": "자료 사진"
+    }
+  ],
+  "end": "전체 영상은 채널에 있어요"
+}
