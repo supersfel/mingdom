@@ -5,6 +5,7 @@ import {
   description,
   estimateMinutes,
   linesOf,
+  chartSeconds,
   scenePrompt,
   picturesOf,
   shotsOf,
@@ -57,9 +58,32 @@ describe('long-form script (#767: 지식 롱폼)', () => {
   it('reads the hook, then every chapter title and line in order', () => {
     const l = linesOf(ok);
     expect(l[0]).toEqual({ key: 'hook', text: ok.hook, chapter: -1 });
-    expect(l[1]).toEqual({ key: 'c0', text: '챕터 1', chapter: 0 });
-    expect(l[2]!.key).toBe('c0l0');
-    expect(l.length).toBe(1 + 5 * 13);
+    // #794: no "01 …" card between the hook and the first line; the story keeps going.
+    expect(l[1]!.key).toBe('c0l0');
+    expect(l.find((x) => x.key === 'c1')).toEqual({ key: 'c1', text: '챕터 2', chapter: 1 });
+    expect(l.length).toBe(1 + 5 * 13 - 1);
+  });
+  it('keeps the hook short so the cover never holds the screen too long (#794)', () => {
+    const long = {
+      ...ok,
+      hook: '섬이 1만 7천 개나 되는 나라에서, 1억 5천만 명이 넘는 사람이 한 섬에 모여 삽니다. 게다가 그 섬의 가장 큰 도시는 지금 가라앉고 있어요.',
+    };
+    expect(checkLong(long).join(' / ')).toMatch(/첫 문장\(hook\)이 길어요/);
+    expect(checkLong(ok).join(' / ')).not.toMatch(/hook/);
+  });
+  it('refuses the same map twice in a row (#794: 20 s of one pink Egypt)', () => {
+    const bad = structuredClone(ok);
+    const map = { kind: 'region' as const, areas: ['EGY'], view: { lat: 26, lon: 30.8, span: 30 } };
+    bad.chapters[0]!.lines[0]!.chart = { ...map, label: 'a' };
+    bad.chapters[0]!.lines[1]!.chart = { ...map, value: 'b' };
+    expect(checkLong(bad).join(' / ')).toMatch(/1장 2줄: 앞 줄과 같은 지도/);
+    bad.chapters[0]!.lines[1]!.chart = { ...map, view: { lat: 27, lon: 31.5, span: 10 } };
+    expect(checkLong(bad).join(' / ')).not.toMatch(/같은 지도/);
+  });
+  it("lets a chart give way to the line's photo on a long line (#794)", () => {
+    expect(chartSeconds(12, true)).toBe(6);
+    expect(chartSeconds(7, true)).toBe(7);
+    expect(chartSeconds(12, false)).toBe(12);
   });
 });
 
@@ -75,10 +99,10 @@ describe('YouTube description with chapters', () => {
       ok,
     );
     expect(starts[0]).toBe(0);
-    expect(starts[1]).toBe(14 * 10);
+    expect(starts[1]).toBe(13 * 10);
     const d = description(ok, starts, ['사진: A · CC BY 4.0']);
     expect(d).toContain('00:00 챕터 1');
-    expect(d).toContain('02:20 챕터 2');
+    expect(d).toContain('02:10 챕터 2');
     expect(d).toContain('https://a.example/3');
     expect(d).toContain('사진: A · CC BY 4.0');
   });

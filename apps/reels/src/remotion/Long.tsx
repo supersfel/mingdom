@@ -20,6 +20,8 @@ import {
   type LongChart,
   type LongScript,
   type MapStop,
+  chartSeconds,
+  picturesOf,
 } from '../long/long.ts';
 import { CHART_COLORS, SHADE, shadeOf } from '../long/shade.ts';
 import type { Photos } from '../photos.ts';
@@ -491,15 +493,24 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
         const note = said?.note;
         return (
           <Sequence key={l.key} from={from} durationInFrames={dur}>
-            {said?.chart?.kind === 'map' && world && (
-              <WorldMap stops={said.chart.stops} file={world.file} credit={world.credit} />
-            )}
-            {said?.chart?.kind === 'region' && regions?.[l.key] && (
-              <RegionMap data={regions[l.key]!} />
-            )}
-            {said?.chart && said.chart.kind !== 'map' && said.chart.kind !== 'region' && (
-              <Chart chart={said.chart} />
-            )}
+            {/* #794: on a long line the chart gives way to the line's photo so nothing sits still. */}
+            <Sequence
+              durationInFrames={Math.max(
+                1,
+                Math.round(chartSeconds(dur / fps, !!said && picturesOf(said).length > 0) * fps),
+              )}
+              layout="none"
+            >
+              {said?.chart?.kind === 'map' && world && (
+                <WorldMap stops={said.chart.stops} file={world.file} credit={world.credit} />
+              )}
+              {said?.chart?.kind === 'region' && regions?.[l.key] && (
+                <RegionMap data={regions[l.key]!} />
+              )}
+              {said?.chart && said.chart.kind !== 'map' && said.chart.kind !== 'region' && (
+                <Chart chart={said.chart} />
+              )}
+            </Sequence>
             {chapter && <ChapterCard index={+chapter[1]!} title={l.text} />}
             {l.key === 'hook' && script.cover && regions?.hook && (
               <Opening cover={script.cover} data={regions.hook} />

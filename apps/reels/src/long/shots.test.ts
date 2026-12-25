@@ -89,6 +89,7 @@ describe('first line of a chapter', () => {
   it('needs a picture even under a map: the hook, cover and chapter card sit on it', () => {
     const bare: LongLine = { say: '가'.repeat(60), chart: map };
     expect(checkLong(script([bare, line('B')])).join()).toContain('1장 첫 줄');
-    expect(checkLong(script([line('A', { chart: map }), bare]))).toEqual([]);
+    const other: LongLine = { ...bare, chart: { ...map, view: { lat: 1, lon: 1, span: 5 } } };
+    expect(checkLong(script([line('A', { chart: map }), other]))).toEqual([]);
   });
 });

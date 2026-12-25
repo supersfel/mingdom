@@ -118,7 +118,8 @@ export async function regionData(c: RegionChart, dir: string, file: string): Pro
       : {}),
     ...(first
       ? { center: xy((first.west + first.east) / 2, (first.south + first.north) / 2) }
-      : {}),
+      : // No area to sit on: the number goes up top, clear of the pins and the subtitle.
+        { center: { x: MAP_W / 2, y: MAP_H * 0.2 } }),
     ...(c.label ? { label: c.label } : {}),
     ...(c.value ? { value: c.value } : {}),
   };
