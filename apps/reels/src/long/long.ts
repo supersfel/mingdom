@@ -233,6 +233,24 @@ function stillErrors(s: LongScript): string[] {
   return errs;
 }
 
+/** Most times one picture may come up in an episode: early samples showed one photo six times (#810). */
+const MAX_SHOWN = 2;
+
+/** Pictures that keep coming back. Apart from `checkLong`: only a new render has to pass it. */
+export function repeatErrors(s: LongScript): string[] {
+  const seen = new Map<string, string[]>();
+  for (const { image, line } of shotsOf(s)) {
+    const [, c, l] = line.match(/^c(\d+)l(\d+)$/)!;
+    seen.set(image, [...(seen.get(image) ?? []), `${Number(c) + 1}장 ${Number(l) + 1}줄`]);
+  }
+  return [...seen]
+    .filter(([, at]) => at.length > MAX_SHOWN)
+    .map(
+      ([image, at]) =>
+        `같은 사진이 ${at.length}번 나와요 (${MAX_SHOWN}번까지): ${image} (${at.join(', ')})`,
+    );
+}
+
 export interface LongShot {
   /** The picture's key in `photos`: the line's key, plus "s<n>" for its later scenes. */
   key: string;
