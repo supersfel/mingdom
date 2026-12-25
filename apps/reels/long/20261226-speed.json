@@ -1,0 +1,1524 @@
+{
+  "title": "속도를 끝까지 올리면 벌어지는 일 (시속 10억km, 시간이 멈추는 곳)",
+  "hook": "지금부터 당신의 속도를 끝까지 올립니다. 그 끝에서는, 시간이 멈춥니다.",
+  "ask": "은하를 건너는 배, 당신은 타시겠습니까? 돌아오면 아는 사람은 아무도 없습니다. 탄다, 안 탄다. 댓글로 남겨 주십시오.",
+  "cover": {
+    "photo": "File:Indonesian city lights and lightning storms streak below (iss073e0251575).jpg",
+    "at": "left",
+    "big": ["시속 10억km", "속도의 끝"],
+    "small": "시간이 멈추는 곳"
+  },
+  "ladder": {
+    "title": "속도",
+    "up": true,
+    "colors": ["#12304a", "#1d0b33"],
+    "steps": [
+      {
+        "value": "5km/h",
+        "label": "걷기",
+        "level": 0
+      },
+      {
+        "value": "44km/h",
+        "label": "볼트",
+        "level": 0.1
+      },
+      {
+        "value": "389km/h",
+        "label": "송골매",
+        "level": 0.2
+      },
+      {
+        "value": "1,225km/h",
+        "label": "소리",
+        "level": 0.31
+      },
+      {
+        "value": "3,529km/h",
+        "label": "블랙버드",
+        "level": 0.42
+      },
+      {
+        "value": "28,000km/h",
+        "label": "궤도",
+        "level": 0.54
+      },
+      {
+        "value": "4만km/h",
+        "label": "아폴로",
+        "level": 0.64
+      },
+      {
+        "value": "69만km/h",
+        "label": "탐사선",
+        "level": 0.76
+      },
+      {
+        "value": "99.9999%",
+        "label": "양성자",
+        "level": 0.9
+      },
+      {
+        "value": "30만km/s",
+        "label": "빛",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "미국 공군: 가장 빠른 사람, 존 스태프",
+      "url": "https://www.af.mil/News/Article-Display/Article/555822/60-years-later-earning-the-title-the-fastest-man-on-earth/"
+    },
+    {
+      "title": "스미스소니언: 로켓 썰매와 안전띠",
+      "url": "https://airandspace.si.edu/stories/editorial/man-behind-high-speed-safety-standards"
+    },
+    {
+      "title": "기네스: 가장 빠른 새",
+      "url": "https://www.guinnessworldrecords.com/world-records/70929-fastest-bird-diving"
+    },
+    {
+      "title": "찬드라: 볼트와 우주의 속도",
+      "url": "https://chandra.harvard.edu/olympics/summer/speed.html"
+    },
+    {
+      "title": "스미스소니언: 소리의 장벽",
+      "url": "https://airandspace.si.edu/stories/editorial/breaking-sound-barrier"
+    },
+    {
+      "title": "미국 공군: 블랙버드의 속도 기록",
+      "url": "https://www.af.mil/News/Article-Display/Article/909026"
+    },
+    {
+      "title": "더 에이비에이셔니스트: 빌 위버의 이야기",
+      "url": "https://theaviationist.com/2015/03/17/sr-71-mid-air-disintegration/"
+    },
+    {
+      "title": "미국 항공우주국: 우주왕복선 창문의 페인트 자국",
+      "url": "https://www.nasa.gov/gallery/odpo-impacts-gallery/"
+    },
+    {
+      "title": "조지아주립대: 비행기에 탄 원자시계",
+      "url": "https://hyperphysics.gsu.edu/hbase/Relativ/airtim.html"
+    },
+    {
+      "title": "기네스: 가장 빨랐던 사람들",
+      "url": "https://guinnessworldrecords.com/world-records/66125-fastest-speed-achieved-by-humans"
+    },
+    {
+      "title": "미국 항공우주국: 파커 탐사선의 기록",
+      "url": "https://www.nasa.gov/missions/parker-solar-probe/parker-solar-probe-breaks-record-becomes-closest-spacecraft-to-sun/"
+    },
+    {
+      "title": "미국 항공우주국: 태양에 가기 어려운 이유",
+      "url": "https://www.nasa.gov/solar-system/its-surprisingly-hard-to-go-to-the-sun/"
+    },
+    {
+      "title": "유럽입자물리연구소: 뮤온의 수명",
+      "url": "https://hst-archive.web.cern.ch/archiv/HST2000/teaching/expt/muoncalc/lifecalc.htm"
+    },
+    {
+      "title": "유럽입자물리연구소: 거대 가속기",
+      "url": "https://home.cern/resources/faqs/facts-and-figures-about-lhc"
+    },
+    {
+      "title": "위키백과: 오 마이 갓 입자",
+      "url": "https://en.wikipedia.org/wiki/Oh-My-God_particle"
+    },
+    {
+      "title": "캘리포니아대: 상대론적 로켓",
+      "url": "https://math.ucr.edu/home/baez/physics/Relativity/SR/Rocket/rocket.html"
+    },
+    {
+      "title": "레스터대: 빛의 속도에서 본 창밖",
+      "url": "https://journals.le.ac.uk/index.php/pst/article/view/2074"
+    },
+    {
+      "title": "자연과학 저널: 수소와 광속 여행",
+      "url": "https://scirp.org/journal/PaperInformation.aspx?paperID=23913"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "가속 페달을 밟다",
+      "lines": [
+        {
+          "say": "가는 길에 당신은, 하늘에서 산산조각 난 비행기에서 살아 돌아온 사람을 만나게 됩니다.",
+          "image": "File:Lockheed SR-71 Blackbird.jpg",
+          "where": "SR-71 블랙버드",
+          "cuts": [
+            {
+              "image": "File:Brian Shul, self-portrait, SR-71 Blackbird.jpg",
+              "where": "블랙버드 조종석의 조종사"
+            }
+          ]
+        },
+        {
+          "say": "태양에 떨어지는 중인 탐사선도 앞지를 겁니다. 서울에서 부산까지, 2초도 안 걸리는 물건이죠.",
+          "image": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 131-171 5-15-2024 0845UT).png",
+          "where": "태양 · 미국 항공우주국",
+          "cuts": [
+            {
+              "image": "File:PSP in the Space Environment Simulator.jpg",
+              "where": "파커 탐사선"
+            }
+          ]
+        },
+        {
+          "say": "그리고 마지막 구간에 들어서면, 당신이 스무 살 남짓 나이를 먹는 동안 지구에서는 10만 년이 지나갑니다.",
+          "image": "File:An excerpt of the Hubble Deep Field (STScI-gallery-1427a-2000x960).tiff",
+          "where": "먼 은하들 · 허블 망원경",
+          "cuts": [
+            {
+              "image": "File:GLAM Wiki 2015 - Day 3 DSC 0488.jpg",
+              "where": "모래시계"
+            }
+          ]
+        },
+        {
+          "say": "속도에도 끝이 있을까요? 왜 하필 거기가 끝일까요?",
+          "image": "File:Long Exposure on a Banking Aircraft (23915692105).jpg",
+          "where": "밤길의 불빛 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:Blue Ghost lunar lander launch (8833063).jpg",
+              "where": "로켓이 그린 빛줄기 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "당신의 발밑에는 지금, 가속 페달이 하나 있습니다. 밟으면 밟는 대로 빨라지고, 고장 나지 않죠.",
+          "image": "File:Orange light trails.jpg",
+          "where": "밤길의 불빛 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:MBTA 712 bus arriving at Deer Island long exposure June 2024.jpg",
+              "where": "밤길의 불빛 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "무서우십니까? 괜찮습니다. 시작은 아주 느리니까요.",
+          "image": "File:New York (18407386038).jpg",
+          "where": "횡단보도의 사람들 · 미국 뉴욕",
+          "cuts": [
+            {
+              "image": "File:Woman walking with umbrella (Unsplash).jpg",
+              "where": "비 오는 거리를 걷는 사람 · 미국 뉴욕"
+            }
+          ]
+        },
+        {
+          "say": "시속 5km. 사람이 걷는 속도입니다.",
+          "image": "File:Rochelle, Felicity and ?, Brooklyn 1990 (9535713).jpg",
+          "where": "길을 걷는 가족 · 1990년 뉴욕",
+          "step": 0
+        },
+        {
+          "say": "그런데 가만히 의자에 앉아 있으면, 시속 0km일까요?",
+          "image": "File:Agnieszka's dinner 10 (3324443658).jpg",
+          "where": "자료 사진 · 소파의 사람",
+          "cuts": [
+            {
+              "image": "File:JP 日本 Japan 京都 Kyoto 無茶紀念馆 Shu Sui Tei Tea Ceremony House.jpg",
+              "where": "자료 사진 · 다다미방"
+            }
+          ]
+        },
+        {
+          "say": "아닙니다. 지구가 돌고 있으니까요. 서울에 앉아 있는 당신은, 시속 1,300km로 동쪽을 향해 날아가는 중입니다.",
+          "image": "File:Africa and Europe from a Million Miles Away Colour-Corrected.png",
+          "where": "지구",
+          "cuts": [
+            {
+              "image": "File:Bromo Star Trail.jpg",
+              "where": "별이 흐르는 밤 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "그 지구는 태양을 돌고 있습니다. 시속 10만km가 넘죠. 총알보다 수십 배 빠릅니다.",
+          "image": "File:Heliophysics Background Images for MS-Teams & PowerPoint (SVS4904 - Helio Teams Bkgrd 5).jpg",
+          "where": "태양과 행성들 · 상상도",
+          "cuts": [
+            {
+              "image": "File:Heliophysics Background Images for MS-Teams & PowerPoint (SVS4904 - Helio Teams Bkgrd 2 with Planets).jpg",
+              "where": "태양과 행성들 · 상상도"
+            }
+          ]
+        },
+        {
+          "say": "태양은 또 은하를 돕니다. 시속 70만km가 넘는 속도로요. 이 말을 듣는 사이에도, 당신은 천 킬로미터 넘게 날아왔습니다.",
+          "image": "File:Joshua Tree Milky Way.jpg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:Humphreys Peak, San Francisco Peaks.jpg",
+              "where": "은하수"
+            }
+          ]
+        },
+        {
+          "say": "그런데 왜 아무 느낌이 없을까요? 이 질문을 꼭 기억해 두십시오. 끝에 가서, 이게 답이 됩니다.",
+          "image": "File:Night Sky (18868103355).jpg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:Inner Bay, Kesennuma Port.jpg",
+              "where": "별이 흐르는 밤 · 오래 찍은 사진"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "사람의 한계, 새의 한계",
+      "lines": [
+        {
+          "say": "이제 페달을 살짝 밟겠습니다.",
+          "image": "File:Bolt conquista tricampeonato também nos 200 metros 1038876-18.08.2016 ffz-8057.jpg",
+          "where": "우사인 볼트 · 2016년 리우 올림픽"
+        },
+        {
+          "say": "시속 44km. 2009년 베를린에서, 우사인 볼트가 가장 빨랐던 구간의 속도입니다.",
+          "image": "File:Bolt conquista tricampeonato também nos 200 metros 1038879-18.08.2016 ffz-8098.jpg",
+          "where": "우사인 볼트 · 2016년 리우 올림픽",
+          "step": 1,
+          "cuts": [
+            {
+              "image": "File:Bolt conquista tricampeonato também nos 200 metros 1038882-18.08.2016 ffz-8112.jpg",
+              "where": "우사인 볼트 · 2016년 리우 올림픽"
+            }
+          ]
+        },
+        {
+          "say": "동네 골목길에서 자동차가 달리는 속도죠. 인류 역사상 가장 빠른 사람이, 겨우 그만큼이었습니다.",
+          "image": "File:Bolt conquista tricampeonato também nos 200 metros 1038875-18.08.2016 ffz-0001.jpg",
+          "where": "우사인 볼트 · 2016년 리우 올림픽",
+          "cuts": [
+            {
+              "image": "File:Bolt conquista tricampeonato também nos 200 metros 1038877-18.08.2016 ffz-8090.jpg",
+              "where": "우사인 볼트 · 2016년 리우 올림픽"
+            }
+          ]
+        },
+        {
+          "say": "시속 389km. 송골매 한 마리가 하늘에서 떨어지며 세운 기록입니다.",
+          "image": "File:Falco peregrinus 143424598.jpg",
+          "where": "송골매",
+          "step": 2,
+          "cuts": [
+            {
+              "image": "File:Falco peregrinus in flight (17659253649).jpg",
+              "where": "송골매"
+            }
+          ]
+        },
+        {
+          "say": "사람이 비행기에서 함께 뛰어내려 쟀습니다. 최고 속도로 달리는 KTX도, 이 새를 따라잡지 못합니다.",
+          "image": "File:Falco peregrinus -England -flying-8.jpg",
+          "where": "송골매",
+          "cuts": [
+            {
+              "image": "File:KTX high speed rail.jpg",
+              "where": "KTX"
+            }
+          ]
+        },
+        {
+          "say": "비결은 날갯짓이 아닙니다. 날개를 접고, 그냥 떨어지는 겁니다.",
+          "image": "File:8 of 9 Peregrine Falcon Juvenile Fledgling, Morro Bay, CA 27 May 2008 (2530316148).jpg",
+          "where": "송골매",
+          "cuts": [
+            {
+              "image": "File:Falco peregrinus 231915445.jpg",
+              "where": "송골매"
+            }
+          ]
+        },
+        {
+          "say": "가장 빠른 방법은 떨어지는 것이다. 이것도 기억해 두십시오. 곧 우주에서 다시 만나게 됩니다.",
+          "image": "File:And the Falcon takes off for a hunt (49733982817).jpg",
+          "where": "송골매",
+          "cuts": [
+            {
+              "image": "File:Falco peregrinus Göteborg.jpg",
+              "where": "송골매"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "달리는 건 죄가 없다",
+      "lines": [
+        {
+          "say": "여기서 궁금해집니다. 빨라지면 사람은 죽을까요? 옛날 사람들은 정말로 걱정했습니다.",
+          "image": "File:Night train • motion blur.jpg",
+          "where": "밤 열차",
+          "cuts": [
+            {
+              "image": "File:KTX-I with door opened in Seoul Station.jpg",
+              "where": "KTX"
+            }
+          ]
+        },
+        {
+          "say": "1954년, 미국 뉴멕시코의 사막. 군의관 존 스태프가, 직접 몸으로 답하기로 합니다.",
+          "image": "File:Rocket sled track.jpg",
+          "where": "로켓 썰매를 탄 스태프",
+          "cuts": [
+            {
+              "image": "File:330-ps-6748-111-sc-1500219 16647704037 o.jpg",
+              "where": "로켓을 단 썰매의 뒷모습"
+            }
+          ]
+        },
+        {
+          "say": "로켓 아홉 개를 단 썰매에 몸을 묶었습니다. 앞을 막아 주는 유리도 없이요.",
+          "image": "File:Sonic Wind No. 1 rocket sled closeup.jpg",
+          "where": "스태프가 탔던 썰매 · 미국 박물관",
+          "cuts": [
+            {
+              "image": "File:Sonic Wind No 1 rocket sled.jpg",
+              "where": "스태프가 탔던 썰매 · 미국 박물관"
+            }
+          ]
+        },
+        {
+          "say": "5초 만에 시속 1,000km를 넘겼습니다. 하지만 진짜 시험은, 그다음이었습니다.",
+          "image": "File:Dad's Pic.png",
+          "where": "사막을 달리는 로켓 썰매",
+          "cuts": [
+            {
+              "image": "File:Low-Density Supersonic Decelerator SIAD-R rocket sled test 2.jpg",
+              "where": "자료 사진 · 로켓 썰매 시험 · 미국 항공우주국"
+            }
+          ]
+        },
+        {
+          "say": "썰매가 멈추는 데 걸린 시간, 1.4초. 그 순간 몸이 견딘 힘은, 자기 몸무게의 마흔여섯 배였습니다.",
+          "image": "File:8.5 Mach rocket sled 030430.jpg",
+          "where": "자료 사진 · 로켓 썰매",
+          "chart": {
+            "kind": "number",
+            "value": "46배",
+            "label": "멈추는 순간 몸을 누른 힘"
+          },
+          "cuts": [
+            {
+              "image": "File:Daisy Track Alamogordo long shot.jpg",
+              "where": "인체 감속 시험장 · 미국 앨라모고도"
+            }
+          ]
+        },
+        {
+          "say": "70kg인 사람이, 잠깐 3톤이 된 셈입니다. 눈의 핏줄이 터져, 앞이 보이지 않았습니다.",
+          "image": "File:Human Decelerator (NCP 012265), National Museum of Health and Medicine (4987669504).jpg",
+          "where": "감속 시험 장치와 사람들",
+          "cuts": [
+            {
+              "image": "File:Ejection seat test at China Lake with F-4B cockpit 1967.jpg",
+              "where": "자료 사진 · 탈출 좌석 시험"
+            }
+          ]
+        },
+        {
+          "say": "모두가 그가 눈을 잃었다고 생각했습니다. 그런데 시력은 다시 돌아왔고, 그는 여든아홉까지 살았죠.",
+          "image": "File:Lieutenant Colonel John Stapp Demonstrates the Rocket Sled (GRC-1956-C-41773).jpg",
+          "where": "썰매를 설명하는 스태프",
+          "cuts": [
+            {
+              "image": "File:Daisy Track Alamogordo closeup.jpg",
+              "where": "인체 감속 시험장 · 미국 앨라모고도"
+            }
+          ]
+        },
+        {
+          "say": "그가 알아낸 건 이겁니다. 빠른 것은 사람을 해치지 않습니다. 갑자기 바뀌는 것이 사람을 해칩니다.",
+          "image": "File:San Francisco (80088243).jpg",
+          "where": "밤길의 불빛 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:The 'L' (14580635215).jpg",
+              "where": "밤길의 불빛 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "이후 그는 자동차에 안전띠를 달자고 외치고 다녔습니다. 당신이 오늘 맨 그 띠에, 이 사람의 눈물이 들어 있는 겁니다.",
+          "image": "File:Cleveland Public Square Winterfest (51759962757).jpg",
+          "where": "밤길의 불빛 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:Empty Länsiväylä 20261208.jpg",
+              "where": "빈 고속도로 · 핀란드"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "공기가 벽이 되는 곳",
+      "lines": [
+        {
+          "say": "다시 페달을 밟습니다. 비행기가 떨리기 시작합니다. 앞에 무언가가 있습니다.",
+          "image": "File:NASA F-15B 836 with Quiet Spike.jpg",
+          "where": "소닉붐 연구기",
+          "cuts": [
+            {
+              "image": "File:NASA Photographer Uses Schlieren Photography System (AFRC2024-0201-02).jpg",
+              "where": "충격파를 찍는 비행사"
+            }
+          ]
+        },
+        {
+          "say": "시속 1,225km. 땅 위에서, 소리가 달리는 속도입니다.",
+          "image": "File:Hình ảnh 2021-06-14 104248.png",
+          "where": "비행기의 충격파",
+          "step": 3,
+          "cuts": [
+            {
+              "image": "File:F3 p3 knife plane drop dy 2-22.jpg",
+              "where": "비행기의 충격파"
+            }
+          ]
+        },
+        {
+          "say": "평소에 공기는 당신을 피해 줍니다. 다가온다는 신호가, 소리의 속도로 먼저 달려가거든요.",
+          "image": "File:ARC-1950-A-15590.jpg",
+          "where": "풍동 속의 충격파",
+          "cuts": [
+            {
+              "image": "File:Bell X-1 Research Model on Single Support Strut in 7 x 10 Foot Wind Tunnel (LRC-1947-B701 P-53588).tiff",
+              "where": "풍동 속의 X-1 모형"
+            }
+          ]
+        },
+        {
+          "say": "그런데 당신이 소리만큼 빨라지면, 신호가 도착하지 못합니다. 피하지 못한 공기가, 코앞에 벽처럼 쌓입니다.",
+          "image": "File:Photography of bow shock waves around a brass bullet, 1888.jpg",
+          "where": "총알의 충격파 · 1888년 에른스트 마흐",
+          "cuts": [
+            {
+              "image": "File:Schlieren photograph of T-38 shock waves.jpg",
+              "where": "비행기의 충격파"
+            }
+          ]
+        },
+        {
+          "say": "1947년 10월, 스물네 살의 척 예거가 이 벽에 도전합니다. 그런데 그에게는 비밀이 하나 있었습니다.",
+          "image": "File:Chuck Yeager.jpg",
+          "where": "척 예거와 X-1",
+          "cuts": [
+            {
+              "image": "File:Chuck Yeager, Gus Lindquist, James Fitzgerald cph.3c35240.jpg",
+              "where": "척 예거와 X-1"
+            }
+          ]
+        },
+        {
+          "say": "이틀 전 말에서 떨어져, 갈비뼈 두 대가 부러져 있었던 겁니다. 들키면 비행기를 탈 수 없었죠.",
+          "image": "File:Chuck Yeager X-1 (color).jpg",
+          "where": "척 예거와 X-1",
+          "cuts": [
+            {
+              "image": "File:Photograph of Captain Charles E. Yeager - NARA - 542345.tif",
+              "where": "척 예거와 X-1"
+            }
+          ]
+        },
+        {
+          "say": "팔을 뻗을 수 없어 문을 잠그지 못하자, 동료가 빗자루를 잘라 줬습니다. 그 막대기로 문을 잠갔습니다.",
+          "image": "File:X-1 Technicians (E-595).jpg",
+          "where": "X-1을 손보는 사람들",
+          "cuts": [
+            {
+              "image": "File:Bell X-1 on display.jpg",
+              "where": "X-1을 손보는 사람들"
+            }
+          ]
+        },
+        {
+          "say": "폭격기 배에서 떨어져 나온 비행기가 불을 뿜습니다. 기체가 심하게 떨리고, 바늘이 끝까지 올라갑니다.",
+          "image": "File:Bell X-1 in the belly of a B-29.jpg",
+          "where": "폭격기 배에 매달린 X-1",
+          "cuts": [
+            {
+              "image": "File:X-1 plane in flight.jpg",
+              "where": "하늘을 나는 X-1"
+            }
+          ]
+        },
+        {
+          "say": "그리고 갑자기, 조용해집니다. 떨림이 사라졌습니다.",
+          "image": "File:X-1-1 In Flight - GPN-2000-000134.jpg",
+          "where": "하늘을 나는 X-1"
+        },
+        {
+          "say": "벽을 뚫고 나온 겁니다. 땅에 있던 사람들은 천둥소리를 들었지만, 안에 있던 그는 고요했습니다.",
+          "image": "File:Bell X-1 in flight.jpg",
+          "where": "하늘을 나는 X-1",
+          "cuts": [
+            {
+              "image": "File:Cak solar bg1 sharp.jpg",
+              "where": "비행기의 충격파"
+            }
+          ]
+        },
+        {
+          "say": "장벽 너머에서 기다리던 건 죽음이 아니라, 매끄러운 하늘이었습니다.",
+          "image": "File:Bell X-1 46-062 (in flight).jpg",
+          "where": "하늘을 나는 X-1",
+          "cuts": [
+            {
+              "image": "File:Candy Floss Clouds (15659286877).jpg",
+              "where": "비행기 창밖"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "비행기가 늘어나는 속도",
+      "lines": [
+        {
+          "say": "더 밟습니다. 소리의 세 배.",
+          "image": "File:SR-71A taking off with afterburner RAF Mildenhall 1983.JPEG",
+          "where": "SR-71 블랙버드"
+        },
+        {
+          "say": "시속 3,529km. 정찰기 블랙버드가 세운 기록입니다. 스스로 숨 쉬는 비행기로는, 아직도 세계 최고죠.",
+          "image": "File:SR-71 Blackbird afterburn.jpg",
+          "where": "SR-71 블랙버드",
+          "step": 4,
+          "cuts": [
+            {
+              "image": "File:SR-71B Mach 3 trainer in flight at sunset.jpg",
+              "where": "SR-71 블랙버드"
+            }
+          ]
+        },
+        {
+          "say": "서울에서 부산까지 6분도 안 걸립니다. 라면 하나 끓일 시간이죠.",
+          "image": "File:SR-71B trainer on 1000th flight 1983.JPEG",
+          "where": "SR-71 블랙버드",
+          "cuts": [
+            {
+              "image": "File:An air-to-air left side view of an SR-71 aircraft over cloud cover - DPLA - 994878bb39dc6234a8c5b5b960bb5aea.jpeg",
+              "where": "SR-71 블랙버드"
+            }
+          ]
+        },
+        {
+          "say": "이 비행기에는 이상한 버릇이 있었습니다. 땅에 서 있으면, 연료가 뚝뚝 샜습니다.",
+          "image": "File:A right front view of an SR-71B Blackbird strategic reconnaissance training aircraft, silhouetted on the runway at sundown DF-ST-89-06278.jpg",
+          "where": "SR-71 블랙버드",
+          "cuts": [
+            {
+              "image": "File:A front view of an SR-71 aircraft assigned to Detachment 4, 9th Strategic Reconnaissance Wing, as it prepares for takeoff - DPLA - daa65628ed4e105f7604bf5318914c59.jpeg",
+              "where": "SR-71 블랙버드"
+            }
+          ]
+        },
+        {
+          "say": "고장이 아닙니다. 하늘에서 이 속도로 날면 온몸이 200도 넘게 달아오르고, 몸통이 늘어납니다.",
+          "image": "File:Sr-71 Blackbird top-down view.jpg",
+          "where": "SR-71 블랙버드",
+          "cuts": [
+            {
+              "image": "File:United States Air Force - Lockheed SR-71 Blackbird strategic reconnaissance plane 10.jpg",
+              "where": "SR-71 블랙버드"
+            }
+          ]
+        },
+        {
+          "say": "그래서 일부러 틈을 두고 만든 겁니다. 뜨거워져야 비로소 딱 맞는 비행기. 비행이 끝나면, 몇 센티미터나 길어져 있었다고 하죠.",
+          "image": "File:Lockheed SR-71 Blackbird - DPLA - e82ef3653fa5d71f1960fc8160ed64dd (page 8).jpg",
+          "where": "SR-71 블랙버드",
+          "cuts": [
+            {
+              "image": "File:SR-71 Blackbird Nosedown View.jpg",
+              "where": "SR-71 블랙버드"
+            }
+          ]
+        },
+        {
+          "say": "1966년, 이 비행기를 몰던 빌 위버에게 사고가 일어납니다. 에베레스트보다 두 배 넘게 높은 하늘. 엔진 하나가, 갑자기 숨을 멈췄습니다.",
+          "image": "File:LTC Raymond E. Yeilding, pilot, adjusts his flight suit with the help of physiological support personnel from Edwards Air Force Base prior to his record breaking, coast-to-coast fli - DPLA - b549bd5488050a4949db6cf2765f2c76.jpeg",
+          "where": "압력복을 입은 조종사",
+          "cuts": [
+            {
+              "image": "File:SR-71A in flight near Beale AFB 1981.JPEG",
+              "where": "SR-71 블랙버드"
+            }
+          ]
+        },
+        {
+          "say": "탈출할 틈도 없었습니다. 비행기가, 그를 태운 채 산산이 부서졌습니다.",
+          "image": "File:SR-71A in flight near Beale AFB 1988.JPEG",
+          "where": "SR-71 블랙버드",
+          "cuts": [
+            {
+              "image": "File:Lockheed SR-71 in flight (SN 61-7968) 061122-F-1234P-051.jpg",
+              "where": "SR-71 블랙버드"
+            }
+          ]
+        },
+        {
+          "say": "정신을 차려 보니 하늘에서 떨어지고 있었습니다. 그는 생각했다고 합니다. 나는 죽었구나.",
+          "image": "File:Brian Shul in the cockpit of the SR-71 Blackbird.jpg",
+          "where": "블랙버드 조종석의 조종사",
+          "cuts": [
+            {
+              "image": "File:Beach Sky (10839199).jpeg",
+              "where": "하늘"
+            }
+          ]
+        },
+        {
+          "say": "하지만 살아 있었습니다. 우주복처럼 생긴 옷이 저절로 부풀어 몸을 감쌌고, 낙하산도 스스로 펴졌습니다.",
+          "image": "File:SR71 crew.jpg",
+          "where": "압력복을 입은 조종사",
+          "cuts": [
+            {
+              "image": "File:The husband-and-wife team of Bob Meyer and Marta Bohn-Meyer flew as flight test engineers on high-speed experiments flown on the SR-71 at NASA Dryden (EC91-0608-6).jpg",
+              "where": "압력복을 입은 조종사"
+            }
+          ]
+        },
+        {
+          "say": "뒷자리의 동료는 끝내 돌아오지 못했습니다. 그리고 위버는, 두 주 뒤에 다시 이 비행기에 올랐습니다.",
+          "image": "File:A silhouetted left side view of an SR-71 strategic reconnaissance aircraft parked on a flight line. The aircraft is known as the \"Blackbird.\" - DPLA - 76c6229a4a1fa7085e660fb3f3bb7366.jpeg",
+          "where": "SR-71 블랙버드",
+          "cuts": [
+            {
+              "image": "File:SR-71 Blackbird aircrew, Beale AFB, CA (3195045803).jpg",
+              "where": "블랙버드 조종석의 조종사"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "떨어지는데 닿지 않는다",
+      "lines": [
+        {
+          "say": "이제 하늘이 까맣게 변합니다. 공기가 거의 사라졌습니다. 마음껏 밟아도 됩니다.",
+          "image": "File:SpaceX CRS-11 Dragon reentry seen from ISS.jpg",
+          "where": "대기권에서 타는 우주선",
+          "cuts": [
+            {
+              "image": "File:ISS-46 Milky Way over Africa.jpg",
+              "where": "우주정거장에서 본 별과 대기"
+            }
+          ]
+        },
+        {
+          "say": "시속 28,000km. 국제우주정거장이 나는 속도입니다. 서울에서 부산까지, 42초.",
+          "image": "File:ISS-56 Cygnus OA-9E released by Canadarm2 (1).jpg",
+          "where": "국제우주정거장",
+          "step": 5,
+          "cuts": [
+            {
+              "image": "File:Koichi Wakata looks out from Cupola module (ISS039-E-017152).jpg",
+              "where": "국제우주정거장의 전망창"
+            }
+          ]
+        },
+        {
+          "say": "우주정거장은 왜 떨어지지 않을까요? 사실은, 떨어지고 있습니다. 한순간도 쉬지 않고요.",
+          "image": "File:ISS-58 Cygnus NG-10 docked to the ISS (1).jpg",
+          "where": "국제우주정거장",
+          "cuts": [
+            {
+              "image": "File:STS-130 EVA3 Nicholas Patrick 1 crop2.jpg",
+              "where": "우주정거장 밖의 우주비행사"
+            }
+          ]
+        },
+        {
+          "say": "다만 너무 빨라서, 떨어지는 만큼 둥근 땅이 휘어져 멀어집니다. 영원히 떨어지는데, 영원히 닿지 않는 거죠.",
+          "image": "File:ISS-42 Starry Night (2).jpg",
+          "where": "우주정거장에서 본 별과 대기",
+          "cuts": [
+            {
+              "image": "File:Orbital nighttime in the station's \"window to the world\" (53301681797).jpg",
+              "where": "국제우주정거장의 전망창"
+            }
+          ]
+        },
+        {
+          "say": "송골매를 기억하십니까? 가장 빠른 방법은, 떨어지는 것이었습니다.",
+          "image": "File:8 of 9 Peregrine Falcon Juvenile Fledgling, Morro Bay, CA 27 May 2008 (2530316148).jpg",
+          "where": "송골매",
+          "cuts": [
+            {
+              "image": "File:ISS-65 Starry night sky over southeastern African coast.jpg",
+              "where": "우주정거장에서 본 별과 대기"
+            }
+          ]
+        },
+        {
+          "say": "이 속도에서는 먼지도 무기가 됩니다. 1983년, 우주왕복선 창문이 움푹 파입니다.",
+          "image": "File:Impact Studies - GPN-2000-001644.jpg",
+          "where": "초고속 충돌 실험 · 미국 항공우주국",
+          "cuts": [
+            {
+              "image": "File:Impact Studies - GPN-2000-001643.jpg",
+              "where": "초고속 충돌 실험 · 미국 항공우주국"
+            }
+          ]
+        },
+        {
+          "say": "범인은 페인트 조각이었습니다. 크기는 0.2mm. 소금 한 알보다 작은 것이, 우주선의 유리를 파낸 겁니다.",
+          "image": "File:Debris impacts in HST parts.jpg",
+          "where": "우주 파편에 맞은 자국 · 허블 망원경 부품",
+          "cuts": [
+            {
+              "image": "File:SMM panel hole.jpg",
+              "where": "파편이 뚫은 구멍 · 태양 관측 위성"
+            }
+          ]
+        },
+        {
+          "say": "그런데 더 이상한 일은, 눈에 보이지 않는 곳에서 일어납니다. 시계가 느려집니다.",
+          "image": "File:Ytterbium Lattice Double Clock with Photons at NIST.jpg",
+          "where": "원자시계 · 미국 표준기술연구소",
+          "cuts": [
+            {
+              "image": "File:ISS-47 BEAM installation (1).jpg",
+              "where": "국제우주정거장"
+            }
+          ]
+        },
+        {
+          "say": "1905년, 특허청에서 일하던 스물여섯 살의 직원이 이상한 이야기를 꺼냅니다. 빨리 움직이면, 시간이 천천히 흐른다고.",
+          "image": "File:Einstein patentoffice.jpg",
+          "where": "특허청 시절의 아인슈타인",
+          "cuts": [
+            {
+              "image": "File:Albert Einstein ETH-Bib Portr 05937.jpg",
+              "where": "특허청 시절의 아인슈타인"
+            }
+          ]
+        },
+        {
+          "say": "그의 이름은 아인슈타인. 말도 안 되는 소리 같았죠. 그래서 1971년, 두 과학자가 확인해 보기로 합니다.",
+          "image": "File:ETH-BIB-Einstein, Albert (1879-1955) im Patentamt Bern-Portrait-Portr 05937.tif",
+          "where": "특허청 시절의 아인슈타인",
+          "cuts": [
+            {
+              "image": "File:Atomic Clock046.jpg",
+              "where": "원자시계 측정 장비"
+            }
+          ]
+        },
+        {
+          "say": "원자시계를 여객기에 태웠습니다. 시계 몫으로 좌석표까지 샀죠. 표에 적힌 이름은, 시계 씨.",
+          "image": "File:121205-F-CX842-001.jpg",
+          "where": "원자시계를 옮기는 사람들 · 미국 해군 천문대",
+          "cuts": [
+            {
+              "image": "File:Jet in flight.jpg",
+              "where": "자료 사진 · 비행기"
+            }
+          ]
+        },
+        {
+          "say": "동쪽으로 지구를 한 바퀴 돌고 오자, 시계는 정말로 느려져 있었습니다. 10억분의 59초만큼요.",
+          "image": "File:Atomic Clock041.jpg",
+          "where": "원자시계 부품 · 미국 표준국",
+          "cuts": [
+            {
+              "image": "File:Atomic Clockbeling002.jpg",
+              "where": "원자시계 부품 · 미국 표준국"
+            }
+          ]
+        },
+        {
+          "say": "우주정거장에서 반년을 살면, 0.005초 덜 늙습니다. 우주비행사들은, 아주 조금 미래로 온 사람들입니다.",
+          "image": "File:NASA astronauts Bob Hines and Kjell Lindgren iss067e065667.jpg",
+          "where": "창밖을 보는 우주비행사들",
+          "cuts": [
+            {
+              "image": "File:Iss068e036079.jpeg",
+              "where": "국제우주정거장의 전망창"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "가장 빨랐던 세 사람",
+      "lines": [
+        {
+          "say": "다시 밟습니다. 이번에는 사람이 가 본 가장 빠른 곳입니다.",
+          "image": "File:Apollo 10 space vehicle on its way to Pad B.jpg",
+          "where": "아폴로 10호의 로켓",
+          "cuts": [
+            {
+              "image": "File:Aerial view of Launch Complex 39, KSC showing Apollo 10 on way to Pad B (S69-27741).jpg",
+              "where": "아폴로 10호의 로켓"
+            }
+          ]
+        },
+        {
+          "say": "시속 4만km. 인류가 달에 처음 내리기 두 달 전, 달에서 돌아오던 아폴로 10호입니다.",
+          "image": "File:Command module S66-11003.jpg",
+          "where": "대기권 돌입 상상도 · 미국 항공우주국",
+          "step": 6,
+          "cuts": [
+            {
+              "image": "File:Apollo 10 earthrise.jpg",
+              "where": "아폴로 10호가 본 지구"
+            }
+          ]
+        },
+        {
+          "say": "타고 있던 사람은 셋. 달 바로 앞까지 갔지만, 내리지는 못했습니다. 착륙은 다음 배의 몫이었으니까요.",
+          "image": "File:The Apollo 10 Prime Crew - GPN-2000-001163.jpg",
+          "where": "아폴로 10호 우주비행사들",
+          "cuts": [
+            {
+              "image": "File:Two members of the Apollo 10 prime crew participate in simulation activity.jpg",
+              "where": "아폴로 10호 우주비행사들"
+            }
+          ]
+        },
+        {
+          "say": "대신 그들은 다른 기록을 얻었습니다. 인류 역사에서, 가장 빨랐던 세 사람. 반세기가 넘도록 깨지지 않았습니다.",
+          "image": "File:Apollo 10 Stafford and Cernan in White Room.jpg",
+          "where": "아폴로 10호 우주비행사들",
+          "cuts": [
+            {
+              "image": "File:Apollo 10 crew walk to transfer van (S69-35315).jpg",
+              "where": "아폴로 10호 우주비행사들"
+            }
+          ]
+        },
+        {
+          "say": "문제는 다시, 멈추는 일이었습니다. 앞에는 지구의 공기가 기다리고 있었죠.",
+          "image": "File:Heliophysics Background Images for MS-Teams & PowerPoint (SVS4904 - Helio Teams Bkgrd 1).jpg",
+          "where": "지구의 대기 · 상상도",
+          "cuts": [
+            {
+              "image": "File:Apollo 10 Mission Control.jpg",
+              "where": "아폴로 10호 관제실"
+            }
+          ]
+        },
+        {
+          "say": "공기가 비켜날 틈이 없습니다. 짓눌린 공기는 수천 도로 달아오르고, 우주선은 불덩이가 됩니다.",
+          "image": "File:Jules Verne Automated Transfer Vehicle re-enters Earth's atmosphere.jpg",
+          "where": "대기권에서 타는 우주선",
+          "cuts": [
+            {
+              "image": "File:CRS Orb-2 Cygnus 3 reentry.jpg",
+              "where": "대기권에서 타는 우주선"
+            }
+          ]
+        },
+        {
+          "say": "스태프가 썰매에서 배운 것 그대로입니다. 빠른 것보다, 멈추는 게 무섭습니다.",
+          "image": "File:330-ps-6748-111-sc-1500219 16647704037 o.jpg",
+          "where": "로켓을 단 썰매의 뒷모습",
+          "cuts": [
+            {
+              "image": "File:Apollo 10 (5951420721).jpg",
+              "where": "아폴로 10호 귀환선 · 런던 과학박물관"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "태양으로 떨어지는 배",
+      "lines": [
+        {
+          "say": "이제 사람은 내려야 합니다. 여기부터는, 기계만 가 본 속도입니다.",
+          "image": "File:Voyager 1's view of Solar System (artist's impression).jpg",
+          "where": "보이저 1호 상상도",
+          "cuts": [
+            {
+              "image": "File:Parker Solar Probe- Humanity’s Closest Encounter with the Sun (SVS14741 - 24-06300 PSP Beacon 200447).jpg",
+              "where": "파커 탐사선 관제실 · 2024년 12월"
+            }
+          ]
+        },
+        {
+          "say": "시속 69만km. 2024년 크리스마스 이브, 파커 탐사선이 태양 곁을 스치며 세운 기록입니다.",
+          "image": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 171-304 5-15-2024 0847UT).png",
+          "where": "태양 · 미국 항공우주국",
+          "step": 7,
+          "cuts": [
+            {
+              "image": "File:PSP after solar arrays installation.jpg",
+              "where": "파커 탐사선"
+            }
+          ]
+        },
+        {
+          "say": "서울에서 부산까지 1.7초. 엔진으로 낸 속도가 아닙니다. 태양을 향해, 떨어진 겁니다.",
+          "image": "File:Heliophysics Background Images for MS-Teams & PowerPoint (SVS4904 - Helio Teams Bkgrd 6).jpg",
+          "where": "태양과 행성들 · 상상도",
+          "chart": {
+            "kind": "number",
+            "value": "1.7초",
+            "label": "파커 탐사선으로 서울에서 부산까지"
+          },
+          "cuts": [
+            {
+              "image": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 193 5-15-2024 0848UT).png",
+              "where": "태양 · 미국 항공우주국"
+            }
+          ]
+        },
+        {
+          "say": "그런데 태양에 떨어지는 건 뜻밖에 어렵습니다. 화성에 가는 것보다, 55배나 많은 힘이 듭니다.",
+          "image": "File:Heliophysics Background Images for MS-Teams & PowerPoint (SVS4904 - Helio Teams Bkgrd 2 with Planets).jpg",
+          "where": "태양과 행성들 · 상상도",
+          "cuts": [
+            {
+              "image": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 171 5-15-2024 0846UT).png",
+              "where": "태양 · 미국 항공우주국"
+            }
+          ]
+        },
+        {
+          "say": "지구가 이미 옆으로 달리고 있기 때문입니다. 그냥 쏘면, 태양을 빗나가 버리죠. 먼저 속도를 버려야 떨어질 수 있습니다.",
+          "image": "File:Heliophysics Background Images for MS-Teams & PowerPoint (SVS4904 - Helio Teams Bkgrd 3).jpg",
+          "where": "태양과 행성들 · 상상도",
+          "cuts": [
+            {
+              "image": "File:Heliophysics Background Images for MS-Teams & PowerPoint (SVS4904 - Helio Teams Bkgrd 4).jpg",
+              "where": "태양과 행성들 · 상상도"
+            }
+          ]
+        },
+        {
+          "say": "그래서 탐사선은 금성 곁을 일곱 번 지나며 속도를 줄였습니다. 가장 빠른 배가 되려고, 먼저 느려진 겁니다.",
+          "image": "File:PIA23791-Venus-RealAndEnhancedContrastViews-20200608 (cropped2).jpg",
+          "where": "금성 · 미국 항공우주국",
+          "cuts": [
+            {
+              "image": "File:PSP in the Space Environment Simulator.jpg",
+              "where": "파커 탐사선"
+            }
+          ]
+        },
+        {
+          "say": "태양 앞에서 방패는 천 도 가까이 달아오릅니다. 하지만 두께 11cm 방패 뒤쪽은, 따뜻한 방 안과 비슷하죠.",
+          "image": "File:PSP Thermal Protection System.jpg",
+          "where": "파커 탐사선의 방패 · 미국 항공우주국",
+          "cuts": [
+            {
+              "image": "File:Earth-directed X-class flare (15276313181).jpg",
+              "where": "태양 · 미국 항공우주국"
+            }
+          ]
+        },
+        {
+          "say": "이틀 뒤, 지구에 짧은 신호가 도착합니다. 살아 있다는 신호였습니다.",
+          "image": "File:Parker Solar Probe- Humanity’s Closest Encounter with the Sun (SVS14741 - 24-06300 PSP Beacon 200522).jpg",
+          "where": "파커 탐사선 관제실 · 2024년 12월",
+          "cuts": [
+            {
+              "image": "File:Parker Solar Probe- Humanity’s Closest Encounter with the Sun (SVS14741 - 24-06300 PSP Beacon 200508).jpg",
+              "where": "파커 탐사선 관제실 · 2024년 12월"
+            }
+          ]
+        },
+        {
+          "say": "그럼 이 속도로 별까지 갈 수 있을까요? 가장 가까운 별까지, 6,600년이 걸립니다.",
+          "image": "File:Night sky with light pollution from Coachella Valley (16026201013).jpg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:Perseid Meteor Shower; 8-11-15 (20526349219).jpg",
+              "where": "은하수"
+            }
+          ]
+        },
+        {
+          "say": "단군이 나라를 세우던 때 출발했어도, 아직 길 위에 있는 셈이죠. 빛은 이보다, 1,500배 넘게 빠릅니다.",
+          "image": "File:February -conservationlands15 Social Media Takeover- Top 15 Places on National Conservation Lands for Night Sky Viewing (16358796247).jpg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:Grand Canyon - Parashant National Monument (26092295114).jpg",
+              "where": "은하수"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "당신의 손을 지나는 것",
+      "lines": [
+        {
+          "say": "이제 페달을 바닥까지 밟습니다. 세상이 이상해지기 시작합니다.",
+          "image": "File:Fireball Flies Above Gemini North (Timelapse) (iotw2602b).tiff",
+          "where": "별이 흐르는 밤 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:MBTA 712 bus arriving at Deer Island long exposure June 2024.jpg",
+              "where": "밤길의 불빛 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "손바닥을 펴 보십시오. 지금 이 순간, 1초에 한두 개씩 무언가가 당신의 손을 뚫고 지나갑니다.",
+          "image": "File:Physicist Studying Alpha Rays GPN-2000-000381.jpg",
+          "where": "안개상자를 보는 과학자",
+          "cuts": [
+            {
+              "image": "File:PSM V87 D127 Beta particles produced by x rays passing through air.png",
+              "where": "입자가 지나간 자국"
+            }
+          ]
+        },
+        {
+          "say": "뮤온이라는 작은 알갱이입니다. 하늘 높은 곳에서 태어나, 거의 빛의 속도로 쏟아져 내리죠.",
+          "image": "File:A Busy Universe.jpg",
+          "where": "유성",
+          "cuts": [
+            {
+              "image": "File:PSM V87 D133 Track of alpha particles showing sharp deviations.png",
+              "where": "입자가 지나간 자국"
+            }
+          ]
+        },
+        {
+          "say": "그런데 계산이 맞지 않습니다. 뮤온은 태어나서 백만분의 2초 남짓이면 사라집니다. 600미터쯤 날면, 끝나는 목숨이죠.",
+          "image": "File:GLAM Wiki 2015 - Day 3 DSC 0488.jpg",
+          "where": "모래시계",
+          "cuts": [
+            {
+              "image": "File:Wilson Cloud Chamber at AEC's Brookhaven National Laboratory.jpg",
+              "where": "안개상자"
+            }
+          ]
+        },
+        {
+          "say": "하늘은 10km도 넘는데, 어떻게 당신의 손까지 왔을까요?",
+          "image": "File:Heliophysics Background Images for MS-Teams & PowerPoint (SVS4904 - Helio Teams Bkgrd 1).jpg",
+          "where": "지구의 대기 · 상상도",
+          "cuts": [
+            {
+              "image": "File:Night Sky (18868138425).jpg",
+              "where": "은하수"
+            }
+          ]
+        },
+        {
+          "say": "시간이 느려진 겁니다. 뮤온에게는 아직, 백만분의 2초가 지나지 않은 거죠.",
+          "image": "File:3 Hourglass in planted tubular case - probably medical. Wellcome L0011340.jpg",
+          "where": "모래시계",
+          "cuts": [
+            {
+              "image": "File:PositronDiscovery.png",
+              "where": "입자가 지나간 자국"
+            }
+          ]
+        },
+        {
+          "say": "뮤온 입장에서 보면 더 이상합니다. 자기 시계는 멀쩡한데, 하늘이 납작하게 줄어들어 있거든요.",
+          "image": "File:Aurora (52842943688).jpg",
+          "where": "은하수와 오로라",
+          "cuts": [
+            {
+              "image": "File:PSM V87 D126 Track of beta particles.png",
+              "where": "입자가 지나간 자국"
+            }
+          ]
+        },
+        {
+          "say": "아인슈타인의 이야기는 먼 우주의 일이 아니었습니다. 지금, 당신의 손바닥에서 일어나는 일입니다.",
+          "image": "File:ETH-BIB-Einstein, Albert (1879-1955), Einstein-Maric, Mileva (1875-1949)-Portrait-Portr 03087.tif",
+          "where": "특허청 시절의 아인슈타인",
+          "cuts": [
+            {
+              "image": "File:D-X Payload Ready For Flight (20702403243).jpg",
+              "where": "우주에서 온 입자를 재는 장치"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "따라잡을 수 없는 이유",
+      "lines": [
+        {
+          "say": "사람들은 직접 밀어 보기로 했습니다. 스위스와 프랑스의 땅속, 서울 지하철 2호선 절반쯤 되는 둥근 터널입니다.",
+          "image": "File:Pippa Wells-LHC.jpg",
+          "where": "거대 가속기의 터널 · 유럽입자물리연구소",
+          "cuts": [
+            {
+              "image": "File:Large Hydron Collider Segment photographed by Robbie Conceptuel.png",
+              "where": "가속기의 전자석"
+            }
+          ]
+        },
+        {
+          "say": "빛의 99.9999991퍼센트. 양성자는 이 터널을, 1초에 만 번 넘게 돕니다.",
+          "image": "File:Brown Line (3113341325).jpg",
+          "where": "밤길의 불빛 · 오래 찍은 사진",
+          "step": 8,
+          "cuts": [
+            {
+              "image": "File:An lhc dipole magnet in belgrade.jpg",
+              "where": "가속기의 전자석"
+            }
+          ]
+        },
+        {
+          "say": "빛과의 차이는 아주 작습니다. 빛이 옆에서 달린다면, 조깅하는 속도로 멀어지는 거죠.",
+          "image": "File:Slagheap1976.jpg",
+          "where": "자전거를 타는 사람",
+          "cuts": [
+            {
+              "image": "File:City Over the River.jpg",
+              "where": "밤길의 불빛 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "그럼 조금만 더 밀면 되지 않을까요? 에너지를 열다섯 배로 올려 봤습니다.",
+          "image": "File:An lhc dipole magnet in belgrade.jpg",
+          "where": "가속기의 전자석",
+          "cuts": [
+            {
+              "image": "File:Large Hydron Collider Segment photographed by Robbie Conceptuel.png",
+              "where": "가속기의 전자석"
+            }
+          ]
+        },
+        {
+          "say": "그런데 빨라진 건, 시속 2천km 남짓. 이미 달리던 시속 10억km에 비하면, 먼지만큼이었습니다.",
+          "image": "File:The 'L' (14580635215).jpg",
+          "where": "밤길의 불빛 · 오래 찍은 사진",
+          "chart": {
+            "kind": "number",
+            "value": "0.0002%",
+            "label": "열다섯 배로 밀어 빨라진 만큼"
+          },
+          "cuts": [
+            {
+              "image": "File:Hampton Beach, Hampton, United States (Unsplash).jpg",
+              "where": "밤길의 불빛 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "밀수록 빨라지는 게 아니라, 밀수록 더 밀기 어려워지는 겁니다. 끝에 가까워질수록, 벽이 뒤로 물러납니다.",
+          "image": "File:Gemini Observatory Cloud Camera Captures Volcano’s Dramatic Glow (gemini1803b).tiff",
+          "where": "별이 흐르는 밤 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:Geminids over Gemini North 2020 20201213 sworl-cc.jpg",
+              "where": "별이 흐르는 밤 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "1991년, 미국 유타의 밤하늘에 자연이 만든 최고 기록이 떨어집니다. 알갱이 하나였습니다.",
+          "image": "File:Asteroid 21-07-2006.jpg",
+          "where": "유성",
+          "cuts": [
+            {
+              "image": "File:Arch rock startrail.jpg",
+              "where": "별이 흐르는 밤 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "그 작은 하나에, 시속 100km로 던진 야구공만큼의 힘이 실려 있었습니다. 과학자들은 이름을 붙였죠. 오 마이 갓 입자.",
+          "image": "File:PositronDiscovery.jpg",
+          "where": "입자가 지나간 자국",
+          "cuts": [
+            {
+              "image": "File:A Representation of the Meteor Seen at Paddington about 12 Minutes before 11 o'clock, on the Evening of the 11th of Feb. 1850 RMG PT3495.tiff",
+              "where": "유성 · 옛 그림"
+            }
+          ]
+        },
+        {
+          "say": "빛과 경주를 시키면, 20만 년을 달려야 1cm 뒤처집니다. 그런데도, 빛은 아니었습니다. 끝내 따라잡지 못했습니다.",
+          "image": "File:Silent Night, Starry Night (iotw2252a).tiff",
+          "where": "별이 흐르는 밤 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:McMath-Pierce Solar Telescope with starfield.jpg",
+              "where": "별이 흐르는 밤 · 오래 찍은 사진"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "창밖의 별이 모이다",
+      "lines": [
+        {
+          "say": "그래도 당신은 가 보고 싶을 겁니다. 그래서 특별한 우주선을 드리겠습니다.",
+          "image": "File:Blue Ghost lunar lander launch (8833063).jpg",
+          "where": "로켓이 그린 빛줄기 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:SpaceX CRS-32 Launch 3.jpg",
+              "where": "로켓이 그린 빛줄기 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "이 배는 지구에 서 있는 느낌 그대로, 부드럽게 빨라집니다. 일 년이면, 빛의 4분의 3에 닿습니다.",
+          "image": "File:Indonesian city lights and lightning storms streak below (iss073e0251575).jpg",
+          "where": "우주정거장에서 본 도시 불빛 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:ISS-41 Milky Way and Sahara sands.jpg",
+              "where": "우주정거장에서 본 별과 대기"
+            }
+          ]
+        },
+        {
+          "say": "창밖을 보십시오. 별들이 앞쪽으로 모여듭니다. 빗속을 달리면, 비가 앞에서 오는 것과 같죠.",
+          "image": "File:An excerpt of the Hubble Deep Field (STScI-gallery-1427a-2000x960).tiff",
+          "where": "먼 은하들 · 허블 망원경",
+          "cuts": [
+            {
+              "image": "File:Cyclops Rock Star Trails (49014431327).jpg",
+              "where": "별이 흐르는 밤 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "더 빨라지면 별이 하나둘 사라집니다. 별빛이 너무 강해져, 눈에 보이지 않는 빛이 되어 버립니다.",
+          "image": "File:Bullet Cluster (NIRCam Image) (2025-128).png",
+          "where": "먼 은하들 · 제임스 웹 망원경",
+          "cuts": [
+            {
+              "image": "File:Abell 315 (captured by the MPG-ESO 2.2-metre telescope).jpg",
+              "where": "먼 은하들"
+            }
+          ]
+        },
+        {
+          "say": "대신 앞에서 둥근 빛이 떠오릅니다. 우주가 태어날 때 남은 희미한 온기가, 이제야 눈에 보이는 겁니다.",
+          "image": "File:Chamaeleon Infrared Nebula (noirlab2129a).tiff",
+          "where": "성운",
+          "cuts": [
+            {
+              "image": "File:Cosmic Winter Wonderland.jpg",
+              "where": "성운"
+            }
+          ]
+        },
+        {
+          "say": "조심하십시오. 텅 빈 줄 알았던 우주에는, 수소 알갱이가 떠다닙니다. 이 속도에서는, 그 하나하나가 총알입니다.",
+          "image": "File:Dark Energy Camera Captures Circinus West Molecular Cloud (noirlab2515a).jpg",
+          "where": "성운",
+          "cuts": [
+            {
+              "image": "File:Butterfly Nebula in the Sadr Region.jpg",
+              "where": "성운"
+            }
+          ]
+        },
+        {
+          "say": "공기의 벽을 뚫고 왔더니, 우주에도 벽이 있었던 거죠. 막아 낼 방법은 아직 없습니다. 상상으로만, 뚫고 가 보겠습니다.",
+          "image": "File:A prominent protostar in Perseus (potm2311a).tiff",
+          "where": "성운",
+          "cuts": [
+            {
+              "image": "File:Dragonfish600.jpg",
+              "where": "성운"
+            }
+          ]
+        },
+        {
+          "say": "스무 해 남짓 지나, 배가 멈춥니다. 당신은 은하의 반대편에 서 있습니다.",
+          "image": "File:Bullet Cluster (Webb and Chandra Image) (2025-128).png",
+          "where": "먼 은하들 · 제임스 웹 망원경",
+          "cuts": [
+            {
+              "image": "File:A Minuet of Galaxies (opo9931a).tiff",
+              "where": "먼 은하들 · 허블 망원경"
+            }
+          ]
+        },
+        {
+          "say": "조금 늙었을 뿐입니다. 그런데 지구를 돌아보면, 거기서는 10만 년이 지났습니다.",
+          "image": "File:Earth & Mir (STS-71).jpg",
+          "where": "지구",
+          "chart": {
+            "kind": "number",
+            "value": "10만 년",
+            "label": "그동안 지구에서 흐른 시간"
+          },
+          "cuts": [
+            {
+              "image": "File:2 Hourglasses, 17th century, Gilt. 1 hr. 1-2hr. Wellcome L0011344.jpg",
+              "where": "모래시계"
+            }
+          ]
+        },
+        {
+          "say": "당신을 배웅하던 사람도, 그 사람이 살던 도시도, 당신이 쓰던 말도 남아 있지 않을 겁니다.",
+          "image": "File:San Francisco (80088243).jpg",
+          "where": "밤길의 불빛 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:Woman walking with umbrella (Unsplash).jpg",
+              "where": "비 오는 거리를 걷는 사람 · 미국 뉴욕"
+            }
+          ]
+        },
+        {
+          "say": "누구보다 멀리 갔는데, 돌아갈 곳이 없습니다.",
+          "image": "File:Voie lactée (19124193554).jpg",
+          "where": "은하수"
+        }
+      ]
+    },
+    {
+      "title": "끝, 그리고 당신",
+      "lines": [
+        {
+          "say": "초속 30만km. 빛입니다. 여기가 속도의 끝입니다.",
+          "image": "File:Long Exposure on a Banking Aircraft (23915692105).jpg",
+          "where": "밤길의 불빛 · 오래 찍은 사진",
+          "step": 9,
+          "cuts": [
+            {
+              "image": "File:Like Painting with Light.jpg",
+              "where": "별이 흐르는 밤 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "당신은 여기 올 수 없습니다. 조금이라도 무게가 있으면, 아무리 밀어도 닿지 못합니다. 무게가 없는 것만, 이 속도로 달립니다.",
+          "image": "File:Lighting the Way (iotw2351a).tiff",
+          "where": "별이 흐르는 밤 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:Iotw2246a - Beginning to End of a Total Lunar Eclipse.jpg",
+              "where": "별이 흐르는 밤 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "빛에게 시계를 채워 줄 수 있다면 어떨까요? 끝에 가까워질수록, 시계는 멈춤에 가까워집니다.",
+          "image": "File:3 Hourglasses Wellcome L0011331.jpg",
+          "where": "모래시계",
+          "cuts": [
+            {
+              "image": "File:Ahmadreza sajadi 2015 (Unsplash).jpg",
+              "where": "별이 흐르는 밤 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "안드로메다은하의 빛은 250만 년을 날아 당신의 눈에 닿습니다. 하지만 그 빛의 시계로는, 떠나자마자 도착한 셈이죠.",
+          "image": "File:Andromeda Galaxy (51791412854).jpg",
+          "where": "안드로메다은하",
+          "cuts": [
+            {
+              "image": "File:Andromeda (M31) - Flickr - gjdonatiello.jpg",
+              "where": "안드로메다은하"
+            }
+          ]
+        },
+        {
+          "say": "이제, 처음에 기억해 두라고 했던 질문으로 돌아가겠습니다. 왜 당신은, 움직이는 걸 느끼지 못할까요?",
+          "image": "File:Night Sky (18868103355).jpg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:Agnieszka's dinner 10 (3324443658).jpg",
+              "where": "자료 사진 · 소파의 사람"
+            }
+          ]
+        },
+        {
+          "say": "일정하게 달리는 것과 가만히 있는 것은, 자연에게 똑같은 일이기 때문입니다. 멈춰 있다는 말은, 처음부터 없었습니다.",
+          "image": "File:Airglow and Star Trails - ISS - June 16 2026 (55353483278).jpg",
+          "where": "우주정거장에서 본 별과 대기",
+          "cuts": [
+            {
+              "image": "File:ESO Astronomy Camp 2016 (ann16031a).tiff",
+              "where": "별이 흐르는 밤 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "어떤 물리학자는 이렇게 설명합니다. 모든 것은 언제나, 시간과 공간 속을 빛의 속도로 달리고 있다고요.",
+          "image": "File:Andromeda Galaxy (Giuseppe Donatiello).jpg",
+          "where": "안드로메다은하",
+          "cuts": [
+            {
+              "image": "File:An infrared view of the Lupus 2 region (eso2307b).jpg",
+              "where": "성운"
+            }
+          ]
+        },
+        {
+          "say": "공간을 빨리 달리면, 시간 쪽으로 갈 몫이 줄어듭니다. 그래서 시계가 느려지는 거라고요.",
+          "image": "File:3 Hourglasses, Rosewood Wellcome L0011341.jpg",
+          "where": "모래시계",
+          "cuts": [
+            {
+              "image": "File:Colors & Startrails (50245299672).jpg",
+              "where": "별이 흐르는 밤 · 오래 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "그렇다면 의자에 가만히 앉아 있는 당신은 어떨까요? 가진 속도를 전부, 시간에 쓰고 있는 겁니다.",
+          "image": "File:JP 日本 Japan 京都 Kyoto 無茶紀念馆 Shu Sui Tei Tea Ceremony House.jpg",
+          "where": "자료 사진 · 다다미방",
+          "cuts": [
+            {
+              "image": "File:4 Hourglasses Wellcome L0011330.jpg",
+              "where": "모래시계"
+            }
+          ]
+        },
+        {
+          "say": "끝까지 달려 봤더니, 알게 된 건 이겁니다. 당신은 멈춰 있던 적이 없습니다. 지금도 내일을 향해, 가장 빠르게 가고 있습니다.",
+          "image": "File:Big sky (9439175990).jpg",
+          "where": "별이 흐르는 밤 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:Joshua Tree National Park Night Sky.jpg",
+              "where": "은하수"
+            }
+          ]
+        },
+        {
+          "say": "당신이라면 은하를 건너는 그 배에 타시겠습니까? 돌아오면, 아는 사람은 아무도 없습니다. 탄다, 안 탄다. 댓글로 남겨 주십시오.",
+          "image": "File:NASA’s SPHEREX and PUNCH Missions Launch from Vandenberg Space Force Base (SVS14803 - VSFB-20250311-PH-SPX01 0002~orig).jpg",
+          "where": "로켓이 그린 빛줄기 · 오래 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:Bonito Park (33983925614).jpg",
+              "where": "은하수"
+            }
+          ]
+        },
+        {
+          "say": "다음에는 시간을 끝까지 빨리 감아 보겠습니다. 태양이 꺼진 뒤에도, 이야기는 끝나지 않습니다.",
+          "image": "File:Bam! Recent Blast Impacts Earth (6298718987).jpg",
+          "where": "태양의 폭발",
+          "cuts": [
+            {
+              "image": "File:1e0657 scale.jpg",
+              "where": "은하단"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
