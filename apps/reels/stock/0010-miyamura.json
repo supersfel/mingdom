@@ -1,0 +1,150 @@
+{
+  "format": "life",
+  "title": "훈장 받은 걸 혼자만 몰랐던 병사, 그를 찾아온 사람",
+  "who": "히로시 미야무라 (1925~2022)",
+  "hook": {
+    "text": "훈장 받은 걸 혼자만 몰랐던 병사",
+    "highlight": "혼자만 몰랐던",
+    "photo": "File:Hiroshi Miyamura and Eisenhowser.jpg",
+    "focus": "85% 10%",
+    "zoom": 1.7
+  },
+  "lines": [
+    {
+      "say": "1951년 4월 밤, 한국의 산비탈로 중공군이 밀려옵니다.",
+      "show": "1951년 4월 밤, 산비탈로 밀려오는 중공군",
+      "mark": "1951년 4월",
+      "photo": "File:Hiroshi Miyamura and Eisenhowser.jpg",
+      "who": "1953년, 백악관의 미야무라(오른쪽)",
+      "focus": "50% 30%",
+      "zoom": 1
+    },
+    {
+      "say": "일본계 미국인 분대장 미야무라는, 부하들을 먼저 보내죠.",
+      "show": "일본계 미국인 분대장, 부하들을 먼저 보냅니다",
+      "mark": "먼저 보냅니다",
+      "who": "1953년의 히로시 미야무라",
+      "focus": "90% 5%",
+      "zoom": 2.1
+    },
+    {
+      "say": "홀로 남아 싸우던 그는, 다친 채 포로가 됩니다.",
+      "show": "홀로 남아 싸우다, 다친 채 포로로",
+      "mark": "포로로",
+      "photo": "File:Hiroshi Miyamura 2008.jpg",
+      "who": "2008년의 미야무라",
+      "focus": "50% 10%",
+      "zoom": 1.1
+    },
+    {
+      "say": "끌려가는 길, 그는 다친 전우 조를 업고 걸었습니다.",
+      "show": "끌려가는 길, 다친 전우 조를 업고",
+      "mark": "업고",
+      "who": "2008년의 미야무라",
+      "focus": "45% 20%",
+      "zoom": 1.6
+    },
+    {
+      "say": "두고 가지 않으면 쏘겠다는데도, 놓지 않았어요.",
+      "show": "두고 가지 않으면 쏘겠다는데도",
+      "mark": "쏘겠다는데도",
+      "photo": "File:Hiroshi H. Miyamura IMG 2650 (15033761800).jpg",
+      "who": "2014년의 미야무라",
+      "focus": "20% 10%",
+      "zoom": 1.6
+    },
+    {
+      "say": "자기를 두고 가라고 한 건, 업혀 있던 조였습니다.",
+      "show": "두고 가라고 한 건 업혀 있던 조",
+      "mark": "업혀 있던 조",
+      "who": "2014년의 미야무라",
+      "focus": "25% 10%",
+      "zoom": 2.3
+    },
+    {
+      "say": "그사이 미국은, 그에게 최고 훈장을 주기로 합니다.",
+      "show": "그사이 미국은 최고 훈장을 주기로",
+      "mark": "최고 훈장",
+      "photo": "File:Miyamura and family 2010.jpg",
+      "who": "미국 최고 무공훈장, 명예훈장",
+      "focus": "43% 68%",
+      "zoom": 2.8
+    },
+    {
+      "say": "그런데 1급 비밀이었죠. 적이 알면 보복할까 봐서요.",
+      "show": "그런데 1급 비밀, 적이 보복할까 봐",
+      "mark": "1급 비밀",
+      "photo": "File:Hiroshi Miyamura and Eisenhowser.jpg",
+      "who": "1953년의 히로시 미야무라",
+      "focus": "85% 8%",
+      "zoom": 1.5
+    },
+    {
+      "say": "28개월 뒤 풀려난 날, 그는 처음 이 소식을 듣습니다.",
+      "show": "28개월 뒤 풀려난 날, 처음 듣습니다",
+      "mark": "28개월 뒤",
+      "photo": "File:Munsan, Korea- A POW (repatriated in the UN POW exchange) arrives by helicopter at Freedom Village - NARA - 542270 - restored.png",
+      "who": "1953년, 자유의 마을에 온 다른 포로",
+      "focus": "50% 50%",
+      "zoom": 1
+    },
+    {
+      "say": "그리고 고향에서 일하던 어느 날, 누가 들어옵니다.",
+      "show": "고향에서 일하던 어느 날, 누가 들어옵니다",
+      "mark": "누가 들어옵니다",
+      "photo": "File:Miyamura and family 2010.jpg",
+      "who": "2010년의 미야무라",
+      "focus": "48% 15%",
+      "zoom": 1.9
+    },
+    {
+      "say": "죽은 줄 알았던, 그 전우 조였습니다.",
+      "show": "죽은 줄 알았던, 그 전우 조였습니다",
+      "mark": "전우 조",
+      "who": "2010년의 미야무라",
+      "focus": "46% 20%",
+      "zoom": 2.7
+    },
+    {
+      "say": "조도 그가 죽은 줄 알다가, 사진을 보고 달려온 거였죠.",
+      "show": "조도 그가 죽은 줄 알다가, 사진을 보고",
+      "mark": "사진을 보고",
+      "photo": "File:Hiroshi H. Miyamura IMG 2650 (15033761800).jpg",
+      "who": "2014년의 미야무라",
+      "focus": "20% 5%",
+      "zoom": 1.3
+    }
+  ],
+  "take": {
+    "say": "저는 그날의 재회가, 훈장보다 컸을 거라고 생각합니다.",
+    "show": "그날의 재회가 훈장보다 컸을 겁니다"
+  },
+  "outro": {
+    "say": "여러분도 꼭 다시 만나고 싶은 사람이 있나요?",
+    "show": "꼭 다시 만나고 싶은 사람이 있나요?"
+  },
+  "facts": [
+    {
+      "claim": "1951년 4월 24일 밤 전투, 부하들을 물러나게 하고 홀로 엄호, 다친 채 포로. 1951년 12월 21일자 훈장 문서가 1급 비밀로 보관됨, 1953년 8월 20일 풀려난 자유의 마을에서 처음 들음, 비밀 이유는 보복 우려",
+      "url": "https://historynet.com/korean-war-hiroshi-miyamuras-medal-of-honor/"
+    },
+    {
+      "claim": "일본계 미국인, 기관총 분대장, 부하들에게 물러나라고 한 뒤 엄호, 다리를 다치고 포로 생활 28개월, 훈장은 안전을 위해 송환 때까지 비밀",
+      "url": "https://www.dvidshub.net/news/526376/secret-hero-recounts-his-unforgettable-korean-war"
+    },
+    {
+      "claim": "다친 친구 조 아넬로를 두고 가지 않으면 쏘겠다고 위협받고도 거절, 아넬로가 내려놓으라고 설득, 훗날 갤럽으로 찾아옴",
+      "url": "https://en.wikipedia.org/wiki/Hiroshi_Miyamura"
+    },
+    {
+      "claim": "미야무라가 아넬로를 업고 걸음, 아넬로가 자신을 두고 가라고 함, 훗날 기사로 생존을 알고 갤럽의 일터로 찾아감, 미야무라도 아넬로가 죽은 줄 알고 있었음",
+      "url": "https://www.morethanaheadstone.org/all-stories/he-told-all-our-friends-i-was-dead"
+    },
+    {
+      "claim": "아넬로는 미야무라가 죽은 줄 알다가 실린 사진을 보고 갤럽으로 찾아감 (잡지인지 신문인지는 자료마다 달라 대본에서 뺌)",
+      "url": "https://www.rafumarket.com/post/joe-annello-friend-and-comrade-of-hershey-miyamura-dies-at-85"
+    }
+  ],
+  "sources": ["히스토리넷", "미군 DVIDS", "More Than A Headstone"],
+  "mood": "calm"
+}
