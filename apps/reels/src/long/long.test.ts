@@ -10,13 +10,13 @@ import {
   type LongScript,
 } from './long.ts';
 
-const line = (n: number) => ({ say: '가'.repeat(n), image: 'File:Water deer.jpg' });
+const line = (n: number, i = 0) => ({ say: '가'.repeat(n), image: `File:Water deer ${i}.jpg` });
 const ok: LongScript = {
   title: '고라니는 왜 아무도 안 먹을까',
   hook: '사슴고기는 고급 요리인데 고라니는 왜 식탁에 없을까요?',
   chapters: Array.from({ length: 5 }, (_, i) => ({
     title: `챕터 ${i + 1}`,
-    lines: Array.from({ length: 12 }, () => line(60)),
+    lines: Array.from({ length: 12 }, (_, i) => line(60, i)),
   })),
   sources: [
     { title: '자료 1', url: 'https://a.example/1' },

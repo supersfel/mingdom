@@ -180,8 +180,8 @@ export async function wiki(url: string): Promise<Response> {
   }
 }
 
-export async function commonsPhoto(title: string) {
-  const res = await wiki(commonsUrl(title));
+export async function commonsPhoto(title: string, width?: number) {
+  const res = await wiki(commonsUrl(title, width));
   if (!res.ok) throw new Error(`사진 정보를 못 받았어요 (${res.status}): ${title}`);
   const pick = pickCommons(await res.json());
   if (!pick) throw new Error(`쓸 수 없는 사진이에요 (없음·너무 작음·라이선스): ${title}`);

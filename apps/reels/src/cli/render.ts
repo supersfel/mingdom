@@ -26,6 +26,7 @@ export async function render(
   inputProps: Record<string, unknown> = {},
   publicDir?: string,
   thumb?: { file: string; at: number },
+  crf = 18,
 ) {
   const serveUrl = await bundleReels(publicDir);
   const composition = await selectComposition({ serveUrl, id, inputProps, ...browser });
@@ -36,7 +37,7 @@ export async function render(
     codec: 'h264',
     outputLocation: out,
     inputProps,
-    crf: 18,
+    crf,
   });
   if (thumb)
     await renderStill({

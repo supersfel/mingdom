@@ -20,6 +20,10 @@ import { parseBoundaries, timeline } from '../voice.ts';
 import { commonsPhoto, TYPES, wiki } from './photos.ts';
 import { render } from './render.ts';
 
+/** Photos fill a full HD frame here, not a 1080px-wide short. */
+const LONG_VIDEO_WIDTH = 1920;
+/** 8 minutes at the shorts' crf 18 came to 769 MB. */
+const CRF = 24;
 const VOICE = 'ko-KR-InJoonNeural';
 /** Breath between lines; a longer one before a chapter card. */
 const GAP = 0.35;
@@ -39,7 +43,7 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
     for (const [li, l] of c.lines.entries()) {
       let p = saved.get(l.image);
       if (!p) {
-        const pick = await commonsPhoto(l.image);
+        const pick = await commonsPhoto(l.image, LONG_VIDEO_WIDTH);
         const res = await wiki(pick.url);
         const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
         if (!res.ok || !ext) throw new Error(`사진을 받지 못했어요 (${res.status}): ${l.image}`);
@@ -95,10 +99,8 @@ export async function makeLong(s: LongScript, dir: string, opts: { draft?: boole
   const photos = await photosFor(s, dir);
   const track = await narrate(s, dir);
   const out = join(dir, 'long.mp4');
-  await render('Long', out, { script: s, track, photos }, dir, {
-    file: join(dir, 'thumb.jpg'),
-    at: 1,
-  });
+  const thumb = { file: join(dir, 'thumb.jpg'), at: 1 };
+  await render('Long', out, { script: s, track, photos }, dir, thumb, CRF);
   const credits = [...new Set(Object.values(photos).map((p) => p.credit))];
   const desc = description(s, chapterStarts(track.clips, s), credits);
   await writeFile(join(dir, 'description.txt'), desc);
