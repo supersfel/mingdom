@@ -25,7 +25,7 @@ export async function render(
   out: string,
   inputProps: Record<string, unknown> = {},
   publicDir?: string,
-  thumb?: { file: string; at: number; props?: Record<string, unknown> },
+  thumb?: { file: string; at: number; props?: Record<string, unknown>; scale?: number },
   crf = 18,
 ) {
   const serveUrl = await bundleReels(publicDir);
@@ -42,13 +42,14 @@ export async function render(
   if (thumb)
     await renderStill({
       ...browser,
-      composition,
+      // The frame is drawn with the composition's props; inputProps alone would change nothing.
+      composition: { ...composition, props: { ...composition.props, ...thumb.props } },
       serveUrl,
       output: thumb.file,
       inputProps: { ...inputProps, ...thumb.props },
       imageFormat: 'jpeg',
       jpegQuality: 82,
-      scale: 0.5,
+      scale: thumb.scale ?? 0.5,
       frame: Math.min(composition.durationInFrames - 1, Math.round(thumb.at * composition.fps)),
     });
   return out;
