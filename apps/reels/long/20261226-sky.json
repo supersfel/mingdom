@@ -979,11 +979,11 @@
         },
         {
           "say": "그럼 수명이 다한 위성은 어디로 갈까요? 땅으로 떨어뜨리기에는, 너무 멀리 와 버렸습니다.",
-          "image": "File:GOES 8-12 (29206033723).jpg",
-          "where": "미국 기상위성 그림",
+          "image": "File:GOES antennas Spac0197.jpg",
+          "where": "자료 사진 · 기상위성 안테나",
           "cuts": [
             {
-              "image": "File:GOES 13-15 (29719204772).jpg",
+              "image": "File:Spac0576 - Flickr - NOAA Photo Library.jpg",
               "where": "미국 기상위성 그림"
             }
           ]
@@ -993,15 +993,15 @@
           "image": "File:Earth's Paper-thin Atmosphere (16149273389).png",
           "cuts": [
             {
-              "image": "File:GOES 8-12 (29206033723).jpg",
-              "where": "미국 기상위성 그림"
+              "image": "File:115 unknown object.jpg",
+              "where": "자료 사진 · 정체를 모르는 우주 물체"
             }
           ]
         },
         {
           "say": "여기에는 비도 없고, 바람도 없습니다. 이 무덤은 아주, 아주 오래 남아 있을 겁니다.",
-          "image": "File:GOES 13-15 (29719204772).jpg",
-          "where": "미국 기상위성 그림"
+          "image": "File:Iss064e041526.jpg",
+          "where": "정거장에서 떼어 낸 배터리 묶음"
         },
         {
           "say": "농구공에서는 이제 70센티미터. 팔 하나 길이만큼 떨어졌습니다. 그럼 달은, 얼마나 더 가야 할까요?",
@@ -1258,10 +1258,6 @@
     {
       "title": "NASA: 세상에서 가장 높은 마을 라 링코나다",
       "url": "https://earthobservatory.nasa.gov/images/145864/the-highest-settlement-in-the-world"
-    },
-    {
-      "title": "Hancco 외 (2020): 라 링코나다 주민의 만성 고산병",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7373800"
     },
     {
       "title": "West: 1981년 에베레스트 의학 원정",

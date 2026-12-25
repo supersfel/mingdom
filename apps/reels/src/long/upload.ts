@@ -23,7 +23,9 @@ export function longMetadata(
   if (title.length > TITLE_MAX) throw new Error(`제목이 ${TITLE_MAX}자를 넘어요 (${title.length})`);
   const bytes = Buffer.byteLength(text);
   if (bytes > DESCRIPTION_MAX_BYTES)
-    throw new Error(`설명이 ${DESCRIPTION_MAX_BYTES}바이트를 넘어요 (${bytes}). 사진 수를 줄여요`);
+    throw new Error(
+      `설명이 ${DESCRIPTION_MAX_BYTES}바이트를 넘어요 (${bytes}). 사진이나 참고 자료를 줄여요`,
+    );
   const drawn = s.chapters.some((c) => c.lines.some((l) => l.scene || l.shots?.length));
   return {
     snippet: {
