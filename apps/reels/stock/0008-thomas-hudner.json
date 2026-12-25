@@ -1,0 +1,145 @@
+{
+  "format": "life",
+  "title": "추락한 동료 옆에 일부러 추락한 조종사, 60여 년 뒤의 약속",
+  "who": "토머스 허드너 (1924~2017)",
+  "hook": {
+    "text": "추락한 동료 옆에 일부러 추락한 조종사",
+    "highlight": "일부러 추락한",
+    "photo": "File:Thomas J Hudner 1950.jpg",
+    "focus": "50% 0%",
+    "zoom": 1.2
+  },
+  "lines": [
+    {
+      "say": "1950년 12월, 눈 덮인 장진호의 하늘.",
+      "show": "1950년 12월, 눈 덮인 장진호의 하늘",
+      "mark": "장진호",
+      "photo": "File:Brown Hudner Cevoli USS Leyte November 1950.jpg",
+      "who": "1950년 11월, 항공모함 레이테의 조종사들"
+    },
+    {
+      "say": "미 해군 첫 흑인 조종사, 제시 브라운이 추락합니다.",
+      "show": "미 해군의 첫 흑인 조종사, 제시 브라운이 추락",
+      "mark": "제시 브라운",
+      "photo": "File:Ensign Jesse L. Brown, USN, in a Vought F4U-4 Corsair, in 1950 (USN 1146845).jpg",
+      "who": "제시 브라운 (1926~1950)"
+    },
+    {
+      "say": "다리가 낀 채, 기체에선 연기가 올랐죠.",
+      "show": "다리가 낀 채, 기체에서는 연기가",
+      "mark": "다리가 낀 채",
+      "who": "제시 브라운 (1926~1950)",
+      "focus": "50% 35%",
+      "zoom": 1.8
+    },
+    {
+      "say": "하늘에서 지켜본 동료, 토머스 허드너.",
+      "show": "하늘에서 지켜본 동료, 토머스 허드너",
+      "mark": "토머스 허드너",
+      "photo": "File:Thomas J Hudner 1950.jpg",
+      "who": "토머스 허드너 (1924~2017)"
+    },
+    {
+      "say": "그는 적진 산비탈에, 일부러 불시착합니다.",
+      "show": "적진 한가운데 산비탈에 일부러 불시착",
+      "mark": "일부러 불시착",
+      "who": "토머스 허드너 (1924~2017)",
+      "focus": "50% 4%",
+      "zoom": 1.8
+    },
+    {
+      "say": "맨손으로 눈을 퍼, 불붙은 기체를 덮었습니다.",
+      "show": "맨손으로 눈을 퍼서 불붙은 기체를 덮고",
+      "mark": "맨손으로",
+      "photo": "File:F4U-4 Corsair of VF-32 aboard USS Leyte (CV-32), circa in 1950.jpg",
+      "who": "두 사람의 부대가 몰던 코르세어 전투기"
+    },
+    {
+      "say": "헬기가 도끼를 싣고 왔지만, 소용없었죠.",
+      "show": "헬기가 도끼를 싣고 왔지만, 꺼낼 수 없었습니다",
+      "mark": "꺼낼 수 없었습니다",
+      "who": "두 사람의 부대가 몰던 코르세어 전투기",
+      "focus": "50% 50%",
+      "zoom": 1.5
+    },
+    {
+      "say": "브라운의 마지막 말은, 아내에게 사랑한다고 전해 줘.",
+      "show": "마지막 말은 “아내에게 사랑한다고 전해 줘”",
+      "mark": "사랑한다고",
+      "photo": "File:330-PS-1283 (USN 708206) (18884666262).jpg",
+      "who": "1951년, 아내 데이지 브라운",
+      "focus": "25% 25%",
+      "zoom": 2.2
+    },
+    {
+      "say": "해가 지자 허드너는, 친구를 두고 떠나야 했습니다.",
+      "show": "해가 지자, 친구를 두고 떠나야 했습니다",
+      "mark": "두고 떠나야",
+      "photo": "File:Thomas J Hudner 1950.jpg",
+      "who": "토머스 허드너 (1924~2017)",
+      "focus": "50% 0%",
+      "zoom": 1.4
+    },
+    {
+      "say": "넉 달 뒤 훈장을 받던 날, 데이지도 함께였습니다.",
+      "show": "넉 달 뒤 훈장을 받던 날, 데이지도 함께",
+      "mark": "데이지도 함께",
+      "photo": "File:Hudner MOH ceremony.jpg",
+      "who": "1951년 4월, 명예훈장을 받는 허드너"
+    },
+    {
+      "say": "그리고 60여 년 뒤, 그는 친구를 찾으러 평양에 갑니다.",
+      "show": "60여 년 뒤, 친구를 찾으러 평양으로",
+      "mark": "친구를 찾으러",
+      "photo": "File:Thomas J. Hudner 2008.jpg",
+      "who": "2008년의 토머스 허드너"
+    },
+    {
+      "say": "큰비로 산에는, 끝내 닿지 못했습니다.",
+      "show": "큰비로 산에는 끝내 닿지 못했습니다",
+      "mark": "끝내 닿지 못했습니다",
+      "who": "2008년의 토머스 허드너",
+      "focus": "50% 10%",
+      "zoom": 1.7
+    },
+    {
+      "say": "하지만 그의 이름을 단 군함 앞에, 브라운의 딸이 함께 섰죠.",
+      "show": "그의 이름을 단 군함 앞에, 브라운의 딸이 함께",
+      "mark": "브라운의 딸",
+      "photo": "File:USS Thomas Hudner (DDG 116) returns after completing acceptance trials.jpg",
+      "who": "구축함 토머스 허드너함"
+    }
+  ],
+  "take": {
+    "say": "구하진 못했어도, 혼자 두지 않은 거라고 생각합니다.",
+    "show": "구하진 못했어도, 혼자 두지 않았습니다"
+  },
+  "outro": {
+    "say": "여러분도 끝까지 지키고 싶은 약속이 있나요?",
+    "show": "끝까지 지키고 싶은 약속이 있나요?"
+  },
+  "facts": [
+    {
+      "claim": "1950년 12월 4일 장진호 부근에서 브라운이 피격돼 추락, 다리가 기체에 끼임, 허드너가 일부러 불시착, 도끼로도 구하지 못하고 해 질 무렵 헬기로 떠남",
+      "url": "https://en.wikipedia.org/wiki/Thomas_J._Hudner_Jr."
+    },
+    {
+      "claim": "불타는 기체에 눈을 덮음, 헬기가 가져온 도끼도 소용없었음, 헬기는 밤에 날 수 없었음",
+      "url": "https://defensemedianetwork.com/stories/wingman-to-the-end-lt-j-g-thomas-hudner-ensign-jesse-l-brown-and-the-medal-of-honor"
+    },
+    {
+      "claim": "마지막 말은 아내 데이지에게 사랑한다고 전해 달라는 것, 다시 오겠다는 약속, 2013년 방북",
+      "url": "https://www.legion.org/information-center/news/magazine/2015/december/well-be-back-for-you"
+    },
+    {
+      "claim": "1951년 4월 트루먼 대통령이 데이지 브라운이 있는 자리에서 명예훈장 수여, 2013년 평양에 갔으나 장마로 추락 지점에 가지 못함",
+      "url": "https://bangordailynews.com/2017/11/15/obituaries/thomas-hudner-jr-military-and-civil-rights-hero-of-korean-war-dies-at-93/"
+    },
+    {
+      "claim": "2017년 4월 1일 토머스 허드너함 명명식에 허드너와 브라운의 딸·형제가 참석, 브라운은 미 해군 첫 흑인 조종사",
+      "url": "https://www.foxnews.com/us/destroyers-name-honors-aviator-who-tried-to-save-comrade"
+    }
+  ],
+  "sources": ["미국 재향군인회지", "디펜스 미디어 네트워크", "뱅고어 데일리 뉴스", "AP"],
+  "mood": "calm"
+}
