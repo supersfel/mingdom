@@ -28,7 +28,12 @@ export interface UploadMetadata {
     categoryId: string;
     defaultLanguage: string;
   };
-  status: { privacyStatus: Privacy; selfDeclaredMadeForKids: false };
+  status: {
+    privacyStatus: Privacy;
+    selfDeclaredMadeForKids: false;
+    /** YouTube's "altered or synthetic content" label: realistic AI-drawn scenes (#780). */
+    containsSyntheticMedia?: boolean;
+  };
 }
 
 const HIDDEN = /<!--[\s\S]*?-->\n?/g;

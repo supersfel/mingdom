@@ -5,6 +5,10 @@ import {
   description,
   estimateMinutes,
   linesOf,
+  scenePrompt,
+  picturesOf,
+  shotsOf,
+  shotTimes,
   stamp,
   subtitleChunks,
   type LongScript,
@@ -143,5 +147,61 @@ describe('subtitles for long-form', () => {
   });
   it('keeps a word longer than the limit whole', () => {
     expect(texts('가나다라마바사아자차 끝', 5)).toEqual(['가나다라마바사아자차', '끝']);
+  });
+});
+
+describe('AI scenes (#780)', () => {
+  const base = structuredClone(ok);
+  it('takes a scene prompt instead of a Commons photo', () => {
+    const s = structuredClone(base);
+    s.chapters[0]!.lines[0] = { say: '가'.repeat(60), scene: 'workers carrying bananas' } as never;
+    expect(checkLong(s)).toEqual([]);
+  });
+  it('lists the shots of a line: several scenes, one scene, or the photo', () => {
+    expect(picturesOf({ shots: ['a', 'b'] })).toEqual([
+      { kind: 'scene', prompt: 'a' },
+      { kind: 'scene', prompt: 'b' },
+    ]);
+    expect(picturesOf({ scene: 'a' })).toEqual([{ kind: 'scene', prompt: 'a' }]);
+    expect(picturesOf({ image: 'File:a.jpg' })).toEqual([{ kind: 'photo', title: 'File:a.jpg' }]);
+  });
+  it('splits a line evenly between its shots', () => {
+    expect(shotTimes(10, 16, 3)).toEqual([10, 12, 14]);
+    expect(shotTimes(10, 16, 1)).toEqual([10]);
+  });
+  it('prompts start with the episode style and forbid text', () => {
+    const p = scenePrompt('cinematic painting', 'a dying banana plant');
+    expect(p.startsWith('cinematic painting')).toBe(true);
+    expect(p).toMatch(/no text/i);
+  });
+});
+
+describe('shot list with AI scenes (#780)', () => {
+  const script = (lines: object[]) =>
+    ({ title: 't', hook: 'h', chapters: [{ title: 'c', lines }], sources: [] }) as never;
+  it('gives every scene of a line its own shot, part by part', () => {
+    const shots = shotsOf(
+      script([
+        { say: 'a', shots: ['p1', 'p2', 'p3'] },
+        { say: 'b', scene: 'p4' },
+      ]),
+    );
+    expect(shots.map((s) => [s.key, s.line, s.part, s.parts])).toEqual([
+      ['c0l0', 'c0l0', 0, 3],
+      ['c0l0s1', 'c0l0', 1, 3],
+      ['c0l0s2', 'c0l0', 2, 3],
+      ['c0l1', 'c0l1', 0, 1],
+    ]);
+    expect(shots[0]!.from).toBe('hook');
+  });
+  it('still runs one photo over several lines as one shot', () => {
+    const shots = shotsOf(
+      script([
+        { say: 'a', image: 'File:a.jpg' },
+        { say: 'b', image: 'File:a.jpg' },
+        { say: 'c', scene: 'x' },
+      ]),
+    );
+    expect(shots.map((s) => s.key)).toEqual(['c0l0', 'c0l2']);
   });
 });

@@ -30,9 +30,9 @@ describe('one picture over several lines', () => {
     const s = script([line('A'), line('A'), line('B')]);
     expect(shotsOf(s).slice(0, 3)).toEqual([
       // The hook and the chapter card already sit on the first line's picture.
-      { key: 'c0l0', from: 'hook', image: 'File:A.jpg' },
-      { key: 'c0l2', from: 'c0l2', image: 'File:B.jpg' },
-      { key: 'c1l0', from: 'c1', image: 'File:둘0.jpg' },
+      expect.objectContaining({ key: 'c0l0', from: 'hook', image: 'File:A.jpg' }),
+      expect.objectContaining({ key: 'c0l2', from: 'c0l2', image: 'File:B.jpg' }),
+      expect.objectContaining({ key: 'c1l0', from: 'c1', image: 'File:둘0.jpg' }),
     ]);
   });
   it('may not stay for more than 3 lines, unless a chart breaks it up', () => {

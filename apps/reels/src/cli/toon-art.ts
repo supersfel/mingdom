@@ -52,7 +52,7 @@ export const auth = {
   },
 };
 
-async function token(): Promise<string> {
+export async function token(): Promise<string> {
   if (process.env.CLOUDFLARE_API_TOKEN) return process.env.CLOUDFLARE_API_TOKEN;
   const base = process.env.APPDATA ?? join(homedir(), '.config');
   for (const p of [
