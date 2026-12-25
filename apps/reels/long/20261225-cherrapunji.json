@@ -1,0 +1,811 @@
+{
+  "title": "1년에 비가 11미터 오는데 물을 사 먹는다… 인도 체라푼지는 왜 목이 마를까",
+  "hook": "1년에 비가 11미터 쏟아지는 마을에서, 겨울마다 물을 사 먹습니다.",
+  "cover": {
+    "map": {
+      "kind": "region",
+      "view": {
+        "lat": 26.6,
+        "lon": 91.6,
+        "span": 9
+      },
+      "areas": ["IND:Meghalaya"]
+    },
+    "at": "top",
+    "big": ["비는 11미터", "물은 부족"],
+    "small": "인도 체라푼지는 왜 목이 마를까?"
+  },
+  "chapters": [
+    {
+      "title": "비가 가장 많이 오는 곳의 물장수",
+      "lines": [
+        {
+          "say": "물을 실은 트럭이 산길을 올라오고, 사람들은 양동이를 들고 나와 물을 삽니다. 인도 북동쪽 끝, 체라푼지 이야기예요.",
+          "image": "File:Duwan Sing Syiem View Point Dympep Cherrapunjee 1046.JPG",
+          "where": "체라푼지 가는 길 · 2010년 8월",
+          "cuts": [
+            {
+              "image": "File:State Highway 5 Cherapunjee Meghalaya India.jpg",
+              "where": "체라푼지로 가는 도로"
+            }
+          ]
+        },
+        {
+          "say": "서울에는 1년에 비가 1,400밀리미터쯤 와요. 체라푼지는 1만 1천 밀리미터가 넘습니다. 여덟 배 가까이 되죠.",
+          "image": "File:Nohkalikai falls,shillong,meghalaya.jpeg",
+          "where": "비 온 뒤의 노칼리카이 폭포",
+          "chart": {
+            "kind": "bars",
+            "title": "1년에 내리는 비 (1991~2020년 평균)",
+            "items": [
+              {
+                "label": "체라푼지",
+                "value": 11176,
+                "text": "11,176mm"
+              },
+              {
+                "label": "서울",
+                "value": 1418,
+                "text": "1,418mm"
+              }
+            ]
+          }
+        },
+        {
+          "say": "4층 건물이 통째로 잠기는 높이예요. 1861년 7월에는 한 달에만 9,300밀리미터가 왔습니다. 서울에 6년 넘게 올 비가 한 달에 쏟아진 거예요.",
+          "image": "File:Waterfall in Lympungshyrngan Meghalaya India 2.jpg",
+          "where": "메갈라야의 폭포 · 2008년 6월",
+          "chart": {
+            "kind": "number",
+            "value": "9,300mm",
+            "label": "1861년 7월, 한 달 동안 내린 비 (세계 기록)"
+          }
+        },
+        {
+          "say": "지금은 바로 옆 마을 마우신람이 조금 더 많이 온다고 해요. 둘 다 세계에서 손꼽히게 비가 많은 곳이에요.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 25.33,
+              "lon": 91.65,
+              "span": 0.8
+            },
+            "pins": [
+              {
+                "name": "체라푼지",
+                "lat": 25.28,
+                "lon": 91.72
+              },
+              {
+                "name": "마우신람",
+                "lat": 25.3,
+                "lon": 91.58
+              }
+            ]
+          }
+        },
+        {
+          "say": "그런데 이 마을에서 겨울에 물 500리터를 사려면 1,000루피 가까이 낼 때도 있다고 해요. 2리터 생수병 250개만큼의 물입니다.",
+          "image": "File:Khasi Lady in a Kitchen.jpg",
+          "where": "카시족 부엌을 보여 주는 사진 · 2019년",
+          "chart": {
+            "kind": "number",
+            "value": "500리터",
+            "label": "1,000루피 가까이 냈다는 주민의 말"
+          }
+        },
+        {
+          "say": "비가 이렇게 많이 오는데 왜 마실 물이 없을까요? 답을 따라가다 보면, 이 마을이 잃어버린 물이 어디로 갔는지도 알게 됩니다.",
+          "image": "File:Sohra, Eastkhasihills.jpg",
+          "where": "체라푼지 골짜기 · 2021년 10월"
+        }
+      ]
+    },
+    {
+      "title": "구름이 부딪히는 벽",
+      "lines": [
+        {
+          "say": "먼저 비가 왜 이렇게 많이 오는지부터 볼게요. 여름이면 남쪽 벵골만에서 물기를 잔뜩 머금은 바람이 올라옵니다.",
+          "image": "File:NOAA20.VIISRS.true.daily.20190811.color.India.Bangladesch.full res.png",
+          "where": "NOAA 위성 · 2019년 8월 우기의 인도",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 22.8,
+              "lon": 90.8,
+              "span": 13
+            },
+            "line": {
+              "from": {
+                "name": "벵골만",
+                "lat": 20.2,
+                "lon": 90.6
+              },
+              "to": {
+                "name": "체라푼지",
+                "lat": 25.28,
+                "lon": 91.72
+              },
+              "label": "비구름이 오는 길"
+            }
+          }
+        },
+        {
+          "say": "그 길에는 방글라데시의 평평한 땅이 400킬로미터쯤 이어져요. 서울에서 부산보다 먼 거리인데, 구름을 막는 산이 거의 없습니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 23.8,
+              "lon": 90.4,
+              "span": 8
+            },
+            "areas": ["BGD"],
+            "label": "산이 거의 없는 평야 약 400km"
+          }
+        },
+        {
+          "say": "그러다 갑자기 벽을 만납니다. 평야 끝에서 겨우 몇 킬로미터 사이에, 땅이 1,370미터나 솟아올라요. 북한산의 한 배 반이 넘는 높이예요.",
+          "image": "File:Sohra, Eastkhasihills.jpg",
+          "where": "체라푼지 골짜기 · 2021년 10월",
+          "chart": {
+            "kind": "bars",
+            "title": "땅이 솟은 높이",
+            "items": [
+              {
+                "label": "카시 언덕",
+                "value": 1370,
+                "text": "1,370m"
+              },
+              {
+                "label": "북한산",
+                "value": 836,
+                "text": "836m"
+              }
+            ]
+          }
+        },
+        {
+          "say": "구름은 좁은 골짜기로 몰려 들어가 절벽을 타고 치솟습니다. 높이 올라가면 공기가 차가워지고, 품고 있던 물을 한꺼번에 쏟아 내요.",
+          "image": "File:Dark blue clouds and rain around mountain valleys (India, 2017).jpg",
+          "where": "자료 사진 · 인도 산골짜기에 내리는 비",
+          "cuts": [
+            {
+              "image": "File:Cloudburst (6150615417).jpg",
+              "where": "자료 사진 · 인도 남부의 산에 쏟아지는 비"
+            }
+          ]
+        },
+        {
+          "say": "이 땅의 이름도 그래서 메갈라야예요. 산스크리트어로 구름이 사는 집이라는 뜻입니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 25.5,
+              "lon": 91.3,
+              "span": 5
+            },
+            "areas": ["IND:Meghalaya"],
+            "label": "메갈라야 = 구름이 사는 집"
+          }
+        },
+        {
+          "say": "19세기에 이곳에 온 선교사들은 이런 기록을 남겼어요. 쇠못은 녹슬어서 못 쓰고, 신발에도 나무못을 박아야 했다. 책은 풀어지고, 소금은 녹아 버린다.",
+          "image": "File:Duwan Sing Syiem View Point Dympep Cherrapunjee 1046.JPG",
+          "where": "체라푼지 가는 길 · 2010년 8월",
+          "cuts": [
+            {
+              "image": "File:Driving thru the rains (995639269).jpg",
+              "where": "자료 사진 · 인도의 빗길"
+            }
+          ]
+        },
+        {
+          "say": "영국은 처음에 여기를 이 지역의 본부로 삼았어요. 하지만 비와 안개를 견디지 못하고, 결국 북쪽의 실롱으로 옮겨 갔습니다.",
+          "image": "File:Aerial view of Shillong Meghalaya India.jpg",
+          "where": "실롱 시내 · 2011년 12월",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 25.42,
+              "lon": 91.8,
+              "span": 1.5
+            },
+            "line": {
+              "from": {
+                "name": "체라푼지",
+                "lat": 25.28,
+                "lon": 91.72
+              },
+              "to": {
+                "name": "실롱",
+                "lat": 25.57,
+                "lon": 91.88
+              },
+              "label": "비를 피해 옮긴 본부"
+            }
+          }
+        },
+        {
+          "say": "그때 영국 관리들이 이상하게 여긴 게 하나 더 있었어요. 비가 끝도 없이 오는데, 마실 물이 부족했던 겁니다. 이 수수께끼는 거의 200년이 됐어요.",
+          "image": "File:Living bridge formed of the aërial roots (33071614871).jpg",
+          "where": "1850년대 책에 실린 뿌리 다리"
+        }
+      ]
+    },
+    {
+      "title": "12월에는 서울보다 비가 안 온다",
+      "lines": [
+        {
+          "say": "첫 번째 답은 달력에 있습니다. 체라푼지의 7월에는 비가 2,665밀리미터 와요. 한 달 가운데 거의 매일, 28일쯤 비가 내립니다.",
+          "image": "File:Lyngksiar Falls.jpg",
+          "where": "링크시아르 폭포 · 2025년 6월",
+          "chart": {
+            "kind": "number",
+            "value": "2,665mm",
+            "label": "7월 한 달에 내리는 비"
+          }
+        },
+        {
+          "say": "그럼 12월은 어떨까요? 10밀리미터예요. 서울의 12월 비와 눈을 합친 양의 절반도 안 됩니다.",
+          "image": "File:State Highway 5 Cherapunjee Meghalaya India.jpg",
+          "where": "체라푼지로 가는 도로",
+          "chart": {
+            "kind": "bars",
+            "title": "12월에 내리는 비와 눈",
+            "items": [
+              {
+                "label": "서울",
+                "value": 22.6,
+                "text": "22.6mm"
+              },
+              {
+                "label": "체라푼지",
+                "value": 10.2,
+                "text": "10.2mm"
+              }
+            ]
+          }
+        },
+        {
+          "say": "세계에서 손꼽히게 비가 많은 마을이, 겨울에는 서울보다 메마른 곳이 되는 거예요.",
+          "image": "File:Rocky plateau and agricultural fields near Rapleng, East Khasi Hills, Meghalaya - 25 April 2026.jpg",
+          "where": "메갈라야 카시 언덕의 바위 들판 · 2026년 4월"
+        },
+        {
+          "say": "6월부터 9월까지 넉 달에 한 해 비의 73퍼센트가 몰려옵니다. 11월부터 2월까지 넉 달은 다 합쳐도 1퍼센트 남짓이에요.",
+          "image": "File:Rocky valley and terraced fields near Laitlum Canyon, Shillong, Meghalaya - 25 April 2026.jpg",
+          "where": "메갈라야 카시 언덕의 골짜기 · 2026년 4월",
+          "chart": {
+            "kind": "bars",
+            "title": "한 해 비에서 차지하는 몫",
+            "items": [
+              {
+                "label": "6~9월",
+                "value": 72.8,
+                "text": "73%"
+              },
+              {
+                "label": "11~2월",
+                "value": 1.15,
+                "text": "약 1%"
+              }
+            ]
+          }
+        },
+        {
+          "say": "월급으로 치면 이래요. 1년 치를 여름에 거의 다 받고, 겨울 넉 달은 빈손으로 버티는 겁니다. 저축을 해 두지 않으면 살 수 없죠.",
+          "image": "File:High angle view of terrace farming near Laitlum, Meghalaya, India - 25 April 2026.jpg",
+          "where": "메갈라야 카시 언덕의 비탈밭 · 2026년 4월"
+        },
+        {
+          "say": "그런데 보통 땅은 저절로 저축을 해요. 비가 흙에 스며들고, 땅속에 고였다가, 몇 달에 걸쳐 샘으로 천천히 나옵니다.",
+          "image": "File:The clear water of Dawki (Unsplash).jpg",
+          "where": "메갈라야 다우키의 강 · 2017년 1월"
+        },
+        {
+          "say": "비가 여름에 몰리는 건 우리나라도 비슷해요. 그래도 겨울 산에서 약수가 나오죠. 체라푼지에는 바로 그 저금통이 없었습니다.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 25.27,
+              "lon": 91.72,
+              "span": 0.9
+            },
+            "pins": [
+              {
+                "name": "체라푼지",
+                "lat": 25.28,
+                "lon": 91.72
+              }
+            ],
+            "label": "물을 담아 둘 땅이 없다"
+          }
+        }
+      ]
+    },
+    {
+      "title": "비가 흙을 데려가 버렸다",
+      "lines": [
+        {
+          "say": "체라푼지 언덕에 서 보면 풍경이 뜻밖이에요. 울창한 밀림이 아니라 풀밭과 바위가 펼쳐져 있습니다. 숲은 골짜기 아래쪽에 있어요.",
+          "image": "File:Rocky plateau and agricultural fields near Rapleng, East Khasi Hills, Meghalaya - 25 April 2026.jpg",
+          "where": "메갈라야 카시 언덕의 바위 들판 · 2026년 4월",
+          "cuts": [
+            {
+              "image": "File:Lyngksiar route in Sohra Meghalaya.jpg",
+              "where": "체라푼지 링크시아르 폭포 가는 길 · 2015년 10월"
+            }
+          ]
+        },
+        {
+          "say": "흙이 2, 3센티미터도 안 되는 곳이 많습니다. 바로 밑은 바위예요. 오랜 세월 쏟아진 비가 겉흙을 씻어 내려간 거예요.",
+          "image": "File:Rocky valley and terraced fields near Laitlum Canyon, Shillong, Meghalaya - 25 April 2026.jpg",
+          "where": "메갈라야 카시 언덕의 골짜기 · 2026년 4월"
+        },
+        {
+          "say": "스펀지 위에 물을 부으면 머금고 있지만, 접시 위에 부으면 그대로 흘러내리죠. 체라푼지는 접시, 그것도 기울어진 접시입니다.",
+          "image": "File:Waterfall in Lympungshyrngan Meghalaya India 2.jpg",
+          "where": "메갈라야의 폭포 · 2008년 6월",
+          "cuts": [
+            {
+              "image": "File:The Lone House.jpg",
+              "where": "체라푼지에서 오는 길의 언덕 · 2011년 10월"
+            }
+          ]
+        },
+        {
+          "say": "남은 물은 또 다른 데로 샙니다. 이 일대 바위에는 석회암이 많아요. 빗물이 바위를 녹이고 틈으로 빠져나가면서, 땅속에 커다란 동굴을 만들었습니다.",
+          "image": "File:Arwah Cave.jpg",
+          "where": "메갈라야 아르와 동굴",
+          "cuts": [
+            {
+              "image": "File:Caving adventures in Meghalaya India.jpg",
+              "where": "메갈라야의 석회암 동굴 · 2008년"
+            }
+          ]
+        },
+        {
+          "say": "마을은 언덕 위에 있고, 물은 동굴과 골짜기 아래로 내려가 버려요. 물이 없는 게 아니라, 손이 닿지 않는 곳에 있는 겁니다.",
+          "image": "File:Mawsmai Cave Meghalaya.JPG",
+          "where": "체라푼지 근처 마우스마이 동굴 · 2010년 8월"
+        },
+        {
+          "say": "원래부터 이랬을까요? 1837년에 온 식물학자는 이미 나무가 아주 적다고 적었어요. 다른 학자들도 저절로 이런 땅이 됐다고 생각했습니다.",
+          "image": "File:The Lone House.jpg",
+          "where": "체라푼지에서 오는 길의 언덕 · 2011년 10월",
+          "chart": {
+            "kind": "timeline",
+            "at": 1,
+            "items": [
+              {
+                "when": "1831년",
+                "what": "영국이 본부를 둠"
+              },
+              {
+                "when": "1837년",
+                "what": "\"나무가 아주 적다\""
+              },
+              {
+                "when": "1861년",
+                "what": "한 달 9,300mm"
+              }
+            ]
+          }
+        },
+        {
+          "say": "하지만 지금 연구자들은 사람 탓도 크다고 봐요. 먼 옛날부터 쇠를 녹일 숯을 만들려고 나무를 베었고, 나중에는 석탄과 석회암을 캐면서 숲이 더 줄었습니다.",
+          "image": "File:High angle view of terrace farming near Laitlum, Meghalaya, India - 25 April 2026.jpg",
+          "where": "메갈라야 카시 언덕의 비탈밭 · 2026년 4월"
+        },
+        {
+          "say": "나무가 사라지면 흙이 쓸려 가고, 흙이 없으면 나무가 다시 자라지 못해요. 그래서 이곳에는 이상한 별명이 붙었습니다. 젖은 사막.",
+          "image": "File:Cloudburst (6150615417).jpg",
+          "where": "자료 사진 · 인도 남부의 산에 쏟아지는 비",
+          "chart": {
+            "kind": "number",
+            "value": "젖은 사막",
+            "label": "비는 넘치는데 물은 남지 않는 땅"
+          }
+        }
+      ]
+    },
+    {
+      "title": "사라진 물이 도착한 곳",
+      "lines": [
+        {
+          "say": "그럼 그 많은 물은 다 어디로 갔을까요? 절벽 바로 아래, 방글라데시입니다.",
+          "image": "File:Nohkalikai falls,shillong,meghalaya.jpeg",
+          "where": "비 온 뒤의 노칼리카이 폭포",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 25.05,
+              "lon": 91.75,
+              "span": 2.4
+            },
+            "pins": [
+              {
+                "name": "체라푼지",
+                "lat": 25.28,
+                "lon": 91.72
+              },
+              {
+                "name": "실헷",
+                "lat": 24.9,
+                "lon": 91.87
+              }
+            ],
+            "label": "절벽 아래는 다른 나라"
+          }
+        },
+        {
+          "say": "체라푼지 옆 노칼리카이 폭포는 높이가 340미터예요. 여의도 63빌딩보다 높은 곳에서 빗물이 그대로 떨어집니다.",
+          "image": "File:Nohkalikai Fall.jpg",
+          "where": "노칼리카이 폭포 · 2012년 5월",
+          "chart": {
+            "kind": "bars",
+            "title": "높이",
+            "items": [
+              {
+                "label": "노칼리카이 폭포",
+                "value": 340,
+                "text": "340m"
+              },
+              {
+                "label": "63빌딩",
+                "value": 249,
+                "text": "249m"
+              }
+            ]
+          }
+        },
+        {
+          "say": "이 물이 강으로 모여 국경을 넘으면, 산이 거의 없는 평평한 땅이 나와요. 물은 갈 곳을 잃고 넓게 퍼집니다.",
+          "image": "File:Goyain river Meghalaya India.jpg",
+          "where": "방글라데시 국경 근처의 강 · 2008년 6월",
+          "cuts": [
+            {
+              "image": "File:First view of Bangladesh (9764283504).jpg",
+              "where": "인도와 방글라데시 국경의 강 · 2013년 9월"
+            },
+            {
+              "image": "File:A Partial View of Jaflong-1.JPG",
+              "where": "방글라데시 실헷 자플롱 · 2009년 6월"
+            }
+          ]
+        },
+        {
+          "say": "2022년 6월, 체라푼지에는 하루에 972밀리미터가 왔습니다. 서울에 여덟 달 동안 올 비예요.",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 25.2,
+              "lon": 91.7,
+              "span": 1.2
+            },
+            "pins": [
+              {
+                "name": "체라푼지",
+                "lat": 25.28,
+                "lon": 91.72
+              }
+            ],
+            "label": "하루에 972mm (2022년 6월 17일 발표)"
+          }
+        },
+        {
+          "say": "사흘 동안 온 비를 합치면 2,500밀리미터쯤. 그 물이 아래쪽 실헷 지방을 덮쳤어요. 사람들이 지붕 위로 피했고, 400만 명쯤이 피해를 봤습니다.",
+          "image": "File:Disasters cause loss of life and livlihoods (10693020313).jpg",
+          "where": "홍수 때 가축 먹이를 구하는 사람 · 방글라데시 2011년",
+          "cuts": [
+            {
+              "image": "File:Aerial view of flooded settlements in Bangladesh.jpg",
+              "where": "물에 잠긴 방글라데시 마을 · 2024년 8월"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "약 400만 명",
+            "label": "2022년 실헷 지방 홍수 피해"
+          }
+        },
+        {
+          "say": "위성으로 보면 잘 보여요. 산 바로 아래의 검푸른 부분이 모두 물에 잠긴 땅입니다. 해마다 우기가 되면 거대한 호수가 생겨요.",
+          "image": "File:Flooding in Bangladesh (MODIS 2025-06-11).jpg",
+          "where": "NASA 위성 · 2025년 6월, 검푸른 곳이 물"
+        },
+        {
+          "say": "위에서는 물이 없어서 겨울을 걱정하고, 아래에서는 물이 넘쳐서 여름을 걱정합니다. 같은 비인데 말이에요.",
+          "image": "File:Learning to live with floods (10708059805).jpg",
+          "where": "물에 잠긴 들에서 낚시하는 사람 · 방글라데시 2012년",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 24.9,
+              "lon": 91.7,
+              "span": 3.2
+            },
+            "pins": [
+              {
+                "name": "겨울에 물 부족",
+                "lat": 25.28,
+                "lon": 91.72
+              },
+              {
+                "name": "여름에 홍수",
+                "lat": 24.75,
+                "lon": 91.4
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "양동이를 들고 골짜기로",
+      "lines": [
+        {
+          "say": "겨울의 하루를 따라가 볼게요. 2016년에 나온 현지 취재를 보면, 11월부터 3월까지 수도는 하루에 몇 시간만 나왔어요.",
+          "image": "File:Khasi Lady in a Kitchen.jpg",
+          "where": "카시족 부엌을 보여 주는 사진 · 2019년",
+          "chart": {
+            "kind": "number",
+            "value": "11월~3월",
+            "label": "물이 모자란 다섯 달"
+          }
+        },
+        {
+          "say": "물이 나오면 다들 달려가 양동이를 채웁니다. 모자라면 언덕 아래 샘까지 걸어가요. 빨래와 목욕을 하러 골짜기로 내려가는 사람도 많았습니다.",
+          "image": "File:Khasi Traditional attire with a Khoh.jpg",
+          "where": "카시족 전통 옷과 바구니 · 2024년"
+        },
+        {
+          "say": "한 주민은 집 근처의 새는 수도관 밑에 양동이를 받쳐 두었어요. 그래도 부족하면 마지막 방법이 물차였습니다.",
+          "image": "File:Driving thru the rains (995639269).jpg",
+          "where": "자료 사진 · 인도의 빗길"
+        },
+        {
+          "say": "그런데 이제는 샘까지 말라 가요. 메갈라야에는 샘이 5만 5천 곳 넘게 있는데, 절반 가까이가 말랐거나 물이 크게 줄었습니다.",
+          "image": "File:The clear water of Dawki (Unsplash).jpg",
+          "where": "메갈라야 다우키의 강 · 2017년 1월",
+          "chart": {
+            "kind": "number",
+            "value": "절반 가까이",
+            "label": "말랐거나 물이 크게 줄어든 메갈라야의 샘"
+          }
+        },
+        {
+          "say": "비도 줄고 있어요. 인도 연구진이 119년 치 기록을 살펴보니, 1973년 뒤로 이 지역의 비가 줄어드는 흐름이 뚜렷했습니다. 바다 온도가 바뀌고 숲이 준 영향으로 봐요.",
+          "image": "File:NOAA20.VIISRS.true.daily.20190811.color.India.Bangladesch.full res.png",
+          "where": "NOAA 위성 · 2019년 8월 우기의 인도",
+          "chart": {
+            "kind": "number",
+            "value": "119년",
+            "label": "연구진이 살펴본 비 기록"
+          }
+        },
+        {
+          "say": "그리고 2026년, 기록이 깨졌습니다. 그해 여름 인도 동북부에는 1901년 이후 가장 적은 비가 왔어요. 체라푼지의 비도 평년보다 36퍼센트 적었습니다.",
+          "image": "File:Mawsynram, India (ASTER).jpg",
+          "where": "NASA 위성 · 마우신람",
+          "chart": {
+            "kind": "bars",
+            "title": "체라푼지 6~9월 비",
+            "items": [
+              {
+                "label": "평년",
+                "value": 8301,
+                "text": "8,301mm"
+              },
+              {
+                "label": "2026년",
+                "value": 5277,
+                "text": "5,277mm"
+              }
+            ]
+          }
+        },
+        {
+          "say": "5천 밀리미터면 그래도 서울의 3년 치가 넘어요. 그런데도 물이 모자랍니다. 문제는 비의 양이 아니라는 뜻이에요.",
+          "image": "File:Lyngksiar Falls.jpg",
+          "where": "링크시아르 폭포 · 2025년 6월"
+        }
+      ]
+    },
+    {
+      "title": "비를 붙잡는 방법",
+      "lines": [
+        {
+          "say": "그럼 어떻게 해야 할까요? 가장 먼저 한 일은 새 수도였어요. 2021년에 폭포 위쪽 물줄기를 끌어오는 시설을 열었습니다.",
+          "image": "File:Lyngksiar route in Sohra Meghalaya.jpg",
+          "where": "체라푼지 링크시아르 폭포 가는 길 · 2015년 10월",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 25.3,
+              "lon": 91.72,
+              "span": 0.7
+            },
+            "pins": [
+              {
+                "name": "체라푼지",
+                "lat": 25.28,
+                "lon": 91.72
+              }
+            ],
+            "label": "마을과 주변 12곳에 물을"
+          }
+        },
+        {
+          "say": "마을과 주변 12곳, 2만 3천 명 가까이에게 물을 보내겠다는 계획이었어요. 하지만 물줄기가 마르면 수도도 약해집니다.",
+          "image": "File:Cavern Flow.jpg",
+          "where": "메갈라야의 틀라이 폭포 · 2018년 10월",
+          "chart": {
+            "kind": "number",
+            "value": "22,943명",
+            "label": "새 수도가 물을 보내려는 사람"
+          }
+        },
+        {
+          "say": "그래서 요즘은 샘을 되살리는 데 힘을 쏟아요. 비탈에 나무를 심고, 물이 천천히 스며들 자리를 만듭니다. 땅에 저금통을 다시 만들어 주는 거예요.",
+          "image": "File:Dark blue clouds and rain around mountain valleys (India, 2017).jpg",
+          "where": "자료 사진 · 인도 산골짜기에 내리는 비"
+        },
+        {
+          "say": "빗물을 바로 받아 두는 방법도 있죠. 지붕에 떨어진 비를 탱크에 모으는 겁니다. 한 주민은 이렇게 말했어요. 그런 걸 배운 적이 없었는데, 이제는 어쩔 수 없다고요.",
+          "image": "File:Rain Water storage.JPG",
+          "where": "자료 사진 · 인도의 빗물 저장 탱크"
+        },
+        {
+          "say": "그럴 만도 해요. 넘치도록 오는 비를 모아 둬야 한다고, 누가 생각했겠어요?",
+          "image": "File:Rain Water storage.JPG",
+          "where": "자료 사진 · 인도의 빗물 저장 탱크"
+        }
+      ]
+    },
+    {
+      "title": "비와 함께 사는 법을 아는 사람들",
+      "lines": [
+        {
+          "say": "사실 이곳 카시족 사람들은 비를 다루는 놀라운 기술을 갖고 있어요. 살아 있는 나무로 다리를 키우는 겁니다.",
+          "image": "File:Double Decker Root Bridge, Nongriat.jpg",
+          "where": "농그리앗 마을의 이층 뿌리 다리 · 2018년"
+        },
+        {
+          "say": "나무다리는 비에 금방 썩어 버리죠. 그래서 고무나무 뿌리를 개울 건너편으로 이끌어, 서로 얽히며 자라게 해요. 건널 수 있을 때까지 10년에서 15년이 걸립니다.",
+          "image": "File:Living bridge formed of the aërial roots (33071614871).jpg",
+          "where": "1850년대 책에 실린 뿌리 다리",
+          "chart": {
+            "kind": "number",
+            "value": "10~15년",
+            "label": "뿌리 다리 하나를 키우는 시간"
+          }
+        },
+        {
+          "say": "대신 한번 자리를 잡으면 시간이 갈수록 튼튼해져요. 어른 50명이 한꺼번에 건너는 다리도 있고, 200년쯤 됐다고 보는 다리도 있습니다.",
+          "image": "File:Umkar Living Root Bridge.jpg",
+          "where": "움카르의 뿌리 다리",
+          "cuts": [
+            {
+              "image": "File:Double Decker Root Bridge, Nongriat.jpg",
+              "where": "농그리앗 마을의 이층 뿌리 다리 · 2018년"
+            }
+          ]
+        },
+        {
+          "say": "자, 처음 질문으로 돌아가 볼게요. 비가 11미터나 오는 마을이 왜 물을 사 먹을까요?",
+          "image": "File:Nohkalikai Fall.jpg",
+          "where": "노칼리카이 폭포 · 2012년 5월",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 25.4,
+              "lon": 91.6,
+              "span": 4
+            },
+            "areas": ["IND:Meghalaya"],
+            "pins": [
+              {
+                "name": "체라푼지",
+                "lat": 25.28,
+                "lon": 91.72
+              }
+            ],
+            "label": "왜 목이 마를까요?"
+          }
+        },
+        {
+          "say": "비는 여름에 몰리고, 땅은 기울어진 바위이고, 물을 잡아 줄 흙과 나무는 사라졌기 때문이에요. 물은 얼마나 오느냐보다, 얼마나 머무느냐가 중요했던 겁니다.",
+          "image": "File:Cavern Flow.jpg",
+          "where": "메갈라야의 틀라이 폭포 · 2018년 10월",
+          "cuts": [
+            {
+              "image": "File:Caving adventures in Meghalaya India.jpg",
+              "where": "메갈라야의 석회암 동굴 · 2008년"
+            }
+          ]
+        },
+        {
+          "say": "다리 하나를 위해 15년을 기다리는 사람들이라면, 샘이 돌아올 때까지도 기다릴 수 있지 않을까요?",
+          "image": "File:Arwah Cave.jpg",
+          "where": "메갈라야 아르와 동굴"
+        },
+        {
+          "say": "여러분이 이 마을 이장이라면 무엇부터 하시겠어요? 빗물 탱크일까요, 나무 심기일까요? 댓글로 알려 주세요.",
+          "image": "File:Goyain river Meghalaya India.jpg",
+          "where": "방글라데시 국경 근처의 강 · 2008년 6월"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, Cherrapunji (월별 강수량 1991~2020)",
+      "url": "https://en.wikipedia.org/wiki/Cherrapunji"
+    },
+    {
+      "title": "Wikipedia, Mawsynram",
+      "url": "https://en.wikipedia.org/wiki/Mawsynram"
+    },
+    {
+      "title": "Wikipedia, Seoul (월별 강수량 1991~2020)",
+      "url": "https://en.wikipedia.org/wiki/Seoul"
+    },
+    {
+      "title": "Sajal Nag, Rain, Rain, Come Again (RCC Perspectives, 2015)",
+      "url": "https://environmentandsociety.org/sites/default/files/2015_3_nag_cs.pdf"
+    },
+    {
+      "title": "Al Jazeera, World's wettest place suffers water shortage (2016)",
+      "url": "https://www.aljazeera.com/indepth/features/2016/01/india-worlds-wettest-place-suffers-water-shortage-160103073018896.html"
+    },
+    {
+      "title": "Resilience, Water everywhere but none to drink (2004)",
+      "url": "https://www.resilience.org/stories/2004-09-20/india-water-everwhere-none-drink/"
+    },
+    {
+      "title": "India Water Portal, Why the wettest hills of India are running dry (2026)",
+      "url": "https://www.indiawaterportal.org/climate-change/why-the-wettest-hills-of-india-are-running-dry-the-changing-water-story-of-meghalaya"
+    },
+    {
+      "title": "Mongabay India, 119년 강수 기록 연구 (2021)",
+      "url": "https://india.mongabay.com/2021/02/monitoring-rainfall-changes-in-worlds-wettest-place/"
+    },
+    {
+      "title": "Northeast Now, 2026년 메갈라야 몬순",
+      "url": "https://nenow.in/environment/a-dry-monsoon-in-indias-rainiest-region-meghalaya-exposes-northeasts-2026-rainfall-paradox.html"
+    },
+    {
+      "title": "EastMojo, 1901년 이후 가장 마른 몬순 (2026)",
+      "url": "https://eastmojo.com/premium/2026/10/17/northeast-and-east-india-just-recorded-the-driest-monsoon-since-1901/"
+    },
+    {
+      "title": "India Today NE, 메갈라야의 샘과 경제조사 (2026)",
+      "url": "https://www.indiatodayne.in/meghalaya/story/economic-survey-flags-shrinking-springs-in-meghalaya-backs-community-led-water-security-push-1338631-2026-01-30"
+    },
+    {
+      "title": "Prothom Alo, 실헷 홍수와 체라푼지 폭우 (2022)",
+      "url": "https://en.prothomalo.com/bangladesh/devastating-floods-hit-sylhet-after-highest-rainfall-in-122-years-in-cherrapunji"
+    },
+    {
+      "title": "Global Voices, 방글라데시 북동부 홍수 (2022)",
+      "url": "https://globalvoices.org/2022/06/29/climate-change-and-rapid-urbanization-blamed-for-the-worst-flood-in-over-a-century-in-northern-bangladesh"
+    },
+    {
+      "title": "Hub News, Greater Sohra Water Supply Scheme (2021)",
+      "url": "https://hubnetwork.in/amit-shah-launches-greater-sohra-water-supply-scheme-to-provide-drinking-water-to-22943-people"
+    },
+    {
+      "title": "Wikipedia, Living root bridge",
+      "url": "https://en.wikipedia.org/wiki/Living_root_bridge"
+    },
+    {
+      "title": "Wikipedia, Nohkalikai Falls",
+      "url": "https://en.wikipedia.org/wiki/Nohkalikai_Falls"
+    },
+    {
+      "title": "인도 주 경계: DataMeet India community (CC BY 2.5 IN)",
+      "url": "https://projects.datameet.org/maps/states/"
+    }
+  ]
+}
