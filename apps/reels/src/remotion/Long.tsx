@@ -297,43 +297,45 @@ export function Long({ script, track, photos }: LongProps) {
                 </div>
               </AbsoluteFill>
             )}
-            {note && (
-              <div
-                style={{
-                  position: 'absolute',
-                  top: 60,
-                  left: 70,
-                  fontFamily: FONT,
-                  fontWeight: 900,
-                  fontSize: 64,
-                  color: '#111',
-                  background: '#ffe14d',
-                  padding: '8px 26px',
-                  borderRadius: 14,
-                }}
-              >
-                {note}
-              </div>
-            )}
-            {!chapter && <Subtitle words={clip.words} text={l.text} />}
-            {credit && (
-              <div
-                style={{
-                  position: 'absolute',
-                  right: 24,
-                  top: 18,
-                  fontFamily: FONT,
-                  fontWeight: 700,
-                  fontSize: 20,
-                  color: '#fff',
-                  background: 'rgba(0,0,0,0.55)',
-                  padding: '3px 10px',
-                  borderRadius: 6,
-                }}
-              >
-                {said?.where ? `${said.where} · ${credit}` : credit}
-              </div>
-            )}
+            <Sequence durationInFrames={Math.max(1, dur - Math.round(FADE * fps))} layout="none">
+              {note && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: 60,
+                    left: 70,
+                    fontFamily: FONT,
+                    fontWeight: 900,
+                    fontSize: 64,
+                    color: '#111',
+                    background: '#ffe14d',
+                    padding: '8px 26px',
+                    borderRadius: 14,
+                  }}
+                >
+                  {note}
+                </div>
+              )}
+              {!chapter && <Subtitle words={clip.words} text={l.text} />}
+              {credit && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    right: 24,
+                    top: 18,
+                    fontFamily: FONT,
+                    fontWeight: 700,
+                    fontSize: 20,
+                    color: '#fff',
+                    background: 'rgba(0,0,0,0.55)',
+                    padding: '3px 10px',
+                    borderRadius: 6,
+                  }}
+                >
+                  {said?.where ? `${said.where} · ${credit}` : credit}
+                </div>
+              )}
+            </Sequence>
           </Sequence>
         );
       })}
