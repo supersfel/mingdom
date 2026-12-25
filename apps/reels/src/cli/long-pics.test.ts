@@ -68,3 +68,12 @@ it('lists a category without the search server, which is often too busy (#810)',
   ]);
   expect(asked[1]!.searchParams.get('titles')).toBe('File:A.jpg');
 });
+
+it('does not take an error inside a 200 reply for "no photos" (#810)', async () => {
+  vi.stubGlobal('fetch', async (url: string) =>
+    Response.json(
+      url.includes('list=search') ? found : { error: { code: 'maxlag', info: 'Waiting' } },
+    ),
+  );
+  await expect(findLongPics('x')).rejects.toThrow('Waiting');
+});

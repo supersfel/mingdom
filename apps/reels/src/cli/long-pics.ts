@@ -45,7 +45,9 @@ export async function findLongPics(q: string, n = 30): Promise<string[]> {
   for (let i = 0; i < titles.length; i += MAX_TITLES) {
     const reply = await wiki(commonsUrl(titles.slice(i, i + MAX_TITLES).join('|')));
     if (!reply.ok) throw new Error(`사진 정보를 못 받았어요 (${reply.status})`);
-    for (const [title, photo] of pickAllCommons(await reply.json())) found.set(title, photo);
+    const json = (await reply.json()) as SearchReply;
+    if (json.error) throw new Error(`사진 정보를 못 받았어요: ${json.error.info ?? ''}`);
+    for (const [title, photo] of pickAllCommons(json)) found.set(title, photo);
   }
   return titles.flatMap((t) => {
     const p = found.get(t);
