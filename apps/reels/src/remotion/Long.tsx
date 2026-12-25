@@ -19,6 +19,7 @@ import {
   type LongScript,
   type MapStop,
 } from '../long/long.ts';
+import { CHART_COLORS, SHADE, shadeOf } from '../long/shade.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { FONT } from './fonts.ts';
@@ -178,8 +179,7 @@ function ChapterCard({ index, title }: { index: number; title: string }) {
   );
 }
 
-const GOLD = '#ffd46b';
-const DIM = '#b9b5a8';
+const { gold: GOLD, dim: DIM } = CHART_COLORS;
 
 /** The world from above, with the way between the stops drawing itself. */
 function WorldMap({ stops, file, credit }: { stops: MapStop[]; file: string; credit: string }) {
@@ -273,14 +273,14 @@ function WorldMap({ stops, file, credit }: { stops: MapStop[]; file: string; cre
 }
 
 /** Over the line's own picture, darkened enough for every colour here to read. */
-function Chart({ chart: c }: { chart: Exclude<LongChart, { kind: 'map' }> }) {
+function Chart({ chart: c }: { chart: Exclude<LongChart, { kind: 'map' | 'region' }> }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const k = interpolate(frame / fps, [0, 0.6], [0, 1], { extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill
       style={{
-        background: 'rgba(8,9,12,0.86)',
+        background: `rgba(${SHADE.join(',')},${shadeOf(c.kind)})`,
         justifyContent: 'center',
         padding: '0 160px 150px',
         fontFamily: FONT,
