@@ -1,7 +1,7 @@
 /**
  * Long-form knowledge video (#767): script JSON → Commons photos + calm narration → 16:9 mp4,
  * cover still and a YouTube description with chapters, sources and photo credits.
- *   pnpm --filter reels long:make <script.json> [outDir] [--draft] [--look] [--at 0,2.5,5]
+ *   pnpm --filter reels long:make <script.json> [outDir] [--draft] [--look] [--shots] [--at 0,2.5,5]
  */
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
@@ -19,6 +19,7 @@ import {
   WORLD,
   type LongScript,
 } from '../long/long.ts';
+import { shotTimes } from '../long/shot-times.ts';
 import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
 import { coverClash } from '../long/cover.ts';
 import { eachLimit, keep, lazyEach } from '../long/keep.ts';
@@ -186,12 +187,13 @@ const LOOKS = 24;
 
 /**
  * `draft` skips the length/chapter/source minimums, to try the look on a short sample.
- * `look` saves still frames instead of the half-hour render, to check pictures first; `at` picks the seconds.
+ * `look` saves still frames instead of the half-hour render, to check pictures first; `at` picks the seconds
+ * and `shots` takes one per picture.
  */
 export async function makeLong(
   s: LongScript,
   dir: string,
-  opts: { draft?: boolean; look?: boolean; at?: number[] } = {},
+  opts: { draft?: boolean; look?: boolean; shots?: boolean; at?: number[] } = {},
 ) {
   const errs = [...checkLong(s), ...repeatErrors(s)].filter(
     (e) => !opts.draft || !/^(길이가|챕터가|참고 자료가|\d+단계)/.test(e),
@@ -211,12 +213,13 @@ export async function makeLong(
   ].join('\n');
   // Too long for YouTube is known before the ten-minute render, not at upload time (#823).
   if (!opts.draft) longMetadata(s, desc);
-  if (opts.look || opts.at) {
+  if (opts.look || opts.shots || opts.at) {
     const charts = s.chapters.flatMap((c, ci) =>
       c.lines.flatMap((l, li) => (l.chart ? [`c${ci}l${li}`] : [])),
     );
     const at =
       opts.at?.filter((x) => x >= 0 && x < track.duration) ??
+      (opts.shots ? [...(s.cover ? [COVER_READY] : []), ...shotTimes(s, track.clips)] : null) ??
       [
         ...(s.cover ? [1, 2, Math.ceil(COVER_READY), 7] : []),
         ...Array.from({ length: LOOKS }, (_, i) => (track.duration * (i + 0.5)) / LOOKS),
@@ -261,6 +264,7 @@ if (process.argv[1]?.endsWith('long-make.ts')) {
   const r = await makeLong(s, resolve(rest[0] ?? 'out/long'), {
     draft: process.argv.includes('--draft'),
     look: process.argv.includes('--look'),
+    shots: process.argv.includes('--shots'),
     ...(at && { at }),
   });
   console.log(`${r.out} (${r.minutes.toFixed(1)}분)`);
