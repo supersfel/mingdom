@@ -1,10 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { contrast } from '../theme.ts';
 import type { LongScript } from './long.ts';
 import {
+  backdrop,
   checkTeaser,
   countUp,
   episodeId,
+  GOLD,
   teaserBlock,
   teaserMetadata,
   teaserWaitMs,
@@ -48,6 +51,21 @@ describe('a Short that leads to the long video (#833)', () => {
   it('marks words that are really in the headline', () => {
     const t = { ...teaser, head: { text: '바다', mark: '하늘' } };
     expect(checkTeaser(t, episode).join()).toMatch(/강조/);
+  });
+});
+
+describe('the colour behind the headline and the captions', () => {
+  it.each(names)('%s stays readable at every step', (f) => {
+    const { ladder } = read<LongScript>(f);
+    for (let shade = 0; shade <= 1; shade += 0.05)
+      for (const c of backdrop(ladder?.colors, shade))
+        for (const ink of ['#ffffff', GOLD])
+          expect(contrast(ink, c), `${ink} on ${c}`).toBeGreaterThanOrEqual(4.5);
+  });
+  it('is still brighter low in the sky than in space', () => {
+    const { ladder } = read<LongScript>('20261226-sky.json');
+    const [low, space] = [0.12, 1].map((shade) => backdrop(ladder?.colors, shade)[0]);
+    expect(contrast(low!, space!)).toBeGreaterThan(2);
   });
 });
 

@@ -3,7 +3,9 @@
  * real surprises on the way, and one question only the long video answers. Shorts get ~1,000 views
  * here while a new long video gets almost none, so this is how viewers find it.
  */
+import { contrast } from '../theme.ts';
 import { UPLOAD_GAP_MS, type Privacy, type UploadMetadata } from '../youtube.ts';
+import { colorAt } from './ladder.ts';
 import { shotsOf, type LongPicture, type LongScript } from './long.ts';
 
 export interface TeaserLine extends LongPicture {
@@ -60,6 +62,28 @@ export function checkTeaser(t: Teaser, episode: LongScript): string[] {
   if (sec < SECONDS.min || sec > SECONDS.max)
     errs.push(`길이가 ${SECONDS.min}~${SECONDS.max}초여야 해요 (약 ${Math.round(sec)}초)`);
   return errs;
+}
+
+export const GOLD = '#ffcf4a';
+/** Contrast of the gold words (the white ones are always above it). */
+const READABLE = 4.5;
+
+const toHex = (rgb: number[]) =>
+  `#${rgb.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+
+/**
+ * The two ends of the gradient behind the headline and the captions: the world's colour at this
+ * step, dimmed only as far as the words need. A daytime sky hid the gold numbers (#842).
+ */
+export function backdrop(colors: [string, string] | undefined, shade: number): [string, string] {
+  if (!colors) return ['#0b1020', '#0b1020'];
+  return [-0.1, 0.25].map((d) => {
+    let rgb = colorAt(colors, Math.min(1, Math.max(0, shade + d)))
+      .match(/\d+/g)!
+      .map(Number);
+    while (contrast(GOLD, toHex(rgb)) < READABLE) rgb = rgb.map((v) => v * 0.96);
+    return toHex(rgb);
+  }) as [string, string];
 }
 
 const NUMBER = /^([\d,]+(?:\.\d+)?)(\D*)$/;

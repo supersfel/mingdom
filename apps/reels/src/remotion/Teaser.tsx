@@ -8,9 +8,9 @@ import {
   staticFile,
   useVideoConfig,
 } from 'remotion';
-import { colorAt, downScreen, shadeAt, type Ladder } from '../long/ladder.ts';
+import { downScreen, shadeAt, type Ladder } from '../long/ladder.ts';
 import { highlightParts, subtitleChunks } from '../long/long.ts';
-import { countUp, type Teaser } from '../long/teaser.ts';
+import { backdrop, countUp, GOLD, type Teaser } from '../long/teaser.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { SAFE, VIDEO } from '../video.ts';
@@ -24,7 +24,6 @@ export interface TeaserProps {
   [key: string]: unknown;
 }
 
-const GOLD = '#ffcf4a';
 const SHADOW = '0 4px 18px rgba(0,0,0,0.85)';
 const PHOTO = { top: 450, height: 850 } as const;
 const BAR = { left: 44, top: PHOTO.top + 50, height: PHOTO.height - 100, width: 22 } as const;
@@ -60,8 +59,7 @@ export function TeaserVideo({ teaser, ladder, track, photos }: TeaserProps) {
   const level = at(before) + (at(step) - at(before)) * k;
   // The opening shows the bottom we are heading for, so it is dark there too.
   const shade = ladder && step !== undefined ? shadeAt(ladder, level) : 1;
-  const color = (d: number) =>
-    ladder?.colors ? colorAt(ladder.colors, Math.min(1, Math.max(0, shade + d))) : '#0b1020';
+  const [near, far] = backdrop(ladder?.colors, shade);
   // The first frame is what the feed shows: its caption is there from the start.
   const chunks = subtitleChunks(clip.words, line.say, 13);
   const chunk = chunks.findLast((c) => since >= c.start) ?? chunks[0];
@@ -70,7 +68,7 @@ export function TeaserVideo({ teaser, ladder, track, photos }: TeaserProps) {
   return (
     <AbsoluteFill
       style={{
-        background: `linear-gradient(${ladder?.up ? 0 : 180}deg, ${color(-0.1)}, ${color(0.25)})`,
+        background: `linear-gradient(${ladder?.up ? 0 : 180}deg, ${near}, ${far})`,
       }}
     >
       <div
