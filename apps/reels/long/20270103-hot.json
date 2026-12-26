@@ -1,0 +1,1305 @@
+{
+  "title": "온도를 끝까지 올리면 벌어지는 일 (해보다 뜨거워지는 곳은 대전에 있다)",
+  "hook": "해의 한가운데보다 뜨거워지는 곳이, 대전에 있습니다.",
+  "ask": "당신이라면 어디까지 올려 보시겠습니까? 127도의 방, 해의 한가운데, 우주의 처음 중 하나만 댓글로 골라 주십시오.",
+  "cover": {
+    "photo": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 171-304 5-15-2024 0847UT).png",
+    "at": "left",
+    "big": ["1억℃", "대전"],
+    "small": "해의 한가운데보다 뜨겁다"
+  },
+  "ladder": {
+    "title": "온도",
+    "up": true,
+    "colors": ["#3a1c14", "#2a0c12"],
+    "steps": [
+      {
+        "value": "36.5℃",
+        "label": "당신의 체온",
+        "level": 0
+      },
+      {
+        "value": "53.6℃",
+        "label": "은빛 개미",
+        "level": 0.08
+      },
+      {
+        "value": "121℃",
+        "label": "끓는 생물",
+        "level": 0.16
+      },
+      {
+        "value": "127℃",
+        "label": "사람의 방",
+        "level": 0.24
+      },
+      {
+        "value": "457℃",
+        "label": "금성",
+        "level": 0.33
+      },
+      {
+        "value": "1,150℃",
+        "label": "용암",
+        "level": 0.42
+      },
+      {
+        "value": "4,000℃",
+        "label": "마지막 고체",
+        "level": 0.51
+      },
+      {
+        "value": "3만℃",
+        "label": "번개",
+        "level": 0.6
+      },
+      {
+        "value": "1,500만℃",
+        "label": "해의 속",
+        "level": 0.7
+      },
+      {
+        "value": "1억℃",
+        "label": "대전",
+        "level": 0.8
+      },
+      {
+        "value": "1,000억℃",
+        "label": "별의 죽음",
+        "level": 0.9
+      },
+      {
+        "value": "5조℃",
+        "label": "가장 뜨거움",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "미국 에너지부: 은빛 개미의 털",
+      "url": "https://www.energy.gov/node/4202935"
+    },
+    {
+      "title": "위키백과: 스트레인 121",
+      "url": "https://en.wikipedia.org/wiki/Strain_121"
+    },
+    {
+      "title": "퍼블릭 도메인 리뷰: 뜨거운 방 실험 (1775)",
+      "url": "https://publicdomainreview.org/collection/experiments-and-observations-in-a-heated-room-1774/"
+    },
+    {
+      "title": "기네스: 금성에서 가장 오래 버틴 탐사선",
+      "url": "https://www.guinnessworldrecords.com/world-records/78367-longest-time-survived-on-venus-by-a-spacecraft"
+    },
+    {
+      "title": "위키백과: 하프늄 탄질화물",
+      "url": "https://en.wikipedia.org/wiki/Hafnium_carbonitride"
+    },
+    {
+      "title": "미국 기상청: 번개의 온도",
+      "url": "https://www.weather.gov/safety/lightning-temperature"
+    },
+    {
+      "title": "미국 폭풍연구소: 번개의 굵기",
+      "url": "https://www.nssl.noaa.gov/education/svrwx101/lightning/faq/"
+    },
+    {
+      "title": "위키백과: 해의 핵",
+      "url": "https://en.wikipedia.org/wiki/Solar_core"
+    },
+    {
+      "title": "유로뉴스: 케이스타 48초 (2024)",
+      "url": "https://www.euronews.com/2024/04/04/koreas-artificial-sun-achieves-a-record-48-seconds-at-100-million-degrees-why-does-it-matt"
+    },
+    {
+      "title": "도쿄대: 카미오칸데와 초신성",
+      "url": "https://www-sk.icrr.u-tokyo.ac.jp/en/news/detail/272"
+    },
+    {
+      "title": "기네스: 사람이 만든 가장 높은 온도",
+      "url": "https://www.guinnessworldrecords.com/world-records/highest-man-made-temperature"
+    },
+    {
+      "title": "브룩헤이븐: 완벽한 액체 (2005)",
+      "url": "https://www.bnl.gov/newsroom/news.php?a=110303"
+    },
+    {
+      "title": "세른 쿠리어: 납 충돌의 온도",
+      "url": "https://cerncourier.com/a/dielectrons-take-the-temperature-of-pb-pb-collisions/"
+    },
+    {
+      "title": "PBS 노바: 가장 뜨거운 온도",
+      "url": "https://www.pbs.org/wgbh/nova/article/absolute-hot/"
+    },
+    {
+      "title": "사이언스 포커스: 사람의 몸을 이루는 것",
+      "url": "https://www.sciencefocus.com/the-human-body/what-is-the-human-body-made-of"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "다이얼을 올리다",
+      "lines": [
+        {
+          "say": "정말입니다. 그런데 그곳도, 오늘 갈 길의 끝은 아닙니다.",
+          "image": "File:59254-Daejon.jpg",
+          "where": "대전 이응노미술관",
+          "cuts": [
+            {
+              "image": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 171-304 5-15-2024 0847UT).png",
+              "where": "해 · NASA"
+            }
+          ]
+        },
+        {
+          "say": "가는 길에 당신은, 소독기 안에서 태평하게 불어나는 생물을 만납니다.",
+          "image": "File:Autoclave. Museo Médico de la Lepra.jpg",
+          "where": "옛 고압 소독기 · 병원 박물관",
+          "cuts": [
+            {
+              "image": "File:Cheminée hydrothermale active (Ifremer 00702-81415).jpg",
+              "where": "바다 밑 뜨거운 굴뚝 · 대서양"
+            }
+          ]
+        },
+        {
+          "say": "스테이크가 익는 방에, 멀쩡히 앉아 있는 신사들도 만납니다.",
+          "image": "File:Mortimer - Captain James Cook, Sir Joseph Banks, Lord Sandwich, Dr Daniel Solander and Dr John Hawkesworth.jpg",
+          "where": "탐험가 뱅크스와 솔란더 · 18세기 그림",
+          "cuts": [
+            {
+              "image": "File:Backcountry cooking on Matanuska Glacier, Alaska (29186024705).jpg",
+              "where": "자료 사진 · 스테이크"
+            }
+          ]
+        },
+        {
+          "say": "그리고 맨 끝에서, 뜻밖의 것을 만납니다. 당신 자신입니다.",
+          "image": "File:2016 366 38 Reach (24255197734).jpg",
+          "where": "자료 사진",
+          "cuts": [
+            {
+              "image": "File:Bedford, United Kingdom (Unsplash).jpg",
+              "where": "자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "36.5도. 당신의 체온입니다. 손에는 다이얼이 하나 있습니다.",
+          "step": 0,
+          "image": "File:Temperature.jpg",
+          "where": "체온계",
+          "cuts": [
+            {
+              "image": "File:Mercury medical thermometer.jpg",
+              "where": "체온계"
+            }
+          ]
+        },
+        {
+          "say": "규칙은 하나입니다. 멈추라고 할 때까지, 계속 올립니다.",
+          "image": "File:Tungsten filament in an incandescent light.JPG",
+          "where": "전구 속 텅스텐",
+          "cuts": [
+            {
+              "image": "File:Creeping Hot (49818375707).jpg",
+              "where": "흐르는 용암"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "한낮에만 나오는 개미",
+      "lines": [
+        {
+          "say": "53.6도. 사하라의 한낮입니다. 모래는 이보다 더 뜨겁습니다. 70도까지 달아오르죠.",
+          "step": 1,
+          "image": "File:Erg Chebbi, Sahara Desert, Morocco, 摩洛哥 - 49678271948.jpg",
+          "where": "사하라 · 모로코",
+          "cuts": [
+            {
+              "image": "File:Erg Chebbi, Sahara Desert, Morocco, 摩洛哥 - 49669558287.jpg",
+              "where": "사하라 · 모로코"
+            }
+          ]
+        },
+        {
+          "say": "도마뱀도 그늘로 숨는 시간. 그런데 땅에서, 은빛 점들이 쏟아져 나옵니다.",
+          "image": "File:Erg Chebbi, Sahara Desert, Morocco, 摩洛哥.jpg",
+          "where": "사하라 · 모로코",
+          "cuts": [
+            {
+              "image": "File:Cataglyphis emeryi - Askar Akhmedov - 327614384.jpeg",
+              "where": "은빛 개미의 친척"
+            }
+          ]
+        },
+        {
+          "say": "개미입니다. 일부러 이 시간을 골라 나왔습니다. 더위에 쓰러진 벌레를 주우러 온 겁니다.",
+          "image": "File:Cataglyphis emeryi - Askar Akhmedov - 327614384.jpeg",
+          "where": "은빛 개미의 친척",
+          "cuts": [
+            {
+              "image": "File:Cataglyphis viaticoides (10.3897-BDJ.10.e83658) Figure 7.jpg",
+              "where": "은빛 개미의 친척 · 표본"
+            }
+          ]
+        },
+        {
+          "say": "오래는 못 있습니다. 몸이 53.6도를 넘으면, 개미도 끝이거든요.",
+          "image": "File:Cataglyphis viaticoides (10.3897-BDJ.10.e83658) Figure 7.jpg",
+          "where": "은빛 개미의 친척 · 표본",
+          "cuts": [
+            {
+              "image": "File:Erg Chebbi, Morocco.jpg",
+              "where": "우주에서 본 사하라 · 모로코"
+            }
+          ]
+        },
+        {
+          "say": "그래서 은빛 옷을 입었습니다. 온몸의 털이, 거울처럼 햇빛을 튕겨 냅니다.",
+          "image": "File:Camel Shadows (4803940181).jpg",
+          "where": "사하라 · 모로코",
+          "cuts": [
+            {
+              "image": "File:Erg Chebbi, Sahara Desert, Morocco, 摩洛哥 - 49666861663.jpg",
+              "where": "사하라 · 모로코"
+            }
+          ]
+        },
+        {
+          "say": "털을 깎은 개미와 견줘 봤더니, 몸이 5도 넘게 더 시원했습니다. 양산을 쓰고 뛰는 셈입니다.",
+          "image": "File:Erg Chebbi, Morocco1.jpg",
+          "where": "사하라 · 모로코",
+          "cuts": [
+            {
+              "image": "File:Erg Chebbi, Sahara Desert, Morocco, 摩洛哥 - 49647943402.jpg",
+              "where": "사하라 · 모로코"
+            }
+          ]
+        },
+        {
+          "say": "53도. 동물은 여기서 거의 다 멈춥니다. 하지만 생명은, 아직 멈추지 않습니다.",
+          "image": "File:Beetle (4803941245).jpg",
+          "where": "사하라의 딱정벌레",
+          "cuts": [
+            {
+              "image": "File:Eifuku chimneys.jpg",
+              "where": "바다 밑 하얀 굴뚝 · 에이후쿠"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "소독기 속의 생물",
+      "lines": [
+        {
+          "say": "121도. 병원에서 수술 도구를 소독하는 온도입니다.",
+          "step": 2,
+          "image": "File:Autoclave door.jpg",
+          "where": "고압 소독기의 문",
+          "cuts": [
+            {
+              "image": "File:2026-11-22 Sterilisation room aboard Gil Eannes.jpg",
+              "where": "병원선의 소독실 · 포르투갈"
+            }
+          ]
+        },
+        {
+          "say": "이 온도의 뜨거운 김 속에 넣어 두면, 살아남는 것이 없다. 다들 그렇게 믿었습니다.",
+          "image": "File:A nurse by an Autoclave (probably).jpg",
+          "where": "고압 소독기와 간호사",
+          "cuts": [
+            {
+              "image": "File:Autoclave.JPG",
+              "where": "옛 고압 소독기"
+            }
+          ]
+        },
+        {
+          "say": "2003년, 과학자들이 바다 밑 뜨거운 굴뚝에서 온 생물을 소독기에 넣어 봤습니다.",
+          "image": "File:Cheminée hydrothermale de la dorsale médio-atlantique (Ifremer 00569-68104).jpg",
+          "where": "바다 밑 뜨거운 굴뚝 · 대서양",
+          "cuts": [
+            {
+              "image": "File:Cheminées hydrothermales du site Lucky Strike (Ifremer 00577-68898).jpg",
+              "where": "바다 밑 뜨거운 굴뚝 · 대서양"
+            }
+          ]
+        },
+        {
+          "say": "뚜껑을 엽니다. 죽었을까요?",
+          "image": "File:Autoclave Laminacion de Vidrio.jpg",
+          "where": "공장의 고압 가마",
+          "cuts": [
+            {
+              "image": "File:Autoclave. Museo Médico de la Lepra.jpg",
+              "where": "옛 고압 소독기 · 병원 박물관"
+            }
+          ]
+        },
+        {
+          "say": "늘어나 있었습니다. 소독기 안에서, 새끼를 친 겁니다.",
+          "image": "File:Chimney-hires.jpg",
+          "where": "바다 밑 뜨거운 굴뚝",
+          "cuts": [
+            {
+              "image": "File:Eifuku chimneys bubbles.jpg",
+              "where": "바다 밑에서 솟는 거품 · 에이후쿠"
+            }
+          ]
+        },
+        {
+          "say": "이름도 거기서 왔습니다. 스트레인 121. 사람 몸속은 너무 추워서 자라지 못합니다. 당신에게는 해가 없죠.",
+          "image": "File:Cheminée hydrothermale sous une pluie de neige marine (Ifremer 00401-51200).jpg",
+          "where": "바다 밑 굴뚝 · 대서양",
+          "cuts": [
+            {
+              "image": "File:Eifuku bubble sampling.jpg",
+              "where": "바다 밑 거품 뜨기 · 에이후쿠"
+            }
+          ]
+        },
+        {
+          "say": "130도에서도 두 시간을 버텼습니다. 식혀 줬더니, 다시 자라기 시작했습니다.",
+          "image": "File:Active hydrothermal vent- El Gordo (OOI 234).jpg",
+          "where": "바다 밑 굴뚝 · 태평양",
+          "cuts": [
+            {
+              "image": "File:Autoclave door.jpg",
+              "where": "고압 소독기의 문"
+            }
+          ]
+        },
+        {
+          "say": "그럼 사람은 어떨까요. 설마, 이 온도에 들어가 본 사람이 있을까요?",
+          "image": "File:Le Sauna.jpg",
+          "where": "자료 사진 · 사우나",
+          "cuts": [
+            {
+              "image": "File:2026-11-22 Sterilisation room aboard Gil Eannes.jpg",
+              "where": "병원선의 소독실 · 포르투갈"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "스테이크와 신사들",
+      "lines": [
+        {
+          "say": "127도. 1775년, 영국 런던입니다. 신사 몇 명이 방 하나를 뜨겁게 달굽니다.",
+          "step": 3,
+          "image": "File:Sir Joseph Banks. Line engraving. Wellcome V0000331.jpg",
+          "where": "조지프 뱅크스 · 18세기 판화",
+          "cuts": [
+            {
+              "image": "File:Mortimer - Captain James Cook, Sir Joseph Banks, Lord Sandwich, Dr Daniel Solander and Dr John Hawkesworth.jpg",
+              "where": "탐험가 뱅크스와 솔란더 · 18세기 그림"
+            }
+          ]
+        },
+        {
+          "say": "그리고 걸어 들어갑니다. 개도 한 마리 데리고요.",
+          "image": "File:Le Sauna.jpg",
+          "where": "자료 사진 · 사우나",
+          "cuts": [
+            {
+              "image": "File:Sir Joseph Banks. Line engraving. Wellcome V0000331.jpg",
+              "where": "조지프 뱅크스 · 18세기 판화"
+            }
+          ]
+        },
+        {
+          "say": "온도계가 거짓말을 하는 걸까? 그래서 방 안에 달걀과 스테이크를 같이 놓았습니다.",
+          "image": "File:Thermometer01.jpg",
+          "where": "체온계",
+          "cuts": [
+            {
+              "image": "File:A thick ribeye steak rests on a wooden cutting board, ready for preparation.jpg",
+              "where": "자료 사진 · 날고기"
+            }
+          ]
+        },
+        {
+          "say": "20분 뒤, 달걀은 단단하게 익었습니다.",
+          "image": "File:Boiled Chicken Eggs - Kolkata 2011-03-28 2077.JPG",
+          "where": "삶은 달걀",
+          "cuts": [
+            {
+              "image": "File:Boiled Egg with Soldiers (5514568964).jpg",
+              "where": "삶은 달걀"
+            }
+          ]
+        },
+        {
+          "say": "47분 뒤, 스테이크는 익다 못해 바싹 말랐습니다. 같은 방에 들어갔던 개는 멀쩡했습니다.",
+          "image": "File:Bife de Lomo (5383969209).jpg",
+          "where": "자료 사진 · 스테이크",
+          "cuts": [
+            {
+              "image": "File:Bife argentino a la plancha • Argentine grilled steak (25488).jpg",
+              "where": "자료 사진 · 스테이크"
+            }
+          ]
+        },
+        {
+          "say": "고기는 익는데, 왜 사람은 익지 않았을까요?",
+          "image": "File:Backcountry cooking on Matanuska Glacier, Alaska (29186024705).jpg",
+          "where": "자료 사진 · 스테이크",
+          "cuts": [
+            {
+              "image": "File:Bedford, United Kingdom (Unsplash).jpg",
+              "where": "자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "가장 큰 비밀은 땀입니다. 마른 방에서는 땀이 나오자마자 날아갑니다. 날아가면서 열을 들고 가죠.",
+          "image": "File:Child's hands under flowing water from a garden faucet on a sunny day in a vibrant backyard.jpg",
+          "where": "자료 사진",
+          "cuts": [
+            {
+              "image": "File:Clean water (30313108598).jpg",
+              "where": "물 한 잔"
+            }
+          ]
+        },
+        {
+          "say": "죽은 고기는 땀을 흘리지 못합니다. 살아 있다는 건, 스스로를 식힌다는 뜻이었습니다.",
+          "image": "File:A thick ribeye steak rests on a wooden cutting board, ready for preparation.jpg",
+          "where": "자료 사진 · 날고기",
+          "cuts": [
+            {
+              "image": "File:Bife argentino a la plancha • Argentine grilled steak (25488).jpg",
+              "where": "자료 사진 · 스테이크"
+            }
+          ]
+        },
+        {
+          "say": "따라 하지는 마십시오. 이 방에 습기만 조금 있었어도, 이야기는 전혀 달랐을 겁니다.",
+          "image": "File:ITA Valle Aurina, Cadipietra, Amonti-Lunaris Wellnessresort 016.jpg",
+          "where": "자료 사진 · 사우나",
+          "cuts": [
+            {
+              "image": "File:ITA Valle Aurina, Cadipietra, Amonti-Lunaris Wellnessresort 017.jpg",
+              "where": "자료 사진 · 사우나"
+            }
+          ]
+        },
+        {
+          "say": "다이얼을 크게 돌립니다. 여기부터는, 몸을 두고 가야 합니다.",
+          "image": "File:Volcan de fuego aug 8th 2007.jpg",
+          "where": "푸에고 화산 · 과테말라",
+          "cuts": [
+            {
+              "image": "File:Magellan - artist depiction.jpg",
+              "where": "금성 탐사선 마젤란 · 상상도"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "127분",
+      "lines": [
+        {
+          "say": "457도. 이웃 행성, 금성의 땅입니다. 납을 내려놓으면, 녹아서 흐릅니다.",
+          "step": 4,
+          "image": "File:Magellan - artist depiction.jpg",
+          "where": "금성 탐사선 마젤란 · 상상도",
+          "cuts": [
+            {
+              "image": "File:V13 vg261 262.tif",
+              "where": "금성의 땅 · 베네라 13호"
+            }
+          ]
+        },
+        {
+          "say": "1982년 봄. 소련의 탐사선 하나가 여기에 내려앉습니다. 이름은 베네라입니다.",
+          "image": "File:45. Photograph of crescent Venus (22721976006).jpg",
+          "where": "초승달 모양 금성",
+          "cuts": [
+            {
+              "image": "File:Surface of Venus from Venera 13.jpg",
+              "where": "금성의 땅 · 베네라 13호"
+            }
+          ]
+        },
+        {
+          "say": "만든 사람들의 기대는 소박했습니다. 32분만 버텨 다오.",
+          "image": "File:Atlantis and Magellan (3).jpg",
+          "where": "다른 금성 탐사선 · 마젤란",
+          "cuts": [
+            {
+              "image": "File:Atlantis and Magellan (2).jpg",
+              "where": "다른 금성 탐사선 · 마젤란"
+            }
+          ]
+        },
+        {
+          "say": "바깥은 화덕, 누르는 힘은 깊은 바다 속과 비슷합니다. 안쪽에서는 소금 덩어리가 녹으며 열을 받아 냅니다.",
+          "image": "File:Expl1279 - Flickr - NOAA Photo Library.jpg",
+          "where": "바다 밑 화산",
+          "cuts": [
+            {
+              "image": "File:45. Photograph of crescent Venus (22721976006).jpg",
+              "where": "초승달 모양 금성"
+            }
+          ]
+        },
+        {
+          "say": "약속한 시간이 지났습니다. 신호가 계속 옵니다. 한 시간이 지났습니다. 아직도 옵니다.",
+          "image": "File:Atlantis and Magellan (1).jpg",
+          "where": "다른 금성 탐사선 · 마젤란",
+          "cuts": [
+            {
+              "image": "File:Atlantis and Magellan (3).jpg",
+              "where": "다른 금성 탐사선 · 마젤란"
+            }
+          ]
+        },
+        {
+          "say": "127분. 영화 한 편을 다 볼 시간이었습니다. 그동안 기계는, 제 발밑의 땅을 찍어 보냈죠.",
+          "image": "File:V13 vg261 262.tif",
+          "where": "금성의 땅 · 베네라 13호",
+          "cuts": [
+            {
+              "image": "File:Surface of Venus from Venera 13.jpg",
+              "where": "금성의 땅 · 베네라 13호"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "127분",
+            "label": "기대한 시간은 32분"
+          }
+        },
+        {
+          "say": "그리고 조용해졌습니다. 소금이 다 녹은 겁니다.",
+          "image": "File:Magellan deploy.jpg",
+          "where": "다른 금성 탐사선 · 마젤란"
+        }
+      ]
+    },
+    {
+      "title": "색이 온도계",
+      "lines": [
+        {
+          "say": "1,150도. 하와이 킬라우에아의 용암입니다. 이제 돌이 흐릅니다.",
+          "step": 5,
+          "image": "File:Kilauea Volcanic Eruption Big Island Hawaii 2018 (31212271237).jpg",
+          "where": "킬라우에아 · 2018년",
+          "cuts": [
+            {
+              "image": "File:Kilauea 1984 (50856015678).jpg",
+              "where": "킬라우에아 · 1984년"
+            }
+          ]
+        },
+        {
+          "say": "여기서는 색이 곧 온도계입니다. 검붉으면 식어 가는 돌, 주황이면 갓 나온 돌이죠.",
+          "image": "File:Creeping Hot (49818375707).jpg",
+          "where": "흐르는 용암",
+          "cuts": [
+            {
+              "image": "File:It's Just a Little Heat, That's All (15062145435).jpg",
+              "where": "용암과 연구원 · 하와이"
+            }
+          ]
+        },
+        {
+          "say": "신기한 건, 쇠도 돌도 유리도, 같은 온도에서는 대체로 비슷한 색으로 빛난다는 겁니다.",
+          "image": "File:0 Second souffleur de l'ancienne cristallerie de Boussu (1).jpg",
+          "where": "유리 만드는 사람 · 벨기에",
+          "cuts": [
+            {
+              "image": "File:Artesanía en vidrio (Unsplash).jpg",
+              "where": "불에 녹는 유리"
+            }
+          ]
+        },
+        {
+          "say": "대장장이는 온도계 없이 쇠를 다뤘습니다. 색을 읽은 거죠.",
+          "image": "File:Militärische Feldbahnschmiede im ersten Weltkrieg.jpg",
+          "where": "대장간 · 제1차 세계대전",
+          "cuts": [
+            {
+              "image": "File:Anvil, northern German type with upsetting block.jpg",
+              "where": "모루"
+            }
+          ]
+        },
+        {
+          "say": "당신도 지금 빛나고 있습니다. 다만 36도의 빛은, 눈에 보이지 않습니다. 열화상 카메라에만 보이죠.",
+          "image": "File:Mano en el espectro visible y en el infrarrojo térmico.jpg",
+          "where": "손 · 열화상 사진",
+          "cuts": [
+            {
+              "image": "File:FEMA - 30426 - Thermal Imaging for Emergency Responders Took Kit.jpg",
+              "where": "열화상 카메라"
+            }
+          ]
+        },
+        {
+          "say": "온도를 올린다는 건, 결국 더 밝은 빛이 된다는 뜻입니다. 그럼 끝까지 버티는 돌은 무엇일까요?",
+          "image": "File:Tungsten Filament.jpg",
+          "where": "전구 속 텅스텐",
+          "cuts": [
+            {
+              "image": "File:Lava Fountains and Lava Flows at Piton de la Fournaise 2016.jpg",
+              "where": "피통드라푸르네즈 화산 · 2016년"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "마지막 그릇",
+      "lines": [
+        {
+          "say": "4,000도. 쇠는 진작에 물이 됐습니다. 옛날 전구 속에서 빛나던 텅스텐마저, 녹아내렸습니다.",
+          "step": 6,
+          "image": "File:Tungsten filament in an incandescent light.JPG",
+          "where": "전구 속 텅스텐",
+          "cuts": [
+            {
+              "image": "File:Tungsten Filament.jpg",
+              "where": "전구 속 텅스텐"
+            }
+          ]
+        },
+        {
+          "say": "여기까지 버티는 고체는 손에 꼽습니다. 하프늄이라는 금속에, 탄소와 질소를 섞은 것이죠.",
+          "image": "File:Hafnium Sample 2.jpg",
+          "where": "하프늄",
+          "cuts": [
+            {
+              "image": "File:Hafnium Sample.jpg",
+              "where": "하프늄"
+            }
+          ]
+        },
+        {
+          "say": "이 재료는 먼저 컴퓨터 안에서 태어났습니다. 계산이 말했습니다. 이걸 섞으면, 가장 늦게 녹는다.",
+          "image": "File:Hafnium (Element - 72) 1.jpg",
+          "where": "하프늄 표본",
+          "cuts": [
+            {
+              "image": "File:Gold droplets on tungsten coil.jpg",
+              "where": "텅스텐 줄 · 현미경"
+            }
+          ]
+        },
+        {
+          "say": "2020년, 러시아의 연구진이 정말로 만들었습니다. 녹는 온도는 4,000도를 넘었습니다. 너무 높아서, 정확히 재지도 못했죠.",
+          "image": "File:Hafnium Sample.jpg",
+          "where": "하프늄",
+          "cuts": [
+            {
+              "image": "File:Artisan (41167399771).jpg",
+              "where": "유리 만드는 사람"
+            }
+          ]
+        },
+        {
+          "say": "그런데 여기서 문제가 생깁니다. 이제 무엇에 담아야 할까요?",
+          "image": "File:A GLASS BLOWER ENTHRALLS VISITORS TO THE CRAFTSMEN'S AREA ON BOB-LO ISLAND - NARA - 549712.jpg",
+          "where": "유리 만드는 사람 · 미국",
+          "cuts": [
+            {
+              "image": "File:A person holds a glass bowl filled with water.jpg",
+              "where": "자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "이보다 뜨거운 것을 담을 그릇은, 세상에 없습니다. 그런데도 우리는, 계속 올라갑니다.",
+          "image": "File:Bristol blue glass manufacture arp.jpg",
+          "where": "유리 만드는 사람 · 영국",
+          "cuts": [
+            {
+              "image": "File:Lava Fountains and Lava Flows at Piton de la Fournaise 2016.jpg",
+              "where": "피통드라푸르네즈 화산 · 2016년"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "하늘의 3만 도",
+      "lines": [
+        {
+          "say": "조금 더 가면 5,500도. 해의 겉입니다. 눈으로 볼 수 있는 가장 뜨거운 것, 같습니다.",
+          "image": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 304 5-15-2024 0848UT).png",
+          "where": "해 · NASA",
+          "cuts": [
+            {
+              "image": "File:Erg Chebbi, Morocco1.jpg",
+              "where": "사하라 · 모로코"
+            }
+          ]
+        },
+        {
+          "say": "아닙니다. 당신은 더 뜨거운 것을, 이미 봤습니다. 지난여름에도요.",
+          "image": "File:Dortmund 19.08.2011 19-13-04.jpg",
+          "where": "번개 · 독일 도르트문트",
+          "cuts": [
+            {
+              "image": "File:Background Storm.jpg",
+              "where": "번개"
+            }
+          ]
+        },
+        {
+          "say": "3만 도. 번개입니다. 해의 겉보다 다섯 배쯤 뜨겁습니다.",
+          "step": 7,
+          "image": "File:A great flash thunderstorm picture.jpg",
+          "where": "번개",
+          "cuts": [
+            {
+              "image": "File:Cаvin - Evening lightning (by).jpg",
+              "where": "번개"
+            }
+          ]
+        },
+        {
+          "say": "그 뜨거운 길의 폭은 겨우 손가락 두세 개. 눈 깜짝할 새에 달아올랐다가, 식어 버립니다.",
+          "image": "File:Cloud-to-ground lightning (9563316277).jpg",
+          "where": "번개",
+          "cuts": [
+            {
+              "image": "File:A great flash thunderstorm picture.jpg",
+              "where": "번개"
+            }
+          ]
+        },
+        {
+          "say": "공기는 미처 비켜날 틈이 없습니다. 그래서 터집니다. 그 소리가 천둥입니다.",
+          "image": "File:Cаvin - Evening lightning (by).jpg",
+          "where": "번개",
+          "cuts": [
+            {
+              "image": "File:Avion de tourisme par temps d'orage (14805358125).jpg",
+              "where": "번개"
+            }
+          ]
+        },
+        {
+          "say": "천둥은 구름이 부딪치는 소리가 아니었습니다. 3만 도가 지나간 자리에서, 하늘이 터지는 소리였죠.",
+          "image": "File:Dallas Texas - Night Thunderstorm-2.jpg",
+          "where": "번개 · 미국 댈러스",
+          "cuts": [
+            {
+              "image": "File:Cloud-to-ground lightning (9563316277).jpg",
+              "where": "번개"
+            }
+          ]
+        },
+        {
+          "say": "그럼 해를 이긴 걸까요? 아직 겉만 이겼습니다. 이제, 안으로 들어갑니다.",
+          "image": "File:Solar disc in HA 2015 04 06 (16882648810).jpg",
+          "where": "해 · 망원경 사진",
+          "cuts": [
+            {
+              "image": "File:Avion de tourisme par temps d'orage (14805358125).jpg",
+              "where": "번개"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "당신보다 약한 불",
+      "lines": [
+        {
+          "say": "1,500만 도. 해의 한가운데입니다. 여기서 해의 모든 빛이 태어납니다.",
+          "step": 8,
+          "image": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 171 5-15-2024 0846UT).png",
+          "where": "해 · NASA",
+          "cuts": [
+            {
+              "image": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 171-304 5-15-2024 0847UT).png",
+              "where": "해 · NASA"
+            }
+          ]
+        },
+        {
+          "say": "얼마나 무섭게 타고 있을까요? 여기서 한 줌을 떠서, 얼마나 열을 내는지 재 본다고 합시다.",
+          "image": "File:20180920-RD-PJK-0482 TONED.jpg",
+          "where": "자료 사진 · 흙",
+          "cuts": [
+            {
+              "image": "File:H alpha Sun 2015 09 29 (21630547499).jpg",
+              "where": "해 · 망원경 사진"
+            }
+          ]
+        },
+        {
+          "say": "답이 이상합니다. 같은 크기로 견주면, 당신의 몸이 더 많은 열을 냅니다.",
+          "image": "File:A young woman sits outside, dressed in a casual outfit, extending her hand in a welcoming gesture.jpg",
+          "where": "자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "5배",
+            "label": "같은 크기일 때 당신의 몸이 내는 열"
+          }
+        },
+        {
+          "say": "다섯 배쯤입니다. 해의 심장은, 잘 썩어 가는 두엄 더미와 비슷한 세기로 열을 냅니다.",
+          "image": "File:20180920-RD-PJK-0482 TONED.jpg",
+          "where": "자료 사진 · 흙",
+          "cuts": [
+            {
+              "image": "File:Solar disc in HA 2015 04 06 (16882648810).jpg",
+              "where": "해 · 망원경 사진"
+            }
+          ]
+        },
+        {
+          "say": "그런데 왜 저렇게 뜨거울까요? 크기 때문입니다. 안에서 생긴 열이, 밖으로 나가는 길이 너무 멉니다.",
+          "image": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 131 5-15-2024 0844UT).png",
+          "where": "해 · NASA",
+          "cuts": [
+            {
+              "image": "File:Makelessnoise - Close-Up of a Star in H-Alpha (by).jpg",
+              "where": "해 · 망원경 사진"
+            }
+          ]
+        },
+        {
+          "say": "길을 잃은 빛은 이리 부딪치고 저리 부딪칩니다. 겉까지 나오는 데 수만 년이 넘게 걸린다고 하죠.",
+          "image": "File:Makelessnoise - Close-Up of a Star in H-Alpha (by).jpg",
+          "where": "해 · 망원경 사진",
+          "cuts": [
+            {
+              "image": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 171 5-15-2024 0846UT).png",
+              "where": "해 · NASA"
+            }
+          ]
+        },
+        {
+          "say": "오늘 아침 당신의 얼굴에 닿은 햇볕. 그 힘은, 구석기 사람들의 시대에 태어났을지도 모릅니다.",
+          "image": "File:Erg Chebbi, Sahara Desert, Morocco, 摩洛哥 - 49650601733.jpg",
+          "where": "사하라 가장자리 · 모로코",
+          "cuts": [
+            {
+              "image": "File:Erg Chebbi, Sahara Desert, Morocco, 摩洛哥 - 49647943402.jpg",
+              "where": "사하라 · 모로코"
+            }
+          ]
+        },
+        {
+          "say": "해는 세게 타는 불이 아니었습니다. 아주 약하게, 아주 크게, 아주 오래 타는 불이었습니다.",
+          "image": "File:H alpha Sun 2015 09 29 (21630547499).jpg",
+          "where": "해 · 망원경 사진",
+          "cuts": [
+            {
+              "image": "File:Continuing Strong Solar Flares- May 15-16, 2024 (SVS14593 - SDO 131 5-15-2024 0844UT).png",
+              "where": "해 · NASA"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "대전의 48초",
+      "lines": [
+        {
+          "say": "그래서 문제입니다. 해처럼 큰 것을 지을 수 없다면, 땅 위에서는 훨씬 더 뜨거워야 합니다.",
+          "image": "File:HD.6B.454 (11325398303).jpg",
+          "where": "옛 핵융합 장치 · 미국",
+          "cuts": [
+            {
+              "image": "File:ORMAK (46436229152).jpg",
+              "where": "토카막 속 · 미국 오크리지"
+            }
+          ]
+        },
+        {
+          "say": "1억 도. 해의 한가운데보다 예닐곱 배 뜨겁습니다. 여기가 처음에 말한 그곳, 대전입니다.",
+          "step": 9,
+          "image": "File:Lee Ungno Museum, Daejeon, South Korea.jpg",
+          "where": "대전 이응노미술관",
+          "cuts": [
+            {
+              "image": "File:59254-Daejon.jpg",
+              "where": "대전 이응노미술관"
+            }
+          ]
+        },
+        {
+          "say": "이름은 케이스타. 한국의 인공 태양입니다. 그런데 아까, 그릇이 없다고 했죠?",
+          "image": "File:ORMAK (46436229152).jpg",
+          "where": "토카막 속 · 미국 오크리지",
+          "cuts": [
+            {
+              "image": "File:Busy People (85263165).jpeg",
+              "where": "대전 거리"
+            }
+          ]
+        },
+        {
+          "say": "그래서 닿지 않게 했습니다. 자석의 힘으로, 뜨거운 것을 허공에 띄워 둡니다. 도넛 모양으로 돌면서요.",
+          "image": "File:HD.6B.454 (11325398303).jpg",
+          "where": "옛 핵융합 장치 · 미국",
+          "cuts": [
+            {
+              "image": "File:Composant face au plasma.jpg",
+              "where": "플라스마를 마주 본 벽"
+            }
+          ]
+        },
+        {
+          "say": "그 자석은 영하 269도 가까이까지 식혀야 합니다. 1억 도 바로 옆에, 우주만큼 추운 것이 있는 겁니다.",
+          "image": "File:Liquid Helium.jpg",
+          "where": "액체 헬륨",
+          "cuts": [
+            {
+              "image": "File:Liquid Helium (5633217506).jpg",
+              "where": "액체 헬륨 통"
+            }
+          ]
+        },
+        {
+          "say": "지금까지의 기록은 48초. 짧아 보이십니까? 그 전 기록은 30초였습니다.",
+          "image": "File:Dragon Drum in Daejeon 01.jpg",
+          "where": "대전 엑스포의 큰 북",
+          "cuts": [
+            {
+              "image": "File:Composant face au plasma.jpg",
+              "where": "플라스마를 마주 본 벽"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "48초",
+            "label": "1억 도를 버틴 시간"
+          }
+        },
+        {
+          "say": "노래 한 곡도 안 되는 시간입니다. 하지만 그 48초 동안, 이 동네에 해보다 뜨거운 것이 있었습니다.",
+          "image": "File:Dragon Drum in Daejeon 02.jpg",
+          "where": "대전 엑스포의 큰 북",
+          "cuts": [
+            {
+              "image": "File:Busy People (85263165).jpeg",
+              "where": "대전 거리"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "별이 죽던 날",
+      "lines": [
+        {
+          "say": "1,000억 도. 이제 사람의 솜씨가 아닙니다. 커다란 별이 무너지는 순간, 그 한가운데입니다.",
+          "step": 10,
+          "image": "File:A deep infrared view of the Orion Nebula from HAWK-I - Eso1625a.jpg",
+          "where": "오리온성운",
+          "cuts": [
+            {
+              "image": "File:An APEX view of star formation in the Orion Nebula (wallpaper).jpg",
+              "where": "오리온성운"
+            }
+          ]
+        },
+        {
+          "say": "별이 터지면 하늘이 환해집니다. 그런데 그 힘의 거의 전부는, 빛이 아닌 것으로 빠져나갑니다.",
+          "image": "File:Cloudy with a Chance of Star Formation (iotw2547a).jpg",
+          "where": "대마젤란은하",
+          "cuts": [
+            {
+              "image": "File:Cosmic cloudscape (potw2506a).jpg",
+              "where": "대마젤란은하의 성운"
+            }
+          ]
+        },
+        {
+          "say": "중성미자. 무엇이든 그냥 지나가는 유령 같은 알갱이입니다. 지금도 당신의 몸을 뚫고 지나가고 있죠.",
+          "image": "File:2016 366 38 Reach (24255197734).jpg",
+          "where": "자료 사진",
+          "cuts": [
+            {
+              "image": "File:Neutrino detector - National Museum of Nature and Science, Tokyo - DSC07827.JPG",
+              "where": "빛을 잡는 눈 · 도쿄 과학박물관"
+            }
+          ]
+        },
+        {
+          "say": "1987년 2월, 일본의 산속. 땅굴 안에 커다란 물통이 있었습니다. 전혀 다른 걸 찾으려고 만든 물통이었죠.",
+          "image": "File:Kamiokande89.JPG",
+          "where": "카미오칸데 모형",
+          "cuts": [
+            {
+              "image": "File:Neutrino detector - National Museum of Nature and Science, Tokyo - DSC07827.JPG",
+              "where": "빛을 잡는 눈 · 도쿄 과학박물관"
+            }
+          ]
+        },
+        {
+          "say": "물속에서 빛이 번쩍입니다. 13초 동안, 열한 번.",
+          "image": "File:Groeeser.Hamamatsu.Photomultiplier.jpg",
+          "where": "빛을 잡는 눈 · 하마마쓰",
+          "cuts": [
+            {
+              "image": "File:Neutrino detector - National Museum of Nature and Science, Tokyo - DSC07824.JPG",
+              "where": "빛을 잡는 눈 · 도쿄 과학박물관"
+            }
+          ]
+        },
+        {
+          "say": "세 시간쯤 뒤에야 망원경에 새 별이 나타납니다. 물통이 하늘보다 먼저, 별의 죽음을 안 겁니다.",
+          "image": "File:Bright supernova in the LMC (eso8705c).jpg",
+          "where": "초신성 1987A · 1987년",
+          "cuts": [
+            {
+              "image": "File:An Emu in the Sky over Paranal.jpg",
+              "where": "파라날 천문대 · 칠레"
+            }
+          ]
+        },
+        {
+          "say": "별이 터진 건 우리 은하 바로 옆 은하였습니다. 유령은 17만 년을 날아와, 물통에서 열한 번 반짝였습니다.",
+          "image": "File:Deepest, widest view of the Large Magellanic Cloud from SMASH.jpg",
+          "where": "대마젤란은하",
+          "cuts": [
+            {
+              "image": "File:Cloudy with a Chance of Star Formation (iotw2547a).jpg",
+              "where": "대마젤란은하"
+            }
+          ]
+        },
+        {
+          "say": "이 물통을 만든 고시바는, 이 일로 노벨상을 받았습니다.",
+          "image": "File:Neutrino detector - National Museum of Nature and Science, Tokyo - DSC07824.JPG",
+          "where": "빛을 잡는 눈 · 도쿄 과학박물관",
+          "cuts": [
+            {
+              "image": "File:A 62-hour widefield image of Orion - Flickr - William Ostling.png",
+              "where": "오리온자리"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "가장 뜨거운 국물",
+      "lines": [
+        {
+          "say": "5조 도. 사람이 만들어 잰 가장 높은 온도입니다. 별 속이 아니라, 지구의 실험실이었죠.",
+          "step": 11,
+          "image": "File:LHC, dipole.jpg",
+          "where": "거대 가속기 터널 · 세른",
+          "cuts": [
+            {
+              "image": "File:ALICE Detector.jpg",
+              "where": "앨리스 검출기 · 세른"
+            }
+          ]
+        },
+        {
+          "say": "스위스와 프랑스 땅 밑의 가속기입니다. 납 알갱이를, 빛에 가까운 속도로 정면충돌시킵니다.",
+          "image": "File:CMS detector (2).jpg",
+          "where": "CMS 검출기 · 세른",
+          "cuts": [
+            {
+              "image": "File:LHC, dipole.jpg",
+              "where": "거대 가속기 터널 · 세른"
+            }
+          ]
+        },
+        {
+          "say": "해의 한가운데보다 십만 배 넘게 뜨겁습니다. 크기는 원자 하나보다도 훨씬 작고, 순식간에 사라집니다.",
+          "image": "File:CMS at CERN 2 (40461224333).jpg",
+          "where": "CMS 검출기 · 세른",
+          "cuts": [
+            {
+              "image": "File:CMS detector (2).jpg",
+              "where": "CMS 검출기 · 세른"
+            }
+          ]
+        },
+        {
+          "say": "여기서는 원자도, 원자의 알맹이도 녹습니다. 알맹이를 이루던 쿼크가, 풀려나 섞입니다.",
+          "image": "File:CMS experiment (7).jpg",
+          "where": "CMS 검출기 · 세른",
+          "cuts": [
+            {
+              "image": "File:CMS experiment (6).jpg",
+              "where": "CMS 검출기 · 세른"
+            }
+          ]
+        },
+        {
+          "say": "과학자들은 기체가 될 거라고 생각했습니다. 이만큼 뜨거우니까요.",
+          "image": "File:U.S. Department of Energy - Science - 390 021 003 (13784661283).jpg",
+          "where": "브룩헤이븐의 가속기 · 미국",
+          "cuts": [
+            {
+              "image": "File:Bubbles hires.jpg",
+              "where": "바다 밑 화산"
+            }
+          ]
+        },
+        {
+          "say": "틀렸습니다. 액체였습니다. 그것도 거의 아무 저항 없이 흐르는, 완벽에 가까운 액체요.",
+          "image": "File:U.S. Department of Energy - Science - 390 020 003 (13784661203).jpg",
+          "where": "브룩헤이븐의 가속기 · 미국",
+          "cuts": [
+            {
+              "image": "File:Bubbles in glass of water.jpg",
+              "where": "물속의 거품"
+            }
+          ]
+        },
+        {
+          "say": "알갱이들이 서로 손을 놓지 않고, 한 덩어리로 흘렀습니다. 가장 뜨거운 것은 불꽃이 아니라, 국물이었습니다.",
+          "image": "File:A person holds a glass bowl filled with water.jpg",
+          "where": "자료 사진",
+          "cuts": [
+            {
+              "image": "File:Cold water (1733066814).jpg",
+              "where": "물 한 잔"
+            }
+          ]
+        },
+        {
+          "say": "그리고 우주도 한때, 전부 이 국물이었습니다. 태어나고 백만분의 일 초쯤, 그 짧은 동안에요.",
+          "image": "File:Capturing candyfloss clouds (potw2519a).jpg",
+          "where": "대마젤란은하의 성운",
+          "cuts": [
+            {
+              "image": "File:An APEX view of star formation in the Orion Nebula (wallpaper).jpg",
+              "where": "오리온성운"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "그 위에는",
+      "lines": [
+        {
+          "say": "더 올릴 수 있을까요? 종이 위에서는 올릴 수 있습니다. 1 뒤에 0이 서른두 개 붙는 온도까지요.",
+          "image": "File:A 62-hour widefield image of Orion - Flickr - William Ostling.png",
+          "where": "오리온자리",
+          "cuts": [
+            {
+              "image": "File:Bow Shock in Orion Nebula (49717069356).png",
+              "where": "오리온성운 속 별"
+            }
+          ]
+        },
+        {
+          "say": "거기서 다이얼이 멈춥니다. 더 뜨거운 게 없어서가 아닙니다. 우리가 아는 물리가, 거기서 끊기기 때문입니다.",
+          "image": "File:Cloaked in red.jpg",
+          "where": "대마젤란은하의 성운",
+          "cuts": [
+            {
+              "image": "File:Aquinoktium - Orion nebula.jpg",
+              "where": "오리온성운"
+            }
+          ]
+        },
+        {
+          "say": "차가운 쪽에는 벽이 있습니다. 뜨거운 쪽에는, 벽이 있는지조차 모릅니다.",
+          "image": "File:A deep infrared view of the Orion Nebula from HAWK-I - Eso1625a.jpg",
+          "where": "오리온성운",
+          "cuts": [
+            {
+              "image": "File:Cloaked in red.jpg",
+              "where": "대마젤란은하의 성운"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "다시 36.5도",
+      "lines": [
+        {
+          "say": "멈추십시오. 이제 식혀 보겠습니다.",
+          "image": "File:Clean water (30313108598).jpg",
+          "where": "물 한 잔",
+          "cuts": [
+            {
+              "image": "File:Mercury medical thermometer.jpg",
+              "where": "체온계"
+            }
+          ]
+        },
+        {
+          "say": "국물이 식자, 쿼크가 셋씩 뭉쳐 굳었습니다. 그 알갱이 하나가, 바로 수소의 알맹이입니다.",
+          "image": "File:Cosmic cloudscape (potw2506a).jpg",
+          "where": "대마젤란은하의 성운",
+          "cuts": [
+            {
+              "image": "File:Bubbles in glass of water.jpg",
+              "where": "물속의 거품"
+            }
+          ]
+        },
+        {
+          "say": "수소는 물속에 있습니다. 그리고 당신은 거의 물이죠. 몸속 원자를 하나씩 세면, 열에 여섯은 수소입니다.",
+          "image": "File:Cold water (1733066814).jpg",
+          "where": "물 한 잔",
+          "cuts": [
+            {
+              "image": "File:Child's hands under flowing water from a garden faucet on a sunny day in a vibrant backyard.jpg",
+              "where": "자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그 대부분은 우주가 시작될 때 만들어져, 지금까지 그대로입니다. 한 번도 새것이 아니었습니다.",
+          "image": "File:Capturing candyfloss clouds (potw2519a).jpg",
+          "where": "대마젤란은하의 성운",
+          "cuts": [
+            {
+              "image": "File:Deepest, widest view of the Large Magellanic Cloud from SMASH.jpg",
+              "where": "대마젤란은하"
+            }
+          ]
+        },
+        {
+          "say": "당신은 해보다 뜨거운 곳을, 이미 지나왔습니다. 그리고 지금, 36.5도로 앉아 있습니다.",
+          "image": "File:A young woman sits outside, dressed in a casual outfit, extending her hand in a welcoming gesture.jpg",
+          "where": "자료 사진",
+          "cuts": [
+            {
+              "image": "File:A spectacular view over the Atacama.jpg",
+              "where": "아타카마의 밤하늘 · 칠레"
+            }
+          ]
+        },
+        {
+          "say": "당신이라면 어디까지 올려 보시겠습니까? 127도의 방, 해의 한가운데, 우주의 처음. 댓글로 하나만 골라 주십시오.",
+          "image": "File:ITA Valle Aurina, Cadipietra, Amonti-Lunaris Wellnessresort 017.jpg",
+          "where": "자료 사진 · 사우나",
+          "cuts": [
+            {
+              "image": "File:Aquinoktium - Orion nebula.jpg",
+              "where": "오리온성운"
+            }
+          ]
+        },
+        {
+          "say": "다음에는 회전을 끝까지 빠르게 해 보겠습니다. 별 하나가, 믹서기보다 빨리 돕니다.",
+          "image": "File:Bow Shock in Orion Nebula (49717069356).png",
+          "where": "오리온성운 속 별",
+          "cuts": [
+            {
+              "image": "File:ALMA and VLT views of an explosion in Orion (eso1711c).jpg",
+              "where": "오리온성운의 폭발"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
