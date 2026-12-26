@@ -49,7 +49,11 @@ export function uploadBlock(notes: string, script: string, rendered: string | nu
   if (url) return `이미 올렸어요: ${url}`;
   if (notes.includes(WAITING)) return '사용자 확인을 기다리는 편이에요';
   // The sources are only in the description, which withSources() keeps up to date.
-  const video = (x: string) => JSON.stringify({ ...JSON.parse(x), sources: undefined });
+  // With a cover as the first screen the title is not drawn either (#868).
+  const video = (x: string) => {
+    const s = JSON.parse(x) as LongScript;
+    return JSON.stringify({ ...s, sources: undefined, ...(s.cover ? { title: undefined } : {}) });
+  };
   const same = (a: string, b: string) => video(a) === video(b);
   if (rendered === null || !same(script, rendered))
     return '렌더한 뒤에 대본이 바뀌었어요. long:make를 다시 돌려요';

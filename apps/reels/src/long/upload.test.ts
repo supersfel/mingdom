@@ -32,6 +32,14 @@ describe('uploading a long-form video (#767)', () => {
     expect(uploadBlock('', now, old)).toBeNull();
     expect(uploadBlock('', now.replace('"a"', '"c"'), old)).toMatch(/다시/);
   });
+  it('needs no new render for a new title when a cover is the first screen: the title is then not in the video (#868)', () => {
+    const cover = { photo: 'File:A.jpg', at: 'left', big: ['1m'], small: 'x' };
+    const s = (title: string, more = {}) => JSON.stringify({ title, sources: [], ...more });
+    expect(uploadBlock('', s('b', { cover }), s('a', { cover }))).toBeNull();
+    expect(uploadBlock('', s('b', { cover, hook: 'y' }), s('a', { cover }))).toMatch(/다시/);
+    expect(uploadBlock('', s('b', { cover }), s('a'))).toMatch(/다시/);
+    expect(uploadBlock('', s('b'), s('a'))).toMatch(/다시/);
+  });
   it('puts the sources of today into the description and keeps the rest', () => {
     const src = (n: string) => ({ title: n, url: `https://${n}.kr` });
     const make = (...n: string[]) => ({ ...SAMPLE_LONG, sources: n.map(src) });
