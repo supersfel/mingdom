@@ -1,0 +1,70 @@
+{
+  "title": "소리를 끝까지 키우면, 194데시벨에서 멈추는 이유",
+  "head": {
+    "text": "소리에는 끝이 있다",
+    "mark": "끝"
+  },
+  "lines": [
+    {
+      "say": "소리에는 끝이 있습니다. 아무리 힘을 줘도, 더는 커질 수 없는 선이죠.",
+      "image": "File:Flickr - Official U.S. Navy Imagery - An F-A-18C Hornet breaks the sound barrier.jpg",
+      "where": "음속 근처의 전투기",
+      "at": "0% 45%"
+    },
+    {
+      "say": "키워 보죠. 세상에서 가장 조용한 방. 당신의 심장 소리가 들립니다.",
+      "image": "File:ANECHOIC FACILITY - NARA - 17425658.jpg",
+      "where": "자료 사진 · 무향실",
+      "step": 0
+    },
+    {
+      "say": "85데시벨. 하루 여덟 시간을 넘기면, 귀가 다치기 시작할 수 있습니다.",
+      "image": "File:180814-M-SQ016-854 (43272714645).jpg",
+      "where": "귀를 막은 아이",
+      "step": 3
+    },
+    {
+      "say": "130데시벨. 월드컵의 부부젤라 입구죠. 소리가 아픔으로 바뀝니다.",
+      "image": "File:Party in streets of Johannesburg before start of World Cup 2010-06-09 1.jpg",
+      "where": "부부젤라 · 2010년",
+      "step": 4
+    },
+    {
+      "say": "소리는 물건도 띄웁니다. 이 물방울은, 소리만으로 떠 있습니다.",
+      "image": "File:October 19, 2012- Acoustic Levitation for Medicine (8125198677).jpg",
+      "where": "소리로 뜬 물방울",
+      "zoom": 1.4,
+      "at": "0% 42%"
+    },
+    {
+      "say": "150데시벨. 항공모함 갑판입니다. 귀마개를 두 겹 써도 모자라죠.",
+      "image": "File:A U.S. Navy F-A-18C Hornet aircraft assigned to Strike Fighter Squadron (VFA) 83 launches from the flight deck of the aircraft carrier USS Dwight D. Eisenhower (CVN 69) May 8, 2013, in the Arabian Sea 130508-N-XQ474-092.jpg",
+      "where": "항공모함 갑판",
+      "step": 5
+    },
+    {
+      "say": "163데시벨. 로켓 소리를 견디는지, 우주선을 시험하는 방입니다.",
+      "image": "File:SPF RATF.tif",
+      "where": "미국 항공우주국의 음향 시험실",
+      "step": 6
+    },
+    {
+      "say": "172데시벨. 1883년에 터진 화산이, 160킬로미터 밖에 남긴 소리입니다. 4,800킬로미터 떨어진 섬에서도 들렸죠.",
+      "image": "File:Uitbarsting van de Krakatau in de straat tussen Sumatra en Java, KITLV 403242.tiff",
+      "where": "크라카타우 · 1928년 무렵",
+      "step": 7
+    },
+    {
+      "say": "그리고 194데시벨. 지구의 공기가 낼 수 있는, 소리의 끝입니다.",
+      "image": "File:B-1B Breaking the sound barrier.jpg",
+      "where": "음속 근처의 폭격기",
+      "step": 8
+    },
+    {
+      "say": "왜 하필 여기서 끝날까요? 더 키우면 무엇이 나올까요? 채널에 있는 전체 영상에서 확인해 보십시오.",
+      "image": "File:F4 p4 red planedrop.jpg",
+      "where": "전투기의 충격파"
+    }
+  ],
+  "end": "전체 영상은 채널에 있어요"
+}

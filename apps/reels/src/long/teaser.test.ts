@@ -7,6 +7,7 @@ import {
   checkTeaser,
   episodeId,
   GOLD,
+  photoView,
   teaserBlock,
   teaserMetadata,
   teaserWaitMs,
@@ -50,6 +51,16 @@ describe('a Short that leads to the long video (#833)', () => {
   it('marks words that are really in the headline', () => {
     const t = { ...teaser, head: { text: '바다', mark: '하늘' } };
     expect(checkTeaser(t, episode).join()).toMatch(/강조/);
+  });
+});
+
+describe('which part of the picture is shown', () => {
+  it('slides a wide picture to the side `at` names, not only the zoom point', () => {
+    expect(photoView({ at: '0% 45%' }, 1.8)).toEqual({ position: '0% 45%', origin: '0% 45%' });
+  });
+  it('stays in the middle when nothing is said', () => {
+    expect(photoView({}, 1.8)).toEqual({ position: '50% 50%', origin: '55% 50%' });
+    expect(photoView({}, 0.7)).toEqual({ position: '50% 50%', origin: '50% 35%' });
   });
 });
 

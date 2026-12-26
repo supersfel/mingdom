@@ -14,6 +14,7 @@ export interface TeaserLine extends LongPicture {
   step?: number;
   /** Closer on one part of the picture, e.g. zoom 1.8 at "80% 60%". */
   zoom?: number;
+  /** The part to show: the frame is narrower than most photos, so it cuts their sides off. */
   at?: string;
 }
 
@@ -25,6 +26,12 @@ export interface Teaser {
   /** On screen over the last line. */
   end: string;
 }
+
+/** Where the picture sits in the frame, and the point it grows from. */
+export const photoView = (l: Pick<TeaserLine, 'at'>, ratio: number) => ({
+  position: l.at ?? '50% 50%',
+  origin: l.at ?? (ratio >= 1 ? '55% 50%' : '50% 35%'),
+});
 
 /** Faster than the long video: a Short is left at the first slow second. */
 export const TEASER_RATE = '+40%';
