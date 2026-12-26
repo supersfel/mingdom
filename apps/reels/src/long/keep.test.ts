@@ -1,8 +1,8 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { eachLimit, keep } from './keep.ts';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { eachLimit, keep, lazyEach } from './keep.ts';
 
 let dir: string;
 beforeEach(async () => void (dir = await mkdtemp(join(tmpdir(), 'keep-'))));
@@ -72,5 +72,30 @@ describe('eachLimit', () => {
       }),
     ).rejects.toThrow('끊김');
     expect(seen).toEqual([0, 1]);
+  });
+});
+
+describe('lazyEach: one connection per worker, opened when first needed', () => {
+  it('opens each worker once', async () => {
+    const open = vi.fn(async (w: number) => `c${w}`);
+    const c = lazyEach(open);
+    expect(await Promise.all([c.get(1), c.get(1), c.get(2)])).toEqual(['c1', 'c1', 'c2']);
+    expect(open).toHaveBeenCalledTimes(2);
+  });
+
+  it('lists only the opened ones when the first worker opened none (#844)', async () => {
+    const c = lazyEach(async (w: number) => `c${w}`);
+    await c.get(2);
+    expect(await c.opened()).toEqual(['c2']);
+  });
+
+  it('leaves out the ones that failed to open', async () => {
+    const c = lazyEach(async (w: number) => {
+      if (w === 0) throw new Error('no');
+      return `c${w}`;
+    });
+    await expect(c.get(0)).rejects.toThrow('no');
+    await c.get(1);
+    expect(await c.opened()).toEqual(['c1']);
   });
 });

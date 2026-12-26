@@ -61,3 +61,20 @@ export async function eachLimit<A, B>(
   await Promise.all(Array.from({ length: Math.min(n, items.length) }, (_, w) => run(w)));
   return out;
 }
+
+/** Something each worker opens once, only when it first needs it; `opened` lists them for closing. */
+export function lazyEach<T>(open: (worker: number) => Promise<T>) {
+  // A Map, not an array: when only worker 2 opens one, an array has holes (#844).
+  const made = new Map<number, Promise<T>>();
+  return {
+    get(worker: number): Promise<T> {
+      let p = made.get(worker);
+      if (!p) made.set(worker, (p = open(worker)));
+      return p;
+    },
+    async opened(): Promise<T[]> {
+      const all = await Promise.allSettled(made.values());
+      return all.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
+    },
+  };
+}
