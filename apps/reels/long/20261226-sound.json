@@ -14,7 +14,7 @@
     "colors": ["#0b1a2e", "#2a0c12"],
     "steps": [
       {
-        "value": "-20dB",
+        "value": "-24.9dB",
         "label": "무향실",
         "level": 0,
         "shade": 0
@@ -72,7 +72,7 @@
   "sources": [
     {
       "title": "기네스: 세상에서 가장 조용한 방",
-      "url": "https://www.guinnessworldrecords.com/news/2015/10/microsoft-lab-sets-new-record-for-the-worlds-quietest-place-399444"
+      "url": "https://www.guinnessworldrecords.com/world-records/quietest-place"
     },
     {
       "title": "하버드: 무향실과 존 케이지",
@@ -233,7 +233,7 @@
           ]
         },
         {
-          "say": "마이너스 20데시벨. 미국의 한 회사 건물 안에 있는, 세상에서 가장 조용한 방입니다. 기네스가 인정한 기록이죠.",
+          "say": "마이너스 24.9데시벨. 미국의 한 연구소 안에 있는, 세상에서 가장 조용한 방입니다. 2021년에 잰 기네스 기록이죠.",
           "image": "File:ANECHOIC FACILITY - NARA - 17425658.jpg",
           "where": "자료 사진 · 무향실 · 미국 항공우주국",
           "cuts": [
