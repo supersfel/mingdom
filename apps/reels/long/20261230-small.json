@@ -1,0 +1,1352 @@
+{
+  "title": "작은 것을 끝까지 들여다보면 벌어지는 일 (당신은 아무것도 만진 적이 없을까)",
+  "hook": "당신은 지금까지, 아무것도 만진 적이 없다. 이런 말, 들어 보셨습니까?",
+  "ask": "어느 크기로 작아져 하루를 살아 보시겠습니까? 물곰, 세균, 원자 중 하나만 댓글로 골라 주십시오.",
+  "cover": {
+    "photo": "File:Espejo (3207185886).jpg",
+    "at": "left",
+    "big": ["정말 닿았을까?"],
+    "small": "손끝에서 세상의 바닥까지"
+  },
+  "ladder": {
+    "title": "작아지는 크기",
+    "colors": ["#1d3b2f", "#07040f"],
+    "steps": [
+      {
+        "value": "0.5mm",
+        "label": "물곰",
+        "level": 0
+      },
+      {
+        "value": "0.08mm",
+        "label": "머리카락",
+        "level": 0.09
+      },
+      {
+        "value": "0.01mm",
+        "label": "세포",
+        "level": 0.18
+      },
+      {
+        "value": "0.002mm",
+        "label": "세균",
+        "level": 0.27
+      },
+      {
+        "value": "200nm",
+        "label": "빛의 벽",
+        "level": 0.36
+      },
+      {
+        "value": "100nm",
+        "label": "바이러스",
+        "level": 0.45
+      },
+      {
+        "value": "2nm",
+        "label": "DNA",
+        "level": 0.55
+      },
+      {
+        "value": "0.1nm",
+        "label": "원자",
+        "level": 0.64
+      },
+      {
+        "value": "1만분의 1",
+        "label": "원자핵",
+        "level": 0.73
+      },
+      {
+        "value": "10만분의 1",
+        "label": "양성자",
+        "level": 0.82
+      },
+      {
+        "value": "크기 없음",
+        "label": "쿼크",
+        "level": 0.91
+      },
+      {
+        "value": "1해분의 1",
+        "label": "바닥",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "유럽우주국: 우주에 나간 물곰",
+      "url": "https://www.esa.int/Our_Activities/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space"
+    },
+    {
+      "title": "하버드 바이오넘버스: 핵 속 DNA의 길이",
+      "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=104208"
+    },
+    {
+      "title": "캘리포니아대 고생물학 박물관: 레이우엔훅",
+      "url": "https://ucmp.berkeley.edu/history/leeuwenhoek.html"
+    },
+    {
+      "title": "런던 자연사박물관: 맨눈에 보이는 세균",
+      "url": "https://www.nhm.ac.uk/discover/news/2022/june/worlds-largest-bacteria-are-visible-naked-eye.html"
+    },
+    {
+      "title": "나이스 네트워크: 색이 바뀌는 나비 날개",
+      "url": "https://www.nisenet.org/sites/default/files/catalog/uploads/9881/diy_nano_print_butterfly_03_21.pdf"
+    },
+    {
+      "title": "버클리대: 도마붙이 발의 털",
+      "url": "https://newsarchive.berkeley.edu/news/media/releases/2002/08/26_gecko.html"
+    },
+    {
+      "title": "내셔널지오그래픽: 끝없는 바이러스",
+      "url": "https://www.nationalgeographic.com/science/article/an-infinity-of-viruses"
+    },
+    {
+      "title": "IEEE 스펙트럼: 원자로 찍은 영화",
+      "url": "https://spectrum.ieee.org/ibm-makes-smallest-movie-ever"
+    },
+    {
+      "title": "일리노이대 물리학과: 닿는다는 것",
+      "url": "https://van.physics.illinois.edu/ask/listing/20935"
+    },
+    {
+      "title": "이온: 원자는 비어 있지 않다",
+      "url": "https://aeon.co/essays/why-the-empty-atom-picture-misunderstands-quantum-theory"
+    },
+    {
+      "title": "미국물리학회: 원자핵의 발견",
+      "url": "https://www.aps.org/apsnews/2006/05/rutherford-discovery-atomic-nucleus"
+    },
+    {
+      "title": "미국 에너지부: 양성자 속의 압력",
+      "url": "https://www.energy.gov/science/henp/articles/quarks-under-pressure-proton"
+    },
+    {
+      "title": "미국물리학회: 양성자의 무게",
+      "url": "https://physics.aps.org/articles/v11/118"
+    },
+    {
+      "title": "입자 모험: 쿼크는 왜 혼자 있지 못할까",
+      "url": "https://particleadventure.org/quark_confinement.html"
+    },
+    {
+      "title": "유럽입자물리연구소: 쿼크 속 들여다보기",
+      "url": "https://home.cern/cms-looks-deep-inside-quarks/"
+    },
+    {
+      "title": "가장 짧은 길이에 대하여 (2004)",
+      "url": "https://arxiv.org/abs/hep-th/0405033"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "손끝에서 출발",
+      "lines": [
+        {
+          "say": "가는 길에 당신은, 우주에 맨몸으로 나갔다가 살아 돌아온 동물을 만납니다. 크기는 겨우 모래알만 합니다.",
+          "image": "File:Macrobiotid tardigrade - waterbear at 20x, Oklahoma - Flickr - Thomas Shahan 3.jpg",
+          "where": "물곰 · 현미경 사진",
+          "cuts": [
+            {
+              "image": "File:Tree moss.jpg",
+              "where": "이끼"
+            }
+          ]
+        },
+        {
+          "say": "풀도 없이 천장에 매달리는 발바닥도 지나갑니다.",
+          "image": "File:Od spodu.jpg",
+          "where": "도마붙이의 발바닥",
+          "cuts": [
+            {
+              "image": "File:Gekko gecko 221285.jpg",
+              "where": "토케이 도마뱀붙이"
+            }
+          ]
+        },
+        {
+          "say": "그리고 당신의 몸무게가 어디에서 왔는지 알게 됩니다. 미리 말씀드리면, 알갱이의 무게가 아닙니다.",
+          "image": "File:20180920-RD-PJK-0482 TONED.jpg",
+          "where": "흙을 쥔 손",
+          "cuts": [
+            {
+              "image": "File:Quantum Physics; Nanoscale Devices (5887269235).jpg",
+              "where": "원자 하나하나 · 주사 터널링 현미경"
+            }
+          ]
+        },
+        {
+          "say": "맨 마지막에는, 우주에서 가장 무서운 괴물이 앉아 있습니다. 가장 작은 곳에 말이죠.",
+          "image": "File:Black hole - Messier 87.jpg",
+          "where": "블랙홀 · 실제로 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:ALMA image of M87 jet in polarised light (eso2105d).tiff",
+              "where": "블랙홀이 내뿜는 빛줄기"
+            }
+          ]
+        },
+        {
+          "say": "지금 손을 책상 위에 올려 보십시오. 딱딱하죠. 분명히 닿아 있습니다. 그런데 정말, 닿아 있을까요?",
+          "image": "File:私の机 2007 (527682460).jpg",
+          "where": "책상 · 일본",
+          "cuts": [
+            {
+              "image": "File:2016 366 38 Reach (24255197734).jpg",
+              "where": "손"
+            }
+          ]
+        },
+        {
+          "say": "당신은 이제 작아집니다. 규칙은 하나입니다. 멈추라고 할 때까지, 계속 작아집니다.",
+          "image": "File:Child explores science with a microscope in a home setting during daylight.jpg",
+          "where": "현미경",
+          "cuts": [
+            {
+              "image": "File:Close-up of a lab technitian dissolving ink in water.jpg",
+              "where": "현미경"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "우주에서 살아온 곰",
+      "lines": [
+        {
+          "say": "0.5밀리미터. 이끼 숲입니다. 발밑의 초록 카펫이, 이제는 아름드리나무처럼 솟아 있습니다.",
+          "image": "File:Tree moss 2.jpg",
+          "where": "이끼",
+          "step": 0,
+          "cuts": [
+            {
+              "image": "File:Moss, close-up, Portland Japanese Garden.jpg",
+              "where": "이끼"
+            }
+          ]
+        },
+        {
+          "say": "그 사이로, 다리 여덟 개 달린 곰이 뒤뚱뒤뚱 걸어옵니다. 물곰입니다.",
+          "image": "File:Beorn and Aerobius (life reconstruction).png",
+          "where": "화석으로 남은 옛 물곰 · 상상 그림",
+          "cuts": [
+            {
+              "image": "File:Vesikaru.jpg",
+              "where": "물곰 · 현미경 사진"
+            }
+          ]
+        },
+        {
+          "say": "귀여워 보여도, 이 동물에게는 놀라운 기록이 있습니다. 2007년, 과학자들이 물곰을 우주로 보냈습니다.",
+          "image": "File:Macrobiotid tardigrade - waterbear at 20x, Oklahoma - Flickr - Thomas Shahan 3.jpg",
+          "where": "물곰 · 현미경 사진",
+          "cuts": [
+            {
+              "image": "File:Moss on a tree 2025.jpg",
+              "where": "이끼"
+            }
+          ]
+        },
+        {
+          "say": "우주복은 없었습니다. 공기 한 점 없는 곳에, 바싹 마른 몸 그대로 열흘 동안 내놓았죠.",
+          "image": "File:A colossal cluster PLCK G308.3-20.2.jpg",
+          "where": "먼 은하들 · 허블 망원경",
+          "cuts": [
+            {
+              "image": "File:\"Molten Ring\" Galaxy (2021-051).png",
+              "where": "먼 은하들 · 허블 망원경"
+            }
+          ]
+        },
+        {
+          "say": "그런데 돌아온 물곰에게 물을 주자, 다시 걷기 시작했습니다. 진공에 있던 물곰은 대부분 살아 있었고, 알까지 낳았습니다.",
+          "image": "File:Tree moss.jpg",
+          "where": "이끼",
+          "cuts": [
+            {
+              "image": "File:Close-up of a lab technitian adjusting a microscope glass slide.jpg",
+              "where": "현미경"
+            }
+          ]
+        },
+        {
+          "say": "다만 햇빛까지 그대로 맞은 물곰은, 많이 죽었습니다. 무적은 아니었던 거죠.",
+          "image": "File:Moss-covered decaying fallen log with shallow depth of field.jpg",
+          "where": "이끼",
+          "cuts": [
+            {
+              "image": "File:Close-up of a lab technitian adjusting a microscope glass slide.jpg",
+              "where": "현미경"
+            }
+          ]
+        },
+        {
+          "say": "당신의 집 앞 이끼에도, 이런 동물이 살고 있을지 모릅니다. 너무 작아서, 못 봤을 뿐이죠.",
+          "image": "File:Moss on a tree 2025.jpg",
+          "where": "이끼",
+          "cuts": [
+            {
+              "image": "File:Child explores science with a microscope in a home setting during daylight.jpg",
+              "where": "현미경"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "눈이 포기하는 곳",
+      "lines": [
+        {
+          "say": "0.08밀리미터. 머리카락 한 올의 굵기입니다. 이제 머리카락은, 쓰러진 통나무처럼 보입니다.",
+          "image": "File:Brushing and Detangling Long Hair - 50901903096.jpg",
+          "where": "머리카락",
+          "step": 1,
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 8115 Human hair and Merino wool fibre.jpg",
+              "where": "전자 현미경 · 위는 양털, 아래는 사람 머리카락"
+            }
+          ]
+        },
+        {
+          "say": "사람의 맨눈은 이 근처에서 포기합니다. 이보다 훨씬 작으면, 있어도 없는 것처럼 보이죠.",
+          "image": "File:Frans-Eemil-Sillanpaa-1950s.jpg",
+          "where": "책상에서 글 쓰는 작가 · 핀란드",
+          "cuts": [
+            {
+              "image": "File:Discarded human hair in front of barber shop.jpg",
+              "where": "바닥에 떨어진 머리카락"
+            }
+          ]
+        },
+        {
+          "say": "그래서 사람은 아주 오랫동안 몰랐습니다. 이 아래에 세상이 또 있다는 걸요.",
+          "image": "File:Close-up of the ocular lenses of a microscope with a blurry background.jpg",
+          "where": "현미경"
+        },
+        {
+          "say": "여기서부터는 눈 대신, 유리를 겹쳐 봅니다. 현미경입니다. 1665년 영국에서, 벼룩 한 마리가 책에 실렸습니다.",
+          "image": "File:Compound microscope (5192804958).jpg",
+          "where": "1750년 무렵의 현미경",
+          "cuts": [
+            {
+              "image": "File:HookeFlea01.jpg",
+              "where": "1665년 로버트 훅이 그린 벼룩"
+            }
+          ]
+        },
+        {
+          "say": "사람들은 깜짝 놀랐습니다. 늘 옷 속에서 튀던 그 점 하나가, 갑옷을 두른 괴물이었으니까요.",
+          "image": "File:HookeFlea01.jpg",
+          "where": "1665년 로버트 훅이 그린 벼룩",
+          "cuts": [
+            {
+              "image": "File:CDC 11739 Cimex lectularius SEM.jpg",
+              "where": "빈대의 얼굴 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "꽃가루도, 눈송이도, 가까이 가면 전혀 다른 얼굴을 하고 있습니다.",
+          "image": "File:CSIRO ScienceImage 11348 Acacia pollen.jpg",
+          "where": "아카시아 꽃가루 · 현미경 사진",
+          "cuts": [
+            {
+              "image": "File:Snow crystals.jpg",
+              "where": "눈 결정 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "하나만 기억해 두십시오. 작아질수록 세상은 단순해지지 않습니다. 더 낯설어집니다.",
+          "image": "File:Snowflake 300um LTSEM.jpg",
+          "where": "눈 결정 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:Erodium spec. polen granule exine.jpg",
+              "where": "꽃가루의 겉면 · 전자 현미경"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "방 안에 접힌 실",
+      "lines": [
+        {
+          "say": "0.01밀리미터. 당신의 몸을 이루는 세포입니다. 면역 세포 하나가, 털공처럼 굴러옵니다.",
+          "image": "File:Healthy Human T Cell.jpg",
+          "where": "우리 몸의 면역 세포 · 전자 현미경",
+          "step": 2,
+          "cuts": [
+            {
+              "image": "File:Human B Lymphocyte - NIAID.jpg",
+              "where": "우리 몸의 면역 세포 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "이 작은 공들이 모여서 당신이 됩니다. 그 안으로 들어가 보겠습니다.",
+          "image": "File:Human B Lymphocyte (29196367446).jpg",
+          "where": "우리 몸의 면역 세포 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:1900 Blood cells.jpg",
+              "where": "적혈구와 백혈구 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "세포 한가운데에는 핵이 있습니다. 여기에 당신의 설계도가 들어 있죠. 아주 가는 실, DNA입니다.",
+          "image": "File:SEM Lymphocyte.jpg",
+          "where": "우리 몸의 면역 세포 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:DNA and Moire (14996908380).jpg",
+              "where": "빛으로 만든 유전자 모양 장식"
+            }
+          ]
+        },
+        {
+          "say": "세포 하나에 든 실을 전부 이으면, 길이가 얼마나 될까요? 2미터입니다. 당신의 키보다 깁니다.",
+          "image": "File:Crystal DNA.jpg",
+          "where": "크리스털로 만든 유전자 모양 조각 · 캐나다",
+          "cuts": [
+            {
+              "image": "File:Human Natural Killer Cell (29120480442).jpg",
+              "where": "우리 몸의 면역 세포 · 전자 현미경"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "2m",
+            "label": "세포 하나에 든 DNA 길이"
+          }
+        },
+        {
+          "say": "눈에 보이지도 않는 방 안에, 사람 키보다 긴 실이 접혀 있는 겁니다. 엉키지도 않고요.",
+          "image": "File:4-week-old neurons (7184654817).jpg",
+          "where": "신경 세포",
+          "cuts": [
+            {
+              "image": "File:Sample sorting, DNA concentration and purity.jpg",
+              "where": "유전자를 다루는 연구실"
+            }
+          ]
+        },
+        {
+          "say": "그 실의 굵기는, 조금 뒤에 직접 만나게 됩니다.",
+          "image": "File:DNA extraction from mare’s milk and PCR analysis (1).jpg",
+          "where": "유전자를 다루는 연구실"
+        },
+        {
+          "say": "그런데 여기서 한 가지 묻겠습니다. 이 세포들을 다 모은 것이 당신이라면, 당신의 무게는 어디에서 왔을까요?",
+          "image": "File:Human B Lymphocyte - NIAID.jpg",
+          "where": "우리 몸의 면역 세포 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:Close-up of a test tube rack in front of a chemistry book with microscope in a blurry background.jpg",
+              "where": "현미경"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "입속의 동물원",
+      "lines": [
+        {
+          "say": "0.002밀리미터. 세균입니다. 세포가 운동장이라면, 세균은 그 위를 구르는 공입니다.",
+          "image": "File:Legionella pneumophila (SEM).jpg",
+          "where": "세균 · 전자 현미경",
+          "step": 3,
+          "cuts": [
+            {
+              "image": "File:Enterococcus faecalis SEM 01.png",
+              "where": "세균 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "1683년, 네덜란드의 레이우엔훅이 자기 이에 낀 하얀 찌꺼기를 긁어냈습니다. 남들 같으면 그냥 버렸을 찌꺼기였죠.",
+          "image": "File:Compound microscope (5192804958).jpg",
+          "where": "1750년 무렵의 현미경",
+          "cuts": [
+            {
+              "image": "File:Micrococcus luteus 9756.tif",
+              "where": "세균 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "직접 간 작은 렌즈로 그걸 들여다봤습니다. 그리고 이렇게 적었습니다. 아주 작은 동물들이, 예쁘게 움직인다.",
+          "image": "File:Close-up of a lab technitian applying a sample to a microscope glass slide with a pipette.jpg",
+          "where": "현미경 렌즈",
+          "cuts": [
+            {
+              "image": "File:Bordetella bronchiseptica 01.jpg",
+              "where": "세균 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "사람이 처음으로, 자기 입속의 세균을 본 순간입니다.",
+          "image": "File:Streptococcuspneumoniae.jpg",
+          "where": "세균 · 전자 현미경"
+        },
+        {
+          "say": "그 뒤로 우리는 세균이라면 당연히 눈에 안 보인다고 믿었습니다. 그런데 그 믿음을 깬 세균이 나타납니다.",
+          "image": "File:Legionella pneumophila (SEM) 2.jpg",
+          "where": "세균 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 3379 Bio21 Collaborative Crystallisation Centre equipment Miscroscopes.jpg",
+              "where": "현미경으로 살피는 연구원"
+            }
+          ]
+        },
+        {
+          "say": "카리브해의 물에 잠긴 숲에서, 썩은 나뭇잎에 하얀 실이 붙어 있었습니다. 길이가 1센티미터쯤 됐죠.",
+          "image": "File:Moss-covered decaying fallen log with shallow depth of field.jpg",
+          "where": "이끼",
+          "cuts": [
+            {
+              "image": "File:Close-up of a nurse holding a microscope.jpg",
+              "where": "현미경"
+            }
+          ]
+        },
+        {
+          "say": "세균이라고는 생각도 못 할 크기입니다. 그런데 현미경 아래에서 정체가 드러났습니다. 그 실 한 가닥이, 세균 한 마리였습니다.",
+          "image": "File:Burkholderia cepacia.jpg",
+          "where": "세균 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 3359 Bio21 Collaborative Crystallisation Centre equipment Free Mounting System.jpg",
+              "where": "현미경으로 살피는 연구원"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "약 1cm",
+            "label": "맨눈에 보이는 세균"
+          }
+        },
+        {
+          "say": "보통 세균을 사람이라고 치면, 이 세균은 키가 7킬로미터인 사람입니다. 히말라야 산봉우리만 하죠.",
+          "image": "File:Klebsiella pneumoniae Bacterium (13383411493).jpg",
+          "where": "세균 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:Flagellated Vibrio Vulnificus Bacterium - Colorized Scanning Electron Micrograph (SEM) - cdc.gov - 1576 x 1080.jpg",
+              "where": "세균 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "작은 세상에도, 거인은 있었습니다.",
+          "image": "File:Helicobacter sp 01.jpg",
+          "where": "세균 · 전자 현미경"
+        }
+      ]
+    },
+    {
+      "title": "빛이 멈추는 벽",
+      "lines": [
+        {
+          "say": "200나노미터. 머리카락 굵기를 400번 쪼갠 크기입니다. 여기서 이상한 일이 생깁니다. 앞이 흐려집니다.",
+          "image": "File:CSIRO ScienceImage 11403 Using an Olympus microscope to examine a slide.jpg",
+          "where": "현미경 렌즈",
+          "step": 4,
+          "cuts": [
+            {
+              "image": "File:Close-up of the objective lenses of a microscope.jpg",
+              "where": "현미경 렌즈"
+            }
+          ]
+        },
+        {
+          "say": "렌즈가 나빠서가 아닙니다. 빛 때문입니다. 빛은 물결인데, 물결보다 작은 것은 물결로 그릴 수가 없습니다.",
+          "image": "File:Espejo (3207185886).jpg",
+          "where": "수면에 닿은 손끝",
+          "cuts": [
+            {
+              "image": "File:Close-up of the measuring scale of a microscope.jpg",
+              "where": "현미경"
+            }
+          ]
+        },
+        {
+          "say": "굵은 붓으로 깨알 글씨를 쓰는 것과 같습니다. 보통 현미경은, 아무리 비싸도 여기가 벽입니다.",
+          "image": "File:Close-up of a lab technitian turning the fine adjustment knob on a microscope.jpg",
+          "where": "현미경",
+          "cuts": [
+            {
+              "image": "File:Close-up of a lab techitian examining the reaction in a glass beaker.jpg",
+              "where": "현미경"
+            }
+          ]
+        },
+        {
+          "say": "그런데 자연은, 이 벽의 크기를 도구로 씁니다. 이 나비를 보십시오. 눈이 시리게 파랗죠.",
+          "image": "File:Blue Morpho (12618905635).jpg",
+          "where": "모르포나비",
+          "cuts": [
+            {
+              "image": "File:Blue Morpho Wings Open (33456291176).jpg",
+              "where": "모르포나비"
+            }
+          ]
+        },
+        {
+          "say": "이 날개에는 파란 색소가 거의 없습니다. 뒤에서 빛을 비추면, 그냥 갈색입니다.",
+          "image": "File:Blue Morpho Butterfly.jpg",
+          "where": "모르포나비",
+          "cuts": [
+            {
+              "image": "File:Morpho menelaus-IMG 0811.JPG",
+              "where": "모르포나비"
+            }
+          ]
+        },
+        {
+          "say": "날개 비늘에 빛의 물결만 한 선반이 층층이 있습니다. 그 선반이, 파란빛만 골라 되돌려 보내는 겁니다.",
+          "image": "File:Крыло бабочки в электронном микроскопе.jpg",
+          "where": "나비 날개 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:Butterfly wing.tif",
+              "where": "나비 날개 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "그래서 날개에 알코올을 떨어뜨리면 초록색이 됩니다. 마르면 다시 파랗죠. 물감이라면, 그럴 수 없습니다.",
+          "image": "File:Blue Morpho. (8622043957).jpg",
+          "where": "모르포나비",
+          "cuts": [
+            {
+              "image": "File:Blue Butterfly 1 (4867221534).jpg",
+              "where": "모르포나비"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "풀 없이 붙는 발",
+      "lines": [
+        {
+          "say": "같은 크기를 발바닥에 쓰는 동물도 있습니다. 도마붙이입니다. 유리벽도, 천장도 그냥 걸어 다니죠.",
+          "image": "File:Gekko gecko (head) by Robert Michniewicz.jpg",
+          "where": "토케이 도마뱀붙이",
+          "cuts": [
+            {
+              "image": "File:Gekko gecko (35838165973).jpg",
+              "where": "토케이 도마뱀붙이"
+            }
+          ]
+        },
+        {
+          "say": "발에 끈끈이가 있을까요? 없습니다. 빨판도 아닙니다. 발바닥에 있는 건 털입니다.",
+          "image": "File:Ptyodactylus puiseuxi 12980343.jpg",
+          "where": "도마붙이의 발바닥",
+          "cuts": [
+            {
+              "image": "File:Gecko footpads.jpg",
+              "where": "도마붙이의 발바닥"
+            }
+          ]
+        },
+        {
+          "say": "털 하나가 끝에서 수백 갈래로 갈라집니다. 가장 끝의 폭이 200나노미터. 그런 털끝이 모두 10억 개입니다.",
+          "image": "File:Od spodu.jpg",
+          "where": "도마붙이의 발바닥",
+          "cuts": [
+            {
+              "image": "File:Uroplatus giganteus, detail, Cologne Zoo.jpg",
+              "where": "도마붙이의 발바닥"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "10억 개",
+            "label": "도마붙이 발의 털끝"
+          }
+        },
+        {
+          "say": "이 털끝은 벽에 아주 바짝 다가갑니다. 그 정도로 가까워지면, 어떤 물질이든 서로를 살짝 끌어당깁니다.",
+          "image": "File:Gekko gecko front left by Robert Michniewicz.jpg",
+          "where": "토케이 도마뱀붙이",
+          "cuts": [
+            {
+              "image": "File:Gekko gecko 60488890.jpg",
+              "where": "토케이 도마뱀붙이"
+            }
+          ]
+        },
+        {
+          "say": "하나하나는 아주 약한 힘입니다. 하지만 10억 개가 함께 당기면, 도마붙이 한 마리쯤은 거뜬하죠.",
+          "image": "File:Gekko gecko (10.3897-zookeys.985.54737) Figure 8.jpg",
+          "where": "토케이 도마뱀붙이",
+          "cuts": [
+            {
+              "image": "File:Gekko gecko (10.3897-zookeys.1022.51422) Figure 7.jpg",
+              "where": "토케이 도마뱀붙이"
+            }
+          ]
+        },
+        {
+          "say": "가까이 가기만 해도 붙는다. 그렇다면, 닿는다는 건 대체 무슨 뜻일까요? 그 답이 멀지 않았습니다.",
+          "image": "File:Gekko gecko (rock) by Robert Michniewicz.jpg",
+          "where": "토케이 도마뱀붙이",
+          "cuts": [
+            {
+              "image": "File:Tier im Antwerpener Zoo.jpg",
+              "where": "도마붙이"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "별보다 많은 것",
+      "lines": [
+        {
+          "say": "100나노미터. 빛으로는 볼 수 없는 곳입니다. 그래서 사람은, 빛 대신 전자를 쏘기로 했습니다.",
+          "image": "File:Elektronenmikroskop.UeM100.Tisch.Ernst.Ruska.TU-Berlin.jpg",
+          "where": "루스카가 만든 전자 현미경 · 베를린",
+          "step": 5,
+          "cuts": [
+            {
+              "image": "File:5560989059 4099322358 bMicroscopeElectronique.jpg",
+              "where": "전자 현미경 · 박물관"
+            }
+          ]
+        },
+        {
+          "say": "전자 현미경입니다. 여기까지 오면서 본 털공 같은 세포도, 분홍색 세균도, 다 이걸로 찍었습니다.",
+          "image": "File:CSIRO ScienceImage 410 Transmission Electron Microscope.jpg",
+          "where": "전자 현미경 앞의 연구원",
+          "cuts": [
+            {
+              "image": "File:EM100Philips.jpg",
+              "where": "전자 현미경 · 박물관"
+            }
+          ]
+        },
+        {
+          "say": "사실 고백할 게 있습니다. 그 사진들의 색은, 나중에 칠한 겁니다. 전자로 찍은 사진에는 색이 없거든요.",
+          "image": "File:Human B Lymphocyte (29196367446).jpg",
+          "where": "우리 몸의 면역 세포 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:Bordetella bronchiseptica 01.jpg",
+              "where": "세균 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "이제 바이러스가 보입니다. 살아 있다고 하기도, 아니라고 하기도 애매한 존재죠.",
+          "image": "File:Coronaviruses 004 lores.jpg",
+          "where": "바이러스 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:Chikungunya virus particles-PHIL-17369.jpg",
+              "where": "바이러스 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "바이러스라면 다 사람을 노릴 것 같지만, 대부분은 우리에게 관심이 없습니다. 이들이 노리는 건 세균입니다.",
+          "image": "File:CSIRO ScienceImage 1863 Hendra Virus.jpg",
+          "where": "바이러스 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:A dry fracture of a Vero cell exposing the contents of a vacuole where Coxiella burnetii (the Bacteria that cause Q Fever) are busy growing - NIAID.jpg",
+              "where": "세포 안에서 자라는 세균 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "그 수를 어림잡으면, 0이 서른한 개나 붙습니다. 우주에 있는 별을 전부 세어도, 여기에는 한참 못 미칩니다.",
+          "image": "File:A colossal cluster PLCK G308.3-20.2.jpg",
+          "where": "먼 은하들 · 허블 망원경",
+          "cuts": [
+            {
+              "image": "File:\"Molten Ring\" Galaxy (2021-051).png",
+              "where": "먼 은하들 · 허블 망원경"
+            }
+          ]
+        },
+        {
+          "say": "당신이 밤하늘을 보며 많다고 느꼈던 그 별들보다 많은 것이, 바로 발밑에 있었던 겁니다.",
+          "image": "File:Moss, close-up, Portland Japanese Garden.jpg",
+          "where": "이끼",
+          "cuts": [
+            {
+              "image": "File:Colorful marbles (21447639398).jpg",
+              "where": "유리구슬"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "국수로 바꾼 설계도",
+      "lines": [
+        {
+          "say": "2나노미터. 아까 약속한 실입니다. DNA의 굵기가, 이만큼입니다.",
+          "image": "File:DNA and Moire (14996908380).jpg",
+          "where": "빛으로 만든 유전자 모양 장식",
+          "step": 6,
+          "cuts": [
+            {
+              "image": "File:DNA extraction from mare’s milk and PCR analysis (2).jpg",
+              "where": "유전자를 다루는 연구실"
+            }
+          ]
+        },
+        {
+          "say": "너무 가늘어서 감이 안 오시죠. 국수로 바꿔 보겠습니다. 이 실을 소면 굵기로 키우는 겁니다.",
+          "image": "File:CSA astronaut Joshua Kutryk processes bacterial colonies for DNA extraction (iss075e0266049).jpg",
+          "where": "우주정거장에서 유전자를 뽑는 비행사",
+          "cuts": [
+            {
+              "image": "File:Computer with microarray.jpg",
+              "where": "유전자를 읽는 칩"
+            }
+          ]
+        },
+        {
+          "say": "그러면 세포 하나에서 나온 국수의 길이가 천 킬로미터입니다. 서울에서 부산까지, 갔다가 돌아와도 남습니다.",
+          "image": "File:Crystal DNA.jpg",
+          "where": "크리스털로 만든 유전자 모양 조각 · 캐나다",
+          "cuts": [
+            {
+              "image": "File:Sample sorting, DNA concentration and purity.jpg",
+              "where": "유전자를 다루는 연구실"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "1,000km",
+            "label": "소면 굵기로 키운 DNA"
+          }
+        },
+        {
+          "say": "그 국수가 들어 있던 핵은 얼마나 클까요? 겨우 방 하나입니다. 천 킬로미터를, 방 하나에 접어 넣은 거죠.",
+          "image": "File:SEM Lymphocyte.jpg",
+          "where": "우리 몸의 면역 세포 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:DNA extraction from mare’s milk and PCR analysis (1).jpg",
+              "where": "유전자를 다루는 연구실"
+            }
+          ]
+        },
+        {
+          "say": "게다가 필요한 곳만 골라 펼쳐서 읽고, 다시 접습니다. 당신이 이 말을 듣는 지금도요.",
+          "image": "File:DNA microarray chip.jpg",
+          "where": "유전자를 읽는 칩",
+          "cuts": [
+            {
+              "image": "File:4-week-old neurons (7184654817).jpg",
+              "where": "신경 세포"
+            }
+          ]
+        },
+        {
+          "say": "당신은 이 일을 배운 적이 없습니다. 그런데 몸 안의 세포가, 쉬지 않고 해내고 있습니다.",
+          "image": "File:Human Natural Killer Cell (29120480442).jpg",
+          "where": "우리 몸의 면역 세포 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:1900 Blood cells.jpg",
+              "where": "적혈구와 백혈구 · 전자 현미경"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "정말 닿아 있을까",
+      "lines": [
+        {
+          "say": "0.1나노미터. 원자입니다. 세상 모든 것을 이루는 벽돌이, 눈앞에 줄지어 있습니다.",
+          "image": "File:Quantum Physics; Nanoscale Devices (5887269235).jpg",
+          "where": "원자 하나하나 · 주사 터널링 현미경",
+          "step": 7,
+          "cuts": [
+            {
+              "image": "File:Manganese-based Crystal (14226913497).jpg",
+              "where": "줄지어 선 원자 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "그림이 아닙니다. 바늘 끝으로 원자를 하나씩 더듬어 만든 모습입니다. 사람은 원자를 옮길 수도 있습니다.",
+          "image": "File:STMExperiment1.JPG",
+          "where": "원자를 더듬는 현미경",
+          "cuts": [
+            {
+              "image": "File:NIST HipHopAtomLogo.jpg",
+              "where": "원자를 하나씩 옮겨 쓴 글자 · 미국 표준기술연구소"
+            }
+          ]
+        },
+        {
+          "say": "2013년에는 작은 분자를 한 칸씩 옮겨 만화 영화까지 찍었습니다. 주인공은, 공을 가지고 노는 소년이었죠.",
+          "image": "File:U.S. Department of Energy - Science - 276 003 003 (16625682631).jpg",
+          "where": "연구실 · 미국 에너지부",
+          "cuts": [
+            {
+              "image": "File:U.S. Department of Energy - Science - 276 004 004 (16625683911).jpg",
+              "where": "연구실 · 미국 에너지부"
+            }
+          ]
+        },
+        {
+          "say": "이제 손가락 끝을, 책상 쪽으로 내려 보겠습니다. 당신의 원자와, 책상의 원자가 만납니다.",
+          "image": "File:Where do whales go when they die? (1241452515).jpg",
+          "where": "손가락 끝의 무당벌레",
+          "cuts": [
+            {
+              "image": "File:Showa Women's University (15071850612).jpg",
+              "where": "교실 책상 · 일본"
+            }
+          ]
+        },
+        {
+          "say": "인터넷에는 이런 말이 많습니다. 원자는 텅 비었고, 서로 밀어내니까, 당신은 아무것도 만진 적이 없다.",
+          "image": "File:Kansallisarkiston uusi tutkijasali.jpg",
+          "where": "도서관 책상 · 핀란드",
+          "cuts": [
+            {
+              "image": "File:Dusting for fingerprints.jpg",
+              "where": "지문을 찾는 수사관"
+            }
+          ]
+        },
+        {
+          "say": "절반만 맞습니다. 원자는 텅 비어 있지 않습니다. 전자가 작은 공처럼 도는 게 아니라, 구름처럼 퍼져 있거든요.",
+          "image": "File:Manganese-based Crystal (14226913497).jpg",
+          "where": "줄지어 선 원자 · 전자 현미경",
+          "cuts": [
+            {
+              "image": "File:Bath beads.jpg",
+              "where": "유리구슬"
+            }
+          ]
+        },
+        {
+          "say": "그 구름에는 딱 잘라 말할 테두리가 없습니다. 그래서 손과 책상이 만나면, 구름의 가장자리가 겹칩니다.",
+          "image": "File:Espejo (3207185886).jpg",
+          "where": "수면에 닿은 손끝",
+          "cuts": [
+            {
+              "image": "File:A person holds a glass bowl filled with water.jpg",
+              "where": "유리그릇을 든 손"
+            }
+          ]
+        },
+        {
+          "say": "더 깊이는 못 들어갑니다. 전자들은 같은 자리에 똑같은 모습으로 함께 있을 수 없습니다. 그게 자연의 규칙입니다.",
+          "image": "File:2016-09-24-15.03.23 ZS PMax Marbles-1 (29931396255).jpg",
+          "where": "유리구슬",
+          "cuts": [
+            {
+              "image": "File:Box of Marbles.jpg",
+              "where": "유리구슬"
+            }
+          ]
+        },
+        {
+          "say": "당신이 느낀 그 딱딱함이, 바로 그 규칙입니다.",
+          "image": "File:私の机 2007 (527682460).jpg",
+          "where": "책상 · 일본"
+        },
+        {
+          "say": "그러니 이렇게 말해야 합니다. 당신은 아무것도 못 만진 게 아닙니다. 구름이 겹치는 것, 그게 만지는 겁니다.",
+          "image": "File:Child's hands under flowing water from a garden faucet on a sunny day in a vibrant backyard.jpg",
+          "where": "물을 받는 손",
+          "cuts": [
+            {
+              "image": "File:Dusting for fingerprints.jpg",
+              "where": "지문을 찾는 수사관"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "되돌아온 포탄",
+      "lines": [
+        {
+          "say": "구름을 뚫고 가운데로 떨어집니다. 한참을 떨어집니다. 그러다 갑자기, 단단한 점 하나가 나타납니다. 원자핵입니다.",
+          "image": "File:54722220775 - Flickr - Swaalfke.jpg",
+          "where": "유리구슬",
+          "step": 8,
+          "cuts": [
+            {
+              "image": "File:Canicas.jpg",
+              "where": "유리구슬"
+            }
+          ]
+        },
+        {
+          "say": "원자를 축구 경기장만큼 키워도, 핵은 한가운데 놓인 구슬만 합니다. 관중석까지 전부, 전자의 구름이죠.",
+          "image": "File:2010-11-29 Clasico03 (5222087110).jpg",
+          "where": "축구 경기장 · 바르셀로나",
+          "cuts": [
+            {
+              "image": "File:Biglia bianca-rossa.jpg",
+              "where": "유리구슬"
+            }
+          ]
+        },
+        {
+          "say": "이걸 어떻게 알았을까요? 백여 년 전 영국에서, 러더퍼드와 젊은 제자들이 얇은 금박에 아주 작은 알갱이를 쏘았습니다.",
+          "image": "File:Gold Leaf Close Up.jpg",
+          "where": "금박",
+          "cuts": [
+            {
+              "image": "File:PSM V87 D127 Beta particles produced by x rays passing through air.png",
+              "where": "입자가 지나간 자국"
+            }
+          ]
+        },
+        {
+          "say": "다들 그냥 뚫고 지나갈 줄 알았습니다. 실제로 거의 다 지나갔죠. 그런데 수천 개에 하나가, 뒤로 튀어 나왔습니다.",
+          "image": "File:HD.6D.634 (12000264304).jpg",
+          "where": "입자가 지나간 자국",
+          "cuts": [
+            {
+              "image": "File:HD.6D.680 (12000818023).jpg",
+              "where": "입자가 지나간 자국"
+            }
+          ]
+        },
+        {
+          "say": "러더퍼드는 훗날 이렇게 말했습니다. 휴지에 대포를 쐈는데, 포탄이 되돌아와 나를 맞힌 것 같았다.",
+          "image": "File:HD.6B.155 (10727124456).jpg",
+          "where": "입자가 지나간 자국",
+          "cuts": [
+            {
+              "image": "File:HD.6B.235 (11069100644).jpg",
+              "where": "입자가 지나간 자국"
+            }
+          ]
+        },
+        {
+          "say": "부딪힐 만큼 단단한 것이, 가운데에 뭉쳐 있었던 겁니다. 원자의 무게는, 거의 다 그 구슬에 있습니다.",
+          "image": "File:Bolas gude REFON.JPG",
+          "where": "유리구슬",
+          "cuts": [
+            {
+              "image": "File:Seoul World Cup Stadium after K-pop Super Live - 2023-08-11 WSJ 2023.jpg",
+              "where": "서울 월드컵 경기장 · 밤"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "몸무게의 정체",
+      "lines": [
+        {
+          "say": "핵 안으로 들어갑니다. 양성자입니다. 여기부터는, 사진이 없습니다. 부딪쳐서 튀어나온 자국으로만 압니다.",
+          "image": "File:Synchrotron background test in 4-inch bubble chamber. Photograph taken July 27, 1955. Bubble Chamber-27 - DPLA - b6d5a3ec40b03d8ae7481eb9912553ff.jpg",
+          "where": "입자가 지나간 자국",
+          "step": 9,
+          "cuts": [
+            {
+              "image": "File:PositronDiscovery.jpg",
+              "where": "입자가 지나간 자국"
+            }
+          ]
+        },
+        {
+          "say": "이 작은 공의 한가운데는, 우주에서 손꼽히게 세게 눌린 곳입니다. 계산해 보니 중성자별의 속보다 열 배쯤 높았습니다.",
+          "image": "File:HD.6B.219 (10996274384).jpg",
+          "where": "가속기 · 미국",
+          "cuts": [
+            {
+              "image": "File:HD.6B.220 (10996275004).jpg",
+              "where": "가속기 · 미국"
+            }
+          ]
+        },
+        {
+          "say": "그 안에 쿼크라는 알갱이 셋이 있습니다. 자, 아까 드린 질문을 풀 차례입니다. 당신의 무게는 어디에서 왔을까요?",
+          "image": "File:Blue marbles 2.jpg",
+          "where": "유리구슬",
+          "cuts": [
+            {
+              "image": "File:U.S. Department of Energy - Science - 270 022 001 (15533924128).jpg",
+              "where": "가속기 · 미국"
+            }
+          ]
+        },
+        {
+          "say": "양성자의 무게를 쿼크 셋이 나눠 가질 것 같죠. 그런데 셋을 다 더해도, 1퍼센트밖에 안 됩니다.",
+          "image": "File:U.S. Department of Energy - Science - 270 042 001 (15533435239).jpg",
+          "where": "가속기 · 미국",
+          "cuts": [
+            {
+              "image": "File:Bath beads.jpg",
+              "where": "유리구슬"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "1%",
+            "label": "양성자 무게에서 쿼크의 몫"
+          }
+        },
+        {
+          "say": "몸무게가 60킬로그램이라면, 알갱이의 무게는 600그램쯤. 사과 두세 개입니다.",
+          "image": "File:U.S. Department of Energy - Science - 270 027 001 (15099958753).jpg",
+          "where": "가속기 · 미국",
+          "cuts": [
+            {
+              "image": "File:20180920-RD-PJK-0482 TONED.jpg",
+              "where": "흙을 쥔 손"
+            }
+          ]
+        },
+        {
+          "say": "나머지는 뭘까요? 에너지입니다. 쿼크들이 갇힌 채 날뛰는 움직임, 그리고 그걸 붙들고 있는 힘.",
+          "image": "File:DESY Hamburg.jpg",
+          "where": "독일의 가속기 · 함부르크",
+          "cuts": [
+            {
+              "image": "File:CMS experiment (7).jpg",
+              "where": "대형 강입자 가속기의 검출기 · 유럽"
+            }
+          ]
+        },
+        {
+          "say": "묶여 있는 에너지가, 저울 위에서는 무게로 나타납니다. 체중계가 재는 건, 거의 다 그 에너지입니다.",
+          "image": "File:CMS experiment (6).jpg",
+          "where": "대형 강입자 가속기의 검출기 · 유럽",
+          "cuts": [
+            {
+              "image": "File:CMS detector (2).jpg",
+              "where": "대형 강입자 가속기의 검출기 · 유럽"
+            }
+          ]
+        },
+        {
+          "say": "당신은 물건이라기보다, 단단히 묶어 둔 힘에 가깝습니다.",
+          "image": "File:2016 366 38 Reach (24255197734).jpg",
+          "where": "손"
+        }
+      ]
+    },
+    {
+      "title": "떼어 낼 수 없는 것",
+      "lines": [
+        {
+          "say": "이제 쿼크 하나만 꺼내 보겠습니다. 양손으로 잡고, 당깁니다. 고무줄처럼 버팁니다. 멀어질수록 더 버팁니다.",
+          "image": "File:CMS at CERN 2 (40461224333).jpg",
+          "where": "대형 강입자 가속기의 검출기 · 유럽",
+          "step": 10,
+          "cuts": [
+            {
+              "image": "File:LHC, dipole.jpg",
+              "where": "대형 강입자 가속기 · 유럽"
+            }
+          ]
+        },
+        {
+          "say": "더 세게 당깁니다. 툭, 끊어집니다. 손에는 쿼크 하나가 남았을까요?",
+          "image": "File:CMS experiment (5).jpg",
+          "where": "대형 강입자 가속기의 검출기 · 유럽"
+        },
+        {
+          "say": "아닙니다. 당기느라 쏟은 힘이, 새 쿼크로 바뀌어 버렸습니다. 끊어진 자리마다, 짝이 생겨 있습니다.",
+          "image": "File:HD.6B.235 (11069100644).jpg",
+          "where": "입자가 지나간 자국",
+          "cuts": [
+            {
+              "image": "File:HD.6D.634 (12000264304).jpg",
+              "where": "입자가 지나간 자국"
+            }
+          ]
+        },
+        {
+          "say": "그래서 혼자 있는 쿼크를 본 사람은, 아무도 없습니다.",
+          "image": "File:HD.6B.155 (10727124456).jpg",
+          "where": "입자가 지나간 자국"
+        },
+        {
+          "say": "크기는 얼마나 될까요? 사람이 만든 가장 센 기계로, 양성자의 10만분의 1보다 작은 곳까지 들여다봤습니다.",
+          "image": "File:CMS experiment (5).jpg",
+          "where": "대형 강입자 가속기의 검출기 · 유럽",
+          "cuts": [
+            {
+              "image": "File:LHC helium tanks.jpg",
+              "where": "액체 헬륨 탱크 · 유럽 가속기"
+            }
+          ]
+        },
+        {
+          "say": "크기가 없었습니다. 정확히는, 아직 아무도 크기를 재지 못했습니다. 점처럼 보일 뿐입니다.",
+          "image": "File:CMS detector (2).jpg",
+          "where": "대형 강입자 가속기의 검출기 · 유럽",
+          "cuts": [
+            {
+              "image": "File:CMS experiment (6).jpg",
+              "where": "대형 강입자 가속기의 검출기 · 유럽"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "가장 작은 곳의 괴물",
+      "lines": [
+        {
+          "say": "이제 마지막입니다. 양성자를 1해 번 쪼갠 크기. 0이 스무 개 붙는 수입니다. 아무도 가 본 적이 없습니다.",
+          "image": "File:ALMA image of M87 jet in polarised light (eso2105d).tiff",
+          "where": "블랙홀이 내뿜는 빛줄기",
+          "step": 11,
+          "cuts": [
+            {
+              "image": "File:Sag A*.jpg",
+              "where": "우리 은하 한가운데 블랙홀 · 실제로 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "여기부터는 이론의 세계입니다. 물리학자들은, 이곳에서 우리가 아는 공간이 무너질지 모른다고 봅니다.",
+          "image": "File:HD.6B.219 (10996274384).jpg",
+          "where": "가속기 · 미국",
+          "cuts": [
+            {
+              "image": "File:U.S. Department of Energy - Science - 270 027 001 (15099958753).jpg",
+              "where": "가속기 · 미국"
+            }
+          ]
+        },
+        {
+          "say": "직접 보면 되지 않을까요? 더 작은 것을 보려면, 더 센 힘을 더 좁은 곳에 모아야 합니다.",
+          "image": "File:LHC, dipole.jpg",
+          "where": "대형 강입자 가속기 · 유럽",
+          "cuts": [
+            {
+              "image": "File:DESY Hamburg.jpg",
+              "where": "독일의 가속기 · 함부르크"
+            }
+          ]
+        },
+        {
+          "say": "그런데 좁은 곳에 힘을 너무 많이 모으면, 어떻게 될까요? 블랙홀이 생깁니다.",
+          "image": "File:A view of the M87 supermassive black hole in polarised light.tif",
+          "where": "블랙홀 · 실제로 찍은 사진"
+        },
+        {
+          "say": "블랙홀은 빛도 놓아주지 않죠. 그러니 보려고 힘을 쏟는 순간, 보려던 것이 까만 막 뒤로 숨어 버립니다.",
+          "image": "File:Black hole - Messier 87.jpg",
+          "where": "블랙홀 · 실제로 찍은 사진",
+          "cuts": [
+            {
+              "image": "File:Sag A*.jpg",
+              "where": "우리 은하 한가운데 블랙홀 · 실제로 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "기계를 더 크게 지으면요? 블랙홀이 더 커질 뿐입니다. 자세히 볼수록, 더 크게 가려집니다.",
+          "image": "File:CMS experiment (7).jpg",
+          "where": "대형 강입자 가속기의 검출기 · 유럽",
+          "cuts": [
+            {
+              "image": "File:A view of the M87 supermassive black hole in polarised light.tif",
+              "where": "블랙홀 · 실제로 찍은 사진"
+            }
+          ]
+        },
+        {
+          "say": "우주에서 가장 무서운 괴물이, 가장 작은 곳의 문을 지키고 있는 셈입니다.",
+          "image": "File:CMS at CERN 2 (40461224333).jpg",
+          "where": "대형 강입자 가속기의 검출기 · 유럽"
+        }
+      ]
+    },
+    {
+      "title": "다시, 당신의 손",
+      "lines": [
+        {
+          "say": "멈추십시오. 이제 커지겠습니다. 원자를 지나고, 세포를 지나고, 물곰 옆을 지나, 당신의 손으로 돌아옵니다.",
+          "image": "File:CSIRO ScienceImage 11403 Using an Olympus microscope to examine a slide.jpg",
+          "where": "현미경 렌즈",
+          "cuts": [
+            {
+              "image": "File:Beorn and Aerobius (life reconstruction).png",
+              "where": "화석으로 남은 옛 물곰 · 상상 그림"
+            }
+          ]
+        },
+        {
+          "say": "우리는 가장 작은 알갱이를 찾아 내려갔습니다. 그런데 바닥에 있던 건, 단단한 알갱이가 아니었습니다.",
+          "image": "File:Canicas.jpg",
+          "where": "유리구슬",
+          "cuts": [
+            {
+              "image": "File:Colorful marbles (21447639398).jpg",
+              "where": "유리구슬"
+            }
+          ]
+        },
+        {
+          "say": "딱딱함은 규칙이었고, 무게는 묶인 힘이었습니다. 당신이 만지는 모든 것이, 그렇게 만들어져 있습니다.",
+          "image": "File:A person holds a glass bowl filled with water.jpg",
+          "where": "유리그릇을 든 손",
+          "cuts": [
+            {
+              "image": "File:Frans-Eemil-Sillanpaa-1950s.jpg",
+              "where": "책상에서 글 쓰는 작가 · 핀란드"
+            }
+          ]
+        },
+        {
+          "say": "다시 책상을 만져 보십시오. 아까와 똑같이 딱딱합니다. 하지만 이제 당신은, 그게 무엇인지 압니다.",
+          "image": "File:Kansallisarkiston uusi tutkijasali.jpg",
+          "where": "도서관 책상 · 핀란드",
+          "cuts": [
+            {
+              "image": "File:Showa Women's University (15071850612).jpg",
+              "where": "교실 책상 · 일본"
+            }
+          ]
+        },
+        {
+          "say": "당신이라면 어느 크기로 작아져, 하루를 살아 보시겠습니까? 물곰, 세균, 원자. 댓글로 하나만 골라 주십시오.",
+          "image": "File:Vesikaru.jpg",
+          "where": "물곰 · 현미경 사진",
+          "cuts": [
+            {
+              "image": "File:Flagellated Vibrio Vulnificus Bacterium - Colorized Scanning Electron Micrograph (SEM) - cdc.gov - 1576 x 1080.jpg",
+              "where": "세균 · 전자 현미경"
+            }
+          ]
+        },
+        {
+          "say": "다음에는 땅을 끝까지 파 내려가 보겠습니다. 지구 한가운데에 서면, 당신의 몸무게는 얼마일까요?",
+          "image": "File:Tree moss 2.jpg",
+          "where": "이끼",
+          "cuts": [
+            {
+              "image": "File:Child's hands under flowing water from a garden faucet on a sunny day in a vibrant backyard.jpg",
+              "where": "물을 받는 손"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
