@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { photoAt } from '../photos.ts';
 import type { Photo } from '../photos.ts';
-import { frameOf, glue, lifeShots, type Shot } from '../shots.ts';
+import { frameOf, glue, lifeShots, OPENING, openingPush, promiseOf, type Shot } from '../shots.ts';
 import { SAFE, VIDEO } from '../video.ts';
 import type { ReelProps } from './Card.tsx';
 import { HOOK, Marked, useBeat, usePop, useSeconds, Voice } from './common.tsx';
@@ -28,9 +28,14 @@ export function Life({ script, track, photos }: ReelProps) {
   const shot = shots.find((s) => s.key === key) ?? shots.at(-1)!;
   const cut = track.clips.find((c) => c.key === shot.since)?.start ?? 0;
   const since = Math.max(0, t - cut);
-  const push = 0.03 + Math.min(0.14, since * 0.018) + Math.max(0, 0.05 - since * 0.25);
+  const push =
+    shot.since === 'hook'
+      ? openingPush(since)
+      : 0.03 + Math.min(0.14, since * 0.018) + Math.max(0, 0.05 - since * 0.25);
   const line = captionOf(script, key);
-  const pop = usePop(clip.start, 18, 170);
+  const hook = key === 'hook';
+  // The title's second half lands as the photo jumps, where the captions go next.
+  const pop = usePop(hook ? OPENING.jump : clip.start, 18, 170);
   return (
     <AbsoluteFill style={{ background: '#17120c' }}>
       {photo && (
@@ -71,7 +76,7 @@ export function Life({ script, track, photos }: ReelProps) {
       <div style={{ position: 'absolute', top: PHOTO.top, boxShadow: '0 0 60px rgba(0,0,0,0.6)' }}>
         <PhotoFrame photo={photo} shot={shot} push={push} />
       </div>
-      {key !== 'hook' && (
+      {line.text && (
         <div
           style={{
             ...HOOK,
@@ -81,7 +86,7 @@ export function Life({ script, track, photos }: ReelProps) {
             right: SAFE.left,
             textAlign: 'center',
             fontWeight: 800,
-            fontSize: 68,
+            fontSize: hook ? 88 : 68,
             lineHeight: 1.24,
             wordBreak: 'keep-all',
             textWrap: 'balance',
@@ -148,8 +153,8 @@ export function PhotoFrame({
             objectFit: whole ? 'contain' : 'cover',
             objectPosition: whole ? '50% 50%' : focus,
             // The whole photo barely moves, so no edge is pushed out of the frame.
-            transform: `scale(${whole ? 1 + push * 0.2 : zoom + push})`,
-            transformOrigin: whole ? '50% 50%' : focus,
+            transform: `scale(${whole ? 1 + push * (shot.since === 'hook' ? 0.6 : 0.2) : zoom + push})`,
+            transformOrigin: whole ? (shot.since === 'hook' ? '50% 20%' : '50% 50%') : focus,
           }}
         />
       )}
@@ -199,6 +204,10 @@ export function LifeSheet({ script, photos }: ReelProps) {
 }
 
 function captionOf(script: ReelProps['script'], key: string): { text: string; mark: string } {
+  if (key === 'hook') {
+    const promise = promiseOf(script.title);
+    return { text: promise, mark: promise };
+  }
   if (key === 'take') return { text: script.take?.show ?? '', mark: '' };
   if (key === 'outro') return { text: script.outro.show, mark: '' };
   const line = script.lines[Number(key.replace('line', ''))];
