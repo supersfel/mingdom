@@ -42,6 +42,7 @@ cd apps/reels
 pnpm -s recent                       # 오늘 개수 vs strategy.json perDay
 gh run list --workflow reels.yml --limit 5 --json conclusion,createdAt,url   # 클라우드 릴스 실패?
 pnpm -s youtube:stats; pnpm -s youtube:comment; pnpm -s ops:report         # 실시간 조회·첫 댓글·지표
+pnpm -s long:stats                   # 올린 롱폼과 예고의 조회·지속률·유입
 ```
 
 - **대본 재고** (#749): `pnpm -s stock`의 `left`가 **6편(이틀치)보다 적으면** reels-style "지금의 방향"대로 한두 편을 조사해 `stock/`에 넣고 머지한다. 이게 평소 바퀴의 기본 일이다. 새 사람을 고르고, 사실은 2곳에서 확인하고, `pnpm -s pics`로 사진을, `make`(게시 없이)로 프레임을 직접 본다.

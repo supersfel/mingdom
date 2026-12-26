@@ -125,7 +125,10 @@ export function teaserMetadata(
 export const episodeId = (notes: string) =>
   /^업로드: https:\/\/youtu\.be\/([\w-]+)/m.exec(notes)?.[1] ?? null;
 
-const TEASER = /^예고: (https:\/\/youtu\.be\/[\w-]+)/m;
+const TEASER = /^예고: (https:\/\/youtu\.be\/([\w-]+))/m;
+/** The teaser's id from the episode notes, or null while it is not online. */
+export const teaserId = (notes: string) => TEASER.exec(notes)?.[2] ?? null;
+
 export const withTeaser = (notes: string, id: string) =>
   notes.replace(/^(업로드: .*)$/m, `$1\n예고: https://youtu.be/${id}`);
 
