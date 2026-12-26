@@ -10,7 +10,7 @@ import {
 } from 'remotion';
 import { countUp, downScreen, shadeAt, type Ladder } from '../long/ladder.ts';
 import { highlightParts, subtitleChunks } from '../long/long.ts';
-import { backdrop, GOLD, type Teaser } from '../long/teaser.ts';
+import { backdrop, GOLD, photoView, type Teaser } from '../long/teaser.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { SAFE, VIDEO } from '../video.ts';
@@ -64,7 +64,7 @@ export function TeaserVideo({ teaser, ladder, track, photos }: TeaserProps) {
   const chunks = subtitleChunks(clip.words, line.say, 13);
   const chunk = chunks.findLast((c) => since >= c.start) ?? chunks[0];
   const last = i === teaser.lines.length - 1;
-  const wide = (photo?.ratio ?? 1) >= 1;
+  const view = photoView(line, photo?.ratio ?? 1);
   return (
     <AbsoluteFill
       style={{
@@ -112,9 +112,10 @@ export function TeaserVideo({ teaser, ladder, track, photos }: TeaserProps) {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
+              objectPosition: view.position,
               // Quick at first so it reads as a cut, then a slow drift.
               transform: `scale(${(line.zoom ?? 1.02) + Math.min(0.14, since * 0.022) + Math.max(0, 0.06 - since * 0.3)})`,
-              transformOrigin: line.at ?? (wide ? '55% 50%' : '50% 35%'),
+              transformOrigin: view.origin,
             }}
           />
         )}
