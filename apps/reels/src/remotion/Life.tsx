@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
-import { photoAt } from '../photos.ts';
 import type { Photo } from '../photos.ts';
 import {
   earlyPunch,
@@ -12,6 +11,7 @@ import {
   promiseOf,
   REVEAL,
   revealCut,
+  shotPhoto,
   type Shot,
 } from '../shots.ts';
 import { SAFE, VIDEO } from '../video.ts';
@@ -33,7 +33,7 @@ const fill: CSSProperties = { position: 'absolute', inset: 0, width: '100%', hei
 export function Life({ script, track, photos }: ReelProps) {
   const t = useSeconds();
   const { key, clip, order } = useBeat(script, track);
-  const photo = photoAt(photos, order, key);
+  const photo = shotPhoto(photos, order, key);
   // Each new framing starts its own slow push-in.
   const shots = lifeShots(script);
   const shot = shots.find((s) => s.key === key) ?? shots.at(-1)!;
@@ -199,7 +199,7 @@ export const SHEET = { columns: 3, scale: 0.34, caption: 64 } as const;
 export const sheetSize = (script: ReelProps['script']) => ({
   width: Math.ceil(VIDEO.width * SHEET.scale) * SHEET.columns,
   height:
-    Math.ceil((script.lines.length + 1) / SHEET.columns) *
+    Math.ceil(lifeShots(script).length / SHEET.columns) *
     (Math.ceil(PHOTO.height * SHEET.scale) + SHEET.caption),
 });
 export function LifeSheet({ script, photos }: ReelProps) {
@@ -213,7 +213,7 @@ export function LifeSheet({ script, photos }: ReelProps) {
         <div key={shot.key} style={{ width, height: height + SHEET.caption }}>
           <div style={{ width, height, overflow: 'hidden' }}>
             <div style={{ transform: `scale(${SHEET.scale})`, transformOrigin: '0 0' }}>
-              <PhotoFrame photo={photoAt(photos, order, shot.key)} shot={shot} push={0.08} />
+              <PhotoFrame photo={shotPhoto(photos, order, shot.key)} shot={shot} push={0.08} />
             </div>
           </div>
           <div style={{ ...HOOK, color: '#fff', fontSize: 19, padding: 6, fontWeight: 700 }}>
