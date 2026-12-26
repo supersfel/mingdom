@@ -111,7 +111,7 @@ export function teaserMetadata(
         [
           `▶ 전체 영상 「${episode.title}」: https://youtu.be/${id}`,
           '',
-          `사진: ${credits.join(' / ')}`,
+          `사진: ${credits.map((c) => c.replace(/^사진: /, '')).join(' / ')}`,
           '',
           '#Shorts',
         ].join('\n'),

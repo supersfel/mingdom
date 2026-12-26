@@ -87,6 +87,9 @@ describe('uploading it', () => {
     expect(m.snippet.title).toBe(`${teaser.title} #Shorts`);
     expect(m.snippet.description.split('\n')[0]).toContain('https://youtu.be/abc_-1');
     expect(m.snippet.description).toContain('A · CC BY 4.0');
+    // Photo credits already start with '사진: '; the first teaser went up saying it twice.
+    const two = teaserMetadata(teaser, episode, 'abc', ['사진: A · CC0', '사진: B · CC0']);
+    expect(two.snippet.description).toContain('\n사진: A · CC0 / B · CC0\n');
     expect(m.status.privacyStatus).toBe('public');
   });
   it('needs the episode online, goes up once, and matches the rendered script', () => {

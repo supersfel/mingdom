@@ -1,0 +1,1242 @@
+{
+  "title": "땅을 끝까지 파 내려가면 벌어지는 일 (지구 한가운데의 몸무게)",
+  "hook": "지구 한가운데에 서면, 당신의 몸무게는 얼마일까요?",
+  "ask": "땅속 어디까지 내려가 보시겠습니까? 지하 도시, 금광, 한가운데 중 하나만 댓글로 골라 주십시오.",
+  "cover": {
+    "photo": "File:Рудник \"Мир\" спустя 5 лет после затопления, г. Мирный, Республика Саха (Якутия).jpg",
+    "at": "left",
+    "big": ["몸무게 0kg?"],
+    "small": "땅을 끝까지 파면"
+  },
+  "ladder": {
+    "title": "땅속 깊이",
+    "colors": ["#3a2414", "#2a0c12"],
+    "steps": [
+      {
+        "value": "1m",
+        "label": "두더지 굴",
+        "level": 0
+      },
+      {
+        "value": "76m",
+        "label": "지하 도시",
+        "level": 0.1
+      },
+      {
+        "value": "105m",
+        "label": "지하철역",
+        "level": 0.18
+      },
+      {
+        "value": "2.2km",
+        "label": "동굴의 끝",
+        "level": 0.3
+      },
+      {
+        "value": "2.8km",
+        "label": "외톨이 생물",
+        "level": 0.4
+      },
+      {
+        "value": "4km",
+        "label": "금광",
+        "level": 0.5
+      },
+      {
+        "value": "12.2km",
+        "label": "깊은 구멍",
+        "level": 0.6
+      },
+      {
+        "value": "660km",
+        "label": "초록 돌",
+        "level": 0.75
+      },
+      {
+        "value": "2,900km",
+        "label": "쇠 바다",
+        "level": 0.88
+      },
+      {
+        "value": "6,371km",
+        "label": "한가운데",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "히스토리: 땅속에 숨은 도시들",
+      "url": "https://www.history.com/articles/8-mysterious-underground-cities"
+    },
+    {
+      "title": "위키백과: 아르세날나역",
+      "url": "https://en.wikipedia.org/wiki/Arsenalna_(Kyiv_Metro)"
+    },
+    {
+      "title": "내셔널지오그래픽: 베료프키나 동굴의 물",
+      "url": "https://www.nationalgeographic.com/adventure/article/flood-escape-deepest-cave-veryovkina-abkhazia"
+    },
+    {
+      "title": "로런스 버클리 연구소: 혼자 사는 세균",
+      "url": "https://newscenter.lbl.gov/2008/10/09/bold-traveler/"
+    },
+    {
+      "title": "네이처: 땅속 깊은 곳의 선충 (2011)",
+      "url": "https://www.nature.com/articles/nature09974"
+    },
+    {
+      "title": "기네스: 가장 깊은 광산",
+      "url": "https://www.guinnessworldrecords.com/world-records/66169-deepest-mine"
+    },
+    {
+      "title": "위키백과: 음포넹 금광",
+      "url": "https://en.wikipedia.org/wiki/Mponeng_Gold_Mine"
+    },
+    {
+      "title": "댐 인터레스팅: 가장 깊은 구멍",
+      "url": "https://www.damninteresting.com/the-deepest-hole/"
+    },
+    {
+      "title": "위키백과: 콜라 시추공",
+      "url": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole"
+    },
+    {
+      "title": "네이처: 다이아몬드 속의 물 (2014)",
+      "url": "https://www.nature.com/articles/nature13080"
+    },
+    {
+      "title": "미국물리학회: 잉에 레만과 내핵",
+      "url": "https://www.aps.org/apsnews/2023/08/seismologist-lehmann-earth-inner-core"
+    },
+    {
+      "title": "캘리포니아공대: 땅속에 남은 옛 행성",
+      "url": "https://www.caltech.edu/about/news/the-remains-of-an-ancient-planet-lie-deep-within-earth"
+    },
+    {
+      "title": "브리스틀대: 핵으로 가라앉은 금",
+      "url": "https://www.bristol.ac.uk/news/2011/7885.html"
+    },
+    {
+      "title": "위키백과: 지구의 중력",
+      "url": "https://en.wikipedia.org/wiki/Gravity_of_Earth"
+    },
+    {
+      "title": "클로츠: 지구를 지나는 구멍 (2015)",
+      "url": "https://arxiv.org/abs/1308.1342"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "삽 한 자루",
+      "lines": [
+        {
+          "say": "가장 무거울까요? 아니면 전혀 다른 답이 있을까요.",
+          "image": "File:EARTH, AS SEEN BY ASTRONAUTS EUGEN CERNAN, RONALD EVANS AND HARRISON SCHMIDT FROM APOLLO 17. (FROM THE SITES... - NARA - 553803.jpg",
+          "where": "지구 · 아폴로 17호",
+          "cuts": [
+            {
+              "image": "File:Antique market scale 1881 (47331504331).jpg",
+              "where": "저울 · 1881년"
+            }
+          ]
+        },
+        {
+          "say": "가는 길에 당신은, 집 벽 뒤에 숨어 있던 도시를 지나갑니다.",
+          "image": "File:Derinkuyu Underground City, Nevşehir Province, Turkey - panoramio.jpg",
+          "where": "지하 도시 입구 · 데린쿠유",
+          "cuts": [
+            {
+              "image": "File:Goreme Open Air Museum (163972393).jpeg",
+              "where": "바위를 파서 만든 집 · 괴레메"
+            }
+          ]
+        },
+        {
+          "say": "햇빛을 한 번도 본 적 없는 생물도 만납니다. 그 생물은 세상에 혼자뿐인 것처럼 삽니다.",
+          "image": "File:Desulforudis audaxviator.jpg",
+          "where": "데술포루디스 · 음포넹 금광에서 찾은 그 세균",
+          "cuts": [
+            {
+              "image": "File:Beautiful Bacillus subtilis bacterial growth under the microscope 02.jpg",
+              "where": "고초균 · 현미경"
+            }
+          ]
+        },
+        {
+          "say": "그리고 바다를 하나 만납니다. 물이 아니라, 쇠로 된 바다입니다.",
+          "image": "File:Geodynamo simulation temperature field.jpg",
+          "where": "지구 핵의 흐름 · 컴퓨터 계산",
+          "cuts": [
+            {
+              "image": "File:2026-09-05 Sun in clouds, São João das Lampas 1.jpg",
+              "where": "바다 위 해"
+            }
+          ]
+        },
+        {
+          "say": "당신의 손에는 삽이 한 자루 있습니다. 규칙은 하나입니다. 멈추라고 할 때까지, 계속 팝니다.",
+          "image": "File:Shovels.jpg",
+          "where": "삽 · 일본",
+          "cuts": [
+            {
+              "image": "File:Japanese woman looking over a field.jpg",
+              "where": "밭 · 일본"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "벽 뒤의 도시",
+      "lines": [
+        {
+          "say": "1미터. 두더지의 세상입니다.",
+          "image": "File:Close-up of mole.jpg",
+          "where": "두더지",
+          "step": 0
+        },
+        {
+          "say": "이 동물은 거의 평생을 여기서 보냅니다. 앞발이 곧 삽이죠.",
+          "image": "File:Februar09 118.jpg",
+          "where": "두더지가 쌓은 흙",
+          "cuts": [
+            {
+              "image": "File:Close-up of mole.jpg",
+              "where": "두더지"
+            }
+          ]
+        },
+        {
+          "say": "당신이 잔디밭에서 본 그 흙더미가, 이 굴에서 퍼낸 흙입니다.",
+          "image": "File:Maulwurfshuegel.jpg",
+          "where": "두더지가 쌓은 흙",
+          "cuts": [
+            {
+              "image": "File:20130712Maulwurfshuegel2.jpg",
+              "where": "두더지가 쌓은 흙"
+            }
+          ]
+        },
+        {
+          "say": "더 내려갑니다. 그런데 삽 끝에, 무언가 이상한 것이 걸립니다. 빈 공간입니다.",
+          "image": "File:Eclatement d'un bloc de grès.jpg",
+          "where": "돌을 깨는 망치",
+          "step": 1,
+          "cuts": [
+            {
+              "image": "File:Closer (6104050168).jpg",
+              "where": "땅에 난 구멍"
+            }
+          ]
+        },
+        {
+          "say": "1963년 튀르키예의 한 마을. 어떤 사람이 집을 고치려고 벽을 헐었습니다.",
+          "image": "File:Derinkuyu-Tourisme.jpg",
+          "where": "데린쿠유 마을 · 튀르키예",
+          "cuts": [
+            {
+              "image": "File:Broken hammer DIY.jpg",
+              "where": "망치"
+            }
+          ]
+        },
+        {
+          "say": "벽 뒤에 통로가 있었습니다. 통로는 아래로, 또 아래로 이어졌습니다.",
+          "image": "File:Goreme Open Air Museum (163972393).jpeg",
+          "where": "바위를 파서 만든 집 · 괴레메",
+          "cuts": [
+            {
+              "image": "File:Глухая провинция - panoramio.jpg",
+              "where": "지하 도시가 있는 이웃 마을 · 카이마클리"
+            }
+          ]
+        },
+        {
+          "say": "도시였습니다. 이름은 데린쿠유. 바람길과 우물, 가축우리까지 있었죠.",
+          "image": "File:Derinkuyu Underground City, Nevşehir Province, Turkey - panoramio.jpg",
+          "where": "지하 도시 입구 · 데린쿠유",
+          "cuts": [
+            {
+              "image": "File:Small Volcanic Crater - 2014.10 - panoramio.jpg",
+              "where": "데린쿠유 근처 화산"
+            }
+          ]
+        },
+        {
+          "say": "2만 명까지 숨어 살 수 있었던 것으로 보입니다. 서울의 웬만한 동네 하나가 통째로 들어가는 셈입니다.",
+          "image": "File:Cappadocia Гереме Open Air Museum 2025 04.jpg",
+          "where": "바위를 파서 만든 집 · 괴레메",
+          "chart": {
+            "kind": "number",
+            "value": "20,000명",
+            "label": "땅속에 숨을 수 있던 사람"
+          },
+          "cuts": [
+            {
+              "image": "File:Cappadocia 1 - panoramio.jpg",
+              "where": "바위를 파서 만든 집 · 괴레메"
+            }
+          ]
+        },
+        {
+          "say": "이 지역의 바위는 무른 화산재가 굳은 것입니다. 그래서 사람들은 집도, 교회도 파서 만들었죠.",
+          "image": "File:Cappadocia. Museo al Aire Libre de Göreme 3.JPG",
+          "where": "바위를 파서 만든 집 · 괴레메",
+          "cuts": [
+            {
+              "image": "File:Göreme Open Air Museum - 2014.10 - panoramio (2).jpg",
+              "where": "바위를 파서 만든 집 · 괴레메"
+            }
+          ]
+        },
+        {
+          "say": "군대가 쳐들어오면, 마을이 통째로 땅속으로 사라졌습니다. 위에는 빈집만 남았고요.",
+          "image": "File:Забор и тандыр - panoramio.jpg",
+          "where": "지하 도시가 있는 이웃 마을 · 카이마클리",
+          "cuts": [
+            {
+              "image": "File:50180 Göreme-Nevşehir Merkez-Nevşehir, Turkey - panoramio (16).jpg",
+              "where": "괴레메 골짜기 · 튀르키예"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "내려가는 5분",
+      "lines": [
+        {
+          "say": "105미터. 이번에는 지하철역입니다. 우크라이나 키이우의 아르세날나역이죠.",
+          "image": "File:Arsenalnaya vestibule 2007.jpg",
+          "where": "아르세날나역 · 키이우",
+          "step": 2,
+          "cuts": [
+            {
+              "image": "File:Арсенальная 06.jpg",
+              "where": "아르세날나역 · 키이우"
+            }
+          ]
+        },
+        {
+          "say": "에스컬레이터에 올라탑니다. 끝이 보이지 않습니다.",
+          "image": "File:Escalators at the deepest metro station of the world Arsenalna (105.5m) (8601894844).jpg",
+          "where": "아르세날나역 · 키이우"
+        },
+        {
+          "say": "한 번 갈아타고, 다 내려가는 데 5분까지 걸립니다. 라면 하나 끓이고도 남는 시간입니다.",
+          "image": "File:Арсенальная 12.jpg",
+          "where": "아르세날나역 · 키이우",
+          "cuts": [
+            {
+              "image": "File:Арсенальная 08.jpg",
+              "where": "아르세날나역 · 키이우"
+            }
+          ]
+        },
+        {
+          "say": "한동안 세계에서 가장 깊은 역이었습니다. 지금은 중국 충칭에 더 깊은 역이 있습니다.",
+          "image": "File:Арсенальная 01.jpg",
+          "where": "아르세날나역 · 키이우",
+          "cuts": [
+            {
+              "image": "File:Арсенальная 10.jpg",
+              "where": "아르세날나역 · 키이우"
+            }
+          ]
+        },
+        {
+          "say": "우리가 평소에 내려가 볼 수 있는 깊이는, 대략 여기까지입니다. 이제 불이 꺼집니다.",
+          "image": "File:Арсенальная 03.jpg",
+          "where": "아르세날나역 · 키이우",
+          "cuts": [
+            {
+              "image": "File:Арсенальная 02.jpg",
+              "where": "아르세날나역 · 키이우"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "물이 온다",
+      "lines": [
+        {
+          "say": "2.2킬로미터. 조지아 압하지야의 베료프키나 동굴입니다. 사람이 제 발로 내려간 가장 깊은 곳 가운데 하나죠.",
+          "image": "File:001 Pohl Avenue 1 (8321976408).jpg",
+          "where": "동굴 탐험",
+          "step": 3,
+          "cuts": [
+            {
+              "image": "File:Caves in Slovenia (42396627520).jpg",
+              "where": "종유 동굴 · 슬로베니아"
+            }
+          ]
+        },
+        {
+          "say": "롯데월드타워를 네 개 쌓아서, 거꾸로 꽂은 깊이입니다. 여기까지 밧줄을 타고 내려갑니다.",
+          "image": "File:Daren entrance.jpg",
+          "where": "동굴 입구 · 영국",
+          "cuts": [
+            {
+              "image": "File:Easter Grotto Easgill.JPG",
+              "where": "종유 동굴 · 영국"
+            }
+          ]
+        },
+        {
+          "say": "2018년 9월. 사진가와 탐험가들이 바닥 가까이에 머물고 있었습니다.",
+          "image": "File:Caos de bloques en la salida.jpg",
+          "where": "동굴 · 스페인",
+          "cuts": [
+            {
+              "image": "File:Caves in Slovenia (44204433591).jpg",
+              "where": "종유 동굴 · 슬로베니아"
+            }
+          ]
+        },
+        {
+          "say": "아침을 먹는데 무전이 울립니다. 물이 온다. 30분 뒤다.",
+          "image": "File:Mammoth Cave National Park CAVECRAW.jpg",
+          "where": "매머드 동굴 · 미국"
+        },
+        {
+          "say": "바깥에 내린 비가, 동굴을 타고 쏟아져 내려온 겁니다. 하늘도 보이지 않는 곳에서, 홍수를 만난 것이죠.",
+          "image": "File:Вид с вершины. Июнь 2015 г.jpg",
+          "where": "구름 낀 하늘 · 콜라반도",
+          "cuts": [
+            {
+              "image": "File:Lake in the Mir mine.JPG",
+              "where": "광산으로 쏟아지는 물 · 러시아 미르"
+            }
+          ]
+        },
+        {
+          "say": "밧줄에 매달려 올라갑니다. 그런데 발밑에서, 물이 따라 올라왔습니다.",
+          "image": "File:Brian-paul-hires.jpg",
+          "where": "물에 잠긴 동굴",
+          "cuts": [
+            {
+              "image": "File:Image-Peacock Springs Entrance.jpg",
+              "where": "물에 잠긴 동굴"
+            }
+          ]
+        },
+        {
+          "say": "모두 살아 나왔습니다. 땅속에서 무서운 건, 어둠보다 물이었습니다.",
+          "image": "File:2025 Bohinjska Bistrica Cave in Vogel massive.jpg",
+          "where": "동굴 · 슬로베니아",
+          "cuts": [
+            {
+              "image": "File:Big-room-hires.jpg",
+              "where": "물에 잠긴 동굴"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "혼자 사는 생물",
+      "lines": [
+        {
+          "say": "2.8킬로미터. 바위 틈에 물이 고여 있습니다. 빛도, 산소도 없습니다. 물은 60도쯤입니다.",
+          "image": "File:Caves in Slovenia (30336866988).jpg",
+          "where": "종유 동굴 · 슬로베니아",
+          "step": 4,
+          "cuts": [
+            {
+              "image": "File:NNSA-NSO-1300.jpg",
+              "where": "지하 갱도 · 미국 네바다"
+            }
+          ]
+        },
+        {
+          "say": "얕은 동굴에는 눈이 거의 안 보이는 도롱뇽이라도 삽니다. 하지만 여기는, 그보다도 훨씬 깊습니다.",
+          "image": "File:Proteus anguinus anguinus 48298877.jpg",
+          "where": "동굴 도롱뇽 올름",
+          "cuts": [
+            {
+              "image": "File:Baredine-009 (36570683404).jpg",
+              "where": "동굴 도롱뇽 올름"
+            }
+          ]
+        },
+        {
+          "say": "여기에 무언가 살 수 있을까요? 과학자들이 남아프리카 금광에서 이 물을 퍼 올렸습니다.",
+          "image": "File:Robinson Deep Gold Mine near Johannesburg. Photograph by Barnett, South Africa, 1896.jpg",
+          "where": "옛 금광 · 남아프리카",
+          "cuts": [
+            {
+              "image": "File:Antimicrobial resistance.jpg",
+              "where": "세균을 키운 접시"
+            }
+          ]
+        },
+        {
+          "say": "있었습니다. 그런데 이상했습니다. 거의 전부가, 단 한 종류였습니다.",
+          "image": "File:Desulforudis audaxviator.jpg",
+          "where": "데술포루디스 · 음포넹 금광에서 찾은 그 세균"
+        },
+        {
+          "say": "보통 생물은 서로 먹고 먹히며 삽니다. 이 세균은 필요한 걸 전부 혼자 만듭니다.",
+          "image": "File:Covecija ribica.jpg",
+          "where": "동굴 도롱뇽 올름",
+          "cuts": [
+            {
+              "image": "File:Beautiful bacterial growth under the microscope.jpg",
+              "where": "고초균 · 현미경"
+            }
+          ]
+        },
+        {
+          "say": "힘은 어디서 얻을까요? 바위 속 우라늄입니다. 방사선이 물을 쪼개면, 거기서 나온 수소를 씁니다.",
+          "image": "File:Fourmarierite, Becquerelite, Uranophane, Studtite, Uraninite-725214.jpg",
+          "where": "우라늄 광물",
+          "cuts": [
+            {
+              "image": "File:Auriferous, uraninitic, hydrocarbon-rich stromatolite rock (Carbon Leader Gold Ore, South Africa) 2 (14533147268).jpg",
+              "where": "금과 우라늄이 든 돌 · 남아프리카"
+            }
+          ]
+        },
+        {
+          "say": "해가 꺼져도, 이 생물은 한동안 모를 겁니다.",
+          "image": "File:Evening sun set image.jpg",
+          "where": "해"
+        },
+        {
+          "say": "이름은 데술포루디스 아우닥스비아토르. 대담한 여행자라는 뜻입니다. 소설 지구 속 여행에 나오는 암호문에서 따왔죠.",
+          "image": "File:Voyage au centre de la Terre 1867 (140964512).jpg",
+          "where": "소설 「지구 속 여행」 · 1867년판",
+          "cuts": [
+            {
+              "image": "File:Journey to the Center of the Earth by Edouard Riou (140965072).jpg",
+              "where": "소설 「지구 속 여행」 · 1867년판"
+            }
+          ]
+        },
+        {
+          "say": "이보다 얕은 1.3킬로미터에서는 벌레도 나왔습니다. 길이는 겨우 샤프심 굵기만 합니다. 이름은 악마, 메피스토였죠.",
+          "image": "File:Nematoe (8109488705).jpg",
+          "where": "선충 · 현미경",
+          "cuts": [
+            {
+              "image": "File:C. elegans, model organism in life sciences (28703152561).jpg",
+              "where": "선충 · 현미경"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "얼음을 먹는 금광",
+      "lines": [
+        {
+          "say": "4킬로미터. 사람이 일하는 가장 깊은 곳, 남아프리카의 음포넹 금광입니다.",
+          "image": "File:CH-NB Photoglob-Wehrli EAD-WEHR-32114-B.tiff",
+          "where": "요하네스버그 금광 · 옛 항공 사진",
+          "step": 5,
+          "cuts": [
+            {
+              "image": "File:A Mile Down (7877840788).jpg",
+              "where": "광산 승강기 탑 · 미국 몬태나"
+            }
+          ]
+        },
+        {
+          "say": "아침에 승강기를 탑니다. 일터까지 가는 데 한 시간쯤 걸립니다. 출근길이, 땅속으로 나 있는 겁니다.",
+          "image": "File:Serpieri well elevator 1784.jpg",
+          "where": "광산 승강기 · 그리스",
+          "cuts": [
+            {
+              "image": "File:The Bell Diamond Mine in Butte Montana (2614626817).jpg",
+              "where": "광산 승강기 탑 · 미국 몬태나"
+            }
+          ]
+        },
+        {
+          "say": "하루에 4천 명이 이 길을 내려갑니다.",
+          "image": "File:Butte MT industrial.jpg",
+          "where": "광산 승강기 탑 · 미국 몬태나"
+        },
+        {
+          "say": "손을 벽에 대면 안 됩니다. 바위가 60도를 넘습니다. 달걀이 천천히 익는 온도죠.",
+          "image": "File:NTS - Underground Testing 003.jpg",
+          "where": "지하 갱도 · 미국 네바다",
+          "cuts": [
+            {
+              "image": "File:Fahrüberhauen.jpg",
+              "where": "지하 갱도 · 독일"
+            }
+          ]
+        },
+        {
+          "say": "그래서 얼음을 내려보냅니다. 6천 톤이 넘는 얼음죽을 부어, 땅속을 식힙니다.",
+          "image": "File:Cloudy ice cubes.jpg",
+          "where": "얼음",
+          "chart": {
+            "kind": "number",
+            "value": "6,000톤",
+            "label": "땅속을 식히는 얼음"
+          },
+          "cuts": [
+            {
+              "image": "File:I is for Icecube (50869079828).jpg",
+              "where": "얼음"
+            }
+          ]
+        },
+        {
+          "say": "이 모든 게 금 때문입니다. 돌 속에, 눈에 잘 보이지도 않게 박힌 금이죠.",
+          "image": "File:Carbon Leader Gold Ore, Witwatersrand South Africa 4.jpg",
+          "where": "금과 우라늄이 든 돌 · 남아프리카",
+          "cuts": [
+            {
+              "image": "File:PresidentSteyn1.jpg",
+              "where": "금광석 · 남아프리카"
+            }
+          ]
+        },
+        {
+          "say": "그런데 금이 가장 많은 곳은 여기가 아닙니다. 기억해 두십시오.",
+          "image": "File:CSIRO ScienceImage 10458 An 8 kg nugget from Victoria that was cut in two and had a thin slice.jpg",
+          "where": "금덩어리",
+          "cuts": [
+            {
+              "image": "File:Gold fluvial cobble (placer gold) 1 (16827185377).jpg",
+              "where": "금덩어리"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "접시만 한 구멍",
+      "lines": [
+        {
+          "say": "이제 사람은 못 갑니다. 구멍만 갑니다. 12킬로미터. 러시아 콜라반도에서 뚫은, 가장 깊은 구멍입니다.",
+          "image": "File:Kola Peninsula (21681590148).jpg",
+          "where": "콜라반도 · 러시아",
+          "step": 6,
+          "cuts": [
+            {
+              "image": "File:Kirovsk, Russia (21380410664).jpg",
+              "where": "콜라반도 · 러시아"
+            }
+          ]
+        },
+        {
+          "say": "폭은 겨우 23센티미터. 지금은 녹슨 뚜껑 하나가 덮고 있습니다. 접시 하나만 합니다.",
+          "image": "File:Apple, En Explore 16, noviembre de 2023 - Flickr - candi....jpg",
+          "where": "접시",
+          "cuts": [
+            {
+              "image": "File:Kola Peninsula, Russia (22354041592).jpg",
+              "where": "콜라반도 · 러시아"
+            }
+          ]
+        },
+        {
+          "say": "그 접시 밑으로, 에베레스트를 통째로 넣고도 3킬로미터가 남습니다.",
+          "image": "File:Everest.jpg",
+          "where": "에베레스트산",
+          "cuts": [
+            {
+              "image": "File:Everest and Lhotse in the last rays of the setting Sun. - panoramio.jpg",
+              "where": "에베레스트산"
+            }
+          ]
+        },
+        {
+          "say": "1970년에 시작했습니다. 한때 가장 깊던 구멍은, 미국의 가스 우물이었죠. 콜라는 그 기록을 깨고 더 내려갔습니다.",
+          "image": "File:Borehole1.jpg",
+          "where": "콜라 이전 가장 깊던 구멍 · 미국 오클라호마",
+          "cuts": [
+            {
+              "image": "File:August 2007, Forest destruction near Helsinki airport 6.jpg",
+              "where": "바위를 뚫는 기계 · 핀란드"
+            }
+          ]
+        },
+        {
+          "say": "땅속에서 돌기둥을 뽑아 올립니다. 그때마다 교과서가 틀렸습니다.",
+          "image": "File:Acres of drill cores at the Pine Point lead-zinc mine, NWT.jpg",
+          "where": "땅속에서 뽑아 올린 돌기둥 · 캐나다",
+          "cuts": [
+            {
+              "image": "File:Drill core (Butte Mining District, Montana, USA) 2.jpg",
+              "where": "땅속에서 뽑아 올린 돌기둥 · 미국"
+            }
+          ]
+        },
+        {
+          "say": "있을 줄 알았던 현무암은 없었습니다. 없을 줄 알았던 물은 있었습니다.",
+          "image": "File:Sulfidic argillite & polymetallic massive sulfide (Middle Tholeiitic Unit, Kidd-Munro Assemblage, Neoarchean, 2.711 to 2.719 Ga; drill core at the Potter Mine, east of Timmins, Ontario, Canada) 1 (46956543405).jpg",
+          "where": "땅속에서 뽑아 올린 돌기둥 · 캐나다",
+          "cuts": [
+            {
+              "image": "File:Drill core (Butte Mining District, Montana, USA) 3.jpg",
+              "where": "땅속에서 뽑아 올린 돌기둥 · 미국"
+            }
+          ]
+        },
+        {
+          "say": "6킬로미터 아래에서는, 아주 오래된 플랑크톤의 흔적까지 나왔습니다. 옛날 바다에 떠다니던 작은 생물이죠.",
+          "image": "File:Elphidium crispum 1 Foraminifera.jpg",
+          "where": "유공충 · 바다의 작은 생물",
+          "cuts": [
+            {
+              "image": "File:Broken drill core (Butte Mining District, Montana, USA) 1.jpg",
+              "where": "땅속에서 뽑아 올린 돌기둥 · 미국"
+            }
+          ]
+        },
+        {
+          "say": "그러다 바닥이 180도까지 올라갔습니다. 튀김 기름의 온도입니다. 예상보다 훨씬 뜨거웠죠.",
+          "image": "File:Вид с Юж.Чоргорра - panoramio.jpg",
+          "where": "콜라반도 · 러시아",
+          "cuts": [
+            {
+              "image": "File:Дорога на Мурманск. Сентябрь 2014 г.jpg",
+              "where": "콜라반도 · 러시아"
+            }
+          ]
+        },
+        {
+          "say": "바위가 돌처럼 버티지 않고, 천천히 밀려들었습니다. 드릴은 거기서 멈췄습니다.",
+          "image": "File:August 2007, Forest destruction near Helsinki airport 5.jpg",
+          "where": "바위를 뚫는 기계 · 핀란드",
+          "cuts": [
+            {
+              "image": "File:Гора Лысая. - panoramio.jpg",
+              "where": "콜라반도 · 러시아"
+            }
+          ]
+        },
+        {
+          "say": "지구를 사과라고 치면, 우리는 아직 껍질도 못 뚫었습니다.",
+          "image": "File:A red apple rests on a wooden surface, showcasing a small hole that adds character to its appearance.jpg",
+          "where": "사과",
+          "cuts": [
+            {
+              "image": "File:Apple Slice - Flickr - places lost.jpg",
+              "where": "사과"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "초록 돌",
+      "lines": [
+        {
+          "say": "이제부터는 상상으로 갑니다. 껍질을 뚫었습니다. 뭐가 보일까요?",
+          "image": "File:BinghamCanyon.jpg",
+          "where": "구리 광산 · 미국 유타",
+          "step": 7,
+          "cuts": [
+            {
+              "image": "File:Рудник \"Мир\" спустя 5 лет после затопления, г. Мирный, Республика Саха (Якутия).jpg",
+              "where": "미르 다이아몬드 광산 · 러시아"
+            }
+          ]
+        },
+        {
+          "say": "시뻘건 용암의 바다? 아마 그렇게 배웠다고 기억하실 겁니다.",
+          "image": "File:Molten Lava in Pahoehoe Skylight.jpg",
+          "where": "용암 · 하와이",
+          "cuts": [
+            {
+              "image": "File:1959 eruption of Kilauea Volcano.jpg",
+              "where": "용암 · 하와이"
+            }
+          ]
+        },
+        {
+          "say": "아닙니다. 돌입니다. 단단한 돌. 그것도 초록빛입니다.",
+          "image": "File:Peridotite mantle xenoliths in vesicular phonotephrite (Peridot Mesa Flow, Middle Pleistocene, 580 ka; Peridot Mesa, San Carlos Volcanic Field, Arizona) 7 (14992925414).jpg",
+          "where": "맨틀의 돌을 품은 용암",
+          "cuts": [
+            {
+              "image": "File:Chryzolit (perydot, oliwin) - Kohestan, Pakistan. 01.JPG",
+              "where": "맨틀의 초록 광물 · 감람석"
+            }
+          ]
+        },
+        {
+          "say": "어떻게 아느냐고요? 화산이 가끔, 저 아래의 돌을 통째로 물고 올라옵니다. 이게 그 돌입니다.",
+          "image": "File:Peridotite mantle xenoliths in phonotephrite (Peridot Mesa Flow, Middle Pleistocene, 580 ka; Peridot Mesa, San Carlos Volcanic Field, Arizona, USA) 30.jpg",
+          "where": "맨틀의 돌을 품은 용암",
+          "cuts": [
+            {
+              "image": "File:Peridotite mantle xenoliths in phonotephrite (Peridot Mesa Flow, Middle Pleistocene, 580 ka; Peridot Mesa, San Carlos Volcanic Field, Arizona, USA) 14.jpg",
+              "where": "맨틀의 돌을 품은 용암"
+            }
+          ]
+        },
+        {
+          "say": "까만 부분이 용암이 굳은 것이고, 초록 부분이 맨틀입니다. 당신은 지금, 아무도 못 가 본 곳의 조각을 보고 있습니다.",
+          "image": "File:Peridotite mantle xenoliths in vesicular phonotephrite (Peridot Mesa Flow, Middle Pleistocene, 580 ka; Peridot Mesa, San Carlos Volcanic Field, Arizona) 9 (31244990175).jpg",
+          "where": "맨틀의 돌을 품은 용암",
+          "cuts": [
+            {
+              "image": "File:Peridotite mantle xenolith in phonotephrite (Peridot Mesa Flow, Middle Pleistocene, 580 ka; Peridot Mesa, San Carlos Volcanic Field, Arizona, USA) 23.jpg",
+              "where": "맨틀의 돌을 품은 용암"
+            }
+          ]
+        },
+        {
+          "say": "그럼 용암은 어디서 올까요? 이 돌의 아주 일부가, 특별한 곳에서만 녹아 올라온 겁니다.",
+          "image": "File:Redlavahawaii.JPG",
+          "where": "용암 · 하와이",
+          "cuts": [
+            {
+              "image": "File:STRO-280.JPG",
+              "where": "용암 · 스트롬볼리"
+            }
+          ]
+        },
+        {
+          "say": "이 돌은 단단한 채로 흐릅니다. 손톱이 자라는 속도쯤으로요. 그 위에 얹힌 대륙이, 같이 떠밀려 갑니다.",
+          "image": "File:Cold Front Cools the Eastern U.S. (14670630632).jpg",
+          "where": "우주에서 본 북아메리카",
+          "cuts": [
+            {
+              "image": "File:Curvature of the Earth.png",
+              "where": "지구의 가장자리"
+            }
+          ]
+        },
+        {
+          "say": "더 깊은 곳의 소식은 다이아몬드가 가져옵니다. 브라질에서 나온, 쌀알 몇 개 무게의 작은 돌이었죠.",
+          "image": "File:Diamond-1043376.jpg",
+          "where": "갈지 않은 다이아몬드",
+          "cuts": [
+            {
+              "image": "File:Diamond-892307.jpg",
+              "where": "갈지 않은 다이아몬드"
+            }
+          ]
+        },
+        {
+          "say": "그 안에 갇힌 티끌 하나가, 500킬로미터쯤 아래에서 온 광물이었습니다. 물을 1퍼센트쯤 품고 있었습니다.",
+          "image": "File:Diamond-1128734.jpg",
+          "where": "갈지 않은 다이아몬드",
+          "cuts": [
+            {
+              "image": "File:Cullinan Diamond (replica) (Premier Kimberlite Pipe, Precambrian; Premier Mine, South Africa) 1 (17872546950).jpg",
+              "where": "다이아몬드 모형 · 컬리넌"
+            }
+          ]
+        },
+        {
+          "say": "찰랑이는 바다는 아닙니다. 돌 속에 스민 물입니다. 그런데 그 층이 전부 그렇다면, 지구의 바다를 다 합친 만큼일 수도 있다고 합니다.",
+          "image": "File:2026-09-05 Sun in clouds, São João das Lampas 1.jpg",
+          "where": "바다 위 해",
+          "cuts": [
+            {
+              "image": "File:Fall on the Beach (32629617306).jpg",
+              "where": "바닷가"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "지진이 알려 준 것",
+      "lines": [
+        {
+          "say": "그런데 아무도 못 간 곳을, 우리는 어떻게 알까요? 지진입니다.",
+          "image": "File:Interstate bridge collapse, 1994 Northridge Earthquake.jpg",
+          "where": "노스리지 지진 · 1994년",
+          "cuts": [
+            {
+              "image": "File:Collapsed Apartment building stairway, 1994 Northridge Earthquake.jpg",
+              "where": "노스리지 지진 · 1994년"
+            }
+          ]
+        },
+        {
+          "say": "큰 지진이 나면 지구 전체가 종처럼 울립니다. 그 떨림이 속을 지나, 반대편으로 나옵니다.",
+          "image": "File:Landslide1992CapeMendocino.jpg",
+          "where": "지진이 만든 산사태 · 1992년"
+        },
+        {
+          "say": "떨림은 돌을 지날 때와 쇳물을 지날 때 길이 다릅니다. 의사가 몸속을 들여다보듯, 지구를 들여다보는 겁니다.",
+          "image": "File:Charles Richter analyzing a seismograph log.jpg",
+          "where": "지진 기록을 보는 찰스 릭터",
+          "cuts": [
+            {
+              "image": "File:July 5, 2019, Ridgecrest earthquake road offset.jpg",
+              "where": "지진으로 어긋난 도로 · 2019년"
+            }
+          ]
+        },
+        {
+          "say": "1929년 뉴질랜드의 지진. 덴마크의 잉에 레만은, 나오면 안 되는 곳에 나온 떨림을 봤습니다.",
+          "image": "File:Inge Lehman.jpg",
+          "where": "잉에 레만",
+          "cuts": [
+            {
+              "image": "File:Een seismograaf in het weerkundig instituut in Den Bildt, Nederland, 1 maart 1909, SFA003008998.jpg",
+              "where": "지진계"
+            }
+          ]
+        },
+        {
+          "say": "컴퓨터는 없었습니다. 오트밀 상자에 카드를 꽂아 가며, 하나씩 맞춰 봤다고 하죠.",
+          "image": "File:Oats (Alabama Extension).jpg",
+          "where": "귀리",
+          "cuts": [
+            {
+              "image": "File:Het meten van aardwerkingen in het Observatorium, Bestanddeelnr 191-1395.jpg",
+              "where": "지진계"
+            }
+          ]
+        },
+        {
+          "say": "답은 하나였습니다. 저 한가운데에, 단단한 것이 하나 더 있다.",
+          "image": "File:Apollo 17 Image Of Earth From Space.jpeg",
+          "where": "지구 · 아폴로 17호",
+          "cuts": [
+            {
+              "image": "File:Muonionalusta, Sweden, Iron, IVA - Center for Meteorite Studies - Arizona State University - Tempe, AZ - DSC05804.JPG",
+              "where": "쇠로 된 운석"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "가라앉은 행성",
+      "lines": [
+        {
+          "say": "지진은 이상한 것도 하나 찾아냈습니다. 돌이 끝나는 바로 위, 떨림이 유난히 느려지는 곳이 두 군데 있습니다.",
+          "image": "File:Napa, CA, August 30, 2014 ; Earthquake and seismic damage to the Center Building on Brown Street in the City of Napa, California, which was struck by a 6.0 earthquake at 3-20 a.m. o - DPLA - e91cf4b4c6bf0ec94e8e40e68b8ea33a.jpg",
+          "where": "나파 지진 · 2014년",
+          "cuts": [
+            {
+              "image": "File:2014 South Napa quake - Stones Fallen From Face of Sam Kee - 2 (15034654061).jpg",
+              "where": "나파 지진 · 2014년"
+            }
+          ]
+        },
+        {
+          "say": "하나는 아프리카 밑, 하나는 태평양 밑입니다. 크기는 대륙만 합니다.",
+          "image": "File:Apollo 17 Image Of Earth From Space.jpeg",
+          "where": "지구 · 아폴로 17호",
+          "cuts": [
+            {
+              "image": "File:Earth & Mir (STS-71).jpg",
+              "where": "우주에서 본 지구"
+            }
+          ]
+        },
+        {
+          "say": "무엇일까요? 2023년, 과학자들이 대담한 답을 내놓았습니다. 다른 행성의 조각일지도 모른다.",
+          "image": "File:Artist’s impression of 55 Cancri e.jpg",
+          "where": "다른 별의 행성 · 상상 그림",
+          "cuts": [
+            {
+              "image": "File:Rocky Exoplanet TRAPPIST-1 c (Artist Concept) (2023-125).tiff",
+              "where": "다른 별의 행성 · 상상 그림"
+            }
+          ]
+        },
+        {
+          "say": "지구가 아주 어렸을 때, 화성만 한 행성이 와서 부딪쳤습니다. 그때 튄 부스러기가 뭉쳐 달이 됐다고 하죠.",
+          "image": "File:T Tauri Star II (geminiann16010a).tiff",
+          "where": "태어나는 별과 행성 · 상상 그림",
+          "cuts": [
+            {
+              "image": "File:20110119 moon.jpg",
+              "where": "달"
+            }
+          ]
+        },
+        {
+          "say": "그런데 그 행성의 나머지는 어디로 갔을까요? 무거운 부분이 가라앉아, 지금도 우리 발밑에 있다는 겁니다.",
+          "image": "File:A Distant Solar System (Artist's Concept) (2004-33-1616).tiff",
+          "where": "행성이 만들어지는 곳 · 상상 그림",
+          "cuts": [
+            {
+              "image": "File:KOI-961.jpg",
+              "where": "다른 별의 행성 · 상상 그림"
+            }
+          ]
+        },
+        {
+          "say": "아직 증명된 건 아닙니다. 하지만 맞다면, 당신은 지금 다른 행성의 무덤 위에 서 있는 셈입니다.",
+          "image": "File:A Waxing Gibbous Moon Rises Over the Indian Ocean (iss071e206291).jpg",
+          "where": "지구 위로 뜬 달",
+          "cuts": [
+            {
+              "image": "File:Artist’s impression of the super-Earth exoplanet LHS 1140b.jpg",
+              "where": "다른 별의 행성 · 상상 그림"
+            }
+          ]
+        },
+        {
+          "say": "하늘의 달과 땅속의 덩어리가, 원래 한 식구였던 거죠.",
+          "image": "File:ISS044-E-27124 - View of Earth.jpg",
+          "where": "달",
+          "cuts": [
+            {
+              "image": "File:The third quarter Moon rises above Earth (iss071e406275).jpg",
+              "where": "지구 위로 뜬 달"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "쇠로 된 바다",
+      "lines": [
+        {
+          "say": "2,900킬로미터. 돌이 끝나고, 갑자기 출렁입니다. 녹은 쇠의 바다입니다.",
+          "image": "File:Geodynamo simulation magnetic field.jpg",
+          "where": "지구 핵의 흐름 · 컴퓨터 계산",
+          "step": 8,
+          "cuts": [
+            {
+              "image": "File:Geodynamo simulation velocity field.jpg",
+              "where": "지구 핵의 흐름 · 컴퓨터 계산"
+            }
+          ]
+        },
+        {
+          "say": "이 바다가 휘돌면서, 지구를 커다란 자석으로 만듭니다. 나침반이 북쪽을 보는 이유가, 발밑의 이 바다입니다.",
+          "image": "File:FieldB avg tubes S1 earth2.jpg",
+          "where": "지구의 자기장 · 컴퓨터 계산",
+          "cuts": [
+            {
+              "image": "File:Aaron Burden 2017-05-18 (Unsplash NZ2SlpcVw1Y).jpg",
+              "where": "나침반"
+            }
+          ]
+        },
+        {
+          "say": "바다로 나간 배도, 산에서 길을 잃은 사람도, 한 번도 본 적 없는 이 쇠의 바다에 기대어 길을 찾았던 겁니다.",
+          "image": "File:1607 compass (5850660847) (2).jpg",
+          "where": "나침반",
+          "cuts": [
+            {
+              "image": "File:Another view of the sextant, a navigational instrument used by the Corps of Discovery. (1da3aa0e-1dd8-b71b-0be2-624335d516b0).JPG",
+              "where": "육분의 · 뱃사람의 길잡이"
+            }
+          ]
+        },
+        {
+          "say": "이 자석은 태양에서 날아오는 알갱이도 막아 줍니다. 그 싸움이 눈에 보이는 게, 바로 오로라입니다.",
+          "image": "File:Aurora Borealis - Flickr - marceloquinan.jpg",
+          "where": "오로라",
+          "cuts": [
+            {
+              "image": "File:Aurora boreal desde el avión.jpg",
+              "where": "오로라"
+            }
+          ]
+        },
+        {
+          "say": "그리고 여기서 당신은 지구에서 가장 무겁습니다. 60킬로그램이던 몸이, 저울에서 65킬로그램쯤을 가리킵니다.",
+          "image": "File:Antique market scale 1881 (47331504331).jpg",
+          "where": "저울 · 1881년",
+          "chart": {
+            "kind": "number",
+            "value": "65kg",
+            "label": "60kg이던 몸이 여기서"
+          },
+          "cuts": [
+            {
+              "image": "File:Geodynamo simulation temperature field.jpg",
+              "where": "지구 핵의 흐름 · 컴퓨터 계산"
+            }
+          ]
+        },
+        {
+          "say": "겨우 그만큼이냐고요? 네. 여기까지 내려오는 동안, 몸무게는 거의 그대로였습니다.",
+          "image": "File:Boussole 01.JPG",
+          "where": "나침반",
+          "cuts": [
+            {
+              "image": "File:2 Nederlandse kompassen, item 4.jpg",
+              "where": "나침반"
+            }
+          ]
+        },
+        {
+          "say": "아까 그 금도 여기 있습니다. 지구가 녹아 있던 시절, 쇠와 함께 가라앉았죠. 땅 위 전체를 덮고도 남을 만큼입니다.",
+          "image": "File:Gold - Needful Nugget (replica) (Catto's Paddock, Berlin Diggings, Victoria, Australia) (17260506611).jpg",
+          "where": "금덩어리",
+          "cuts": [
+            {
+              "image": "File:Gold fluvial cobble (placer gold) 4 (16827174857).jpg",
+              "where": "금덩어리"
+            }
+          ]
+        },
+        {
+          "say": "우리가 금광에서 그렇게 힘들게 캐는 금은, 그 나머지 부스러기입니다.",
+          "image": "File:CH-NB Photoglob-Wehrli EAD-WEHR-32115-B.tiff",
+          "where": "요하네스버그 금광 · 옛 항공 사진",
+          "cuts": [
+            {
+              "image": "File:PresidentSteyn2.jpg",
+              "where": "금광석 · 남아프리카"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "한가운데",
+      "lines": [
+        {
+          "say": "6,371킬로미터. 도착했습니다. 온도는 5천 도가 넘습니다. 해의 겉과 비슷합니다.",
+          "image": "File:Artist’s View of Extrasolar Planet WASP-12b 01.tif",
+          "where": "다른 별의 행성 · 상상 그림",
+          "step": 9,
+          "cuts": [
+            {
+              "image": "File:Evening sun set image.jpg",
+              "where": "해"
+            }
+          ]
+        },
+        {
+          "say": "그런데 쇠가 녹지 않습니다. 삼백만 기압이 넘는 힘이 눌러, 녹을 틈을 주지 않습니다.",
+          "image": "File:Muonionalusta meteorite 5 (14601065765) (2).jpg",
+          "where": "쇠로 된 운석",
+          "cuts": [
+            {
+              "image": "File:Muonionalusta meteorite 4 (14578047546) (2).jpg",
+              "where": "쇠로 된 운석"
+            }
+          ]
+        },
+        {
+          "say": "뜨거운데 단단한 쇠공. 레만이 찾은 것이 이겁니다.",
+          "image": "File:Muonionalusta meteorite 1 (14597778461) (2).jpg",
+          "where": "쇠로 된 운석",
+          "cuts": [
+            {
+              "image": "File:Inge Lehman.jpg",
+              "where": "잉에 레만"
+            }
+          ]
+        },
+        {
+          "say": "자, 처음 질문으로 돌아갑니다. 여기서 저울에 올라가 보십시오.",
+          "image": "File:EARTH, AS SEEN BY ASTRONAUTS EUGEN CERNAN, RONALD EVANS AND HARRISON SCHMIDT FROM APOLLO 17. (FROM THE SITES... - NARA - 553803.jpg",
+          "where": "지구 · 아폴로 17호"
+        },
+        {
+          "say": "0입니다. 저울의 바늘이, 꿈쩍도 하지 않습니다.",
+          "image": "File:ISS-50 Peggy Whitson on the Fluids System Servicer in the Columbus module.jpg",
+          "where": "무중력 · 국제우주정거장",
+          "chart": {
+            "kind": "number",
+            "value": "0kg",
+            "label": "지구 한가운데의 몸무게"
+          }
+        },
+        {
+          "say": "당신을 당기던 땅이, 이제 위에도 아래에도 옆에도 똑같이 있습니다. 모두가 똑같이 당기니, 아무도 당기지 않는 것과 같습니다.",
+          "image": "File:Interior Columbus module starboard.jpg",
+          "where": "무중력 · 국제우주정거장",
+          "cuts": [
+            {
+              "image": "File:ISS-51 Thomas Pesquet works inside the Columbus lab.jpg",
+              "where": "무중력 · 국제우주정거장"
+            }
+          ]
+        },
+        {
+          "say": "그러니 여기까지 온 구멍으로 그냥 뛰어내렸다면, 당신은 멈추지 않았을 겁니다. 그대로 지나쳐, 반대편까지 38분입니다.",
+          "image": "File:Earth & Mir (STS-71).jpg",
+          "where": "우주에서 본 지구",
+          "cuts": [
+            {
+              "image": "File:S122e008909 H.jpg",
+              "where": "무중력 · 국제우주정거장"
+            }
+          ]
+        },
+        {
+          "say": "가장 무거울 것 같던 곳에서, 당신은 가장 가볍습니다.",
+          "image": "File:ISS-50 Peggy Whitson on the Fluids System Servicer in the Columbus module.jpg",
+          "where": "무중력 · 국제우주정거장"
+        }
+      ]
+    },
+    {
+      "title": "다시 흙 위로",
+      "lines": [
+        {
+          "say": "멈추십시오. 이제 올라가겠습니다.",
+          "image": "File:The mine with Mirny in the background.jpg",
+          "where": "미르 다이아몬드 광산 · 러시아"
+        },
+        {
+          "say": "초록 돌을 지나고, 얼음 붓는 금광을 지나고, 혼자 사는 생물 곁을 지나, 흙 위로 나옵니다.",
+          "image": "File:Peridotite mantle xenolith in phonotephrite (Peridot Mesa Flow, Middle Pleistocene, 580 ka; Peridot Mesa, San Carlos Volcanic Field, Arizona, USA) 34.jpg",
+          "where": "맨틀의 돌을 품은 용암",
+          "cuts": [
+            {
+              "image": "File:Head Frame (23203663149).jpg",
+              "where": "광산 승강기 탑 · 미국 몬태나"
+            },
+            {
+              "image": "File:Beautiful eye shaped Bacillus subtilis bacterial growth under the microscope 12.jpg",
+              "where": "고초균 · 현미경"
+            }
+          ]
+        },
+        {
+          "say": "발을 굴러 보십시오. 우리는 이 아래의 천분의 이도 못 내려가 봤습니다.",
+          "image": "File:Fall on the Beach (32629617306).jpg",
+          "where": "바닷가",
+          "cuts": [
+            {
+              "image": "File:Transport station in the mine.jpg",
+              "where": "미르 다이아몬드 광산 · 러시아"
+            }
+          ]
+        },
+        {
+          "say": "그런데 그 아래가, 나침반을 돌리고 대륙을 밀고, 당신을 붙잡고 있습니다.",
+          "image": "File:Brújula sobre mesa de madera.jpg",
+          "where": "나침반",
+          "cuts": [
+            {
+              "image": "File:Aleks Dahlberg 2017 (Unsplash).jpg",
+              "where": "오로라"
+            }
+          ]
+        },
+        {
+          "say": "당신이라면 어디까지 내려가 보시겠습니까? 지하 도시, 금광, 한가운데. 댓글로 하나만 골라 주십시오.",
+          "image": "File:Cappadocia Гереме Open Air Museum 2025 03.jpg",
+          "where": "바위를 파서 만든 집 · 괴레메",
+          "cuts": [
+            {
+              "image": "File:Johannesburg (Zuid Afrika) De Robinson goudmijn in de buurt van Johannesburg, die door de boeren, SFA006011992.jpg",
+              "where": "옛 금광 · 남아프리카"
+            }
+          ]
+        },
+        {
+          "say": "다음에는 온도를 끝까지 올려 보겠습니다. 가장 뜨거운 곳은, 해가 아닙니다.",
+          "image": "File:Etna Volcano Paroxysmal Eruption Jan 12 2011 - Creative Commons by gnuckx (5350977100).jpg",
+          "where": "용암 · 에트나산",
+          "cuts": [
+            {
+              "image": "File:Kilauea 1984 (50856015678).jpg",
+              "where": "용암 · 하와이"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
