@@ -1,0 +1,70 @@
+{
+  "title": "우리가 아는 가장 차가운 곳, 남극도 명왕성도 아니었다",
+  "head": {
+    "text": "남극도 명왕성도 아닌 가장 차가운 곳",
+    "mark": "가장 차가운 곳"
+  },
+  "lines": [
+    {
+      "say": "우리가 아는 가장 차가운 곳은, 남극도 명왕성도 아닙니다.",
+      "image": "File:Pluto - A world in the Kuiper Belt - NASA's New Horizons - 2015 (53388250354).png",
+      "where": "명왕성 · 뉴허라이즌스"
+    },
+    {
+      "say": "내려가 보죠. 영하 40도. 온도계 속 수은이 얼어 버립니다.",
+      "image": "File:HGmer.JPG",
+      "where": "수은",
+      "step": 2
+    },
+    {
+      "say": "영하 67.7도. 이걸 겪고도, 사람이 사는 마을이 있습니다.",
+      "image": "File:Poimali olenia.jpg",
+      "where": "시베리아의 순록",
+      "step": 3
+    },
+    {
+      "say": "영하 89.2도. 남극의 기록이죠. 그런데 이 기지의 얼음 밑에는, 얼지 않은 호수가 있습니다.",
+      "image": "File:Russian station Vostok.jpg",
+      "where": "보스토크 기지 · 남극",
+      "step": 4
+    },
+    {
+      "say": "영하 183도. 당신이 마시던 산소가, 파란 물이 됩니다.",
+      "image": "File:Liquid oxygen in a beaker (cropped).jpg",
+      "where": "액체 산소",
+      "step": 5
+    },
+    {
+      "say": "영하 196도. 방 안의 공기가 비처럼 내려, 3밀리미터 웅덩이가 됩니다.",
+      "image": "File:Evaporation of liquid nitrogen.jpg",
+      "where": "액체 질소 시범",
+      "step": 6
+    },
+    {
+      "say": "영하 235도쯤. 명왕성의 하얀 하트는, 그 공기 속 질소가 얼어붙은 겁니다.",
+      "image": "File:Pluto - A world in the Kuiper Belt - NASA's New Horizons - 2015 (53388250354).png",
+      "where": "명왕성 · 뉴허라이즌스",
+      "step": 7,
+      "zoom": 1.6,
+      "at": "62% 48%"
+    },
+    {
+      "say": "영하 249도. 명왕성보다 추운 구덩이가, 우리 달에 있습니다.",
+      "image": "File:Hermite-clem1.jpg",
+      "where": "달의 에르미트 구덩이",
+      "step": 8
+    },
+    {
+      "say": "영하 271도. 이제 우주보다 차갑습니다. 액체가 컵의 벽을 타고, 기어 나오죠.",
+      "image": "File:Liquid helium Rollin film.jpg",
+      "where": "벽을 타고 넘어온 액체 헬륨",
+      "step": 10
+    },
+    {
+      "say": "그런데 이보다 훨씬 더 차가웠던 곳이 있습니다. 어디였는지는, 채널에 있는 전체 영상에서 확인해 보십시오.",
+      "image": "File:The Frozen Rose.jpg",
+      "where": "서리 맞은 장미"
+    }
+  ],
+  "end": "전체 영상은 채널에 있어요"
+}
