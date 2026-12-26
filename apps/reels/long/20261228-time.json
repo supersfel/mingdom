@@ -170,7 +170,7 @@
           "where": "블랙홀 · 실제로 찍은 사진",
           "cuts": [
             {
-              "image": "File:Bromo Star Trail.jpg",
+              "image": "File:Inner Bay, Kesennuma Port.jpg",
               "where": "별이 흐르는 밤 · 오래 찍은 사진"
             }
           ]
@@ -297,8 +297,8 @@
           "step": 1,
           "cuts": [
             {
-              "image": "File:Glenn Highway - The Old Chickaloon River Bridge - NARA - 7718623.jpg",
-              "where": "버려진 다리 · 미국"
+              "image": "File:1872 Bowstring Bridge (2) (441834711).jpg",
+              "where": "녹슨 다리"
             }
           ]
         },
@@ -1031,7 +1031,7 @@
           "where": "먼 은하들 · 제임스 웹 망원경",
           "cuts": [
             {
-              "image": "File:Gravitationally lensed high-redshift galaxy candidates (opo1104b).jpg",
+              "image": "File:HST HUDF ACS-WFC3 Image (2012-02-2954).tiff",
               "where": "먼 은하들 · 허블 망원경"
             }
           ]
@@ -1196,7 +1196,7 @@
           "where": "별이 흐르는 밤 · 오래 찍은 사진",
           "cuts": [
             {
-              "image": "File:Bromo Star Trail.jpg",
+              "image": "File:ESO Astronomy Camp 2016 (ann16031a).tiff",
               "where": "별이 흐르는 밤 · 오래 찍은 사진"
             }
           ]
@@ -1244,7 +1244,7 @@
         },
         {
           "say": "우주가 어떻게 시작됐는지, 하늘을 보고 알아낼 수 있는 때. 너무 늦게 태어났다면, 물어볼 수도 없었을 겁니다.",
-          "image": "File:Gravitationally lensed high-redshift galaxy candidates (opo1104b).jpg",
+          "image": "File:HST HUDF ACS-WFC3 Image (2012-02-2954).tiff",
           "where": "먼 은하들 · 허블 망원경",
           "cuts": [
             {
@@ -1288,7 +1288,7 @@
         },
         {
           "say": "다음에는 작은 것을 끝까지 들여다보겠습니다. 당신의 손은, 사실 책상에 닿은 적이 없습니다.",
-          "image": "File:ESO Stars in Space Night.jpg",
+          "image": "File:Caldwell 63 - 1.jpg",
           "where": "나선성운 · 해 같은 별의 마지막",
           "cuts": [
             {
