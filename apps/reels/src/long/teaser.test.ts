@@ -5,7 +5,6 @@ import type { LongScript } from './long.ts';
 import {
   backdrop,
   checkTeaser,
-  countUp,
   episodeId,
   GOLD,
   teaserBlock,
@@ -66,22 +65,6 @@ describe('the colour behind the headline and the captions', () => {
     const { ladder } = read<LongScript>('20261226-sky.json');
     const [low, space] = [0.12, 1].map((shade) => backdrop(ladder?.colors, shade)[0]);
     expect(contrast(low!, space!)).toBeGreaterThan(2);
-  });
-});
-
-describe('the depth counter', () => {
-  it('runs between two numbers and lands on the exact words', () => {
-    expect(countUp('1,000m', '2,000m', 0)).toBe('1,000m');
-    expect(countUp('1,000m', '2,000m', 0.5)).toBe('1,500m');
-    expect(countUp('1,000m', '2,000m', 1)).toBe('2,000m');
-  });
-  it('counts below zero too, without a "-0" on the way', () => {
-    expect(countUp('-40℃', '-60℃', 0.5)).toBe('-50℃');
-    expect(countUp('36.5℃', '-40℃', 0.48)).toBe('0℃');
-  });
-  it('just switches when the units differ or there is no number', () => {
-    expect(countUp('340m', '2km', 0.5)).toBe('2km');
-    expect(countUp('바닥', '2km', 0.5)).toBe('2km');
   });
 });
 

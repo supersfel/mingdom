@@ -8,9 +8,9 @@ import {
   staticFile,
   useVideoConfig,
 } from 'remotion';
-import { downScreen, shadeAt, type Ladder } from '../long/ladder.ts';
+import { countUp, downScreen, shadeAt, type Ladder } from '../long/ladder.ts';
 import { highlightParts, subtitleChunks } from '../long/long.ts';
-import { backdrop, countUp, GOLD, type Teaser } from '../long/teaser.ts';
+import { backdrop, GOLD, type Teaser } from '../long/teaser.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { SAFE, VIDEO } from '../video.ts';

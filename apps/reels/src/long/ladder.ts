@@ -122,3 +122,17 @@ export function colorAt(colors: [string, string], level: number): string {
   const [a, b] = colors.map(hex) as [number[], number[]];
   return `rgb(${a.map((v, i) => Math.round(v + (b[i]! - v) * level)).join(',')})`;
 }
+
+const NUMBER = /^(-?[\d,]+(?:\.\d+)?)(\D*)$/;
+
+/** The big number on its way from one step to the next: "1,000m" → "1,500m" → "2,000m". */
+export function countUp(from: string, to: string, k: number): string {
+  const [a, b] = [NUMBER.exec(from), NUMBER.exec(to)];
+  if (k >= 1 || !a || !b || a[2] !== b[2]) return to;
+  if (k <= 0) return from;
+  const [x, y] = [a, b].map((m) => Number(m[1]!.replace(/,/g, ''))) as [number, number];
+  // Whole numbers on the way: a smaller gap (0.5mm → 0.08mm) would pass through a wrong "0mm" (#856).
+  if (Math.abs(y - x) < 2) return to;
+  // `|| 0`: a rounded -0 would show as "-0".
+  return `${(Math.round(x + (y - x) * k) || 0).toLocaleString('en-US')}${b[2]}`;
+}
