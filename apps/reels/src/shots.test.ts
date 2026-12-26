@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Photos } from './photos.ts';
 import { checkScript, SAMPLES, type Script } from './script.ts';
-import { frameOf, glue, lifeShots } from './shots.ts';
+import { frameOf, glue, lifeShots, OPENING, openingPush, promiseOf } from './shots.ts';
 
 const life: Script = {
   ...SAMPLES.life,
@@ -64,5 +64,23 @@ describe('title breaks (#753)', () => {
     expect(glue('간수가 평생 못 잊은 사형수')).toBe('간수가 평생 못\u00a0잊은 사형수');
     expect(glue('안 돌아온 배')).toBe('안\u00a0돌아온 배');
     expect(glue('치안 담당 김안 선생')).toBe('치안 담당 김안 선생');
+  });
+});
+
+describe('opening (the first seconds stood still over an empty lower third)', () => {
+  it('starts as framed, keeps moving, and jumps closer once', () => {
+    expect(openingPush(0)).toBe(0);
+    const at = [0.4, 0.8, 1.2, 1.6, 2, 2.6, 3.2].map(openingPush);
+    at.slice(1).forEach((x, i) => expect(x).toBeGreaterThan(at[i]!));
+    expect(openingPush(OPENING.jump + 0.2) - openingPush(OPENING.jump)).toBeGreaterThan(0.1);
+  });
+  it('never crops past the face, however long the title is read', () => {
+    expect(openingPush(20)).toBeLessThanOrEqual(OPENING.max);
+  });
+  it('promises what the title says after its comma', () => {
+    expect(promiseOf('바다를 떠난 선장, 51년 뒤 온 사람들')).toBe('51년 뒤 온 사람들');
+    expect(promiseOf('1,400명을 구한 선장, 그 뒤, 온 사람들')).toBe('온 사람들');
+    expect(promiseOf('쉼표 없는 제목')).toBe('');
+    expect(promiseOf('쉼표로 끝나는 제목, ')).toBe('');
   });
 });

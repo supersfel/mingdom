@@ -63,3 +63,19 @@ export function frameOf(shot: Shot | undefined, photo: Photo | undefined): Frame
 
 /** Keeps 못·안 on the same line as the word after it (#753: "평생 못 / 잊은 사형수"). */
 export const glue = (text: string) => text.replace(/(^|\s)([못안]) (?=\S)/g, '$1$2\u00a0');
+
+/**
+ * How the opening photo moves while the title is read. The first three seconds used to be one
+ * still, and about 60~80% of viewers swiped there: frame 0 is as framed, then it jumps closer once.
+ */
+export const OPENING = { drift: 0.045, jump: 0.6, jumpSeconds: 0.2, by: 0.14, max: 0.3 } as const;
+
+/** Extra zoom of the opening photo, `t` seconds in. */
+export function openingPush(t: number): number {
+  const p = Math.min(1, Math.max(0, (t - OPENING.jump) / OPENING.jumpSeconds));
+  return Math.min(OPENING.max, t * OPENING.drift + OPENING.by * p * (2 - p));
+}
+
+/** What the title promises after its last comma ("…떠난 선장, 51년 뒤 온 사람들"), '' without one. */
+export const promiseOf = (title: string) =>
+  title.includes(', ') ? title.slice(title.lastIndexOf(', ') + 2).trim() : '';
