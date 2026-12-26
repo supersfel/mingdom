@@ -21,7 +21,7 @@ import {
 } from '../long/long.ts';
 import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
 import { coverClash } from '../long/cover.ts';
-import { eachLimit, keep } from '../long/keep.ts';
+import { eachLimit, keep, lazyEach } from '../long/keep.ts';
 import { longMetadata } from '../long/upload.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
@@ -139,20 +139,23 @@ export async function voiceClips(
 ): Promise<Track> {
   await mkdir(join(dir, 'voice'), { recursive: true });
   // One connection per worker, opened only when a line is not kept yet.
-  const open: Promise<MsEdgeTTS>[] = [];
-  const speaker = (w: number) => () =>
-    (open[w] ??= (async () => {
-      const tts = new MsEdgeTTS();
-      await tts.setMetadata(VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, {
-        wordBoundaryEnabled: true,
-      });
-      return tts;
-    })());
+  const speakers = lazyEach(async () => {
+    const tts = new MsEdgeTTS();
+    await tts.setMetadata(VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, {
+      wordBoundaryEnabled: true,
+    });
+    return tts;
+  });
   const lengths: number[] = [];
   let clips: Track['clips'];
   try {
     clips = await eachLimit(lines, SPEAKERS, async (l, i, w) => {
-      const kept = await speak(speaker(w), l.text, join(dir, 'voice', `tmp-${i}`), opts.rate);
+      const kept = await speak(
+        () => speakers.get(w),
+        l.text,
+        join(dir, 'voice', `tmp-${i}`),
+        opts.rate,
+      );
       const file = `voice/${String(i).padStart(3, '0')}.mp3`;
       await copyFile(kept.file, join(dir, file));
       const { words } = kept.meta;
@@ -160,8 +163,7 @@ export async function voiceClips(
       return { key: l.key, file, words, start: 0, end: 0 };
     });
   } finally {
-    for (const tts of await Promise.allSettled(open))
-      if (tts.status === 'fulfilled') tts.value.close();
+    for (const tts of await speakers.opened()) tts.close();
   }
   const placed = timeline(lengths, opts.gap);
   placed.forEach((p, i) => Object.assign(clips[i]!, p));
