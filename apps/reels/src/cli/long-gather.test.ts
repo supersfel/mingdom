@@ -1,8 +1,9 @@
 import { mkdtemp, readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import sharp from 'sharp';
 import { afterEach, expect, it, vi } from 'vitest';
-import { findCategories, gather, numbersOf } from './long-gather.ts';
+import { findCategories, gather, numbersOf, sheet } from './long-gather.ts';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -88,6 +89,28 @@ it('keeps what it has when a later category fails, and says which', async () => 
   const said = await gather(['Frost', 'Ice'], dir);
   expect(said[1]!.error).toContain('busy');
   expect(JSON.parse(await readFile(join(dir, 'pics.json'), 'utf8')).done).toEqual(['Frost']);
+});
+
+it('makes the sheet without a picture that never arrives, and says which (#875)', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'gather-'));
+  const pages = { 1: page('File:A.jpg', 'CC0'), 2: page('File:B.jpg', 'CC0') };
+  commons({ query: { pages } });
+  await gather(['Frost'], dir);
+  const thumb = (title: string) => ({
+    title,
+    imageinfo: [{ thumburl: `https://upload.wikimedia.org/${title.slice(5)}` }],
+  });
+  const png = await sharp({ create: { width: 40, height: 20, channels: 3, background: '#fff' } })
+    .png()
+    .toBuffer();
+  vi.stubGlobal('fetch', async (url: string | URL) => {
+    if (String(url).endsWith('/B.jpg')) throw new DOMException('late', 'TimeoutError');
+    if (String(url).endsWith('/A.jpg')) return new Response(new Uint8Array(png));
+    return Response.json({ query: { pages: { 1: thumb('File:A.jpg'), 2: thumb('File:B.jpg') } } });
+  });
+  const made = await sheet(dir, [0, 1]);
+  expect(made.missing).toEqual([1]);
+  expect((await sharp(made.file).metadata()).width).toBeGreaterThan(300);
 });
 
 it('reads number lists and ranges', () => {

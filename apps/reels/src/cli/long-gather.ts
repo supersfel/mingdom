@@ -170,7 +170,8 @@ export async function sheet(
   }
   const got = await eachLimit(numbers, DOWNLOADS, async (n) => {
     const url = thumbs.get(pics[n]!.title);
-    const res = url ? await wiki(url) : null;
+    // One slow picture (20 s) must not throw away the other eleven.
+    const res = url ? await wiki(url).catch(() => null) : null;
     if (!res?.ok) return { n };
     const small = await sharp(Buffer.from(await res.arrayBuffer()))
       .resize(CELL.w, CELL.h, { fit: 'contain', background: '#222' })
