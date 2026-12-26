@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import type { Photos } from './photos.ts';
 import { checkScript, SAMPLES, type Script } from './script.ts';
-import { frameOf, glue, lifeShots, OPENING, openingPush, promiseOf } from './shots.ts';
+import {
+  EARLY,
+  earlyPunch,
+  frameOf,
+  glue,
+  lifeShots,
+  OPENING,
+  openingPush,
+  promiseOf,
+  revealCut,
+} from './shots.ts';
 
 const life: Script = {
   ...SAMPLES.life,
@@ -82,5 +92,41 @@ describe('opening (the first seconds stood still over an empty lower third)', ()
     expect(promiseOf('1,400명을 구한 선장, 그 뒤, 온 사람들')).toBe('온 사람들');
     expect(promiseOf('쉼표 없는 제목')).toBe('');
     expect(promiseOf('쉼표로 끝나는 제목, ')).toBe('');
+  });
+});
+
+describe('the first 15 seconds, where viewers left (#877)', () => {
+  it('moves closer once more half way through a long line', () => {
+    const line = { start: 4, end: 8 };
+    expect(earlyPunch(line, 5.9)).toBe(0);
+    expect(earlyPunch(line, 6.4)).toBeCloseTo(EARLY.by);
+    expect(earlyPunch(line, 7.9)).toBeCloseTo(EARLY.by);
+  });
+  it('leaves short lines and the calm later part alone', () => {
+    expect(earlyPunch({ start: 4, end: 6 }, 5.9)).toBe(0);
+    expect(earlyPunch({ start: 15, end: 20 }, 19)).toBe(0);
+  });
+});
+
+describe('captions that arrive as they are spoken (#877)', () => {
+  const text = '한글 편지 한 통 때문에 갇힙니다';
+  const shown = (p: number, mark = '') => text.slice(0, revealCut(text, mark, p));
+  it('shows the first word at once and everything by the end', () => {
+    expect(shown(0)).toBe('한글 ');
+    expect(shown(0.4)).toBe('한글 편지 한 ');
+    expect(shown(1)).toBe(text);
+    expect(shown(3)).toBe(text);
+  });
+  it('never shows half of the highlight', () => {
+    expect(shown(0, '한글 편지')).toBe('한글 편지 ');
+    const from = text.indexOf('편지 한 통');
+    for (let p = 0; p <= 1; p += 0.05) {
+      const cut = revealCut(text, '편지 한 통', p);
+      expect(cut <= from || cut >= from + '편지 한 통'.length).toBe(true);
+    }
+  });
+  it('handles one word and no text', () => {
+    expect(revealCut('윤동주', '', 0)).toBe(3);
+    expect(revealCut('', '', 0)).toBe(0);
   });
 });

@@ -2,7 +2,18 @@ import type { CSSProperties } from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { photoAt } from '../photos.ts';
 import type { Photo } from '../photos.ts';
-import { frameOf, glue, lifeShots, OPENING, openingPush, promiseOf, type Shot } from '../shots.ts';
+import {
+  earlyPunch,
+  frameOf,
+  glue,
+  lifeShots,
+  OPENING,
+  openingPush,
+  promiseOf,
+  REVEAL,
+  revealCut,
+  type Shot,
+} from '../shots.ts';
 import { SAFE, VIDEO } from '../video.ts';
 import type { ReelProps } from './Card.tsx';
 import { HOOK, Marked, useBeat, usePop, useSeconds, Voice } from './common.tsx';
@@ -35,6 +46,10 @@ export function Life({ script, track, photos }: ReelProps) {
   const line = captionOf(script, key);
   const hook = key === 'hook';
   // The title's second half lands as the photo jumps, where the captions go next.
+  const text = glue(line.text);
+  const mark = glue(line.mark);
+  const spoken = (t - clip.start) / Math.max(0.1, (clip.end - clip.start) * REVEAL);
+  const cutAt = hook ? text.length : revealCut(text, mark, spoken);
   const pop = usePop(hook ? OPENING.jump : clip.start, 18, 170);
   return (
     <AbsoluteFill style={{ background: '#17120c' }}>
@@ -74,7 +89,7 @@ export function Life({ script, track, photos }: ReelProps) {
         </div>
       </div>
       <div style={{ position: 'absolute', top: PHOTO.top, boxShadow: '0 0 60px rgba(0,0,0,0.6)' }}>
-        <PhotoFrame photo={photo} shot={shot} push={push} />
+        <PhotoFrame photo={photo} shot={shot} push={push} punch={hook ? 0 : earlyPunch(clip, t)} />
       </div>
       {line.text && (
         <div
@@ -96,7 +111,11 @@ export function Life({ script, track, photos }: ReelProps) {
             transform: `translateY(${(1 - pop) * 18}px)`,
           }}
         >
-          <Marked text={glue(line.text)} mark={glue(line.mark)} accent={GOLD} />
+          <Marked text={text.slice(0, cutAt)} mark={mark} accent={GOLD} />
+          {/* The words to come keep their place, so the lines never re-break. */}
+          <span style={{ visibility: 'hidden' }}>
+            <Marked text={text.slice(cutAt)} mark={mark} accent={GOLD} />
+          </span>
         </div>
       )}
       <Voice track={track} format={script.format} />
@@ -118,10 +137,13 @@ export function PhotoFrame({
   photo,
   shot,
   push = 0,
+  punch = 0,
 }: {
   photo: Photo | undefined;
   shot: Shot;
   push?: number;
+  /** A second, sudden move closer; a whole photo takes most of it too, from its upper part. */
+  punch?: number;
 }) {
   const { whole, focus, zoom } = frameOf(shot, photo);
   return (
@@ -153,8 +175,8 @@ export function PhotoFrame({
             objectFit: whole ? 'contain' : 'cover',
             objectPosition: whole ? '50% 50%' : focus,
             // The whole photo barely moves, so no edge is pushed out of the frame.
-            transform: `scale(${whole ? 1 + push * (shot.since === 'hook' ? 0.6 : 0.2) : zoom + push})`,
-            transformOrigin: whole ? (shot.since === 'hook' ? '50% 20%' : '50% 50%') : focus,
+            transform: `scale(${whole ? 1 + push * (shot.since === 'hook' ? 0.6 : 0.2) + punch * 0.8 : zoom + push + punch})`,
+            transformOrigin: whole ? '50% 20%' : focus,
           }}
         />
       )}
