@@ -79,3 +79,35 @@ export function openingPush(t: number): number {
 /** What the title promises after its last comma ("…떠난 선장, 51년 뒤 온 사람들"), '' without one. */
 export const promiseOf = (title: string) =>
   title.includes(', ') ? title.slice(title.lastIndexOf(', ') + 2).trim() : '';
+
+/**
+ * All six 실화 인물 reels with analytics lost 25~45% of their viewers between about 3 and 14
+ * seconds, then held (2026-12-27, #877). There the picture stood still for 3~5 seconds a line,
+ * so a long line now moves closer once more half way.
+ */
+export const EARLY = { until: 15, minLine: 2.6, jumpSeconds: 0.2, by: 0.12 } as const;
+
+/** Extra zoom of a line's picture at `t` seconds on the reel's clock. */
+export function earlyPunch(line: { start: number; end: number }, t: number): number {
+  const length = line.end - line.start;
+  if (line.start >= EARLY.until || length < EARLY.minLine) return 0;
+  const p = Math.min(1, Math.max(0, (t - line.start - length / 2) / EARLY.jumpSeconds));
+  return EARLY.by * p * (2 - p);
+}
+
+/** The caption is all there after this much of its line, so it can still be read whole. */
+export const REVEAL = 0.6;
+
+/**
+ * How much of a caption shows when `p` (0~1) of it has been spoken: whole words, at least the
+ * first, and the highlight never in halves.
+ */
+export function revealCut(text: string, mark: string, p: number): number {
+  const from = mark ? text.indexOf(mark) : -1;
+  const inMark = (i: number) => from >= 0 && i > from && i < from + mark.length;
+  for (const m of text.matchAll(/ /g)) {
+    const end = m.index + 1;
+    if (end >= p * text.length && !inMark(end)) return end;
+  }
+  return text.length;
+}
