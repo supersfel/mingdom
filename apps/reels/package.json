@@ -32,7 +32,8 @@
     "long:gather": "node --experimental-strip-types src/cli/long-gather.ts",
     "long:teaser": "node --experimental-strip-types src/cli/long-teaser.ts",
     "long:upload": "node --experimental-strip-types src/cli/long-upload.ts",
-    "long:bench": "node --experimental-strip-types src/cli/long-bench.ts"
+    "long:bench": "node --experimental-strip-types src/cli/long-bench.ts",
+    "long:stats": "node --experimental-strip-types src/cli/long-stats.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
