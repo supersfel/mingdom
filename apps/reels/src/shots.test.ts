@@ -11,6 +11,7 @@ import {
   openingPush,
   promiseOf,
   revealCut,
+  shotPhoto,
 } from './shots.ts';
 
 const life: Script = {
@@ -40,11 +41,32 @@ describe('whose name is on the photo (#755)', () => {
     expect(shot('line3').who).toBe('남편 윌리엄 홀');
     expect(shot('line5').who).toBe('');
   });
-  it('covers every beat, the closing ones keep the last shot', () => {
+  it('covers every beat: the last shot stays for the take, the question returns to the opening', () => {
     expect(lifeShots(life).map((s) => s.key)).toEqual([
       'hook',
       ...life.lines.map((_, i) => `line${i}`),
+      'take',
+      'outro',
     ]);
+    const { key: _k, ...last } = shot('line5');
+    expect(shot('take')).toMatchObject(last);
+    expect(shot('outro')).toEqual({ ...shot('hook'), key: 'outro', since: 'outro' });
+  });
+  it('finds the opening photo again for the closing question', () => {
+    const p = (file: string) => ({ file, credit: '' });
+    const photos: Photos = { hook: p('face.jpg'), line1: p('port.jpg') };
+    const order = ['hook', 'line0', 'line1', 'take', 'outro'];
+    expect(order.map((k) => shotPhoto(photos, order, k)?.file)).toEqual([
+      'face.jpg',
+      'face.jpg',
+      'port.jpg',
+      'port.jpg',
+      'face.jpg',
+    ]);
+  });
+  it('has no take beat without a take', () => {
+    const { take: _t, ...bare } = life;
+    expect(lifeShots(bare).map((s) => s.key)).not.toContain('take');
   });
   it('checks a name given for a line', () => {
     const bad = { ...SAMPLES.life, lines: SAMPLES.life.lines.map((l) => ({ ...l, who: 3 })) };

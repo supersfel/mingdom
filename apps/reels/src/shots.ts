@@ -1,4 +1,4 @@
-import type { Photo } from './photos.ts';
+import { photoAt, type Photo, type Photos } from './photos.ts';
 import type { Script } from './script.ts';
 
 /** What a 실화 인물 reel frames at one beat (#755). */
@@ -39,8 +39,15 @@ export function lifeShots(script: Script): Shot[] {
       who: b.who ?? own ?? '',
     });
   }
-  return out;
+  // The last picture used to stand still under both closing lines, 8~12 seconds (2026-12-27, #881).
+  // The question now goes back to the opening face, which also joins the loop to frame 0.
+  if (script.take) out.push({ ...out.at(-1)!, key: 'take' });
+  return [...out, { ...out[0]!, key: 'outro', since: 'outro' }];
 }
+
+/** The photo of a beat: a beat without its own keeps the one before, the outro has the opening's. */
+export const shotPhoto = (photos: Photos, order: string[], key: string): Photo | undefined =>
+  photoAt(photos, order, key === 'outro' ? 'hook' : key);
 
 /** Narrower than this (width / height), filling the wide frame would cut a head or a chin. */
 const UPRIGHT = 0.95;
