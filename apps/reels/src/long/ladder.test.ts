@@ -1,6 +1,8 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   colorAt,
+  countUp,
   downScreen,
   ladderErrors,
   shadeAt,
@@ -119,5 +121,38 @@ describe('the ladder on the right (#821)', () => {
       '200m · 햇빛이 약해지는 선',
     );
     expect(ladderErrors({ ladder, chapters: lines([0, 1, 2, 3]) })).toEqual([]);
+  });
+});
+
+describe('the depth counter', () => {
+  it('runs between two numbers and lands on the exact words', () => {
+    expect(countUp('1,000m', '2,000m', 0)).toBe('1,000m');
+    expect(countUp('1,000m', '2,000m', 0.5)).toBe('1,500m');
+    expect(countUp('1,000m', '2,000m', 1)).toBe('2,000m');
+  });
+  it('counts below zero too, without a "-0" on the way', () => {
+    expect(countUp('-40℃', '-60℃', 0.5)).toBe('-50℃');
+    expect(countUp('36.5℃', '-40℃', 0.48)).toBe('0℃');
+  });
+  it('just switches when the units differ or there is no number', () => {
+    expect(countUp('340m', '2km', 0.5)).toBe('2km');
+    expect(countUp('바닥', '2km', 0.5)).toBe('2km');
+  });
+  it('never drops to a wrong 0 on the way between small values (#856)', () => {
+    expect(countUp('0.5mm', '0.08mm', 0.5)).toBe('0.08mm');
+    expect(countUp('2.5억 년', '6억 년', 0)).toBe('2.5억 년');
+    const dir = new URL('../../long/', import.meta.url);
+    for (const f of readdirSync(dir).filter((n) => n.endsWith('.json'))) {
+      const { ladder } = JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as { ladder?: Ladder };
+      ladder?.steps.slice(1).forEach((s, i) => {
+        const before = ladder.steps[i]!.value;
+        const signs = [before, s.value].map((v) => Math.sign(parseFloat(v.replace(/,/g, ''))));
+        if (signs[0] !== signs[1] || signs[0] === 0) return;
+        for (const k of [0.2, 0.5, 0.8])
+          expect(countUp(before, s.value, k), `${f} ${before} → ${s.value}`).not.toMatch(
+            /^0(?![.\d])/,
+          );
+      });
+    }
   });
 });

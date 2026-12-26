@@ -86,17 +86,6 @@ export function backdrop(colors: [string, string] | undefined, shade: number): [
   }) as [string, string];
 }
 
-const NUMBER = /^(-?[\d,]+(?:\.\d+)?)(\D*)$/;
-
-/** The big number on its way from one step to the next: "1,000m" → "1,500m" → "2,000m". */
-export function countUp(from: string, to: string, k: number): string {
-  const [a, b] = [NUMBER.exec(from), NUMBER.exec(to)];
-  if (k >= 1 || !a || !b || a[2] !== b[2]) return to;
-  const [x, y] = [a, b].map((m) => Number(m[1]!.replace(/,/g, ''))) as [number, number];
-  // `|| 0`: a rounded -0 would show as "-0".
-  return `${(Math.round(x + (y - x) * Math.max(0, k)) || 0).toLocaleString('en-US')}${b[2]}`;
-}
-
 export function teaserMetadata(
   t: Teaser,
   episode: LongScript,

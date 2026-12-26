@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { colorAt, downScreen, shadeAt, stepName, type Ladder } from '../long/ladder.ts';
+import { colorAt, countUp, downScreen, shadeAt, stepName, type Ladder } from '../long/ladder.ts';
 import { FONT } from './fonts.ts';
 
 const GOLD = '#ffcf4a';
@@ -16,22 +16,27 @@ export const GAUGE_SECONDS = 3;
 
 const TRACK = { x: 330, top: 130, height: 820, width: 46 };
 
-/** A new step: the marker climbs from the last step to this one, then the number lands. */
+/** A new step: the marker climbs from the last step to this one, the number counting along with it. */
 export function Gauge({ ladder, step, from }: { ladder: Ladder; step: number; from: number }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const a = ladder.steps[Math.max(from, 0)]!.level;
   const b = ladder.steps[step]!.level;
-  const level = interpolate(t, [0.15, 1.3], [from < 0 ? 0 : a, b], {
+  const climb = interpolate(t, [0.15, 1.3], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: Easing.inOut(Easing.cubic),
   });
+  const start = from < 0 ? 0 : a;
+  const level = start + (b - start) * climb;
   const shade = shadeAt(ladder, level);
   const yOf = (lv: number) => TRACK.top + TRACK.height * downScreen(ladder, lv);
   const pop = spring({ frame: frame - Math.round(1.1 * fps), fps, config: { damping: 12 } });
   const s = ladder.steps[step]!;
+  // The number is there from the first moment: waiting for the marker left the screen empty (#856).
+  const shown = interpolate(t, [0, 0.2], [0, 1], { extrapolateRight: 'clamp' });
+  const value = from < 0 ? s.value : countUp(ladder.steps[from]!.value, s.value, climb);
   return (
     // On a journey (#817) the gauge is the same world at this level, so the photo card steps aside.
     <AbsoluteFill
@@ -118,8 +123,8 @@ export function Gauge({ ladder, step, from }: { ladder: Ladder; step: number; fr
           right: 80,
           top: 330,
           textAlign: 'center',
-          opacity: Math.min(1, pop * 1.4),
-          transform: `scale(${0.7 + 0.3 * pop})`,
+          opacity: shown,
+          transform: `scale(${0.88 + 0.12 * pop})`,
         }}
       >
         <div style={{ fontSize: 44, fontWeight: 700, color: '#b9c3d6' }}>{ladder.title}</div>
@@ -130,11 +135,17 @@ export function Gauge({ ladder, step, from }: { ladder: Ladder; step: number; fr
             color: GOLD,
             letterSpacing: '-0.04em',
             lineHeight: 1.05,
+            fontVariantNumeric: 'tabular-nums',
+            whiteSpace: 'nowrap',
           }}
         >
-          {s.value}
+          {value}
         </div>
-        <div style={{ fontSize: 64, fontWeight: 800, color: '#fff' }}>{s.label}</div>
+        <div
+          style={{ fontSize: 64, fontWeight: 800, color: '#fff', opacity: Math.min(1, pop * 1.4) }}
+        >
+          {s.label}
+        </div>
       </div>
     </AbsoluteFill>
   );
