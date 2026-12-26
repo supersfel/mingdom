@@ -108,7 +108,7 @@
     },
     {
       "title": "미국 항공우주국: 파커 탐사선의 기록",
-      "url": "https://www.nasa.gov/missions/parker-solar-probe/parker-solar-probe-breaks-record-becomes-closest-spacecraft-to-sun/"
+      "url": "https://science.nasa.gov/missions/parker-solar-probe/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/"
     },
     {
       "title": "미국 항공우주국: 태양에 가기 어려운 이유",
@@ -589,7 +589,7 @@
           "where": "SR-71 블랙버드"
         },
         {
-          "say": "시속 3,529km. 정찰기 블랙버드가 세운 기록입니다. 스스로 숨 쉬는 비행기로는, 아직도 세계 최고죠.",
+          "say": "시속 3,529km. 정찰기 블랙버드가 세운 기록입니다. 사람이 타는 제트기로는, 아직도 세계 최고죠.",
           "image": "File:SR-71 Blackbird afterburn.jpg",
           "where": "SR-71 블랙버드",
           "step": 4,
