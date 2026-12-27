@@ -81,7 +81,7 @@ try {
   // The user's own channel comes back whatever happened above.
   if (before && before !== OURS) {
     await menu();
-    // The other row shows a name without its handle ("정민규 · 구독자 없음").
+    // The other row shows a name without its handle.
     await switchTo(before.slice(1).split('-')[0]);
     console.log('되돌린 채널', await menu());
   }
