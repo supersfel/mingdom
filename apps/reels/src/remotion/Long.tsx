@@ -67,18 +67,21 @@ interface PictureProps {
   ratio: number | undefined;
   length: number;
   view: number;
+  /** The part that stays in the frame, e.g. a face at "50% 0%"; else each view picks its own. */
+  focus: string | undefined;
   /** On a ladder episode (#817): a framed card over the journey instead of the whole screen. */
   card?: boolean;
 }
 
 /** The picture of a line, slowly drifting in (Ken Burns), so a still never looks frozen. */
-function Picture({ file, ratio, length, view, card }: PictureProps) {
+function Picture({ file, ratio, length, view, focus, card }: PictureProps) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const k = Math.min(1, t / Math.max(length, 1));
   const wide = (ratio ?? 0) >= 1.2;
-  const { zoom, at } = FRAMES[view]!;
+  const { zoom, at: usual } = FRAMES[view]!;
+  const at = focus ?? usual;
   // Upright photos stay whole, so they only step in a little.
   // #887: each picture lands with a quick push (0.25 s), then drifts.
   const snap = interpolate(t, [0, 0.25], [0.08, 0], {
@@ -112,6 +115,7 @@ function Picture({ file, ratio, length, view, card }: PictureProps) {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
+              objectPosition: focus,
               transform: `scale(${scale})`,
               transformOrigin: at,
             }}
@@ -152,6 +156,7 @@ function Picture({ file, ratio, length, view, card }: PictureProps) {
           height: '100%',
           // Wide photos fill the frame; upright ones stay whole.
           objectFit: wide ? 'cover' : 'contain',
+          objectPosition: wide ? focus : undefined,
           transform: `scale(${scale})`,
           transformOrigin: at,
         }}
@@ -620,6 +625,7 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
                 ratio={photo.ratio}
                 length={cut.end - cut.start}
                 view={cut.view}
+                focus={cut.at}
                 card={!!colors}
               />
             </Sequence>
