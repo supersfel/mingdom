@@ -45,6 +45,8 @@ export interface LongPicture {
   image: string;
   /** What the picture really shows when it is only an illustration ("자료 사진 · 독일 뮌헨"). */
   where?: string;
+  /** The part that must stay in the frame, "50% 0%" for the top (#831): faces were cut off by the zoom. */
+  at?: string;
 }
 
 export interface LongLine extends Partial<LongPicture> {
@@ -165,6 +167,9 @@ export const PHOTO = /^File:.+\.(jpe?g|png|webp|tiff?)$/i;
 /** Most extra photos of one line; more would flash by. */
 const MAX_CUTS = 4;
 
+/** A point in a picture: across, then down. */
+const SPOT = /^(\d{1,2}|100)% (\d{1,2}|100)%$/;
+
 /** What is wrong with a line's pictures. */
 function pictureErrors(l: LongLine): string[] {
   if (l.chart?.kind === 'region' && !l.image) return [];
@@ -175,6 +180,8 @@ function pictureErrors(l: LongLine): string[] {
   const errs = cuts.length > MAX_CUTS ? [`cuts는 ${MAX_CUTS}장까지예요`] : [];
   if ([...(l.image ? [l] : []), ...cuts].some((p) => !PHOTO.test(p?.image ?? '')))
     errs.push('사진은 Commons 파일 이름(File:…)으로 적어요');
+  if ([l, ...cuts].some((p) => p?.at !== undefined && !SPOT.test(p.at)))
+    errs.push('at은 "50% 0%"처럼 0~100% 두 개로 적어요');
   return errs;
 }
 
@@ -287,6 +294,7 @@ export interface LongShot {
   kind: Shot['kind'];
   image: string;
   where?: string;
+  at?: string;
 }
 
 /** Pictures in order, a run of lines over the same photo counted once so its drift never restarts. */
@@ -300,6 +308,7 @@ export function shotsOf(s: LongScript): LongShot[] {
       pics.forEach((p, k) => {
         const image = p.kind === 'photo' ? p.title : p.prompt;
         const where = p.kind === 'photo' && p.where;
+        const at = p.kind === 'photo' && p.at;
         if (p.kind === 'photo' && shots.at(-1)?.image === image) return;
         shots.push({
           key: k ? `${line}s${k}` : line,
@@ -310,6 +319,7 @@ export function shotsOf(s: LongScript): LongShot[] {
           kind: p.kind,
           image,
           ...(where && { where }),
+          ...(at && { at }),
         });
       });
     }),
@@ -561,22 +571,23 @@ export const SAMPLE_LONG: LongScript = {
 };
 
 export type Shot =
-  { kind: 'scene'; prompt: string } | { kind: 'photo'; title: string; where?: string };
+  { kind: 'scene'; prompt: string } | { kind: 'photo'; title: string; where?: string; at?: string };
 
 /** The pictures of one line, in order (#780): its AI scenes, else its Commons photo; then its cuts. */
 export function picturesOf(
-  l: Pick<LongLine, 'image' | 'where' | 'scene' | 'shots' | 'cuts'>,
+  l: Pick<LongLine, 'image' | 'where' | 'at' | 'scene' | 'shots' | 'cuts'>,
 ): Shot[] {
-  const photo = ({ image, where }: LongPicture): Shot => ({
+  const photo = ({ image, where, at }: LongPicture): Shot => ({
     kind: 'photo',
     title: image,
     ...(where && { where }),
+    ...(at && { at }),
   });
   const scenes = l.shots?.length ? l.shots : l.scene ? [l.scene] : [];
   const first: Shot[] = scenes.length
     ? scenes.map((prompt) => ({ kind: 'scene', prompt }))
     : l.image
-      ? [photo({ image: l.image, ...(l.where && { where: l.where }) })]
+      ? [photo({ ...l, image: l.image })]
       : [];
   return [...first, ...(l.cuts ?? []).map(photo)];
 }

@@ -10,6 +10,8 @@ export interface Cut {
   /** Whose photo it is. */
   key: string;
   where?: string;
+  /** The part of the photo to keep in the frame (LongPicture.at). */
+  at?: string;
   start: number;
   end: number;
   /** Which framing, 0..VIEWS-1: 0 is the whole picture. */
@@ -38,6 +40,7 @@ export function cutsOf(
     return Array.from({ length: n }, (_, k) => ({
       key: shot.key,
       ...(shot.where && { where: shot.where }),
+      ...(shot.at && { at: shot.at }),
       start: start + (length * k) / n,
       end: start + (length * (k + 1)) / n,
       view: k % VIEWS,
