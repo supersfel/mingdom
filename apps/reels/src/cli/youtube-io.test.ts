@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { statsFromApi } from '../youtube.ts';
-import { recentUploads, videoStats, setThumbnail } from './youtube-io.ts';
+import { autoCaptions, recentUploads, videoStats, setThumbnail } from './youtube-io.ts';
 
 // YouTube takes at most 50 ids a call; the channel passes that within weeks (#730).
 describe('videoStats (#730)', () => {
@@ -28,6 +28,30 @@ describe('videoStats (#730)', () => {
     );
     const ids = Array.from({ length: 60 }, (_, i) => `v${i}`);
     await expect(videoStats('t', ids, fetchImpl)).rejects.toThrow('stats failed: 500');
+  });
+});
+
+describe('autoCaptions (#926)', () => {
+  const tracks = (...kinds: string[]) =>
+    Response.json({
+      items: kinds.map((trackKind, i) => ({ id: `c${i}`, snippet: { trackKind } })),
+    });
+
+  it("downloads YouTube's own transcript, not captions someone wrote", async () => {
+    const fetchImpl = vi.fn(async (input: string | URL | Request) =>
+      String(input).includes('/captions/') ? new Response('1\n…') : tracks('standard', 'asr'),
+    );
+    expect(await autoCaptions('t', 'v1', fetchImpl)).toBe('1\n…');
+    expect(String(fetchImpl.mock.calls[1]![0])).toContain('/captions/c1?tfmt=srt');
+  });
+
+  it('is null while YouTube has not made it yet', async () => {
+    expect(await autoCaptions('t', 'v1', async () => tracks())).toBeNull();
+  });
+
+  it('fails loudly when refused', async () => {
+    const refused = async () => new Response('', { status: 403 });
+    await expect(autoCaptions('t', 'v1', refused)).rejects.toThrow('captions failed: 403');
   });
 });
 
