@@ -1427,13 +1427,13 @@
           ]
         },
         {
-          "say": "다음에는 빛을 끝까지 줄여 보겠습니다. 완전한 어둠 속에서 당신의 눈은 무엇을 보게 될까요?",
-          "image": "File:Stmarys-dec (8341675847).jpg",
-          "where": "바다 · 자료 사진",
+          "say": "다음에는 전화를 한 통 걸어 보겠습니다. 영원히 기다려도 대답이 오지 않는 거리는 어디부터일까요?",
+          "image": "File:A hand presses the dial of a vintage rotary telephone on a desk next to a sleek laptop.jpg",
+          "where": "전화기 · 자료 사진",
           "cuts": [
             {
-              "image": "File:Lighthouse public domain.jpg",
-              "where": "등대"
+              "image": "File:CSIRO ScienceImage 2337 Sunset at The Dish.jpg",
+              "where": "파크스 전파망원경 · 호주"
             }
           ]
         }

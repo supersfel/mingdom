@@ -1,0 +1,1267 @@
+{
+  "title": "전화를 걸어도 대답이 영영 안 오는 거리는 어디부터일까?",
+  "hook": "우주에는 선이 하나 있습니다. 그 너머로 전화를 걸면 영원히 기다려도 대답이 오지 않습니다.",
+  "ask": "대답을 이틀 기다려야 하는 상대에게, 당신이라면 첫마디로 뭐라고 하시겠습니까?",
+  "cover": {
+    "photo": "File:Admiring the Galaxy.jpg",
+    "at": "right",
+    "big": ["80억 광년", "대답 없음"],
+    "small": "빛으로 불러도 소용없다"
+  },
+  "ladder": {
+    "title": "대답이 올 때까지",
+    "colors": ["#1d3a4c", "#07060f"],
+    "steps": [
+      {
+        "value": "바로",
+        "label": "옆 사람",
+        "level": 0
+      },
+      {
+        "value": "2.6초",
+        "label": "달",
+        "level": 0.12
+      },
+      {
+        "value": "50분",
+        "label": "화성",
+        "level": 0.27
+      },
+      {
+        "value": "37시간",
+        "label": "보이저 2호",
+        "level": 0.4
+      },
+      {
+        "value": "48시간",
+        "label": "보이저 1호",
+        "level": 0.48
+      },
+      {
+        "value": "8년 반",
+        "label": "이웃 별",
+        "level": 0.64
+      },
+      {
+        "value": "5만 년",
+        "label": "M13 성단",
+        "level": 0.82
+      },
+      {
+        "value": "영영",
+        "label": "80억 광년",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "미국 대통령 기록: 달에 건 닉슨의 전화",
+      "url": "https://www.presidency.ucsb.edu/documents/telephone-conversation-with-the-apollo-11-astronauts-the-moon"
+    },
+    {
+      "title": "WETA: 달 착륙의 날 백악관",
+      "url": "https://boundarystones.weta.org/2019/01/18/white-house-when-eagle-landed"
+    },
+    {
+      "title": "위키백과: 지구와 달 사이의 신호",
+      "url": "https://en.wikipedia.org/wiki/Earth%E2%80%93Moon%E2%80%93Earth_communication"
+    },
+    {
+      "title": "유럽우주국: 화성과 통신하는 시간",
+      "url": "https://www.esa.int/Enabling_Support/Operations/Adventures_in_time_and_space"
+    },
+    {
+      "title": "NASA 제트추진연구소: 공포의 7분",
+      "url": "https://www.jpl.nasa.gov/videos/curiositys-seven-minutes-of-terror/"
+    },
+    {
+      "title": "NASA: 보이저 2호 통신 두절",
+      "url": "https://science.nasa.gov/blogs/the-sun-spot/2023/07/28/mission-update-voyager-2-communications-pause"
+    },
+    {
+      "title": "스페이스닷컴: 빛으로 하루 거리에 닿은 보이저 1호",
+      "url": "https://www.space.com/space-exploration/voyager/1-light-day-from-earth-nasas-voyager-1-probe-hits-huge-milestone-in-interstellar-space"
+    },
+    {
+      "title": "NASA 제트추진연구소: 보이저의 신호 세기",
+      "url": "https://www.jpl.nasa.gov/images/pia17047-voyager-signal-spotted-by-earth-radio-telescopes/"
+    },
+    {
+      "title": "IEEE 스펙트럼: 보이저 1호를 고친 방법",
+      "url": "https://spectrum.ieee.org/voyager-1"
+    },
+    {
+      "title": "위키백과: 프록시마 센타우리",
+      "url": "https://en.wikipedia.org/wiki/Proxima_Centauri"
+    },
+    {
+      "title": "코넬대: 아레시보 메시지 25주년",
+      "url": "https://news.cornell.edu/stories/1999/11/25th-anniversary-first-attempt-phone-et-0"
+    },
+    {
+      "title": "사이언티픽 아메리칸: 아레시보 메시지 50년",
+      "url": "https://www.scientificamerican.com/article/the-arecibo-message-earths-first-interstellar-transmission-turns-50/"
+    },
+    {
+      "title": "위키백과: 우주론적 지평선",
+      "url": "https://en.wikipedia.org/wiki/Cosmological_horizon"
+    },
+    {
+      "title": "대답을 들을 수 있는 한계 (논문)",
+      "url": "https://arxiv.org/abs/1706.00895"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "전화를 겁니다",
+      "lines": [
+        {
+          "say": "기다림이 모자라서가 아닙니다. 빛의 속도로 불러도 그렇습니다.",
+          "image": "File:Spooky Phonebox (23633854013).jpg",
+          "where": "공중전화 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 3848 The CSIRO Parkes radio telescope in operation.jpg",
+              "where": "파크스 전파망원경 · 호주"
+            }
+          ],
+          "punch": "빛으로 불러도",
+          "punchAt": "빛의 속도로"
+        },
+        {
+          "say": "오늘 당신은 전화를 겁니다. 점점 더 먼 곳으로, 똑같은 한마디를 보냅니다. 여보세요.",
+          "image": "File:A hand presses the dial of a vintage rotary telephone on a desk next to a sleek laptop.jpg",
+          "where": "전화기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Grabau Backhaus.jpg",
+              "where": "공중전화 · 자료 사진"
+            }
+          ],
+          "punch": "여보세요",
+          "punchAt": "여보세요"
+        },
+        {
+          "say": "가는 길에, 잘못 보낸 명령 하나 때문에 우주에 대고 소리를 지른 사람들을 만납니다.",
+          "image": "File:NASA's Deep Space Antenna Upgrade to Affect Voyager.jpg",
+          "where": "캔버라 심우주 통신소 · 호주",
+          "cuts": [
+            {
+              "image": "File:S72-35188.jpg",
+              "where": "미국 관제실 · 아폴로 시절"
+            }
+          ],
+          "punch": "우주에 소리쳤다",
+          "punchAt": "우주에 대고"
+        },
+        {
+          "say": "답장을 받으려면 5만 년을 기다려야 하는 편지도 만납니다. 그 편지는 이미 부쳤습니다.",
+          "image": "File:Arecibo Observatory (J. Matousek) - Flickr.jpg",
+          "where": "아레시보 전파망원경 · 푸에르토리코",
+          "cuts": [
+            {
+              "image": "File:2009-365-86 Emptied Anticipation (3390627393).jpg",
+              "where": "우편함 · 자료 사진"
+            }
+          ],
+          "punch": "이미 부쳤습니다",
+          "punchAt": "이미 부쳤"
+        },
+        {
+          "say": "그리고 맨 끝에서, 대답이 끊기는 선에 닿습니다. 그 선은 당신이 짐작하는 곳보다 훨씬 가깝습니다.",
+          "image": "File:HST HUDF ACS-WFC3 Image (2012-02-2954).tiff",
+          "where": "먼 은하들 · 허블 우주망원경",
+          "cuts": [
+            {
+              "image": "File:Dawn in the Apollo Valley, Goldstone Deep Space Communications Complex.jpg",
+              "where": "골드스톤 심우주 통신소 · 미국"
+            }
+          ],
+          "punch": "생각보다 가깝다",
+          "punchAt": "훨씬 가깝"
+        },
+        {
+          "say": "자, 출발은 바로 옆 사람입니다. 여보세요. 네. 대답이 바로 왔습니다.",
+          "step": 0,
+          "image": "File:Old telephone booths, Arnos Grove station, 2009.jpg",
+          "where": "공중전화 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:3 men working on a portable phone switchboard.jpg",
+              "where": "옛 전화 교환원 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그런데 이것도 사실은 바로가 아닙니다. 목소리가 가고, 다시 오는 시간이 있었죠. 너무 짧아서 몰랐을 뿐입니다.",
+          "image": "File:Bell telephone magazine (1922) (14569672417).jpg",
+          "where": "옛 전화 교환원 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Blind telephone operator, Miss Bernice Christie LCCN2016878327.jpg",
+              "where": "옛 전화 교환원 · 자료 사진"
+            }
+          ],
+          "punch": "바로가 아니었다",
+          "punchAt": "바로가 아닙니다"
+        },
+        {
+          "say": "규칙은 하나입니다. 대답을 듣기 전에는 다음 말을 할 수 없습니다. 이제 상대를 멀리 보내 보겠습니다.",
+          "image": "File:As you wish (1543780670).jpg",
+          "where": "공중전화 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:First View of Earth from Moon - reprocessed wide.jpg",
+              "where": "달에서 본 지구"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "말이 끊기는 통화",
+      "lines": [
+        {
+          "say": "2.6초. 달입니다. 당신의 여보세요가 달에 닿고, 대답이 돌아올 때까지 걸리는 시간입니다.",
+          "step": 1,
+          "image": "File:AS17-134-20475 (21668586692).jpg",
+          "where": "아폴로 17호 · 달",
+          "cuts": [
+            {
+              "image": "File:AS17-134-20384 (21492224000).jpg",
+              "where": "아폴로 17호 · 달"
+            }
+          ]
+        },
+        {
+          "say": "짧은 것 같습니까? 옆 사람에게 말을 걸고, 속으로 셋을 세 보십시오. 상대가 화난 줄 알았을 겁니다.",
+          "image": "File:Dundas TTC waiting passengers.jpg",
+          "where": "기다리는 사람들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:S72-54881.jpg",
+              "where": "미국 관제실 · 아폴로 시절"
+            }
+          ],
+          "punch": "화난 줄 알았다",
+          "punchAt": "화난 줄"
+        },
+        {
+          "say": "사람이 처음 달을 밟은 날, 정말로 그곳에 전화를 건 사람이 있습니다. 미국 대통령이었습니다.",
+          "image": "File:AS11-40-5866 - Apollo 11 - Apollo 11 Mission image - Astronaut Edwin Aldrin descends the Lunar Module ladder - NARA - 16685025.jpg",
+          "where": "아폴로 11호 · 달",
+          "cuts": [
+            {
+              "image": "File:AS11-40-5875 (21037481544).jpg",
+              "where": "아폴로 11호 · 달"
+            }
+          ],
+          "punch": "달에 건 전화",
+          "punchAt": "전화를 건"
+        },
+        {
+          "say": "그는 백악관에서 건 통화 중에 가장 역사적인 통화라고 말했습니다. 이 통화는 텔레비전으로 생중계됐습니다.",
+          "image": "File:AS11-40-5869 (21648755432).jpg",
+          "where": "아폴로 11호 · 달",
+          "cuts": [
+            {
+              "image": "File:AS11-40-5873 - Apollo 11 - Apollo 11 Mission image - Astronaut Edwin Aldrin stands beside the SWC experiment on the lunar surface - NARA - 16685046.jpg",
+              "where": "아폴로 11호 · 달"
+            }
+          ]
+        },
+        {
+          "say": "끊고 나서는 이런 농담을 했습니다. 이 통화 요금은 내기 싫다고요. 카메라맨이 받아쳤죠. 수신자 부담으로 하시라고요.",
+          "image": "File:AS11-40-5927 (21648739442).jpg",
+          "where": "아폴로 11호 · 달",
+          "cuts": [
+            {
+              "image": "File:Grabau Backhaus.jpg",
+              "where": "공중전화 · 자료 사진"
+            }
+          ],
+          "punch": "요금은 누가 내죠?",
+          "punchAt": "이 통화 요금"
+        },
+        {
+          "say": "달에서 일하던 비행사들은 이 빈틈에 익숙해져야 했습니다. 물어보고, 기다리고, 그제야 움직였습니다.",
+          "image": "File:AS17-134-20472 (21057324744).jpg",
+          "where": "아폴로 17호 · 달",
+          "cuts": [
+            {
+              "image": "File:AS17-134-20471 (21668593222).jpg",
+              "where": "아폴로 17호 · 달"
+            }
+          ]
+        },
+        {
+          "say": "관제실도 마찬가지였습니다. 조심하라고 외쳐도 그 말은 1초 넘게 날아가야 했습니다.",
+          "image": "File:Wide angle view of Mission Control Center during Apollo 14 transmission (S71-17122).jpg",
+          "where": "미국 관제실 · 아폴로 시절",
+          "cuts": [
+            {
+              "image": "File:S71-41759.jpg",
+              "where": "미국 관제실 · 아폴로 시절"
+            }
+          ],
+          "punch": "조심해! … 1초",
+          "punchAt": "조심하라고"
+        },
+        {
+          "say": "그래도 이건 통화라고 부를 수 있습니다. 답답하지만 말이 오갑니다. 다음 상대는 다릅니다.",
+          "image": "File:AS17-134-20387 (21057476454).jpg",
+          "where": "아폴로 17호 · 달",
+          "cuts": [
+            {
+              "image": "File:Astronaut Charles Duke works at front of Lunar Roving Vehicle (as16-116-18607).jpg",
+              "where": "아폴로 16호 · 달"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "점심 먹고 오세요",
+      "lines": [
+        {
+          "say": "화성입니다. 가까운 날에는 8분, 먼 날에는 50분. 대답이 오는 데 걸리는 시간입니다.",
+          "step": 2,
+          "image": "File:MSL - Sol 3533 - NavRight (52218812500).jpg",
+          "where": "화성 · 큐리오시티가 찍음",
+          "cuts": [
+            {
+              "image": "File:MSL - Sol 3793 - NavRight (52928173699).jpg",
+              "where": "화성 · 큐리오시티가 찍음"
+            }
+          ]
+        },
+        {
+          "say": "왜 날마다 다를까요? 지구도 화성도 제자리에 있지 않기 때문입니다. 둘은 가까워졌다가 태양 반대편까지 멀어집니다.",
+          "image": "File:MSL - Sol 3354 - NavCam (51819109919).jpg",
+          "where": "화성 · 큐리오시티가 찍음",
+          "cuts": [
+            {
+              "image": "File:Bloodstone Hill - Curiosity (42291614490).png",
+              "where": "화성 · 큐리오시티가 찍음"
+            }
+          ],
+          "punch": "날마다 다른 거리",
+          "punchAt": "날마다"
+        },
+        {
+          "say": "유럽우주국의 한 책임자는 이렇게 말했습니다. 가까울 때는 답답하기만 하고, 멀 때는 점심을 먹고 와도 된다고요.",
+          "image": "File:Goldstone 34-meter Beam Waveguide.jpeg",
+          "where": "골드스톤 심우주 통신소 · 미국",
+          "cuts": [
+            {
+              "image": "File:Consoles in restored Apollo MOCR-6 (jsc2019e035228).jpg",
+              "where": "복원한 아폴로 관제실"
+            }
+          ],
+          "punch": "점심 먹고 옵니다",
+          "punchAt": "점심을 먹고"
+        },
+        {
+          "say": "이쯤 되면 통화가 아닙니다. 편지입니다. 잘 지내냐고 묻고, 끊고, 밥을 먹고, 답장을 확인합니다.",
+          "image": "File:Black Mailbox.jpg",
+          "where": "우편함 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Post boxes in front of Mirpur Post Office, Dhaka.jpg",
+              "where": "우편함 · 자료 사진"
+            }
+          ],
+          "punch": "통화가 아니라 편지",
+          "punchAt": "편지입니다"
+        },
+        {
+          "say": "문제는 급한 일이 생겼을 때입니다. 2012년, 자동차만 한 탐사차가 화성으로 떨어지고 있었습니다.",
+          "image": "File:Mars Pathfinder Lander preparations.jpg",
+          "where": "화성 탐사선 준비 · NASA",
+          "cuts": [
+            {
+              "image": "File:MSL - Sol 3872 - NavLeft (53010894039).jpg",
+              "where": "화성 · 큐리오시티가 찍음"
+            }
+          ]
+        },
+        {
+          "say": "대기에 닿아서 땅에 내릴 때까지 약 7분. 그런데 그 소식이 지구까지 오는 데는 14분이 걸렸습니다.",
+          "image": "File:MSL - Sol 4086 - NavLeft (53543471571).jpg",
+          "where": "화성 · 큐리오시티가 찍음",
+          "cuts": [
+            {
+              "image": "File:MSL - Sol 3447 - MAHLI (52014658290).jpg",
+              "where": "큐리오시티의 바퀴 · 화성"
+            }
+          ],
+          "punch": "7분 < 14분",
+          "punchAt": "14분이"
+        },
+        {
+          "say": "이상한 점을 눈치채셨습니까? 이제 막 대기에 들어갔다는 신호가 도착했을 때, 탐사차는 이미 땅에 있었습니다.",
+          "image": "File:MSL - Sol 4312 - MAHLI (54016574210).jpg",
+          "where": "큐리오시티의 바퀴 · 화성",
+          "cuts": [
+            {
+              "image": "File:MSL - Sol 3533 - NavRight (52218812500).jpg",
+              "where": "화성 · 큐리오시티가 찍음"
+            }
+          ],
+          "punch": "이미 끝난 일",
+          "punchAt": "이미 땅에"
+        },
+        {
+          "say": "멀쩡하거나, 부서졌거나. 벌써 결정된 일을, 관제실 사람들은 숨죽이며 기다렸습니다. 도와줄 방법은 없었습니다.",
+          "image": "File:Overall view of Mission Control Center during Apollo 14 (S71-16879).jpg",
+          "where": "미국 관제실 · 아폴로 시절",
+          "cuts": [
+            {
+              "image": "File:Activity in the Mission Control Center during Apollo 14 (S71-17610).jpg",
+              "where": "미국 관제실 · 아폴로 시절"
+            }
+          ],
+          "punch": "도울 수 없었다",
+          "punchAt": "도와줄 방법"
+        },
+        {
+          "say": "그래서 탐사차는 혼자 내렸습니다. 소식이 닿은 순간, 다들 자리에서 뛰어올랐죠. 이미 지나간 일에 환호한 겁니다.",
+          "image": "File:Celebrating Curiosity.jpg",
+          "where": "착륙에 환호하는 관제실 · NASA",
+          "cuts": [
+            {
+              "image": "File:MarsCuriosityRover-HiddenValley-WheelCloseup-20140806.jpg",
+              "where": "큐리오시티의 바퀴 · 화성"
+            }
+          ],
+          "punch": "과거에 환호하다",
+          "punchAt": "이미 지나간"
+        }
+      ]
+    },
+    {
+      "title": "우주에 소리친 사람들",
+      "lines": [
+        {
+          "say": "37시간. 여기부터는 사람이 없습니다. 상대는 반세기 가까이 날아간 기계, 보이저 2호입니다.",
+          "step": 3,
+          "image": "File:Voyager 2 Flight Hardware PIA21478.jpg",
+          "where": "조립 중인 보이저 · NASA",
+          "cuts": [
+            {
+              "image": "File:02814-National-Air-and-Space-Museum (27207427942).jpg",
+              "where": "보이저 전시 모형"
+            }
+          ]
+        },
+        {
+          "say": "2023년 여름, 지구에서 명령 한 묶음을 보냈습니다. 늘 하던 일이었습니다. 그런데 그 안에 실수가 있었습니다.",
+          "image": "File:Canberra Deep Space Communication Complex - general view (2174403243).jpg",
+          "where": "캔버라 심우주 통신소 · 호주",
+          "cuts": [
+            {
+              "image": "File:S72-54999.jpg",
+              "where": "미국 관제실 · 아폴로 시절"
+            }
+          ],
+          "punch": "실수가 있었다",
+          "punchAt": "실수가"
+        },
+        {
+          "say": "보이저의 안테나가 지구에서 살짝 빗나갔습니다. 겨우 2도. 그걸로 연락이 뚝 끊겼습니다.",
+          "image": "File:Voyager Antenna Dish Construction PIA21479.jpg",
+          "where": "조립 중인 보이저 · NASA",
+          "cuts": [
+            {
+              "image": "File:Voyager Antenna Dish Construction PIA21480.jpg",
+              "where": "조립 중인 보이저 · NASA"
+            }
+          ],
+          "punch": "겨우 2도",
+          "punchAt": "겨우 2도"
+        },
+        {
+          "say": "손목을 까딱한 정도입니다. 하지만 이 거리에서 그만큼 빗나가면, 지구는 과녁 밖이 됩니다.",
+          "image": "File:Voyager 2 Testing PIA21736.jpg",
+          "where": "조립 중인 보이저 · NASA",
+          "cuts": [
+            {
+              "image": "File:Canberra (2049754351).jpg",
+              "where": "캔버라 심우주 통신소 · 호주"
+            }
+          ]
+        },
+        {
+          "say": "방법이 없는 건 아니었습니다. 이 기계는 스스로 지구를 다시 찾게 돼 있었습니다. 다만 그날은 10월이었습니다.",
+          "image": "File:Voyager System Test Configuration PIA21729.jpg",
+          "where": "조립 중인 보이저 · NASA",
+          "cuts": [
+            {
+              "image": "File:Havana Airport departure Lounge (3214814919).jpg",
+              "where": "기다리는 사람들 · 자료 사진"
+            }
+          ],
+          "punch": "10월까지 침묵?",
+          "punchAt": "10월이었"
+        },
+        {
+          "say": "사람들은 기다리지 않기로 합니다. 호주의 거대한 안테나를 돌려, 있는 힘껏 신호를 쏩니다.",
+          "image": "File:Deep Space Station 43 (DSS-43) Antenna.png",
+          "where": "캔버라 심우주 통신소 · 호주",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 11042 Aerial view of the Canberra Deep Space Communication Complex.jpg",
+              "where": "캔버라 심우주 통신소 · 호주"
+            }
+          ],
+          "punch": "있는 힘껏",
+          "punchAt": "있는 힘껏"
+        },
+        {
+          "say": "미국항공우주국은 이걸 우주에 외치는 것과 같다고 했습니다. 고개를 돌린 사람의 뒤통수에 대고 이름을 부른 셈입니다.",
+          "image": "File:Canberra (2050539058).jpg",
+          "where": "캔버라 심우주 통신소 · 호주",
+          "cuts": [
+            {
+              "image": "File:1-canberra-complex-05-crop.jpg",
+              "where": "캔버라 심우주 통신소 · 호주"
+            }
+          ],
+          "punch": "야! 여기야!",
+          "punchAt": "이름을 부른"
+        },
+        {
+          "say": "그 외침이 닿는 데 열여덟 시간 반. 들었는지 아는 데 다시 그만큼. 그동안 할 수 있는 일은 없습니다.",
+          "image": "File:Canberra (2049754139).jpg",
+          "where": "캔버라 심우주 통신소 · 호주",
+          "cuts": [
+            {
+              "image": "File:Consoles in restored Apollo MOCR-3 (jsc2019e035237).jpg",
+              "where": "복원한 아폴로 관제실"
+            }
+          ],
+          "punch": "기다릴 수밖에",
+          "punchAt": "할 수 있는 일은"
+        },
+        {
+          "say": "그리고 8월 4일, 자료가 다시 들어오기 시작했습니다. 거기까지, 들렸던 겁니다.",
+          "image": "File:Canberra Deep Space Communication Complex (349822835).jpg",
+          "where": "캔버라 심우주 통신소 · 호주",
+          "cuts": [
+            {
+              "image": "File:S72-55170.jpg",
+              "where": "미국 관제실 · 아폴로 시절"
+            }
+          ],
+          "punch": "들렸습니다",
+          "punchAt": "들렸던"
+        }
+      ]
+    },
+    {
+      "title": "하루가 걸리는 거리",
+      "lines": [
+        {
+          "say": "48시간. 이번 상대는 보이저 1호. 사람이 만든 물건 가운데 가장 멀리 있습니다.",
+          "step": 4,
+          "image": "File:02823-National-Air-and-Space-Museum (27207448132).jpg",
+          "where": "보이저 전시 모형",
+          "cuts": [
+            {
+              "image": "File:Voyager Proof Test Model and Cleanroom PIA21476.jpg",
+              "where": "조립 중인 보이저 · NASA"
+            }
+          ]
+        },
+        {
+          "say": "2026년 11월, 이 기계는 빛으로 꼬박 하루 걸리는 거리에 닿았습니다. 사람이 만든 것 중에는 처음입니다.",
+          "image": "File:Goldstone Deep Space Communications Complex 25.06.2013.jpg",
+          "where": "골드스톤 심우주 통신소 · 미국",
+          "cuts": [
+            {
+              "image": "File:Panorama Showcasing the 34-Meter Antennas of the DSN’s Goldstone Complex (PIA26777).jpg",
+              "where": "골드스톤 심우주 통신소 · 미국"
+            }
+          ],
+          "punch": "빛으로 하루",
+          "punchAt": "빛으로 꼬박"
+        },
+        {
+          "say": "월요일 아침에 인사를 보내면, 대답은 수요일 아침에 옵니다. 주말을 앞두고는 걸지 않는 게 좋겠습니다.",
+          "image": "File:320 365 - March 20, 2009 (3371236417).jpg",
+          "where": "공중전화 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:2009-365-86 Emptied Anticipation (3390627393).jpg",
+              "where": "우편함 · 자료 사진"
+            }
+          ],
+          "punch": "월요일에 걸면…",
+          "punchAt": "월요일 아침"
+        },
+        {
+          "say": "게다가 목소리가 아주 작습니다. 이 기계가 신호를 보내는 힘은 냉장고 안에 켜지는 전구만 합니다.",
+          "image": "File:02814-National-Air-and-Space-Museum (27207427942).jpg",
+          "where": "보이저 전시 모형",
+          "cuts": [
+            {
+              "image": "File:Goldstone Deep Space Communication Complex - GPN-2000-000506.jpg",
+              "where": "골드스톤 심우주 통신소 · 미국"
+            }
+          ],
+          "punch": "냉장고 전구 하나",
+          "punchAt": "냉장고 안에"
+        },
+        {
+          "say": "그 전구를 하루 밖에서 듣고 있는 겁니다. 그래서 지구의 귀는 이렇게 커야 했습니다.",
+          "image": "File:A 34-meter Antenna at Goldstone (PIA26719).png",
+          "where": "골드스톤 심우주 통신소 · 미국",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 3632 The CSIRO Parkes radio telescope.jpg",
+              "where": "파크스 전파망원경 · 호주"
+            }
+          ]
+        },
+        {
+          "say": "그런데 2023년 겨울, 이 기계가 이상한 말을 하기 시작합니다. 신호는 오는데, 뜻이 없었습니다.",
+          "image": "File:Voyager System Test Configuration PIA21729.jpg",
+          "where": "조립 중인 보이저 · NASA",
+          "cuts": [
+            {
+              "image": "File:Consoles in restored Apollo MOCR-1 (jsc2019e035240).jpg",
+              "where": "복원한 아폴로 관제실"
+            }
+          ],
+          "punch": "뜻 없는 신호",
+          "punchAt": "뜻이 없었"
+        },
+        {
+          "say": "전화는 연결됐는데 상대가 웅얼거리기만 하는 겁니다. 그렇게 다섯 달이 갔습니다.",
+          "image": "File:Blind telephone operator, Miss Bernice Christie LCCN2016878327.jpg",
+          "where": "옛 전화 교환원 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Glynn S Lunney - Console - Mission Control Center (MCC) - Apollo Simulation Exercise - MSC (s65-61502).jpg",
+              "where": "미국 관제실 · 아폴로 시절"
+            }
+          ],
+          "punch": "다섯 달 동안",
+          "punchAt": "다섯 달"
+        },
+        {
+          "say": "범인은 오래된 기억 장치 속 칩 하나였습니다. 고치러 갈 수는 없습니다. 말로 고쳐야 했습니다.",
+          "image": "File:Voyager 2 Testing PIA21736.jpg",
+          "where": "조립 중인 보이저 · NASA",
+          "cuts": [
+            {
+              "image": "File:Voyager Antenna Dish Construction PIA21479.jpg",
+              "where": "조립 중인 보이저 · NASA"
+            }
+          ],
+          "punch": "말로 고친다",
+          "punchAt": "말로 고쳐야"
+        },
+        {
+          "say": "사람들은 망가진 칩에 있던 코드를 다른 자리로 옮기라고 보냈습니다. 그리고 이틀을 기다렸습니다.",
+          "image": "File:Mission Control Center (MCC) - Apollo 15 Launch - MSC (S71-41357).jpg",
+          "where": "미국 관제실 · 아폴로 시절",
+          "cuts": [
+            {
+              "image": "File:Canberra Deep Space Communication Complex (349822830).jpg",
+              "where": "캔버라 심우주 통신소 · 호주"
+            }
+          ]
+        },
+        {
+          "say": "대답이 왔습니다. 뜻이 있는 말로요. 여기까지는, 기다리면 대답이 옵니다. 다음은 기계도 가 본 적 없는 곳입니다.",
+          "image": "File:Mission Control Discussing Coolant Repairs.jpg",
+          "where": "미국 관제실 · 아폴로 시절",
+          "cuts": [
+            {
+              "image": "File:Goldstone Deep Space Communication Complex - GPN-2000-000506.jpg",
+              "where": "골드스톤 심우주 통신소 · 미국"
+            }
+          ],
+          "punch": "대답이 왔다",
+          "punchAt": "대답이 왔"
+        }
+      ]
+    },
+    {
+      "title": "중학생이 되어 듣는 답",
+      "lines": [
+        {
+          "say": "8년 반. 태양 다음으로 가장 가까운 별입니다. 갑자기 시간이 해로 바뀌었습니다.",
+          "step": 5,
+          "image": "File:National Radio Astronomy Observatory at night - panoramio.jpg",
+          "where": "전파망원경 · 미국 뉴멕시코",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 2337 Sunset at The Dish.jpg",
+              "where": "파크스 전파망원경 · 호주"
+            }
+          ]
+        },
+        {
+          "say": "놀라운 건 여기가 이웃집이라는 점입니다. 별 중에서 여기보다 가까운 곳은 태양뿐입니다.",
+          "image": "File:2012-366-334 One, Two, Three (8231153211).jpg",
+          "where": "전파망원경 · 미국 뉴멕시코",
+          "cuts": [
+            {
+              "image": "File:New Mexico - North America - Radio Telescopes - Radio (4892860281).jpg",
+              "where": "전파망원경 · 미국 뉴멕시코"
+            }
+          ],
+          "punch": "이게 옆집",
+          "punchAt": "이웃집"
+        },
+        {
+          "say": "초등학교에 막 들어간 아이가 여보세요 하고 부릅니다. 대답을 듣는 건 중학교 3학년 때입니다.",
+          "image": "File:As you wish (1543780670).jpg",
+          "where": "공중전화 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:3 men working on a portable phone switchboard.jpg",
+              "where": "옛 전화 교환원 · 자료 사진"
+            }
+          ],
+          "punch": "중3에 듣는 답",
+          "punchAt": "중학교 3학년"
+        },
+        {
+          "say": "목소리도 바뀌었을 겁니다. 뭐라고 물었는지는 기억이나 날까요? 저라면 까먹었습니다.",
+          "image": "File:Old telephone booths, Arnos Grove station, 2009.jpg",
+          "where": "공중전화 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Chesapeake and Potomac Telephone Company. View of row of operators. View of chairs showing type of chairs used by... - NARA - 522875.tif",
+              "where": "옛 전화 교환원 · 자료 사진"
+            }
+          ],
+          "punch": "뭐라고 했더라?",
+          "punchAt": "뭐라고 물었"
+        },
+        {
+          "say": "그래서 별과의 통화에는 새 규칙이 생깁니다. 질문한 사람이 살아 있을 때 답이 와야 한다는 겁니다.",
+          "image": "File:Dundas TTC waiting passengers.jpg",
+          "where": "기다리는 사람들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Andrang am Dampfer - LABW - Staatsarchiv Freiburg W 134 Nr. 001197.jpg",
+              "where": "기다리는 사람들 · 자료 사진"
+            }
+          ],
+          "punch": "살아 있을 때까지",
+          "punchAt": "살아 있을 때"
+        },
+        {
+          "say": "여든 해를 산다고 해 보죠. 태어나자마자 부르면, 답을 들을 수 있는 건 빛으로 마흔 해 거리까지입니다.",
+          "image": "File:Havana Airport departure Lounge (3214814919).jpg",
+          "where": "기다리는 사람들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 250 The Radio Telescope at Parkes.jpg",
+              "where": "파크스 전파망원경 · 호주"
+            }
+          ],
+          "punch": "평생의 절반 거리",
+          "punchAt": "빛으로 마흔"
+        },
+        {
+          "say": "여기서 하나를 기억해 두십시오. 가진 시간의 절반은 가는 데, 절반은 오는 데 씁니다. 맨 끝에서 다시 나옵니다.",
+          "image": "File:New Mexico - North America - Radio Telescope - Radio (4893512908).jpg",
+          "where": "전파망원경 · 미국 뉴멕시코",
+          "cuts": [
+            {
+              "image": "File:New Mexico - North America - Radio Telescopes - Radio (4893508200).jpg",
+              "where": "전파망원경 · 미국 뉴멕시코"
+            }
+          ],
+          "punch": "절반은 가는 데",
+          "punchAt": "절반은 가는"
+        },
+        {
+          "say": "그런데 사람은 이 규칙을 대놓고 어긴 적이 있습니다. 답을 못 들을 걸 알면서도 불렀습니다.",
+          "image": "File:CSIRO ScienceImage 249 Parkes Radio Telescope.jpg",
+          "where": "파크스 전파망원경 · 호주",
+          "cuts": [
+            {
+              "image": "File:Arecibo - Ionospheric Observatory.jpg",
+              "where": "아레시보 전파망원경 · 푸에르토리코"
+            }
+          ],
+          "punch": "알면서도 불렀다",
+          "punchAt": "알면서도"
+        }
+      ]
+    },
+    {
+      "title": "이미 부친 편지",
+      "lines": [
+        {
+          "say": "5만 년. 별 수십만 개가 공처럼 모인 곳입니다. 이름은 엠 십삼. 1974년에 사람이 이곳을 불렀습니다.",
+          "step": 6,
+          "image": "File:Arecibo Observatory (R. Vinot) - Flickr.jpg",
+          "where": "아레시보 전파망원경 · 푸에르토리코",
+          "cuts": [
+            {
+              "image": "File:M13, NGC 6205 (noao0103a).jpg",
+              "where": "M13 성단"
+            }
+          ]
+        },
+        {
+          "say": "보낸 곳은 푸에르토리코 산속입니다. 골짜기 하나를 통째로 접시로 만든 망원경이 있었습니다.",
+          "image": "File:Arecibo Site Visit (11341466936).jpg",
+          "where": "아레시보 전파망원경 · 푸에르토리코",
+          "cuts": [
+            {
+              "image": "File:Arecibo Observatory Radio Telescope - panoramio.jpg",
+              "where": "아레시보 전파망원경 · 푸에르토리코"
+            }
+          ],
+          "punch": "골짜기만 한 접시",
+          "punchAt": "골짜기 하나를"
+        },
+        {
+          "say": "편지는 3분쯤이었습니다. 숫자, 생명의 재료, 태양계, 그리고 팔다리가 달린 사람 그림 하나.",
+          "image": "File:Arecibo Observatory (C. Amelung) - Flickr.jpg",
+          "where": "아레시보 전파망원경 · 푸에르토리코",
+          "cuts": [
+            {
+              "image": "File:Arecibo Site Visit (11341527963).jpg",
+              "where": "아레시보 전파망원경 · 푸에르토리코"
+            }
+          ],
+          "punch": "사람 그림 한 장",
+          "punchAt": "사람 그림"
+        },
+        {
+          "say": "라면 하나 끓는 시간입니다. 인사말을 고르는 데 더 오래 걸렸을 겁니다.",
+          "image": "File:Arecibo Site Visit (11341482504).jpg",
+          "where": "아레시보 전파망원경 · 푸에르토리코",
+          "cuts": [
+            {
+              "image": "File:Arecibo Observatory (R. Vinot) 2 - Flickr.jpg",
+              "where": "아레시보 전파망원경 · 푸에르토리코"
+            }
+          ],
+          "punch": "라면 끓일 시간",
+          "punchAt": "라면 하나"
+        },
+        {
+          "say": "그 편지는 지금도 날아가고 있습니다. 반세기가 넘었으니 꽤 갔을 것 같죠. 전체 길의 천분의 2쯤 갔습니다.",
+          "image": "File:Arecibo Observatory (J. Hitchcock) - Flickr.jpg",
+          "where": "아레시보 전파망원경 · 푸에르토리코",
+          "cuts": [
+            {
+              "image": "File:New Mexico - North America - Radio Telescopes - Radio (4892862825).jpg",
+              "where": "전파망원경 · 미국 뉴멕시코"
+            }
+          ],
+          "punch": "이제 천분의 2",
+          "punchAt": "천분의 2"
+        },
+        {
+          "say": "서울에서 부산까지 걷는다고 치면, 아직 첫 1킬로미터도 못 갔습니다.",
+          "image": "File:Andrang am Dampfer - LABW - Staatsarchiv Freiburg W 134 Nr. 001197.jpg",
+          "where": "기다리는 사람들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:National Radio Astronomy Observatory Very Large Array Telescope (VLA) - panoramio.jpg",
+              "where": "전파망원경 · 미국 뉴멕시코"
+            }
+          ],
+          "punch": "아직 동네",
+          "punchAt": "아직 첫"
+        },
+        {
+          "say": "더 쓸쓸한 이야기가 있습니다. 편지를 보낸 그 망원경은 2020년에 무너졌습니다. 답장은 받을 귀가 먼저 사라졌습니다.",
+          "image": "File:Arecibo observatory (J. Evans) - Flickr.jpg",
+          "where": "아레시보 전파망원경 · 푸에르토리코",
+          "cuts": [
+            {
+              "image": "File:Arecibo Observatory (J. Matousek) - Flickr.jpg",
+              "where": "아레시보 전파망원경 · 푸에르토리코"
+            }
+          ],
+          "punch": "받을 귀가 없다",
+          "punchAt": "받을 귀가"
+        },
+        {
+          "say": "답이 온다면 5만 년쯤 뒤입니다. 한글이 태어난 지 아직 육백 년도 안 됐습니다. 그 답을 누가 읽게 될까요?",
+          "image": "File:Arecibo - Ionospheric Observatory.jpg",
+          "where": "아레시보 전파망원경 · 푸에르토리코",
+          "cuts": [
+            {
+              "image": "File:Post boxes in front of Mirpur Post Office, Dhaka.jpg",
+              "where": "우편함 · 자료 사진"
+            }
+          ],
+          "punch": "누가 읽을까?",
+          "punchAt": "누가 읽게"
+        },
+        {
+          "say": "그래도 이 편지에는 희망이 있습니다. 아주 오래 기다리면, 답이 올 수는 있습니다. 다음 상대부터는 그마저 없습니다.",
+          "image": "File:Arecibo Observatory (R. Vinot) - Flickr.jpg",
+          "where": "아레시보 전파망원경 · 푸에르토리코",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 7247 The Radio Telescope at Parkes.jpg",
+              "where": "파크스 전파망원경 · 호주"
+            }
+          ],
+          "punch": "희망은 여기까지",
+          "punchAt": "그마저"
+        }
+      ]
+    },
+    {
+      "title": "길이 늘어난다",
+      "lines": [
+        {
+          "say": "이제 이웃을 떠나 은하들 사이로 갑니다. 시청자 여러분의 짐작은 아마 이럴 겁니다. 백억 년이든 기다리면 언젠가 온다.",
+          "image": "File:2XMM J143450.5+033843.jpg",
+          "where": "은하 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Catching Light (wallpaper).jpg",
+              "where": "라 시야 천문대의 밤 · 칠레"
+            }
+          ],
+          "punch": "기다리면 온다?",
+          "punchAt": "기다리면 언젠가"
+        },
+        {
+          "say": "길이 그대로라면 맞는 말입니다. 그런데 이 길은 그대로가 아닙니다. 우주가 커지고 있습니다.",
+          "image": "File:HST HUDF ACS-WFC3 Image (2012-02-2954).tiff",
+          "where": "먼 은하들 · 허블 우주망원경",
+          "cuts": [
+            {
+              "image": "File:ARP 293 2025-05-30 J87.png",
+              "where": "은하 · 자료 사진"
+            }
+          ],
+          "punch": "길이 자란다",
+          "punchAt": "우주가 커지고"
+        },
+        {
+          "say": "긴 고무줄 위를 걷는 개미를 떠올려 보십시오. 개미는 쉬지 않고 걷습니다. 그런데 누가 고무줄을 계속 당깁니다.",
+          "image": "File:Rubber bands - Flickr - Stiller Beobachter.jpg",
+          "where": "고무줄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Conversation.jpg",
+              "where": "개미 · 자료 사진"
+            }
+          ],
+          "punch": "고무줄 위의 개미",
+          "punchAt": "고무줄 위를"
+        },
+        {
+          "say": "천천히 당기면 개미는 언젠가 도착합니다. 그런데 우주는 천천히 당기지 않습니다. 점점 더 빨리 당깁니다.",
+          "image": "File:GambiaMakasutu029 (12234753235).jpg",
+          "where": "개미 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Rubber bands (24159075275).jpg",
+              "where": "고무줄 · 자료 사진"
+            }
+          ],
+          "punch": "점점 더 빨리",
+          "punchAt": "점점 더 빨리"
+        },
+        {
+          "say": "그러면 아무리 걸어도 닿지 못하는 자리가 생깁니다. 개미가 게을러서가 아닙니다. 길이 이긴 겁니다.",
+          "image": "File:Ameisenstraße.jpg",
+          "where": "개미 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Red - Flickr - Rosmarie Voegtli (1).jpg",
+              "where": "고무줄 · 자료 사진"
+            }
+          ],
+          "punch": "길이 이겼다",
+          "punchAt": "길이 이긴"
+        },
+        {
+          "say": "빛이 그 개미입니다. 세상에서 가장 빠르지만, 길이 늘어나는 것까지 이기지는 못합니다.",
+          "image": "File:Aggressive Ant (111698951).jpeg",
+          "where": "개미 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:La Silla soon after sunset.tif",
+              "where": "라 시야 천문대의 밤 · 칠레"
+            }
+          ],
+          "punch": "빛이 그 개미",
+          "punchAt": "빛이 그"
+        },
+        {
+          "say": "계산해 보면 그 자리는 지금 거리로 약 160억 광년입니다. 그 너머로는 지금 부르는 말이 영원히 닿지 않습니다.",
+          "image": "File:At the edge of the abyss (potw1032a).tiff",
+          "where": "은하 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:A Dazzling Hubble Collection of Supernova Host Galaxies.png",
+              "where": "여러 은하 · 허블 우주망원경"
+            }
+          ],
+          "punch": "말이 닿는 끝",
+          "punchAt": "영원히 닿지"
+        },
+        {
+          "say": "그런데 잠깐만요. 이건 말이 닿는 끝입니다. 우리가 찾던 건 대답이 오는 끝이었죠. 둘은 같은 곳이 아닙니다.",
+          "image": "File:Almost touching (potw2312a).tiff",
+          "where": "라 시야 천문대의 밤 · 칠레",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 3944 The view of the dish from the CSIRO Parkes radio telescope visitors centre.jpg",
+              "where": "파크스 전파망원경 · 호주"
+            }
+          ],
+          "punch": "같은 곳이 아니다",
+          "punchAt": "같은 곳이"
+        }
+      ]
+    },
+    {
+      "title": "대답이 끊기는 선",
+      "lines": [
+        {
+          "say": "영영. 여기가 그 선입니다. 약 80억 광년. 말이 닿는 끝의 딱 절반입니다.",
+          "step": 7,
+          "image": "File:CSIRO ScienceImage 2720 Parkes Radio Telescope.jpg",
+          "where": "파크스 전파망원경 · 호주",
+          "cuts": [
+            {
+              "image": "File:Dark clouds and a starry night sky (potw2639a).jpg",
+              "where": "라 시야 천문대의 밤 · 칠레"
+            }
+          ]
+        },
+        {
+          "say": "왜 절반일까요? 아까 그 규칙입니다. 빛이 앞으로 갈 수 있는 길은 정해져 있습니다. 그걸 갈 때 쓰고, 올 때 또 씁니다.",
+          "image": "File:A road to the stars (potw2209a).jpg",
+          "where": "라 시야 천문대의 밤 · 칠레",
+          "cuts": [
+            {
+              "image": "File:Green Bank Telescope NRAO.jpg",
+              "where": "그린뱅크 전파망원경 · 미국"
+            }
+          ],
+          "punch": "갈 때 반, 올 때 반",
+          "punchAt": "갈 때 쓰고"
+        },
+        {
+          "say": "선 바로 안쪽에 누가 있다고 해 보죠. 당신의 여보세요가 닿습니다. 대답도 옵니다. 상상할 수 없이 늦게요.",
+          "image": "File:CSIRO ScienceImage 3632 The CSIRO Parkes radio telescope.jpg",
+          "where": "파크스 전파망원경 · 호주",
+          "cuts": [
+            {
+              "image": "File:Comet Lovejoy Visits La Silla.jpg",
+              "where": "라 시야 천문대의 밤 · 칠레"
+            }
+          ],
+          "punch": "늦어도 온다",
+          "punchAt": "대답도"
+        },
+        {
+          "say": "이번에는 선 바로 바깥입니다. 당신의 말은 닿습니다. 그 사람이 듣습니다. 그리고 반갑게 대답합니다.",
+          "image": "File:CSIRO ScienceImage 2337 Sunset at The Dish.jpg",
+          "where": "파크스 전파망원경 · 호주",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 250 The Radio Telescope at Parkes.jpg",
+              "where": "파크스 전파망원경 · 호주"
+            }
+          ],
+          "punch": "들었습니다",
+          "punchAt": "듣습니다"
+        },
+        {
+          "say": "그 대답은 당신 쪽으로 옵니다. 계속 옵니다. 그런데 오는 길이 더 빨리 늘어납니다. 끝내 도착하지 못합니다.",
+          "image": "File:Catching Light (wallpaper).jpg",
+          "where": "라 시야 천문대의 밤 · 칠레",
+          "cuts": [
+            {
+              "image": "File:Spooky Phonebox (23633854013).jpg",
+              "where": "공중전화 · 자료 사진"
+            }
+          ],
+          "punch": "끝내 못 온다",
+          "punchAt": "끝내"
+        },
+        {
+          "say": "당신은 그가 들었다는 것조차 알 수 없습니다. 아무도 없는 것과, 대답이 못 오는 것을 구별할 방법이 없습니다.",
+          "image": "File:320 365 - March 20, 2009 (3371236417).jpg",
+          "where": "공중전화 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Admiring the Galaxy.jpg",
+              "where": "라 시야 천문대의 밤 · 칠레",
+              "at": "50% 100%"
+            }
+          ],
+          "punch": "알 방법이 없다",
+          "punchAt": "구별할 방법"
+        },
+        {
+          "say": "우주에 우리뿐일까요? 적어도 이 선 너머에 대해서는, 물어봐도 소용없는 질문입니다.",
+          "image": "File:At the edge of the abyss (potw1032a).tiff",
+          "where": "은하 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Radio telescope and an outbuilding at the National Radio Astronomy Observatory in Green Bank, West Virginia LCCN2015634499.tif",
+              "where": "그린뱅크 전파망원경 · 미국"
+            }
+          ]
+        },
+        {
+          "say": "물론 이 계산에는 조건이 있습니다. 우주가 지금처럼 점점 빨리 커진다고 볼 때의 이야기입니다. 훗날 숫자는 바뀔 수도 있습니다.",
+          "image": "File:La Silla soon after sunset.tif",
+          "where": "라 시야 천문대의 밤 · 칠레",
+          "cuts": [
+            {
+              "image": "File:2012-366-334 One, Two, Three (8231153211).jpg",
+              "where": "전파망원경 · 미국 뉴멕시코"
+            }
+          ],
+          "punch": "조건이 하나 있다",
+          "punchAt": "조건이"
+        }
+      ]
+    },
+    {
+      "title": "대답할 수 있는 거리",
+      "lines": [
+        {
+          "say": "그럼 대답을 들을 수 있는 우주는 얼마나 될까요? 우리가 볼 수 있는 우주 전체의 이백분의 일쯤입니다.",
+          "image": "File:A Dazzling Hubble Collection of Supernova Host Galaxies.png",
+          "where": "여러 은하 · 허블 우주망원경",
+          "cuts": [
+            {
+              "image": "File:ARP 293 2025-05-30 J87.png",
+              "where": "은하 · 자료 사진"
+            }
+          ],
+          "punch": "이백분의 일",
+          "punchAt": "이백분의"
+        },
+        {
+          "say": "이백 쪽짜리 책이라면 딱 한 장의 한쪽입니다. 나머지는 보이는데, 말을 걸 수는 없습니다.",
+          "image": "File:Comet Lovejoy Visits La Silla.jpg",
+          "where": "라 시야 천문대의 밤 · 칠레",
+          "cuts": [
+            {
+              "image": "File:Chesapeake and Potomac Telephone Company. View of row of operators. View of chairs showing type of chairs used by... - NARA - 522875.tif",
+              "where": "옛 전화 교환원 · 자료 사진"
+            }
+          ],
+          "punch": "보이지만 못 부른다",
+          "punchAt": "보이는데"
+        },
+        {
+          "say": "이상하지 않습니까? 못 가는 곳이 어떻게 보일까요? 그 빛은 아주 옛날에 떠났습니다. 그때는 훨씬 가까웠습니다.",
+          "image": "File:2XMM J143450.5+033843.jpg",
+          "where": "은하 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:CSIRO ScienceImage 7247 The Radio Telescope at Parkes.jpg",
+              "where": "파크스 전파망원경 · 호주"
+            }
+          ],
+          "punch": "옛날에 떠난 빛",
+          "punchAt": "아주 옛날에"
+        },
+        {
+          "say": "그러니까 밤하늘은 온통 받은 편지입니다. 보낸 쪽에 답장할 수 없는 편지가 대부분이죠.",
+          "image": "File:Dark clouds and a starry night sky (potw2639a).jpg",
+          "where": "라 시야 천문대의 밤 · 칠레",
+          "cuts": [
+            {
+              "image": "File:Black Mailbox.jpg",
+              "where": "우편함 · 자료 사진"
+            }
+          ],
+          "punch": "답장 못 할 편지",
+          "punchAt": "답장할 수 없는"
+        },
+        {
+          "say": "이제 전화기를 내려놓고 뒤를 돌아보겠습니다. 달은 숨 한 번, 화성은 점심 한 끼, 보이저는 이틀.",
+          "image": "File:AS17-134-20471 (21668593222).jpg",
+          "where": "아폴로 17호 · 달",
+          "cuts": [
+            {
+              "image": "File:Curiosity rover's damaged left front wheel, sol 411.jpg",
+              "where": "큐리오시티의 바퀴 · 화성"
+            }
+          ]
+        },
+        {
+          "say": "가장 가까운 별은 어린 시절 전부였습니다. 성단은 역사보다 길었고, 그 너머에는 대답이 없었습니다.",
+          "image": "File:A road to the stars (potw2209a).jpg",
+          "where": "라 시야 천문대의 밤 · 칠레",
+          "cuts": [
+            {
+              "image": "File:Arecibo Observatory (J. Hitchcock) - Flickr.jpg",
+              "where": "아레시보 전파망원경 · 푸에르토리코"
+            }
+          ]
+        },
+        {
+          "say": "그 끝에서 돌아보면 한 가지가 달라 보입니다. 옆 사람의 대답은 부르자마자 옵니다.",
+          "image": "File:Bell telephone magazine (1922) (14569672417).jpg",
+          "where": "옛 전화 교환원 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:AS17-134-20477 (21653924176).jpg",
+              "where": "아폴로 17호 · 달"
+            }
+          ],
+          "punch": "부르자마자 온다",
+          "punchAt": "부르자마자"
+        },
+        {
+          "say": "이 넓은 우주에서 그건 흔한 일이 아닙니다. 아직 대답이 오는 거리에 있다면, 오늘 한번 걸어 보십시오.",
+          "image": "File:A hand presses the dial of a vintage rotary telephone on a desk next to a sleek laptop.jpg",
+          "where": "전화기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:First View of Earth from Moon - reprocessed wide.jpg",
+              "where": "달에서 본 지구"
+            }
+          ],
+          "punch": "오늘 걸어 보세요",
+          "punchAt": "오늘 한번"
+        },
+        {
+          "say": "당신이라면, 대답을 이틀 기다려야 하는 상대에게 첫마디로 뭐라고 하시겠습니까? 댓글로 한마디만 남겨 주십시오.",
+          "image": "File:Panorama Showcasing the 34-Meter Antennas of the DSN’s Goldstone Complex (PIA26777).jpg",
+          "where": "골드스톤 심우주 통신소 · 미국",
+          "cuts": [
+            {
+              "image": "File:02823-National-Air-and-Space-Museum (27207448132).jpg",
+              "where": "보이저 전시 모형"
+            }
+          ],
+          "punch": "당신의 첫마디는?",
+          "punchAt": "첫마디로"
+        },
+        {
+          "say": "다음에도 끝까지 가 보겠습니다. 대답이 늦어도, 기다리고 있겠습니다.",
+          "image": "File:New Mexico - North America - Radio Telescope - Radio (4892865585).jpg",
+          "where": "전파망원경 · 미국 뉴멕시코",
+          "cuts": [
+            {
+              "image": "File:Goldstone 34-meter Beam Waveguide.jpeg",
+              "where": "골드스톤 심우주 통신소 · 미국"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
