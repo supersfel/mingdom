@@ -1,6 +1,6 @@
 {
   "title": "지구 한가운데에 서면 몸무게는 얼마일까? 땅을 끝까지 파 봤더니",
-  "hook": "지구 한가운데에 서면, 당신의 몸무게는 얼마일까요?",
+  "hook": "지구 한가운데에 서면 당신의 몸무게는 얼마일까요?",
   "ask": "땅속 어디까지 내려가 보시겠습니까? 지하 도시, 금광, 한가운데 중 하나만 댓글로 골라 주십시오.",
   "cover": {
     "photo": "File:Рудник \"Мир\" спустя 5 лет после затопления, г. Мирный, Республика Саха (Якутия).jpg",
@@ -139,10 +139,12 @@
               "image": "File:Antique market scale 1881 (47331504331).jpg",
               "where": "저울 · 1881년"
             }
-          ]
+          ],
+          "punch": "가장 무거울까?",
+          "punchAt": "가장 무거울까요"
         },
         {
-          "say": "가는 길에 당신은, 집 벽 뒤에 숨어 있던 도시를 지나갑니다.",
+          "say": "가는 길에 당신은 집 벽 뒤에 숨어 있던 도시를 지나갑니다.",
           "image": "File:Derinkuyu Underground City, Nevşehir Province, Turkey - panoramio.jpg",
           "where": "지하 도시 입구 · 데린쿠유",
           "cuts": [
@@ -150,7 +152,9 @@
               "image": "File:Goreme Open Air Museum (163972393).jpeg",
               "where": "바위를 파서 만든 집 · 괴레메"
             }
-          ]
+          ],
+          "punch": "벽 뒤의 도시",
+          "punchAt": "집 벽 뒤에"
         },
         {
           "say": "햇빛을 한 번도 본 적 없는 생물도 만납니다. 그 생물은 세상에 혼자뿐인 것처럼 삽니다.",
@@ -161,7 +165,9 @@
               "image": "File:Beautiful Bacillus subtilis bacterial growth under the microscope 02.jpg",
               "where": "고초균 · 현미경"
             }
-          ]
+          ],
+          "punch": "세상에 혼자뿐",
+          "punchAt": "세상에 혼자뿐"
         },
         {
           "say": "그리고 바다를 하나 만납니다. 물이 아니라, 쇠로 된 바다입니다.",
@@ -172,10 +178,12 @@
               "image": "File:2026-09-05 Sun in clouds, São João das Lampas 1.jpg",
               "where": "바다 위 해"
             }
-          ]
+          ],
+          "punch": "쇠로 된 바다",
+          "punchAt": "쇠로 된"
         },
         {
-          "say": "당신의 손에는 삽이 한 자루 있습니다. 규칙은 하나입니다. 멈추라고 할 때까지, 계속 팝니다.",
+          "say": "당신의 손에는 삽이 한 자루 있습니다. 규칙은 하나입니다. 멈추라고 할 때까지, 계속 팝니다. 제 허리가 먼저 걱정됩니다.",
           "image": "File:Shovels.jpg",
           "where": "삽 · 일본",
           "cuts": [
@@ -183,7 +191,9 @@
               "image": "File:Japanese woman looking over a field.jpg",
               "where": "밭 · 일본"
             }
-          ]
+          ],
+          "punch": "계속 팝니다",
+          "punchAt": "계속 팝니다"
         }
       ]
     },
@@ -208,7 +218,7 @@
           ]
         },
         {
-          "say": "당신이 잔디밭에서 본 그 흙더미가, 이 굴에서 퍼낸 흙입니다.",
+          "say": "당신이 잔디밭에서 본 그 흙더미가 이 굴에서 퍼낸 흙입니다.",
           "image": "File:Maulwurfshuegel.jpg",
           "where": "두더지가 쌓은 흙",
           "cuts": [
@@ -219,7 +229,7 @@
           ]
         },
         {
-          "say": "더 내려갑니다. 그런데 삽 끝에, 무언가 이상한 것이 걸립니다. 빈 공간입니다.",
+          "say": "더 내려갑니다. 그런데 삽 끝에 무언가 이상한 것이 걸립니다. 빈 공간입니다.",
           "image": "File:Eclatement d'un bloc de grès.jpg",
           "where": "돌을 깨는 망치",
           "step": 1,
@@ -228,7 +238,9 @@
               "image": "File:Closer (6104050168).jpg",
               "where": "땅에 난 구멍"
             }
-          ]
+          ],
+          "punch": "빈 공간이다",
+          "punchAt": "빈 공간"
         },
         {
           "say": "1963년 튀르키예의 한 마을. 어떤 사람이 집을 고치려고 벽을 헐었습니다.",
@@ -253,7 +265,7 @@
           ]
         },
         {
-          "say": "도시였습니다. 이름은 데린쿠유. 바람길과 우물, 가축우리까지 있었죠.",
+          "say": "도시였습니다. 이름은 데린쿠유. 바람길과 우물, 가축우리까지 있었죠. 벽 하나 헐었다가 도시를 찾은 겁니다.",
           "image": "File:Derinkuyu Underground City, Nevşehir Province, Turkey - panoramio.jpg",
           "where": "지하 도시 입구 · 데린쿠유",
           "cuts": [
@@ -261,7 +273,9 @@
               "image": "File:Small Volcanic Crater - 2014.10 - panoramio.jpg",
               "where": "데린쿠유 근처 화산"
             }
-          ]
+          ],
+          "punch": "땅속의 도시",
+          "punchAt": "도시였습니다"
         },
         {
           "say": "2만 명까지 숨어 살 수 있었던 것으로 보입니다. 서울의 웬만한 동네 하나가 통째로 들어가는 셈입니다.",
@@ -291,7 +305,7 @@
           ]
         },
         {
-          "say": "군대가 쳐들어오면, 마을이 통째로 땅속으로 사라졌습니다. 위에는 빈집만 남았고요.",
+          "say": "군대가 쳐들어오면 마을이 통째로 땅속으로 사라졌습니다. 위에는 빈집만 남았고요.",
           "image": "File:Забор и тандыр - panoramio.jpg",
           "where": "지하 도시가 있는 이웃 마을 · 카이마클리",
           "cuts": [
@@ -299,7 +313,9 @@
               "image": "File:50180 Göreme-Nevşehir Merkez-Nevşehir, Turkey - panoramio (16).jpg",
               "where": "괴레메 골짜기 · 튀르키예"
             }
-          ]
+          ],
+          "punch": "마을이 사라졌다",
+          "punchAt": "마을이 통째로"
         }
       ]
     },
@@ -324,7 +340,7 @@
           "where": "아르세날나역 · 키이우"
         },
         {
-          "say": "한 번 갈아타고, 다 내려가는 데 5분까지 걸립니다. 라면 하나 끓이고도 남는 시간입니다.",
+          "say": "한 번 갈아타고, 다 내려가는 데 5분까지 걸립니다. 라면 하나 끓이고도 남는 시간입니다. 내려갈 때는 좋았죠. 올라올 걸 생각하면 아찔합니다.",
           "image": "File:Арсенальная 12.jpg",
           "where": "아르세날나역 · 키이우",
           "cuts": [
@@ -332,7 +348,9 @@
               "image": "File:Арсенальная 08.jpg",
               "where": "아르세날나역 · 키이우"
             }
-          ]
+          ],
+          "punch": "내려가는 데 5분",
+          "punchAt": "다 내려가는"
         },
         {
           "say": "한동안 세계에서 가장 깊은 역이었습니다. 지금은 중국 충칭에 더 깊은 역이 있습니다.",
@@ -346,7 +364,7 @@
           ]
         },
         {
-          "say": "우리가 평소에 내려가 볼 수 있는 깊이는, 대략 여기까지입니다. 이제 불이 꺼집니다.",
+          "say": "우리가 평소에 내려가 볼 수 있는 깊이는 대략 여기까지입니다. 이제 불이 꺼집니다.",
           "image": "File:Арсенальная 03.jpg",
           "where": "아르세날나역 · 키이우",
           "cuts": [
@@ -354,7 +372,9 @@
               "image": "File:Арсенальная 02.jpg",
               "where": "아르세날나역 · 키이우"
             }
-          ]
+          ],
+          "punch": "이제 불이 꺼진다",
+          "punchAt": "이제 불이"
         }
       ]
     },
@@ -374,7 +394,7 @@
           ]
         },
         {
-          "say": "롯데월드타워를 네 개 쌓아서, 거꾸로 꽂은 깊이입니다. 여기까지 밧줄을 타고 내려갑니다.",
+          "say": "롯데월드타워를 네 개 쌓아서 거꾸로 꽂은 깊이입니다. 여기까지 밧줄을 타고 내려갑니다.",
           "image": "File:Daren entrance.jpg",
           "where": "동굴 입구 · 영국",
           "cuts": [
@@ -398,10 +418,12 @@
         {
           "say": "아침을 먹는데 무전이 울립니다. 물이 온다. 30분 뒤다.",
           "image": "File:Mammoth Cave National Park CAVECRAW.jpg",
-          "where": "매머드 동굴 · 미국"
+          "where": "매머드 동굴 · 미국",
+          "punch": "물이 온다",
+          "punchAt": "물이 온다"
         },
         {
-          "say": "바깥에 내린 비가, 동굴을 타고 쏟아져 내려온 겁니다. 하늘도 보이지 않는 곳에서, 홍수를 만난 것이죠.",
+          "say": "바깥에 내린 비가 동굴을 타고 쏟아져 내려온 겁니다. 하늘도 보이지 않는 곳에서 홍수를 만난 것이죠.",
           "image": "File:Вид с вершины. Июнь 2015 г.jpg",
           "where": "구름 낀 하늘 · 콜라반도",
           "cuts": [
@@ -412,7 +434,7 @@
           ]
         },
         {
-          "say": "밧줄에 매달려 올라갑니다. 그런데 발밑에서, 물이 따라 올라왔습니다.",
+          "say": "밧줄에 매달려 올라갑니다. 그런데 발밑에서 물이 따라 올라왔습니다. 저였다면 여기서 울었습니다.",
           "image": "File:Brian-paul-hires.jpg",
           "where": "물에 잠긴 동굴",
           "cuts": [
@@ -420,7 +442,9 @@
               "image": "File:Image-Peacock Springs Entrance.jpg",
               "where": "물에 잠긴 동굴"
             }
-          ]
+          ],
+          "punch": "물이 따라 올라온다",
+          "punchAt": "물이 따라"
         },
         {
           "say": "모두 살아 나왔습니다. 땅속에서 무서운 건, 어둠보다 물이었습니다.",
@@ -431,7 +455,9 @@
               "image": "File:Big-room-hires.jpg",
               "where": "물에 잠긴 동굴"
             }
-          ]
+          ],
+          "punch": "어둠보다 물",
+          "punchAt": "어둠보다"
         }
       ]
     },
@@ -451,7 +477,7 @@
           ]
         },
         {
-          "say": "얕은 동굴에는 눈이 거의 안 보이는 도롱뇽이라도 삽니다. 하지만 여기는, 그보다도 훨씬 깊습니다.",
+          "say": "얕은 동굴에는 눈이 거의 안 보이는 도롱뇽이라도 삽니다. 하지만 여기는 그보다도 훨씬 깊습니다.",
           "image": "File:Proteus anguinus anguinus 48298877.jpg",
           "where": "동굴 도롱뇽 올름",
           "cuts": [
@@ -473,9 +499,11 @@
           ]
         },
         {
-          "say": "있었습니다. 그런데 이상했습니다. 거의 전부가, 단 한 종류였습니다.",
+          "say": "있었습니다. 그런데 이상했습니다. 거의 전부가 단 한 종류였습니다.",
           "image": "File:Desulforudis audaxviator.jpg",
-          "where": "데술포루디스 · 음포넹 금광에서 찾은 그 세균"
+          "where": "데술포루디스 · 음포넹 금광에서 찾은 그 세균",
+          "punch": "단 한 종류였다",
+          "punchAt": "단 한 종류"
         },
         {
           "say": "보통 생물은 서로 먹고 먹히며 삽니다. 이 세균은 필요한 걸 전부 혼자 만듭니다.",
@@ -489,7 +517,7 @@
           ]
         },
         {
-          "say": "힘은 어디서 얻을까요? 바위 속 우라늄입니다. 방사선이 물을 쪼개면, 거기서 나온 수소를 씁니다.",
+          "say": "힘은 어디서 얻을까요? 바위 속 우라늄입니다. 방사선이 물을 쪼개면 거기서 나온 수소를 씁니다.",
           "image": "File:Fourmarierite, Becquerelite, Uranophane, Studtite, Uraninite-725214.jpg",
           "where": "우라늄 광물",
           "cuts": [
@@ -497,12 +525,16 @@
               "image": "File:Auriferous, uraninitic, hydrocarbon-rich stromatolite rock (Carbon Leader Gold Ore, South Africa) 2 (14533147268).jpg",
               "where": "금과 우라늄이 든 돌 · 남아프리카"
             }
-          ]
+          ],
+          "punch": "먹이는 우라늄?",
+          "punchAt": "바위 속 우라늄"
         },
         {
-          "say": "해가 꺼져도, 이 생물은 한동안 모를 겁니다.",
+          "say": "해가 꺼져도 이 생물은 한동안 모를 겁니다. 조금 부럽기도 합니다.",
           "image": "File:Evening sun set image.jpg",
-          "where": "해"
+          "where": "해",
+          "punch": "해가 꺼져도 모른다",
+          "punchAt": "해가 꺼져도"
         },
         {
           "say": "이름은 데술포루디스 아우닥스비아토르. 대담한 여행자라는 뜻입니다. 소설 지구 속 여행에 나오는 암호문에서 따왔죠.",
@@ -524,7 +556,9 @@
               "image": "File:C. elegans, model organism in life sciences (28703152561).jpg",
               "where": "선충 · 현미경"
             }
-          ]
+          ],
+          "punch": "이름은 악마",
+          "punchAt": "이름은 악마"
         }
       ]
     },
@@ -544,7 +578,7 @@
           ]
         },
         {
-          "say": "아침에 승강기를 탑니다. 일터까지 가는 데 한 시간쯤 걸립니다. 출근길이, 땅속으로 나 있는 겁니다.",
+          "say": "아침에 승강기를 탑니다. 일터까지 가는 데 한 시간쯤 걸립니다. 출근길이 땅속으로 나 있는 겁니다. 지각하면 변명이 필요 없겠군요.",
           "image": "File:Serpieri well elevator 1784.jpg",
           "where": "광산 승강기 · 그리스",
           "cuts": [
@@ -552,7 +586,9 @@
               "image": "File:The Bell Diamond Mine in Butte Montana (2614626817).jpg",
               "where": "광산 승강기 탑 · 미국 몬태나"
             }
-          ]
+          ],
+          "punch": "출근에 한 시간",
+          "punchAt": "한 시간쯤"
         },
         {
           "say": "하루에 4천 명이 이 길을 내려갑니다.",
@@ -568,7 +604,9 @@
               "image": "File:Fahrüberhauen.jpg",
               "where": "지하 갱도 · 독일"
             }
-          ]
+          ],
+          "punch": "바위가 60도",
+          "punchAt": "바위가 60도"
         },
         {
           "say": "그래서 얼음을 내려보냅니다. 6천 톤이 넘는 얼음죽을 부어, 땅속을 식힙니다.",
@@ -587,7 +625,7 @@
           ]
         },
         {
-          "say": "이 모든 게 금 때문입니다. 돌 속에, 눈에 잘 보이지도 않게 박힌 금이죠.",
+          "say": "이 모든 게 금 때문입니다. 돌 속에 눈에 잘 보이지도 않게 박힌 금이죠.",
           "image": "File:Carbon Leader Gold Ore, Witwatersrand South Africa 4.jpg",
           "where": "금과 우라늄이 든 돌 · 남아프리카",
           "cuts": [
@@ -606,7 +644,9 @@
               "image": "File:Gold fluvial cobble (placer gold) 1 (16827185377).jpg",
               "where": "금덩어리"
             }
-          ]
+          ],
+          "punch": "여기가 아니다",
+          "punchAt": "여기가 아닙"
         }
       ]
     },
@@ -614,7 +654,7 @@
       "title": "접시만 한 구멍",
       "lines": [
         {
-          "say": "이제 사람은 못 갑니다. 구멍만 갑니다. 12킬로미터. 러시아 콜라반도에서 뚫은, 가장 깊은 구멍입니다.",
+          "say": "이제 사람은 못 갑니다. 구멍만 갑니다. 12킬로미터. 러시아 콜라반도에서 뚫은 가장 깊은 구멍입니다.",
           "image": "File:Kola Peninsula (21681590148).jpg",
           "where": "콜라반도 · 러시아",
           "step": 6,
@@ -634,10 +674,12 @@
               "image": "File:Kola Peninsula, Russia (22354041592).jpg",
               "where": "콜라반도 · 러시아"
             }
-          ]
+          ],
+          "punch": "접시만 한 뚜껑",
+          "punchAt": "접시 하나만"
         },
         {
-          "say": "그 접시 밑으로, 에베레스트를 통째로 넣고도 3킬로미터가 남습니다.",
+          "say": "그 접시 밑으로 에베레스트를 통째로 넣고도 3킬로미터가 남습니다.",
           "image": "File:Everest.jpg",
           "where": "에베레스트산",
           "cuts": [
@@ -648,7 +690,7 @@
           ]
         },
         {
-          "say": "1970년에 시작했습니다. 한때 가장 깊던 구멍은, 미국의 가스 우물이었죠. 콜라는 그 기록을 깨고 더 내려갔습니다.",
+          "say": "1970년에 시작했습니다. 한때 가장 깊던 구멍은 미국의 가스 우물이었죠. 콜라는 그 기록을 깨고 더 내려갔습니다.",
           "image": "File:Borehole1.jpg",
           "where": "콜라 이전 가장 깊던 구멍 · 미국 오클라호마",
           "cuts": [
@@ -667,10 +709,12 @@
               "image": "File:Drill core (Butte Mining District, Montana, USA) 2.jpg",
               "where": "땅속에서 뽑아 올린 돌기둥 · 미국"
             }
-          ]
+          ],
+          "punch": "교과서가 틀렸다",
+          "punchAt": "교과서가"
         },
         {
-          "say": "있을 줄 알았던 현무암은 없었습니다. 없을 줄 알았던 물은 있었습니다.",
+          "say": "있을 줄 알았던 현무암은 없었습니다. 없을 줄 알았던 물은 있었습니다. 시험이었다면 낙제입니다.",
           "image": "File:Sulfidic argillite & polymetallic massive sulfide (Middle Tholeiitic Unit, Kidd-Munro Assemblage, Neoarchean, 2.711 to 2.719 Ga; drill core at the Potter Mine, east of Timmins, Ontario, Canada) 1 (46956543405).jpg",
           "where": "땅속에서 뽑아 올린 돌기둥 · 캐나다",
           "cuts": [
@@ -681,7 +725,7 @@
           ]
         },
         {
-          "say": "6킬로미터 아래에서는, 아주 오래된 플랑크톤의 흔적까지 나왔습니다. 옛날 바다에 떠다니던 작은 생물이죠.",
+          "say": "6킬로미터 아래에서는 아주 오래된 플랑크톤의 흔적까지 나왔습니다. 옛날 바다에 떠다니던 작은 생물이죠.",
           "image": "File:Elphidium crispum 1 Foraminifera.jpg",
           "where": "유공충 · 바다의 작은 생물",
           "cuts": [
@@ -700,10 +744,12 @@
               "image": "File:Дорога на Мурманск. Сентябрь 2014 г.jpg",
               "where": "콜라반도 · 러시아"
             }
-          ]
+          ],
+          "punch": "바닥이 180도",
+          "punchAt": "바닥이 180"
         },
         {
-          "say": "바위가 돌처럼 버티지 않고, 천천히 밀려들었습니다. 드릴은 거기서 멈췄습니다.",
+          "say": "바위가 돌처럼 버티지 않고 천천히 밀려들었습니다. 드릴은 거기서 멈췄습니다.",
           "image": "File:August 2007, Forest destruction near Helsinki airport 5.jpg",
           "where": "바위를 뚫는 기계 · 핀란드",
           "cuts": [
@@ -714,7 +760,7 @@
           ]
         },
         {
-          "say": "지구를 사과라고 치면, 우리는 아직 껍질도 못 뚫었습니다.",
+          "say": "지구를 사과라고 치면 우리는 아직 껍질도 못 뚫었습니다.",
           "image": "File:A red apple rests on a wooden surface, showcasing a small hole that adds character to its appearance.jpg",
           "where": "사과",
           "cuts": [
@@ -722,7 +768,9 @@
               "image": "File:Apple Slice - Flickr - places lost.jpg",
               "where": "사과"
             }
-          ]
+          ],
+          "punch": "껍질도 못 뚫었다",
+          "punchAt": "껍질도"
         }
       ]
     },
@@ -750,10 +798,12 @@
               "image": "File:1959 eruption of Kilauea Volcano.jpg",
               "where": "용암 · 하와이"
             }
-          ]
+          ],
+          "punch": "용암의 바다?",
+          "punchAt": "시뻘건"
         },
         {
-          "say": "아닙니다. 돌입니다. 단단한 돌. 그것도 초록빛입니다.",
+          "say": "아닙니다. 돌입니다. 단단한 돌. 그것도 초록빛입니다. 저도 시뻘건 줄 알았습니다.",
           "image": "File:Peridotite mantle xenoliths in vesicular phonotephrite (Peridot Mesa Flow, Middle Pleistocene, 580 ka; Peridot Mesa, San Carlos Volcanic Field, Arizona) 7 (14992925414).jpg",
           "where": "맨틀의 돌을 품은 용암",
           "cuts": [
@@ -761,10 +811,12 @@
               "image": "File:Chryzolit (perydot, oliwin) - Kohestan, Pakistan. 01.JPG",
               "where": "맨틀의 초록 광물 · 감람석"
             }
-          ]
+          ],
+          "punch": "초록 돌이다",
+          "punchAt": "그것도 초록"
         },
         {
-          "say": "어떻게 아느냐고요? 화산이 가끔, 저 아래의 돌을 통째로 물고 올라옵니다. 이게 그 돌입니다.",
+          "say": "어떻게 아느냐고요? 화산이 가끔 저 아래의 돌을 통째로 물고 올라옵니다. 이게 그 돌입니다.",
           "image": "File:Peridotite mantle xenoliths in phonotephrite (Peridot Mesa Flow, Middle Pleistocene, 580 ka; Peridot Mesa, San Carlos Volcanic Field, Arizona, USA) 30.jpg",
           "where": "맨틀의 돌을 품은 용암",
           "cuts": [
@@ -786,7 +838,7 @@
           ]
         },
         {
-          "say": "그럼 용암은 어디서 올까요? 이 돌의 아주 일부가, 특별한 곳에서만 녹아 올라온 겁니다.",
+          "say": "그럼 용암은 어디서 올까요? 이 돌의 아주 일부가 특별한 곳에서만 녹아 올라온 겁니다.",
           "image": "File:Redlavahawaii.JPG",
           "where": "용암 · 하와이",
           "cuts": [
@@ -797,7 +849,7 @@
           ]
         },
         {
-          "say": "이 돌은 단단한 채로 흐릅니다. 손톱이 자라는 속도쯤으로요. 그 위에 얹힌 대륙이, 같이 떠밀려 갑니다.",
+          "say": "이 돌은 단단한 채로 흐릅니다. 손톱이 자라는 속도쯤으로요. 그 위에 얹힌 대륙이 같이 떠밀려 갑니다.",
           "image": "File:Cold Front Cools the Eastern U.S. (14670630632).jpg",
           "where": "우주에서 본 북아메리카",
           "cuts": [
@@ -805,7 +857,9 @@
               "image": "File:Curvature of the Earth.png",
               "where": "지구의 가장자리"
             }
-          ]
+          ],
+          "punch": "손톱 자라는 속도",
+          "punchAt": "손톱이"
         },
         {
           "say": "더 깊은 곳의 소식은 다이아몬드가 가져옵니다. 브라질에서 나온, 쌀알 몇 개 무게의 작은 돌이었죠.",
@@ -819,7 +873,7 @@
           ]
         },
         {
-          "say": "그 안에 갇힌 티끌 하나가, 500킬로미터쯤 아래에서 온 광물이었습니다. 물을 1퍼센트쯤 품고 있었습니다.",
+          "say": "그 안에 갇힌 티끌 하나가 500킬로미터쯤 아래에서 온 광물이었습니다. 물을 1퍼센트쯤 품고 있었습니다.",
           "image": "File:Diamond-1128734.jpg",
           "where": "갈지 않은 다이아몬드",
           "cuts": [
@@ -830,7 +884,7 @@
           ]
         },
         {
-          "say": "찰랑이는 바다는 아닙니다. 돌 속에 스민 물입니다. 그런데 그 층이 전부 그렇다면, 지구의 바다를 다 합친 만큼일 수도 있다고 합니다.",
+          "say": "찰랑이는 바다는 아닙니다. 돌 속에 스민 물입니다. 그런데 그 층이 전부 그렇다면 지구의 바다를 다 합친 만큼일 수도 있다고 합니다.",
           "image": "File:2026-09-05 Sun in clouds, São João das Lampas 1.jpg",
           "where": "바다 위 해",
           "cuts": [
@@ -838,7 +892,9 @@
               "image": "File:Fall on the Beach (32629617306).jpg",
               "where": "바닷가"
             }
-          ]
+          ],
+          "punch": "바다를 다 합친 만큼",
+          "punchAt": "지구의 바다를"
         }
       ]
     },
@@ -846,7 +902,7 @@
       "title": "지진이 알려 준 것",
       "lines": [
         {
-          "say": "그런데 아무도 못 간 곳을, 우리는 어떻게 알까요? 지진입니다.",
+          "say": "그런데 아무도 못 간 곳을 우리는 어떻게 알까요? 지진입니다.",
           "image": "File:Interstate bridge collapse, 1994 Northridge Earthquake.jpg",
           "where": "노스리지 지진 · 1994년",
           "cuts": [
@@ -854,12 +910,16 @@
               "image": "File:Collapsed Apartment building stairway, 1994 Northridge Earthquake.jpg",
               "where": "노스리지 지진 · 1994년"
             }
-          ]
+          ],
+          "punch": "답은 지진",
+          "punchAt": "지진입니다"
         },
         {
-          "say": "큰 지진이 나면 지구 전체가 종처럼 울립니다. 그 떨림이 속을 지나, 반대편으로 나옵니다.",
+          "say": "큰 지진이 나면 지구 전체가 종처럼 울립니다. 그 떨림이 속을 지나 반대편으로 나옵니다.",
           "image": "File:Landslide1992CapeMendocino.jpg",
-          "where": "지진이 만든 산사태 · 1992년"
+          "where": "지진이 만든 산사태 · 1992년",
+          "punch": "지구가 종처럼",
+          "punchAt": "종처럼"
         },
         {
           "say": "떨림은 돌을 지날 때와 쇳물을 지날 때 길이 다릅니다. 의사가 몸속을 들여다보듯, 지구를 들여다보는 겁니다.",
@@ -873,7 +933,7 @@
           ]
         },
         {
-          "say": "1929년 뉴질랜드의 지진. 덴마크의 잉에 레만은, 나오면 안 되는 곳에 나온 떨림을 봤습니다.",
+          "say": "1929년 뉴질랜드의 지진. 덴마크의 잉에 레만은 나오면 안 되는 곳에 나온 떨림을 봤습니다.",
           "image": "File:Inge Lehman.jpg",
           "where": "잉에 레만",
           "cuts": [
@@ -884,7 +944,7 @@
           ]
         },
         {
-          "say": "컴퓨터는 없었습니다. 오트밀 상자에 카드를 꽂아 가며, 하나씩 맞춰 봤다고 하죠.",
+          "say": "컴퓨터는 없었습니다. 오트밀 상자에 카드를 꽂아 가며 하나씩 맞춰 봤다고 하죠. 저라면 오트밀부터 먹었을 겁니다.",
           "image": "File:Oats (Alabama Extension).jpg",
           "where": "귀리",
           "cuts": [
@@ -895,7 +955,7 @@
           ]
         },
         {
-          "say": "답은 하나였습니다. 저 한가운데에, 단단한 것이 하나 더 있다.",
+          "say": "답은 하나였습니다. 저 한가운데에 단단한 것이 하나 더 있다.",
           "image": "File:Apollo 17 Image Of Earth From Space.jpeg",
           "where": "지구 · 아폴로 17호",
           "cuts": [
@@ -903,7 +963,9 @@
               "image": "File:Muonionalusta, Sweden, Iron, IVA - Center for Meteorite Studies - Arizona State University - Tempe, AZ - DSC05804.JPG",
               "where": "쇠로 된 운석"
             }
-          ]
+          ],
+          "punch": "하나 더 있다",
+          "punchAt": "단단한 것이"
         }
       ]
     },
@@ -941,7 +1003,9 @@
               "image": "File:Rocky Exoplanet TRAPPIST-1 c (Artist Concept) (2023-125).tiff",
               "where": "다른 별의 행성 · 상상 그림"
             }
-          ]
+          ],
+          "punch": "다른 행성의 조각?",
+          "punchAt": "다른 행성의"
         },
         {
           "say": "지구가 아주 어렸을 때, 화성만 한 행성이 와서 부딪쳤습니다. 그때 튄 부스러기가 뭉쳐 달이 됐다고 하죠.",
@@ -966,7 +1030,7 @@
           ]
         },
         {
-          "say": "아직 증명된 건 아닙니다. 하지만 맞다면, 당신은 지금 다른 행성의 무덤 위에 서 있는 셈입니다.",
+          "say": "아직 증명된 건 아닙니다. 하지만 맞다면 당신은 지금 다른 행성의 무덤 위에 서 있는 셈입니다.",
           "image": "File:A Waxing Gibbous Moon Rises Over the Indian Ocean (iss071e206291).jpg",
           "where": "지구 위로 뜬 달",
           "cuts": [
@@ -974,10 +1038,12 @@
               "image": "File:Artist’s impression of the super-Earth exoplanet LHS 1140b.jpg",
               "where": "다른 별의 행성 · 상상 그림"
             }
-          ]
+          ],
+          "punch": "행성의 무덤 위",
+          "punchAt": "다른 행성의 무덤"
         },
         {
-          "say": "하늘의 달과 땅속의 덩어리가, 원래 한 식구였던 거죠.",
+          "say": "하늘의 달과 땅속의 덩어리가 원래 한 식구였던 거죠.",
           "image": "File:ISS044-E-27124 - View of Earth.jpg",
           "where": "달",
           "cuts": [
@@ -1005,7 +1071,7 @@
           ]
         },
         {
-          "say": "이 바다가 휘돌면서, 지구를 커다란 자석으로 만듭니다. 나침반이 북쪽을 보는 이유가, 발밑의 이 바다입니다.",
+          "say": "이 바다가 휘돌면서 지구를 커다란 자석으로 만듭니다. 나침반이 북쪽을 보는 이유가 발밑의 이 바다입니다.",
           "image": "File:FieldB avg tubes S1 earth2.jpg",
           "where": "지구의 자기장 · 컴퓨터 계산",
           "cuts": [
@@ -1013,10 +1079,12 @@
               "image": "File:Aaron Burden 2017-05-18 (Unsplash NZ2SlpcVw1Y).jpg",
               "where": "나침반"
             }
-          ]
+          ],
+          "punch": "지구는 큰 자석",
+          "punchAt": "커다란 자석"
         },
         {
-          "say": "바다로 나간 배도, 산에서 길을 잃은 사람도, 한 번도 본 적 없는 이 쇠의 바다에 기대어 길을 찾았던 겁니다.",
+          "say": "바다로 나간 배도, 산에서 길을 잃은 사람도 한 번도 본 적 없는 이 쇠의 바다에 기대어 길을 찾았던 겁니다.",
           "image": "File:1607 compass (5850660847) (2).jpg",
           "where": "나침반",
           "cuts": [
@@ -1027,7 +1095,7 @@
           ]
         },
         {
-          "say": "이 자석은 태양에서 날아오는 알갱이도 막아 줍니다. 그 싸움이 눈에 보이는 게, 바로 오로라입니다.",
+          "say": "이 자석은 태양에서 날아오는 알갱이도 막아 줍니다. 그 싸움이 눈에 보이는 게 바로 오로라입니다.",
           "image": "File:Aurora Borealis - Flickr - marceloquinan.jpg",
           "where": "오로라",
           "cuts": [
@@ -1038,7 +1106,7 @@
           ]
         },
         {
-          "say": "그리고 여기서 당신은 지구에서 가장 무겁습니다. 60킬로그램이던 몸이, 저울에서 65킬로그램쯤을 가리킵니다.",
+          "say": "그리고 여기서 당신은 지구에서 가장 무겁습니다. 60킬로그램이던 몸이 저울에서 65킬로그램쯤을 가리킵니다.",
           "image": "File:Antique market scale 1881 (47331504331).jpg",
           "where": "저울 · 1881년",
           "chart": {
@@ -1054,7 +1122,7 @@
           ]
         },
         {
-          "say": "겨우 그만큼이냐고요? 네. 여기까지 내려오는 동안, 몸무게는 거의 그대로였습니다.",
+          "say": "겨우 그만큼이냐고요? 네. 여기까지 내려오는 동안, 몸무게는 거의 그대로였습니다. 괜히 겁먹었습니다.",
           "image": "File:Boussole 01.JPG",
           "where": "나침반",
           "cuts": [
@@ -1062,7 +1130,9 @@
               "image": "File:2 Nederlandse kompassen, item 4.jpg",
               "where": "나침반"
             }
-          ]
+          ],
+          "punch": "겨우 5kg?",
+          "punchAt": "겨우 그만큼"
         },
         {
           "say": "아까 그 금도 여기 있습니다. 지구가 녹아 있던 시절, 쇠와 함께 가라앉았죠. 땅 위 전체를 덮고도 남을 만큼입니다.",
@@ -1076,7 +1146,7 @@
           ]
         },
         {
-          "say": "우리가 금광에서 그렇게 힘들게 캐는 금은, 그 나머지 부스러기입니다.",
+          "say": "우리가 금광에서 그렇게 힘들게 캐는 금은 그 나머지 부스러기입니다.",
           "image": "File:CH-NB Photoglob-Wehrli EAD-WEHR-32115-B.tiff",
           "where": "요하네스버그 금광 · 옛 항공 사진",
           "cuts": [
@@ -1084,7 +1154,9 @@
               "image": "File:PresidentSteyn2.jpg",
               "where": "금광석 · 남아프리카"
             }
-          ]
+          ],
+          "punch": "우리 금은 부스러기",
+          "punchAt": "그 나머지"
         }
       ]
     },
@@ -1112,7 +1184,9 @@
               "image": "File:Muonionalusta meteorite 4 (14578047546) (2).jpg",
               "where": "쇠로 된 운석"
             }
-          ]
+          ],
+          "punch": "뜨거운데 안 녹는다",
+          "punchAt": "녹을 틈"
         },
         {
           "say": "뜨거운데 단단한 쇠공. 레만이 찾은 것이 이겁니다.",
@@ -1131,7 +1205,7 @@
           "where": "지구 · 아폴로 17호"
         },
         {
-          "say": "0입니다. 저울의 바늘이, 꿈쩍도 하지 않습니다.",
+          "say": "0입니다. 저울의 바늘이 꿈쩍도 하지 않습니다.",
           "image": "File:ISS-50 Peggy Whitson on the Fluids System Servicer in the Columbus module.jpg",
           "where": "무중력 · 국제우주정거장",
           "chart": {
@@ -1141,7 +1215,7 @@
           }
         },
         {
-          "say": "당신을 당기던 땅이, 이제 위에도 아래에도 옆에도 똑같이 있습니다. 모두가 똑같이 당기니, 아무도 당기지 않는 것과 같습니다.",
+          "say": "당신을 당기던 땅이 이제 위에도 아래에도 옆에도 똑같이 있습니다. 모두가 똑같이 당기니, 아무도 당기지 않는 것과 같습니다.",
           "image": "File:Interior Columbus module starboard.jpg",
           "where": "무중력 · 국제우주정거장",
           "cuts": [
@@ -1149,10 +1223,12 @@
               "image": "File:ISS-51 Thomas Pesquet works inside the Columbus lab.jpg",
               "where": "무중력 · 국제우주정거장"
             }
-          ]
+          ],
+          "punch": "아무도 당기지 않는다",
+          "punchAt": "아무도 당기지"
         },
         {
-          "say": "그러니 여기까지 온 구멍으로 그냥 뛰어내렸다면, 당신은 멈추지 않았을 겁니다. 그대로 지나쳐, 반대편까지 38분입니다.",
+          "say": "그러니 여기까지 온 구멍으로 그냥 뛰어내렸다면 당신은 멈추지 않았을 겁니다. 그대로 지나쳐, 반대편까지 38분입니다. 왕복은 사양하겠습니다.",
           "image": "File:Earth & Mir (STS-71).jpg",
           "where": "우주에서 본 지구",
           "cuts": [
@@ -1160,12 +1236,16 @@
               "image": "File:S122e008909 H.jpg",
               "where": "무중력 · 국제우주정거장"
             }
-          ]
+          ],
+          "punch": "반대편까지 38분",
+          "punchAt": "반대편까지"
         },
         {
-          "say": "가장 무거울 것 같던 곳에서, 당신은 가장 가볍습니다.",
+          "say": "가장 무거울 것 같던 곳에서 당신은 가장 가볍습니다.",
           "image": "File:ISS-50 Peggy Whitson on the Fluids System Servicer in the Columbus module.jpg",
-          "where": "무중력 · 국제우주정거장"
+          "where": "무중력 · 국제우주정거장",
+          "punch": "여기서 가장 가볍다",
+          "punchAt": "가장 가볍"
         }
       ]
     },
@@ -1201,10 +1281,12 @@
               "image": "File:Transport station in the mine.jpg",
               "where": "미르 다이아몬드 광산 · 러시아"
             }
-          ]
+          ],
+          "punch": "천분의 이도 못 갔다",
+          "punchAt": "천분의 이도"
         },
         {
-          "say": "그런데 그 아래가, 나침반을 돌리고 대륙을 밀고, 당신을 붙잡고 있습니다.",
+          "say": "그런데 그 아래가 나침반을 돌리고 대륙을 밀고, 당신을 붙잡고 있습니다.",
           "image": "File:Brújula sobre mesa de madera.jpg",
           "where": "나침반",
           "cuts": [
@@ -1212,7 +1294,9 @@
               "image": "File:Aleks Dahlberg 2017 (Unsplash).jpg",
               "where": "오로라"
             }
-          ]
+          ],
+          "punch": "당신을 붙잡고 있다",
+          "punchAt": "당신을 붙잡"
         },
         {
           "say": "당신이라면 어디까지 내려가 보시겠습니까? 지하 도시, 금광, 한가운데. 댓글로 하나만 골라 주십시오.",
@@ -1226,7 +1310,7 @@
           ]
         },
         {
-          "say": "다음에는 온도를 끝까지 올려 보겠습니다. 가장 뜨거운 곳은, 해가 아닙니다.",
+          "say": "다음에는 온도를 끝까지 올려 보겠습니다. 가장 뜨거운 곳은 해가 아닙니다.",
           "image": "File:Etna Volcano Paroxysmal Eruption Jan 12 2011 - Creative Commons by gnuckx (5350977100).jpg",
           "where": "용암 · 에트나산",
           "cuts": [
@@ -1234,7 +1318,9 @@
               "image": "File:Kilauea 1984 (50856015678).jpg",
               "where": "용암 · 하와이"
             }
-          ]
+          ],
+          "punch": "해가 아니다?",
+          "punchAt": "해가 아닙"
         }
       ]
     }
