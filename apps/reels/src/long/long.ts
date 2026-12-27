@@ -59,6 +59,8 @@ export interface LongLine extends Partial<LongPicture> {
   /** Optional short on-screen note (a number, a name) over the picture. */
   note?: string;
   chart?: LongChart;
+  /** A few words thrown big across the middle of the screen as the line starts (#887, "나여 운영자"). */
+  punch?: string;
   /** The ladder step this line reaches (#817); it holds until the next one. */
   step?: number;
 }
@@ -93,9 +95,9 @@ export const WORLD = {
 } as const;
 
 /** Narration speed for long-form: calmer than shorts (Edge TTS rate). */
-export const LONG_RATE = '+15%';
+export const LONG_RATE = '+40%';
 /** Korean syllables per second at LONG_RATE, measured roughly; the real voice decides. */
-export const LONG_SYLLABLES_PER_SECOND = 5.8;
+export const LONG_SYLLABLES_PER_SECOND = 6.6;
 export const LONG_LIMITS = { minMinutes: 8, maxMinutes: 16, minChapters: 4, minSources: 3 };
 
 const syllables = (s: string) => s.replace(/[\s.,!?·~"'()…-]/g, '').length;
@@ -220,6 +222,7 @@ export function checkLong(s: LongScript): string[] {
   errs.push(...storyErrors(s));
   errs.push(...ladderErrors(s));
   errs.push(...longLineErrors(s));
+  errs.push(...punchErrors(s));
   return errs;
 }
 
@@ -651,4 +654,20 @@ export function highlightParts(text: string): { text: string; hot: boolean }[] {
     else out.push({ text: piece, hot });
   }
   return out;
+}
+
+/** Longest punch line: it has to land in one look. */
+export const PUNCH_MAX = 16;
+
+export function punchErrors(s: Pick<LongScript, 'chapters'>): string[] {
+  const errs: string[] = [];
+  s.chapters.forEach((c, ci) =>
+    c.lines.forEach((l, li) => {
+      if (l.punch !== undefined && (!l.punch.trim() || l.punch.length > PUNCH_MAX))
+        errs.push(
+          `${ci + 1}장 ${li + 1}줄: punch는 1~${PUNCH_MAX}자예요 (지금 ${l.punch.length}자)`,
+        );
+    }),
+  );
+  return errs;
 }

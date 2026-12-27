@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkLong,
+  punchErrors,
+  PUNCH_MAX,
+  LONG_SYLLABLES_PER_SECOND,
   highlightParts,
   longLineErrors,
   numbersIn,
@@ -402,5 +405,17 @@ describe('photo credits in the description (#827)', () => {
     expect(credits('사진: ESA/NASA/JPL-Caltech · CC BY 4.0')).toBe(
       'CC BY 4.0: ESA/NASA/JPL-Caltech',
     );
+  });
+});
+
+describe('pace (#887)', () => {
+  it('speaks at least as fast as the benchmarks (6.5+ syllables a second)', () => {
+    expect(LONG_SYLLABLES_PER_SECOND).toBeGreaterThanOrEqual(6.5);
+  });
+  it('allows a short punch line on screen, and says when it is too long', () => {
+    const ok = { title: 't', lines: [{ say: '가', punch: '나여 운영자' }] };
+    expect(punchErrors({ chapters: [ok] })).toEqual([]);
+    const long = { title: 't', lines: [{ say: '가', punch: '가'.repeat(PUNCH_MAX + 1) }] };
+    expect(punchErrors({ chapters: [long] }).join()).toContain('1장 1줄');
   });
 });

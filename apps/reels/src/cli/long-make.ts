@@ -37,8 +37,9 @@ const LONG_VIDEO_WIDTH = 1920;
 const CRF = 24;
 const VOICE = 'ko-KR-InJoonNeural';
 /** Breath between lines; a longer one before a chapter card. */
-const GAP = 0.35;
-const CHAPTER_PAUSE = 0.8;
+/** Between lines: a breath, not a pause (#887, the benchmarks run 6.9~7.1 syllables a second). */
+const GAP = 0.12;
+const CHAPTER_PAUSE = 0.4;
 /** Voice connections open at once. */
 const SPEAKERS = 3;
 /** Photos and voice clips kept between runs. */

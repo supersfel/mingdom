@@ -57,11 +57,13 @@
         },
         {
           "say": "마지막에는 에베레스트를 거꾸로 넣어도 2킬로미터가 남는 구멍 앞에 서게 되죠.",
-          "image": "File:Bathyscaphe Trieste.jpg"
+          "image": "File:Bathyscaphe Trieste.jpg",
+          "punch": "에베레스트 + 2km"
         },
         {
           "say": "그 바닥에서는 무엇이 우리를 기다리고 있을까요?",
-          "image": "File:Melanocetus murrayi (Murrays abyssal anglerfish).jpg"
+          "image": "File:Melanocetus murrayi (Murrays abyssal anglerfish).jpg",
+          "punch": "그 바닥엔 뭐가?"
         },
         {
           "say": "우리가 탈 잠수정은 어떤 압력에도 찌그러지지 않습니다. 우리는 내려가기만 하면 됩니다.",
@@ -92,13 +94,19 @@
           "step": 1
         },
         {
+          "say": "잠깐, 겨우 40미터인데 벌써 끝이라고요? 네. 사람 몸은 생각보다 훨씬 약합니다.",
+          "image": "File:NOAA divers coral reef Pagan 2022.png",
+          "punch": "겨우 40m?"
+        },
+        {
           "say": "그런데 이 깊이에서는 이상한 일이 일어납니다. 빨간색이 사라지죠. 바닷물이 빨간빛부터 먼저 삼켜 버리기 때문입니다.",
           "image": "File:Corals and diver in deep blue at Halahi Reef, Red Sea, Egypt -SCUBA -UNDERWATER -PICTURES (6412299407).jpg",
           "cuts": [
             {
               "image": "File:Humpback Whale underwater shot.jpg"
             }
-          ]
+          ],
+          "punch": "빨간색이 사라진다"
         },
         {
           "say": "하지만 우리는 멈추지 않습니다. 다음은 햇빛이 끝나는 선입니다.",
