@@ -19,7 +19,7 @@ const QUERIES = [
   '지리 미스터리',
 ];
 
-async function get(token: string, path: string, params: Record<string, string>) {
+export async function get(token: string, path: string, params: Record<string, string>) {
   const u = new URL(`${API}/${path}`);
   u.search = new URLSearchParams(params).toString();
   const res = await fetch(u, { headers: { authorization: `Bearer ${token}` } });

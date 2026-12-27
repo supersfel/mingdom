@@ -47,6 +47,8 @@ export interface Script {
     photo?: string;
     focus?: string;
     zoom?: number;
+    /** Life reels: what the opening photo is, when it is not the person ('1957년의 묘', #937). */
+    who?: string;
   };
   lines: Line[];
   /**
@@ -57,6 +59,8 @@ export interface Script {
   post?: { site: string; title: string; summary?: string; comments?: number };
   /** Life reels: name and years on the photo, e.g. "손기정 (1912~2002)". */
   who?: string;
+  /** Life reels: the question for the caption and first comment, when the outro tells the ending (#937). */
+  ask?: string;
   /** Life reels: what was checked, and where (two sites or more). */
   facts?: Fact[];
   /** Card reels: what people said, summarized in our own words (never quoted). */
@@ -112,6 +116,7 @@ export const LIMITS = {
   postTitle: 60,
   postSummary: 70,
   choice: 12,
+  ask: 60,
   minSeconds: 12,
   // Shorts that hold: 15~30s (reels-style 2). 36~38s reels went out on 2026-12-10·11.
   maxSeconds: 30,
@@ -331,9 +336,11 @@ function lifeErrors(x: Record<string, unknown>): string[] {
     )
   )
     errors.push('zoom은 1~3 숫자예요');
-  const names = (Array.isArray(x.lines) ? x.lines : []).filter(isObj).map((l) => l.who);
+  const names = shots.map((s) => s.who);
   if (names.some((w) => w !== undefined && !(typeof w === 'string' && w.length <= 30)))
     errors.push('줄 이름표(who)는 30자 이하 글자예요 (숨기려면 "")');
+  if (x.ask !== undefined && (!isStr(x.ask) || x.ask.length > LIMITS.ask))
+    errors.push(`댓글로 물을 질문(ask)은 ${LIMITS.ask}자 이하`);
   // One picture held too long is where people leave.
   const still = shots.map(
     (s) => s.photo === undefined && s.focus === undefined && s.zoom === undefined,

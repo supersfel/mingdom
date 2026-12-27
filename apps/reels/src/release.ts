@@ -30,7 +30,7 @@ export function releaseTag(at: Date, format: Format): string {
 export function caption(s: Script): string {
   const ask = s.vote
     ? `${s.vote.question}\n1) ${s.vote.a}\n2) ${s.vote.b}\n댓글로 1 또는 2 남겨 주세요!`
-    : s.outro.show;
+    : (s.ask ?? s.outro.show);
   if (s.format === 'life') {
     const urls = [...new Set((s.facts ?? []).map((f) => f.url))].map((u) => `- ${u}`);
     return `${s.title}\n\n${ask}\n\n${TRUE_STORY}\n참고한 곳\n${urls.join('\n')}\n\n${LIFE_TAGS.join(' ')}`;
