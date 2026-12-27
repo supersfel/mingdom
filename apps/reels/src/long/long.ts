@@ -61,6 +61,8 @@ export interface LongLine extends Partial<LongPicture> {
   chart?: LongChart;
   /** A few words thrown big across the middle of the screen as the line starts (#887, "나여 운영자"). */
   punch?: string;
+  /** Words of `say` the punch waits for (#823), so it never gives the answer away before the voice does. */
+  punchAt?: string;
   /** The ladder step this line reaches (#817); it holds until the next one. */
   step?: number;
 }
@@ -479,6 +481,23 @@ function timedWords(words: Timed[], text: string): Timed[] {
   return out;
 }
 
+/** A punch line needs this long on screen before its line ends (seconds). */
+const PUNCH_READ = 1.2;
+
+/** Seconds into the line when its punch lands: with `punchAt`'s words, never under the gauge. */
+export function punchStart(
+  line: Pick<LongLine, 'say' | 'punchAt'>,
+  words: Timed[],
+  { length, gauge = 0 }: { length: number; gauge?: number },
+): number {
+  const at = line.punchAt ? line.say.indexOf(line.punchAt) : -1;
+  if (at < 0) return gauge;
+  const heard = words.flatMap((w) => [...letters(w.text)].map((letter) => ({ letter, w })));
+  const spoken = align([...letters(line.say)], heard);
+  const start = spoken?.[[...letters(line.say.slice(0, at))].length]?.start ?? 0;
+  return Math.max(gauge, Math.min(start, length - PUNCH_READ));
+}
+
 /** Cost of one more chunk, and what ending it at a comma saves. */
 const CHUNK_COST = 100;
 const COMMA_SAVES = 60;
@@ -666,6 +685,10 @@ export function punchErrors(s: Pick<LongScript, 'chapters'>): string[] {
       if (l.punch !== undefined && (!l.punch.trim() || l.punch.length > PUNCH_MAX))
         errs.push(
           `${ci + 1}장 ${li + 1}줄: punch는 1~${PUNCH_MAX}자예요 (지금 ${l.punch.length}자)`,
+        );
+      if (l.punchAt !== undefined && (!l.punch || !l.punchAt || !l.say.includes(l.punchAt)))
+        errs.push(
+          `${ci + 1}장 ${li + 1}줄: punchAt은 punch가 있는 줄의 say 안에 있는 말이어야 해요`,
         );
     }),
   );
