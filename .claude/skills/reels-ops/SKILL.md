@@ -37,6 +37,7 @@ gh release download reels-ops -p strategy.json -O - | node -e "let s='';process.
 ```bash
 pnpm -s ops:report                       # 오늘 스냅샷 + 요약 (구독·90일 조회·진행률·발견)
 cat out/ops/ops.json | head -200         # videos[]: 영상별 조회·지속률(avgViewPct)·댓글·구독 증가
+pnpm -s curve                            # 어디서 넘기나: 실험 전과 뒤의 중앙값 (#932)
 cat out/ops/strategy.json                # 지금 전략과 지난 결정
 ```
 
