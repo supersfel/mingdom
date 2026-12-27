@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import {
   AbsoluteFill,
   Audio,
+  Easing,
   Img,
   interpolate,
   Sequence,
@@ -77,7 +78,12 @@ function Picture({ file, ratio, length, view, card }: PictureProps) {
   const wide = (ratio ?? 0) >= 1.2;
   const { zoom, at } = FRAMES[view]!;
   // Upright photos stay whole, so they only step in a little.
-  const scale = (wide ? zoom : 1 + (zoom - 1) / 3) + 0.07 * k;
+  // #887: each picture lands with a quick push (0.25 s), then drifts.
+  const snap = interpolate(t, [0, 0.25], [0.08, 0], {
+    extrapolateRight: 'clamp',
+    easing: Easing.out(Easing.cubic),
+  });
+  const scale = (wide ? zoom : 1 + (zoom - 1) / 3) + 0.07 * k + snap;
   const opacity = interpolate(t, [0, CUT], [0, 1], { extrapolateRight: 'clamp' });
   const cardWidth = wide ? 1380 : Math.min(1380, Math.round(776 * Math.max(ratio ?? 0.75, 0.5)));
   if (card)
@@ -148,6 +154,39 @@ function Picture({ file, ratio, length, view, card }: PictureProps) {
           transformOrigin: at,
         }}
       />
+    </AbsoluteFill>
+  );
+}
+
+/** How long a punch line holds the middle of the screen (#887). */
+const PUNCH_SECONDS = 1.6;
+
+/** A few words thrown big across the screen, like the commentary channels' caption hits. */
+function Punch({ text }: { text: string }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const pop = spring({ frame, fps, config: { damping: 10, stiffness: 180 } });
+  const out = interpolate(frame / fps, [PUNCH_SECONDS - 0.2, PUNCH_SECONDS], [1, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  return (
+    <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', opacity: out }}>
+      <div
+        style={{
+          fontFamily: FONT,
+          fontWeight: 900,
+          fontSize: 128,
+          letterSpacing: '-0.04em',
+          color: '#ffe14d',
+          background: 'rgba(0,0,0,0.78)',
+          padding: '14px 48px',
+          borderRadius: 26,
+          transform: `scale(${1.35 - 0.35 * pop}) rotate(-2deg)`,
+        }}
+      >
+        {text}
+      </div>
     </AbsoluteFill>
   );
 }
@@ -620,6 +659,15 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
             {at && script.ladder && !still && dur > gauge && (
               <Sequence from={gauge} layout="none">
                 <LadderHud ladder={script.ladder} step={at.step} fade={gauge > 0} />
+              </Sequence>
+            )}
+            {said?.punch && !still && (
+              <Sequence
+                from={gauge}
+                durationInFrames={Math.round(PUNCH_SECONDS * fps)}
+                layout="none"
+              >
+                <Punch text={said.punch} />
               </Sequence>
             )}
             {chapter && <ChapterCard index={+chapter[1]!} title={l.text} />}

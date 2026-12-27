@@ -12,7 +12,7 @@ import { FONT } from './fonts.ts';
 const GOLD = '#ffcf4a';
 const BG = 'radial-gradient(ellipse at 60% 40%, #1c2a44 0%, #0b1020 60%, #05070d 100%)';
 /** How long the gauge holds the screen when a new step is reached (#817). */
-export const GAUGE_SECONDS = 3;
+export const GAUGE_SECONDS = 2;
 
 const TRACK = { x: 330, top: 130, height: 820, width: 46 };
 
@@ -32,7 +32,11 @@ export function Gauge({ ladder, step, from }: { ladder: Ladder; step: number; fr
   const level = start + (b - start) * climb;
   const shade = shadeAt(ladder, level);
   const yOf = (lv: number) => TRACK.top + TRACK.height * downScreen(ladder, lv);
-  const pop = spring({ frame: frame - Math.round(1.1 * fps), fps, config: { damping: 12 } });
+  const pop = spring({
+    frame: frame - Math.round(0.45 * fps),
+    fps,
+    config: { damping: 12, stiffness: 200 },
+  });
   const s = ladder.steps[step]!;
   // The number is there from the first moment: waiting for the marker left the screen empty (#856).
   const shown = interpolate(t, [0, 0.2], [0, 1], { extrapolateRight: 'clamp' });
