@@ -3,6 +3,7 @@
 import { readFile, stat, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { replyBody } from '../replies.ts';
 import { commentThreadBody, type UploadMetadata } from '../youtube.ts';
 
@@ -174,16 +175,27 @@ export async function autoCaptions(
   return auto ? (await get(`/${auto.id}`, { tfmt: 'srt' })).text() : null;
 }
 
+/** It answers 500 now and then and is fine a second later; one of those used to stop the whole report. */
+const ANALYTICS_TRIES = 3;
+
 /** One YouTube Analytics v2 report for my channel (read-only, #423). */
 export async function analyticsReport(
   token: string,
   params: Record<string, string>,
+  {
+    fetchImpl = fetch,
+    wait = sleep,
+  }: { fetchImpl?: typeof fetch; wait?: (ms: number) => Promise<unknown> } = {},
 ): Promise<unknown> {
   const url = new URL('https://youtubeanalytics.googleapis.com/v2/reports');
   url.search = new URLSearchParams({ ids: 'channel==MINE', ...params }).toString();
-  const res = await fetch(url, { headers: { authorization: `Bearer ${token}` } });
-  if (!res.ok) throw new Error(`analytics failed: ${res.status}`);
-  return res.json();
+  for (let tries = 1; ; tries++) {
+    const res = await fetchImpl(url, { headers: { authorization: `Bearer ${token}` } });
+    if (res.ok) return res.json();
+    if (res.status < 500 || tries >= ANALYTICS_TRIES)
+      throw new Error(`analytics failed: ${res.status}`);
+    await wait(tries * 1000);
+  }
 }
 
 /** channels.list statistics for my channel (1 quota unit). */

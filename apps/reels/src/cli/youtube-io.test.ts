@@ -1,7 +1,13 @@
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { statsFromApi } from '../youtube.ts';
-import { autoCaptions, recentUploads, videoStats, setThumbnail } from './youtube-io.ts';
+import {
+  analyticsReport,
+  autoCaptions,
+  recentUploads,
+  videoStats,
+  setThumbnail,
+} from './youtube-io.ts';
 
 // YouTube takes at most 50 ids a call; the channel passes that within weeks (#730).
 describe('videoStats (#730)', () => {
@@ -28,6 +34,34 @@ describe('videoStats (#730)', () => {
     );
     const ids = Array.from({ length: 60 }, (_, i) => `v${i}`);
     await expect(videoStats('t', ids, fetchImpl)).rejects.toThrow('stats failed: 500');
+  });
+});
+
+describe('analyticsReport', () => {
+  const answers = (...statuses: number[]) => {
+    let n = 0;
+    return vi.fn(async () => Response.json({ rows: [[1]] }, { status: statuses[n++]! }));
+  };
+  const now = { wait: async () => {} };
+
+  it('asks again when YouTube stumbles', async () => {
+    const fetchImpl = answers(500, 503, 200);
+    expect(await analyticsReport('t', {}, { ...now, fetchImpl })).toEqual({ rows: [[1]] });
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+  });
+
+  it('gives up after three tries', async () => {
+    const fetchImpl = answers(500, 500, 500, 200);
+    await expect(analyticsReport('t', {}, { ...now, fetchImpl })).rejects.toThrow(
+      'analytics failed: 500',
+    );
+    expect(fetchImpl).toHaveBeenCalledTimes(3);
+  });
+
+  it('does not repeat a request YouTube refuses', async () => {
+    const fetchImpl = answers(400, 200);
+    await expect(analyticsReport('t', {}, { ...now, fetchImpl })).rejects.toThrow('400');
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 });
 
