@@ -1,6 +1,6 @@
 {
   "title": "치과 드릴은 정말 가장 빨리 도는 별보다 빠를까?",
-  "hook": "우주에서 가장 빨리 도는 별. 그보다 빨리 도는 것이, 동네 치과에 있습니다.",
+  "hook": "우주에서 가장 빨리 도는 별. 그보다 빨리 도는 것이 동네 치과에 있습니다.",
   "ask": "당신이라면 어디에 타 보시겠습니까? 쇠로 된 통, 가장 빠른 별, 바다의 세균 중 하나만 댓글로 골라 주십시오.",
   "cover": {
     "photo": "File:200501-N-LW757-4009 (49891138657).jpg",
@@ -120,7 +120,7 @@
       "title": "손잡이를 돌리다",
       "lines": [
         {
-          "say": "농담이 아닙니다. 그런데 치과도, 오늘 갈 길의 끝은 아닙니다.",
+          "say": "농담이 아닙니다. 그런데 치과도 오늘 갈 길의 끝은 아닙니다.",
           "image": "File:Dentist (Unsplash).jpg",
           "where": "치과 · 자료 사진",
           "cuts": [
@@ -128,10 +128,12 @@
               "image": "File:NASA-JAXA XRISM Mission Sees Pulsar Accreting Companion's 'Wind' (SVS15099 - GX 301-2 stream passage start large).jpg",
               "where": "빠르게 도는 별 상상도 · NASA"
             }
-          ]
+          ],
+          "punch": "치과도 끝이 아니다",
+          "punchAt": "그런데 치과도"
         },
         {
-          "say": "가는 길에 당신은, 1초에 한 바퀴도 못 도는 기계에 짓눌리는 사람을 만납니다.",
+          "say": "가는 길에 당신은 1초에 한 바퀴도 못 도는 기계에 짓눌리는 사람을 만납니다.",
           "image": "File:The centrifuge, also known as dynamic environment simulator, is used to study the effects of sustained acceleration on pilots at the Biodynamics and Bioengineering Division of the A - DPLA - 347d77f69bcde8fa5cab2597cda14e34.jpg",
           "where": "사람을 태우는 원심기 · 자료 사진",
           "cuts": [
@@ -144,10 +146,12 @@
         {
           "say": "별을 앞지르는, 살아 있는 것도 만납니다.",
           "image": "File:Flagellat - 1000x - 30µ (10669368766).jpg",
-          "where": "꼬리로 헤엄치는 미생물 · 자료 사진"
+          "where": "꼬리로 헤엄치는 미생물 · 자료 사진",
+          "punch": "별을 앞지른 생물",
+          "punchAt": "별을 앞지르는"
         },
         {
-          "say": "그리고 맨 끝에서, 도는데 돌지 않는 것을 만납니다. 무슨 말인지는, 가 보면 압니다.",
+          "say": "그리고 맨 끝에서 도는데 돌지 않는 것을 만납니다. 무슨 말인지는 가 보면 압니다.",
           "image": "File:EmiMa-043.jpg",
           "where": "자이로스코프",
           "cuts": [
@@ -155,7 +159,9 @@
               "image": "File:Additive colour mixing of focused light.jpg",
               "where": "레이저 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "도는데 안 돈다",
+          "punchAt": "도는데 돌지"
         },
         {
           "say": "하루에 한 번. 여기가 출발입니다. 당신은 지금 의자에 앉아 있죠. 가만히 있는 것 같습니까?",
@@ -178,10 +184,12 @@
               "image": "File:Gpaulero.jpg",
               "where": "밤새 찍은 별의 길"
             }
-          ]
+          ],
+          "punch": "소리보다 빠르게",
+          "punchAt": "소리보다"
         },
         {
-          "say": "그런데 왜 아무 느낌이 없을까요? 땅도 공기도 커피 잔도, 똑같이 실려 가기 때문입니다.",
+          "say": "그런데 왜 아무 느낌이 없을까요? 땅도 공기도 커피 잔도 똑같이 실려 가기 때문입니다.",
           "image": "File:Brigitte Tohm 2016-10-28 (Unsplash).jpg",
           "where": "커피 잔 · 자료 사진",
           "cuts": [
@@ -200,10 +208,12 @@
               "image": "File:2026 (365 Challenge) - Day 79 - Stormy weather Ponta do Sol, Madeira, Portugal 2013 (55157956409).jpg",
               "where": "바다 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "달이 건 브레이크",
+          "punchAt": "브레이크를"
         },
         {
-          "say": "공룡 시대가 끝나 갈 무렵의 조개껍데기를 들여다본 연구가 있습니다. 그때 하루는 23시간 반이었습니다.",
+          "say": "공룡 시대가 끝나 갈 무렵의 조개껍데기를 들여다본 연구가 있습니다. 그때 하루는 23시간 반이었습니다. 그때도 월요일은 길었을 겁니다.",
           "image": "File:Chesapecten madisonius, Choptank Formation, Neogene - Natural History Museum of Utah - DSC07412.JPG",
           "where": "조개 화석 · 자료 사진",
           "cuts": [
@@ -211,7 +221,9 @@
               "image": "File:Chesapecten madisonius, Choptank Formation, Neogene - Natural History Museum of Utah - DSC07411.JPG",
               "where": "조개 화석 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "하루 23시간 반",
+          "punchAt": "23시간 반"
         },
         {
           "say": "당신의 손에는 손잡이가 하나 있습니다. 규칙은 하나. 멈추라고 할 때까지, 계속 빠르게 돌립니다.",
@@ -222,7 +234,9 @@
               "image": "File:Cobrakreisel.JPG",
               "where": "어뢰용 자이로스코프"
             }
-          ]
+          ],
+          "punch": "계속 돌립니다",
+          "punchAt": "계속 빠르게"
         }
       ]
     },
@@ -239,7 +253,9 @@
               "image": "File:Giostra a cavalli a Mirandola.jpg",
               "where": "회전목마"
             }
-          ]
+          ],
+          "punch": "별것 아닌데?",
+          "punchAt": "별것 아닌"
         },
         {
           "say": "1958년 겨울, 미국 해군의 실험실입니다. 거대한 쇠팔이 누워 있습니다. 그 팔에 쇠로 된 통이 매달려 있죠.",
@@ -253,7 +269,7 @@
           ]
         },
         {
-          "say": "통의 별명은 아이언 메이든. 안에는 물이 가득합니다. 그리고 그 물속에, 사람이 들어갑니다.",
+          "say": "통의 별명은 아이언 메이든. 안에는 물이 가득합니다. 그리고 그 물속에 사람이 들어갑니다.",
           "image": "File:N-243 Flight and Guidance Centrifuge- Is used for spacecraft mission simulations and is adaptable to two configurations (ARC-1971-AC71-6488).jpg",
           "where": "사람을 태우는 원심기 · 자료 사진",
           "cuts": [
@@ -261,7 +277,9 @@
               "image": "File:Austin Schmid 2015-10-23 (Unsplash).jpg",
               "where": "바다 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "사람이 들어간다",
+          "punchAt": "사람이 들어갑니다"
         },
         {
           "say": "이름은 플래너건 그레이. 이 통을 직접 만든 사람입니다. 쇠팔이 돌기 시작합니다. 점점 빨라집니다.",
@@ -275,7 +293,7 @@
           ]
         },
         {
-          "say": "몸무게가 두 배가 됩니다. 열 배가 됩니다. 스무 배를 넘깁니다. 아직 멈추지 않습니다.",
+          "say": "몸무게가 두 배가 됩니다. 열 배가 됩니다. 스무 배를 넘깁니다. 아직 멈추지 않습니다. 저라면 두 배에서 내렸습니다.",
           "image": "File:Centrifuge control room.jpg",
           "where": "사람을 태우는 원심기 · 자료 사진",
           "cuts": [
@@ -283,10 +301,12 @@
               "image": "File:A U.S. Air Force F-16 Fighting Falcon aircraft pilot conduct an aerial refueling mission over the skies of Iraq during Operation Iraqi Freedom on Nov. 18, 2004. (USAF PHOTO by TECH. - DPLA - 1540b2329c9b8240c3955f06510985f2.jpeg",
               "where": "전투기 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "스무 배를 넘긴다",
+          "punchAt": "스무 배를"
         },
         {
-          "say": "31배. 다 큰 어른이라면, 2톤이 넘는 무게로 눌리는 셈입니다.",
+          "say": "31배. 다 큰 어른이라면 2톤이 넘는 무게로 눌리는 셈입니다.",
           "image": "File:94th Fighter Squadron being refueled by a jet from the 128th Air Refueling Wing with a helmet reflection.jpg",
           "where": "전투기 조종사 · 자료 사진",
           "cuts": [
@@ -302,7 +322,7 @@
           }
         },
         {
-          "say": "그렇게 5초를 버텼습니다. 기록에는 이름이 남았고, 몸에는 상처가 남았습니다. 차가 집 앞에 내려 주면, 현관까지도 제대로 걷지 못했다고 전해집니다.",
+          "say": "그렇게 5초를 버텼습니다. 기록에는 이름이 남았고, 몸에는 상처가 남았습니다. 차가 집 앞에 내려 주면 현관까지도 제대로 걷지 못했다고 전해집니다.",
           "image": "File:Centrifuge control room.jpg",
           "where": "사람을 태우는 원심기 · 자료 사진",
           "cuts": [
@@ -321,7 +341,9 @@
               "image": "File:A U.S. Air Force F-16 Fighting Falcon aircraft pilot conduct an aerial refueling mission over the skies of Iraq during Operation Iraqi Freedom on Nov. 18, 2004. (USAF PHOTO by TECH. - DPLA - 1540b2329c9b8240c3955f06510985f2.jpeg",
               "where": "전투기 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "왜 무거웠을까?",
+          "punchAt": "왜 그렇게"
         },
         {
           "say": "비밀은 팔의 길이입니다. 가운데에서 멀수록, 같은 한 바퀴에 더 먼 길을 달려야 합니다.",
@@ -332,10 +354,12 @@
               "image": "File:Disneyland park - Anaheim Los Angeles California USA (9894056214) (3).jpg",
               "where": "회전목마"
             }
-          ]
+          ],
+          "punch": "비밀은 팔의 길이",
+          "punchAt": "비밀은"
         },
         {
-          "say": "기억해 두십시오. 도는 횟수만으로는, 아무것도 알 수 없습니다. 이 한 줄이, 뒤에서 별을 이깁니다.",
+          "say": "기억해 두십시오. 도는 횟수만으로는 아무것도 알 수 없습니다. 이 한 줄이 뒤에서 별을 이깁니다.",
           "image": "File:Giostra a cavalli a Mirandola.jpg",
           "where": "회전목마",
           "cuts": [
@@ -343,7 +367,9 @@
               "image": "File:NASA-JAXA XRISM Mission Sees Pulsar Accreting Companion's 'Wind' (SVS15099 - Still2).jpg",
               "where": "빠르게 도는 별 상상도 · NASA"
             }
-          ]
+          ],
+          "punch": "횟수만으론 모른다",
+          "punchAt": "도는 횟수만"
         }
       ]
     },
@@ -351,16 +377,20 @@
       "title": "어지럽지 않은 사람",
       "lines": [
         {
-          "say": "1초에 5.7번. 이번에는 기계가 아닙니다. 사람이, 제 발로 돕니다.",
+          "say": "1초에 5.7번. 이번에는 기계가 아닙니다. 사람이 제 발로 돕니다.",
           "step": 2,
           "image": "File:2011 WFSC 3d 131 Patrick Chan.JPG",
           "where": "피겨 · 자료 사진",
           "cuts": [
             {
               "image": "File:2011 World Figure Skating Championships.jpg",
-              "where": "피겨 · 자료 사진"
+              "where": "피겨 · 자료 사진",
+              "at": "50% 0%"
             }
-          ]
+          ],
+          "punch": "사람이 제 발로",
+          "punchAt": "사람이",
+          "at": "50% 0%"
         },
         {
           "say": "2015년 폴란드 바르샤바의 얼음판. 캐나다의 피겨 선수 올리비아 올리버가 팔을 벌리고 돌기 시작합니다.",
@@ -385,18 +415,21 @@
           ]
         },
         {
-          "say": "아무도 더 밀어 주지 않았습니다. 팔을 모은 것뿐입니다. 도는 힘이 좁은 곳으로 몰리면, 저절로 빨라집니다.",
+          "say": "아무도 더 밀어 주지 않았습니다. 팔을 모은 것뿐입니다. 도는 힘이 좁은 곳으로 몰리면 저절로 빨라집니다.",
           "image": "File:Sjoukje Dijkstra tijdens haar kur te Innsbruck, Bestanddeelnr 916-0420.jpg",
           "where": "1964년 올림픽 피겨",
           "cuts": [
             {
               "image": "File:2011 World Figure Skating Championships.jpg",
-              "where": "피겨 · 자료 사진"
+              "where": "피겨 · 자료 사진",
+              "at": "50% 0%"
             }
-          ]
+          ],
+          "punch": "팔만 모았다",
+          "punchAt": "팔을 모은"
         },
         {
-          "say": "방금 그 쇠통에 탄 사람보다 여섯 배 빨리 돕니다. 그런데도 선수들은, 멀쩡히 다음 동작으로 넘어갑니다.",
+          "say": "방금 그 쇠통에 탄 사람보다 여섯 배 빨리 돕니다. 그런데도 선수들은 멀쩡히 다음 동작으로 넘어갑니다.",
           "image": "File:1936 Winter Olympics Katayama Toshiichi free skate.jpg",
           "where": "1936년 올림픽 피겨",
           "cuts": [
@@ -404,7 +437,8 @@
               "image": "File:Sjoukje Dijkstra tijdens haar kur te Innsbruck, Bestanddeelnr 916-0421.jpg",
               "where": "1964년 올림픽 피겨"
             }
-          ]
+          ],
+          "at": "0% 0%"
         },
         {
           "say": "몸의 한가운데가 축이기 때문입니다. 팔이 짧으니, 짓누르는 힘도 작습니다. 아까 그 한 줄이죠.",
@@ -415,10 +449,12 @@
               "image": "File:1928 Andree Joly & Pierrre Brunet.jpg",
               "where": "1928년 올림픽 피겨"
             }
-          ]
+          ],
+          "punch": "축이 몸 한가운데",
+          "punchAt": "몸의 한가운데"
         },
         {
-          "say": "그럼 어지럽지는 않을까요? 귀 안쪽은 빨라지고 느려지는 것만 느낍니다. 똑같은 빠르기로 돌면, 조용해집니다.",
+          "say": "그럼 어지럽지는 않을까요? 귀 안쪽은 빨라지고 느려지는 것만 느낍니다. 똑같은 빠르기로 돌면 조용해집니다.",
           "image": "File:Herma Szabó 1924 Chamonix 1.jpg",
           "where": "1924년 올림픽 피겨",
           "cuts": [
@@ -429,7 +465,7 @@
           ]
         },
         {
-          "say": "진짜 고비는 멈출 때입니다. 귀는 아직 돈다고 우기고, 선수의 뇌는 그 말을 무시합니다. 수없이 넘어지며 배운 겁니다.",
+          "say": "진짜 고비는 멈출 때입니다. 귀는 아직 돈다고 우기고, 선수의 뇌는 그 말을 무시합니다. 수없이 넘어지며 배운 겁니다. 제 귀는 회전의자만 타도 우깁니다.",
           "image": "File:1936 Winter Olympics Katayama Toshiichi free skate.jpg",
           "where": "1936년 올림픽 피겨",
           "cuts": [
@@ -437,10 +473,13 @@
               "image": "File:1928 Maribel Vinson.jpg",
               "where": "1928년 올림픽 피겨"
             }
-          ]
+          ],
+          "punch": "귀가 우긴다",
+          "punchAt": "귀는 아직",
+          "at": "0% 0%"
         },
         {
-          "say": "사람의 몸은 여기까지입니다. 이제부터는, 기계에게 맡깁니다.",
+          "say": "사람의 몸은 여기까지입니다. 이제부터는 기계에게 맡깁니다.",
           "image": "File:Schaatser tijdens Olympische Winterspelen, SFA022000501.jpg",
           "where": "1924년 올림픽 피겨",
           "cuts": [
@@ -465,7 +504,9 @@
               "image": "File:Domus washing machine.jpg",
               "where": "세탁기 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "당신의 집",
+          "punchAt": "당신의 집"
         },
         {
           "say": "탈수가 시작되는 순간입니다. 바닥이 웅웅 울리죠. 그 안에서 무슨 일이 벌어지는지, 들어가 보겠습니다.",
@@ -487,10 +528,12 @@
               "image": "File:087.365 - March 28, 2010 (4470803017).jpg",
               "where": "수건 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "수백 배로 눌린다",
+          "punchAt": "수백 배로"
         },
         {
-          "say": "아까 쇠통 속의 사람은 31배였습니다. 당신의 양말은, 그보다 열 배 넘게 센 곳을 매주 다녀옵니다.",
+          "say": "아까 쇠통 속의 사람은 31배였습니다. 당신의 양말은 그보다 열 배 넘게 센 곳을 매주 다녀옵니다. 가끔 한 짝이 사라지는 것도 이해가 갑니다.",
           "image": "File:Clothes on terrace for drying.jpg",
           "where": "빨래 · 자료 사진",
           "cuts": [
@@ -498,10 +541,12 @@
               "image": "File:File by Alexander Baranov - IMG 3652 (15978519547).jpg",
               "where": "빨래 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "양말이 이겼다",
+          "punchAt": "당신의 양말"
         },
         {
-          "say": "물은 짜낸 게 아닙니다. 벽에 난 구멍으로, 물만 도망친 겁니다. 수건은 벽에 막혀 따라가지 못했죠.",
+          "say": "물은 짜낸 게 아닙니다. 벽에 난 구멍으로 물만 도망친 겁니다. 수건은 벽에 막혀 따라가지 못했죠.",
           "image": "File:File by Alexander Baranov - IMG 3652 (15978519547).jpg",
           "where": "빨래 · 자료 사진",
           "cuts": [
@@ -509,10 +554,12 @@
               "image": "File:Boat Bassage at Ebb - panoramio.jpg",
               "where": "바다 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "물만 도망쳤다",
+          "punchAt": "물만 도망"
         },
         {
-          "say": "다음에 탈수 소리가 들리면, 잠깐 귀를 기울여 보십시오. 우주 비행사도 못 버틸 곳이, 문 하나 뒤에 있습니다.",
+          "say": "다음에 탈수 소리가 들리면 잠깐 귀를 기울여 보십시오. 우주 비행사도 못 버틸 곳이 문 하나 뒤에 있습니다.",
           "image": "File:32545359081 - Flickr - Thomas Leuthard.jpg",
           "where": "빨래방 · 자료 사진",
           "cuts": [
@@ -523,7 +570,7 @@
           ]
         },
         {
-          "say": "그런데 손잡이를 여기서 서른 배 더 돌리면, 집도 땅도 없는 곳에 닿습니다.",
+          "say": "그런데 손잡이를 여기서 서른 배 더 돌리면 집도 땅도 없는 곳에 닿습니다.",
           "image": "File:2004 stellar quake full.jpg",
           "where": "중성자별 상상도 · NASA",
           "cuts": [
@@ -531,7 +578,9 @@
               "image": "File:The unusual cluster Terzan 5 (eso1630b).tiff",
               "where": "테르잔 5 · 그 별이 사는 별 무리"
             }
-          ]
+          ],
+          "punch": "서른 배 더",
+          "punchAt": "서른 배"
         }
       ]
     },
@@ -551,7 +600,7 @@
           ]
         },
         {
-          "say": "별이 죽으면서 제 무게에 짓눌려 쪼그라든 것. 해만큼 무거운 것이, 서울만 한 크기로 뭉쳤습니다.",
+          "say": "별이 죽으면서 제 무게에 짓눌려 쪼그라든 것. 해만큼 무거운 것이 서울만 한 크기로 뭉쳤습니다.",
           "image": "File:A Night View Of Seoul (95297801).jpeg",
           "where": "서울의 밤",
           "cuts": [
@@ -559,10 +608,12 @@
               "image": "File:Animation still image 6 (heic0515k).jpg",
               "where": "게성운 · 별이 폭발한 자리"
             }
-          ]
+          ],
+          "punch": "해가 서울만 하게",
+          "punchAt": "해만큼 무거운"
         },
         {
-          "say": "피겨 선수를 떠올려 보십시오. 팔을 모으면 빨라졌죠. 이 별은, 온몸을 모은 겁니다.",
+          "say": "피겨 선수를 떠올려 보십시오. 팔을 모으면 빨라졌죠. 이 별은 온몸을 모은 겁니다.",
           "image": "File:Sjoukje Dijkstra tijdens haar kur te Innsbruck, Bestanddeelnr 916-0419.jpg",
           "where": "1964년 올림픽 피겨",
           "cuts": [
@@ -570,7 +621,9 @@
               "image": "File:A legendary nebula (iotw2311a).jpg",
               "where": "게성운 · 별이 폭발한 자리"
             }
-          ]
+          ],
+          "punch": "온몸을 모은 별",
+          "punchAt": "온몸을 모은"
         },
         {
           "say": "그런 뒤에 옆에 있던 별에서 물질을 빨아들이며, 채찍질당한 팽이처럼 더 빨라졌다고 과학자들은 봅니다.",
@@ -603,10 +656,12 @@
               "image": "File:NASA-JAXA XRISM Mission Sees Pulsar Accreting Companion's 'Wind' (SVS15099 - GX 301-2 stream passage mid large).jpg",
               "where": "빠르게 도는 별 상상도 · NASA"
             }
-          ]
+          ],
+          "punch": "빛의 4분의 1",
+          "punchAt": "빛의 4분의"
         },
         {
-          "say": "2000년대에 찾은 뒤로, 아직 이보다 빨리 도는 별은 알려지지 않았습니다. 우주의 기록 보유자입니다.",
+          "say": "2000년대에 찾은 뒤로 아직 이보다 빨리 도는 별은 알려지지 않았습니다. 우주의 기록 보유자입니다.",
           "image": "File:Bulge fossil fragment Terzan 5 (Webb and Hubble image) (weic2611a).jpg",
           "where": "테르잔 5 · 그 별이 사는 별 무리",
           "cuts": [
@@ -614,7 +669,9 @@
               "image": "File:The unusual cluster Terzan 5 (eso1630b).tiff",
               "where": "테르잔 5 · 그 별이 사는 별 무리"
             }
-          ]
+          ],
+          "punch": "우주의 기록 보유자",
+          "punchAt": "우주의 기록"
         },
         {
           "say": "여기가 끝일 것 같습니다. 그렇죠? 우주에서 가장 빠른 별이니까요.",
@@ -628,7 +685,7 @@
           ]
         },
         {
-          "say": "그런데 사다리는, 이제 겨우 절반입니다. 다음 칸에 있는 것은, 살아 있습니다.",
+          "say": "그런데 사다리는 이제 겨우 절반입니다. 다음 칸에 있는 것은 살아 있습니다. 네, 잘못 들으신 게 아닙니다.",
           "image": "File:25 Images to Celebrate NASA’s Chandra 25th Anniversary- Crab Nebula (53893798390).jpg",
           "where": "게성운 · 별이 폭발한 자리",
           "cuts": [
@@ -636,7 +693,9 @@
               "image": "File:2025 (challenge No. 1- old unpublished pics) - Day 223 -Braking waves, Ponta do Sol, Madeira, Portugal 2013 (54714646037).jpg",
               "where": "바다 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "살아 있다",
+          "punchAt": "살아 있습니다"
         }
       ]
     },
@@ -644,7 +703,7 @@
       "title": "별을 앞지른 생물",
       "lines": [
         {
-          "say": "1초에 1,700번. 바닷물 한 방울 속입니다. 여기에, 별보다 빨리 도는 모터가 있습니다.",
+          "say": "1초에 1,700번. 바닷물 한 방울 속입니다. 여기에 별보다 빨리 도는 모터가 있습니다.",
           "step": 5,
           "image": "File:2026 (365 Challenge) - Day 39 - Breaking waves, Ponta do Sol, Madeira, Portugal 2013 (55084088971).jpg",
           "where": "바다 · 자료 사진",
@@ -664,7 +723,9 @@
               "image": "File:Flagellar amoeboid protists - 160x (14732537512).jpg",
               "where": "꼬리로 헤엄치는 미생물 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "세균입니다",
+          "punchAt": "세균입니다"
         },
         {
           "say": "꼬리를 흔드는 게 아닙니다. 돌립니다. 배의 프로펠러처럼, 뿌리에서 진짜로 빙글빙글 돕니다.",
@@ -675,10 +736,12 @@
               "image": "File:Flagellat - 1000x - 41µ (10669367386).jpg",
               "where": "꼬리로 헤엄치는 미생물 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "진짜로 돈다",
+          "punchAt": "진짜로"
         },
         {
-          "say": "뿌리에는 고리가 있고, 축이 있고, 축을 받치는 자리가 있습니다. 사람이 만든 모터와, 놀랄 만큼 닮았습니다.",
+          "say": "뿌리에는 고리가 있고, 축이 있고, 축을 받치는 자리가 있습니다. 사람이 만든 모터와 놀랄 만큼 닮았습니다.",
           "image": "File:Details of the waterwheel at Gavin's Mill, Milngavie, Glasgow.jpg",
           "where": "물레방아의 축",
           "cuts": [
@@ -697,7 +760,9 @@
               "image": "File:Hit Waterwheels 03.jpg",
               "where": "이라크의 물레방아"
             }
-          ]
+          ],
+          "punch": "연료는 소금기",
+          "punchAt": "소금기가"
         },
         {
           "say": "실험실에서 레이저로 비춰 재어 봤더니, 가장 빠를 때가 1초에 1,700번. 가장 빠른 별의 두 배가 넘습니다.",
@@ -708,10 +773,12 @@
               "image": "File:AVLIS laser.jpg",
               "where": "레이저 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "별의 두 배",
+          "punchAt": "가장 빠른 별의"
         },
         {
-          "say": "바퀴는 사람이 발명했다고들 하죠. 그런데 도는 축은, 이미 세균이 쓰고 있었습니다.",
+          "say": "바퀴는 사람이 발명했다고들 하죠. 그런데 도는 축은 이미 세균이 쓰고 있었습니다. 특허를 냈다면 큰일 날 뻔했습니다.",
           "image": "File:Eretz-Israel-Museum-ceramics-pavilion-35742.jpg",
           "where": "옛 물레 · 박물관",
           "cuts": [
@@ -719,10 +786,12 @@
               "image": "File:Eretz-Israel-Museum-ceramics-pavilion-41947.jpg",
               "where": "옛 물레 · 박물관"
             }
-          ]
+          ],
+          "punch": "세균이 먼저였다",
+          "punchAt": "이미 세균이"
         },
         {
-          "say": "그리고 이 이야기는, 세균에서 끝나지 않습니다. 맨 끝에서, 당신의 몸으로 돌아옵니다.",
+          "say": "그리고 이 이야기는 세균에서 끝나지 않습니다. 맨 끝에서 당신의 몸으로 돌아옵니다.",
           "image": "File:Fluorescent Mitochondria.jpg",
           "where": "사람의 세포 · 현미경",
           "cuts": [
@@ -738,7 +807,7 @@
       "title": "40만 배의 무게",
       "lines": [
         {
-          "say": "1초에 2,500번. 병을 연구하는 실험실에, 냉장고만 한 기계가 있습니다. 초원심분리기입니다.",
+          "say": "1초에 2,500번. 병을 연구하는 실험실에 냉장고만 한 기계가 있습니다. 초원심분리기입니다.",
           "step": 6,
           "image": "File:Centrifuge in Laboratory 1.jpg",
           "where": "원심분리기 · 자료 사진",
@@ -750,7 +819,7 @@
           ]
         },
         {
-          "say": "안에는 단단한 금속 덩어리가 들어 있습니다. 뚜껑을 닫으면, 먼저 공기부터 빼냅니다.",
+          "say": "안에는 단단한 금속 덩어리가 들어 있습니다. 뚜껑을 닫으면 먼저 공기부터 빼냅니다.",
           "image": "File:Working in analytical chemistry 5.jpg",
           "where": "원심분리기 · 자료 사진",
           "cuts": [
@@ -769,10 +838,12 @@
               "image": "File:Fotorreportagem do ICESP (43484690372).jpg",
               "where": "원심분리기 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "공기가 사포",
+          "punchAt": "공기마저"
         },
         {
-          "say": "가장 센 것은 무게를 백만 배로 만듭니다. 눈에 안 보이는 단백질도, 여기서는 돌멩이처럼 가라앉습니다.",
+          "say": "가장 센 것은 무게를 백만 배로 만듭니다. 눈에 안 보이는 단백질도 여기서는 돌멩이처럼 가라앉습니다.",
           "image": "File:Toxicology Research at FDA (NCTR 1232) (6008496129).jpg",
           "where": "원심분리기 · 자료 사진",
           "cuts": [
@@ -780,10 +851,12 @@
               "image": "File:Hospital das Clínicas (42898631994).jpg",
               "where": "원심분리기 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "무게가 백만 배",
+          "punchAt": "백만 배로"
         },
         {
-          "say": "그런데 2011년, 일본의 과학자들이 이상한 짓을 합니다. 이런 기계 안에, 살아 있는 대장균을 넣은 겁니다.",
+          "say": "그런데 2011년, 일본의 과학자들이 이상한 짓을 합니다. 이런 기계 안에 살아 있는 대장균을 넣은 겁니다.",
           "image": "File:Agar plates (1).jpg",
           "where": "불어난 세균 · 자료 사진",
           "cuts": [
@@ -791,10 +864,12 @@
               "image": "File:Air sample room. Method of sedimentation. after 66 hours.png",
               "where": "불어난 세균 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "살아 있는 대장균",
+          "punchAt": "살아 있는"
         },
         {
-          "say": "무게 40만 배. 당신이라면, 커다란 화물선 한 척만큼 무거워지는 곳입니다.",
+          "say": "무게 40만 배. 당신이라면 커다란 화물선 한 척만큼 무거워지는 곳입니다.",
           "image": "File:Cargo ship at dusk (15953825200).jpg",
           "where": "화물선 · 자료 사진",
           "cuts": [
@@ -807,10 +882,12 @@
         {
           "say": "당연히 다 터졌겠죠?",
           "image": "File:Hospital das Clínicas (42898631994).jpg",
-          "where": "원심분리기 · 자료 사진"
+          "where": "원심분리기 · 자료 사진",
+          "punch": "다 터졌겠죠?",
+          "punchAt": "다 터졌겠죠?"
         },
         {
-          "say": "불어났습니다. 평소보다는 더뎠지만, 그 무게에 눌린 채로 갈라져 둘이 됐습니다.",
+          "say": "불어났습니다. 평소보다는 더뎠지만, 그 무게에 눌린 채로 갈라져 둘이 됐습니다. 이 녀석들 앞에서는 힘들다는 말도 못 하겠습니다.",
           "image": "File:Air sample room. Method of sedimentation. after 20 hours.png",
           "where": "불어난 세균 · 자료 사진",
           "cuts": [
@@ -818,10 +895,12 @@
               "image": "File:Air sample room. Method of sedimentation. after 36 hours.png",
               "where": "불어난 세균 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "불어났습니다",
+          "punchAt": "불어났습니다"
         },
         {
-          "say": "너무 작아서입니다. 작은 것은 제 무게라는 걸 거의 모르고 삽니다. 짓누를 것이 없으면, 짓눌리지도 않습니다.",
+          "say": "너무 작아서입니다. 작은 것은 제 무게라는 걸 거의 모르고 삽니다. 짓누를 것이 없으면 짓눌리지도 않습니다.",
           "image": "File:Escherichia-coli-bacterium(1).tif",
           "where": "대장균의 속 · 그림",
           "cuts": [
@@ -829,10 +908,12 @@
               "image": "File:Air sample room. Method of sedimentation. after 56 hours.png",
               "where": "불어난 세균 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "너무 작아서",
+          "punchAt": "너무 작아서"
         },
         {
-          "say": "그래서 생각하게 됩니다. 아주 무거운 세상에도, 누군가 살고 있을지 모른다고요.",
+          "say": "그래서 생각하게 됩니다. 아주 무거운 세상에도 누군가 살고 있을지 모른다고요.",
           "image": "File:2004 stellar quake full.jpg",
           "where": "중성자별 상상도 · NASA",
           "cuts": [
@@ -857,10 +938,12 @@
               "image": "File:A dental chair in a dentist clinic in North Carolina, United States.jpg",
               "where": "치과 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "입을 벌리십시오",
+          "punchAt": "입을 벌리십시오"
         },
         {
-          "say": "그 소리가 들립니다. 듣기만 해도 어깨가 올라가는, 그 소리죠.",
+          "say": "그 소리가 들립니다. 듣기만 해도 어깨가 올라가는 그 소리죠. 저도 지금 어깨가 올라갔습니다.",
           "image": "File:200501-N-LW757-4045 (49890828536).jpg",
           "where": "치과 · 자료 사진",
           "cuts": [
@@ -868,10 +951,12 @@
               "image": "File:200501-N-LW757-4020 (49890828571).jpg",
               "where": "치과 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "그 소리",
+          "punchAt": "그 소리가"
         },
         {
-          "say": "의사의 손에 들린 가느다란 막대 끝에서, 바람개비 하나가 돌고 있습니다. 바람으로 도는 모터입니다.",
+          "say": "의사의 손에 들린 가느다란 막대 끝에서 바람개비 하나가 돌고 있습니다. 바람으로 도는 모터입니다.",
           "image": "File:Burr drill.jpg",
           "where": "치과용 드릴",
           "cuts": [
@@ -890,7 +975,9 @@
               "image": "File:NASA-JAXA XRISM Mission Sees Pulsar Accreting Companion's 'Wind' (SVS15099 - GX 301-2 stream passage mid large).jpg",
               "where": "빠르게 도는 별 상상도 · NASA"
             }
-          ]
+          ],
+          "punch": "별보다 7배",
+          "punchAt": "일곱 배"
         },
         {
           "say": "옛날 드릴은 느렸습니다. 발로 밟아 돌리던 때도 있었죠. 느린 드릴은 덜덜 떨리고, 오래 걸렸습니다.",
@@ -901,10 +988,12 @@
               "image": "File:Dentist Chair And The Work's (31938672996).jpg",
               "where": "옛 치과 의자"
             }
-          ]
+          ],
+          "punch": "발로 밟던 드릴",
+          "punchAt": "발로 밟아"
         },
         {
-          "say": "1950년대에 바람으로 도는 드릴이 나오면서 달라졌습니다. 빠른 날은, 이를 꽉 누르지 않아도 됩니다.",
+          "say": "1950년대에 바람으로 도는 드릴이 나오면서 달라졌습니다. 빠른 날은 이를 꽉 누르지 않아도 됩니다.",
           "image": "File:(2) 1956 Dentistry student, Miss Rimma Kalinin, University of Melbourne.jpg",
           "where": "1956년 호주의 치과대 학생",
           "cuts": [
@@ -912,7 +1001,8 @@
               "image": "File:Ambulatory-dentist-1969-Finland.jpg",
               "where": "1969년 핀란드의 이동 치과"
             }
-          ]
+          ],
+          "at": "50% 0%"
         },
         {
           "say": "그럼 왜 별은 무섭고, 드릴은 손에 들 수 있을까요? 아까 그 한 줄입니다. 팔의 길이.",
@@ -923,7 +1013,9 @@
               "image": "File:Dental drills and bits, ex-USSR, 1990s 02.jpg",
               "where": "드릴 끝에 끼우는 날"
             }
-          ]
+          ],
+          "punch": "또 팔의 길이",
+          "punchAt": "팔의 길이"
         },
         {
           "say": "드릴의 날은 쌀알보다 가늡니다. 별은 도시만 하죠. 횟수는 드릴이 이겼지만, 달린 거리는 별이 압도합니다.",
@@ -937,7 +1029,7 @@
           ]
         },
         {
-          "say": "다음에 치과에 누우면 생각하십시오. 지금 내 입안에, 별보다 빨리 도는 것이 있다. 조금은, 덜 무서울까요?",
+          "say": "다음에 치과에 누우면 생각하십시오. 지금 내 입안에 별보다 빨리 도는 것이 있다. 조금은 덜 무서울까요? 저는 여전히 무섭습니다.",
           "image": "File:Dentist (Unsplash).jpg",
           "where": "치과 · 자료 사진",
           "cuts": [
@@ -945,7 +1037,9 @@
               "image": "File:Dr. Ahmed Almohasien Clinic - panoramio.jpg",
               "where": "치과 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "덜 무서울까?",
+          "punchAt": "덜 무서울까"
         }
       ]
     },
@@ -953,7 +1047,7 @@
       "title": "빛으로 잡은 알갱이",
       "lines": [
         {
-          "say": "여기서부터 기계는 버티지 못합니다. 너무 빨리 돌리면, 쇠도 제 힘에 뜯겨 나가거든요.",
+          "say": "여기서부터 기계는 버티지 못합니다. 너무 빨리 돌리면 쇠도 제 힘에 뜯겨 나가거든요.",
           "image": "File:Microcentrifuge Rotor with Tubes.jpg",
           "where": "원심분리기 · 자료 사진",
           "cuts": [
@@ -961,7 +1055,9 @@
               "image": "File:Fotorreportagem do ICESP (43484690372).jpg",
               "where": "원심분리기 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "쇠도 뜯겨 나간다",
+          "punchAt": "쇠도"
         },
         {
           "say": "그래서 과학자들은 손잡이를 놓습니다. 대신 빛을 켭니다.",
@@ -972,10 +1068,12 @@
               "image": "File:1 Seria rozszczepienie wiązki laseru.jpg",
               "where": "레이저 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "빛을 켠다",
+          "punchAt": "대신 빛을"
         },
         {
-          "say": "1초에 60억 번. 허공에, 유리 알갱이 하나가 떠 있습니다. 붙잡은 것은 손이 아니라, 레이저입니다.",
+          "say": "1초에 60억 번. 허공에 유리 알갱이 하나가 떠 있습니다. 붙잡은 것은 손이 아니라, 레이저입니다.",
           "step": 8,
           "image": "File:Additive colour mixing of focused light.jpg",
           "where": "레이저 · 자료 사진",
@@ -998,7 +1096,7 @@
           ]
         },
         {
-          "say": "그리고 빛을 비틉니다. 꽈배기처럼 도는 빛을 맞으면, 알갱이도 따라 돕니다. 멈추게 할 것은 거의 없죠.",
+          "say": "그리고 빛을 비틉니다. 꽈배기처럼 도는 빛을 맞으면 알갱이도 따라 돕니다. 멈추게 할 것은 거의 없죠.",
           "image": "File:3 Seria rozszczepienie wiązki laseru.jpg",
           "where": "레이저 · 자료 사진",
           "cuts": [
@@ -1006,10 +1104,12 @@
               "image": "File:32C3-lasershow.jpg",
               "where": "레이저 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "빛을 비튼다",
+          "punchAt": "빛을 비틉니다"
         },
         {
-          "say": "2021년에 중국의 연구진이 보고한 기록입니다. 치과 드릴이 열흘을 쉬지 않고 돌아야 하는 횟수를, 1초에 돕니다.",
+          "say": "2021년에 중국의 연구진이 보고한 기록입니다. 치과 드릴이 열흘을 쉬지 않고 돌아야 하는 횟수를 1초에 돕니다.",
           "image": "File:Dental drills and bits, ex-USSR, 1990s 03.jpg",
           "where": "드릴 끝에 끼우는 날",
           "cuts": [
@@ -1017,10 +1117,12 @@
               "image": "File:CSIRO ScienceImage 2587 Laser Diagnostic Equipment.jpg",
               "where": "레이저 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "드릴 열흘치를 1초에",
+          "punchAt": "치과 드릴이"
         },
         {
-          "say": "이런 걸 왜 할까요? 이렇게 예민한 팽이는, 아주 작은 힘에도 흔들립니다. 세상에서 가장 섬세한 저울이 되는 거죠.",
+          "say": "이런 걸 왜 할까요? 이렇게 예민한 팽이는 아주 작은 힘에도 흔들립니다. 세상에서 가장 섬세한 저울이 되는 거죠.",
           "image": "File:\"Fiat Lux\" - Priceless 2011.jpg",
           "where": "레이저 · 자료 사진",
           "cuts": [
@@ -1028,7 +1130,9 @@
               "image": "File:EmiMa-044.jpg",
               "where": "자이로스코프"
             }
-          ]
+          ],
+          "punch": "가장 섬세한 저울",
+          "punchAt": "가장 섬세한"
         },
         {
           "say": "하지만 이것도 아직, 수많은 원자가 뭉친 덩어리입니다. 더 작은 것을 돌리면 어떻게 될까요?",
@@ -1056,7 +1160,9 @@
               "image": "File:Liquid oxygen in a beaker 3.jpg",
               "where": "액체 산소"
             }
-          ]
+          ],
+          "punch": "산소 한 알",
+          "punchAt": "산소 한 알"
         },
         {
           "say": "산소는 원자 둘이 손을 잡은 모양입니다. 작은 아령이죠. 빛으로 그 아령을 붙들고, 점점 빨리 돌립니다.",
@@ -1070,7 +1176,7 @@
           ]
         },
         {
-          "say": "돌수록 두 원자는 바깥으로 달아나려 합니다. 놀이터의 뺑뺑이에서, 손잡이를 꽉 쥔 두 아이처럼요.",
+          "say": "돌수록 두 원자는 바깥으로 달아나려 합니다. 놀이터의 뺑뺑이에서 손잡이를 꽉 쥔 두 아이처럼요.",
           "image": "File:Tivoli - Carousel - Karrusel - Merry-go-round - Manège - Karussell - panoramio.jpg",
           "where": "회전목마",
           "cuts": [
@@ -1078,12 +1184,16 @@
               "image": "File:Merry go rounder - Flickr - danbri.jpg",
               "where": "회전목마"
             }
-          ]
+          ],
+          "punch": "손잡이를 꽉",
+          "punchAt": "손잡이를 꽉"
         },
         {
-          "say": "그럼 언젠가는, 손을 놓치지 않을까요?",
+          "say": "그럼 언젠가는 손을 놓치지 않을까요?",
           "image": "File:Freimarkt Bremen, 2011-(01).jpg",
-          "where": "놀이공원 · 독일"
+          "where": "놀이공원 · 독일",
+          "punch": "손을 놓칠까?",
+          "punchAt": "손을 놓치지"
         },
         {
           "say": "2000년에 다른 분자로 해 본 사람들이 있습니다. 염소였습니다. 돌리고, 더 돌렸습니다.",
@@ -1097,7 +1207,7 @@
           ]
         },
         {
-          "say": "뜯어졌습니다. 불로 태운 것도, 약을 넣은 것도 아닙니다. 너무 빨리 돌아서 손을 놓쳤다고, 연구진은 설명했습니다.",
+          "say": "뜯어졌습니다. 불로 태운 것도 약을 넣은 것도 아닙니다. 너무 빨리 돌아서 손을 놓쳤다고, 연구진은 설명했습니다.",
           "image": "File:4 Seria rozszczepienie wiązki laseru.jpg",
           "where": "레이저 · 자료 사진",
           "cuts": [
@@ -1105,10 +1215,12 @@
               "image": "File:Chlorine (Element - 17) 3.jpg",
               "where": "염소 기체"
             }
-          ]
+          ],
+          "punch": "뜯어졌다",
+          "punchAt": "뜯어졌습니다"
         },
         {
-          "say": "회전의 끝은 여기인 것 같습니다. 더 빨리 돌리면, 돌고 있던 것 자체가 사라지니까요.",
+          "say": "회전의 끝은 여기인 것 같습니다. 더 빨리 돌리면 돌고 있던 것 자체가 사라지니까요.",
           "image": "File:EmiMa-043.jpg",
           "where": "자이로스코프",
           "cuts": [
@@ -1119,7 +1231,7 @@
           ]
         },
         {
-          "say": "그런데 원자 안에는, 아직 하나가 더 남아 있습니다.",
+          "say": "그런데 원자 안에는 아직 하나가 더 남아 있습니다.",
           "image": "File:Electron microscope at Oak Ridge National Lab. (7209791480).jpg",
           "where": "전자 현미경",
           "cuts": [
@@ -1127,7 +1239,9 @@
               "image": "File:1 Seria rozszczepienie wiązki laseru.jpg",
               "where": "레이저 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "하나가 더 있다",
+          "punchAt": "아직 하나가"
         }
       ]
     },
@@ -1135,7 +1249,7 @@
       "title": "돌지 않는 회전",
       "lines": [
         {
-          "say": "전자입니다. 모든 전자는 스핀이라는 걸 갖고 있습니다. 이름부터가, 돈다는 뜻이죠.",
+          "say": "전자입니다. 모든 전자는 스핀이라는 걸 갖고 있습니다. 이름부터가 돈다는 뜻이죠.",
           "image": "File:CSIRO ScienceImage 2913 Operating an Electron Microscope.jpg",
           "where": "전자 현미경",
           "cuts": [
@@ -1143,7 +1257,9 @@
               "image": "File:Electron microscope ISP.jpg",
               "where": "전자 현미경"
             }
-          ]
+          ],
+          "punch": "이름이 '돈다'",
+          "punchAt": "이름부터"
         },
         {
           "say": "처음에는 정말로 도는 줄 알았습니다. 작은 공이 팽이처럼 돈다고요. 그래서 얼마나 빠른지 계산해 봤습니다.",
@@ -1157,7 +1273,7 @@
           ]
         },
         {
-          "say": "말이 안 됐습니다. 전자의 겉이, 빛보다 빨라야 했거든요. 세상에 그런 것은 없습니다.",
+          "say": "말이 안 됐습니다. 전자의 겉이 빛보다 빨라야 했거든요. 세상에 그런 것은 없습니다.",
           "image": "File:32C3-lasershow.jpg",
           "where": "레이저 · 자료 사진",
           "cuts": [
@@ -1165,10 +1281,12 @@
               "image": "File:Adjusting the model of a helicopter rotor in preparation for taking measurements.jpg",
               "where": "레이저 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "빛보다 빠르다고?",
+          "punchAt": "빛보다"
         },
         {
-          "say": "답은 하나였습니다. 전자는 돌지 않습니다. 그런데도, 도는 것이 가진 성질은 갖고 있습니다.",
+          "say": "답은 하나였습니다. 전자는 돌지 않습니다. 그런데도 도는 것이 가진 성질은 갖고 있습니다. 이름을 지은 사람이 조금 원망스럽습니다.",
           "image": "File:EmiMa-042.jpg",
           "where": "자이로스코프",
           "cuts": [
@@ -1176,7 +1294,9 @@
               "image": "File:EmiMa-040.jpg",
               "where": "자이로스코프"
             }
-          ]
+          ],
+          "punch": "전자는 안 돈다",
+          "punchAt": "전자는 돌지"
         },
         {
           "say": "그게 대체 무엇이냐고요? 물리학자들도 아직, 한마디로 그려 보이지 못합니다.",
@@ -1190,7 +1310,7 @@
           ]
         },
         {
-          "say": "이상하게 들리지만, 가짜는 아닙니다. 냉장고에 붙은 자석. 그 붙는 힘이, 대부분 여기서 나옵니다.",
+          "say": "이상하게 들리지만, 가짜는 아닙니다. 냉장고에 붙은 자석. 그 붙는 힘이 대부분 여기서 나옵니다.",
           "image": "File:File by Alexander Baranov - IMG 7644 (16162267901).jpg",
           "where": "냉장고 자석",
           "cuts": [
@@ -1198,7 +1318,9 @@
               "image": "File:IMG 磁石.jpg",
               "where": "자석"
             }
-          ]
+          ],
+          "punch": "가짜는 아니다",
+          "punchAt": "가짜는"
         },
         {
           "say": "회전을 끝까지 따라왔더니, 돌지 않는 회전이 있었습니다. 처음에 말한, 그것입니다.",
@@ -1209,7 +1331,9 @@
               "image": "File:EmiMa-037.jpg",
               "where": "자이로스코프"
             }
-          ]
+          ],
+          "punch": "돌지 않는 회전",
+          "punchAt": "돌지 않는 회전"
         }
       ]
     },
@@ -1225,7 +1349,9 @@
               "image": "File:2014-365-104 Light Between the Lines (13865146603).jpg",
               "where": "의자 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "멈추십시오",
+          "punchAt": "멈추십시오"
         },
         {
           "say": "방은 조용합니다. 당신은 가만히 앉아 있습니다. 아무것도 돌지 않는 것 같죠.",
@@ -1247,10 +1373,12 @@
               "image": "File:Fluorescent Mitochondria.jpg",
               "where": "사람의 세포 · 현미경"
             }
-          ]
+          ],
+          "punch": "당신 안의 모터",
+          "punchAt": "당신의 세포"
         },
         {
-          "say": "밥을 먹고 숨을 쉬면, 그 힘으로 이 작은 축이 돕니다. 그리고 돌 때마다, 몸이 쓸 연료를 찍어 냅니다.",
+          "say": "밥을 먹고 숨을 쉬면 그 힘으로 이 작은 축이 돕니다. 그리고 돌 때마다, 몸이 쓸 연료를 찍어 냅니다.",
           "image": "File:Barefoot woman sitting with raised both knees.jpg",
           "where": "자료 사진",
           "cuts": [
@@ -1267,12 +1395,15 @@
           "cuts": [
             {
               "image": "File:Couple lays together on a couch.jpg",
-              "where": "자료 사진"
+              "where": "자료 사진",
+              "at": "100% 50%"
             }
-          ]
+          ],
+          "punch": "잠든 밤에도",
+          "punchAt": "당신이 잠든"
         },
         {
-          "say": "가만히 있다는 건, 멈춰 있다는 뜻이 아니었습니다. 도는 땅 위에서, 도는 것들로, 당신은 살아 있습니다.",
+          "say": "가만히 있다는 건, 멈춰 있다는 뜻이 아니었습니다. 도는 땅 위에서 도는 것들로 당신은 살아 있습니다.",
           "image": "File:Gpaulero.jpg",
           "where": "밤새 찍은 별의 길",
           "cuts": [
@@ -1280,7 +1411,9 @@
               "image": "File:Brigitte Tohm 2016-10-28 (Unsplash).jpg",
               "where": "커피 잔 · 자료 사진"
             }
-          ]
+          ],
+          "punch": "멈춘 게 아니었다",
+          "punchAt": "멈춰 있다는"
         },
         {
           "say": "당신이라면 어디에 타 보시겠습니까? 쇠로 된 통, 가장 빠른 별, 바다의 세균. 댓글로 하나만 골라 주십시오.",
@@ -1294,7 +1427,7 @@
           ]
         },
         {
-          "say": "다음에는 빛을 끝까지 줄여 보겠습니다. 완전한 어둠 속에서, 당신의 눈은 무엇을 보게 될까요?",
+          "say": "다음에는 빛을 끝까지 줄여 보겠습니다. 완전한 어둠 속에서 당신의 눈은 무엇을 보게 될까요?",
           "image": "File:Stmarys-dec (8341675847).jpg",
           "where": "바다 · 자료 사진",
           "cuts": [
