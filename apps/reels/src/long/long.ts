@@ -98,9 +98,12 @@ export const WORLD = {
   width: 8192,
 } as const;
 
-/** Narration speed for long-form: calmer than shorts (Edge TTS rate). */
-export const LONG_RATE = '+40%';
-/** Korean syllables per second at LONG_RATE, measured roughly; the real voice decides. */
+/**
+ * Narration speed for long-form (Edge TTS rate). At +40% nine finished episodes ran 5.5~6.0
+ * syllables a second over their whole length; +55% reads the same lines 1.106 times faster (#897).
+ */
+export const LONG_RATE = '+55%';
+/** Letters per second over a whole episode at LONG_RATE, gauges included: 0.2~0.8 minutes short of real. */
 export const LONG_SYLLABLES_PER_SECOND = 6.6;
 export const LONG_LIMITS = { minMinutes: 8, maxMinutes: 16, minChapters: 4, minSources: 3 };
 

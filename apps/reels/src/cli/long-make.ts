@@ -23,6 +23,7 @@ import { shotTimes } from '../long/shot-times.ts';
 import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
 import { coverClash } from '../long/cover.ts';
 import { eachLimit, keep, lazyEach } from '../long/keep.ts';
+import { paceNote } from '../long/pace.ts';
 import { longMetadata } from '../long/upload.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
@@ -250,7 +251,13 @@ export async function makeLong(
   await writeFile(join(dir, 'description.txt'), desc);
   // long:upload checks the video was made from the script as it is now.
   await writeFile(join(dir, 'script.json'), JSON.stringify(s));
-  return { out, minutes: track.duration / 60, desc };
+  const said = linesOf(s).map((l) => l.text);
+  return {
+    out,
+    minutes: track.duration / 60,
+    desc,
+    pace: paceNote(said.join(' '), track.duration),
+  };
 }
 
 if (process.argv[1]?.endsWith('long-make.ts')) {
@@ -268,5 +275,5 @@ if (process.argv[1]?.endsWith('long-make.ts')) {
     shots: process.argv.includes('--shots'),
     ...(at && { at }),
   });
-  console.log(`${r.out} (${r.minutes.toFixed(1)}분)`);
+  console.log(`${r.out} (${r.minutes.toFixed(1)}분)${'pace' in r ? ` · ${r.pace}` : ''}`);
 }
