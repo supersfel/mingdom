@@ -1,6 +1,6 @@
 {
   "title": "세상에서 가장 큰 소리는 몇 데시벨일까? 194에서 멈추는 이유",
-  "hook": "지금부터 세상의 소리를 끝까지 키웁니다. 마지막에는, 소리가 소리이기를 멈춥니다.",
+  "hook": "지금부터 세상의 소리를 끝까지 키웁니다. 마지막에는 소리가 소리이기를 멈춥니다.",
   "ask": "당신이라면 볼륨을 어디서 멈추겠습니까? 심장이 들리는 방, 공연장 맨 앞줄, 아니면 항공모함 갑판? 댓글로 남겨 주십시오.",
   "cover": {
     "photo": "File:B-1B Breaking the sound barrier.jpg",
@@ -156,7 +156,7 @@
       "title": "볼륨 손잡이를 쥐다",
       "lines": [
         {
-          "say": "가는 길에 당신은, 소리만으로 공중에 떠 있는 물방울을 보게 됩니다.",
+          "say": "가는 길에 당신은 소리만으로 공중에 떠 있는 물방울을 보게 됩니다.",
           "image": "File:October 19, 2012- Acoustic Levitation for Medicine (8125198677).jpg",
           "where": "소리로 공중에 뜬 물방울",
           "cuts": [
@@ -164,7 +164,9 @@
               "image": "File:Column (86941171).jpeg",
               "where": "물방울"
             }
-          ]
+          ],
+          "punch": "소리로 띄운 물",
+          "punchAt": "공중에 떠"
         },
         {
           "say": "사람이 들어가면 살아서 나올 수 없다는 방의 문도 열어 봅니다.",
@@ -175,7 +177,9 @@
               "image": "File:JPL aerodynamic noise facility 383-5765ac.jpg",
               "where": "자료 사진 · 무향실 · 미국 항공우주국"
             }
-          ]
+          ],
+          "punch": "살아서 못 나온다",
+          "punchAt": "살아서"
         },
         {
           "say": "그리고 바다 건너, 서울에서 인도만큼 떨어진 섬까지 들린 폭발음을 만나게 되죠.",
@@ -189,7 +193,7 @@
           ]
         },
         {
-          "say": "소리에도 끝이 있을까요? 그 끝을 넘어서면, 무슨 일이 벌어질까요?",
+          "say": "소리에도 끝이 있을까요? 그 끝을 넘어서면 무슨 일이 벌어질까요?",
           "image": "File:110925-N-DC018-068 (6192572646).jpg",
           "where": "음속 근처의 전투기",
           "cuts": [
@@ -197,7 +201,9 @@
               "image": "File:F4 p4 red planedrop.jpg",
               "where": "전투기의 충격파"
             }
-          ]
+          ],
+          "punch": "소리의 끝은?",
+          "punchAt": "소리에도"
         },
         {
           "say": "당신은 지금 볼륨 손잡이 하나를 쥐고 있습니다. 노래가 아니라, 세상의 모든 소리를 키우는 손잡이죠.",
@@ -211,7 +217,7 @@
           ]
         },
         {
-          "say": "어떤 소리도 견디는 귀마개를 드리겠습니다. 당신은 돌리기만 하면 됩니다.",
+          "say": "어떤 소리도 견디는 귀마개를 드리겠습니다. 당신은 돌리기만 하면 됩니다. 저도 하나 갖고 싶군요.",
           "image": "File:ER-25 Earplugs blue-black.JPG",
           "where": "귀마개",
           "cuts": [
@@ -222,7 +228,7 @@
           ]
         },
         {
-          "say": "그런데 키우기 전에, 먼저 반대쪽으로 돌려 보겠습니다. 맨 아래까지.",
+          "say": "그런데 키우기 전에 먼저 반대쪽으로 돌려 보겠습니다. 맨 아래까지.",
           "image": "File:Mixing desk (5212590632).jpg",
           "where": "볼륨 손잡이",
           "cuts": [
@@ -233,7 +239,7 @@
           ]
         },
         {
-          "say": "마이너스 24.9데시벨. 미국의 한 연구소 안에 있는, 세상에서 가장 조용한 방입니다. 2021년에 잰 기네스 기록이죠.",
+          "say": "마이너스 24.9데시벨. 미국의 한 연구소 안에 있는 세상에서 가장 조용한 방입니다. 2021년에 잰 기네스 기록이죠.",
           "image": "File:ANECHOIC FACILITY - NARA - 17425658.jpg",
           "where": "자료 사진 · 무향실 · 미국 항공우주국",
           "cuts": [
@@ -245,7 +251,7 @@
           "step": 0
         },
         {
-          "say": "벽도 천장도, 뾰족한 쐐기로 덮여 있습니다. 여기에 부딪힌 소리는, 쐐기 사이에 갇혀 돌아오지 못합니다.",
+          "say": "벽도 천장도 뾰족한 쐐기로 덮여 있습니다. 여기에 부딪힌 소리는 쐐기 사이에 갇혀 돌아오지 못합니다.",
           "image": "File:NRL-image.webp",
           "where": "자료 사진 · 무향실의 벽",
           "cuts": [
@@ -256,7 +262,7 @@
           ]
         },
         {
-          "say": "손뼉을 쳐 보십시오. 울림이 없습니다. 소리가 손을 떠나자마자, 사라져 버립니다.",
+          "say": "손뼉을 쳐 보십시오. 울림이 없습니다. 소리가 손을 떠나자마자 사라져 버립니다.",
           "image": "File:ANECHOIC CHAMBER - NARA - 17423798.jpg",
           "where": "자료 사진 · 무향실 · 미국 항공우주국",
           "cuts": [
@@ -264,7 +270,9 @@
               "image": "File:ANECHOIC CHAMBER TEST SETUP - NARA - 17444712.jpg",
               "where": "자료 사진 · 무향실 · 미국 항공우주국"
             }
-          ]
+          ],
+          "punch": "울림이 없다",
+          "punchAt": "울림이"
         },
         {
           "say": "문이 닫히고 잠시 뒤, 이상한 소리가 들려옵니다. 쿵, 쿵. 당신의 심장입니다.",
@@ -275,7 +283,9 @@
               "image": "File:Disaparating... (2533327528).jpg",
               "where": "밤하늘"
             }
-          ]
+          ],
+          "punch": "당신의 심장",
+          "punchAt": "당신의 심장"
         },
         {
           "say": "숨이 드나드는 소리, 배 속이 꾸르륵거리는 소리까지 들립니다. 세상이 조용해지자, 당신이 가장 시끄러워진 겁니다.",
@@ -305,7 +315,7 @@
           ]
         },
         {
-          "say": "그런데 방에서 나온 그는, 소리가 두 개 들렸다고 말합니다. 높은 소리 하나, 낮은 소리 하나.",
+          "say": "그런데 방에서 나온 그는 소리가 두 개 들렸다고 말합니다. 높은 소리 하나, 낮은 소리 하나.",
           "image": "File:Candlelight Piano (40179956).jpeg",
           "where": "피아노",
           "cuts": [
@@ -313,7 +323,9 @@
               "image": "File:BLDG 14 - SHUTTLE TEST - MSC (S72-36803).jpg",
               "where": "자료 사진 · 무향실 · 미국 항공우주국"
             }
-          ]
+          ],
+          "punch": "소리가 두 개?",
+          "punchAt": "소리가 두"
         },
         {
           "say": "기술자는 낮은 소리가 피가 도는 소리라고 알려 줬다고 하죠. 살아 있는 한, 사람은 침묵을 들을 수 없었던 겁니다.",
@@ -327,7 +339,7 @@
           ]
         },
         {
-          "say": "이듬해 그는 이상한 곡을 발표합니다. 연주자는 피아노 앞에 앉아, 아무것도 치지 않습니다.",
+          "say": "이듬해 그는 이상한 곡을 발표합니다. 연주자는 피아노 앞에 앉아, 아무것도 치지 않습니다. 돈을 낸 관객들은 어떤 표정이었을까요?",
           "image": "File:178 365 - Piano (3042002533).jpg",
           "where": "피아노",
           "cuts": [
@@ -335,10 +347,12 @@
               "image": "File:Demolition of upright Knabe piano top panel removed.JPG",
               "where": "피아노"
             }
-          ]
+          ],
+          "punch": "아무것도 안 친다",
+          "punchAt": "아무것도"
         },
         {
-          "say": "4분 33초. 그 시간 동안 객석에 들린 기침 소리와 빗소리가, 바로 음악이었습니다.",
+          "say": "4분 33초. 그 시간 동안 객석에 들린 기침 소리와 빗소리가 바로 음악이었습니다.",
           "image": "File:Clavier clavinova.jpg",
           "where": "피아노",
           "cuts": [
@@ -355,7 +369,7 @@
           "step": 1
         },
         {
-          "say": "영이라고 해서, 소리가 없는 게 아닙니다. 건강한 젊은 귀가 겨우 알아채는, 가장 작은 소리죠.",
+          "say": "영이라고 해서 소리가 없는 게 아닙니다. 건강한 젊은 귀가 겨우 알아채는 가장 작은 소리죠.",
           "image": "File:New Born Hearing Test 160823-F-VS498-002.jpg",
           "where": "갓난아기의 청력 검사",
           "cuts": [
@@ -377,7 +391,7 @@
           ]
         },
         {
-          "say": "훨씬 작습니다. 원자 하나의 크기만큼도, 움직이지 않는 것으로 알려져 있습니다.",
+          "say": "훨씬 작습니다. 원자 하나의 크기만큼도 움직이지 않는 것으로 알려져 있습니다.",
           "image": "File:Atomic Force Microscopy (AFM) tip attached to a tuning fork.jpg",
           "where": "자료 사진 · 소리굽쇠 끝",
           "cuts": [
@@ -385,10 +399,12 @@
               "image": "File:500px photo (92505779).jpeg",
               "where": "물방울"
             }
-          ]
+          ],
+          "punch": "원자보다 작게",
+          "punchAt": "원자 하나"
         },
         {
-          "say": "당신의 귀는 그 떨림을 알아챕니다. 조금만 더 예민했다면, 공기 알갱이끼리 부딪히는 소리까지 들렸을지 모릅니다.",
+          "say": "당신의 귀는 그 떨림을 알아챕니다. 조금만 더 예민했다면 공기 알갱이끼리 부딪히는 소리까지 들렸을지 모릅니다.",
           "image": "File:Hearing exam 140517-Z-ME883-008.jpg",
           "where": "청력 검사",
           "cuts": [
@@ -404,7 +420,7 @@
       "title": "공기를 흔드는 일",
       "lines": [
         {
-          "say": "여기서 소리의 정체를 알고 가야 합니다. 소리는, 공기가 밀렸다가 당겨지는 일입니다.",
+          "say": "여기서 소리의 정체를 알고 가야 합니다. 소리는 공기가 밀렸다가 당겨지는 일입니다.",
           "image": "File:A tuning fork placed on sheet music 2.jpg",
           "where": "소리굽쇠",
           "cuts": [
@@ -415,7 +431,7 @@
           ]
         },
         {
-          "say": "밀면 공기가 빽빽해지고, 당기면 헐거워집니다. 그게 물결처럼 퍼져서, 당신의 귀에 닿는 거죠.",
+          "say": "밀면 공기가 빽빽해지고, 당기면 헐거워집니다. 그게 물결처럼 퍼져서 당신의 귀에 닿는 거죠.",
           "image": "File:Column (86941171).jpeg",
           "where": "물방울",
           "cuts": [
@@ -434,7 +450,9 @@
               "image": "File:Brighton Pier before sunset (16692903318).jpg",
               "where": "물결"
             }
-          ]
+          ],
+          "punch": "당기는 쪽!",
+          "punchAt": "당기는 쪽"
         },
         {
           "say": "60데시벨. 마주 앉은 사람의 말소리입니다.",
@@ -443,7 +461,7 @@
           "step": 2
         },
         {
-          "say": "이 소리가 공기를 얼마나 흔들까요? 당신을 누르고 있는 공기의 무게에 비하면, 5백만분의 1입니다.",
+          "say": "이 소리가 공기를 얼마나 흔들까요? 당신을 누르고 있는 공기의 무게에 비하면 5백만분의 1입니다.",
           "image": "File:Telling Secrets (Unsplash).jpg",
           "where": "귓속말",
           "cuts": [
@@ -454,7 +472,7 @@
           ]
         },
         {
-          "say": "사랑한다는 말도, 미안하다는 말도, 고작 그만큼의 흔들림이었습니다. 그런데 그걸로 사람이 웃고, 울죠.",
+          "say": "사랑한다는 말도 미안하다는 말도 고작 그만큼의 흔들림이었습니다. 그런데 그걸로 사람이 웃고, 울죠.",
           "image": "File:Baby Bear (55142474).jpeg",
           "where": "잠든 아기",
           "cuts": [
@@ -465,7 +483,7 @@
           ]
         },
         {
-          "say": "데시벨은 조금 이상한 자입니다. 눈금이 20 올라갈 때마다, 공기를 흔드는 힘은 10배가 됩니다.",
+          "say": "데시벨은 조금 이상한 자입니다. 눈금이 20 올라갈 때마다 공기를 흔드는 힘은 10배가 됩니다.",
           "image": "File:NOISE METER, HELD AT LOGAN AIRPORT END OF NEPTUNE ROAD RECORDS OVER 86 DECIBELS - NARA - 548450.jpg",
           "where": "소음 측정기 · 미국 공항 옆",
           "cuts": [
@@ -473,10 +491,12 @@
               "image": "File:Onderzoek geluidsinstallatie Tweede Kamer, Bestanddeelnr 934-1014.jpg",
               "where": "소음 측정기 · 네덜란드"
             }
-          ]
+          ],
+          "punch": "20마다 10배",
+          "punchAt": "10배가"
         },
         {
-          "say": "그러니까 두 번 오르면 백 배, 세 번 오르면 천 배죠. 손잡이를 조금만 돌려도, 세상이 확 달라지는 겁니다.",
+          "say": "그러니까 두 번 오르면 백 배, 세 번 오르면 천 배죠. 손잡이를 조금만 돌려도 세상이 확 달라지는 겁니다. 볼륨 버튼이 갑자기 무거워집니다.",
           "image": "File:Flickr - europeanpeoplesparty - EPP Congress Warsaw (412).jpg",
           "where": "볼륨 손잡이",
           "cuts": [
@@ -492,7 +512,7 @@
       "title": "하루에 노래 네 곡",
       "lines": [
         {
-          "say": "손잡이를 조금 더 돌립니다. 방 안에, 꽉 막힌 도로의 소음이 쏟아져 들어옵니다.",
+          "say": "손잡이를 조금 더 돌립니다. 방 안에 꽉 막힌 도로의 소음이 쏟아져 들어옵니다.",
           "image": "File:History of shum in Moscow 03.jpg",
           "where": "거리 소음 측정 · 옛 모스크바",
           "cuts": [
@@ -503,7 +523,7 @@
           ]
         },
         {
-          "say": "85데시벨. 아프지도 않고, 참을 만합니다. 그런데 여기서부터, 보이지 않는 시계가 돌기 시작합니다.",
+          "say": "85데시벨. 아프지도 않고, 참을 만합니다. 그런데 여기서부터 보이지 않는 시계가 돌기 시작합니다.",
           "image": "File:Minister Westerterp stelt geluidsmeetauto op startbaan bij Schiphol in gebruik, Bestanddeelnr 927-0778.jpg",
           "where": "소음 측정기 · 네덜란드",
           "cuts": [
@@ -515,7 +535,7 @@
           "step": 3
         },
         {
-          "say": "이 소리를 하루 여덟 시간 넘게 들으면, 귀가 다치기 시작할 수 있습니다. 미국의 안전 연구소가 정한 선이죠.",
+          "say": "이 소리를 하루 여덟 시간 넘게 들으면 귀가 다치기 시작할 수 있습니다. 미국의 안전 연구소가 정한 선이죠.",
           "image": "File:NIOSHSLM Calibration.jpg",
           "where": "소음 측정 앱",
           "cuts": [
@@ -526,7 +546,7 @@
           ]
         },
         {
-          "say": "그리고 눈금이 3 올라갈 때마다, 버틸 수 있는 시간은 절반으로 줄어듭니다.",
+          "say": "그리고 눈금이 3 올라갈 때마다 버틸 수 있는 시간은 절반으로 줄어듭니다.",
           "image": "File:Ear Plugs IMG 1029.JPG",
           "where": "귀마개 파는 진열대",
           "cuts": [
@@ -534,10 +554,12 @@
               "image": "File:Cizek MG27.JPG",
               "where": "스피커"
             }
-          ]
+          ],
+          "punch": "3마다 절반",
+          "punchAt": "절반으로"
         },
         {
-          "say": "100데시벨이면 하루 15분입니다. 신나는 공연장 앞자리라면, 노래 네 곡이면 끝나는 거죠.",
+          "say": "100데시벨이면 하루 15분입니다. 신나는 공연장 앞자리라면 노래 네 곡이면 끝나는 거죠. 앙코르는 어쩌죠?",
           "image": "File:Tonhalle Munich Concert 2010.jpg",
           "where": "공연장",
           "cuts": [
@@ -553,7 +575,7 @@
           }
         },
         {
-          "say": "귓속에는 소리를 받아 내는 작은 털 세포들이 있습니다. 큰 소리는 이 털을, 폭풍 속의 갈대처럼 눕혀 버립니다.",
+          "say": "귓속에는 소리를 받아 내는 작은 털 세포들이 있습니다. 큰 소리는 이 털을 폭풍 속의 갈대처럼 눕혀 버립니다.",
           "image": "File:Cocléa.png",
           "where": "귀의 구조",
           "cuts": [
@@ -564,7 +586,7 @@
           ]
         },
         {
-          "say": "새는 이 세포가 죽어도 다시 자랍니다. 개구리도 그렇죠. 그런데 사람은, 다시 자라지 않습니다.",
+          "say": "새는 이 세포가 죽어도 다시 자랍니다. 개구리도 그렇죠. 그런데 사람은 다시 자라지 않습니다.",
           "image": "File:Blue Grass Chemical Agent-Destruction Pilot Plant Medical Facility (40471812514).jpg",
           "where": "청력 검사",
           "cuts": [
@@ -572,7 +594,9 @@
               "image": "File:Hearing exam 140517-Z-ME883-008.jpg",
               "where": "청력 검사"
             }
-          ]
+          ],
+          "punch": "다시 안 자란다",
+          "punchAt": "다시 자라지 않습니다"
         },
         {
           "say": "공연이 끝난 밤, 귀에서 삐 소리가 난 적이 있으십니까? 그건 귀가 보내는 경고였습니다.",
@@ -583,7 +607,9 @@
               "image": "File:Car Audio.jpg",
               "where": "스피커"
             }
-          ]
+          ],
+          "punch": "귀가 보낸 경고",
+          "punchAt": "귀가 보내는"
         }
       ]
     },
@@ -602,7 +628,7 @@
           ]
         },
         {
-          "say": "부부젤라입니다. 길쭉한 플라스틱 나팔 하나인데, 학자들이 나팔 입구에서 소리를 재 보고 깜짝 놀랍니다.",
+          "say": "부부젤라입니다. 길쭉한 플라스틱 나팔 하나인데 학자들이 나팔 입구에서 소리를 재 보고 깜짝 놀랍니다.",
           "image": "File:Party in streets of Johannesburg before start of World Cup 2010-06-09 4.jpg",
           "where": "부부젤라를 부는 사람들 · 2010년",
           "cuts": [
@@ -630,7 +656,7 @@
           ]
         },
         {
-          "say": "그런데 소리가 이만큼 커지면, 물건도 건드리기 시작합니다.",
+          "say": "그런데 소리가 이만큼 커지면 물건도 건드리기 시작합니다.",
           "image": "File:KEF B110 - magnet (9280994981).jpg",
           "where": "스피커",
           "cuts": [
@@ -652,7 +678,7 @@
           ]
         },
         {
-          "say": "낮고 굵은 소리를 불꽃에 쏘자, 불이 꺼져 버렸습니다. 소리가 불꽃 둘레의 산소를 밀어낸 겁니다.",
+          "say": "낮고 굵은 소리를 불꽃에 쏘자, 불이 꺼져 버렸습니다. 소리가 불꽃 둘레의 산소를 밀어낸 겁니다. 소방관이 스피커를 메고 오는 날이 올까요?",
           "image": "File:2016-366-364 It's All Light By Me (31165574673).jpg",
           "where": "촛불",
           "cuts": [
@@ -660,10 +686,12 @@
               "image": "File:A candle for a wish come true (39727960232).jpg",
               "where": "촛불"
             }
-          ]
+          ],
+          "punch": "소리로 불을 껐다",
+          "punchAt": "불이 꺼져"
         },
         {
-          "say": "소리는 물건을 띄울 수도 있습니다. 위와 아래에서 마주 쏘면, 물결이 겹쳐 제자리에 멈춘 자리가 생기거든요.",
+          "say": "소리는 물건을 띄울 수도 있습니다. 위와 아래에서 마주 쏘면 물결이 겹쳐 제자리에 멈춘 자리가 생기거든요.",
           "image": "File:TinyLev Acoustic Levitator Diagram.jpg",
           "where": "소리로 물체를 띄우는 장치",
           "cuts": [
@@ -674,7 +702,7 @@
           ]
         },
         {
-          "say": "거기에 물방울을 놓으면, 이렇게 둥둥 떠오릅니다. 줄도 없고, 자석도 없습니다.",
+          "say": "거기에 물방울을 놓으면 이렇게 둥둥 떠오릅니다. 줄도 없고, 자석도 없습니다.",
           "image": "File:October 19, 2012- Acoustic Levitation for Medicine (8125198677).jpg",
           "where": "소리로 공중에 뜬 물방울",
           "cuts": [
@@ -682,10 +710,12 @@
               "image": "File:Coro coro coron ♪ - Flickr - yugoQ.jpg",
               "where": "물방울"
             }
-          ]
+          ],
+          "punch": "줄도 자석도 없다",
+          "punchAt": "줄도"
         },
         {
-          "say": "과학자들은 이 방법으로 약을 만듭니다. 그릇에 닿지 않은 약은, 몸에 더 잘 스며드니까요. 소리가 그릇이 된 겁니다.",
+          "say": "과학자들은 이 방법으로 약을 만듭니다. 그릇에 닿지 않은 약은 몸에 더 잘 스며드니까요. 소리가 그릇이 된 겁니다.",
           "image": "File:- panoramio (3000).jpg",
           "where": "물방울",
           "cuts": [
@@ -701,7 +731,7 @@
       "title": "지구에서 가장 시끄러운 일터",
       "lines": [
         {
-          "say": "이제 바다로 나가 보겠습니다. 당신이 서 있는 곳은, 항공모함의 갑판입니다.",
+          "say": "이제 바다로 나가 보겠습니다. 당신이 서 있는 곳은 항공모함의 갑판입니다.",
           "image": "File:151129-N-QD363-677 (24152437053).jpg",
           "where": "항공모함 갑판",
           "cuts": [
@@ -712,7 +742,7 @@
           ]
         },
         {
-          "say": "150데시벨. 전투기가 바로 옆에서, 엔진을 끝까지 올립니다.",
+          "say": "150데시벨. 전투기가 바로 옆에서 엔진을 끝까지 올립니다.",
           "image": "File:A U.S. Navy F-A-18C Hornet aircraft assigned to Strike Fighter Squadron (VFA) 83 launches from the flight deck of the aircraft carrier USS Dwight D. Eisenhower (CVN 69) May 8, 2013, in the Arabian Sea 130508-N-XQ474-092.jpg",
           "where": "항공모함 갑판",
           "step": 5
@@ -737,10 +767,12 @@
               "image": "File:A-7E VA-66 after landing on USS Eisenhower 1980.JPEG",
               "where": "항공모함 갑판"
             }
-          ]
+          ],
+          "punch": "두 겹도 모자란다",
+          "punchAt": "그래도 모자"
         },
         {
-          "say": "두 겹이 막아 주는 건 30데시벨쯤. 남은 소리만 해도, 여전히 공연장보다 큽니다.",
+          "say": "두 겹이 막아 주는 건 30데시벨쯤. 남은 소리만 해도 여전히 공연장보다 큽니다.",
           "image": "File:AN EA-6B lands approaches USS Dwight D. Eisenhower..jpg",
           "where": "항공모함 갑판",
           "cuts": [
@@ -751,7 +783,7 @@
           ]
         },
         {
-          "say": "그래서 여기서는 아무도 말하지 않습니다. 옷 색깔로 맡은 일을 알아보고, 손짓으로 비행기를 움직입니다.",
+          "say": "그래서 여기서는 아무도 말하지 않습니다. 옷 색깔로 맡은 일을 알아보고, 손짓으로 비행기를 움직입니다. 여기서는 전화가 와도 소용없겠죠.",
           "image": "File:Defense.gov News Photo 110606-N-AV746-450 - Petty Officer 3rd Class Patrick Wight signals to the pilots of an F A-18 aircraft before launching off the flight deck of the aircraft carrier USS.jpg",
           "where": "항공모함 갑판",
           "cuts": [
@@ -762,7 +794,7 @@
           ]
         },
         {
-          "say": "노란 옷이 팔을 들면, 수십 톤짜리 전투기가 멈춥니다. 세상에서 가장 시끄러운 곳은, 가장 말이 없는 곳이었습니다.",
+          "say": "노란 옷이 팔을 들면 수십 톤짜리 전투기가 멈춥니다. 세상에서 가장 시끄러운 곳은 가장 말이 없는 곳이었습니다.",
           "image": "File:A U.S. Navy F-A-18C Hornet aircraft attached to Strike Fighter Squadron (VFA) 83 performs an arrested recovery on the flight deck of the aircraft carrier USS Dwight D. Eisenhower (CVN 69) in the U.S. 5th Fleet 130608-N-XQ474-046.jpg",
           "where": "항공모함 갑판",
           "cuts": [
@@ -770,10 +802,12 @@
               "image": "File:A U.S. Navy F-A-18 landing aboard the aircraft carrier USS Dwight D. Eisenhower (130318-N-GC639-018 (8577841614)).jpg",
               "where": "항공모함 갑판"
             }
-          ]
+          ],
+          "punch": "가장 말 없는 곳",
+          "punchAt": "가장 말이"
         },
         {
-          "say": "하지만 이 갑판보다 더 큰 소리를, 일부러 만드는 방이 있습니다.",
+          "say": "하지만 이 갑판보다 더 큰 소리를 일부러 만드는 방이 있습니다.",
           "image": "File:160205-N-BH414-084 (24802604862).jpg",
           "where": "항공모함 갑판",
           "cuts": [
@@ -800,7 +834,7 @@
           ]
         },
         {
-          "say": "163데시벨. 우주선을 시험하는 방 가운데, 세계에서 가장 강력한 소리를 내는 곳입니다.",
+          "say": "163데시벨. 우주선을 시험하는 방 가운데 세계에서 가장 강력한 소리를 내는 곳입니다.",
           "image": "File:Lori Garver at Glenn with Falcon 9 fairing.jpg",
           "where": "미국 항공우주국의 음향 시험실",
           "cuts": [
@@ -812,18 +846,18 @@
           "step": 6
         },
         {
-          "say": "안에는 숨 쉴 공기조차 없습니다. 거대한 나팔들을 울리는 질소로, 방을 가득 채우거든요.",
+          "say": "안에는 숨 쉴 공기조차 없습니다. 거대한 나팔들을 울리는 질소로 방을 가득 채우거든요.",
           "image": "File:RRSpeyturbine.JPG",
           "where": "제트 엔진 안쪽",
           "cuts": [
             {
-              "image": "File:HD.6B.701 (10348295326).jpg",
-              "where": "진공 실험 장치"
+              "image": "File:Igniting readiness in the engine test cell (9255819).jpg",
+              "where": "제트 엔진 시험"
             }
           ]
         },
         {
-          "say": "이보다 조금 작은 방이 유럽에도 있습니다. 유럽우주국은 그 방을 이렇게 소개하죠. 최대로 틀면, 살아남을 사람이 없다고.",
+          "say": "이보다 조금 작은 방이 유럽에도 있습니다. 유럽우주국은 그 방을 이렇게 소개하죠. 최대로 틀면 살아남을 사람이 없다고. 안내문치고는 너무 솔직합니다.",
           "image": "File:JPL aerodynamic noise facility 383-5765ac.jpg",
           "where": "자료 사진 · 무향실 · 미국 항공우주국",
           "cuts": [
@@ -831,7 +865,9 @@
               "image": "File:Afterburner Eurojet EJ200 turbofan engine for Eurofighter Typhoon ILA Berlin 2016 01.jpg",
               "where": "제트 엔진 안쪽"
             }
-          ]
+          ],
+          "punch": "살아남지 못한다",
+          "punchAt": "살아남을"
         },
         {
           "say": "이 방에 들어가는 건, 우주선입니다. 왜 멀쩡한 우주선에 소리를 퍼부을까요?",
@@ -875,7 +911,9 @@
               "image": "File:Apollo 17 Night Launch - GPN-2000-001150.jpg",
               "where": "아폴로 우주선을 실은 새턴 5"
             }
-          ]
+          ],
+          "punch": "소문은 거짓",
+          "punchAt": "거짓"
         },
         {
           "say": "하지만 진짜로 부서진 적은 있습니다. 1981년, 첫 우주왕복선이 떠오르던 순간입니다.",
@@ -911,7 +949,7 @@
           ]
         },
         {
-          "say": "불을 끄려는 게 아닙니다. 소리를 끄려는 겁니다. 물방울들이, 로켓의 비명을 삼켜 주는 거죠.",
+          "say": "불을 끄려는 게 아닙니다. 소리를 끄려는 겁니다. 물방울들이 로켓의 비명을 삼켜 주는 거죠.",
           "image": "File:Artemis II Rainbird Testing (KSC-20210324-PH-JBS01 0098).jpg",
           "where": "발사대의 물 뿌리기 시험",
           "cuts": [
@@ -919,7 +957,9 @@
               "image": "File:S81-28974.jpg",
               "where": "발사대의 새벽"
             }
-          ]
+          ],
+          "punch": "소리를 끄는 물",
+          "punchAt": "소리를 끄려는"
         },
         {
           "say": "여기까지가 사람이 만든 소리입니다. 이제, 지구가 낸 소리를 들어 볼 차례입니다.",
@@ -962,10 +1002,12 @@
         {
           "say": "오전 10시 2분. 섬이 터집니다.",
           "image": "File:De Krakatau weer actief, Bestanddeelnr 505057 021.tif",
-          "where": "다시 깨어난 크라카타우 · 20세기"
+          "where": "다시 깨어난 크라카타우 · 20세기",
+          "punch": "섬이 터진다",
+          "punchAt": "섬이"
         },
         {
-          "say": "선원들 절반이 넘게, 그 자리에서 고막이 터졌습니다. 선장은 일지에 적었습니다. 심판의 날이 온 것이 틀림없다고.",
+          "say": "선원들 절반이 넘게 그 자리에서 고막이 터졌습니다. 선장은 일지에 적었습니다. 심판의 날이 온 것이 틀림없다고.",
           "image": "File:Uitbarsting van de Krakatau in de straat tussen Sumatra en Java, KITLV 403242.tiff",
           "where": "크라카타우의 연기 · 1928년 무렵",
           "cuts": [
@@ -976,7 +1018,7 @@
           ]
         },
         {
-          "say": "그 소리는 바다를 건너 달려갑니다. 160킬로미터 떨어진 도시의 가스 공장에서, 압력계 바늘이 튀어 올랐습니다.",
+          "say": "그 소리는 바다를 건너 달려갑니다. 160킬로미터 떨어진 도시의 가스 공장에서 압력계 바늘이 튀어 올랐습니다.",
           "image": "File:AMH-7978-KB View of Batavia.jpg",
           "where": "바타비아 · 옛 그림",
           "cuts": [
@@ -1010,7 +1052,7 @@
           ]
         },
         {
-          "say": "경찰서장이 먼바다에서 울리는 대포 소리를 듣습니다. 근처의 배가 쏜 줄 알았죠. 하지만 바다에는, 아무도 없었습니다.",
+          "say": "경찰서장이 먼바다에서 울리는 대포 소리를 듣습니다. 근처의 배가 쏜 줄 알았죠. 하지만 바다에는 아무도 없었습니다.",
           "image": "File:Rodrigues Island, Mauritius-17May2004 (4).jpg",
           "where": "로드리게스섬",
           "cuts": [
@@ -1018,10 +1060,12 @@
               "image": "File:Rodrigues Island, Mauritius-17May2004.jpg",
               "where": "로드리게스섬"
             }
-          ]
+          ],
+          "punch": "아무도 없었다",
+          "punchAt": "아무도"
         },
         {
-          "say": "섬과 화산 사이는 4,800킬로미터. 인도 뉴델리에서 난 소리를, 서울에서 들은 셈입니다.",
+          "say": "섬과 화산 사이는 4,800킬로미터. 인도 뉴델리에서 난 소리를 서울에서 들은 셈입니다. 저라면 잘못 들은 줄 알았을 겁니다.",
           "image": "File:Rodrigues Island, Mauritius-17May2004 (5).jpg",
           "where": "로드리게스섬",
           "cuts": [
@@ -1037,7 +1081,7 @@
           }
         },
         {
-          "say": "그 뒤로는 귀에 들리지 않았습니다. 하지만 파도는 계속 달렸습니다. 온 세계의 기압계가, 차례로 움찔했죠.",
+          "say": "그 뒤로는 귀에 들리지 않았습니다. 하지만 파도는 계속 달렸습니다. 온 세계의 기압계가 차례로 움찔했죠.",
           "image": "File:Barograph (France, 1930).jpg",
           "where": "기압을 적는 기계",
           "cuts": [
@@ -1048,7 +1092,7 @@
           ]
         },
         {
-          "say": "그리고 하루하고 반쯤 지나, 바늘이 또 움찔합니다. 같은 파도가, 지구를 한 바퀴 돌아온 겁니다. 서너 바퀴나 돌았죠.",
+          "say": "그리고 하루하고 반쯤 지나, 바늘이 또 움찔합니다. 같은 파도가 지구를 한 바퀴 돌아온 겁니다. 서너 바퀴나 돌았죠.",
           "image": "File:Handbook of Meteorology-223.jpg",
           "where": "기압을 적는 기계",
           "cuts": [
@@ -1056,7 +1100,9 @@
               "image": "File:Fizfak MPGU - 2026-09 - p02.jpg",
               "where": "기압을 적는 기계"
             }
-          ]
+          ],
+          "punch": "지구 한 바퀴",
+          "punchAt": "지구를 한"
         },
         {
           "say": "그날 3만 6천 명이 넘게 목숨을 잃었습니다. 대부분은 소리가 아니라, 뒤따라온 해일 때문이었습니다.",
@@ -1070,7 +1116,7 @@
           ]
         },
         {
-          "say": "2022년, 남태평양 통가의 바다 밑 화산이 터졌을 때도 그랬습니다. 만 킬로미터 떨어진 알래스카에서, 쿵 하는 소리가 들렸습니다.",
+          "say": "2022년, 남태평양 통가의 바다 밑 화산이 터졌을 때도 그랬습니다. 만 킬로미터 떨어진 알래스카에서 쿵 하는 소리가 들렸습니다.",
           "image": "File:How NASA Sees the Life Cycle of Volcanic Island Hunga Tonga-Hunga Ha’apai (SVS14214).png",
           "where": "통가 해저 화산 · 2022년",
           "cuts": [
@@ -1108,18 +1154,20 @@
           ]
         },
         {
-          "say": "미는 쪽은 얼마든지 더 밀 수 있습니다. 문제는 당기는 쪽입니다. 당길 때마다, 공기가 점점 비어 갑니다.",
-          "image": "File:HD.6B.701 (10348295326).jpg",
-          "where": "진공 실험 장치",
+          "say": "미는 쪽은 얼마든지 더 밀 수 있습니다. 문제는 당기는 쪽입니다. 당길 때마다 공기가 점점 비어 갑니다.",
+          "image": "File:Pratt & Whitney F100 F-15 engine undergoing testing.jpg",
+          "where": "제트 엔진 시험",
           "cuts": [
             {
               "image": "File:Ion Beam - GPN-2000-000383.jpg",
               "where": "진공 실험 장치"
             }
-          ]
+          ],
+          "punch": "공기가 비어 간다",
+          "punchAt": "공기가 점점"
         },
         {
-          "say": "194데시벨. 밀 때는 공기가 두 배로 빽빽해지고, 당길 때는, 공기가 하나도 남지 않습니다.",
+          "say": "194데시벨. 밀 때는 공기가 두 배로 빽빽해지고, 당길 때는 공기가 하나도 남지 않습니다.",
           "image": "File:B-1B Breaking the sound barrier.jpg",
           "where": "음속 근처의 전투기",
           "cuts": [
@@ -1131,7 +1179,7 @@
           "step": 8
         },
         {
-          "say": "진공입니다. 없는 공기를, 더 당길 수는 없습니다. 그래서 여기가, 지구의 공기가 낼 수 있는 소리의 끝입니다.",
+          "say": "진공입니다. 없는 공기를 더 당길 수는 없습니다. 그래서 여기가 지구의 공기가 낼 수 있는 소리의 끝입니다. 손잡이는 아직 남았는데 말이죠.",
           "image": "File:2011 10 STG-Triebwerk.jpg",
           "where": "진공 실험 장치",
           "cuts": [
@@ -1147,7 +1195,7 @@
           }
         },
         {
-          "say": "이상하지 않습니까? 세상에서 가장 큰 소리를 만들었더니, 그 절반이 텅 빈 진공이었습니다.",
+          "say": "이상하지 않습니까? 세상에서 가장 큰 소리를 만들었더니 그 절반이 텅 빈 진공이었습니다.",
           "image": "File:Deep Impact HRI tests.jpg",
           "where": "진공 실험 장치",
           "cuts": [
@@ -1155,7 +1203,9 @@
               "image": "File:Blast-wave.png",
               "where": "폭발로 생긴 충격파"
             }
-          ]
+          ],
+          "punch": "절반이 진공",
+          "punchAt": "그 절반이"
         },
         {
           "say": "그럼 손잡이를 더 돌리면 어떻게 될까요? 손잡이는 돌아갑니다. 그런데 나오는 건, 이제 소리가 아닙니다.",
@@ -1169,7 +1219,7 @@
           ]
         },
         {
-          "say": "소리는 공기를 흔들고 지나갑니다. 공기는 잠깐 떨다가, 제자리로 돌아오죠.",
+          "say": "소리는 공기를 흔들고 지나갑니다. 공기는 잠깐 떨다가 제자리로 돌아오죠.",
           "image": "File:Derek Torsani 2017 (Unsplash).jpg",
           "where": "물결",
           "cuts": [
@@ -1180,7 +1230,7 @@
           ]
         },
         {
-          "say": "하지만 이건 돌아오지 않습니다. 공기를 벽처럼 뭉쳐서, 통째로 밀고 나갑니다. 소리보다 빠르게.",
+          "say": "하지만 이건 돌아오지 않습니다. 공기를 벽처럼 뭉쳐서 통째로 밀고 나갑니다. 소리보다 빠르게.",
           "image": "File:ARC-1958-A-23753.jpg",
           "where": "충격파 실험 사진",
           "cuts": [
@@ -1191,12 +1241,14 @@
           ]
         },
         {
-          "say": "충격파입니다. 소리가, 주먹이 된 겁니다.",
+          "say": "충격파입니다. 소리가 주먹이 된 겁니다.",
           "image": "File:Schilieren of F11F-1 Tiger at Mach 1 (ARC-1965-A-34009-2).jpg",
-          "where": "충격파 실험 사진"
+          "where": "충격파 실험 사진",
+          "punch": "소리가 주먹으로",
+          "punchAt": "주먹이"
         },
         {
-          "say": "전투기가 소리보다 빨리 날 때도 이 벽이 생깁니다. 사진 속의 이 선들이, 바로 뭉쳐진 공기입니다.",
+          "say": "전투기가 소리보다 빨리 날 때도 이 벽이 생깁니다. 사진 속의 이 선들이 바로 뭉쳐진 공기입니다.",
           "image": "File:F4 p4 red planedrop.jpg",
           "where": "전투기의 충격파",
           "cuts": [
@@ -1231,10 +1283,12 @@
               "image": "File:Disaparating... (2533327528).jpg",
               "where": "밤하늘"
             }
-          ]
+          ],
+          "punch": "그런데 조용하다",
+          "punchAt": "아무 소리도"
         },
         {
-          "say": "빛은 순식간에 닿지만, 소리는 걸어서 오는 것과 같습니다. 도시는 2분 넘게, 조용했습니다.",
+          "say": "빛은 순식간에 닿지만, 소리는 걸어서 오는 것과 같습니다. 도시는 2분 넘게 조용했습니다.",
           "image": "File:Sunset Thunderstorm (53721202248).jpg",
           "where": "번개",
           "cuts": [
@@ -1245,7 +1299,7 @@
           ]
         },
         {
-          "say": "무슨 일인지 궁금해지기에, 충분한 시간이죠. 당신이라면 어떻게 하셨겠습니까? 아마, 창가로 갔을 겁니다.",
+          "say": "무슨 일인지 궁금해지기에 충분한 시간이죠. 당신이라면 어떻게 하셨겠습니까? 아마, 창가로 갔을 겁니다.",
           "image": "File:Abandoned Art School 36 (6342374315).jpg",
           "where": "자료 사진 · 깨진 창문",
           "cuts": [
@@ -1256,7 +1310,7 @@
           ]
         },
         {
-          "say": "그때 충격파가 도착합니다. 온 도시의 유리창이, 한꺼번에 안쪽으로 터졌습니다.",
+          "say": "그때 충격파가 도착합니다. 온 도시의 유리창이 한꺼번에 안쪽으로 터졌습니다.",
           "image": "File:B-52 pilot’s window damaged by a SA-2 missile fragment.jpg",
           "where": "자료 사진 · 깨진 창문",
           "cuts": [
@@ -1278,7 +1332,7 @@
           ]
         },
         {
-          "say": "그러니 이것만은 기억해 두십시오. 하늘이 소리 없이 번쩍이면, 창문에서 물러나야 합니다. 소리는, 아직 오는 중입니다.",
+          "say": "그러니 이것만은 기억해 두십시오. 하늘이 소리 없이 번쩍이면 창문에서 물러나야 합니다. 소리는 아직 오는 중입니다.",
           "image": "File:Agathla Peak1.jpg",
           "where": "번개",
           "cuts": [
@@ -1286,7 +1340,9 @@
               "image": "File:Bullet holes in Nablus 014 - Aug 2011.jpg",
               "where": "자료 사진 · 깨진 창문"
             }
-          ]
+          ],
+          "punch": "창문에서 물러나라",
+          "punchAt": "창문에서"
         }
       ]
     },
@@ -1294,18 +1350,18 @@
       "title": "우주에서 가장 오래된 소리",
       "lines": [
         {
-          "say": "마지막으로, 손잡이를 쥔 채 우주로 나가 보겠습니다. 우주에는 공기가 없으니, 소리도 없다고 배웠을 겁니다.",
+          "say": "마지막으로 손잡이를 쥔 채 우주로 나가 보겠습니다. 우주에는 공기가 없으니 소리도 없다고 배웠을 겁니다.",
           "image": "File:ALOTS image of Apollo 11 S-IC separation.jpg",
           "where": "아폴로 우주선을 실은 새턴 5",
           "cuts": [
             {
               "image": "File:A fresh look at a classic deep field (potm2507a).tiff",
-              "where": "허블이 찍은 먼 은하들"
+              "where": "먼 은하들 · 제임스 웹 망원경"
             }
           ]
         },
         {
-          "say": "그런데 2003년, 찬드라 망원경이 이상한 물결을 찍습니다. 페르세우스 은하단 한가운데, 거대한 블랙홀에서 퍼져 나오는 물결이었죠.",
+          "say": "그런데 2003년, 찬드라 망원경이 이상한 물결을 찍습니다. 페르세우스 은하단 한가운데 거대한 블랙홀에서 퍼져 나오는 물결이었죠.",
           "image": "File:Chandra Image of Perseus Cluster with Overlay of Low Pressure Region (2005-perseus-more-1 - perseus pressure).tiff",
           "where": "페르세우스 은하단 · 찬드라",
           "cuts": [
@@ -1313,7 +1369,9 @@
               "image": "File:Perseus Cluster- Chandra \"Hears\" a Supermassive Black Hole in Perseus (2003-perseus - perseus xray).tiff",
               "where": "페르세우스 은하단 · 찬드라"
             }
-          ]
+          ],
+          "punch": "블랙홀의 소리",
+          "punchAt": "블랙홀에서"
         },
         {
           "say": "은하 사이를 채운 뜨거운 가스가 있었던 겁니다. 그 가스를 밀고, 당기고, 밀고, 당기고. 소리였습니다.",
@@ -1327,7 +1385,7 @@
           ]
         },
         {
-          "say": "음으로 따지면 시 플랫. 피아노 한가운데 도에서, 57옥타브나 아래입니다. 사람은 절대 들을 수 없는, 낮은 소리죠.",
+          "say": "음으로 따지면 시 플랫. 피아노 한가운데 도에서 57옥타브나 아래입니다. 사람은 절대 들을 수 없는 낮은 소리죠.",
           "image": "File:I Can Play That (6071619867).jpg",
           "where": "피아노",
           "cuts": [
@@ -1338,7 +1396,7 @@
           ]
         },
         {
-          "say": "피아노 전체가 일곱 옥타브 남짓이니까, 건반을 왼쪽으로 일곱 대 넘게 더 이어 붙여야 닿는 음입니다.",
+          "say": "피아노 전체가 일곱 옥타브 남짓이니까, 건반을 왼쪽으로 일곱 대 넘게 더 이어 붙여야 닿는 음입니다. 조율사가 도망갈 겁니다.",
           "image": "File:Demolition of upright Knabe piano top panel removed.JPG",
           "where": "피아노",
           "cuts": [
@@ -1349,7 +1407,7 @@
           ]
         },
         {
-          "say": "더 오래된 소리도 있습니다. 우주가 막 태어났을 때, 세상은 온통 뜨거운 안개였습니다. 그 안개 속을, 소리가 달리고 있었죠.",
+          "say": "더 오래된 소리도 있습니다. 우주가 막 태어났을 때, 세상은 온통 뜨거운 안개였습니다. 그 안개 속을 소리가 달리고 있었죠.",
           "image": "File:Nevado del Huila 23-10-2009 (2).jpg",
           "where": "자료 사진 · 화산 분화",
           "cuts": [
@@ -1368,12 +1426,14 @@
               "image": "File:1 of 3 - Flickr - krossbow.jpg",
               "where": "물결"
             }
-          ]
+          ],
+          "punch": "소리가 굳었다",
+          "punchAt": "굳어"
         },
         {
           "say": "굳은 물결을 따라 물질이 조금 더 모였고, 거기서 은하들이 조금 더 많이 태어났습니다.",
           "image": "File:A fresh look at a classic deep field (potm2507a).tiff",
-          "where": "허블이 찍은 먼 은하들",
+          "where": "먼 은하들 · 제임스 웹 망원경",
           "cuts": [
             {
               "image": "File:14-296-GalaxyClusters-PerseusVirgo-ChandraXRay-20141027.jpg",
@@ -1382,7 +1442,7 @@
           ]
         },
         {
-          "say": "지금도 은하 사이의 거리를 재 보면, 그 소리의 무늬가 남아 있습니다. 간격은 5억 광년쯤.",
+          "say": "지금도 은하 사이의 거리를 재 보면 그 소리의 무늬가 남아 있습니다. 간격은 5억 광년쯤.",
           "image": "File:Chandra Image of Perseus Cluster with Overlay of Low Pressure Region (2005-perseus-more-1 - perseus pressure lines).tiff",
           "where": "페르세우스 은하단 · 찬드라",
           "cuts": [
@@ -1393,9 +1453,9 @@
           ]
         },
         {
-          "say": "소리는 오래전에 멈췄습니다. 그런데 하늘에, 그 모양이 남은 겁니다.",
-          "image": "File:A fresh look at a classic deep field (potm2507a).jpg",
-          "where": "허블이 찍은 먼 은하들",
+          "say": "소리는 오래전에 멈췄습니다. 그런데 하늘에 그 모양이 남은 겁니다.",
+          "image": "File:HST HUDF ACS-WFC3 Image (2012-02-2954).tiff",
+          "where": "먼 은하들 · 허블 망원경",
           "cuts": [
             {
               "image": "File:Chandra Image of Perseus Cluster with Overlay of Low Pressure Region (2005-perseus-more-1 - perseus pressure).tiff",
@@ -1431,7 +1491,7 @@
           ]
         },
         {
-          "say": "쿵, 쿵. 아직 하나가 남아 있습니다. 당신이 태어나기 전부터, 한 번도 멈춘 적 없는 소리.",
+          "say": "쿵, 쿵. 아직 하나가 남아 있습니다. 당신이 태어나기 전부터 한 번도 멈춘 적 없는 소리.",
           "image": "File:Baby Gurr (4245984654).jpg",
           "where": "잠든 아기",
           "cuts": [
@@ -1439,7 +1499,9 @@
               "image": "File:Baby Bear (55142474).jpeg",
               "where": "잠든 아기"
             }
-          ]
+          ],
+          "punch": "아직 하나 남았다",
+          "punchAt": "아직 하나가"
         },
         {
           "say": "끝까지 키워 봤더니, 알게 된 건 이겁니다. 가장 큰 소리의 끝에는 텅 빈 진공이 있었고, 가장 깊은 침묵 속에는, 당신이 있었습니다.",
@@ -1461,10 +1523,11 @@
               "image": "File:A U.S. Navy MH-60S Seahawk helicopter attached to Helicopter Sea Combat Squadron (HSC) 22 unloads ammunition onto the flight deck of the aircraft carrier USS Dwight D. Eisenhower (CVN 69) in the Atlantic Ocean 130806-N-FI568-009.jpg",
               "where": "항공모함 갑판"
             }
-          ]
+          ],
+          "punch": "어디서 멈출까요?"
         },
         {
-          "say": "다음에는 속도를 끝까지 올려 보겠습니다. 어느 선을 넘으면, 시간이 이상해지기 시작합니다.",
+          "say": "다음에는 속도를 끝까지 올려 보겠습니다. 어느 선을 넘으면 시간이 이상해지기 시작합니다.",
           "image": "File:A U.S. Navy F-A-18E Super Hornet aircraft attached to Strike Fighter Squadron (VFA) 143 launches off the flight deck of the aircraft carrier USS Dwight D. Eisenhower (CVN 69) in the U.S. 5th Fleet area 130608-N-MD211-211.jpg",
           "where": "항공모함 갑판",
           "cuts": [
