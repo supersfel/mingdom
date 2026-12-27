@@ -20,7 +20,7 @@ CJ ENM이 12/22에 확정했다([스포츠경향](https://sports.khan.co.kr/arti
 
 - 1위 확인: 이영조 교수 논문(한국정치외교사논총 34권 2호, 2013년 2월). 의정서 1961년 12월, 차관 1962년, 첫 광부 출국 1963년 12월. 독일 정부가 자기 나라 수출 회사에 보증을 선 구조라 담보가 필요 없었다: [경향신문](https://www.khan.co.kr/article/201303061346011), [논문](https://scholar.kyobobook.co.kr/article/detail/4010027047249). 1963년 500명 모집에 약 4만 6천 명, 월 600마르크, 1980년까지 약 7,900명: [민족문화대백과](https://encykorea.aks.ac.kr/Article/E0068929)
 - 1위는 렌더까지 `20270126-miners.json`에 끝냈다 (#922). 진실화해위원회가 2008년에 이미 "사실이 아님"으로 결정했고, 반론과 말하는 선은 `20270126-miners.md`에 있다.
-- 2위 확인: 승객 정원 12명, 1만 4천 명 이상, 항해 중 다섯 아기, 12/23 출발 → 부산에서 못 내리고 거제에 12/26 상륙, 1993년 중국에서 해체: [위키백과](https://en.wikipedia.org/wiki/SS_Meredith_Victory). 라루가 숨진 달은 같은 문서 안에서도 8월과 10월로 갈린다: [위키백과](https://en.wikipedia.org/wiki/Leonard_LaRue). 피란민을 태우자고 알몬드 장군을 설득한 사람은 현봉학과 포니 대령으로 보도된다(원문 확인 남음).
+- 2위 확인: 승객 정원 12명, 1만 4천 명 이상, 항해 중 다섯 아기, 12/23 출발 → 부산에서 못 내리고 거제에 12/26 상륙, 1993년 중국에서 해체: [위키백과](https://en.wikipedia.org/wiki/SS_Meredith_Victory). 라루가 숨진 날은 **2001년 10월 14일**(87세), 장례는 10월 17일이다: [내셔널 가톨릭 레지스터](https://www.ncregister.com/features/veteran-hero) (2001년 11월 기사, 2026-12-28 확인. 위키백과의 8월은 쓰지 않는다). 2019년 3월 25일에 "하느님의 종"이 됐다: [American Saints and Causes](https://www.americansaintsandcauses.com/saints-causes/brother-marinus-larue). 피란민을 태우자고 알몬드 장군을 설득한 사람은 현봉학과 포니 대령 등이다. 두고 가면 대부분 처형될 거라고 말했다: [코리아헤럴드](https://m.koreaherald.com/article/345019) (2026-12-28 확인). 둘만의 공으로 말하지 않는다.
 - 2위는 쇼츠로 이미 다뤘다(12/24, 조회 1,028로 평범). 속편이 흥남을 다룬다는 기사도 없어 1위보다 뒤에 둔다.
 - 사진 번호는 `out/cand-miners/pics.json`, `out/cand-hungnam/pics.json`(이 PC에만 있음).
 
