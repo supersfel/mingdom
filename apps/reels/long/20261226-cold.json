@@ -1485,17 +1485,45 @@
           ]
         },
         {
-          "say": "그 2초 동안, 우리가 아는 우주에서 가장 차가운 곳은 지구였습니다.",
-          "image": "File:The third quarter Moon rises above Earth (iss071e406275).jpg",
-          "where": "우주에서 본 달",
+          "say": "그런데 2026년 11월, 이 기록이 깨집니다. 이번에는 탑이 아니라 우주였습니다. 중국의 우주정거장이죠.",
+          "image": "File:Shenzhou-15 spacewalk.jpg",
+          "where": "중국 우주정거장의 우주비행사",
           "cuts": [
             {
-              "image": "File:ESO’s ELT home in the desert (potw2127a).jpg",
-              "where": "은하수"
+              "image": "File:Rear view of Tiangong Space Station.jpg",
+              "where": "중국 우주정거장 톈궁",
+              "at": "50% 85%"
             }
           ],
-          "punch": "가장 차가운 곳, 지구",
-          "punchAt": "가장 차가운"
+          "punch": "기록이 깨졌다",
+          "punchAt": "기록이",
+          "at": "50% 0%"
+        },
+        {
+          "say": "남은 온도는 탑에서 잰 것의 사분의 일쯤입니다. 떨어질 바닥이 없으니, 원자 구름을 7초나 지켜볼 수 있었습니다.",
+          "image": "File:CAPR at NMC.jpg",
+          "where": "같은 종류의 저온 원자 실험 장치 · 중국 국가박물관",
+          "at": "50% 35%",
+          "cuts": [
+            {
+              "image": "File:Rear view of Tiangong Space Station.jpg",
+              "where": "중국 우주정거장 톈궁",
+              "at": "50% 85%"
+            }
+          ]
+        },
+        {
+          "say": "그러니까 우리가 아는 우주에서 가장 차가운 곳은, 별과 별 사이가 아니었습니다. 사람이 만든 상자 속이었죠.",
+          "image": "File:ESO’s ELT home in the desert (potw2127a).jpg",
+          "where": "은하수",
+          "cuts": [
+            {
+              "image": "File:Pia22562-16.jpg",
+              "where": "저온 원자 실험실"
+            }
+          ],
+          "punch": "사람이 만든 상자 속",
+          "punchAt": "사람이"
         },
         {
           "say": "영하 273.15도. 온도의 끝, 절대 영도입니다.",
@@ -1664,6 +1692,10 @@
     {
       "title": "Physics World: 38피코켈빈",
       "url": "https://physicsworld.com/a/bose-einstein-condensates-hit-record-low-temperature/"
+    },
+    {
+      "title": "사이언스(2026): 9.7피코켈빈",
+      "url": "https://doi.org/10.1126/science.aea5324"
     },
     {
       "title": "Phys.org: 절대 영도에 닿을 수 없는 이유",
