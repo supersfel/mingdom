@@ -1,0 +1,133 @@
+{
+  "format": "life",
+  "title": "40년 만에 돌아와 일주일 만에 떠난 남자, 50년 빈 묘비",
+  "who": "호머 헐버트 (1863~1949)",
+  "hook": {
+    "text": "40년 만에 돌아와 일주일 만에 떠난 남자",
+    "highlight": "일주일 만에",
+    "photo": "File:The International folk-lore congress, Homer B. Hulbert.png",
+    "focus": "50% 0%",
+    "zoom": 1.15
+  },
+  "lines": [
+    {
+      "say": "여든여섯에 한국행. 40년을 기다린 길이었습니다.",
+      "show": "여든여섯에 나선, 40년을 기다린 길",
+      "mark": "40년",
+      "photo": "File:Jemulpo port 1900s.jpg",
+      "who": "1900년대 제물포"
+    },
+    {
+      "say": "떠나고 싶어서, 떠난 나라가 아니었거든요.",
+      "show": "떠나고 싶어 떠난 나라가 아니었습니다",
+      "mark": "떠나고 싶어",
+      "photo": "File:The International folk-lore congress, Homer B. Hulbert.png",
+      "who": "1890년대의 호머 헐버트",
+      "focus": "50% 12%",
+      "zoom": 1.6
+    },
+    {
+      "say": "스물셋에 조선에 온, 영어 선생님이었습니다.",
+      "show": "스물셋에 조선에 온 영어 선생님",
+      "mark": "영어 선생님",
+      "photo": "File:광화문 앞 (1900s).jpg",
+      "who": "1900년대 광화문 앞",
+      "focus": "50% 60%",
+      "zoom": 1.5
+    },
+    {
+      "say": "나라가 기울자, 그는 고종 황제의 밀사가 됩니다.",
+      "show": "나라가 기울자, 고종 황제의 밀사가 됩니다",
+      "mark": "밀사",
+      "photo": "File:Gojong of the Korean Empire.jpg",
+      "who": "고종 황제, 1904년",
+      "focus": "50% 5%",
+      "zoom": 1.4
+    },
+    {
+      "say": "헤이그까지 다녀온 뒤로는, 일본이 막아섰습니다.",
+      "show": "헤이그에 다녀온 뒤, 일본이 막아섭니다",
+      "mark": "일본이 막아섭니다",
+      "photo": "File:Jap(anese) gun commanding Seoul LCCN2014693210.jpg",
+      "who": "1907년, 서울을 겨눈 일본군 대포",
+      "focus": "40% 50%",
+      "zoom": 1.2
+    },
+    {
+      "say": "1949년, 새로 선 나라가 그를 광복절에 초대했죠.",
+      "show": "1949년, 새 나라가 광복절에 초대합니다",
+      "mark": "광복절에 초대",
+      "photo": "File:19480815 중앙청 대한민국 정부 수립 기념식.jpg",
+      "who": "1948년 대한민국 정부 수립 기념식"
+    },
+    {
+      "say": "그는 웨스트민스터보다, 한국 땅에 묻히고 싶다 했습니다.",
+      "show": "웨스트민스터 사원보다 한국 땅에 묻히기를",
+      "mark": "한국 땅에 묻히기를",
+      "photo": "File:The International folk-lore congress, Homer B. Hulbert.png",
+      "who": "1890년대의 호머 헐버트"
+    },
+    {
+      "say": "그리고 도착 일주일 만에, 정말 그렇게 됐죠.",
+      "show": "도착 일주일 만에, 정말 그렇게 됩니다",
+      "mark": "도착 일주일 만에",
+      "photo": "File:Homer hulbert grave with mr and mrs Rhee.png",
+      "who": "1957년, 묘를 찾은 이승만 대통령 부부"
+    },
+    {
+      "say": "대통령이 약속한 묘비명은, 전쟁이 나며 잊혔습니다.",
+      "show": "대통령이 약속한 묘비명은 잊힙니다",
+      "mark": "잊힙니다",
+      "photo": "File:Syngman Rhee gave wreath to Homer Hulbert's grave.jpg",
+      "who": "1957년, 묘에 놓인 화환"
+    },
+    {
+      "say": "가운데가 빈 채로 50년. 한 시민이 세 번 청원했어요.",
+      "show": "빈 채로 50년, 한 시민이 세 번 청원합니다",
+      "mark": "세 번 청원",
+      "photo": "File:Homer hulbert grave with mr and mrs Rhee.png",
+      "who": "1957년의 헐버트 묘",
+      "focus": "25% 45%",
+      "zoom": 1.5
+    },
+    {
+      "say": "1999년, 마침내 새겨집니다. 헐버트 박사의 묘.",
+      "show": "1999년에 새겨진 '헐버트 박사의 묘'",
+      "mark": "헐버트 박사의 묘",
+      "photo": "File:Seoul - panorama from the Russian Legation (left half) LCCN2004707503.jpg",
+      "who": "1895년, 그가 살던 무렵의 서울"
+    }
+  ],
+  "take": {
+    "say": "늦은 약속도, 기억하는 한 사람이 있으면 지켜지나 봐요.",
+    "show": "기억하는 한 사람이 있으면"
+  },
+  "outro": {
+    "say": "여러분이라면, 그 묘비에 뭐라고 쓰시겠어요?",
+    "show": "여러분이라면 뭐라고 쓰시겠어요?"
+  },
+  "facts": [
+    {
+      "claim": "1949년 7월 29일 이승만 대통령의 국빈 초청으로 방한, 고령과 여독으로 별세, 대통령이 묘비명을 쓰기로 해 비워 뒀으나 50년간 잊힘, 1999년 8월 4일 김대중 대통령이 휘호를 써 새김",
+      "url": "https://www.pa.go.kr/portal/contents/stroll/special/view.do?bd_seq=3"
+    },
+    {
+      "claim": "초청 일주일 만에 별세해 사회장, 약속한 묘비명이 한국전쟁으로 미뤄짐, 한 시민이 1992년과 1993년, 1999년 세 차례 청와대에 청원해 '헐버트 박사의 묘' 휘호를 받음",
+      "url": "https://www.hankookilbo.com/news/article/199908040086023990"
+    },
+    {
+      "claim": "고종의 특사로 1905년 미국, 1907년 헤이그에 파견됨, 일본 당국이 한국으로 돌아오는 것을 막음",
+      "url": "https://en.wikipedia.org/wiki/Homer_Hulbert"
+    },
+    {
+      "claim": "1863년 출생, 1886년 7월 5일 육영공원 교사로 내한, 1906년 고종의 특사로 임명, 1907년 헤이그 활동 뒤 일본의 박해로 미국으로 돌아감, 1949년 7월 29일 40년 만에 귀환해 8월 5일 별세, 1999년 묘비명을 새김",
+      "url": "https://www.dongponews.net/news/articleView.html?idxno=40289"
+    },
+    {
+      "claim": "샌프란시스코에서 한국으로 떠나며 웨스트민스터 사원보다 한국 땅에 묻히기를 원한다고 말함, 50년간 묘비 중앙이 비어 있었음",
+      "url": "https://ko.wikipedia.org/wiki/%ED%98%B8%EB%A8%B8_%ED%97%90%EB%B2%84%ED%8A%B8"
+    }
+  ],
+  "sources": ["대통령기록관", "한국일보", "재외동포신문"],
+  "mood": "calm"
+}
