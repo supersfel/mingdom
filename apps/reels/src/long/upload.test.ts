@@ -5,7 +5,9 @@ import {
   episodeDate,
   longMetadata,
   uploadBlock,
+  previousEpisode,
   uploadTimes,
+  withPrevious,
   withSources,
   withUploaded,
 } from './upload.ts';
@@ -92,5 +94,37 @@ describe('keeping uploads apart (#656)', () => {
     // The long video planned for 19:00, then after the evening reel went up at 19:12.
     expect(wait('2026-12-27T19:01:00+09:00')).toBe(119);
     expect(wait('2026-12-27T21:05:00+09:00', '2026-12-27T19:12:00+09:00')).toBe(7);
+  });
+});
+
+describe('a link to the previous episode (#911)', () => {
+  const prev = { title: '하늘은 어디서 끝날까?', id: 'M2C_o5HWVBQ' };
+  const link = 'https://youtu.be/M2C_o5HWVBQ';
+  const text = '질문\n훅\n\n00:00 출발\n\n사진: A';
+  it('goes right under the hook, above the chapters', () => {
+    expect(withPrevious(text, prev)).toBe(
+      `질문\n훅\n\n앞 편: ${prev.title} – ${link}\n\n00:00 출발\n\n사진: A`,
+    );
+    expect(withPrevious(text, null)).toBe(text);
+  });
+  it('drops its title, then itself, before the description gets too long', () => {
+    const long = (bytes: number) => text + 'a'.repeat(bytes - Buffer.byteLength(text));
+    const short = `앞 편: ${link}\n\n`;
+    const room = 5000 - Buffer.byteLength(short);
+    expect(withPrevious(long(room), prev)).toContain(`\n\n${short}00:00`);
+    expect(() => longMetadata(SAMPLE_LONG, withPrevious(long(room), prev))).not.toThrow();
+    expect(withPrevious(long(room + 1), prev)).toBe(long(room + 1));
+  });
+  it('is the public episode that went up last, whatever the file order', () => {
+    const ep = (id: string) => ({ title: id, id });
+    const at = new Map([
+      ['sea', 1],
+      ['sky', 3],
+      ['cold', 2],
+    ]);
+    // 'gone' is private or deleted: it has no publish time.
+    expect(previousEpisode([ep('gone'), ep('sky'), ep('sea'), ep('cold')], at)).toEqual(ep('sky'));
+    expect(previousEpisode([ep('gone')], at)).toBeNull();
+    expect(previousEpisode([], at)).toBeNull();
   });
 });

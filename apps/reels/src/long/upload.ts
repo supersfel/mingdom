@@ -69,6 +69,28 @@ export function withSources(description: string, s: LongScript): string {
   return [...lines.slice(0, from + 1), ...sourceLines(s), ...lines.slice(to)].join('\n');
 }
 
+export interface Episode {
+  title: string;
+  id: string;
+}
+
+/** The public episode that went up last: file names do not tell the order. */
+export const previousEpisode = (episodes: Episode[], at: Map<string, number>): Episode | null =>
+  episodes
+    .filter((e) => at.has(e.id))
+    .reduce<Episode | null>((a, b) => (a && at.get(a.id)! > at.get(b.id)! ? a : b), null);
+
+/** The description with a link to the previous episode under the hook, as long as there is room (#911). */
+export function withPrevious(description: string, prev: Episode | null): string {
+  const cut = description.indexOf('\n\n');
+  if (!prev || cut < 0) return description;
+  const link = `https://youtu.be/${prev.id}`;
+  const texts = [`${prev.title} – ${link}`, link].map(
+    (x) => `${description.slice(0, cut)}\n\n앞 편: ${x}${description.slice(cut)}`,
+  );
+  return texts.find((t) => Buffer.byteLength(t) <= DESCRIPTION_MAX_BYTES) ?? description;
+}
+
 /** The notes with the upload on the first line, where the next run looks. */
 export const withUploaded = (notes: string, id: string) =>
   `업로드: https://youtu.be/${id}\n\n${notes}`;
