@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   checkLong,
   punchErrors,
+  punchStart,
   PUNCH_MAX,
   LONG_SYLLABLES_PER_SECOND,
   highlightParts,
@@ -405,6 +406,34 @@ describe('photo credits in the description (#827)', () => {
     expect(credits('사진: ESA/NASA/JPL-Caltech · CC BY 4.0')).toBe(
       'CC BY 4.0: ESA/NASA/JPL-Caltech',
     );
+  });
+});
+
+describe('punchStart: the punch lands when its words are spoken (#823)', () => {
+  const words = [
+    { text: '아닙니다', start: 0.5, end: 1 },
+    { text: '범인은', start: 1.4, end: 1.8 },
+    { text: '오존입니다', start: 1.8, end: 2.5 },
+  ];
+  const say = '아닙니다. 범인은 오존입니다.';
+
+  it('starts with the line without punchAt', () => {
+    expect(punchStart({ say }, words, { length: 5 })).toBe(0);
+    expect(punchStart({ say }, words, { length: 5, gauge: 2 })).toBe(2);
+  });
+  it('waits for the word punchAt points to', () => {
+    expect(punchStart({ say, punchAt: '범인은 오존' }, words, { length: 5 })).toBe(1.4);
+    expect(punchStart({ say, punchAt: '오존' }, words, { length: 5 })).toBe(1.8);
+  });
+  it('comes after the gauge, and early enough to be read before the line ends', () => {
+    expect(punchStart({ say, punchAt: '오존' }, words, { length: 5, gauge: 2 })).toBe(2);
+    expect(punchStart({ say, punchAt: '오존' }, words, { length: 2.6 })).toBeCloseTo(1.4);
+  });
+  it('rejects a punchAt the line does not say, or one without a punch', () => {
+    const at = (l: object) => punchErrors({ chapters: [{ title: 't', lines: [{ say, ...l }] }] });
+    expect(at({ punch: '오존', punchAt: '오존' })).toEqual([]);
+    expect(at({ punch: '오존', punchAt: '산소' }).join()).toContain('punchAt');
+    expect(at({ punchAt: '오존' }).join()).toContain('punchAt');
   });
 });
 

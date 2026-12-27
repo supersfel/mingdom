@@ -80,7 +80,7 @@
       "title": "땅을 떠나다",
       "lines": [
         {
-          "say": "올라가는 길에 당신은, 체온만으로 침이 끓어오르는 높이를 지나게 됩니다.",
+          "say": "올라가는 길에 당신은 체온만으로 침이 끓어오르는 높이를 지나게 됩니다.",
           "image": "File:Christopher Michel in a U-2 Dragon Lady.jpg",
           "where": "자료 사진 · U-2 정찰기 조종사",
           "cuts": [
@@ -88,10 +88,12 @@
               "image": "File:View from the SR-71 Blackbird.jpg",
               "where": "SR-71 정찰기에서 본 하늘"
             }
-          ]
+          ],
+          "punch": "침이 끓는다",
+          "punchAt": "침이"
         },
         {
-          "say": "공기의 온도가 2,000도인데, 몸은 얼어붙는 곳도 지나죠.",
+          "say": "공기의 온도가 2,000도인데 몸은 얼어붙는 곳도 지나죠.",
           "image": "File:A green and red aurora australis shimmers beneath a starry sky (iss073e0831259).jpg",
           "cuts": [
             {
@@ -100,7 +102,7 @@
           ]
         },
         {
-          "say": "그리고 달에 도착하면, 먼지 위에 가족사진 한 장이 놓여 있을 겁니다.",
+          "say": "그리고 달에 도착하면 먼지 위에 가족사진 한 장이 놓여 있을 겁니다.",
           "image": "File:Young - GPN-2000-001131.jpg",
           "where": "아폴로 16호, 1972년",
           "cuts": [
@@ -117,7 +119,9 @@
             {
               "image": "File:The third quarter Moon rises above Earth (iss071e406275).jpg"
             }
-          ]
+          ],
+          "punch": "하늘의 끝은 어디?",
+          "punchAt": "하늘은 대체"
         },
         {
           "say": "당신은 지금 투명한 승강기 안에 서 있습니다. 어떤 추위도, 어떤 진공도 견디는 승강기죠. 당신은 밖만 보면 됩니다.",
@@ -130,17 +134,19 @@
           "step": 0
         },
         {
-          "say": "그런데 출발하기 전에, 이상한 사실 하나를 말씀드리겠습니다.",
+          "say": "그런데 출발하기 전에 이상한 사실 하나를 말씀드리겠습니다.",
           "image": "File:Airplane contrail over Quebec City.jpg"
         },
         {
-          "say": "차를 하늘로 똑바로 몰 수 있다면, 고속도로를 달리듯 딱 한 시간이면 우주입니다.",
+          "say": "차를 하늘로 똑바로 몰 수 있다면 고속도로를 달리듯 딱 한 시간이면 우주입니다.",
           "image": "File:Mont-Blanc and airliner.jpg",
           "cuts": [
             {
               "image": "File:Curvature of the Earth.png"
             }
-          ]
+          ],
+          "punch": "우주까지 1시간",
+          "punchAt": "딱 한 시간"
         },
         {
           "say": "서울에서 대전까지 가는 것보다, 우주가 더 가까이 떠 있는 겁니다.",
@@ -177,7 +183,7 @@
           ]
         },
         {
-          "say": "한라산 높이도, 백두산 높이도 발밑으로 지나갑니다. 그런데 이 위에, 아직 집이 있습니다.",
+          "say": "한라산 높이도, 백두산 높이도 발밑으로 지나갑니다. 그런데 이 위에 아직 집이 있습니다.",
           "image": "File:Nedaleko Uyuni - panoramio.jpg",
           "where": "자료 사진 · 안데스 고원",
           "cuts": [
@@ -185,10 +191,12 @@
               "image": "File:Altiplano - panoramio (2).jpg",
               "where": "자료 사진 · 안데스 고원"
             }
-          ]
+          ],
+          "punch": "이 위에 집이?",
+          "punchAt": "아직 집이"
         },
         {
-          "say": "해발 5,100미터. 페루의 라 링코나다. 사람이 눌러사는 마을 가운데, 가장 높은 곳으로 꼽힙니다.",
+          "say": "해발 5,100미터. 페루의 라 링코나다. 사람이 눌러사는 마을 가운데 가장 높은 곳으로 꼽힙니다.",
           "image": "File:Rinconadapuno.JPG",
           "where": "페루 라 링코나다",
           "cuts": [
@@ -200,7 +208,7 @@
           "step": 1
         },
         {
-          "say": "수만 명이 여기 삽니다. 숨을 한 번 쉴 때 들어오는 산소는, 바닷가의 절반쯤이죠.",
+          "say": "수만 명이 여기 삽니다. 숨을 한 번 쉴 때 들어오는 산소는 바닷가의 절반쯤이죠.",
           "image": "File:Rinconadapuno.JPG",
           "where": "페루 라 링코나다",
           "cuts": [
@@ -216,7 +224,7 @@
           }
         },
         {
-          "say": "수도도 없고, 하수도도 없습니다. 그런데도 사람들이 올라오는 이유는 하나. 금입니다.",
+          "say": "수도도 없고, 하수도도 없습니다. 저라면 벌써 내려갔을 겁니다. 그런데도 사람들이 올라오는 이유는 하나. 금입니다.",
           "image": "File:Altiplano - panoramio (2).jpg",
           "where": "자료 사진 · 안데스 고원",
           "cuts": [
@@ -224,10 +232,12 @@
               "image": "File:Na obzoru Salar de Uyuni - panoramio.jpg",
               "where": "자료 사진 · 안데스 고원"
             }
-          ]
+          ],
+          "punch": "이유는 금",
+          "punchAt": "금입니다"
         },
         {
-          "say": "몸은 버티려고 피를 더 진하게 만듭니다. 그러다 피가 너무 진해져서, 그게 병이 되기도 합니다.",
+          "say": "몸은 버티려고 피를 더 진하게 만듭니다. 그러다 피가 너무 진해져서 그게 병이 되기도 합니다.",
           "image": "File:Desde Refugio Conaf, Salar de Surire - panoramio.jpg",
           "where": "자료 사진 · 안데스 고원",
           "cuts": [
@@ -238,7 +248,7 @@
           ]
         },
         {
-          "say": "마을이 버틸 수 있는 하늘은, 여기까지입니다.",
+          "say": "마을이 버틸 수 있는 하늘은 여기까지입니다.",
           "image": "File:Mount Everest Base Camp, Tibet - panoramio (11).jpg"
         }
       ]
@@ -257,7 +267,9 @@
         },
         {
           "say": "저 얼음 사이의 작은 점들이 보이십니까? 사람입니다.",
-          "image": "File:Nepal - Sagamartha Trek - 187 - climbers descending through icefall (497714161).jpg"
+          "image": "File:Nepal - Sagamartha Trek - 187 - climbers descending through icefall (497714161).jpg",
+          "punch": "점이 아니라 사람",
+          "punchAt": "사람입니다"
         },
         {
           "say": "8,849미터. 에베레스트 꼭대기입니다.",
@@ -274,13 +286,15 @@
           ]
         },
         {
-          "say": "그래서 많은 과학자들이 이렇게 믿었습니다. 산소통 없이는, 사람이 여기 설 수 없다고.",
+          "say": "그래서 많은 과학자들이 이렇게 믿었습니다. 산소통 없이는 사람이 여기 설 수 없다고.",
           "image": "File:Nepal - Sagamartha Trek - 186 - Khumbu Icefall (plus climbers) (497684556).jpg",
           "cuts": [
             {
               "image": "File:Everest, Nuptse, Khumbu Glacier, Nepal, Himalayas.jpg"
             }
-          ]
+          ],
+          "punch": "불가능하다?",
+          "punchAt": "산소통 없이는"
         },
         {
           "say": "1978년 봄, 두 사람이 그 말을 확인하러 갔습니다. 라인홀트 메스너와 페터 하벨러. 산소통은 메지 않았습니다.",
@@ -298,10 +312,12 @@
             {
               "image": "File:EVEREST DESDE EL AIRE - panoramio.jpg"
             }
-          ]
+          ],
+          "punch": "산소통 없이 성공",
+          "punchAt": "꼭대기에 섰"
         },
         {
-          "say": "계산이 틀렸던 걸까요? 나중에 꼭대기에서 직접 재 보니, 공기가 예상보다 아주 조금 더 진했습니다.",
+          "say": "계산이 틀렸던 걸까요? 나중에 꼭대기에서 직접 재 보니 공기가 예상보다 아주 조금 더 진했습니다.",
           "image": "File:Mount Everest (2385042288).jpg",
           "cuts": [
             {
@@ -310,7 +326,7 @@
           ]
         },
         {
-          "say": "그 아주 조금 덕분에, 사람은 지구에서 가장 높은 땅에 간신히 설 수 있었던 겁니다.",
+          "say": "그 아주 조금 덕분에 사람은 지구에서 가장 높은 땅에 간신히 설 수 있었던 겁니다.",
           "image": "File:Mount Everest from the plane (16984180369).jpg",
           "cuts": [
             {
@@ -319,7 +335,7 @@
           ]
         },
         {
-          "say": "그런데 이 산맥을, 날개로 넘어가는 동물이 있습니다. 줄기러기입니다.",
+          "say": "그런데 이 산맥을 날개로 넘어가는 동물이 있습니다. 줄기러기입니다.",
           "image": "File:A Pair of Bar-Headed Geese in Flight (50900564713).jpg",
           "where": "줄기러기",
           "cuts": [
@@ -330,7 +346,7 @@
           ]
         },
         {
-          "say": "사람이 목숨을 걸고 오르는 산맥을, 이 새들은 해마다 이삿길로 씁니다.",
+          "say": "사람이 목숨을 걸고 오르는 산맥을 이 새들은 해마다 이삿길로 씁니다. 사람으로서는 조금 억울하죠.",
           "image": "File:Bar-headed Goose (49642626958).jpg",
           "where": "줄기러기 떼",
           "cuts": [
@@ -376,7 +392,9 @@
               "image": "File:Etihad Airbus A380 A6-APH during cruise over Boston Dec 2024.jpg",
               "where": "자료 사진 · 순항 중인 여객기"
             }
-          ]
+          ],
+          "punch": "쾅!",
+          "punchAt": "쾅"
         },
         {
           "say": "엔진 하나가 망가졌지만, 비행기는 무사히 내렸습니다. 사람들은 남아 있던 깃털을 살펴봤습니다.",
@@ -435,7 +453,7 @@
           "image": "File:8.463m Makalu Himalaya Mountain Flights Nepal - panoramio.jpg"
         },
         {
-          "say": "그런데 여기서 이상한 일이 일어납니다. 더 올라가면, 온도가 거꾸로 올라가기 시작합니다.",
+          "say": "그런데 여기서 이상한 일이 일어납니다. 더 올라가면 온도가 거꾸로 올라가기 시작합니다.",
           "image": "File:Between Amsterdam and Budapest, from airplane, 8.jpg",
           "where": "자료 사진 · 비행기 창밖",
           "cuts": [
@@ -443,17 +461,21 @@
               "image": "File:Stratosphere, 36km above sea level.jpg",
               "where": "높이 36km에서 본 지구"
             }
-          ]
+          ],
+          "punch": "거꾸로 따뜻해진다",
+          "punchAt": "온도가 거꾸로"
         },
         {
-          "say": "범인은 오존입니다. 이 위에 떠 있는 오존이 태양의 자외선을 붙잡아, 공기를 데우는 거죠.",
+          "say": "태양에 가까워져서일까요? 아닙니다. 범인은 오존입니다. 이 위에 떠 있는 오존이 태양의 자외선을 붙잡아, 공기를 데우는 거죠.",
           "image": "File:An orbital sunrise above the Pacific Ocean illuminates Earth's atmosphere (iss074e0796544).jpg",
           "cuts": [
             {
               "image": "File:Frozen clouds.jpg",
               "where": "자료 사진 · 비행기 창밖"
             }
-          ]
+          ],
+          "punch": "범인은 오존",
+          "punchAt": "범인은"
         },
         {
           "say": "찬 공기가 밑에, 따뜻한 공기가 위에 있으니 뒤섞일 일이 적습니다. 비행기가 이 높이를 좋아하는 이유입니다.",
@@ -502,7 +524,8 @@
               "image": "File:Recovering the Dragon Lady, U-2 Returns From Combat Mission DVIDS277194.jpg",
               "where": "자료 사진 · U-2 정찰기"
             }
-          ]
+          ],
+          "punch": "그 암스트롱 아님"
         },
         {
           "say": "물은 공기가 약하게 누를수록, 더 낮은 온도에서 끓습니다. 높은 산에서 밥이 설익는 이유입니다.",
@@ -514,7 +537,7 @@
           ]
         },
         {
-          "say": "이 선에서는, 물이 37도에서 끓습니다. 당신의 체온입니다.",
+          "say": "이 선에서는 물이 37도에서 끓습니다. 당신의 체온입니다.",
           "image": "File:A-12 Suit - Flickr - The Central Intelligence Agency.jpg",
           "where": "자료 사진 · 정찰기 조종사의 압력복",
           "chart": {
@@ -524,12 +547,14 @@
           }
         },
         {
-          "say": "불도 없고, 냄비도 없는데, 당신의 몸이 가스레인지가 되는 겁니다.",
+          "say": "불도 없고, 냄비도 없는데 당신의 몸이 가스레인지가 되는 겁니다. 물론, 라면은 안 익습니다.",
           "image": "File:Closed Loop Breathing System (15708312843).jpg",
-          "where": "자료 사진 · 압력복 호흡 장치 시험"
+          "where": "자료 사진 · 압력복 호흡 장치 시험",
+          "punch": "몸이 가스레인지",
+          "punchAt": "당신의 몸"
         },
         {
-          "say": "지난번 바다 밑에서는, 400도의 물도 끓지 않았습니다. 하늘에서는 정반대죠.",
+          "say": "지난번 바다 밑에서는 400도의 물도 끓지 않았습니다. 하늘에서는 정반대죠.",
           "image": "File:Chimney-hires.jpg",
           "where": "지난 편 · 바다 밑 열수 굴뚝",
           "cuts": [
@@ -551,7 +576,7 @@
           ]
         },
         {
-          "say": "갑자기 호스가 빠졌습니다. 우주복 속 공기가, 순식간에 새어 나갔죠.",
+          "say": "갑자기 호스가 빠졌습니다. 우주복 속 공기가 순식간에 새어 나갔죠.",
           "image": "File:ISS-21 Nicole Stott and Jeffrey Williams work in the Quest airlock.jpg",
           "where": "자료 사진 · 우주복과 기밀실",
           "cuts": [
@@ -562,7 +587,7 @@
           ]
         },
         {
-          "say": "그는 곧바로 정신을 잃었습니다. 마지막으로 기억한 느낌은, 혀 위에서 침이 보글보글 끓는 것이었습니다.",
+          "say": "그는 곧바로 정신을 잃었습니다. 마지막으로 기억한 느낌은 혀 위에서 침이 보글보글 끓는 것이었습니다.",
           "image": "File:NASA astronaut Tracy Caldwell Dyson, Expedition 24 Quest Airlock.jpg",
           "where": "자료 사진 · 우주복과 기밀실",
           "cuts": [
@@ -570,7 +595,9 @@
               "image": "File:Closed Loop Breathing System (15708312843).jpg",
               "where": "자료 사진 · 압력복 호흡 장치 시험"
             }
-          ]
+          ],
+          "punch": "침이 보글보글",
+          "punchAt": "침이"
         },
         {
           "say": "다행히 공기가 다시 채워졌고, 그는 무사히 깨어났습니다.",
@@ -578,7 +605,7 @@
           "where": "자료 사진 · 우주복과 기밀실"
         },
         {
-          "say": "피가 끓는 건 아닙니다. 혈관이 꽉 눌러 주고 있으니까요. 하지만 침과 눈물은, 그렇게 지켜 줄 것이 없습니다.",
+          "say": "피가 끓는 건 아닙니다. 혈관이 꽉 눌러 주고 있으니까요. 하지만 침과 눈물은 그렇게 지켜 줄 것이 없습니다.",
           "image": "File:ONE, flight of the Ultra Lord 140606-F-UE958-085.jpg",
           "where": "자료 사진 · U-2 정찰기 조종사",
           "cuts": [
@@ -594,7 +621,7 @@
       "title": "뛰어내린 사람들",
       "lines": [
         {
-          "say": "그런데 이 선보다 훨씬 높은 곳에서, 일부러 문밖으로 나간 사람들이 있습니다.",
+          "say": "그런데 이 선보다 훨씬 높은 곳에서 일부러 문밖으로 나간 사람들이 있습니다.",
           "image": "File:NASA Super Pressure Balloon Begins Globetrotting Journey (26978370252).jpg",
           "where": "자료 사진 · 나사의 고고도 풍선",
           "cuts": [
@@ -616,7 +643,7 @@
           ]
         },
         {
-          "say": "올라가는 도중에 오른쪽 장갑이 고장 났습니다. 진공에 가까운 공기 속에서, 손이 두 배로 부풀어 올랐죠.",
+          "say": "올라가는 도중에 오른쪽 장갑이 고장 났습니다. 진공에 가까운 공기 속에서 손이 두 배로 부풀어 올랐죠.",
           "image": "File:Stargazer Gondola.jpg",
           "where": "키팅어가 탔던 다른 풍선의 조종실",
           "cuts": [
@@ -624,10 +651,12 @@
               "image": "File:Kittinger and White during Project Stargazer (050316-F-1234P-022).JPG",
               "where": "키팅어(풍선 조종실), 1960년대"
             }
-          ]
+          ],
+          "punch": "손이 두 배로",
+          "punchAt": "손이"
         },
         {
-          "say": "알리면 그만두라고 할까 봐, 그는 한동안 말하지 않았다고 합니다. 그리고 뛰었습니다.",
+          "say": "알리면 그만두라고 할까 봐, 그는 한동안 말하지 않았다고 합니다. 보통 사람이라면 비명부터 질렀겠죠. 그리고 그는 뛰었습니다.",
           "image": "File:Excelsior III ascent begins.png",
           "where": "키팅어의 풍선, 1960년",
           "cuts": [
@@ -653,17 +682,19 @@
           "step": 5
         },
         {
-          "say": "막아서는 공기가 거의 없으니, 그는 계속 빨라졌습니다. 그리고 마침내, 소리를 앞질렀습니다.",
+          "say": "막아서는 공기가 거의 없으니 그는 계속 빨라졌습니다. 그리고 마침내, 소리를 앞질렀습니다.",
           "image": "File:Fiery South Atlantic Sunset.jpg",
           "cuts": [
             {
               "image": "File:RedBullStratosNASM.jpg",
               "where": "바움가르트너의 캡슐과 우주복"
             }
-          ]
+          ],
+          "punch": "소리보다 빨리",
+          "punchAt": "소리를"
         },
         {
-          "say": "최고 시속 1,357킬로미터. 여객기보다 빠르게, 사람이 떨어진 겁니다.",
+          "say": "최고 시속 1,357킬로미터. 여객기보다 빠르게 사람이 떨어진 겁니다.",
           "image": "File:Air Transat (3647835069) (2).jpg",
           "where": "자료 사진 · 여객기",
           "cuts": [
@@ -685,10 +716,12 @@
             {
               "image": "File:2024-07-02 Weather Balloon Launch 025 (1).jpg"
             }
-          ]
+          ],
+          "punch": "왜 안 뜰까?",
+          "punchAt": "둥둥"
         },
         {
-          "say": "높이 올라가면 몸이 뜬다. 혹시 그렇게 알고 계셨다면, 이 생각은 조금 뒤에 완전히 깨집니다.",
+          "say": "높이 올라가면 몸이 뜬다. 혹시 그렇게 알고 계셨다면 이 생각은 조금 뒤에 완전히 깨집니다.",
           "image": "File:Bruce McCandless II during EVA in 1984.jpg",
           "cuts": [
             {
@@ -702,7 +735,7 @@
       "title": "우주의 문턱",
       "lines": [
         {
-          "say": "이제는 풍선도 버티지 못합니다. 공기가 너무 얇아서, 떠받쳐 줄 것이 없거든요.",
+          "say": "이제는 풍선도 버티지 못합니다. 공기가 너무 얇아서 떠받쳐 줄 것이 없거든요.",
           "image": "File:Earth's Paper-thin Atmosphere (16149273389).png",
           "cuts": [
             {
@@ -711,8 +744,10 @@
           ]
         },
         {
-          "say": "그런데 이 얇은 공기가, 매일 당신을 지켜 주고 있습니다.",
-          "image": "File:An orbital sunrise colorfully illuminates the Earth's atmosphere (iss071e439624).jpg"
+          "say": "그런데 이 얇은 공기가 매일 당신을 지켜 주고 있습니다.",
+          "image": "File:An orbital sunrise colorfully illuminates the Earth's atmosphere (iss071e439624).jpg",
+          "punch": "공기가 방패",
+          "punchAt": "당신을 지켜"
         },
         {
           "say": "별똥별입니다. 우주에서 날아온 부스러기는 대부분, 이 언저리에서 타 버립니다.",
@@ -724,7 +759,7 @@
           ]
         },
         {
-          "say": "당신이 밤하늘에 소원을 비는 그 순간은, 하늘이 돌멩이 하나를 막아 낸 순간인 셈입니다.",
+          "say": "당신이 밤하늘에 소원을 비는 그 순간은 하늘이 돌멩이 하나를 막아 낸 순간인 셈입니다.",
           "image": "File:ISS-44 Perseid meteor shower.jpg",
           "cuts": [
             {
@@ -752,13 +787,15 @@
           "step": 6
         },
         {
-          "say": "무엇이 달라질까요? 아무것도 없습니다. 문도, 벽도, 표지판도 없죠.",
+          "say": "무엇이 달라질까요? 아무것도 없습니다. 문도, 벽도, 표지판도 없죠. 우주라면서 좀 서운합니다.",
           "image": "File:ISS-36 Sunset over the Aleutian Islands with noctilucent clouds.jpg",
           "cuts": [
             {
               "image": "File:High altitude noctilucent clouds (53895418324).jpg"
             }
-          ]
+          ],
+          "punch": "아무것도 없다",
+          "punchAt": "아무것도"
         },
         {
           "say": "선을 어디에 그을지는 지금도 다툽니다. 80킬로미터부터 우주라고 보는 곳도 있습니다.",
@@ -774,7 +811,7 @@
           "image": "File:Clouds stretch into a soft blur and a bright airglow blankets Earth’s horizon (iss073e0818308).jpg"
         },
         {
-          "say": "지구를 농구공만 하게 줄여 보겠습니다. 당신이 올라온 높이는, 겨우 2밀리미터입니다.",
+          "say": "지구를 농구공만 하게 줄여 보겠습니다. 당신이 올라온 높이는 겨우 2밀리미터입니다.",
           "image": "File:DSCOVR-EPIC-Earth-natural-true-color1c.jpg",
           "cuts": [
             {
@@ -788,13 +825,15 @@
           }
         },
         {
-          "say": "구름도, 비도, 바람도, 우리가 마시는 공기의 거의 전부가, 그 2밀리미터 안에 들어 있습니다.",
+          "say": "구름도, 비도, 바람도, 우리가 마시는 공기의 거의 전부가 그 2밀리미터 안에 들어 있습니다.",
           "image": "File:Big Blue Marble.jpg",
           "cuts": [
             {
               "image": "File:A Waxing Gibbous Moon Rises Over the Indian Ocean (iss071e206291).jpg"
             }
-          ]
+          ],
+          "punch": "전부 2mm 안에",
+          "punchAt": "그 2밀리"
         }
       ]
     },
@@ -802,7 +841,7 @@
       "title": "떨어지고 있는 집",
       "lines": [
         {
-          "say": "더 올라가면 온도계가 미쳐 버립니다. 태양이 활발할 때는, 공기가 2,000도까지 치솟거든요.",
+          "say": "더 올라가면 온도계가 미쳐 버립니다. 태양이 활발할 때는 공기가 2,000도까지 치솟거든요.",
           "image": "File:A long-exposure shot captures an array of colors in Earth's atmosphere (54054750528 0131475907 o).jpg",
           "cuts": [
             {
@@ -812,7 +851,9 @@
         },
         {
           "say": "그럼 당신은 타 버릴까요? 오히려 얼어붙습니다.",
-          "image": "File:An aurora folds through Earth's atmosphere (iss072e023504).jpg"
+          "image": "File:An aurora folds through Earth's atmosphere (iss072e023504).jpg",
+          "punch": "뜨거운데 언다",
+          "punchAt": "오히려"
         },
         {
           "say": "공기 알갱이 하나하나는 뜨겁지만, 너무 드물어서 당신에게 부딪히는 일이 거의 없기 때문입니다.",
@@ -824,11 +865,11 @@
           ]
         },
         {
-          "say": "뜨거운데, 데워 주지는 못하는 공기. 온도라는 말이 힘을 잃는 곳입니다.",
+          "say": "뜨거운데 데워 주지는 못하는 공기. 온도라는 말이 힘을 잃는 곳입니다.",
           "image": "File:A green and red aurora australis shimmers beneath a starry sky (iss073e0831259).jpg"
         },
         {
-          "say": "창밖에 초록빛 커튼이 드리웁니다. 오로라입니다. 땅에서는 올려다봤는데, 여기서는 눈앞에 있습니다.",
+          "say": "창밖에 초록빛 커튼이 드리웁니다. 오로라입니다. 땅에서는 올려다봤는데 여기서는 눈앞에 있습니다.",
           "image": "File:ISS-67 The International Space Station soars above an aurora.jpg",
           "cuts": [
             {
@@ -856,7 +897,7 @@
           ]
         },
         {
-          "say": "아닙니다. 이 높이의 중력은, 땅의 90퍼센트나 됩니다.",
+          "say": "아닙니다. 이 높이의 중력은 땅의 90퍼센트나 됩니다.",
           "image": "File:STS-130 Endeavour flyaround 3.jpg",
           "chart": {
             "kind": "number",
@@ -865,7 +906,7 @@
           }
         },
         {
-          "say": "여기까지 탑을 쌓고 그 위에 서면, 당신은 뜨지 않습니다. 60킬로그램이던 몸무게가, 53킬로그램쯤으로 줄 뿐이죠.",
+          "say": "여기까지 탑을 쌓고 그 위에 서면 당신은 뜨지 않습니다. 60킬로그램이던 몸무게가 53킬로그램쯤으로 줄 뿐이죠.",
           "image": "File:STS-130 Endeavour flyaround 4.jpg",
           "cuts": [
             {
@@ -875,7 +916,9 @@
         },
         {
           "say": "그런데 왜, 저 사람들은 떠 있을까요?",
-          "image": "File:ESA astronaut Sophie Adenot looks at the Earth below from the cupola (iss075e0121441).jpg"
+          "image": "File:ESA astronaut Sophie Adenot looks at the Earth below from the cupola (iss075e0121441).jpg",
+          "punch": "그럼 왜 떠 있지?",
+          "punchAt": "저 사람들은"
         },
         {
           "say": "떨어지고 있기 때문입니다. 집도, 사람도, 숟가락도, 전부 함께.",
@@ -887,7 +930,7 @@
           ]
         },
         {
-          "say": "다만 옆으로 너무 빨리 날아서, 떨어지는 만큼 둥근 땅이 발밑에서 휘어져 달아납니다. 그래서 계속, 땅을 비켜 떨어집니다.",
+          "say": "다만 옆으로 너무 빨리 날아서 떨어지는 만큼 둥근 땅이 발밑에서 휘어져 달아납니다. 그래서 계속, 땅을 비켜 떨어집니다.",
           "image": "File:The SpaceX Crew Dragon Endeavour departs the International Space Station 03.jpg",
           "cuts": [
             {
@@ -896,17 +939,19 @@
           ]
         },
         {
-          "say": "서울에서 부산까지, 40초 남짓이면 지나가는 속도입니다.",
+          "say": "서울에서 부산까지 40초 남짓이면 지나가는 속도입니다.",
           "image": "File:ISS-43 Earth view from the cupola onboard the ISS.jpg"
         },
         {
-          "say": "그래서 저 안에서는, 하루에 아침이 열여섯 번 찾아옵니다.",
+          "say": "그래서 저 안에서는 하루에 아침이 열여섯 번 찾아옵니다. 알람은 대체 몇 시에 맞춰야 할까요?",
           "image": "File:An orbital sunrise above the Pacific Ocean illuminates Earth's atmosphere (iss074e0796544).jpg",
           "cuts": [
             {
               "image": "File:SM4- Astronaut Michael Good and the night sky (s125e009194).jpg"
             }
-          ]
+          ],
+          "punch": "아침이 16번",
+          "punchAt": "하루에"
         },
         {
           "say": "농구공 위에서는 얼마나 올라왔을까요? 8밀리미터가 채 안 됩니다. 우주비행사들도, 아직 지구에 딱 붙어 있는 겁니다.",
@@ -923,7 +968,7 @@
       "title": "멈춰 있는 별",
       "lines": [
         {
-          "say": "이제 한참을 올라갑니다. 창밖의 지구가, 점점 둥근 공이 되어 갑니다.",
+          "say": "이제 한참을 올라갑니다. 창밖의 지구가 점점 둥근 공이 되어 갑니다.",
           "image": "File:EarthOverAfrica.jpg",
           "cuts": [
             {
@@ -932,7 +977,7 @@
           ]
         },
         {
-          "say": "가끔은 주인 잃은 물건이 스쳐 갑니다. 우주비행사가 놓친 공구 가방이, 지구를 돌던 때도 있었죠.",
+          "say": "가끔은 주인 잃은 물건이 스쳐 갑니다. 우주비행사가 놓친 공구 가방이 지구를 돌던 때도 있었죠. 분실물 센터에 전화해도 소용없습니다.",
           "image": "File:Bye tool bag.jpg",
           "where": "떠내려가는 공구 가방, 2008년",
           "cuts": [
@@ -940,12 +985,16 @@
               "image": "File:Iss064e041512.jpg",
               "where": "정거장에서 떼어 낸 배터리 묶음"
             }
-          ]
+          ],
+          "punch": "분실물: 공구 가방",
+          "punchAt": "공구"
         },
         {
           "say": "그러다 이상한 별을 만납니다. 아무리 기다려도 움직이지 않는 별입니다.",
           "image": "File:Spac0576 - Flickr - NOAA Photo Library.jpg",
-          "where": "미국 기상위성 그림"
+          "where": "미국 기상위성 그림",
+          "punch": "움직이지 않는 별",
+          "punchAt": "아무리"
         },
         {
           "say": "높이 3만 6천 킬로미터. 정지궤도입니다.",
@@ -954,7 +1003,7 @@
           "step": 8
         },
         {
-          "say": "여기서는 지구를 한 바퀴 도는 데 꼭 하루가 걸립니다. 지구도 하루에 한 바퀴를 돌죠. 그래서 땅에서 보면, 늘 그 자리입니다.",
+          "say": "여기서는 지구를 한 바퀴 도는 데 꼭 하루가 걸립니다. 지구도 하루에 한 바퀴를 돌죠. 그래서 땅에서 보면 늘 그 자리입니다.",
           "image": "File:Earth-in-true-color-himawari-09.jpg",
           "where": "정지궤도 기상위성이 찍은 지구",
           "cuts": [
@@ -978,7 +1027,7 @@
           "where": "정지궤도 기상위성이 찍은 지구"
         },
         {
-          "say": "그럼 수명이 다한 위성은 어디로 갈까요? 땅으로 떨어뜨리기에는, 너무 멀리 와 버렸습니다.",
+          "say": "그럼 수명이 다한 위성은 어디로 갈까요? 땅으로 떨어뜨리기에는 너무 멀리 와 버렸습니다.",
           "image": "File:GOES antennas Spac0197.jpg",
           "where": "자료 사진 · 기상위성 안테나",
           "cuts": [
@@ -996,7 +1045,9 @@
               "image": "File:115 unknown object.jpg",
               "where": "자료 사진 · 정체를 모르는 우주 물체"
             }
-          ]
+          ],
+          "punch": "무덤 궤도",
+          "punchAt": "무덤"
         },
         {
           "say": "여기에는 비도 없고, 바람도 없습니다. 이 무덤은 아주, 아주 오래 남아 있을 겁니다.",
@@ -1004,7 +1055,7 @@
           "where": "정거장에서 떼어 낸 배터리 묶음"
         },
         {
-          "say": "농구공에서는 이제 70센티미터. 팔 하나 길이만큼 떨어졌습니다. 그럼 달은, 얼마나 더 가야 할까요?",
+          "say": "농구공에서는 이제 70센티미터. 팔 하나 길이만큼 떨어졌습니다. 그럼 달은 얼마나 더 가야 할까요?",
           "image": "File:Cloudy Moon at Night.jpg",
           "cuts": [
             {
@@ -1018,13 +1069,15 @@
       "title": "달에 놓인 가족사진",
       "lines": [
         {
-          "say": "그림책에서 달은 지구 바로 옆에 있습니다. 실제로는 전혀 다릅니다.",
+          "say": "그림책에서 달은 지구 바로 옆에 있습니다. 네, 우리 모두 속았습니다. 실제로는 전혀 다릅니다.",
           "image": "File:A Cerulean Moonset over CTIO (iotw2523a).jpg",
           "cuts": [
             {
               "image": "File:19 july 2024.jpg"
             }
-          ]
+          ],
+          "punch": "그림책은 틀렸다",
+          "punchAt": "모두 속았"
         },
         {
           "say": "농구공에서 7미터. 교실 하나를 가로질러 걸어가야, 테니스공만 한 달이 나옵니다.",
@@ -1041,11 +1094,13 @@
           }
         },
         {
-          "say": "그 사이에는, 지구를 서른 개쯤 늘어놓을 수 있습니다.",
-          "image": "File:Moon, Earth size comparison (cropped).jpg"
+          "say": "그 사이에는 지구를 서른 개쯤 늘어놓을 수 있습니다.",
+          "image": "File:Moon, Earth size comparison (cropped).jpg",
+          "punch": "지구 30개 거리",
+          "punchAt": "지구를"
         },
         {
-          "say": "아폴로 우주선도 여기까지 오는 데 사흘쯤 걸렸습니다. 창밖의 지구는, 엄지손가락으로 가려질 만큼 작아졌죠.",
+          "say": "아폴로 우주선도 여기까지 오는 데 사흘쯤 걸렸습니다. 창밖의 지구는 엄지손가락으로 가려질 만큼 작아졌죠.",
           "image": "File:EarthOverAfrica.jpg",
           "cuts": [
             {
@@ -1061,7 +1116,7 @@
           "step": 9
         },
         {
-          "say": "바람이 없으니, 발자국도 지워지지 않습니다. 그 고요한 먼지 위에, 낯선 물건 하나가 놓여 있습니다.",
+          "say": "바람이 없으니 발자국도 지워지지 않습니다. 그 고요한 먼지 위에 낯선 물건 하나가 놓여 있습니다.",
           "image": "File:AS16-116-18699 (21497237509).jpg",
           "where": "아폴로 16호, 1972년",
           "cuts": [
@@ -1077,7 +1132,7 @@
           "where": "달에 놓인 듀크 가족사진, 1972년"
         },
         {
-          "say": "아폴로 16호의 찰스 듀크가, 1972년에 두고 온 것입니다. 부부와, 어린 두 아들의 사진이죠.",
+          "say": "아폴로 16호의 찰스 듀크가 1972년에 두고 온 것입니다. 부부와, 어린 두 아들의 사진이죠.",
           "image": "File:AS16-117-18826 (21491096548).jpg",
           "where": "아폴로 16호, 1972년",
           "cuts": [
@@ -1093,7 +1148,7 @@
           "where": "달에 놓인 듀크 가족사진, 1972년"
         },
         {
-          "say": "지금 그 사진은 어떤 모습일까요? 아무도 모릅니다. 강한 햇빛에, 하얗게 바랬을지도 모르죠.",
+          "say": "지금 그 사진은 어떤 모습일까요? 아무도 모릅니다. 강한 햇빛에 하얗게 바랬을지도 모르죠.",
           "image": "File:AS16-114-18451 (21683977525).jpg",
           "where": "아폴로 16호, 1972년",
           "cuts": [
@@ -1104,7 +1159,7 @@
           ]
         },
         {
-          "say": "그래도 그 자리에는 있을 겁니다. 하늘의 끝에, 한 가족이 있는 겁니다.",
+          "say": "그래도 그 자리에는 있을 겁니다. 하늘의 끝에 한 가족이 있는 겁니다.",
           "image": "File:Earth rise as photographed by Apollo 16 (as16-120-19187).jpg",
           "where": "아폴로 16호가 본 지구"
         }
@@ -1115,7 +1170,8 @@
       "lines": [
         {
           "say": "그런데 정말, 여기가 하늘의 끝일까요?",
-          "image": "File:NASA-Apollo8-Dec24-Earthrise.jpg"
+          "image": "File:NASA-Apollo8-Dec24-Earthrise.jpg",
+          "punch": "여기가 끝일까?"
         },
         {
           "say": "듀크 일행은 달에 망원경도 하나 세웠습니다. 달에 놓인 첫 번째 망원경이었죠.",
@@ -1129,7 +1185,7 @@
           ]
         },
         {
-          "say": "그 망원경으로 지구를 찍었더니, 지구가 뿌연 빛에 싸여 있었습니다. 수소로 된, 아주 옅은 구름이었습니다.",
+          "say": "그 망원경으로 지구를 찍었더니 지구가 뿌연 빛에 싸여 있었습니다. 수소로 된, 아주 옅은 구름이었습니다.",
           "image": "File:Earth’s geocorona from the Moon.jpg",
           "where": "달에서 자외선으로 찍은 지구, 1972년",
           "cuts": [
@@ -1140,7 +1196,7 @@
           ]
         },
         {
-          "say": "지구의 공기가, 맨 바깥에서 우주로 번져 나가는 모습이었습니다. 하지만 그게 어디까지 뻗어 있는지는 아무도 몰랐죠.",
+          "say": "지구의 공기가 맨 바깥에서 우주로 번져 나가는 모습이었습니다. 하지만 그게 어디까지 뻗어 있는지는 아무도 몰랐죠.",
           "image": "File:SOLAR - ASTRONOMY (APOLLO-SATURN -AS--16) (S72-36972).jpg",
           "where": "달에서 자외선으로 찍은 지구 (색 입힘)",
           "cuts": [
@@ -1151,7 +1207,7 @@
           ]
         },
         {
-          "say": "2019년, 과학자들이 먼지 쌓인 관측 자료를 다시 꺼냈습니다. 이십여 년 전에 탐사선이 찍어 둔 것이었습니다.",
+          "say": "2019년, 과학자들이 먼지 쌓인 관측 자료를 다시 꺼냈습니다. 이십여 년 전에 탐사선이 찍어 둔 것이었습니다. 답은 서랍 속에 있었던 셈이죠.",
           "image": "File:Carruthers Geocorona Observatory Images (SVS14830 - Carruthers Wide 0001-Edited).jpg",
           "where": "수소 구름을 살피는 위성 상상도",
           "cuts": [
@@ -1162,7 +1218,7 @@
           ]
         },
         {
-          "say": "그리고 답이 나왔습니다. 지구를 감싼 그 구름은, 63만 킬로미터까지 이어져 있었습니다.",
+          "say": "그리고 답이 나왔습니다. 지구를 감싼 그 구름은 63만 킬로미터까지 이어져 있었습니다.",
           "image": "File:Earth’s geocorona from the Moon.jpg",
           "where": "달에서 자외선으로 찍은 지구, 1972년",
           "cuts": [
@@ -1195,10 +1251,12 @@
             {
               "image": "File:A waxing gibbous Moon is pictured above Earth's atmosphere (iss074e0431548).jpg"
             }
-          ]
+          ],
+          "punch": "달은 하늘 속에",
+          "punchAt": "하늘 속을"
         },
         {
-          "say": "물론 숨 쉴 수 있는 공기는 아닙니다. 달 근처에서는, 각설탕 다섯 개만 한 공간에 원자가 겨우 하나쯤 있으니까요.",
+          "say": "물론 숨 쉴 수 있는 공기는 아닙니다. 달 근처에서는 각설탕 다섯 개만 한 공간에 원자가 겨우 하나쯤 있으니까요.",
           "image": "File:A waxing gibbous moon (iss071e092177).jpg",
           "cuts": [
             {
@@ -1211,7 +1269,7 @@
           "image": "File:A bright airglow blankets Earth's horizon as the Milky Way illuminates the night sky (iss073e0982823).jpg"
         },
         {
-          "say": "달에 선 사람들은, 지구를 완전히 떠났다고 생각했을 겁니다. 하지만 그들은 한 번도, 지구의 하늘을 벗어난 적이 없었던 셈입니다.",
+          "say": "달에 선 사람들은 지구를 완전히 떠났다고 생각했을 겁니다. 하지만 그들은 한 번도, 지구의 하늘을 벗어난 적이 없었던 셈입니다.",
           "image": "File:AS16-114-18440 (21683972505).jpg",
           "where": "아폴로 16호가 세운 망원경",
           "cuts": [
@@ -1221,7 +1279,7 @@
           ]
         },
         {
-          "say": "오늘 밤 달이 뜨거든 한번 올려다보십시오. 당신과 저 달은, 같은 하늘 안에 있습니다.",
+          "say": "오늘 밤 달이 뜨거든 한번 올려다보십시오. 당신과 저 달은 같은 하늘 안에 있습니다.",
           "image": "File:Cloudy Moon (55405586641).jpg",
           "cuts": [
             {
@@ -1236,10 +1294,11 @@
             {
               "image": "File:ISS from the SpaceX Crew Dragon Endeavor during Flyaround (iss066e080432).jpg"
             }
-          ]
+          ],
+          "punch": "어디까지 갈까요?"
         },
         {
-          "say": "다음에는 세상을 끝까지 차갑게 만들어 보겠습니다. 거의 마지막 온도에서는, 액체가 벽을 타고 기어오릅니다.",
+          "say": "다음에는 세상을 끝까지 차갑게 만들어 보겠습니다. 거의 마지막 온도에서는 액체가 벽을 타고 기어오릅니다.",
           "image": "File:Corp2767 - Flickr - NOAA Photo Library.jpg",
           "cuts": [
             {

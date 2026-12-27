@@ -17,9 +17,11 @@ import {
   highlightParts,
   linesOf,
   shotsOf,
+  punchStart,
   subtitleChunks,
   WORLD,
   type LongChart,
+  type LongLine,
   type LongScript,
   type MapStop,
   chartSeconds,
@@ -188,6 +190,31 @@ function Punch({ text }: { text: string }) {
         {text}
       </div>
     </AbsoluteFill>
+  );
+}
+
+interface PunchLineProps {
+  line: LongLine;
+  words: Track['clips'][number]['words'];
+  length: number;
+  gauge: number;
+}
+
+/** The line's punch, at the moment its words are spoken (worked out once per line, not per frame). */
+function PunchLine({ line, words, length, gauge }: PunchLineProps) {
+  const { fps } = useVideoConfig();
+  const start = useMemo(
+    () => punchStart(line, words, { length, gauge }),
+    [line, words, length, gauge],
+  );
+  return (
+    <Sequence
+      from={Math.round(start * fps)}
+      durationInFrames={Math.round(PUNCH_SECONDS * fps)}
+      layout="none"
+    >
+      <Punch text={line.punch!} />
+    </Sequence>
   );
 }
 
@@ -662,13 +689,7 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
               </Sequence>
             )}
             {said?.punch && !still && (
-              <Sequence
-                from={gauge}
-                durationInFrames={Math.round(PUNCH_SECONDS * fps)}
-                layout="none"
-              >
-                <Punch text={said.punch} />
-              </Sequence>
+              <PunchLine line={said} words={clip.words} length={dur / fps} gauge={gauge / fps} />
             )}
             {chapter && <ChapterCard index={+chapter[1]!} title={l.text} />}
             {l.key === 'hook' && script.cover && opened && (
