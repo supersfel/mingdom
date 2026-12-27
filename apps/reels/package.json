@@ -34,6 +34,7 @@
     "long:upload": "node --experimental-strip-types src/cli/long-upload.ts",
     "long:cover": "node --experimental-strip-types src/cli/long-cover.ts",
     "long:bench": "node --experimental-strip-types src/cli/long-bench.ts",
+    "long:sheets": "node --experimental-strip-types src/cli/long-sheets.ts",
     "long:links": "node --experimental-strip-types src/cli/long-links.ts",
     "long:stats": "node --experimental-strip-types src/cli/long-stats.ts"
   },

@@ -30,6 +30,7 @@ import type { Track } from '../track.ts';
 import { parseBoundaries, timeline } from '../voice.ts';
 import { commonsPhoto, TYPES, wiki } from './photos.ts';
 import { MAP_CREDITS, regionData, type RegionData } from './long-map.ts';
+import { sheets } from './long-sheets.ts';
 import { render, stills } from './render.ts';
 
 /** Photos fill a full HD frame here, not a 1080px-wide short. */
@@ -190,7 +191,7 @@ const LOOKS = 24;
 /**
  * `draft` skips the length/chapter/source minimums, to try the look on a short sample.
  * `look` saves still frames instead of the half-hour render, to check pictures first; `at` picks the seconds
- * and `shots` takes one per picture.
+ * and `shots` takes one per picture and puts them on sheets (shots-1.jpg …).
  */
 export async function makeLong(
   s: LongScript,
@@ -236,7 +237,14 @@ export async function makeLong(
       { script: s, track, photos, regions },
       dir,
     );
-    return { out: `${files.length}장: ${dir}`, minutes: track.duration / 60, desc: '' };
+    const made = opts.shots
+      ? await sheets(
+          files.map((image, i) => ({ image, label: `${[...new Set(at)][i]}` })),
+          join(dir, 'shots'),
+        )
+      : [];
+    const out = [`${files.length}장: ${dir}`, ...made].join('\n');
+    return { out, minutes: track.duration / 60, desc: '' };
   }
   const out = join(dir, 'long.mp4');
   const thumb = {
