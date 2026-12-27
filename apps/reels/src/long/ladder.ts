@@ -133,6 +133,8 @@ export function countUp(from: string, to: string, k: number): string {
   const [x, y] = [a, b].map((m) => Number(m[1]!.replace(/,/g, ''))) as [number, number];
   // Whole numbers on the way: a smaller gap (0.5mm → 0.08mm) would pass through a wrong "0mm" (#856).
   if (Math.abs(y - x) < 2) return to;
+  // Commas as the steps are written: a year is "1988년", never "1,988년" (#914).
+  const useGrouping = ![a, b].some((m) => /^-?\d{4}/.test(m[1]!));
   // `|| 0`: a rounded -0 would show as "-0".
-  return `${(Math.round(x + (y - x) * k) || 0).toLocaleString('en-US')}${b[2]}`;
+  return `${(Math.round(x + (y - x) * k) || 0).toLocaleString('en-US', { useGrouping })}${b[2]}`;
 }
