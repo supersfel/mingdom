@@ -1,0 +1,135 @@
+{
+  "format": "life",
+  "title": "티아라를 벗고 칠보를 구워 판 왕족, 그 돈으로 한 일",
+  "who": "이방자 (1901~1989)",
+  "hook": {
+    "text": "티아라를 벗고 칠보를 구워 판 왕족",
+    "highlight": "칠보를 구워 판",
+    "photo": "File:Yi Bangja.jpg",
+    "focus": "50% 8%",
+    "zoom": 1.3
+  },
+  "lines": [
+    {
+      "say": "열여덟 살 일본 왕족이, 조선의 왕세자와 혼인합니다.",
+      "show": "열여덟 살 일본 왕족, 조선 왕세자와 혼인합니다",
+      "mark": "조선 왕세자",
+      "photo": "File:Princess Yi Masako.jpg",
+      "who": "1920년 무렵의 이방자",
+      "focus": "50% 5%",
+      "zoom": 1.6
+    },
+    {
+      "say": "사랑이 아니라, 나라가 정한 정략결혼이었죠.",
+      "show": "나라가 정한 정략결혼이었습니다",
+      "mark": "정략결혼",
+      "photo": "File:Nashimoto-Family 1918-12-8.jpg",
+      "who": "1918년, 맨 왼쪽이 이방자"
+    },
+    {
+      "say": "그런데 일본이 패망하자, 왕족에서 평민이 됩니다.",
+      "show": "일본 패망 뒤, 왕족에서 평민이 됩니다",
+      "mark": "평민",
+      "photo": "File:Lee Masako.jpg",
+      "who": "젊은 시절의 이방자",
+      "focus": "50% 8%",
+      "zoom": 1.4
+    },
+    {
+      "say": "남편의 나라로 가는 길도, 오래 막혀 있었어요.",
+      "show": "남편의 나라로 가는 길도 막혀 있었습니다",
+      "mark": "막혀",
+      "photo": "File:Crown Prince of Korea Yi Un in Port of Kobe 1928.jpg",
+      "who": "1928년, 고베항"
+    },
+    {
+      "say": "1963년에야, 부부는 함께 서울로 돌아옵니다.",
+      "show": "1963년에야 부부는 서울로 옵니다",
+      "mark": "1963년",
+      "photo": "File:Yi Un & Yi Bangja 1923.jpg",
+      "who": "1923년의 부부"
+    },
+    {
+      "say": "그리고 장애가 있는 아이들의 집을 엽니다.",
+      "show": "장애가 있는 아이들의 집을 엽니다",
+      "mark": "아이들의 집",
+      "photo": "File:La princesse de Corée Yi Pang-Ja - A51389.jpg",
+      "who": "1927년, 프랑스에서",
+      "focus": "50% 25%",
+      "zoom": 1.5
+    },
+    {
+      "say": "돈이 필요했죠. 그래서 칠보를 구워, 내다 팔았어요.",
+      "show": "칠보를 직접 구워, 내다 팔았습니다",
+      "mark": "칠보",
+      "photo": "File:La Princesse de Corée Yi Pang-Ja - A51339.jpg",
+      "who": "1927년, 프랑스에서",
+      "focus": "50% 40%",
+      "zoom": 1.5
+    },
+    {
+      "say": "1970년, 남편이 먼저 세상을 떠납니다.",
+      "show": "1970년, 남편이 먼저 떠납니다",
+      "mark": "먼저",
+      "photo": "File:Le Prince de Corée Yi Un - A51336.jpg",
+      "who": "남편 영친왕, 1927년 무렵",
+      "focus": "50% 40%",
+      "zoom": 1.4
+    },
+    {
+      "say": "그래도 그는 한국에 남아, 학교까지 세웁니다.",
+      "show": "그래도 한국에 남아 학교까지 세웁니다",
+      "mark": "학교까지",
+      "photo": "File:Lee Eun & Masako1924.jpg",
+      "who": "1924년의 부부"
+    },
+    {
+      "say": "궁중 옷 패션쇼를 열어, 또 기금을 모았고요.",
+      "show": "궁중 옷 패션쇼로 또 기금을 모읍니다",
+      "mark": "궁중 옷 패션쇼",
+      "photo": "File:12-10-27, le prince (beau-frère de l'empereur Hirohito) et la princesse Ri, Kawai (à gauche, à la maison universitaire sur les lieux du futur collège des étudiants japonais, Paris, 14e arrondissement) -... - btv1b53190285k.jpg",
+      "who": "1927년 파리, 검은 모자가 이방자"
+    },
+    {
+      "say": "여든일곱에 눈을 감은 곳은, 서울 창덕궁이었습니다.",
+      "show": "여든일곱, 서울 창덕궁에서 눈을 감습니다",
+      "mark": "서울 창덕궁",
+      "photo": "File:Yi Bangja.jpg",
+      "who": "이방자 (1901~1989)",
+      "focus": "50% 30%",
+      "zoom": 1.5
+    }
+  ],
+  "take": {
+    "say": "저는 떠밀려 온 나라에 끝까지 남은 그 선택이, 오래 남습니다.",
+    "show": "떠밀려 온 나라에 끝까지 남은 선택"
+  },
+  "outro": {
+    "say": "여러분이라면, 그 나라에 남았을까요?",
+    "show": "여러분이라면 남았을까요?"
+  },
+  "facts": [
+    {
+      "claim": "일본 왕족 나시모토노미야의 장녀, 1920년 4월 이은과 정략혼인, 1963년 한국 국적을 얻고 이은과 함께 귀국, 1967년 명휘원 설립, 칠보를 만들어 팔아 교육생을 도움, 1971년 수원에 자혜학교 설립, 1989년 4월 30일 낙선재에서 별세",
+      "url": "https://encykorea.aks.ac.kr/Article/E0044346"
+    },
+    {
+      "claim": "1901년 11월 4일생, 1920년 4월 28일 혼인(만 18세), 1947년 왕공족 제도 폐지로 신분을 잃음, 광복 뒤 귀국이 허락되지 않음, 명휘원은 이은과 함께 설립, 칠보·자기·서예 전시와 바자회와 궁중의상 자선 쇼로 기금 마련, 향년 87세로 창덕궁 낙선재에서 별세",
+      "url": "https://ko.wikipedia.org/wiki/이방자"
+    },
+    {
+      "claim": "정략결혼, 패전 뒤 평민이 됨, 궁중의상 패션쇼로 기금을 모음, 1971년 자혜학교 설립",
+      "url": "https://news.jkn.co.kr/post/518023"
+    },
+    {
+      "claim": "이은은 강제로 결혼했고 광복 뒤 오래 지나 말년에야 한국에 돌아옴",
+      "url": "https://www.koreatimes.co.kr/amp/lifestyle/arts-theater/20100428/royal-attire-of-last-crown-prince-on-display"
+    },
+    {
+      "claim": "영친왕 이은의 생몰년 1897~1970",
+      "url": "https://commons.wikimedia.org/wiki/File:Yi,_Ŭn,_Prince_of_Korea,_1897-1970_LCCN2003666650.jpg"
+    }
+  ],
+  "sources": ["한국민족문화대백과", "위키백과", "재경일보", "코리아타임스"],
+  "mood": "calm"
+}
