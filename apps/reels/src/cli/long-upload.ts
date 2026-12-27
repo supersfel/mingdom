@@ -50,7 +50,7 @@ async function main(file: string, dir: string, privacy: 'public' | 'private') {
   // Custom covers need a phone-verified channel; the video is fine without one.
   if (!already)
     await setThumbnail(token, id, join(dir, 'thumb.jpg')).catch((e: Error) =>
-      console.warn(`표지는 못 바꿨어요: ${e.message}`),
+      console.warn(`표지는 못 바꿨어요: ${e.message}. 몇 분 뒤 long:cover로 확인해요`),
     );
 }
 
