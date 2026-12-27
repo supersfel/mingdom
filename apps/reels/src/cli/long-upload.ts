@@ -4,17 +4,22 @@
  * Refuses while the notes say the user has not answered, or when the script changed after the render.
  * A public upload also waits until it is 2 hours clear of every other video (#656, #905).
  */
-import { readFile, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
 import type { LongScript } from '../long/long.ts';
+import { publishedAt } from '../long/stats.ts';
+import { episodeId } from '../long/teaser.ts';
 import {
   clearWaitMs,
   episodeDate,
   longMetadata,
+  previousEpisode,
   uploadBlock,
   uploadTimes,
+  withPrevious,
   withSources,
   withUploaded,
+  type Episode,
 } from '../long/upload.ts';
 import { findUploaded } from '../youtube.ts';
 import {
@@ -24,6 +29,20 @@ import {
   setThumbnail,
   uploadVideo,
 } from './youtube-io.ts';
+
+/** The episodes next to this one whose notes have an upload link. */
+async function uploadedEpisodes(dir: string): Promise<Episode[]> {
+  const notes = (await readdir(dir)).filter((f) => /^\d{8}-.*\.md$/.test(f));
+  const found = await Promise.all(
+    notes.map(async (f) => {
+      const id = episodeId(await readFile(join(dir, f), 'utf8'));
+      if (!id) return [];
+      const script = await readFile(join(dir, f.replace(/\.md$/, '.json')), 'utf8');
+      return [{ title: (JSON.parse(script) as LongScript).title, id }];
+    }),
+  );
+  return found.flat();
+}
 
 async function main(file: string, dir: string, privacy: 'public' | 'private') {
   const since = episodeDate(file);
@@ -37,9 +56,13 @@ async function main(file: string, dir: string, privacy: 'public' | 'private') {
   const block = uploadBlock(notes, script, rendered);
   if (block) return console.log(`롱폼 업로드 안 함: ${block}`);
   const s = JSON.parse(script) as LongScript;
-  const meta = longMetadata(s, withSources(description, s), privacy);
   const token = await accessToken();
-  const mine = await recentUploads(token, await myChannelId(token));
+  const [mine, episodes] = await Promise.all([
+    myChannelId(token).then((id) => recentUploads(token, id)),
+    uploadedEpisodes(dirname(file)),
+  ]);
+  const prev = previousEpisode(episodes, publishedAt(mine));
+  const meta = longMetadata(s, withPrevious(withSources(description, s), prev), privacy);
   const already = findUploaded(mine, meta.snippet.title, since);
   const wait = already || privacy === 'private' ? 0 : clearWaitMs(uploadTimes(mine), new Date());
   if (wait > 0)
