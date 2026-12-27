@@ -1,0 +1,1244 @@
+{
+  "title": "파독 광부의 월급은 정말 나라 빚의 담보였을까? 계약서 날짜가 말하는 것",
+  "hook": "독일로 간 광부들의 월급을 담보로 나라가 돈을 빌렸다. 그런데 돈을 빌린 날이 2년 먼저입니다.",
+  "ask": "여러분 집안에도 먼 나라로 일하러 떠난 분이 있습니까?",
+  "cover": {
+    "photo": "File:0 Schacht 2-5, Zeche Lohberg.jpg",
+    "at": "left",
+    "big": ["월급이", "나라 빚의 담보?"],
+    "small": "날짜가 맞지 않습니다"
+  },
+  "ladder": {
+    "title": "월급의 행방",
+    "colors": ["#2a2f36", "#0c0d10"],
+    "steps": [
+      {
+        "value": "1963년",
+        "label": "첫 비행기",
+        "level": 0
+      },
+      {
+        "value": "1964년",
+        "label": "함보른 강당",
+        "level": 0.2
+      },
+      {
+        "value": "1997년",
+        "label": "책 한 권",
+        "level": 0.4
+      },
+      {
+        "value": "2008년",
+        "label": "조사 결과",
+        "level": 0.6
+      },
+      {
+        "value": "1961년",
+        "label": "먼저 한 약속",
+        "level": 0.8
+      },
+      {
+        "value": "2027년",
+        "label": "남은 사람들",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "진실화해위원회: 파독 광부·간호사의 한국 경제발전에 대한 기여의 건",
+      "url": "https://www.jinsil.go.kr/fnt/nac/selectNoticeDetail.do?bbsId=BBSMSTR_000000000717&nttId=24176"
+    },
+    {
+      "title": "경향신문: 임금 담보 차관은 사실과 다르다 (2013년)",
+      "url": "https://www.khan.co.kr/article/201303061346011"
+    },
+    {
+      "title": "오마이뉴스: 월급 담보설 검토 (2024년)",
+      "url": "https://www.ohmynews.com/NWS_Web/Series/series_premium_pg.aspx?CNTN_CD=A0003076804"
+    },
+    {
+      "title": "일다: 독일로 간 한인 간호사들의 삶",
+      "url": "https://www.ildaro.com/6136"
+    },
+    {
+      "title": "시사저널: 독일 대통령도 울었다고?",
+      "url": "https://www.sisajournal.com/news/articleView.html?idxno=103492"
+    },
+    {
+      "title": "교포신문: 파독 광부 1차 1진 유한석 인터뷰 (2023년)",
+      "url": "https://kyoposhinmun.de/speziell/2023/04/17/17779/"
+    },
+    {
+      "title": "교포신문: 파독 광부 60년 (2023년)",
+      "url": "https://kyoposhinmun.de/koreaner/2023/12/25/19594/"
+    },
+    {
+      "title": "RAG 재단: 독일 석탄 채굴의 끝 (2018년)",
+      "url": "https://rag-stiftung.de/fileadmin/user_upload/News/181220_Pressemitteilung_final.pdf"
+    },
+    {
+      "title": "한국민족문화대백과사전: 파독 광부",
+      "url": "https://encykorea.aks.ac.kr/Article/E0068929"
+    },
+    {
+      "title": "스포츠한국: 국제시장2 개봉 확정 (2026년)",
+      "url": "https://hankooki.com/news/articleView.html?idxno=351565"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "모두가 아는 이야기",
+      "lines": [
+        {
+          "say": "이야기는 이렇게 전해집니다. 돈을 빌릴 데가 없던 한국이, 독일로 간 광부들의 월급을 은행에 맡겼다.",
+          "image": "File:Nnc1.cu55831290 page 045.jpeg",
+          "where": "옛 독일 탄광 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Commerzbank - panoramio (2).jpg",
+              "where": "코메르츠방크 · 자료 사진"
+            }
+          ],
+          "punch": "월급을 맡겼다",
+          "punchAt": "월급을"
+        },
+        {
+          "say": "그 월급을 담보로 큰돈을 빌렸고, 그 돈으로 나라를 일으켰다. 듣기만 해도 목이 메는 이야기입니다.",
+          "image": "File:Coal to Electricity.jpg",
+          "where": "독일의 석탄 열차 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Auchel - Fosse n° 5 - 5 bis - 5 ter des mines de Marles (E).jpg",
+              "where": "옛 광부들 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그런데 계약서의 날짜를 보면 이상한 점이 하나 있습니다. 순서가 맞지 않습니다.",
+          "image": "File:Documents stacks in a repository at The National Archives.jpg",
+          "where": "기록 보관소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Documents on repository shelving at The National Archives.jpg",
+              "where": "기록 보관소 · 자료 사진"
+            }
+          ],
+          "punch": "순서가 이상하다",
+          "punchAt": "순서가"
+        },
+        {
+          "say": "오늘은 그 날짜를 따라가 보겠습니다. 가는 길에 약을 먹느라 석 달 동안 땅속에 못 들어간 광부들을 만납니다.",
+          "image": "File:0 Schacht 1, Zeche Lohberg.jpg",
+          "where": "로베르크 탄광 · 독일 딘스라켄",
+          "cuts": [
+            {
+              "image": "File:Mijnlampen en batterijen Bois du Cazier - Marcinelle 7-10-2018.jpg",
+              "where": "광부의 등 · 자료 사진"
+            }
+          ],
+          "punch": "석 달을 못 들어갔다",
+          "punchAt": "석 달"
+        },
+        {
+          "say": "대통령의 눈물을 닦아 준 손수건 이야기도 확인합니다. 손수건 주인은 그 자리에 있었을까요?",
+          "image": "File:Lyndon B. Johnson and Park Chung-hee.jpg",
+          "where": "박정희 · 1965년 미국 방문",
+          "cuts": [
+            {
+              "image": "File:Bezoek minister president Marijnen en minister Luns aan West Duitsland , Marijne, Bestanddeelnr 916-9561.jpg",
+              "where": "뤼브케 서독 대통령 · 1964년"
+            }
+          ]
+        },
+        {
+          "say": "그리고 이 모든 이야기가 어디서 시작됐는지도 찾아갑니다. 책 한 권이었습니다.",
+          "image": "File:An open book is placed in front of a library shelf.jpg",
+          "where": "책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Työmies print.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ],
+          "punch": "책 한 권",
+          "punchAt": "책 한 권"
+        },
+        {
+          "say": "광부들의 월급은 정말 나라 빚의 담보였을까요? 먼저 그들이 떠나던 겨울로 가 보겠습니다.",
+          "image": "File:Cologne and its international airport (P-009573-01-05).tiff",
+          "where": "쾰른본 공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:0 Schacht 1a, Zeche Lohberg.jpg",
+              "where": "로베르크 탄광 · 독일 딘스라켄"
+            }
+          ],
+          "punch": "정말 담보였을까",
+          "punchAt": "정말 나라"
+        }
+      ]
+    },
+    {
+      "title": "김포를 떠난 사람들",
+      "lines": [
+        {
+          "say": "1963년 12월, 김포공항. 말쑥한 신사복을 입은 청년들이 비행기에 오릅니다.",
+          "step": 0,
+          "image": "File:Gimpo International Airport.jpg",
+          "where": "김포공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Syngman at Gimpo Airport.jpg",
+              "where": "김포공항 공사 현장 · 1959년"
+            }
+          ]
+        },
+        {
+          "say": "모두 123명. 독일로 가는 첫 광부들입니다. 그런데 이들 대부분은 광부가 아니었습니다.",
+          "image": "File:Cologne and its international airport (P-009573-01-08).tiff",
+          "where": "쾰른본 공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lufthansa Boeing 707-330B D-ABUM (24411014302).jpg",
+              "where": "보잉 707 · 자료 사진"
+            }
+          ],
+          "punch": "광부가 아니었다",
+          "punchAt": "광부가 아니었습니다"
+        },
+        {
+          "say": "교사, 장교, 사업에 실패한 사람, 국회의원을 돕던 사람까지 있었습니다.",
+          "image": "File:Auchel - Fosse n° 3 - 3 bis - 3 ter des mines de Marles (I).jpg",
+          "where": "옛 광부들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:1953년 1월 30일 발생한 부산 국제시장 대화재로 인하여 폐허처럼 변한 시장 일대 4.jpg",
+              "where": "화재 뒤의 국제시장 · 1953년"
+            }
+          ]
+        },
+        {
+          "say": "유한석이라는 청년은 대구에서 공무원으로 일하다가 신문 광고를 봤습니다. 독일에서 광부를 뽑는다.",
+          "image": "File:Een krantenrotatiepers, achter het bedrukte papier, op de voorgrond de op de per, Bestanddeelnr 252-0348.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Een krantenrotatiepers, het papier loopt over de rollen, Bestanddeelnr 252-0349.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ],
+          "punch": "광고 한 줄",
+          "punchAt": "신문 광고"
+        },
+        {
+          "say": "고향 경주에 가 보니 또래 여섯이 벌써 지원해 있었습니다. 일곱 가운데 붙은 사람은 그 하나였습니다.",
+          "image": "File:1953년 1월 30일 발생한 부산 국제시장 대화재로 인하여 폐허처럼 변한 시장 일대 1.jpg",
+          "where": "화재 뒤의 국제시장 · 1953년",
+          "cuts": [
+            {
+              "image": "File:1953년 1월 30일 발생한 부산 국제시장 대화재로 인하여 폐허처럼 변한 시장 주변과 용두산 피란민 마을.jpg",
+              "where": "화재 뒤의 국제시장 · 1953년"
+            }
+          ],
+          "punch": "일곱 중 하나",
+          "punchAt": "일곱 가운데"
+        },
+        {
+          "say": "왜 그렇게까지 가려고 했을까요? 그의 대답은 두 가지였습니다. 첫째는 배고픔이었습니다.",
+          "image": "File:1953년 2월 8일 국제시장.jpg",
+          "where": "국제시장 · 1953년",
+          "cuts": [
+            {
+              "image": "File:1953년 부산 역전대화재 직후 화재 감식차 살펴보는 군인들.jpg-2.jpg",
+              "where": "부산 역전 화재 뒤 · 1953년"
+            }
+          ],
+          "punch": "첫째, 배고픔",
+          "punchAt": "첫째는"
+        },
+        {
+          "say": "둘째는 동생이었습니다. 미술대학에 다니는 동생의 학비를 대 주고 싶었다고 합니다.",
+          "image": "File:1953년 1월 30일 발생한 부산 국제시장 대화재로 인하여 폐허처럼 변한 시장 일대 4.jpg",
+          "where": "화재 뒤의 국제시장 · 1953년",
+          "cuts": [
+            {
+              "image": "File:Eilsendung+Luftpost.jpg",
+              "where": "옛 항공 우편 · 자료 사진"
+            }
+          ],
+          "punch": "둘째, 동생",
+          "punchAt": "둘째는"
+        },
+        {
+          "say": "나라 빚 이야기는 없습니다. 적어도 이 청년이 비행기에 오른 까닭은 밥과 동생이었습니다.",
+          "image": "File:Lufthansa Boeing 707-330B D-ABUL (23891118044).jpg",
+          "where": "보잉 707 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Tw 1722 Essen Rellinghausen 1968.jpg",
+              "where": "에센의 전차 · 1968년"
+            }
+          ],
+          "punch": "밥과 동생",
+          "punchAt": "밥과"
+        },
+        {
+          "say": "비행기는 알래스카에서 한 번 쉬고, 다음 날 저녁 독일 뒤셀도르프에 내렸습니다.",
+          "image": "File:Boeing 707-430 (Lufthansa D-ABOD) 01.jpg",
+          "where": "보잉 707 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Tw 1650 Bhf Essen Kray Nord 1968.jpg",
+              "where": "에센의 전차 · 1968년"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "땅속에 못 들어간 광부",
+      "lines": [
+        {
+          "say": "숙소에는 하얀 이불이 덮인 침대가 있었습니다. 달걀 하나도 어른 몫이던 집에서 온 청년들입니다.",
+          "image": "File:0 Schacht 1-2, Zeche Lohberg.jpg",
+          "where": "로베르크 탄광 · 독일 딘스라켄",
+          "cuts": [
+            {
+              "image": "File:Tw 1547 Essen Rolandstr 1968.jpg",
+              "where": "에센의 전차 · 1968년"
+            }
+          ]
+        },
+        {
+          "say": "이제 내려가서 돈만 벌면 됩니다. 그런데 마지막 신체검사에서 뜻밖의 일이 생깁니다.",
+          "image": "File:0 Schacht 2-3, Zeche Lohberg.jpg",
+          "where": "로베르크 탄광 · 독일 딘스라켄",
+          "cuts": [
+            {
+              "image": "File:Vinařice, Hornický skanzen Mayrau, důlní lampy.jpg",
+              "where": "광부의 등 · 자료 사진"
+            }
+          ],
+          "punch": "뜻밖의 문제",
+          "punchAt": "뜻밖의"
+        },
+        {
+          "say": "누군가의 몸에서 기생충이 나왔습니다. 독일 탄광은 모두를 세웠습니다.",
+          "image": "File:Lamp, miners (AM 68587-3).jpg",
+          "where": "광부의 등 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:0 Schacht 2-5, Zeche Lohberg.jpg",
+              "where": "로베르크 탄광 · 독일 딘스라켄"
+            }
+          ],
+          "punch": "전원 정지",
+          "punchAt": "모두를"
+        },
+        {
+          "say": "약을 먹고 검사하고, 또 약을 먹고 기다렸습니다. 허가가 나기까지 석 달쯤 걸렸다고 합니다.",
+          "image": "File:0 Schacht 2-6, Zeche Lohberg.jpg",
+          "where": "로베르크 탄광 · 독일 딘스라켄",
+          "cuts": [
+            {
+              "image": "File:0 Schacht 2-7, Zeche Lohberg.jpg",
+              "where": "로베르크 탄광 · 독일 딘스라켄"
+            }
+          ],
+          "punch": "석 달",
+          "punchAt": "석 달쯤"
+        },
+        {
+          "say": "돈을 벌러 온 사람들에게 가장 긴 석 달이었을 겁니다. 그리고 드디어 승강기가 내려갑니다.",
+          "image": "File:0 Verwaltung, Kaue Zeche Lohberg.jpg",
+          "where": "로베르크 탄광 · 독일 딘스라켄",
+          "cuts": [
+            {
+              "image": "File:Gedingstellung.jpeg",
+              "where": "옛 독일 탄광 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "땅속 1,000미터. 롯데월드타워를 뒤집어 박고도 한참을 더 내려가야 하는 깊이입니다.",
+          "image": "File:Abbaubetrieb Bruchfeld.jpeg",
+          "where": "옛 독일 탄광 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Nnc1.cu55831290 page 087 cropped.jpg",
+              "where": "옛 독일 탄광 · 자료 사진"
+            }
+          ],
+          "punch": "땅속 1,000미터",
+          "punchAt": "땅속"
+        },
+        {
+          "say": "가만히 서 있어도 숨이 막혔습니다. 기온이 사람 체온을 넘나들었다고 광부들은 기억합니다.",
+          "image": "File:Bremsbergförderung.jpeg",
+          "where": "옛 독일 탄광 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Zeche-kurl-stollen.JPG",
+              "where": "루르의 탄광 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "내려가기 전에는 서로에게 인사를 건넵니다. 글뤼크 아우프. 무사히 올라오라는 뜻이 담긴 광부들의 인사입니다.",
+          "image": "File:Miner equipment - mid 20 c - State Historical Museum of the Southern Urals.jpg",
+          "where": "광부의 장비 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Auchel - Fosse n° 3 - 3 bis - 3 ter des mines de Marles (D).jpg",
+              "where": "옛 광부들 · 자료 사진"
+            }
+          ],
+          "punch": "글뤼크 아우프",
+          "punchAt": "글뤼크"
+        },
+        {
+          "say": "말은 서툴렀지만 배우려고 했습니다. 광산촌에서 독일어 사전을 주머니에 넣고 다니는 외국인은 한국 사람뿐이었다고 합니다.",
+          "image": "File:Anastasia Zhenina 2016-02-16 (Unsplash).jpg",
+          "where": "책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:0 Eingang Zeche Lohberg 2.jpg",
+              "where": "로베르크 탄광 · 독일 딘스라켄"
+            }
+          ],
+          "punch": "주머니 속 사전",
+          "punchAt": "사전을"
+        },
+        {
+          "say": "월급은 일한 양에 따라 달랐습니다. 그래서 주말에도, 남들이 쉬는 시간에도 내려갔습니다.",
+          "image": "File:Miners checking in their safety lamps in the lamp house. The Pocahontas Corporation, Mines 33-34, Bishop, Tazewell... - NARA - 541081.jpg",
+          "where": "등을 받는 광부들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Stollen Bergwerk Bochum 05 anagoria.JPG",
+              "where": "탄광 박물관 · 독일 보훔"
+            }
+          ],
+          "punch": "캔 만큼 받는다",
+          "punchAt": "일한 양"
+        },
+        {
+          "say": "그렇게 석 달을 일한 어느 날, 버팀목을 빼던 자리에서 사고가 납니다.",
+          "image": "File:Stollen Bergwerk Bochum 07 anagoria.JPG",
+          "where": "탄광 박물관 · 독일 보훔",
+          "cuts": [
+            {
+              "image": "File:Underground miner in a coal mine (1).jpg",
+              "where": "탄광 박물관 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "배운 대로라면 버팀목을 뺄 때는 멀찍이 떨어져야 했습니다. 하지만 이들은 광부가 된 지 얼마 안 된 사람들이었습니다.",
+          "image": "File:Underground miner in a coal mine (2).jpg",
+          "where": "탄광 박물관 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Mijnlampen en batterijen Bois du Cazier - Marcinelle 7-10-2018.jpg",
+              "where": "광부의 등 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "유한석과 한방을 쓰던 동료가 돌아오지 못했습니다. 태극기를 덮은 관 앞에서 예순 명이 울었습니다.",
+          "image": "File:0 Pförtner Zeche Lohberg.jpg",
+          "where": "로베르크 탄광 · 독일 딘스라켄",
+          "cuts": [
+            {
+              "image": "File:Puits Arthur de Buyer XXème (10).jpg",
+              "where": "옛 광부들 · 자료 사진"
+            }
+          ],
+          "punch": "한방 쓰던 동료",
+          "punchAt": "한방을"
+        },
+        {
+          "say": "그러니 이 이야기에서 고생이 가짜였다는 말은 나오지 않습니다. 고생은 진짜였습니다.",
+          "image": "File:Puits Saint-Charles XXe - 03.JPG",
+          "where": "옛 광부들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Vinařice, Hornický skanzen Mayrau, důlní lampy.jpg",
+              "where": "광부의 등 · 자료 사진"
+            }
+          ],
+          "punch": "고생은 진짜",
+          "punchAt": "고생은 진짜"
+        },
+        {
+          "say": "우리가 따질 것은 딱 하나입니다. 그렇게 번 월급이 어디로 갔는가.",
+          "image": "File:Making up the pay packets, Petone railway workshops ATLIB 141260.png",
+          "where": "월급 봉투를 만드는 사람들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Commerzbank die zweite - panoramio.jpg",
+              "where": "코메르츠방크 · 자료 사진"
+            }
+          ],
+          "punch": "월급은 어디로",
+          "punchAt": "어디로"
+        }
+      ]
+    },
+    {
+      "title": "강당의 눈물",
+      "lines": [
+        {
+          "say": "첫 비행기가 뜨고 한 해가 지난 1964년 12월. 함보른 탄광 강당에 대통령이 찾아옵니다.",
+          "step": 1,
+          "image": "File:President Park Chung-hee and his wife descend from a Pan Am 707 at NAS Moffett Field.jpg",
+          "where": "박정희 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:0 Mischhalle Zeche Lohberg.jpg",
+              "where": "로베르크 탄광 · 독일 딘스라켄"
+            }
+          ]
+        },
+        {
+          "say": "나라가 부족하고 내가 부족해서 여러분이 먼 곳까지 와 고생한다. 유한석은 대통령의 말을 이렇게 기억합니다.",
+          "image": "File:Park Chung-hee 1961.tif",
+          "where": "박정희 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Puits Saint-Charles XXe - 02.JPG",
+              "where": "옛 광부들 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "강당은 울음바다가 됐다고 합니다. 여기까지는 그 자리에 있던 사람의 기억입니다.",
+          "image": "File:1950's - Puits de l'Étançon - 05.jpg",
+          "where": "옛 광부들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:1950's - Puits de l'Étançon - 06.jpg",
+              "where": "옛 광부들 · 자료 사진"
+            }
+          ],
+          "punch": "울음바다",
+          "punchAt": "울음바다"
+        },
+        {
+          "say": "그런데 널리 퍼진 이야기에는 한 장면이 더 있습니다. 독일 대통령 뤼브케가 옆에 앉아 있었다.",
+          "image": "File:Ministers, minister-presidentenen, bezoeken, president, Lübke, Heinrich, Luns, J, Bestanddeelnr 083-0858.jpg",
+          "where": "뤼브케 서독 대통령 · 1964년",
+          "cuts": [
+            {
+              "image": "File:Bezoek minister president Marijnen en minister Luns aan West Duitsland , Marijne, Bestanddeelnr 916-9558.jpg",
+              "where": "뤼브케 서독 대통령 · 1964년"
+            }
+          ]
+        },
+        {
+          "say": "그가 주머니에서 손수건을 꺼내, 우는 한국 대통령의 눈물을 닦아 주었다. 영화 같은 장면입니다.",
+          "image": "File:Bezoek minister president Marijnen en minister Luns aan West Duitsland , Marijne, Bestanddeelnr 916-9557.jpg",
+          "where": "뤼브케 서독 대통령 · 1964년",
+          "cuts": [
+            {
+              "image": "File:JFKWHP-AR6895-D.jpg",
+              "where": "박정희 · 1961년 미국 방문"
+            }
+          ]
+        },
+        {
+          "say": "한 기자가 확인해 봤습니다. 독일 대사관이 내준 그날의 일정표를 펼쳤습니다.",
+          "image": "File:Boxes of documents on repository shelving at The National Archives.jpg",
+          "where": "기록 보관소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Papierrollen voor de rotatiedrukpersen worden in het voorraadmagazijn gerold, Bestanddeelnr 252-0355.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ],
+          "punch": "그날의 일정표",
+          "punchAt": "일정표"
+        },
+        {
+          "say": "탄광 강당 순서에 뤼브케의 이름은 없었습니다. 그는 그 자리에 오지 않았습니다.",
+          "image": "File:Bezoek minister president Marijnen en minister Luns aan West Duitsland , Marijne, Bestanddeelnr 916-9561.jpg",
+          "where": "뤼브케 서독 대통령 · 1964년",
+          "cuts": [
+            {
+              "image": "File:0 Zeche Loberg, Rückbau.jpg",
+              "where": "로베르크 탄광 · 독일 딘스라켄"
+            }
+          ],
+          "punch": "이름이 없다",
+          "punchAt": "이름은"
+        },
+        {
+          "say": "이 장면을 책에 쓴 사람도 나중에 인정했습니다. 그 자리에 온 것은 대통령이 아니라 의전실장이었다고요.",
+          "image": "File:Ministers, minister-presidentenen, bezoeken, president, Lübke, Heinrich, Luns, J, Bestanddeelnr 083-0858.jpg",
+          "where": "뤼브케 서독 대통령 · 1964년",
+          "cuts": [
+            {
+              "image": "File:Anastasia Zhenina 2016-05-07 (Unsplash).jpg",
+              "where": "책 · 자료 사진"
+            }
+          ],
+          "punch": "의전실장이었다",
+          "punchAt": "의전실장"
+        },
+        {
+          "say": "눈물은 있었고, 손수건은 없었습니다. 그런데 바로 그 책에 월급 이야기도 들어 있습니다.",
+          "image": "File:Appareil photo.jpg",
+          "where": "책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:An open book is placed in front of a library shelf.jpg",
+              "where": "책 · 자료 사진"
+            }
+          ],
+          "punch": "바로 그 책",
+          "punchAt": "바로 그 책"
+        }
+      ]
+    },
+    {
+      "title": "책 한 권",
+      "lines": [
+        {
+          "say": "1997년에 나온 회고록입니다. 제목은 아우토반에 뿌린 눈물.",
+          "step": 2,
+          "image": "File:Anastasia Zhenina 2016-02-16 (Unsplash).jpg",
+          "where": "책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Op de expeditie-afdeling worden de kranten naar bestemming gebundeld, Bestanddeelnr 252-0357.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "쓴 사람은 백영훈. 독일에서 경제학 박사가 된 뒤, 돈을 빌리러 간 대표단의 통역을 맡았습니다.",
+          "image": "File:A view of the map repository at The National Archives.jpg",
+          "where": "기록 보관소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Bezoek minister president Marijnen en minister Luns aan West Duitsland , aankoms, Bestanddeelnr 916-9546.jpg",
+              "where": "에르하르트 서독 총리 · 1964년"
+            }
+          ]
+        },
+        {
+          "say": "현장에 있던 사람의 말입니다. 그러니 무게가 실릴 수밖에 없었죠.",
+          "image": "File:Rondleiding Nationaal Archief tijdens Publiek Domeindag 2019 (44778330050).jpg",
+          "where": "기록 보관소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Bezoek minister president Marijnen en minister Luns aan West Duitsland , aankoms, Bestanddeelnr 916-9545.jpg",
+              "where": "에르하르트 서독 총리 · 1964년"
+            }
+          ],
+          "punch": "현장에 있던 사람",
+          "punchAt": "현장에"
+        },
+        {
+          "say": "책의 줄거리는 이렇습니다. 돈을 빌려야 하는데 보증을 서 줄 곳이 없었다.",
+          "image": "File:AHW Commerz- Privatbank Troendlinring Leipzig um 1920.jpg",
+          "where": "코메르츠방크 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Entiat NFH filing cabint old files 19 May 2022.png",
+              "where": "기록 보관소 · 자료 사진"
+            }
+          ],
+          "punch": "보증이 없다",
+          "punchAt": "보증을"
+        },
+        {
+          "say": "그때 독일 쪽에서 묘안이 나왔다. 보증 대신 광부와 간호사를 보내라.",
+          "image": "File:Bezoek minister president Marijnen en minister Luns aan West Duitsland aankomst , Bestanddeelnr 934-6441.jpg",
+          "where": "에르하르트 서독 총리 · 1964년",
+          "cuts": [
+            {
+              "image": "File:Auchel - Fosse n° 3 - 3 bis - 3 ter des mines de Marles (G).jpg",
+              "where": "옛 광부들 · 자료 사진"
+            }
+          ],
+          "punch": "사람이 보증",
+          "punchAt": "보증 대신"
+        },
+        {
+          "say": "사람을 보내기로 하자 큰돈이 풀렸다. 책은 그렇게 말합니다. 짧고, 극적이고, 외우기 쉬운 이야기죠.",
+          "image": "File:Anastasia Zhenina 2016-05-07 (Unsplash).jpg",
+          "where": "책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Commerz- und Disconto-Bank Hamburg.jpg",
+              "where": "코메르츠방크 · 자료 사진"
+            }
+          ],
+          "punch": "외우기 쉬운 이야기",
+          "punchAt": "외우기"
+        },
+        {
+          "say": "나중에는 살이 붙었습니다. 3년 치 월급을 독일에 묶어 두는 조건이었다는 말까지 나옵니다.",
+          "image": "File:Dean Stone Print Shop - October 2025 - Sarah Stierch.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Kontoauszüge Hefter Sparkasse außen.jpg",
+              "where": "독일 은행의 거래 내역철 · 자료 사진"
+            }
+          ],
+          "punch": "3년 치 월급",
+          "punchAt": "3년 치"
+        },
+        {
+          "say": "이야기는 방송으로, 신문으로, 전시장으로 퍼졌습니다. 떠났던 광부들조차 그렇게 믿게 됐습니다.",
+          "image": "File:Työmies print.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Een krantenrotatiepers, achter het bedrukte papier, op de voorgrond de op de per, Bestanddeelnr 252-0348.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ],
+          "punch": "광부들도 믿었다",
+          "punchAt": "광부들조차"
+        },
+        {
+          "say": "잠깐, 그런데 월급을 받은 건 광부들 자신입니다. 묶여 있었다면 누구보다 먼저 알지 않았을까요?",
+          "image": "File:Kontoauszüge Hefter Sparkasse innen.jpg",
+          "where": "독일 은행의 거래 내역철 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Auchel - Fosse n° 5 - 5 bis - 5 ter des mines de Marles (E).jpg",
+              "where": "옛 광부들 · 자료 사진"
+            }
+          ],
+          "punch": "본인이 모른다?",
+          "punchAt": "누구보다"
+        }
+      ]
+    },
+    {
+      "title": "조사단이 연 서류",
+      "lines": [
+        {
+          "say": "2008년, 나라가 만든 조사 기구가 이 문제를 들여다봅니다. 진실화해위원회입니다.",
+          "step": 3,
+          "image": "File:Minister H.W. van Doorn (CRM) en daarachter gemeentearchivaris W.J. van Hoboken , Bestanddeelnr 926-8579.jpg",
+          "where": "기록 보관소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Mr. H. W. van Hylkema , hoofd direkteur Kinderbescherming bij Ministerie van Jus, Bestanddeelnr 923-0288.jpg",
+              "where": "기록 보관소 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "신청한 사람은 월급 담보 이야기를 역사로 인정해 달라는 쪽이었습니다. 조사관들은 서류부터 찾았습니다.",
+          "image": "File:Leeuwaren-Tresoar-Rondleiding (15).jpg",
+          "where": "기록 보관소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:ArchivesOntario2012DoorsOpen.JPG",
+              "where": "기록 보관소 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "먼저 은행입니다. 월급을 맡아 두었다는 코메르츠방크. 광부들의 증언은 한결같았습니다.",
+          "image": "File:Frankfurt, Brunnen Campus Bockenheim.JPG",
+          "where": "독일의 은행 거리 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Commerzbank - panoramio (2).jpg",
+              "where": "코메르츠방크 · 자료 사진"
+            }
+          ],
+          "punch": "은행부터",
+          "punchAt": "먼저 은행"
+        },
+        {
+          "say": "그 은행에 월급이 들어간 적이 없다는 겁니다. 월급은 각자 받아서 각자 썼습니다.",
+          "image": "File:Commerzbank die zweite - panoramio.jpg",
+          "where": "코메르츠방크 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Making up the pay packets, Petone railway workshops ATLIB 141260.png",
+              "where": "월급 봉투를 만드는 사람들 · 자료 사진"
+            }
+          ],
+          "punch": "들어간 적 없다",
+          "punchAt": "들어간 적이"
+        },
+        {
+          "say": "다음은 돈을 빌려준 곳입니다. 독일의 나라 은행인 독일부흥금융공사였습니다.",
+          "image": "File:Reichpietschufer 86.jpg",
+          "where": "독일부흥금융공사 · 베를린",
+          "cuts": [
+            {
+              "image": "File:AHW Commerz- Privatbank Troendlinring Leipzig um 1920.jpg",
+              "where": "코메르츠방크 · 자료 사진"
+            }
+          ],
+          "punch": "빌려준 곳",
+          "punchAt": "빌려준"
+        },
+        {
+          "say": "훗날 연구자들이 이 은행의 답을 논문에 실었습니다. 보증과 광부 파견은 무관하다.",
+          "image": "File:Reichpietschufer 86.jpg",
+          "where": "독일부흥금융공사 · 베를린",
+          "cuts": [
+            {
+              "image": "File:Photograph of Archives in Germany - DPLA - ed630b0ccccd7eec70bc26f687bcd42a.jpg",
+              "where": "독일의 문서 보관소 · 코블렌츠"
+            }
+          ],
+          "punch": "무관하다",
+          "punchAt": "무관하다"
+        },
+        {
+          "say": "그럼 보증은 누가 섰을까요? 여기가 이 이야기에서 가장 뜻밖의 대목입니다.",
+          "image": "File:Documents stacks in a repository at The National Archives.jpg",
+          "where": "기록 보관소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Bezoek minister president Marijnen en minister Luns aan West Duitsland , aankoms, Bestanddeelnr 916-9543.jpg",
+              "where": "에르하르트 서독 총리 · 1964년"
+            }
+          ],
+          "punch": "보증은 누가?",
+          "punchAt": "보증은 누가"
+        },
+        {
+          "say": "보증을 선 쪽은 독일이었습니다. 헤르메스라는 독일의 수출 보험 회사입니다.",
+          "image": "File:Kohleumschlag am Kraftwerk Stöcken in Hannover.jpg",
+          "where": "독일의 석탄 열차 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Bezoek minister president Marijnen en minister Luns aan West Duitsland , Luns, M, Bestanddeelnr 916-9559.jpg",
+              "where": "에르하르트 서독 총리 · 1964년"
+            }
+          ],
+          "punch": "독일이 섰다",
+          "punchAt": "독일이었습니다"
+        },
+        {
+          "say": "왜 남의 나라 빚에 자기들이 보증을 섰을까요? 그 돈으로 한국이 사 갈 물건이 독일 기계였기 때문입니다.",
+          "image": "File:Duisburg DBC 151 059 met een kolentrein (32888969861).jpg",
+          "where": "독일의 석탄 열차 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:0 Standort I, II, VIII Kaue.jpg",
+              "where": "촐페라인 탄광 · 독일 에센"
+            }
+          ],
+          "punch": "독일 기계를 샀다",
+          "punchAt": "독일 기계"
+        },
+        {
+          "say": "기계 회사는 외상으로 팔고, 떼일 걱정은 독일 정부 쪽에서 덜어 줬습니다. 광부의 월급이 낄 자리가 없습니다.",
+          "image": "File:Borken 1987 10 01 03.jpg",
+          "where": "독일의 석탄 열차 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Tw 1722 Essen Rellinghausen 1968.jpg",
+              "where": "에센의 전차 · 1968년"
+            }
+          ],
+          "punch": "낄 자리가 없다",
+          "punchAt": "낄 자리"
+        },
+        {
+          "say": "위원회의 결론은 짧았습니다. 월급을 담보로 돈을 빌렸다는 주장은 사실이 아니다.",
+          "image": "File:Documents on repository shelving at The National Archives.jpg",
+          "where": "기록 보관소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:0 Standort I, II, VIII Lüfter Schacht VIII.jpg",
+              "where": "촐페라인 탄광 · 독일 에센"
+            }
+          ],
+          "punch": "사실이 아니다",
+          "punchAt": "사실이 아니다"
+        }
+      ]
+    },
+    {
+      "title": "날짜가 말하는 것",
+      "lines": [
+        {
+          "say": "사실 어려운 서류를 볼 것도 없었습니다. 처음에 말한 그 날짜입니다. 1961년 12월.",
+          "step": 4,
+          "image": "File:Boxes of documents on repository shelving at The National Archives.jpg",
+          "where": "기록 보관소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Tw 1650 Bhf Essen Kray Nord 1968.jpg",
+              "where": "에센의 전차 · 1968년"
+            }
+          ]
+        },
+        {
+          "say": "한국과 독일이 돈을 빌려주기로 약속한 달입니다. 그런데 첫 광부가 떠난 건 언제였죠?",
+          "image": "File:Bezoek minister president Marijnen en minister Luns aan West Duitsland , Luns, M, Bestanddeelnr 916-9555.jpg",
+          "where": "에르하르트 서독 총리 · 1964년",
+          "cuts": [
+            {
+              "image": "File:Cologne and its international airport (P-009573-01-05).tiff",
+              "where": "쾰른본 공항 · 자료 사진"
+            }
+          ],
+          "punch": "언제 떠났죠?",
+          "punchAt": "첫 광부가"
+        },
+        {
+          "say": "그로부터 2년 뒤입니다. 간호사들이 정부 사업으로 떠난 건 다시 두 해가 넘게 지나서였습니다.",
+          "image": "File:Gimpo International Airport.jpg",
+          "where": "김포공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Cologne and its international airport (P-009573-01-08).tiff",
+              "where": "쾰른본 공항 · 자료 사진"
+            }
+          ],
+          "punch": "2년 뒤",
+          "punchAt": "2년 뒤"
+        },
+        {
+          "say": "아직 뽑지도 않은 광부의, 아직 받지도 않은 월급을 맡길 수는 없습니다.",
+          "image": "File:Auchel - Fosse n° 3 - 3 bis - 3 ter des mines de Marles (I).jpg",
+          "where": "옛 광부들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Kontoauszüge Hefter Sparkasse außen.jpg",
+              "where": "독일 은행의 거래 내역철 · 자료 사진"
+            }
+          ],
+          "punch": "아직 없던 월급",
+          "punchAt": "받지도 않은"
+        },
+        {
+          "say": "더 거슬러 올라가면, 돈 이야기는 그 전 정부 때 이미 오가고 있었습니다. 사절단이 독일을 다녀온 뒤였죠.",
+          "image": "File:Een krantenrotatiepers, het papier loopt over de rollen, Bestanddeelnr 252-0349.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Bezoek minister president Marijnen en minister Luns aan West Duitsland , aankoms, Bestanddeelnr 916-9546.jpg",
+              "where": "에르하르트 서독 총리 · 1964년"
+            }
+          ],
+          "punch": "더 오래된 약속",
+          "punchAt": "더 거슬러"
+        },
+        {
+          "say": "물론 반대로 볼 단서도 있습니다. 한 역사학자가 독일 문서고에서 보고서 한 장을 찾았습니다.",
+          "image": "File:A view of the map repository at The National Archives.jpg",
+          "where": "기록 보관소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Rondleiding Nationaal Archief tijdens Publiek Domeindag 2019 (44778330050).jpg",
+              "where": "기록 보관소 · 자료 사진"
+            }
+          ],
+          "punch": "반대 단서",
+          "punchAt": "반대로"
+        },
+        {
+          "say": "약속보다 열 달 앞선 회의 기록입니다. 한국 광부를 독일로 보내자는 제안이 벌써 나옵니다.",
+          "image": "File:Entiat NFH filing cabint old files 19 May 2022.png",
+          "where": "기록 보관소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Underground miner in a coal mine (4).jpg",
+              "where": "탄광 박물관 · 자료 사진"
+            }
+          ],
+          "punch": "이미 나온 제안",
+          "punchAt": "벌써"
+        },
+        {
+          "say": "두 이야기가 비슷한 때 오간 것은 맞는 셈입니다. 다만 그 제안은 미국 쪽에서 나왔습니다.",
+          "image": "File:JFKWHP-KN-C19433.jpg",
+          "where": "박정희 · 1961년 미국 방문",
+          "cuts": [
+            {
+              "image": "File:0 Standort I, II, VIII Schacht I & II.jpg",
+              "where": "촐페라인 탄광 · 독일 에센"
+            }
+          ],
+          "punch": "미국의 제안",
+          "punchAt": "미국 쪽에서"
+        },
+        {
+          "say": "독일이 솔깃한 까닭도 적혀 있습니다. 돈을 더 들이지 않고 한국을 도울 수 있다. 일할 사람도 모자랐고요.",
+          "image": "File:0 Standort I, II, VIII Wagenumlauf2.jpg",
+          "where": "촐페라인 탄광 · 독일 에센",
+          "cuts": [
+            {
+              "image": "File:Tw 1547 Essen Rolandstr 1968.jpg",
+              "where": "에센의 전차 · 1968년"
+            }
+          ],
+          "punch": "일손이 모자랐다",
+          "punchAt": "모자랐고요"
+        },
+        {
+          "say": "담보로 잡힌 게 아니라, 필요해서 부른 겁니다. 이 차이는 작지 않습니다.",
+          "image": "File:0 Standort I, II, VIII Fordermaschinenhaus x5.jpg",
+          "where": "촐페라인 탄광 · 독일 에센",
+          "cuts": [
+            {
+              "image": "File:Auchel - Fosse n° 3 - 3 bis - 3 ter des mines de Marles (D).jpg",
+              "where": "옛 광부들 · 자료 사진"
+            }
+          ],
+          "punch": "필요해서 불렀다",
+          "punchAt": "필요해서"
+        }
+      ]
+    },
+    {
+      "title": "그럼 월급은 어디로 갔나",
+      "lines": [
+        {
+          "say": "그렇다면 그 월급은 다 어디로 갔을까요? 위원회는 그것도 세어 봤습니다.",
+          "image": "File:Kontoauszüge Hefter Sparkasse innen.jpg",
+          "where": "독일 은행의 거래 내역철 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:FlugpostWeimarBerlin.jpg",
+              "where": "옛 항공 우편 · 자료 사진"
+            }
+          ],
+          "punch": "어디로 갔나",
+          "punchAt": "어디로"
+        },
+        {
+          "say": "광부와 간호사들이 11년 동안 집으로 보낸 돈. 모두 합쳐 1억 달러가 넘었습니다.",
+          "image": "File:1928 ca. Breuer, Möller & Co., Sucs. in Marcacaibo in Venezula frankierter Briefumschlag an C. H. Amsinck, Harvestehuderweg 98 in Hamburg 37.jpg",
+          "where": "옛 항공 우편 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Eilsendung+Luftpost.jpg",
+              "where": "옛 항공 우편 · 자료 사진"
+            }
+          ],
+          "punch": "1억 달러",
+          "punchAt": "1억 달러"
+        },
+        {
+          "say": "초기에는 나라 전체가 수출로 번 돈의 2퍼센트에 가까웠습니다. 2만 명이 채 안 되는 사람들이 한 일입니다.",
+          "image": "File:18707-Burgstädt-1915-Bahnhof mit Güterzug-Brück & Sohn Kunstverlag.jpg",
+          "where": "독일의 석탄 열차 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Puits Arthur de Buyer XXème (10).jpg",
+              "where": "옛 광부들 · 자료 사진"
+            }
+          ],
+          "punch": "2만 명이 안 된다",
+          "punchAt": "2만 명이"
+        },
+        {
+          "say": "게다가 수출은 재료를 사 와야 하지만, 이 돈은 보낸 그대로 다 남는 돈이었습니다.",
+          "image": "File:Coal to Electricity.jpg",
+          "where": "독일의 석탄 열차 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:FlugpostWeimarBerlin.jpg",
+              "where": "옛 항공 우편 · 자료 사진"
+            }
+          ],
+          "punch": "그대로 남는 돈",
+          "punchAt": "그대로"
+        },
+        {
+          "say": "위원회도 이 돈이 경제에 상당한 기여를 했다고 적었습니다. 담보가 아니었다고 해서 작아지는 게 아닙니다.",
+          "image": "File:0 Standort I, II, VIII Schacht I Fördermaschinenhaus1 (B44).jpg",
+          "where": "촐페라인 탄광 · 독일 에센",
+          "cuts": [
+            {
+              "image": "File:Minister H.W. van Doorn (CRM) en daarachter gemeentearchivaris W.J. van Hoboken , Bestanddeelnr 926-8579.jpg",
+              "where": "기록 보관소 · 자료 사진"
+            }
+          ],
+          "punch": "작아지지 않는다",
+          "punchAt": "작아지는"
+        },
+        {
+          "say": "오히려 반대일지도 모릅니다. 묶여서 낸 돈이 아니라, 스스로 보낸 돈이었으니까요.",
+          "image": "File:1928 ca. Breuer, Möller & Co., Sucs. in Marcacaibo in Venezula frankierter Briefumschlag an C. H. Amsinck, Harvestehuderweg 98 in Hamburg 37.jpg",
+          "where": "옛 항공 우편 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Puits Saint-Charles XXe - 03.JPG",
+              "where": "옛 광부들 · 자료 사진"
+            }
+          ],
+          "punch": "스스로 보냈다",
+          "punchAt": "스스로"
+        },
+        {
+          "say": "부모의 쌀이 되고, 동생의 등록금이 된 돈입니다. 누가 시켜서가 아니었습니다.",
+          "image": "File:1953년 1월 30일 발생한 부산 국제시장 대화재로 인하여 폐허처럼 변한 시장 일대 1.jpg",
+          "where": "화재 뒤의 국제시장 · 1953년",
+          "cuts": [
+            {
+              "image": "File:1953년 1월 30일 발생한 부산 국제시장 대화재로 인하여 폐허처럼 변한 시장 주변과 용두산 피란민 마을.jpg",
+              "where": "화재 뒤의 국제시장 · 1953년"
+            }
+          ],
+          "punch": "동생의 등록금",
+          "punchAt": "동생의"
+        }
+      ]
+    },
+    {
+      "title": "돌아오지 않은 사람들",
+      "lines": [
+        {
+          "say": "그리고 지금, 2027년. 첫 비행기가 뜬 지 60년이 넘게 지났습니다.",
+          "step": 5,
+          "image": "File:Gukje Market Busan South Korea 02.jpg",
+          "where": "국제시장 · 오늘날",
+          "cuts": [
+            {
+              "image": "File:German Mining Museum - Flickr - Mondo79.jpg",
+              "where": "탄광 박물관 · 독일 보훔"
+            }
+          ]
+        },
+        {
+          "say": "계약은 3년이었습니다. 그런데 위원회 조사로는 열에 여섯이 한국으로 돌아오지 않았습니다.",
+          "image": "File:GER Köln, Ottoplatz 001.jpg",
+          "where": "이주 노동자를 기리는 안내판 · 쾰른",
+          "cuts": [
+            {
+              "image": "File:0 Schacht 1, Zeche Lohberg.jpg",
+              "where": "로베르크 탄광 · 독일 딘스라켄"
+            }
+          ],
+          "punch": "열에 여섯",
+          "punchAt": "열에 여섯"
+        },
+        {
+          "say": "독일에 남거나, 다시 다른 나라로 떠났습니다. 유한석도 남은 사람이었습니다.",
+          "image": "File:0 Schacht 1a, Zeche Lohberg.jpg",
+          "where": "로베르크 탄광 · 독일 딘스라켄",
+          "cuts": [
+            {
+              "image": "File:0 Schacht 1-2, Zeche Lohberg.jpg",
+              "where": "로베르크 탄광 · 독일 딘스라켄"
+            }
+          ]
+        },
+        {
+          "say": "3년이 끝나 갈 무렵, 돌아가지 않으려고 숨어 지내는 동료도 있었다고 합니다. 그에게도 떠나지 못할 이유가 생겼습니다.",
+          "image": "File:0 Schacht 2-3, Zeche Lohberg.jpg",
+          "where": "로베르크 탄광 · 독일 딘스라켄",
+          "cuts": [
+            {
+              "image": "File:0 Schacht 2-5, Zeche Lohberg.jpg",
+              "where": "로베르크 탄광 · 독일 딘스라켄"
+            }
+          ],
+          "punch": "떠나지 못할 이유",
+          "punchAt": "떠나지 못할"
+        },
+        {
+          "say": "독일 여성과 사랑에 빠졌고, 제약 회사에 들어가 연금을 받을 때까지 일했습니다. 아들도 같은 회사에 다닙니다.",
+          "image": "File:0 Schacht 2-6, Zeche Lohberg.jpg",
+          "where": "로베르크 탄광 · 독일 딘스라켄",
+          "cuts": [
+            {
+              "image": "File:0 Schacht 2-7, Zeche Lohberg.jpg",
+              "where": "로베르크 탄광 · 독일 딘스라켄"
+            }
+          ],
+          "punch": "사랑에 빠졌다",
+          "punchAt": "사랑에"
+        },
+        {
+          "say": "그들이 캐던 독일의 검은 석탄은 이제 나오지 않습니다. 마지막 한 덩이가 2018년에 올라왔습니다.",
+          "image": "File:0 Verwaltung, Kaue Zeche Lohberg.jpg",
+          "where": "로베르크 탄광 · 독일 딘스라켄",
+          "cuts": [
+            {
+              "image": "File:0 Eingang Zeche Lohberg 2.jpg",
+              "where": "로베르크 탄광 · 독일 딘스라켄"
+            }
+          ],
+          "punch": "마지막 한 덩이",
+          "punchAt": "마지막 한"
+        },
+        {
+          "say": "이번 설에 개봉하는 영화 국제시장2의 아버지도 젊은 날 독일 탄광에 다녀온 사람입니다.",
+          "image": "File:Gukje Market Busan South Korea 01.jpg",
+          "where": "국제시장 · 오늘날",
+          "cuts": [
+            {
+              "image": "File:Gukje Market 20241221 125352.jpg",
+              "where": "국제시장 · 오늘날"
+            }
+          ],
+          "punch": "영화 속 아버지",
+          "punchAt": "아버지도"
+        },
+        {
+          "say": "극장에서 누군가 그 월급이 나라의 담보였다고 말하거든, 날짜를 떠올려 주십시오.",
+          "image": "File:Gukje Market Busan South Korea 02.jpg",
+          "where": "국제시장 · 오늘날",
+          "cuts": [
+            {
+              "image": "File:Mr. H. W. van Hylkema , hoofd direkteur Kinderbescherming bij Ministerie van Jus, Bestanddeelnr 923-0288.jpg",
+              "where": "기록 보관소 · 자료 사진"
+            }
+          ],
+          "punch": "날짜를 보세요",
+          "punchAt": "날짜를"
+        },
+        {
+          "say": "약속이 먼저였고, 사람은 2년 뒤에 떠났습니다. 월급은 은행 금고가 아니라 고향 집으로 갔습니다.",
+          "image": "File:Lufthansa Boeing 707-330B D-ABUM (24411014302).jpg",
+          "where": "보잉 707 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lufthansa Boeing 707-330B D-ABUL (23891118044).jpg",
+              "where": "보잉 707 · 자료 사진"
+            }
+          ],
+          "punch": "고향 집으로",
+          "punchAt": "고향 집으로"
+        },
+        {
+          "say": "나라를 위해 잡힌 사람들이 아니라, 가족을 위해 떠난 사람들. 어느 쪽이 더 큰 이야기일까요?",
+          "image": "File:Puits Saint-Charles XXe - 02.JPG",
+          "where": "옛 광부들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lamp, miners (AM 68587-3).jpg",
+              "where": "광부의 등 · 자료 사진"
+            }
+          ],
+          "punch": "가족을 위해",
+          "punchAt": "가족을"
+        },
+        {
+          "say": "여러분 집안에도 먼 나라로 일하러 떠난 분이 있습니까? 그분이 보낸 돈은 무엇이 됐는지, 댓글로 들려주십시오.",
+          "image": "File:Boeing 707-430 (Lufthansa D-ABOD) 01.jpg",
+          "where": "보잉 707 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Miner equipment - mid 20 c - State Historical Museum of the Southern Urals.jpg",
+              "where": "광부의 장비 · 자료 사진"
+            }
+          ],
+          "punch": "당신의 가족은?",
+          "punchAt": "여러분 집안"
+        }
+      ]
+    }
+  ]
+}
