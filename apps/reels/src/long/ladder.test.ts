@@ -134,6 +134,11 @@ describe('the depth counter', () => {
     expect(countUp('-40℃', '-60℃', 0.5)).toBe('-50℃');
     expect(countUp('36.5℃', '-40℃', 0.48)).toBe('0℃');
   });
+  it('counts years without a comma, as the step is written (#914)', () => {
+    expect(countUp('1946년', '1986년', 0.5)).toBe('1966년');
+    expect(countUp('200m', '1,000m', 0.99)).toBe('992m');
+    expect(countUp('1,000m', '300m', 0.1)).toBe('930m');
+  });
   it('just switches when the units differ or there is no number', () => {
     expect(countUp('340m', '2km', 0.5)).toBe('2km');
     expect(countUp('바닥', '2km', 0.5)).toBe('2km');

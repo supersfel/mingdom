@@ -1,0 +1,1316 @@
+{
+  "title": "안중근의 묘는 왜 아직도 비어 있을까? 116년 전 신문이 가리킨 다른 산",
+  "hook": "서울 효창공원에 나란히 놓인 묘 네 개. 그중 하나는 80년째 비어 있습니다. 주인은 안중근입니다.",
+  "ask": "유해를 찾는다면 어디에 모시는 것이 맞을까요?",
+  "cover": {
+    "photo": "File:旅顺监狱建筑.jpg",
+    "at": "left",
+    "big": ["80년째", "비어 있는 묘"],
+    "small": "안중근은 어디에 묻혔을까?"
+  },
+  "ladder": {
+    "title": "유해를 찾아서",
+    "colors": ["#2b2a33", "#0b0a0e"],
+    "steps": [
+      {
+        "value": "1910년",
+        "label": "뤼순 감옥",
+        "level": 0
+      },
+      {
+        "value": "1946년",
+        "label": "빈 무덤",
+        "level": 0.3
+      },
+      {
+        "value": "1986년",
+        "label": "북한 조사단",
+        "level": 0.55
+      },
+      {
+        "value": "2008년",
+        "label": "첫 발굴",
+        "level": 0.72
+      },
+      {
+        "value": "2020년",
+        "label": "신문 한 장",
+        "level": 0.87
+      },
+      {
+        "value": "2026년",
+        "label": "다른 산",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "중앙일보: 유해 위치 새 단서 (2026년 4월)",
+      "url": "https://v.daum.net/v/20260412060230593"
+    },
+    {
+      "title": "통일뉴스: 「안중근의 묘」 기사와 발굴 역사 (2026년)",
+      "url": "https://www.tongilnews.com/news/articleView.html?idxno=216134"
+    },
+    {
+      "title": "경향신문: 유해 발굴의 경과 (2010년)",
+      "url": "https://www.khan.co.kr/article/20100325160230A/"
+    },
+    {
+      "title": "세계일보: 2008년 발굴을 이끈 박선주 교수 (2010년)",
+      "url": "https://www.segye.com/newsView/20100325004429"
+    },
+    {
+      "title": "서울신문: 만주일일신문에 실린 최후의 날 (2000년)",
+      "url": "https://www.seoul.co.kr/news/2000/03/25/20000325019001"
+    },
+    {
+      "title": "인사이트: 사형 보고서의 매장 기록",
+      "url": "https://www.insight.co.kr/news/17093"
+    },
+    {
+      "title": "뉴데일리: 사형 집행 날의 만찬회 (2010년)",
+      "url": "https://www.newdaily.co.kr/site/data/html/2010/10/25/2010102500111.amp.html"
+    },
+    {
+      "title": "아주경제: 뤼순 답사기 (2018년)",
+      "url": "https://www.ajunews.com/view/20181025093312943"
+    },
+    {
+      "title": "OBS: 유해 발굴 답보 (2026년 11월)",
+      "url": "https://m.news.nate.com/view/20261129n15598"
+    },
+    {
+      "title": "YTN: 총리의 뤼순 감옥 방문 (2026년 6월)",
+      "url": "https://www.ytn.co.kr/_ln/0101_202606241835306263"
+    },
+    {
+      "title": "위키백과: 효창공원",
+      "url": "https://en.wikipedia.org/wiki/Hyochang_Park"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "비어 있는 묘",
+      "lines": [
+        {
+          "say": "안중근 의사의 유해는 지금 이 순간까지 아무도 찾지 못했습니다. 어디에 묻혔는지조차 모릅니다.",
+          "image": "File:安重根.jpg",
+          "where": "안중근",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:旅顺监狱.jpg",
+              "where": "뤼순 감옥 옛터"
+            }
+          ],
+          "punch": "아무도 모른다",
+          "punchAt": "어디에 묻혔는지"
+        },
+        {
+          "say": "이상한 일입니다. 묻은 사람들이 있었고, 그날 보고서도 남아 있습니다.",
+          "image": "File:外務省外交史料館2016.jpg",
+          "where": "일본 외무성 외교사료관",
+          "cuts": [
+            {
+              "image": "File:旅顺监狱建筑.jpg",
+              "where": "뤼순 감옥 옛터"
+            }
+          ],
+          "punch": "보고서는 있다",
+          "punchAt": "보고서도"
+        },
+        {
+          "say": "그런데 그 보고서에는 딱 한 가지가 빠져 있습니다. 어디에 묻었는가.",
+          "image": "File:Diplomatic Archives of the Ministry of Foreign Affairs of Japan.jpg",
+          "where": "일본 외무성 외교사료관",
+          "cuts": [
+            {
+              "image": "File:旅顺监狱建筑2.jpg",
+              "where": "뤼순 감옥 옛터"
+            }
+          ],
+          "punch": "빠진 한 줄",
+          "punchAt": "딱 한 가지"
+        },
+        {
+          "say": "오늘은 그 빈칸을 따라가 보겠습니다. 가는 길에 29일 동안 땅을 파고 짐승 뼈만 들고 돌아온 사람들을 만납니다.",
+          "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio - 陈宏宇 (4).jpg",
+          "where": "뤼순의 공사 현장 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Digging an archaeological test pit (6056083731).jpg",
+              "where": "시험 발굴 · 자료 사진"
+            }
+          ],
+          "punch": "나온 건 짐승 뼈",
+          "punchAt": "짐승 뼈만"
+        },
+        {
+          "say": "직접 묘를 찾아 나선 일본인 기자도 만납니다. 그가 쓴 기사는 백 년 넘게 묻혀 있었습니다.",
+          "image": "File:Press room of the Planet newspaper, Richmond, Virginia LCCN90706966.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (24).jpg",
+              "where": "뤼순의 도로와 산 · 자료 사진"
+            }
+          ],
+          "punch": "묻혀 있던 기사",
+          "punchAt": "백 년 넘게"
+        },
+        {
+          "say": "그 기사에는 깊이까지 적혀 있었죠. 왜 그렇게 깊이 묻었는지도요.",
+          "image": "File:Blade-326557.jpg",
+          "where": "삽 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Cemetery Teichröda 03.jpg",
+              "where": "삽 · 자료 사진"
+            }
+          ],
+          "punch": "일부러 깊이",
+          "punchAt": "왜 그렇게 깊이"
+        },
+        {
+          "say": "그들은 무엇이 무서워서 죽은 사람을 숨겼을까요? 시계를 그날 아침으로 돌려 보겠습니다.",
+          "image": "File:Scene in Port Arthur 1904.jpg",
+          "where": "옛 뤼순 항구",
+          "cuts": [
+            {
+              "image": "File:Prison Bars Jail Cell.jpg",
+              "where": "감옥 창살 · 자료 사진"
+            }
+          ],
+          "punch": "무엇이 무서웠나",
+          "punchAt": "무엇이 무서워서"
+        }
+      ]
+    },
+    {
+      "title": "봄비가 내린 날",
+      "lines": [
+        {
+          "say": "1910년 이른 봄, 중국 뤼순 감옥에는 아침부터 봄비가 내렸습니다.",
+          "step": 0,
+          "image": "File:Port-Artur.jpg",
+          "where": "옛 뤼순 항구",
+          "cuts": [
+            {
+              "image": "File:旅顺监狱建筑.jpg",
+              "where": "뤼순 감옥 옛터"
+            }
+          ]
+        },
+        {
+          "say": "다섯 달 전 하얼빈역에서 이토 히로부미를 쏜 사람이 이곳에 갇혀 있었습니다. 나이는 이제 서른이었습니다.",
+          "image": "File:Old Harbin Station 01.jpg",
+          "where": "옛 하얼빈역",
+          "cuts": [
+            {
+              "image": "File:ITŌ Hirobumi (b).jpg",
+              "where": "이토 히로부미",
+              "at": "50% 15%"
+            },
+            {
+              "image": "File:An Jung-geun.JPG",
+              "where": "안중근",
+              "at": "50% 20%"
+            }
+          ]
+        },
+        {
+          "say": "그는 항소하지 않았습니다. 대신 책을 쓰고, 글씨를 남겼습니다.",
+          "image": "File:안중근 의사 유묵 - 인내.jpg",
+          "where": "안중근의 글씨",
+          "at": "0% 90%",
+          "cuts": [
+            {
+              "image": "File:Inside View ofThe Old Seodaemun Prison, April 2023.jpg",
+              "where": "옛 서대문형무소 · 자료 사진"
+            }
+          ],
+          "punch": "항소하지 않았다",
+          "punchAt": "항소하지"
+        },
+        {
+          "say": "글씨에는 도장 대신 손바닥을 찍었습니다. 독립을 맹세하며 약지 한 마디를 끊은 손입니다.",
+          "image": "File:안중근 의사 유묵 - 인내.jpg",
+          "where": "안중근의 글씨",
+          "at": "0% 90%"
+        },
+        {
+          "say": "며칠 전에는 두 동생이 면회를 왔습니다. 여기 그 자리의 사진이 남아 있습니다.",
+          "image": "File:Bobr&Navarin1898-1901PortArthur.jpg",
+          "where": "옛 뤼순 항구",
+          "cuts": [
+            {
+              "image": "File:AnJungGeunOutsideVisit.jpg",
+              "where": "두 동생과 빌렘 신부를 만난 안중근 · 뤼순"
+            }
+          ]
+        },
+        {
+          "say": "그는 동생들에게 부탁 하나를 했습니다. 내가 죽거든 뼈를 하얼빈 공원 곁에 묻어 두어라.",
+          "image": "File:AnJungGeunOutsideVisit.jpg",
+          "where": "두 동생과 빌렘 신부를 만난 안중근 · 뤼순",
+          "cuts": [
+            {
+              "image": "File:亜東印画輯 01 060 \"赤い哈爾賓ステーシヨン（北滿）\".jpg",
+              "where": "옛 하얼빈역"
+            }
+          ],
+          "punch": "마지막 부탁",
+          "punchAt": "부탁 하나"
+        },
+        {
+          "say": "그리고 나라를 되찾거든, 그때 고국으로 옮겨 다오.",
+          "image": "File:Harbin Railway Station.png",
+          "where": "옛 하얼빈역",
+          "cuts": [
+            {
+              "image": "File:安重根追悼大会.jpg",
+              "where": "안중근 추모대회 · 1947년"
+            }
+          ],
+          "punch": "고국으로",
+          "punchAt": "고국으로"
+        },
+        {
+          "say": "그날 아침 그는 고향에서 보내온 옷으로 갈아입었습니다. 흰 저고리에 흰 두루마기였습니다.",
+          "image": "File:안중근.jpg",
+          "where": "안중근",
+          "cuts": [
+            {
+              "image": "File:Inside View ofThe Old Seodaemun Prison, April 2023 (2).jpg",
+              "where": "옛 서대문형무소 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "유언이 있느냐고 묻자, 동양의 평화를 위해 한 일이니 두 나라가 힘을 합쳐 달라고 했습니다.",
+          "image": "File:An Jung-geun 1-1.jpg",
+          "where": "안중근의사기념관 · 하얼빈",
+          "cuts": [
+            {
+              "image": "File:Harbor at Port Arthur (1904).jpg",
+              "where": "옛 뤼순 항구"
+            }
+          ],
+          "punch": "동양의 평화",
+          "punchAt": "동양의 평화"
+        },
+        {
+          "say": "그리고 오전 10시가 조금 지나, 그는 세상을 떠났습니다.",
+          "image": "File:Seodaemun Prison, April 2023.jpg",
+          "where": "옛 서대문형무소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Hamilton - En Corée - p005.png",
+              "where": "옛 뤼순 항구"
+            }
+          ]
+        },
+        {
+          "say": "여기까지는 분 단위로 기록이 남아 있습니다. 문제는 그다음입니다.",
+          "image": "File:Diplomatic Archives of the Ministry of Foreign Affairs of Japan.jpg",
+          "where": "일본 외무성 외교사료관",
+          "cuts": [
+            {
+              "image": "File:Alcatraz Cells (2588391124).jpg",
+              "where": "감옥 창살 · 자료 사진"
+            }
+          ],
+          "punch": "문제는 그다음",
+          "punchAt": "문제는"
+        }
+      ]
+    },
+    {
+      "title": "감옥 묘지라는 네 글자",
+      "lines": [
+        {
+          "say": "원래 이 감옥은 형을 집행한 뒤 시신을 가족에게 돌려주는 일이 많았다고 합니다.",
+          "image": "File:旅顺监狱建筑2.jpg",
+          "where": "뤼순 감옥 옛터",
+          "cuts": [
+            {
+              "image": "File:Lunshu Railway Station.jpg",
+              "where": "뤼순 기차역 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "묘지에 묻히는 건 대개 찾아올 사람이 없는 이들이었죠. 그런데 안중근에게는 동생이 둘이나 와 있었습니다.",
+          "image": "File:安重根父母.jpg",
+          "where": "안중근의 부모",
+          "cuts": [
+            {
+              "image": "File:Prison Bars Jail Cell.jpg",
+              "where": "감옥 창살 · 자료 사진"
+            }
+          ],
+          "punch": "가족이 있었다",
+          "punchAt": "동생이 둘이나"
+        },
+        {
+          "say": "그런데도 일본은 시신을 내주지 않았습니다.",
+          "image": "File:순종 서북순행 사진 통감관저.jpg",
+          "where": "통감 관저 앞 · 1909년",
+          "punch": "내주지 않았다",
+          "punchAt": "내주지"
+        },
+        {
+          "say": "관도 달랐습니다. 다른 사형수는 둥근 나무통에 넣었는데, 그에게는 눕히는 관을 따로 짜 주었습니다.",
+          "image": "File:Seodaemun Prison, April 2023 (2).jpg",
+          "where": "옛 서대문형무소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:서대문형무소전경(1945).jpg",
+              "where": "옛 서대문형무소 · 자료 사진"
+            }
+          ],
+          "punch": "다른 관",
+          "punchAt": "눕히는 관"
+        },
+        {
+          "say": "동지 세 사람이 마지막 인사를 했습니다. 두 번 절하고, 모두 흐느꼈다고 신문은 적었습니다.",
+          "image": "File:安重根与禹德淳、刘东夏的合影.jpg",
+          "where": "안중근과 동지들",
+          "cuts": [
+            {
+              "image": "File:Seodaemunprisonbarracks.jpg",
+              "where": "옛 서대문형무소 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그리고 빗속에서 관이 나갑니다. 일본 보고서의 마지막 문장은 이렇습니다. 오후 1시, 감옥 묘지에 매장했다.",
+          "image": "File:Diplomatic Archives of the Ministry of Foreign Affairs of Japan -31321.jpeg",
+          "where": "일본 외무성 외교사료관",
+          "cuts": [
+            {
+              "image": "File:旅顺监狱.jpg",
+              "where": "뤼순 감옥 옛터"
+            }
+          ],
+          "punch": "오후 1시",
+          "punchAt": "오후 1시"
+        },
+        {
+          "say": "끝입니다. 동쪽인지 서쪽인지, 표시를 해 두었는지, 아무 말이 없습니다.",
+          "image": "File:外務省外交史料館2016.jpg",
+          "where": "일본 외무성 외교사료관",
+          "cuts": [
+            {
+              "image": "File:Port Arthur RMG F0169.tiff",
+              "where": "옛 뤼순 지도"
+            }
+          ],
+          "punch": "아무 말이 없다",
+          "punchAt": "아무 말이"
+        },
+        {
+          "say": "그런데 그날 저녁의 일은 자세히 남아 있습니다. 오후 5시, 재판 책임자의 집에 관계자들이 모였습니다.",
+          "image": "File:Sevastopol&Poltava&Petropavlovsk1901-1903Port-Artur.jpg",
+          "where": "옛 뤼순 항구",
+          "cuts": [
+            {
+              "image": "File:每日申報19230611 3.jpg",
+              "where": "1923년 신문 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "기념사진을 찍고, 바둑을 두고, 기생을 불러 밤 10시까지 잔치를 했습니다. 잔치 이름은 위로 만찬회였습니다.",
+          "image": "File:Hamilton - En Corée - p005.png",
+          "where": "옛 뤼순 항구",
+          "cuts": [
+            {
+              "image": "File:Gezicht op forten nabij Port Arthur A distant view of the Old tiger's tail fort and the Jentse earworks from the Hwangkin hill forts, Port Arthur (titel op object), RP-F-2001-7-1637A-57.jpg",
+              "where": "옛 뤼순 항구"
+            }
+          ],
+          "punch": "그날 밤의 잔치",
+          "punchAt": "잔치를"
+        },
+        {
+          "say": "누가 잔치에 왔는지는 신문에 이름까지 실렸습니다. 묻은 자리는 단 한 줄도 없었는데 말입니다.",
+          "image": "File:Een krantenrotatiepers, achter het bedrukte papier, op de voorgrond de op de per, Bestanddeelnr 252-0348.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:1932년 1월 10일자 동아일보 이봉창.jpg",
+              "where": "1932년 신문 · 자료 사진"
+            }
+          ],
+          "punch": "묻은 자리는 없다",
+          "punchAt": "단 한 줄도"
+        }
+      ]
+    },
+    {
+      "title": "골프장 위의 빈 무덤",
+      "lines": [
+        {
+          "say": "36년이 흘러 나라를 되찾았습니다. 중국에서 돌아온 김구가 먼저 한 일은 동지들의 유해를 찾는 것이었습니다.",
+          "step": 1,
+          "image": "File:3의사 유해 환국.JPG",
+          "where": "돌아온 세 의사의 유해 · 1946년",
+          "cuts": [
+            {
+              "image": "File:三义士遗骸移出会场.jpg",
+              "where": "돌아온 세 의사의 유해 · 1946년"
+            }
+          ]
+        },
+        {
+          "say": "이봉창, 윤봉길, 백정기. 세 사람이 흰 천에 싸여 서울역에 내렸습니다.",
+          "image": "File:태극기 앞에 선 이봉창.jpg",
+          "where": "이봉창",
+          "at": "50% 15%",
+          "cuts": [
+            {
+              "image": "File:사진1(윤봉길 선서장면).jpg",
+              "where": "윤봉길",
+              "at": "50% 15%"
+            },
+            {
+              "image": "File:尹奉吉国葬.jpg",
+              "where": "돌아온 세 의사의 유해 · 1946년"
+            }
+          ]
+        },
+        {
+          "say": "이들을 모실 곳은 효창원이었습니다. 조선 왕실의 무덤이 있던 숲이죠.",
+          "image": "File:효창원 산길 초입.jpg",
+          "where": "효창원 · 일제강점기",
+          "cuts": [
+            {
+              "image": "File:Hyochangwon as Korea's first golf course - Original.png",
+              "where": "골프장이 된 효창원"
+            }
+          ]
+        },
+        {
+          "say": "그런데 일제는 이 숲에 골프장을 만들었습니다. 왕실 무덤 옆에서 공을 쳤습니다.",
+          "image": "File:Hyochangwon as Korea's first golf course.png",
+          "where": "골프장이 된 효창원",
+          "cuts": [
+            {
+              "image": "File:Distant View from Third Green, Koshoen Gold Course, Keijo; View of Third Tee, Koshoen Golf Course, Keijo.jpg",
+              "where": "골프장이 된 효창원"
+            }
+          ],
+          "punch": "무덤 옆 골프장",
+          "punchAt": "골프장을"
+        },
+        {
+          "say": "김구는 되찾은 그 숲에 묘를 썼습니다. 그런데 묘는 셋이 아니라 넷이었습니다.",
+          "image": "File:Hyochang Park (2019).jpg",
+          "where": "효창공원",
+          "cuts": [
+            {
+              "image": "File:Hyochangwon as Korea's first golf course.png",
+              "where": "골프장이 된 효창원"
+            }
+          ],
+          "punch": "셋이 아니라 넷",
+          "punchAt": "셋이 아니라"
+        },
+        {
+          "say": "맨 끝의 하나는 비워 두었습니다. 언젠가 안중근이 돌아올 자리였습니다.",
+          "image": "File:三义士遗骸移出会场.jpg",
+          "where": "돌아온 세 의사의 유해 · 1946년",
+          "cuts": [
+            {
+              "image": "File:3의사 유해 환국.JPG",
+              "where": "돌아온 세 의사의 유해 · 1946년"
+            }
+          ],
+          "punch": "비워 둔 자리",
+          "punchAt": "비워 두었습니다"
+        },
+        {
+          "say": "이듬해 봄에는 그를 기리는 큰 대회가 열렸습니다. 수많은 사람이 모였지만, 찾아갈 묘는 없었습니다.",
+          "image": "File:安重根追悼大会.jpg",
+          "where": "안중근 추모대회 · 1947년",
+          "cuts": [
+            {
+              "image": "File:An Jung-geun 1-1.jpg",
+              "where": "안중근의사기념관 · 하얼빈"
+            }
+          ],
+          "punch": "찾아갈 묘가 없다",
+          "punchAt": "찾아갈 묘는"
+        },
+        {
+          "say": "이태 뒤 김구는 평양에 갑니다. 거기서 안중근의 묘를 찾자고 제안했지만, 이루어지지 않았습니다.",
+          "image": "File:尹奉吉国葬.jpg",
+          "where": "돌아온 세 의사의 유해 · 1946년",
+          "cuts": [
+            {
+              "image": "File:Lunshu Railway Station.jpg",
+              "where": "뤼순 기차역 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그리고 전쟁이 났고, 중국으로 가는 길이 닫혔습니다. 다시 열리기까지 40년이 넘게 걸립니다.",
+          "image": "File:Порт Артур. Железная дорога и вокзал.jpg",
+          "where": "옛 뤼순 기차역 일대",
+          "cuts": [
+            {
+              "image": "File:Admiralty Chart No 1798 Kinchau to Terminal Head, Published 1909.jpg",
+              "where": "옛 뤼순 지도"
+            }
+          ],
+          "punch": "닫힌 길",
+          "punchAt": "길이 닫혔습니다"
+        }
+      ]
+    },
+    {
+      "title": "북쪽이 먼저 갔다",
+      "lines": [
+        {
+          "say": "그 사이 뤼순에 먼저 들어간 건 북한이었습니다. 안중근의 고향이 황해도 해주니까요.",
+          "step": 2,
+          "image": "File:旅順駅 - panoramio.jpg",
+          "where": "뤼순 기차역 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (12).jpg",
+              "where": "뤼순의 도로와 산 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "북한 조사단은 감옥의 옛 공동묘지를 살펴봤습니다. 결론은 짧았습니다. 땅 모양이 변해서 찾을 수 없다.",
+          "image": "File:Cemetery during Chinese New Year in Yunxi, China.jpg",
+          "where": "중국의 묘지 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (24).jpg",
+              "where": "뤼순의 도로와 산 · 자료 사진"
+            }
+          ],
+          "punch": "찾을 수 없다",
+          "punchAt": "찾을 수 없다"
+        },
+        {
+          "say": "남쪽은 중국과 수교한 뒤에야 움직였습니다. 먼저 일본에 물었습니다. 어디에 묻었습니까?",
+          "image": "File:Kobunsyokan.jpg",
+          "where": "일본 국립공문서관 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Diplomatic Archives of the Ministry of Foreign Affairs of Japan -31321.jpeg",
+              "where": "일본 외무성 외교사료관"
+            }
+          ],
+          "punch": "어디에 묻었습니까",
+          "punchAt": "어디에 묻었습니까"
+        },
+        {
+          "say": "돌아온 답은 이랬습니다. 뤼순 감옥에서 매장했다. 그 밖의 기록은 찾을 수 없다.",
+          "image": "File:National Archives of Japan - Tokyo, Japan - DSC06527.JPG",
+          "where": "일본 국립공문서관 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:National Archives of Japan 20140506.jpg",
+              "where": "일본 국립공문서관 · 자료 사진"
+            }
+          ],
+          "punch": "기록은 없다",
+          "punchAt": "기록은 찾을"
+        },
+        {
+          "say": "기록을 그렇게 꼼꼼히 남기던 나라가 말입니다. 잔치 손님 명단은 있는데요.",
+          "image": "File:National Archives of Japan 3.jpg",
+          "where": "일본 국립공문서관 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Op de expeditie-afdeling worden de kranten naar bestemming gebundeld, Bestanddeelnr 252-0357.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ],
+          "punch": "잔치 명단은 있는데",
+          "punchAt": "잔치 손님"
+        },
+        {
+          "say": "다만 이런 이야기는 있습니다. 전쟁에 질 무렵, 감옥 기록을 사흘 동안 태웠다는 겁니다.",
+          "image": "File:서대문형무소전경(1945).jpg",
+          "where": "옛 서대문형무소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Alcatraz Cells (2588391124).jpg",
+              "where": "감옥 창살 · 자료 사진"
+            }
+          ],
+          "punch": "사흘 동안 태웠다",
+          "punchAt": "사흘 동안"
+        }
+      ]
+    },
+    {
+      "title": "29일의 삽질",
+      "lines": [
+        {
+          "say": "그러다 뜻밖의 단서가 나옵니다. 감옥 소장의 딸이 간직하던 옛 사진이었습니다.",
+          "step": 3,
+          "image": "File:Seodaemun Prison 20190331 162936.jpg",
+          "where": "옛 서대문형무소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Port Arthur RMG F0169.tiff",
+              "where": "옛 뤼순 지도"
+            }
+          ]
+        },
+        {
+          "say": "죽은 이들을 위해 제사를 지내는 사진이었는데, 그 뒤로 산비탈이 보였습니다.",
+          "image": "File:Gezicht op forten nabij Port Arthur A distant view of the Old tiger's tail fort and the Jentse earworks from the Hwangkin hill forts, Port Arthur (titel op object), RP-F-2001-7-1637A-57.jpg",
+          "where": "옛 뤼순 항구",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (23).jpg",
+              "where": "뤼순의 도로와 산 · 자료 사진"
+            }
+          ],
+          "punch": "사진 속 산비탈",
+          "punchAt": "산비탈이"
+        },
+        {
+          "say": "조사단은 사진 속 능선과 실제 산을 하나하나 맞춰 봤습니다. 감옥 바로 뒷산이었습니다.",
+          "image": "File:Lüshunkou District,2010,08.jpg",
+          "where": "뤼순을 하늘에서 본 모습",
+          "cuts": [
+            {
+              "image": "File:Seodaemun Prison 20190331 162916.jpg",
+              "where": "옛 서대문형무소 · 자료 사진"
+            }
+          ],
+          "punch": "바로 뒷산",
+          "punchAt": "바로 뒷산"
+        },
+        {
+          "say": "그런데 그 산에는 이미 아파트 공사가 시작돼 있었습니다. 시간이 없었습니다.",
+          "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio - 陈宏宇.jpg",
+          "where": "뤼순의 공사 현장 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio - 陈宏宇 (1).jpg",
+              "where": "뤼순의 공사 현장 · 자료 사진"
+            }
+          ],
+          "punch": "이미 공사 중",
+          "punchAt": "아파트 공사"
+        },
+        {
+          "say": "29일 동안 땅을 팠습니다. 땅속을 비추는 레이더까지 동원했습니다.",
+          "image": "File:Digging an archaeological test pit (6056083731).jpg",
+          "where": "시험 발굴 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:ESF Proud Hearts Reach Out.jpg",
+              "where": "시험 발굴 · 자료 사진"
+            }
+          ],
+          "punch": "29일",
+          "punchAt": "29일"
+        },
+        {
+          "say": "나온 것은 도자기 조각과 쓰레기, 그리고 짐승 뼈였습니다.",
+          "image": "File:Archaeological excavations (997009157511105171.jpg",
+          "where": "발굴 현장 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Dunakapu tér 2012 március - panoramio.jpg",
+              "where": "발굴 현장 · 자료 사진"
+            }
+          ],
+          "punch": "사람 뼈는 없었다",
+          "punchAt": "짐승 뼈"
+        },
+        {
+          "say": "왜 무덤이 있어야 할 곳에 쓰레기가 있었을까요? 이유를 알고 나면 허탈해집니다.",
+          "image": "File:Archaeological excavations (997009157511205171.jpg",
+          "where": "발굴 현장 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio - 陈宏宇 (5).jpg",
+              "where": "뤼순의 공사 현장 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "안중근이 묻히고 몇 해 뒤, 감옥은 건물을 늘렸습니다. 그러려면 벽돌이 필요했죠.",
+          "image": "File:Seodaemun Prison 20190331 162916.jpg",
+          "where": "옛 서대문형무소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Seodaemun Prison, April 2023 (2).jpg",
+              "where": "옛 서대문형무소 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그래서 바로 뒷산의 흙을 퍼다 벽돌을 구웠습니다. 어른 키 두 배가 넘는 깊이로요.",
+          "image": "File:Seodaemun Prison, April 2023.jpg",
+          "where": "옛 서대문형무소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Archaeological excavations (997009157511305171.jpg",
+              "where": "발굴 현장 · 자료 사진"
+            }
+          ],
+          "punch": "흙으로 구운 벽돌",
+          "punchAt": "벽돌을 구웠습니다"
+        },
+        {
+          "say": "파낸 구덩이는 쓰레기로 메웠습니다. 만약 그 자리에 묘가 있었다면, 그때 사라졌을 겁니다.",
+          "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio - 陈宏宇 (8).jpg",
+          "where": "뤼순의 공사 현장 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Dunakapu tér 2012 március - panoramio.jpg",
+              "where": "발굴 현장 · 자료 사진"
+            }
+          ],
+          "punch": "그때 사라졌다",
+          "punchAt": "그때 사라졌을"
+        },
+        {
+          "say": "조사단은 빈손으로 돌아왔습니다. 그리고 그 산에는 아파트가 들어섰습니다.",
+          "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio - 陈宏宇 (2).jpg",
+          "where": "뤼순의 공사 현장 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:27158-Dalian (45514360821).jpg",
+              "where": "다롄의 아파트 · 자료 사진"
+            }
+          ],
+          "punch": "지금은 아파트",
+          "punchAt": "아파트가"
+        },
+        {
+          "say": "그해 가을에는 중국이 감옥 서쪽의 다른 언덕도 파 봤습니다. 거기도 흙을 파낸 자리와 쓰레기뿐이었습니다.",
+          "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio - 陈宏宇 (6).jpg",
+          "where": "뤼순의 공사 현장 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (14).jpg",
+              "where": "뤼순의 도로와 산 · 자료 사진"
+            }
+          ],
+          "punch": "거기도 없었다",
+          "punchAt": "거기도"
+        }
+      ]
+    },
+    {
+      "title": "묘를 찾아간 기자",
+      "lines": [
+        {
+          "say": "그런데 만약, 애초에 엉뚱한 산을 팠던 거라면 어떨까요?",
+          "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio.jpg",
+          "where": "뤼순의 공사 현장 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (11).jpg",
+              "where": "뤼순의 도로와 산 · 자료 사진"
+            }
+          ],
+          "punch": "다른 산이었다면",
+          "punchAt": "엉뚱한 산"
+        },
+        {
+          "say": "2020년, 한 역사학자가 일본에서 옛 신문 한 장을 손에 넣습니다. 여섯 해 뒤 세상에 공개한 기사였습니다.",
+          "step": 4,
+          "image": "File:駿台 (3857347967).jpg",
+          "where": "신문 인쇄판 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Dean Stone Print Shop - October 2025 - Sarah Stierch.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "날짜는 안중근이 떠난 그해 9월. 제목은 안중근의 묘. 쓴 사람은 고마쓰라는 일본인 기자입니다.",
+          "image": "File:Chinese Times Print 03.jpg",
+          "where": "옛 신문사 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Een krantenrotatiepers, het papier loopt over de rollen, Bestanddeelnr 252-0349.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ],
+          "punch": "안중근의 묘",
+          "punchAt": "안중근의 묘"
+        },
+        {
+          "say": "재판을 처음부터 지켜본 사람이었습니다. 감옥으로 면회를 가서 글씨까지 받아 간직했습니다.",
+          "image": "File:Chinese Times Print 02.jpg",
+          "where": "옛 신문사 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Inside View ofThe Old Seodaemun Prison, April 2023 (2).jpg",
+              "where": "옛 서대문형무소 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그때 뤼순에는 소문이 돌았습니다. 안중근은 감옥 묘지에 없다. 묻었다가 다른 데로 옮겼다.",
+          "image": "File:Sevastopol&Poltava&Petropavlovsk1901-1903Port-Artur.jpg",
+          "where": "옛 뤼순 항구",
+          "cuts": [
+            {
+              "image": "File:Порт Артур. Железная дорога и вокзал.jpg",
+              "where": "옛 뤼순 기차역 일대"
+            }
+          ],
+          "punch": "묘지에 없다?",
+          "punchAt": "감옥 묘지에 없다"
+        },
+        {
+          "say": "그는 이 일을 함부로 발표해서는 안 된다고 생각해, 한동안 덮어 두었다고 고백합니다.",
+          "image": "File:Chinese Times Print 03.jpg",
+          "where": "옛 신문사 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Iron Door (2954904941).jpg",
+              "where": "감옥 창살 · 자료 사진"
+            }
+          ],
+          "punch": "덮어 둔 이야기",
+          "punchAt": "한동안 덮어"
+        },
+        {
+          "say": "기사에도 본명 대신 필명을 썼습니다. 이토를 애도하는 마음으로 왔다고 먼저 적었고요. 조심스러웠던 모양입니다.",
+          "image": "File:Chinese Times Print 02.jpg",
+          "where": "옛 신문사 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:ITŌ Hirobumi (b).jpg",
+              "where": "이토 히로부미",
+              "at": "50% 15%"
+            }
+          ],
+          "punch": "본명을 숨겼다",
+          "punchAt": "본명 대신"
+        },
+        {
+          "say": "기자는 직접 확인하기로 합니다. 감옥 소장에게 부탁해 안내자를 얻고, 걷기 시작했습니다.",
+          "image": "File:Harbor at Port Arthur (1904).jpg",
+          "where": "옛 뤼순 항구",
+          "cuts": [
+            {
+              "image": "File:旅順駅 - panoramio.jpg",
+              "where": "뤼순 기차역 · 자료 사진"
+            }
+          ],
+          "punch": "직접 가 봤다",
+          "punchAt": "직접 확인"
+        },
+        {
+          "say": "감옥에서 1킬로미터쯤. 지하철역 하나 거리입니다. 바로 뒷산이 아니었던 겁니다.",
+          "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (12).jpg",
+          "where": "뤼순의 도로와 산 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lüshunkou District,2010,08.jpg",
+              "where": "뤼순을 하늘에서 본 모습"
+            }
+          ],
+          "punch": "뒷산이 아니었다",
+          "punchAt": "바로 뒷산이"
+        },
+        {
+          "say": "울타리도 담도 없는 산 중턱이었습니다. 세 면은 산이고, 남쪽으로만 바다가 열려 있었습니다.",
+          "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (10).jpg",
+          "where": "뤼순의 도로와 산 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Novik1904Port-Artur.jpg",
+              "where": "옛 뤼순 항구"
+            }
+          ]
+        },
+        {
+          "say": "그리고 조금 서쪽으로, 산꼭대기에 솟은 탑이 보인다고 적었습니다. 바로 이 탑입니다.",
+          "image": "File:Peiyushan from Toyo Bridge, Port Arthur (NYPL Hades-2359321-4043677).jpg",
+          "where": "뤼순 시내와 백옥산 탑 · 옛 엽서",
+          "at": "0% 0%",
+          "cuts": [
+            {
+              "image": "File:Paiyushan and Paiyushan Tower.jpg",
+              "where": "백옥산 꼭대기의 탑 · 옛 엽서",
+              "at": "15% 0%"
+            }
+          ]
+        },
+        {
+          "say": "탑은 지금도 그 자리에 있습니다. 그러니까 이 기사는 백 년 묵은 약도인 셈입니다.",
+          "image": "File:Peiyushan from Toyo Bridge, Port Arthur (NYPL Hades-2359321-4043677).jpg",
+          "where": "뤼순 시내와 백옥산 탑 · 옛 엽서",
+          "at": "0% 0%",
+          "cuts": [
+            {
+              "image": "File:Admiralty Chart No 1798 Kinchau to Terminal Head, Published 1909.jpg",
+              "where": "옛 뤼순 지도"
+            }
+          ],
+          "punch": "백 년 묵은 약도",
+          "punchAt": "백 년 묵은"
+        }
+      ]
+    },
+    {
+      "title": "2미터 아래",
+      "lines": [
+        {
+          "say": "기자가 남긴 이야기 중에 가장 서늘한 대목은 깊이입니다.",
+          "image": "File:Blade-326557.jpg",
+          "where": "삽 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Cemetery during Chinese New Year in Yunxi, China.jpg",
+              "where": "중국의 묘지 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "기사에 따르면 보통 죄수는 1.2미터쯤 되는 깊이에 묻었습니다. 그런데 안중근은 2.1미터 아래에 묻었다는 겁니다.",
+          "image": "File:Cemetery Teichröda 03.jpg",
+          "where": "삽 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:ESF Proud Hearts Reach Out.jpg",
+              "where": "시험 발굴 · 자료 사진"
+            }
+          ],
+          "punch": "2.1미터 아래",
+          "punchAt": "2.1미터"
+        },
+        {
+          "say": "방문 높이만큼 파 내려간 셈입니다. 이유도 적혀 있습니다. 만에 하나라도 파내는 일이 없도록.",
+          "image": "File:Archaeological excavations (997009157511105171.jpg",
+          "where": "발굴 현장 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Archaeological excavations (997009157511305171.jpg",
+              "where": "발굴 현장 · 자료 사진"
+            }
+          ],
+          "punch": "파내지 못하게",
+          "punchAt": "만에 하나라도"
+        },
+        {
+          "say": "그 위에는 나무 표식도, 돌멩이 하나도 놓지 않았습니다.",
+          "image": "File:Grave with offerings at a cemetery in Yunxi, China.jpg",
+          "where": "중국의 묘지 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (23).jpg",
+              "where": "뤼순의 도로와 산 · 자료 사진"
+            }
+          ],
+          "punch": "돌멩이 하나 없다",
+          "punchAt": "돌멩이 하나도"
+        },
+        {
+          "say": "생각해 보면 이상한 두려움입니다. 총도 군대도 다 가진 쪽이, 이미 떠난 한 사람을 숨겼습니다.",
+          "image": "File:Scene in Port Arthur 1904.jpg",
+          "where": "옛 뤼순 항구",
+          "cuts": [
+            {
+              "image": "File:安重根.jpg",
+              "where": "안중근",
+              "at": "50% 20%"
+            }
+          ],
+          "punch": "이상한 두려움",
+          "punchAt": "이상한 두려움"
+        },
+        {
+          "say": "묘가 알려지면 사람들이 찾아올 테니까요. 꽃을 놓고, 이름을 부르고, 잊지 않을 테니까요.",
+          "image": "File:Ahn Jung-geun Memorial Hall, Harbin Railway Station North Square, China(2026).jpg",
+          "where": "안중근의사기념관 · 하얼빈",
+          "cuts": [
+            {
+              "image": "File:An Jung-geun 4-3.jpg",
+              "where": "안중근의사기념관 · 하얼빈"
+            }
+          ],
+          "punch": "잊지 않을까 봐",
+          "punchAt": "잊지 않을"
+        },
+        {
+          "say": "그런데 기자는 숨긴 자리의 이웃까지 적어 두었습니다. 옆에 묻힌 다른 사형수들의 이름입니다.",
+          "image": "File:烈士陵园 - panoramio.jpg",
+          "where": "중국의 묘지 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Een krantenrotatiepers, achter het bedrukte papier, op de voorgrond de op de per, Bestanddeelnr 252-0348.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ],
+          "punch": "이웃의 이름",
+          "punchAt": "이웃까지"
+        },
+        {
+          "say": "그 이름들의 묘를 찾으면, 이름 없는 자리도 짐작할 수 있습니다. 표식을 지웠는데 이웃이 표식이 된 거죠.",
+          "image": "File:址山仙乐园 - panoramio.jpg",
+          "where": "중국의 묘지 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Grave with offerings at a cemetery in Yunxi, China.jpg",
+              "where": "중국의 묘지 · 자료 사진"
+            }
+          ],
+          "punch": "이웃이 표식이다",
+          "punchAt": "이웃이 표식이"
+        }
+      ]
+    },
+    {
+      "title": "그럼 왜 파지 않을까",
+      "lines": [
+        {
+          "say": "이 기사가 공개된 것이 바로 2026년, 올해 봄입니다. 그럼 가서 파면 되지 않을까요?",
+          "step": 5,
+          "image": "File:Papierrollen voor de rotatiedrukpersen worden in het voorraadmagazijn gerold, Bestanddeelnr 252-0355.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (11).jpg",
+              "where": "뤼순의 도로와 산 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "기사가 가리킨 곳은 둥산포라는 야산입니다. 옛 감옥의 공동묘지였고, 지금도 무덤 수백 기가 있습니다.",
+          "image": "File:旅顺阵殁露兵将卒之碑（旅顺苏军烈士陵园）.jpg",
+          "where": "러시아군 묘지 · 뤼순",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (10).jpg",
+              "where": "뤼순의 도로와 산 · 자료 사진"
+            }
+          ],
+          "punch": "무덤 수백 기",
+          "punchAt": "무덤 수백 기"
+        },
+        {
+          "say": "첫 번째 벽은 허가입니다. 중국이 문화재로 지정한 땅이고, 가까이에 군부대도 있습니다.",
+          "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio - 陈宏宇 (5).jpg",
+          "where": "뤼순의 공사 현장 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio - 陈宏宇 (1).jpg",
+              "where": "뤼순의 공사 현장 · 자료 사진"
+            }
+          ],
+          "punch": "첫 번째 벽",
+          "punchAt": "첫 번째 벽"
+        },
+        {
+          "say": "두 번째 벽은 북한입니다. 고향이 북쪽이라, 중국은 북한의 동의도 있어야 한다고 말합니다.",
+          "image": "File:Entrance to the Naval Club at Port Arthur.jpg",
+          "where": "옛 뤼순 항구",
+          "cuts": [
+            {
+              "image": "File:Port Arthur Naval Base Area - DPLA - e171846883db3e004f02c3a388f16675.jpg",
+              "where": "뤼순 지도"
+            }
+          ],
+          "punch": "두 번째 벽",
+          "punchAt": "두 번째 벽"
+        },
+        {
+          "say": "세 번째 벽은 우리가 아직 확신하지 못한다는 겁니다. 이 산을 두고는 학자들의 의견이 갈려 왔습니다.",
+          "image": "File:National Archives of Japan 5.jpg",
+          "where": "일본 국립공문서관 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:National Archives of Japan 20140506.jpg",
+              "where": "일본 국립공문서관 · 자료 사진"
+            }
+          ],
+          "punch": "세 번째 벽",
+          "punchAt": "세 번째 벽"
+        },
+        {
+          "say": "예전 발굴을 이끈 교수는 이쪽의 가능성을 낮게 봤습니다. 기사 한 장이 곧 정답은 아닙니다.",
+          "image": "File:National Archives of Japan 4.jpg",
+          "where": "일본 국립공문서관 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Työmies print.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ],
+          "punch": "정답은 아니다",
+          "punchAt": "정답은 아닙니다"
+        },
+        {
+          "say": "일본에 더 자세한 기록이 남아 있을 거라는 의심도 여전합니다. 일본은 더 없다고 답해 왔죠.",
+          "image": "File:Diplomatic Archives of the Ministry of Foreign Affairs of Japan 2.jpg",
+          "where": "일본 외무성 외교사료관",
+          "cuts": [
+            {
+              "image": "File:National Archives of Japan - Tokyo, Japan - DSC06527.JPG",
+              "where": "일본 국립공문서관 · 자료 사진"
+            }
+          ],
+          "punch": "더 없다는 대답",
+          "punchAt": "더 없다고"
+        },
+        {
+          "say": "그래도 이제는 맞춰 볼 것이 생겼습니다. 눕힌 관, 유난히 깊은 자리, 그리고 이웃의 이름들.",
+          "image": "File:Archaeological excavations (997009157511205171.jpg",
+          "where": "발굴 현장 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Dean Stone Print Shop - October 2025 - Sarah Stierch.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ],
+          "punch": "맞춰 볼 단서 셋",
+          "punchAt": "맞춰 볼 것이"
+        },
+        {
+          "say": "유해가 나온다면 가족의 유전자와 비교할 수 있습니다. 필요한 건 파 볼 수 있는 하루입니다.",
+          "image": "File:安重根父母.jpg",
+          "where": "안중근의 부모",
+          "cuts": [
+            {
+              "image": "File:Archaeological excavations (997009157511505171.jpg",
+              "where": "발굴 현장 · 자료 사진"
+            }
+          ],
+          "punch": "파 볼 하루",
+          "punchAt": "파 볼 수 있는"
+        },
+        {
+          "say": "올해 여름에는 국무총리가 그 감옥을 찾아가 반드시 모셔 오겠다고 말했습니다. 하지만 겨울이 된 지금도 삽은 들리지 않았습니다.",
+          "image": "File:旅顺苏军烈士陵园（正门）.jpg",
+          "where": "러시아군 묘지 · 뤼순",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (13).jpg",
+              "where": "뤼순의 도로와 산 · 자료 사진"
+            }
+          ],
+          "punch": "아직 멈춰 있다",
+          "punchAt": "하지만 겨울이"
+        }
+      ]
+    },
+    {
+      "title": "돌아올 자리",
+      "lines": [
+        {
+          "say": "이제 처음 질문에 답할 수 있습니다. 왜 아직도 찾지 못했을까요?",
+          "image": "File:Seodaemunprisonbarracks.jpg",
+          "where": "옛 서대문형무소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:안중근.jpg",
+              "where": "안중근"
+            }
+          ]
+        },
+        {
+          "say": "묻은 사람들이 숨겼고, 기록은 입을 다물었습니다. 우리가 겨우 도착했을 때 산은 이미 아파트가 되고 있었습니다.",
+          "image": "File:National Archives of Japan - Tokyo, Japan - DSC06528.JPG",
+          "where": "일본 국립공문서관 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lvshunkou, Dalian, Liaoning, China - panoramio (22).jpg",
+              "where": "다롄의 아파트 · 자료 사진"
+            }
+          ],
+          "punch": "숨기고, 늦었다",
+          "punchAt": "숨겼고"
+        },
+        {
+          "say": "그리고 다른 산을 가리키는 신문이 나타난 지금은, 나라와 나라 사이가 가로막고 있습니다.",
+          "image": "File:Op de expeditie-afdeling worden de kranten naar bestemming gebundeld, Bestanddeelnr 252-0357.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Port-Artur.jpg",
+              "where": "옛 뤼순 항구"
+            }
+          ]
+        },
+        {
+          "say": "하얼빈역에는 그가 총을 쏜 자리가 바닥에 표시돼 있습니다. 그 앞에 기념관도 섰습니다.",
+          "image": "File:An Jung-geun Shot Field.jpg",
+          "where": "의거 자리 표시 · 하얼빈역",
+          "cuts": [
+            {
+              "image": "File:Ahn Jung-geun Memorial Hall(2026).jpg",
+              "where": "안중근의사기념관 · 하얼빈"
+            }
+          ],
+          "punch": "그가 섰던 자리",
+          "punchAt": "총을 쏜 자리"
+        },
+        {
+          "say": "그가 섰던 자리는 모두가 압니다. 그가 누운 자리는 아무도 모릅니다.",
+          "image": "File:Harbin Railway Station North Square(2026).jpg",
+          "where": "하얼빈역 · 오늘날",
+          "cuts": [
+            {
+              "image": "File:哈尔滨站安重根像.jpg",
+              "where": "안중근의사기념관 · 하얼빈",
+              "at": "50% 30%"
+            }
+          ],
+          "punch": "누운 자리는 모른다",
+          "punchAt": "누운 자리는"
+        },
+        {
+          "say": "효창공원의 네 번째 묘는 오늘도 비어 있습니다. 이미 떠난 사람의 묘가, 아직도 기다리고 있는 겁니다.",
+          "image": "File:Hyochang Park (2019).jpg",
+          "where": "효창공원",
+          "cuts": [
+            {
+              "image": "File:An Jung-geun.JPG",
+              "where": "안중근",
+              "at": "50% 20%"
+            }
+          ]
+        },
+        {
+          "say": "나라를 되찾거든 옮겨 다오. 나라는 되찾았습니다. 부탁은 아직 절반만 지켜졌습니다.",
+          "image": "File:Harbin Railway Station.png",
+          "where": "옛 하얼빈역",
+          "cuts": [
+            {
+              "image": "File:安重根与禹德淳、刘东夏的合影.jpg",
+              "where": "안중근과 동지들"
+            }
+          ]
+        },
+        {
+          "say": "유해를 찾는다면 어디에 모시는 것이 맞을까요? 비워 둔 효창공원일까요, 고향 해주일까요? 댓글로 남겨 주십시오.",
+          "image": "File:효창원 산길 초입.jpg",
+          "where": "효창원 · 일제강점기",
+          "cuts": [
+            {
+              "image": "File:Ahn Jung-geun Memorial Hall, Harbin Railway Station North Square, China(2026).jpg",
+              "where": "안중근의사기념관 · 하얼빈"
+            }
+          ],
+          "punch": "당신이라면?",
+          "punchAt": "어디에 모시는"
+        }
+      ]
+    }
+  ]
+}
