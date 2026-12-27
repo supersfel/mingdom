@@ -12,6 +12,7 @@ import { accessToken, analyticsReport } from './youtube-io.ts';
 const CHANGES: Change[] = [
   { name: '첫 1초 움직임 (#847)', at: '2026-12-26T09:00:00Z' },
   { name: '앞 15초 움직임 (#877)', at: '2026-12-27T03:00:00Z' },
+  { name: '사건으로 시작해 답으로 끝내기 (#937)', at: '2026-12-28T15:00:00Z' },
 ];
 /** The first real-person Short. */
 const SINCE = '2026-12-23';

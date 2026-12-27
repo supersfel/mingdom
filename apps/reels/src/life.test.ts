@@ -64,6 +64,21 @@ describe('life script', () => {
     const { who: _, ...anon } = life;
     expect(checkScript(anon).join()).toMatch(/인물/);
   });
+  it('checks the label of the opening photo like the others (#937)', () => {
+    const open = (who: unknown) => checkScript({ ...life, hook: { ...life.hook, who } }).join();
+    expect(open('1957년의 묘')).toBe('');
+    expect(open('가'.repeat(31))).toMatch(/이름표/);
+    expect(open(3)).toMatch(/이름표/);
+  });
+  it('asks viewers in the caption without giving the ending away (#937)', () => {
+    const told = { ...life, ask: '여러분이라면 뭐라고 쓰시겠어요?' };
+    expect(checkScript(told)).toEqual([]);
+    expect(seedCommentText(caption(told))).toMatch(/^여러분이라면 뭐라고 쓰시겠어요\?/);
+    expect(caption(told)).not.toContain(life.outro.show);
+    expect(caption(life)).toContain(life.outro.show);
+    for (const ask of ['', 3, '가'.repeat(61)])
+      expect(checkScript({ ...life, ask }).join()).toMatch(/질문\(ask\)/);
+  });
   it('runs 35 to 60 seconds; the other formats keep their limits', () => {
     expect(lengthError(55, 'life')).toBeNull();
     expect(lengthError(60, 'life', { real: true })).toBeNull();

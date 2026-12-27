@@ -21,7 +21,7 @@ export interface Shot {
  */
 export function lifeShots(script: Script): Shot[] {
   const beats = [
-    { key: 'hook', ...script.hook, who: script.who },
+    { key: 'hook', ...script.hook, who: script.hook.who ?? script.who },
     ...script.lines.map((l, i) => ({ ...l, key: `line${i}` })),
   ];
   const out: Shot[] = [];
@@ -29,7 +29,8 @@ export function lifeShots(script: Script): Shot[] {
     const last = out.at(-1);
     const changed = b.photo !== undefined || b.focus !== undefined || b.zoom !== undefined;
     const photo = b.photo ?? last?.photo;
-    const own = b.photo === undefined ? last?.who : b.photo === script.hook.photo ? script.who : '';
+    const own =
+      b.photo === undefined ? last?.who : b.photo === script.hook.photo ? beats[0]!.who : '';
     out.push({
       key: b.key,
       since: changed || !last ? b.key : last.since,

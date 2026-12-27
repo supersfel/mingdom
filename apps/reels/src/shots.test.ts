@@ -41,6 +41,23 @@ describe('whose name is on the photo (#755)', () => {
     expect(shot('line3').who).toBe('남편 윌리엄 홀');
     expect(shot('line5').who).toBe('');
   });
+  it('can open on a thing instead of a face, labelled as what it is (#937)', () => {
+    const grave: Script = {
+      ...life,
+      hook: { ...life.hook, photo: 'File:Grave.jpg', who: '1957년의 묘' },
+      lines: [
+        { say: 'a', photo: 'File:R.jpg' },
+        { say: 'b', photo: 'File:Grave.jpg' },
+      ],
+    };
+    const who = lifeShots(grave).map((s) => [s.key, s.who]);
+    expect(Object.fromEntries(who)).toMatchObject({
+      hook: '1957년의 묘',
+      line0: '',
+      line1: '1957년의 묘',
+      outro: '1957년의 묘',
+    });
+  });
   it('covers every beat: the last shot stays for the take, the question returns to the opening', () => {
     expect(lifeShots(life).map((s) => s.key)).toEqual([
       'hook',
