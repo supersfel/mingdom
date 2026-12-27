@@ -151,6 +151,29 @@ export async function videoStats(
   return { items: pages.flat() };
 }
 
+/**
+ * YouTube's own transcript of my video as SRT, or null while it has not made one (#926).
+ * captions.list + captions.download: 250 quota units.
+ */
+export async function autoCaptions(
+  token: string,
+  videoId: string,
+  fetchImpl: typeof fetch = fetch,
+): Promise<string | null> {
+  const get = async (path: string, params: Record<string, string>) => {
+    const url = new URL(`https://www.googleapis.com/youtube/v3/captions${path}`);
+    url.search = new URLSearchParams(params).toString();
+    const res = await fetchImpl(url, { headers: { authorization: `Bearer ${token}` } });
+    if (!res.ok) throw new Error(`captions failed: ${res.status}`);
+    return res;
+  };
+  const { items = [] } = (await (await get('', { part: 'snippet', videoId })).json()) as {
+    items?: { id: string; snippet?: { trackKind?: string } }[];
+  };
+  const auto = items.find((i) => i.snippet?.trackKind === 'asr');
+  return auto ? (await get(`/${auto.id}`, { tfmt: 'srt' })).text() : null;
+}
+
 /** One YouTube Analytics v2 report for my channel (read-only, #423). */
 export async function analyticsReport(
   token: string,
