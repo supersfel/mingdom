@@ -1,4 +1,4 @@
-import type { Privacy, UploadMetadata } from '../youtube.ts';
+import { UPLOAD_GAP_MS, type Privacy, type UploadMetadata } from '../youtube.ts';
 import { SOURCES_HEAD, sourceLines, type LongScript } from './long.ts';
 
 /** YouTube's limits. The description's is in bytes: Korean letters take three. */
@@ -78,4 +78,29 @@ export function episodeDate(file: string): string {
   const m = /(\d{4})(\d{2})(\d{2})-[a-z0-9-]+\.json$/.exec(file);
   if (!m) throw new Error('파일 이름 형식: long/<yyyymmdd>-<영어-slug>.json');
   return `${m[1]}-${m[2]}-${m[3]}T00:00:00+09:00`;
+}
+
+/** When my videos went up, from playlistItems. */
+export const uploadTimes = (items: unknown[]): number[] =>
+  items
+    .map((i) =>
+      Date.parse(
+        (i as { contentDetails?: { videoPublishedAt?: string } } | null)?.contentDetails
+          ?.videoPublishedAt ?? '',
+      ),
+    )
+    .filter(Number.isFinite);
+
+/** When the daily reels go up, KST hours (reels.yml starts 20 minutes earlier). */
+const REEL_HOURS = [8, 12, 19];
+const HOUR = 3600_000;
+
+/** How long until an upload is 2 hours clear of every other upload, before and after (0 = go). */
+export function clearWaitMs(uploads: number[], now: Date): number {
+  const start = now.getTime();
+  const midnight = Math.floor((start + 9 * HOUR) / (24 * HOUR)) * 24 * HOUR - 9 * HOUR;
+  const reels = [0, 1].flatMap((d) => REEL_HOURS.map((h) => midnight + (d * 24 + h) * HOUR));
+  let t = Math.max(start, ...uploads.map((u) => u + UPLOAD_GAP_MS));
+  for (const r of reels) if (Math.abs(r - t) < UPLOAD_GAP_MS) t = r + UPLOAD_GAP_MS;
+  return t - start;
 }
