@@ -10,8 +10,6 @@ import {
   photoView,
   teaserBlock,
   teaserMetadata,
-  teaserWaitMs,
-  uploadTimes,
   withTeaser,
   type Teaser,
 } from './teaser.ts';
@@ -100,23 +98,5 @@ describe('uploading it', () => {
     const done = withTeaser(up, 'xyz');
     expect(episodeId(done)).toBe('abc_-1');
     expect(teaserBlock(done, '{}', '{}')).toContain('https://youtu.be/xyz');
-  });
-  it('reads when my videos went up', () => {
-    const at = '2026-12-26T00:00:00Z';
-    expect(uploadTimes([{ contentDetails: { videoPublishedAt: at } }, {}, null])).toEqual([
-      Date.parse(at),
-    ]);
-  });
-  it('stays 2 hours away from the last upload and the next daily reel (#656)', () => {
-    const wait = (now: string, last?: string) =>
-      teaserWaitMs(last ? [Date.parse(last)] : [], new Date(now)) / 60_000;
-    // 12:12 reel: 14:12 is the first free minute.
-    expect(wait('2026-12-26T14:00:00+09:00', '2026-12-26T12:12:00+09:00')).toBe(12);
-    expect(wait('2026-12-26T15:00:00+09:00', '2026-12-26T12:12:00+09:00')).toBe(0);
-    // 17:30: the 19:00 reel is too close, so after 21:00.
-    expect(wait('2026-12-26T17:30:00+09:00')).toBe(210);
-    // 06:30: 08:00 and then 12:00 (free at 10:00, exactly 2 hours before noon).
-    expect(wait('2026-12-26T06:30:00+09:00')).toBe(210);
-    expect(wait('2026-12-26T23:30:00+09:00')).toBe(0);
   });
 });

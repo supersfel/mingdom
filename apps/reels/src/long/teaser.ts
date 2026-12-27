@@ -4,7 +4,7 @@
  * here while a new long video gets almost none, so this is how viewers find it.
  */
 import { contrast } from '../theme.ts';
-import { UPLOAD_GAP_MS, type Privacy, type UploadMetadata } from '../youtube.ts';
+import type { Privacy, UploadMetadata } from '../youtube.ts';
 import { colorAt } from './ladder.ts';
 import { shotsOf, type LongPicture, type LongScript } from './long.ts';
 
@@ -142,29 +142,4 @@ export function teaserBlock(notes: string, script: string, rendered: string | nu
   if (rendered === null || !same(script, rendered))
     return '렌더한 뒤에 대본이 바뀌었어요. long:teaser를 다시 돌려요';
   return null;
-}
-
-/** When my videos went up, from playlistItems. */
-export const uploadTimes = (items: unknown[]): number[] =>
-  items
-    .map((i) =>
-      Date.parse(
-        (i as { contentDetails?: { videoPublishedAt?: string } } | null)?.contentDetails
-          ?.videoPublishedAt ?? '',
-      ),
-    )
-    .filter(Number.isFinite);
-
-/** When the daily reels go up, KST hours (reels.yml starts 20 minutes earlier). */
-const REEL_HOURS = [8, 12, 19];
-const HOUR = 3600_000;
-
-/** How long until the teaser is 2 hours clear of every other upload, before and after (0 = go). */
-export function teaserWaitMs(uploads: number[], now: Date): number {
-  const start = now.getTime();
-  const midnight = Math.floor((start + 9 * HOUR) / (24 * HOUR)) * 24 * HOUR - 9 * HOUR;
-  const reels = [0, 1].flatMap((d) => REEL_HOURS.map((h) => midnight + (d * 24 + h) * HOUR));
-  let t = Math.max(start, ...uploads.map((u) => u + UPLOAD_GAP_MS));
-  for (const r of reels) if (Math.abs(r - t) < UPLOAD_GAP_MS) t = r + UPLOAD_GAP_MS;
-  return t - start;
 }
