@@ -6,7 +6,7 @@
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
-import { coverUrls } from '../long/cover-check.ts';
+import { coverMissing, coverUrls } from '../long/cover-check.ts';
 import { episodeId } from '../long/teaser.ts';
 import { accessToken, setThumbnail } from './youtube-io.ts';
 
@@ -22,7 +22,7 @@ async function main(file: string, dir: string) {
   const pictures = await Promise.all(
     coverUrls(id, Date.now()).map(async (url) => {
       const res = await fetch(url, { signal: AbortSignal.timeout(20_000) });
-      if (!res.ok) throw new Error(`표지 그림을 못 받았어요: ${res.status}`);
+      if (!res.ok) throw new Error(coverMissing(res.status));
       return sharp(Buffer.from(await res.arrayBuffer()))
         .resize(CELL.w, CELL.h, { fit: 'contain' })
         .toBuffer();
