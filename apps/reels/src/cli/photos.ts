@@ -15,6 +15,7 @@ import {
 } from '../photos.ts';
 import { commonsUrl, pickCommons } from '../commons.ts';
 import type { Script } from '../script.ts';
+import { lifeShots } from '../shots.ts';
 import {
   bigIllustUrl,
   ILLUST_CREDIT,
@@ -165,7 +166,10 @@ export async function findPhotos(script: Script, dir: string): Promise<Photos> {
 
 const lifePhotos = (script: Script) => [
   { key: 'hook', title: script.hook.photo },
-  ...script.lines.map((l, i) => ({ key: `line${i}`, title: l.photo })),
+  // One key per new picture, cuts included (#940); a shot without one keeps the picture before it.
+  ...lifeShots(script)
+    .filter((s, i, all) => s.key.startsWith('line') && s.photo !== all[i - 1]?.photo)
+    .map((s) => ({ key: s.key, title: s.photo })),
 ];
 
 /** Wikimedia answers 429 to quick bursts: one request at a time, waiting when asked to. */

@@ -8,6 +8,9 @@ import { toonErrors, type Art } from './toon.ts';
  */
 export type Format = 'card' | 'story' | 'top3' | 'toon' | 'life';
 
+/** One more picture inside a line (#940): the same choices as the line's own. */
+export type Cut = Pick<Line, 'photo' | 'focus' | 'zoom' | 'who'>;
+
 export interface Line {
   /** What the voice says. */
   say: string;
@@ -27,6 +30,8 @@ export interface Line {
   zoom?: number;
   /** Life reels: whose photo this is, when not the subject ("남편 윌리엄 홀"); '' hides the name. */
   who?: string;
+  /** Life reels: up to two more pictures while this line is said, sharing its time (#940). */
+  cuts?: Cut[];
 }
 
 /** Where a claim in a life reel was checked. */
@@ -309,6 +314,7 @@ const host = (url: unknown): string | null => {
 const COMMONS_FILE = /^File:[^|#<>[\]{}]+\.(jpe?g|png)$/i;
 const FOCUS = /^\d{1,3}% \d{1,3}%$/;
 const LIFE_MIN_PHOTOS = 3;
+const LIFE_MAX_CUTS = 2;
 
 /** A true story about a real person: named, checked in two places, shown in real photos (#749). */
 function lifeErrors(x: Record<string, unknown>): string[] {
@@ -319,7 +325,21 @@ function lifeErrors(x: Record<string, unknown>): string[] {
   if (facts.length < 3 || hosts.includes(null))
     errors.push('근거(facts)가 3개 이상 필요해요: 확인한 내용과 https 주소');
   else if (new Set(hosts).size < 2) errors.push('근거는 서로 다른 사이트 2곳 이상에서');
-  const shots = [x.hook, ...(Array.isArray(x.lines) ? x.lines : [])].filter(isObj);
+  const beats = [x.hook, ...(Array.isArray(x.lines) ? x.lines : [])].filter(isObj);
+  const cutsOf = (b: Record<string, unknown>) => (Array.isArray(b.cuts) ? b.cuts : []);
+  const shots = beats.flatMap((b) => [b, ...cutsOf(b).filter(isObj)]);
+  const same = (s: unknown) =>
+    !isObj(s) || (s.photo === undefined && s.focus === undefined && s.zoom === undefined);
+  if (
+    beats.some(
+      (b) =>
+        b.cuts !== undefined &&
+        (!Array.isArray(b.cuts) || b.cuts.length > LIFE_MAX_CUTS || b.cuts.some(same)),
+    )
+  )
+    errors.push(
+      `cuts는 줄마다 ${LIFE_MAX_CUTS}개까지, 하나하나 photo·focus·zoom 중 하나는 바꿔 주세요`,
+    );
   const photos = shots.map((s) => s.photo).filter((p) => p !== undefined);
   if (!isObj(x.hook) || !isStr(x.hook.photo)) errors.push('첫 화면(hook)에 실제 사진이 필요해요');
   if (photos.some((p) => !isStr(p) || !COMMONS_FILE.test(p)))
@@ -342,9 +362,7 @@ function lifeErrors(x: Record<string, unknown>): string[] {
   if (x.ask !== undefined && (!isStr(x.ask) || x.ask.length > LIMITS.ask))
     errors.push(`댓글로 물을 질문(ask)은 ${LIMITS.ask}자 이하`);
   // One picture held too long is where people leave.
-  const still = shots.map(
-    (s) => s.photo === undefined && s.focus === undefined && s.zoom === undefined,
-  );
+  const still = shots.map(same);
   if (still.some((s, i) => s && still[i + 1] && still[i + 2]))
     errors.push('같은 화면이 세 줄 넘게 이어져요: photo·focus·zoom 중 하나를 바꿔 주세요');
   if (shots.some((s) => s.pic !== undefined))

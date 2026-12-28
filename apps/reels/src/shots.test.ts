@@ -11,6 +11,7 @@ import {
   openingPush,
   promiseOf,
   revealCut,
+  scheduleShots,
   shotPhoto,
 } from './shots.ts';
 
@@ -167,5 +168,66 @@ describe('captions that arrive as they are spoken (#877)', () => {
   it('handles one word and no text', () => {
     expect(revealCut('윤동주', '', 0)).toBe(3);
     expect(revealCut('', '', 0)).toBe(0);
+  });
+});
+
+describe('more than one picture in a line (#940)', () => {
+  const cut: Script = {
+    ...life,
+    lines: [
+      { say: 'a', photo: 'File:A.jpg', cuts: [{ photo: 'File:B.jpg', who: '포탄' }, { zoom: 2 }] },
+      { say: 'b' },
+      { say: 'c', photo: 'File:C.jpg' },
+    ],
+  };
+  const clips = [
+    { key: 'hook', start: 0, end: 2 },
+    { key: 'line0', start: 2, end: 5 },
+    { key: 'line1', start: 5.1, end: 7 },
+    { key: 'line2', start: 7.1, end: 9 },
+    { key: 'take', start: 9.1, end: 10 },
+    { key: 'outro', start: 10.1, end: 11 },
+  ];
+  it('adds a shot per cut, each with its own photo, framing and name', () => {
+    const shots = lifeShots(cut);
+    expect(shots.map((s) => s.key).join(' ')).toBe(
+      'hook line0 line0.1 line0.2 line1 line2 take outro',
+    );
+    expect(shots[2]).toMatchObject({ photo: 'File:B.jpg', who: '포탄', zoom: undefined });
+    expect(shots[3]).toMatchObject({ photo: 'File:B.jpg', who: '포탄', zoom: 2 });
+    // The next line without a picture of its own keeps the last cut.
+    expect(shots[4]).toMatchObject({ photo: 'File:B.jpg', since: 'line0.2', zoom: 2 });
+  });
+  it('shares the line evenly', () => {
+    const at = scheduleShots(lifeShots(cut), clips);
+    expect(at.slice(1, 4).map((s) => [s.start, s.end])).toEqual([
+      [2, 3],
+      [3, 4],
+      [4, 5],
+    ]);
+  });
+  it('starts the slow push of a kept picture where that picture came in', () => {
+    const at = scheduleShots(lifeShots(cut), clips);
+    expect(at.find((s) => s.key === 'line1')!.from).toBe(4);
+    expect(at.find((s) => s.key === 'line2')!.from).toBe(7.1);
+  });
+  it('leaves scripts without cuts as they were', () => {
+    const plain = { ...cut, lines: cut.lines.map(({ cuts: _c, ...l }) => l) };
+    expect(scheduleShots(lifeShots(plain), clips).map((s) => [s.key, s.start, s.end])).toEqual(
+      clips.map((c) => [c.key, c.start, c.end]),
+    );
+  });
+  it('checks cuts like any other picture', () => {
+    const withCuts = (cuts: unknown) =>
+      checkScript({
+        ...SAMPLES.life,
+        lines: SAMPLES.life.lines.map((l, i) => (i === 1 ? { ...l, cuts } : l)),
+      }).join();
+    expect(withCuts([{ zoom: 2 }])).toBe('');
+    expect(withCuts([{ photo: 'http://x/a.jpg' }])).toMatch(/File:/);
+    expect(withCuts([{ zoom: 9 }])).toMatch(/zoom/);
+    expect(withCuts([{ who: '이름만' }])).toMatch(/cuts/);
+    expect(withCuts([{ zoom: 1 }, { zoom: 2 }, { zoom: 3 }])).toMatch(/cuts/);
+    expect(withCuts('x')).toMatch(/cuts/);
   });
 });

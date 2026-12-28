@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import type { Photo } from '../photos.ts';
 import {
@@ -6,6 +6,7 @@ import {
   frameOf,
   glue,
   lifeShots,
+  scheduleShots,
   OPENING,
   openingPush,
   promiseOf,
@@ -32,13 +33,13 @@ const fill: CSSProperties = { position: 'absolute', inset: 0, width: '100%', hei
 
 export function Life({ script, track, photos }: ReelProps) {
   const t = useSeconds();
-  const { key, clip, order } = useBeat(script, track);
-  const photo = shotPhoto(photos, order, key);
+  const { key, clip } = useBeat(script, track);
   // Each new framing starts its own slow push-in.
-  const shots = lifeShots(script);
-  const shot = shots.find((s) => s.key === key) ?? shots.at(-1)!;
-  const cut = track.clips.find((c) => c.key === shot.since)?.start ?? 0;
-  const since = Math.max(0, t - cut);
+  const shots = useMemo(() => scheduleShots(lifeShots(script), track.clips), [script, track]);
+  const shot = shots.findLast((s) => t >= s.start - 0.05) ?? shots[0]!;
+  const order = shots.map((s) => s.key);
+  const photo = shotPhoto(photos, order, shot.key);
+  const since = Math.max(0, t - shot.from);
   const push =
     shot.since === 'hook'
       ? openingPush(since)
@@ -89,7 +90,7 @@ export function Life({ script, track, photos }: ReelProps) {
         </div>
       </div>
       <div style={{ position: 'absolute', top: PHOTO.top, boxShadow: '0 0 60px rgba(0,0,0,0.6)' }}>
-        <PhotoFrame photo={photo} shot={shot} push={push} punch={hook ? 0 : earlyPunch(clip, t)} />
+        <PhotoFrame photo={photo} shot={shot} push={push} punch={hook ? 0 : earlyPunch(shot, t)} />
       </div>
       {line.text && (
         <div
@@ -232,6 +233,6 @@ function captionOf(script: ReelProps['script'], key: string): { text: string; ma
   }
   if (key === 'take') return { text: script.take?.show ?? '', mark: '' };
   if (key === 'outro') return { text: script.outro.show, mark: '' };
-  const line = script.lines[Number(key.replace('line', ''))];
+  const line = script.lines[parseInt(key.replace('line', ''), 10)];
   return { text: line?.show ?? line?.say ?? '', mark: line?.mark ?? '' };
 }
