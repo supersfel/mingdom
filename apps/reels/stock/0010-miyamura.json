@@ -1,107 +1,135 @@
 {
   "format": "life",
-  "title": "훈장 받은 걸 혼자만 몰랐던 병사, 그를 찾아온 사람",
+  "title": "최고 훈장이 1급 비밀이 됐다, 말해 줄 수 없던 이유",
   "who": "히로시 미야무라 (1925~2022)",
   "hook": {
-    "text": "훈장 받은 걸 혼자만 몰랐던 병사",
-    "highlight": "혼자만 몰랐던",
+    "text": "최고 훈장이 1급 비밀이 됐다",
+    "highlight": "1급 비밀",
     "photo": "File:Hiroshi Miyamura and Eisenhowser.jpg",
     "focus": "85% 10%",
-    "zoom": 1.7
+    "zoom": 1.7,
+    "who": "1953년, 훈장을 받는 미야무라"
   },
   "lines": [
     {
-      "say": "1951년 4월 밤, 한국의 산비탈로 중공군이 밀려옵니다.",
-      "show": "1951년 4월 밤, 산비탈로 밀려오는 중공군",
-      "mark": "1951년 4월",
-      "photo": "File:Hiroshi Miyamura and Eisenhowser.jpg",
-      "who": "1953년, 백악관의 미야무라(오른쪽)",
-      "focus": "50% 30%",
-      "zoom": 1
+      "say": "훈장을 받은 사람만, 그 사실을 몰랐습니다.",
+      "show": "받은 사람만 그 사실을 몰랐습니다",
+      "mark": "받은 사람만",
+      "photo": "File:SSgt Hiroshi Myamura.jpg",
+      "who": "히로시 미야무라",
+      "cuts": [
+        {
+          "focus": "50% 15%",
+          "zoom": 1.8
+        }
+      ]
     },
     {
-      "say": "일본계 미국인 분대장 미야무라는, 부하들을 먼저 보내죠.",
-      "show": "일본계 미국인 분대장, 부하들을 먼저 보냅니다",
-      "mark": "먼저 보냅니다",
-      "who": "1953년의 히로시 미야무라",
-      "focus": "90% 5%",
-      "zoom": 2.1
+      "say": "그 시각 그는, 적의 포로였으니까요.",
+      "show": "그때 그는 적의 포로였습니다",
+      "mark": "적의 포로",
+      "photo": "File:195106 1950年朝鲜战争被俘美军.png",
+      "who": "자료 사진 · 붙잡힌 미군"
     },
     {
-      "say": "홀로 남아 싸우던 그는, 다친 채 포로가 됩니다.",
-      "show": "홀로 남아 싸우다, 다친 채 포로로",
-      "mark": "포로로",
-      "photo": "File:Hiroshi Miyamura 2008.jpg",
-      "who": "2008년의 미야무라",
-      "focus": "50% 10%",
-      "zoom": 1.1
+      "say": "1951년 4월 밤, 임진강 가까운 산비탈로 중공군이 밀려옵니다.",
+      "show": "1951년 4월 밤, 밀려오는 중공군",
+      "mark": "밀려오는 중공군",
+      "photo": "File:Corporal Hiroshi N. Miyamura - 1977.jpg",
+      "who": "1977년 그림 속 미야무라",
+      "cuts": [
+        {
+          "photo": "File:Korean War HA-SN-98-07010.jpg",
+          "who": "자료 사진 · 한국전쟁의 미군"
+        }
+      ]
+    },
+    {
+      "say": "분대장 미야무라는, 부하들을 보내고 홀로 남아 싸웠죠.",
+      "show": "부하들을 보내고 홀로 남아 싸웁니다",
+      "mark": "홀로 남아",
+      "photo": "File:Corporal Hiroshi N. Miyamura - 1977.jpg",
+      "who": "1977년 그림 속 미야무라",
+      "cuts": [
+        {
+          "photo": "File:SSgt Hiroshi Myamura.jpg",
+          "who": "히로시 미야무라",
+          "focus": "50% 12%",
+          "zoom": 1.4
+        }
+      ],
+      "focus": "50% 45%",
+      "zoom": 2
     },
     {
       "say": "끌려가는 길, 그는 다친 전우 조를 업고 걸었습니다.",
       "show": "끌려가는 길, 다친 전우 조를 업고",
       "mark": "업고",
-      "who": "2008년의 미야무라",
-      "focus": "45% 20%",
-      "zoom": 1.6
+      "photo": "File:195106 1950年朝鲜战争被俘美军.png",
+      "who": "자료 사진 · 붙잡힌 미군",
+      "cuts": [
+        {
+          "photo": "File:Hiroshi Miyamura 2008.jpg",
+          "who": "2008년의 미야무라",
+          "focus": "50% 10%",
+          "zoom": 1.2
+        }
+      ]
     },
     {
       "say": "두고 가지 않으면 쏘겠다는데도, 놓지 않았어요.",
       "show": "두고 가지 않으면 쏘겠다는데도",
       "mark": "쏘겠다는데도",
+      "focus": "45% 20%",
+      "zoom": 2
+    },
+    {
+      "say": "내려놓으라고 한 건, 업혀 있던 조였습니다.",
+      "show": "내려놓으라고 한 건 업혀 있던 조",
+      "mark": "업혀 있던 조",
       "photo": "File:Hiroshi H. Miyamura IMG 2650 (15033761800).jpg",
       "who": "2014년의 미야무라",
       "focus": "20% 10%",
-      "zoom": 1.6
+      "zoom": 1.5,
+      "cuts": [
+        {
+          "focus": "25% 10%",
+          "zoom": 2.4
+        }
+      ]
     },
     {
-      "say": "자기를 두고 가라고 한 건, 업혀 있던 조였습니다.",
-      "show": "두고 가라고 한 건 업혀 있던 조",
-      "mark": "업혀 있던 조",
-      "who": "2014년의 미야무라",
-      "focus": "25% 10%",
-      "zoom": 2.3
-    },
-    {
-      "say": "그사이 미국은, 그에게 최고 훈장을 주기로 합니다.",
-      "show": "그사이 미국은 최고 훈장을 주기로",
-      "mark": "최고 훈장",
-      "photo": "File:Miyamura and family 2010.jpg",
-      "who": "미국 최고 무공훈장, 명예훈장",
-      "focus": "43% 68%",
-      "zoom": 2.8
-    },
-    {
-      "say": "그런데 1급 비밀이었죠. 적이 알면 보복할까 봐서요.",
-      "show": "그런데 1급 비밀, 적이 보복할까 봐",
-      "mark": "1급 비밀",
-      "photo": "File:Hiroshi Miyamura and Eisenhowser.jpg",
-      "who": "1953년의 히로시 미야무라",
-      "focus": "85% 8%",
-      "zoom": 1.5
-    },
-    {
-      "say": "28개월 뒤 풀려난 날, 그는 처음 이 소식을 듣습니다.",
+      "say": "28개월 뒤 풀려난 날, 그는 훈장 이야기를 처음 듣습니다.",
       "show": "28개월 뒤 풀려난 날, 처음 듣습니다",
       "mark": "28개월 뒤",
       "photo": "File:Munsan, Korea- A POW (repatriated in the UN POW exchange) arrives by helicopter at Freedom Village - NARA - 542270 - restored.png",
       "who": "1953년, 자유의 마을에 온 다른 포로",
-      "focus": "50% 50%",
-      "zoom": 1
+      "cuts": [
+        {
+          "photo": "File:Hiroshi Miyamura and Eisenhowser.jpg",
+          "who": "1953년, 백악관의 미야무라(오른쪽)",
+          "focus": "50% 30%",
+          "zoom": 1
+        }
+      ]
     },
     {
-      "say": "그리고 고향에서 일하던 어느 날, 누가 들어옵니다.",
-      "show": "고향에서 일하던 어느 날, 누가 들어옵니다",
-      "mark": "누가 들어옵니다",
+      "say": "고향으로 돌아와 일하던 어느 날, 누가 문을 엽니다.",
+      "show": "고향에서 일하던 어느 날, 누가 옵니다",
+      "mark": "누가 옵니다",
       "photo": "File:Miyamura and family 2010.jpg",
-      "who": "2010년의 미야무라",
-      "focus": "48% 15%",
-      "zoom": 1.9
+      "who": "2010년의 미야무라와 가족",
+      "cuts": [
+        {
+          "focus": "48% 15%",
+          "zoom": 1.9
+        }
+      ]
     },
     {
       "say": "죽은 줄 알았던, 그 전우 조였습니다.",
       "show": "죽은 줄 알았던, 그 전우 조였습니다",
       "mark": "전우 조",
-      "who": "2010년의 미야무라",
       "focus": "46% 20%",
       "zoom": 2.7
     },
@@ -109,10 +137,18 @@
       "say": "조도 그가 죽은 줄 알다가, 사진을 보고 달려온 거였죠.",
       "show": "조도 그가 죽은 줄 알다가, 사진을 보고",
       "mark": "사진을 보고",
-      "photo": "File:Hiroshi H. Miyamura IMG 2650 (15033761800).jpg",
-      "who": "2014년의 미야무라",
-      "focus": "20% 5%",
-      "zoom": 1.3
+      "photo": "File:SSgt Hiroshi Myamura.jpg",
+      "who": "히로시 미야무라",
+      "focus": "50% 15%",
+      "zoom": 1.8,
+      "cuts": [
+        {
+          "photo": "File:Hiroshi Miyamura and Eisenhowser.jpg",
+          "who": "1953년, 백악관의 미야무라(오른쪽)",
+          "focus": "50% 30%",
+          "zoom": 1
+        }
+      ]
     }
   ],
   "take": {
@@ -120,8 +156,8 @@
     "show": "그날의 재회가 훈장보다 컸을 겁니다"
   },
   "outro": {
-    "say": "여러분도 꼭 다시 만나고 싶은 사람이 있나요?",
-    "show": "꼭 다시 만나고 싶은 사람이 있나요?"
+    "say": "훈장을 숨긴 건, 적이 알면 보복할까 봐서였습니다.",
+    "show": "적이 알면 보복할까 봐 숨겼습니다"
   },
   "facts": [
     {
@@ -146,5 +182,6 @@
     }
   ],
   "sources": ["히스토리넷", "미군 DVIDS", "More Than A Headstone"],
-  "mood": "calm"
+  "mood": "calm",
+  "ask": "여러분도 꼭 다시 만나고 싶은 사람이 있나요?"
 }

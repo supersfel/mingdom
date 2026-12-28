@@ -22,7 +22,10 @@ export interface Shot {
 export function lifeShots(script: Script): Shot[] {
   const beats = [
     { key: 'hook', ...script.hook, who: script.hook.who ?? script.who },
-    ...script.lines.map((l, i) => ({ ...l, key: `line${i}` })),
+    ...script.lines.flatMap((l, i) => [
+      { ...l, key: `line${i}` },
+      ...(l.cuts ?? []).map((c, n) => ({ ...c, key: `line${i}.${n + 1}` })),
+    ]),
   ];
   const out: Shot[] = [];
   for (const b of beats) {
@@ -44,6 +47,33 @@ export function lifeShots(script: Script): Shot[] {
   // The question now goes back to the opening face, which also joins the loop to frame 0.
   if (script.take) out.push({ ...out.at(-1)!, key: 'take' });
   return [...out, { ...out[0]!, key: 'outro', since: 'outro' }];
+}
+
+/** A shot on the reel's clock. */
+export interface TimedShot extends Shot {
+  start: number;
+  end: number;
+  /** When its picture came in, maybe lines ago: the slow push-in counts from there. */
+  from: number;
+}
+
+/** When every shot is on screen: the cuts of a line share its time evenly (#940). */
+export function scheduleShots(
+  shots: Shot[],
+  clips: { key: string; start: number; end: number }[],
+): TimedShot[] {
+  const beat = (s: Shot) => s.key.split('.')[0]!;
+  const starts = new Map<string, number>();
+  return shots.flatMap((shot) => {
+    const clip = clips.find((c) => c.key === beat(shot));
+    if (!clip) return [];
+    const group = shots.filter((s) => beat(s) === clip.key);
+    const step = (clip.end - clip.start) / group.length;
+    const start = clip.start + step * group.indexOf(shot);
+    starts.set(shot.key, start);
+    const end = shot === group.at(-1) ? clip.end : start + step;
+    return [{ ...shot, start, end, from: starts.get(shot.since) ?? start }];
+  });
 }
 
 /** The photo of a beat: a beat without its own keeps the one before, the outro has the opening's. */
