@@ -70,45 +70,107 @@
       "title": "알고도 당한 밤",
       "lines": [
         {
-          "say": "1258년 봄, 강화도. 고려에서 가장 힘센 사람의 집에 해가 기울고 있습니다."
+          "say": "1258년 봄, 강화도. 고려에서 가장 힘센 사람의 집에 해가 기울고 있습니다.",
+          "image": "File:Korea-Andong-Hahoe Folk Village-Sunset glow-01.jpg",
+          "where": "자료 사진 · 노을",
+          "cuts": [
+            {
+              "image": "File:Ganghwa Sanseong East Gate.jpg",
+              "where": "강화산성"
+            }
+          ]
         },
         {
-          "say": "집주인은 최의. 왕도 그의 눈치를 봅니다. 그의 집안이 나라를 쥔 지 벌써 62년째니까요."
+          "say": "집주인은 최의. 왕도 그의 눈치를 봅니다. 그의 집안이 나라를 쥔 지 벌써 62년째니까요.",
+          "image": "File:Goryeogung Palace Site 03 20170916.jpg",
+          "where": "강화 고려궁 터",
+          "cuts": [
+            {
+              "image": "File:Bukchon Hanok Village, Seoul (3) (39304693500).jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ]
         },
         {
           "say": "그런데 바로 이 저녁, 그의 귀에 한마디가 들어옵니다. 당신을 죽이려는 사람들이 있습니다.",
+          "image": "File:Korea-Gyeongju-Anapji Pond-06.jpg",
+          "where": "자료 사진 · 경주 동궁과 월지",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Hyewon-Jeongbyeonyahwa.jpg",
+              "where": "신윤복의 그림 · 조선 시대"
+            }
+          ],
           "punch": "죽이려는 사람들",
           "punchAt": "죽이려는 사람들이"
         },
         {
-          "say": "누가 꾸몄는지도 압니다. 아직 밤이 통째로 남아 있습니다."
+          "say": "누가 꾸몄는지도 압니다. 아직 밤이 통째로 남아 있습니다.",
+          "image": "File:Hwaseong Fortress (175432293).jpeg",
+          "where": "자료 사진 · 수원 화성"
         },
         {
           "say": "그럼 이긴 싸움 아닌가요? 먼저 치면 되잖아요.",
+          "image": "File:Fortifications of Suwon, late 18th century (8) (27260678778).jpg",
+          "where": "자료 사진 · 수원 화성",
           "punch": "먼저 치면 되잖아요",
           "punchAt": "먼저 치면"
         },
         {
           "say": "그런데 이 사람은 아침을 맞지 못합니다. 해가 뜰 무렵, 62년 권력은 끝나 있었습니다.",
+          "image": "File:Hwaseong Fortress (175432245).jpeg",
+          "where": "자료 사진 · 수원 화성",
+          "cuts": [
+            {
+              "image": "File:Bhogi Festival Bon Fire 2.jpg",
+              "where": "자료 사진 · 불길",
+              "at": "50% 40%"
+            }
+          ],
           "punch": "아침은 오지 않았다",
           "punchAt": "아침을 맞지"
         },
         {
-          "say": "오늘은 이 하룻밤을 시간 순서대로 따라갑니다."
+          "say": "오늘은 이 하룻밤을 시간 순서대로 따라갑니다.",
+          "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2687.jpg",
+          "where": "자료 사진 · 경주 동궁과 월지"
         },
         {
           "say": "적의 딸이 되어 버린 며느리를 만나고, 아직 살아 있는데 죽었다고 소문난 권력자도 만납니다.",
+          "image": "File:Miindo-Yun.family.of.Haenam-d1.jpg",
+          "where": "옛 미인도 · 조선 시대",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Anapji Pond-05.jpg",
+              "where": "자료 사진 · 경주 동궁과 월지"
+            }
+          ],
           "punch": "아직 살아 있는데?",
           "punchAt": "아직 살아"
         },
         {
-          "say": "그리고 너무 무거워서 살지 못한 사람도요."
+          "say": "그리고 너무 무거워서 살지 못한 사람도요.",
+          "image": "File:Ancient Wood Building (177011607).jpeg",
+          "where": "자료 사진 · 옛 정자",
+          "at": "50% 40%"
         },
         {
-          "say": "이야기는 고려사가 남긴 기록을 따라갑니다. 다만 이 책은 이긴 쪽의 기록 위에 쓰였다는 것, 기억해 두시죠."
+          "say": "이야기는 고려사가 남긴 기록을 따라갑니다. 다만 이 책은 이긴 쪽의 기록 위에 쓰였다는 것, 기억해 두시죠.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063726.jpg",
+          "where": "자료 사진 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063729.jpg",
+              "where": "자료 사진 · 옛 책"
+            }
+          ]
         },
         {
           "say": "질문은 하나입니다. 다 알고 있던 사람이, 왜 졌을까요?",
+          "image": "File:Hwaseong Fortress (175432247).jpeg",
+          "where": "자료 사진 · 수원 화성",
           "punch": "왜 졌을까?",
           "punchAt": "왜 졌을까요"
         }
@@ -118,50 +180,146 @@
       "title": "말하면 안 되는 단어",
       "lines": [
         {
-          "say": "먼저 이 집의 비밀부터 봐야 합니다. 온 나라가 알지만 아무도 말하지 못하던 비밀이죠."
+          "say": "먼저 이 집의 비밀부터 봐야 합니다. 온 나라가 알지만 아무도 말하지 못하던 비밀이죠.",
+          "image": "File:Korea-Snow in Andong-Papered door in a Hanok-01.jpg",
+          "where": "자료 사진 · 옛 건물",
+          "cuts": [
+            {
+              "image": "File:Bukchon Hanok Village, Seoul (13) (40218699715).jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ]
         },
         {
-          "say": "최의의 어머니는 여종이었습니다. 아버지 최항의 어머니는 기생이었고요."
+          "say": "최의의 어머니는 여종이었습니다. 아버지 최항의 어머니는 기생이었고요.",
+          "image": "File:우물가.jpg",
+          "where": "김홍도의 그림 · 조선 시대",
+          "at": "50% 45%",
+          "cuts": [
+            {
+              "image": "File:Hyewon-Cheonggeumsangryeon.jpg",
+              "where": "신윤복의 그림 · 조선 시대"
+            }
+          ]
         },
         {
-          "say": "지금이야 무슨 상관이냐고 하겠지만, 이때는 어머니의 신분이 평생을 따라다니던 시대입니다."
+          "say": "지금이야 무슨 상관이냐고 하겠지만, 이때는 어머니의 신분이 평생을 따라다니던 시대입니다.",
+          "image": "File:Hyewon-Imhatuho.jpg",
+          "where": "신윤복의 그림 · 조선 시대",
+          "cuts": [
+            {
+              "image": "File:나들이.jpg",
+              "where": "김홍도의 그림 · 조선 시대",
+              "at": "50% 45%"
+            }
+          ]
         },
         {
           "say": "그래서 이 집에서는 글을 읽다가도 멈칫해야 했습니다. 천하다, 기생이다, 그런 말이 나오면 꺼렸다고 합니다.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063727.jpg",
+          "where": "자료 사진 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0064581.jpg",
+              "where": "자료 사진 · 옛 책"
+            }
+          ],
           "punch": "읽으면 안 되는 말",
           "punchAt": "그런 말이"
         },
         {
-          "say": "상상해 보시죠. 당신은 문서를 읽어 주는 사람입니다. 다음 줄에 그 단어가 보입니다. 등에 땀이 흐르겠죠."
+          "say": "상상해 보시죠. 당신은 문서를 읽어 주는 사람입니다. 다음 줄에 그 단어가 보입니다. 등에 땀이 흐르겠죠.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063728.jpg",
+          "where": "자료 사진 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:Or MS Korean 2 PB 6 - 10 Wellcome L0063599.jpg",
+              "where": "자료 사진 · 옛 책"
+            }
+          ]
         },
         {
           "say": "농담이 아닙니다. 주인의 출신을 흉봤다고 모함당한 사람은 모두 목숨을 잃었습니다.",
+          "image": "File:경복궁 경회루 from cc photoshare.jpg",
+          "where": "자료 사진 · 경복궁 경회루",
           "punch": "모두 죽었다",
           "punchAt": "모두 목숨을"
         },
         {
           "say": "그런데 이상한 일이 있습니다. 출신을 그렇게 숨기고 싶어 한 이 집안이, 노비를 가장 믿었다는 겁니다.",
+          "image": "File:기와이기.jpg",
+          "where": "김홍도의 그림 · 조선 시대",
+          "at": "50% 45%",
+          "cuts": [
+            {
+              "image": "File:논갈이.jpg",
+              "where": "김홍도의 그림 · 조선 시대",
+              "at": "50% 45%"
+            }
+          ],
           "punch": "노비를 가장 믿었다",
           "punchAt": "노비를 가장"
         },
         {
-          "say": "원래 고려에는 정해진 법도가 있었습니다. 노비가 아무리 큰 공을 세워도 돈과 비단만 줍니다. 벼슬은 안 됩니다."
+          "say": "원래 고려에는 정해진 법도가 있었습니다. 노비가 아무리 큰 공을 세워도 돈과 비단만 줍니다. 벼슬은 안 됩니다.",
+          "image": "File:대장간.jpg",
+          "where": "김홍도의 그림 · 조선 시대",
+          "at": "50% 45%",
+          "cuts": [
+            {
+              "image": "File:Yuan Silver Ingot.jpg",
+              "where": "원나라 은괴"
+            }
+          ]
         },
         {
           "say": "그 선을 처음 넘은 사람이 아버지 최항이었습니다. 자기 집 노비들에게 장교 자리를 준 거죠.",
+          "image": "File:Gate at Hwaseong Fortress.jpg",
+          "where": "자료 사진 · 수원 화성",
+          "cuts": [
+            {
+              "image": "File:Flags on Hwaseong.JPG",
+              "where": "자료 사진 · 수원 화성"
+            }
+          ],
           "punch": "처음으로 선을 넘다",
           "punchAt": "그 선을 처음"
         },
         {
-          "say": "그때 벼슬을 받은 노비 가운데 이름 셋이 남아 있습니다. 이공주, 최양백, 그리고 김준."
+          "say": "그때 벼슬을 받은 노비 가운데 이름 셋이 남아 있습니다. 이공주, 최양백, 그리고 김준.",
+          "image": "File:Korean Goryeo Dynasty gong.jpg",
+          "where": "고려의 쇠북",
+          "cuts": [
+            {
+              "image": "File:고누놀이.jpg",
+              "where": "김홍도의 그림 · 조선 시대",
+              "at": "50% 45%"
+            },
+            {
+              "image": "File:담배썰기.jpg",
+              "where": "김홍도의 그림 · 조선 시대",
+              "at": "50% 45%"
+            }
+          ]
         },
         {
           "say": "이공주는 공주가 아니라 사람 이름입니다. 저도 처음에 잠깐 멈췄습니다.",
+          "image": "File:나룻배.jpg",
+          "where": "김홍도의 그림 · 조선 시대",
+          "at": "50% 45%",
           "punch": "공주 아닙니다",
           "punchAt": "공주가 아니라"
         },
         {
           "say": "이 이름들을 기억해 두셔야 합니다. 그날 밤 주인을 지킨 사람도, 주인을 친 사람도 이 안에 있으니까요.",
+          "image": "File:Jinnamnu Gate Pavilion of Gongsanseong Fortress (2).jpg",
+          "where": "자료 사진 · 공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Hwndo displayed in Unhyeon Palace.jpg",
+              "where": "자료 사진 · 옛 칼"
+            }
+          ],
           "punch": "지킨 자와 친 자",
           "punchAt": "주인을 친"
         }
@@ -171,61 +329,167 @@
       "title": "멀어진 사람",
       "lines": [
         {
-          "say": "아버지 최항은 병이 깊어지자 믿는 신하 둘을 부릅니다. 그리고 손을 잡고 부탁하죠."
+          "say": "아버지 최항은 병이 깊어지자 믿는 신하 둘을 부릅니다. 그리고 손을 잡고 부탁하죠.",
+          "image": "File:Korea-Andong-Bongjeongsa-Papered door and motak-01.jpg",
+          "where": "자료 사진 · 옛 건물",
+          "cuts": [
+            {
+              "image": "File:Korea-Andong-Dosan Seowon-Door-01.jpg",
+              "where": "자료 사진 · 옛 건물",
+              "at": "50% 40%"
+            }
+          ]
         },
         {
           "say": "이 아이를 지켜 주게. 그러면 나는 죽어도 한이 없네. 그 손을 잡은 한 사람이 유능입니다. 이 이름도 기억해 두시죠.",
+          "image": "File:Korea-Andong-Gwangheungsa-Dancheong-05.jpg",
+          "where": "자료 사진 · 옛 건물",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Bukchon Hanok Village, Seoul (16) (41113219101).jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ],
           "punch": "이 아이를 지켜 주게",
           "punchAt": "이 아이를"
         },
         {
           "say": "그렇게 권력은 젊은 최의에게 넘어갑니다. 고려사는 그가 잘생겼고, 말이 없고, 수줍음이 많았다고 적습니다.",
+          "image": "File:Bukchon Hanok Village, Seoul (11) (41113257931).jpg",
+          "where": "자료 사진 · 북촌 한옥",
+          "cuts": [
+            {
+              "image": "File:Clevelandart 1928.179.jpg",
+              "where": "고려청자"
+            },
+            {
+              "image": "File:Bukchon Hanok Village, Seoul (12) (41113248441).jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ],
           "punch": "수줍은 권력자",
           "punchAt": "수줍음이"
         },
         {
-          "say": "처음부터 나쁘기만 했던 건 아닙니다. 막 권력을 잡았을 때는 창고를 열어 곡식을 푼 기록도 있습니다."
+          "say": "처음부터 나쁘기만 했던 건 아닙니다. 막 권력을 잡았을 때는 창고를 열어 곡식을 푼 기록도 있습니다.",
+          "image": "File:年貢米俵 (30736313125).jpg",
+          "where": "자료 사진 · 쌀가마",
+          "cuts": [
+            {
+              "image": "File:Marukobune 3.jpg",
+              "where": "자료 사진 · 쌀가마"
+            }
+          ]
         },
         {
           "say": "그런데 얼마 뒤 흉년이 듭니다. 이번에는 창고가 열리지 않았습니다.",
+          "image": "File:Hominid footprints near Lake Natron (4) (27976015083).jpg",
+          "where": "자료 사진 · 갈라진 땅",
+          "cuts": [
+            {
+              "image": "File:Bukchon Hanok Village, Seoul (7) (39304656530).jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ],
           "punch": "창고는 닫혀 있었다",
           "punchAt": "창고가 열리지"
         },
         {
-          "say": "사람들은 굶고, 담장 안에는 곡식이 쌓여 있습니다. 민심이 어디로 갔을지는 짐작이 가시죠."
+          "say": "사람들은 굶고, 담장 안에는 곡식이 쌓여 있습니다. 민심이 어디로 갔을지는 짐작이 가시죠.",
+          "image": "File:Japanese Edo Sumidawara.jpg",
+          "where": "자료 사진 · 쌀가마",
+          "cuts": [
+            {
+              "image": "File:Korea, Goryeo period - Bowl - 1918.455.a - Cleveland Museum of Art.tif",
+              "where": "고려청자"
+            },
+            {
+              "image": "File:Bukchon Hanok Village, Seoul (10) (40218724985).jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ]
         },
         {
-          "say": "더 위험한 일은 담장 안에서 벌어집니다. 최의가 곁에 두는 사람이 확 줄어든 겁니다."
+          "say": "더 위험한 일은 담장 안에서 벌어집니다. 최의가 곁에 두는 사람이 확 줄어든 겁니다.",
+          "image": "File:Bukchon Hanok Village, Seoul (2) (41070268212).jpg",
+          "where": "자료 사진 · 북촌 한옥",
+          "cuts": [
+            {
+              "image": "File:Bukchon Hanok Village, Seoul (4) (39304686890).jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ]
         },
         {
           "say": "곁에 남은 사람은 최양백과 유능 같은 몇몇뿐이었습니다.",
+          "image": "File:Korea-Gyeongju-Anapji Pond-07.jpg",
+          "where": "자료 사진 · 경주 동궁과 월지",
           "punch": "몇몇뿐",
           "punchAt": "몇몇뿐"
         },
         {
-          "say": "아버지 때부터 이 집을 지켜 온 김준은 점점 멀어집니다."
+          "say": "아버지 때부터 이 집을 지켜 온 김준은 점점 멀어집니다.",
+          "image": "File:Saejae Yeongnamdaero rock.jpg",
+          "where": "자료 사진 · 문경새재"
         },
         {
-          "say": "김준은 어떤 사람이었을까요? 그의 아버지도 노비였습니다. 옛 주인을 배반하고 이 집으로 온 사람이었죠."
+          "say": "김준은 어떤 사람이었을까요? 그의 아버지도 노비였습니다. 옛 주인을 배반하고 이 집으로 온 사람이었죠.",
+          "image": "File:Joryeong wonteo.jpg",
+          "where": "자료 사진 · 초가",
+          "cuts": [
+            {
+              "image": "File:2012년 의림지 동계민속대제전 제기차기 짚신.jpg",
+              "where": "자료 사진 · 짚신"
+            }
+          ]
         },
         {
-          "say": "주인을 떠나 본 사람의 아들. 그 아들이 지금 주인에게서 밀려나고 있습니다."
+          "say": "주인을 떠나 본 사람의 아들. 그 아들이 지금 주인에게서 밀려나고 있습니다.",
+          "image": "File:Saejae downstream.jpg",
+          "where": "자료 사진 · 문경새재"
         },
         {
-          "say": "마침 김준과 가깝던 장수가 유배를 가면서, 둘 사이는 더 벌어집니다."
+          "say": "마침 김준과 가깝던 장수가 유배를 가면서, 둘 사이는 더 벌어집니다.",
+          "image": "File:A Forbidden Land - Voyages to the Corea (1880) - Frontispiece.png",
+          "where": "조선의 바다 · 1880년 책의 그림"
         },
         {
           "say": "나중에는 서로 얼굴도 보지 않습니다. 회사에도 이런 사이 하나쯤 있죠. 다만 이쪽은 칼을 찬 사람들입니다.",
+          "image": "File:Bukchon Hanok Village 03.jpg",
+          "where": "자료 사진 · 북촌 한옥",
+          "cuts": [
+            {
+              "image": "File:Bukchon Hanok Village 05.jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ],
           "punch": "칼을 찬 사람들",
           "punchAt": "칼을 찬"
         },
         {
           "say": "그때 신의군의 장교들이 찾아옵니다. 서두르지 않으면 우리도 무사하지 못할 겁니다. 김준은 날을 잡습니다.",
+          "image": "File:Flags on Hwaseong.JPG",
+          "where": "자료 사진 · 수원 화성",
+          "cuts": [
+            {
+              "image": "File:Fortifications of Suwon, late 18th century (40) (39324676250).jpg",
+              "where": "자료 사진 · 수원 화성"
+            }
+          ],
           "punch": "우리도 위험하다",
           "punchAt": "우리도 무사하지"
         },
         {
           "say": "사월 초파일. 온 도시가 등불을 켜는 밤입니다. 사람이 몰려다녀도 아무도 이상하게 보지 않는 날이죠.",
+          "image": "File:Insadong, Seoul - Insadong3300.jpg",
+          "where": "자료 사진 · 연등",
+          "cuts": [
+            {
+              "image": "File:Korea-Cheonan-Seongbulsa-01.jpg",
+              "where": "자료 사진 · 북"
+            }
+          ],
           "punch": "등불의 밤",
           "punchAt": "온 도시가 등불을"
         }
@@ -236,60 +500,137 @@
       "lines": [
         {
           "say": "그런데 비밀은 그날까지 버티지 못했습니다.",
+          "image": "File:Korea-Gyeongju-Sunset. on rice.jpg",
+          "where": "자료 사진 · 노을",
+          "cuts": [
+            {
+              "image": "File:Nanjeon Reservoir.jpg",
+              "where": "자료 사진 · 노을"
+            }
+          ],
           "punch": "비밀이 샜다",
           "punchAt": "버티지 못했습니다",
           "step": 0
         },
         {
-          "say": "먼저 장교 몇 사람이 최의에게 몰래 글을 넣습니다. 수상한 움직임이 있다고요."
+          "say": "먼저 장교 몇 사람이 최의에게 몰래 글을 넣습니다. 수상한 움직임이 있다고요.",
+          "image": "File:Or MS Korean 2 PB 6 - 10 Wellcome L0063600.jpg",
+          "where": "자료 사진 · 옛 책"
         },
         {
           "say": "그리고 결정적인 한마디는 뜻밖의 곳에서 나옵니다. 바로 김준의 아들입니다.",
+          "image": "File:Bukchon Hanok Village, Seoul (14) (26241835987).jpg",
+          "where": "자료 사진 · 북촌 한옥",
           "punch": "김준의 아들?",
           "punchAt": "김준의 아들입니다"
         },
         {
-          "say": "아들의 이름은 대재. 그는 이 계획을 장인어른에게 털어놓습니다. 같이하자는 뜻이었겠죠."
+          "say": "아들의 이름은 대재. 그는 이 계획을 장인어른에게 털어놓습니다. 같이하자는 뜻이었겠죠.",
+          "image": "File:Hyewon-Jusageobae.jpg",
+          "where": "신윤복의 그림 · 조선 시대",
+          "cuts": [
+            {
+              "image": "File:Bukchon Hanok Village, Seoul (3) (39304693500).jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ]
         },
         {
           "say": "문제는 그 장인이 누구냐는 겁니다. 최양백. 최의가 가장 믿는 바로 그 사람입니다.",
+          "image": "File:Fortifications of Suwon, late 18th century (38) (27260412548).jpg",
+          "where": "자료 사진 · 수원 화성",
           "punch": "장인이 최양백",
           "punchAt": "최양백. 최의가"
         },
         {
           "say": "잠깐만요. 암살 계획을, 하필 상대편 오른팔에게 말한 겁니다. 사위가 장인을 너무 믿었던 거죠.",
+          "image": "File:Hyewon-Sangchunyaheung.jpg",
+          "where": "신윤복의 그림 · 조선 시대",
           "punch": "하필 그 사람에게",
           "punchAt": "하필 상대편"
         },
         {
-          "say": "최양백은 고개를 끄덕입니다. 함께하는 척합니다. 그리고 곧장 주인에게 달려갑니다."
+          "say": "최양백은 고개를 끄덕입니다. 함께하는 척합니다. 그리고 곧장 주인에게 달려갑니다.",
+          "image": "File:Bukchon Hanok Village 05.jpg",
+          "where": "자료 사진 · 북촌 한옥",
+          "cuts": [
+            {
+              "image": "File:Bukchon Hanok Village 03.jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ]
         },
         {
-          "say": "자, 이제 당신이 최의입니다. 믿는 부하가 숨을 몰아쉬며 모든 걸 말해 줍니다. 창밖은 벌써 어둑합니다."
+          "say": "자, 이제 당신이 최의입니다. 믿는 부하가 숨을 몰아쉬며 모든 걸 말해 줍니다. 창밖은 벌써 어둑합니다.",
+          "image": "File:Korea-Andong-Hahoe Folk Village-Buyongdae-01.jpg",
+          "where": "자료 사진 · 옛 건물",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Anapji Pond-04.jpg",
+              "where": "자료 사진 · 경주 동궁과 월지"
+            }
+          ]
         },
         {
-          "say": "최의는 급히 유능을 부릅니다. 아버지가 손을 잡고 부탁했던 바로 그 사람이죠. 이미 해가 저물고 있었습니다."
+          "say": "최의는 급히 유능을 부릅니다. 아버지가 손을 잡고 부탁했던 바로 그 사람이죠. 이미 해가 저물고 있었습니다.",
+          "image": "File:Korea-Andong-Dosan Seowon-Opened door and building-01.jpg",
+          "where": "자료 사진 · 옛 건물",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Jiri Mountain Jpg (112847855).jpeg",
+              "where": "자료 사진 · 노을"
+            }
+          ]
         },
         {
           "say": "유능의 대답은 이랬습니다. 밤에는 할 수 있는 것이 없습니다.",
+          "image": "File:Calm Reflection (71563739).jpeg",
+          "where": "자료 사진 · 경복궁 경회루",
           "punch": "밤에는 못 합니다",
           "punchAt": "밤에는 할"
         },
         {
           "say": "오늘은 글을 보내 군대를 준비시키고, 날이 새면 사람을 불러 김준을 쳐도 늦지 않습니다.",
+          "image": "File:Or MS Korean 2 PB 11 - 15 Wellcome L0063601.jpg",
+          "where": "자료 사진 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:Yerim Yukdeoksa close.jpg",
+              "where": "자료 사진 · 옛 건물"
+            }
+          ],
           "punch": "늦지 않습니다",
           "punchAt": "늦지 않습니다"
         },
         {
-          "say": "틀린 말 같지 않습니다. 캄캄한 밤에 누가 내 편인지 어떻게 알겠습니까."
+          "say": "틀린 말 같지 않습니다. 캄캄한 밤에 누가 내 편인지 어떻게 알겠습니까.",
+          "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2688.jpg",
+          "where": "자료 사진 · 경주 동궁과 월지",
+          "cuts": [
+            {
+              "image": "File:August 2007 Seoul by night 12.jpg",
+              "where": "자료 사진 · 밤의 처마"
+            }
+          ]
         },
         {
           "say": "최의는 그 말을 따릅니다. 내일 아침에 치자. 결정은 끝났습니다.",
+          "image": "File:Korea-Andong-Hahoe Folk Village-Sunset glow-02.jpg",
+          "where": "자료 사진 · 노을",
           "punch": "내일 아침에",
           "punchAt": "내일 아침에"
         },
         {
           "say": "단 하나, 두 사람이 모르는 게 있었습니다. 이 비밀을 들은 사람이 한 명 더 있었던 겁니다.",
+          "image": "File:Hyewon-Jeongbyeonyahwa.jpg",
+          "where": "신윤복의 그림 · 조선 시대",
+          "cuts": [
+            {
+              "image": "File:Korea-Snow in Andong-Papered door in a Hanok-01.jpg",
+              "where": "자료 사진 · 옛 건물"
+            }
+          ],
           "punch": "한 명 더 있었다",
           "punchAt": "한 명 더"
         }
@@ -300,52 +641,124 @@
       "lines": [
         {
           "say": "최양백에게는 딸이 있었습니다. 그 딸의 남편이 바로 대재, 김준의 아들입니다.",
+          "image": "File:Hyewon-Munjong.simsa.jpg",
+          "where": "신윤복의 그림 · 조선 시대",
+          "cuts": [
+            {
+              "image": "File:Hyewon-Nojungsangbong.jpg",
+              "where": "신윤복의 그림 · 조선 시대"
+            }
+          ],
           "punch": "적의 며느리",
           "punchAt": "김준의 아들입니다",
           "step": 1
         },
         {
-          "say": "고려사는 이렇게 적습니다. 딸이 곁에서 이 이야기를 들었다."
+          "say": "고려사는 이렇게 적습니다. 딸이 곁에서 이 이야기를 들었다.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063729.jpg",
+          "where": "자료 사진 · 옛 책"
         },
         {
           "say": "아버지는 남편의 집안을 없애려 합니다. 남편의 집안은 아버지의 주인을 없애려 합니다. 당신이라면 누구에게 달려가겠습니까?",
+          "image": "File:Bukchon Hanok Village, Seoul (4) (39304686890).jpg",
+          "where": "자료 사진 · 북촌 한옥",
+          "cuts": [
+            {
+              "image": "File:Bukchon Hanok Village, Seoul (7) (39304656530).jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            },
+            {
+              "image": "File:Hyewon-Nojungsangbong.jpg",
+              "where": "신윤복의 그림 · 조선 시대"
+            }
+          ],
           "punch": "누구에게 갈까?",
           "punchAt": "누구에게 달려가겠습니까"
         },
         {
           "say": "딸은 남편에게 알렸습니다.",
+          "image": "File:Hyewon-Iseungyeonggi.jpg",
+          "where": "신윤복의 그림 · 조선 시대",
           "punch": "남편에게",
           "punchAt": "남편에게 알렸습니다"
         },
         {
-          "say": "다른 역사책 고려사절요에는 사람을 시켜 알렸다고 되어 있습니다. 길은 달라도 도착한 곳은 같습니다."
+          "say": "다른 역사책 고려사절요에는 사람을 시켜 알렸다고 되어 있습니다. 길은 달라도 도착한 곳은 같습니다.",
+          "image": "File:Or MS Korean 2 PB 11 - 15 Wellcome L0063603.jpg",
+          "where": "자료 사진 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:Or MS Korean 2 PB 11 - 15 Wellcome L0063604.jpg",
+              "where": "자료 사진 · 옛 책"
+            }
+          ]
         },
         {
           "say": "이름은 남아 있지 않습니다. 기록은 그를 누군가의 딸, 누군가의 아내로만 적었습니다.",
+          "image": "File:Miindo-Yun.family.of.Haenam-d1.jpg",
+          "where": "옛 미인도 · 조선 시대",
+          "at": "50% 20%",
           "punch": "이름은 없다",
           "punchAt": "이름은 남아"
         },
         {
-          "say": "그런데 이 한 사람의 선택으로 판이 뒤집힙니다."
+          "say": "그런데 이 한 사람의 선택으로 판이 뒤집힙니다.",
+          "image": "File:고누놀이.jpg",
+          "where": "김홍도의 그림 · 조선 시대",
+          "at": "50% 45%"
         },
         {
-          "say": "방금 전까지 최의는 상대의 계획을 알았고, 상대는 들킨 줄 몰랐습니다."
+          "say": "방금 전까지 최의는 상대의 계획을 알았고, 상대는 들킨 줄 몰랐습니다.",
+          "image": "File:Fortifications of Suwon, late 18th century (9) (39324964940).jpg",
+          "where": "자료 사진 · 수원 화성",
+          "cuts": [
+            {
+              "image": "File:Fortifications of Suwon, late 18th century (37) (39324695220).jpg",
+              "where": "자료 사진 · 수원 화성"
+            }
+          ]
         },
         {
           "say": "이제는 반대입니다. 김준은 들킨 걸 알고, 최의는 김준이 안다는 걸 모릅니다.",
+          "image": "File:Fortifications of Suwon, late 18th century (28) (41133556421).jpg",
+          "where": "자료 사진 · 수원 화성",
+          "cuts": [
+            {
+              "image": "File:Fortifications of Suwon, late 18th century (36) (40238429635).jpg",
+              "where": "자료 사진 · 수원 화성"
+            }
+          ],
           "punch": "뒤집혔다",
           "punchAt": "이제는 반대"
         },
         {
-          "say": "같은 비밀인데, 누가 마지막으로 들었느냐가 모든 걸 바꾼 거죠."
+          "say": "같은 비밀인데, 누가 마지막으로 들었느냐가 모든 걸 바꾼 거죠.",
+          "image": "File:Hyewon-Munjongsimsa.jpg",
+          "where": "신윤복의 그림 · 조선 시대"
         },
         {
           "say": "대재는 아버지에게 달려가 말합니다. 일이 급합니다.",
+          "image": "File:Fortifications of Suwon, late 18th century (12) (41090536462).jpg",
+          "where": "자료 사진 · 수원 화성",
+          "cuts": [
+            {
+              "image": "File:Pavilion in Gongsanseong Fortress.jpg",
+              "where": "자료 사진 · 공주 공산성"
+            }
+          ],
           "punch": "일이 급합니다",
           "punchAt": "일이 급합니다"
         },
         {
           "say": "최의에게는 내일 아침이 있었습니다. 김준에게는 오늘 밤밖에 없었습니다.",
+          "image": "File:노을과 바다 그리고 배 from cc photoshare.jpg",
+          "where": "자료 사진 · 노을",
+          "cuts": [
+            {
+              "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2690.jpg",
+              "where": "자료 사진 · 경주 동궁과 월지"
+            }
+          ],
           "punch": "오늘 밤밖에",
           "punchAt": "오늘 밤밖에"
         }
@@ -356,56 +769,133 @@
       "lines": [
         {
           "say": "어둠이 내리자 김준은 신의군으로 갑니다. 몽골에 잡혀갔다 탈출한 사람들로 만든 부대죠.",
+          "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2691.jpg",
+          "where": "자료 사진 · 경주 동궁과 월지",
+          "cuts": [
+            {
+              "image": "File:Horse in Terelj-Gorkhi National park.jpg",
+              "where": "자료 사진 · 몽골의 말"
+            }
+          ],
           "step": 2
         },
         {
           "say": "그가 말합니다. 일이 샜다. 더 망설일 수 없다.",
+          "image": "File:Bhogi Festival Bon Fire 12.jpg",
+          "where": "자료 사진 · 불길",
+          "at": "50% 40%",
           "punch": "망설일 수 없다",
           "punchAt": "더 망설일"
         },
         {
-          "say": "첫 목표는 야별초의 지휘관 한종궤였습니다. 유능이 글을 보내라고 했던 바로 그 사람입니다."
+          "say": "첫 목표는 야별초의 지휘관 한종궤였습니다. 유능이 글을 보내라고 했던 바로 그 사람입니다.",
+          "image": "File:Fortifications of Suwon, late 18th century (27) (41090353972).jpg",
+          "where": "자료 사진 · 수원 화성",
+          "cuts": [
+            {
+              "image": "File:Fortifications of Suwon, late 18th century (35) (39324717780).jpg",
+              "where": "자료 사진 · 수원 화성"
+            }
+          ]
         },
         {
           "say": "최의가 아침에 쓰려던 칼을, 밤에 먼저 부러뜨린 겁니다.",
+          "image": "File:Hwndo displayed in Unhyeon Palace.jpg",
+          "where": "자료 사진 · 옛 칼",
+          "cuts": [
+            {
+              "image": "File:대장간.jpg",
+              "where": "김홍도의 그림 · 조선 시대",
+              "at": "50% 45%"
+            }
+          ],
           "punch": "칼부터 부러뜨렸다",
           "punchAt": "먼저 부러뜨린"
         },
         {
           "say": "그다음은 군대를 모아야 합니다. 장소는 활터. 그런데 병사들이 과연 올까요?",
+          "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2687.jpg",
+          "where": "자료 사진 · 경주 동궁과 월지",
+          "cuts": [
+            {
+              "image": "File:Horse back archery AD 4C.jpg",
+              "where": "고구려 고분 벽화"
+            }
+          ],
           "step": 3
         },
         {
           "say": "육십 년 넘게 나라를 쥔 집안입니다. 이쪽에 섰다가 지면 끝이죠. 저라면 이불 속에서 못 나갔을 겁니다.",
+          "image": "File:Ancient Wall Protecting The City (181739861).jpeg",
+          "where": "자료 사진 · 수원 화성",
           "punch": "저라면 못 나갑니다",
           "punchAt": "저라면"
         },
         {
-          "say": "여기서 김준 쪽이 꺼낸 수가 놀랍습니다. 길에 사람을 보내 이렇게 외치게 합니다."
+          "say": "여기서 김준 쪽이 꺼낸 수가 놀랍습니다. 길에 사람을 보내 이렇게 외치게 합니다.",
+          "image": "File:Bukchon Hanok Village 06.jpg",
+          "where": "자료 사진 · 북촌 한옥",
+          "cuts": [
+            {
+              "image": "File:Bukchon Hanok Village, Seoul (2) (41070268212).jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ]
         },
         {
           "say": "영공이 죽었다! 영공은 최의를 높여 부르던 말입니다.",
+          "image": "File:Korean Goryeo Dynasty gong.jpg",
+          "where": "고려의 쇠북",
+          "cuts": [
+            {
+              "image": "File:Korean Goryeo Dynasty bell2.jpg",
+              "where": "고려의 종",
+              "at": "50% 40%"
+            }
+          ],
           "punch": "영공이 죽었다!",
           "punchAt": "영공이 죽었다"
         },
         {
           "say": "물론 최의는 멀쩡히 살아 있습니다. 아마 아침 계획을 생각하고 있었겠죠.",
+          "image": "File:Hwaseong Fortress (175432245).jpeg",
+          "where": "자료 사진 · 수원 화성",
+          "cuts": [
+            {
+              "image": "File:Sunset in Bongjeong-am.jpg",
+              "where": "자료 사진 · 노을"
+            }
+          ],
           "punch": "아직 살아 있음",
           "punchAt": "멀쩡히 살아"
         },
         {
-          "say": "하지만 듣는 사람에게는 다릅니다. 죽은 권력자를 위해 싸울 사람은 없으니까요."
+          "say": "하지만 듣는 사람에게는 다릅니다. 죽은 권력자를 위해 싸울 사람은 없으니까요.",
+          "image": "File:Fortifications of Suwon, late 18th century (30) (41133540681).jpg",
+          "where": "자료 사진 · 수원 화성",
+          "cuts": [
+            {
+              "image": "File:Fortifications of Suwon, late 18th century (26) (40238513905).jpg",
+              "where": "자료 사진 · 수원 화성"
+            }
+          ]
         },
         {
           "say": "소문을 들은 사람들이 모두 모여듭니다. 거짓말이 먼저 도착하고, 사실이 뒤따라간 밤이었습니다.",
+          "image": "File:Hyewon-Nosangtakbal.jpg",
+          "where": "신윤복의 그림 · 조선 시대",
           "punch": "거짓말이 먼저",
           "punchAt": "거짓말이 먼저"
         },
         {
-          "say": "최양백도 불려 옵니다. 그는 아직 자기가 들켰다는 걸 몰랐던 모양입니다."
+          "say": "최양백도 불려 옵니다. 그는 아직 자기가 들켰다는 걸 몰랐던 모양입니다.",
+          "image": "File:Gongbukru Gate Pavilion of Gongsanseong Fortress (3).jpg",
+          "where": "자료 사진 · 공주 공산성"
         },
         {
-          "say": "그는 마루에 오르기도 전에 쓰러졌습니다. 주인의 귀가 되어 주던 사람이 사라진 겁니다."
+          "say": "그는 마루에 오르기도 전에 쓰러졌습니다. 주인의 귀가 되어 주던 사람이 사라진 겁니다.",
+          "image": "File:강릉 임영관 삼문 03.jpg",
+          "where": "자료 사진 · 옛 건물"
         }
       ]
     },
@@ -414,42 +904,115 @@
       "lines": [
         {
           "say": "이제 남은 건 최의의 집입니다. 그런데 그 집에도 병사들이 있습니다. 밤새 보초를 섭니다.",
+          "image": "File:Bukchon Hanok Village, Seoul (11) (41113257931).jpg",
+          "where": "자료 사진 · 북촌 한옥",
+          "cuts": [
+            {
+              "image": "File:Fortifications of Suwon, late 18th century (23) (41090434062).jpg",
+              "where": "자료 사진 · 수원 화성"
+            }
+          ],
           "step": 4
         },
         {
           "say": "김준은 먼저 시간을 멈춥니다. 문지기에게 시각을 알리지 못하게 한 거죠.",
+          "image": "File:Drum at Bulguksa-Gyeongju-Korea-03.jpg",
+          "where": "자료 사진 · 북",
+          "cuts": [
+            {
+              "image": "File:Clepsydra.jpg",
+              "where": "물시계 그림 · 자료",
+              "at": "50% 40%"
+            }
+          ],
           "punch": "시간을 멈췄다",
           "punchAt": "시간을 멈춥니다"
         },
         {
-          "say": "이때는 밤마다 사람이 시각을 알려 주었습니다. 그 소리가 끊기면 지금이 몇 시인지 알 길이 없습니다."
+          "say": "이때는 밤마다 사람이 시각을 알려 주었습니다. 그 소리가 끊기면 지금이 몇 시인지 알 길이 없습니다.",
+          "image": "File:Korea-Cheonan-Seongbulsa-01.jpg",
+          "where": "자료 사진 · 북",
+          "cuts": [
+            {
+              "image": "File:Korea-Buan County-Naesosa-Drum and bell-01.jpg",
+              "where": "자료 사진 · 북"
+            }
+          ]
         },
         {
-          "say": "광장에는 관솔불이 켜집니다. 대낮처럼 밝았다고 합니다."
+          "say": "광장에는 관솔불이 켜집니다. 대낮처럼 밝았다고 합니다.",
+          "image": "File:Bonfire (32051349026).jpg",
+          "where": "자료 사진 · 불길",
+          "cuts": [
+            {
+              "image": "File:Bhogi Festival Bon Fire 5.jpg",
+              "where": "자료 사진 · 불길",
+              "at": "50% 40%"
+            }
+          ]
         },
         {
           "say": "아니, 몰래 하는 일에 대낮처럼 불을 켠다고요? 당장 들키지 않을까요?",
+          "image": "File:Bhogi Festival Bon Fire 6.jpg",
+          "where": "자료 사진 · 불길",
+          "at": "50% 40%",
           "punch": "들키지 않을까?",
           "punchAt": "당장 들키지"
         },
         {
           "say": "그런데 그날 밤, 강화도에 짙은 안개가 내려앉습니다.",
+          "image": "File:Mount Hiei in the fog @ Kyoto (13405783564).jpg",
+          "where": "자료 사진 · 안개 낀 산",
+          "cuts": [
+            {
+              "image": "File:Mount Hiei in the fog @ Kyoto (13405424735).jpg",
+              "where": "자료 사진 · 안개 낀 산"
+            }
+          ],
           "punch": "짙은 안개",
           "punchAt": "짙은 안개가"
         },
         {
           "say": "불빛도, 사람들의 웅성거림도 안개가 삼켜 버립니다. 최의의 집을 지키던 병사들은 아무도 몰랐습니다.",
+          "image": "File:Ikusabata Mount Takamizu Mitake hike (10418606926).jpg",
+          "where": "자료 사진 · 안개 낀 산",
+          "cuts": [
+            {
+              "image": "File:Mount Hiei in the fog @ Kyoto (13405783344).jpg",
+              "where": "자료 사진 · 안개 낀 산"
+            }
+          ],
           "punch": "아무도 몰랐다",
           "punchAt": "아무도 몰랐습니다"
         },
         {
-          "say": "담장 하나를 사이에 두고 한쪽에는 횃불 든 군대가, 한쪽에는 아침을 기다리는 사람이 있습니다."
+          "say": "담장 하나를 사이에 두고 한쪽에는 횃불 든 군대가, 한쪽에는 아침을 기다리는 사람이 있습니다.",
+          "image": "File:Taimatsu at Naratsuhiko jinja okinamai.jpg",
+          "where": "자료 사진 · 횃불",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Bukchon Hanok Village, Seoul (10) (40218724985).jpg",
+              "where": "자료 사진 · 북촌 한옥"
+            }
+          ]
         },
         {
-          "say": "유능의 말은 절반만 맞았습니다. 밤에는 할 수 있는 게 없다. 지키는 쪽에게는 그랬습니다."
+          "say": "유능의 말은 절반만 맞았습니다. 밤에는 할 수 있는 게 없다. 지키는 쪽에게는 그랬습니다.",
+          "image": "File:Mount Hiei in the fog @ Kyoto (13405783344).jpg",
+          "where": "자료 사진 · 안개 낀 산"
         },
         {
           "say": "치는 쪽에게는, 밤이라서 할 수 있는 일투성이였죠.",
+          "image": "File:Bhogi Festival Bon Fire 4.jpg",
+          "where": "자료 사진 · 불길",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Hwaseong Fortress (175432293).jpeg",
+              "where": "자료 사진 · 수원 화성"
+            }
+          ],
           "punch": "밤이라서 가능했다",
           "punchAt": "밤이라서"
         }
@@ -460,63 +1023,175 @@
       "lines": [
         {
           "say": "새벽. 최의가 기다리던 바로 그 시간입니다. 먼저 온 건 해가 아니라 야별초였습니다.",
+          "image": "File:문경의 아침.jpg",
+          "where": "자료 사진 · 안개와 지붕",
+          "cuts": [
+            {
+              "image": "File:Baekhwajeon Pavilion.jpg",
+              "where": "자료 사진 · 안개 낀 부여 고란사"
+            }
+          ],
           "punch": "먼저 온 것은",
           "punchAt": "먼저 온 건",
           "step": 5
         },
         {
           "say": "벽이 무너집니다. 병사들이 쏟아져 들어옵니다.",
+          "image": "File:Saejae Jogokgwan wall.jpg",
+          "where": "자료 사진 · 문경새재 성벽",
+          "cuts": [
+            {
+              "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress.jpg",
+              "where": "자료 사진 · 공주 공산성"
+            }
+          ],
           "punch": "벽이 무너진다",
           "punchAt": "벽이 무너집니다"
         },
         {
-          "say": "그때 한 사람이 칼을 들고 문을 막아섭니다. 최의의 외삼촌, 거성원발입니다."
+          "say": "그때 한 사람이 칼을 들고 문을 막아섭니다. 최의의 외삼촌, 거성원발입니다.",
+          "image": "File:Gate at Hwaseong Fortress.jpg",
+          "where": "자료 사진 · 수원 화성",
+          "cuts": [
+            {
+              "image": "File:Jinnamnu Gate Pavilion of Gongsanseong Fortress.jpg",
+              "where": "자료 사진 · 공주 공산성"
+            }
+          ]
         },
         {
-          "say": "혼자였습니다. 그래도 문은 쉽게 뚫리지 않았습니다. 하지만 오래 버틸 수는 없죠."
+          "say": "혼자였습니다. 그래도 문은 쉽게 뚫리지 않았습니다. 하지만 오래 버틸 수는 없죠.",
+          "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress (3).jpg",
+          "where": "자료 사진 · 공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Gwangbongnu Pavilion of Gongsanseong Fortress (2).jpg",
+              "where": "자료 사진 · 공주 공산성"
+            }
+          ]
         },
         {
           "say": "그는 조카에게 등을 내밉니다. 업고 달아나려는 겁니다.",
+          "image": "File:Bukchon Hanok Village, Seoul (12) (41113248441).jpg",
+          "where": "자료 사진 · 북촌 한옥",
           "punch": "업혀라",
           "punchAt": "등을 내밉니다"
         },
         {
           "say": "그런데 일어서지지가 않습니다. 고려사는 이유를 딱 한마디로 적었습니다. 몸이 무거워서.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0064581.jpg",
+          "where": "자료 사진 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:Dinastia goryeo, giara schiacciata, porcellana celadon, xiii-xiv secolo.jpg",
+              "where": "고려청자",
+              "at": "50% 40%"
+            }
+          ],
           "punch": "몸이 무거워서",
           "punchAt": "몸이 무거워서"
         },
         {
-          "say": "웃을 일이 아닌데, 이 대목에서 저는 한참 멈춰 있었습니다. 나라를 쥔 사람의 마지막이 이렇게 사람 같을 줄은 몰랐거든요."
+          "say": "웃을 일이 아닌데, 이 대목에서 저는 한참 멈춰 있었습니다. 나라를 쥔 사람의 마지막이 이렇게 사람 같을 줄은 몰랐거든요.",
+          "image": "File:At the Moonlight (50790534356).jpg",
+          "where": "자료 사진 · 밤의 나무",
+          "cuts": [
+            {
+              "image": "File:Tumuli Park, Gyeongju, South Korea (3166484782).jpg",
+              "where": "자료 사진 · 경주의 옛 무덤"
+            }
+          ]
         },
         {
-          "say": "외삼촌은 조카를 다락에 올려 숨깁니다. 그리고 다시 문 앞에 섭니다."
+          "say": "외삼촌은 조카를 다락에 올려 숨깁니다. 그리고 다시 문 앞에 섭니다.",
+          "image": "File:영암 도갑사 해탈문 03.jpg",
+          "where": "자료 사진 · 옛 건물",
+          "cuts": [
+            {
+              "image": "File:Gongsanjeong Pavilion of Gongsanseong Fortress (2).jpg",
+              "where": "자료 사진 · 공주 공산성"
+            }
+          ]
         },
         {
-          "say": "결국 그도 다칩니다. 담을 넘어 강가까지 갔지만 거기서 붙잡혀 목숨을 잃습니다."
+          "say": "결국 그도 다칩니다. 담을 넘어 강가까지 갔지만 거기서 붙잡혀 목숨을 잃습니다.",
+          "image": "File:A Floating Boat in Ganghwa Island.jpg",
+          "where": "지금의 강화도",
+          "cuts": [
+            {
+              "image": "File:Natural Scenery in Ganghwa Island 1.jpg",
+              "where": "지금의 강화도"
+            }
+          ]
         },
         {
           "say": "다락에 숨은 최의도, 내일 아침이면 된다던 유능도 끝내 발견됩니다. 지켜 주겠다던 약속은 지키지 못했습니다.",
+          "image": "File:강릉 임영관 삼문 02.jpg",
+          "where": "자료 사진 · 옛 건물",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Tumuli Park, Gyeongju, South Korea (3166486862).jpg",
+              "where": "자료 사진 · 경주의 옛 무덤",
+              "at": "50% 40%"
+            }
+          ],
           "punch": "내일은 없었다",
           "punchAt": "내일 아침이면"
         },
         {
           "say": "최씨 집안의 62년이 하룻밤에 끝났습니다. 중학생이 할아버지가 될 시간입니다.",
+          "image": "File:Flying Home For The Night (191807175).jpeg",
+          "where": "자료 사진 · 노을",
+          "cuts": [
+            {
+              "image": "File:Tumuli Park, Gyeongju, South Korea (3165750745).jpg",
+              "where": "자료 사진 · 경주의 옛 무덤"
+            }
+          ],
           "punch": "62년이 하룻밤에",
           "punchAt": "하룻밤에"
         },
         {
-          "say": "날이 밝자 김준은 권력을 왕에게 돌려준다고 선언합니다. 닫혀 있던 창고도 드디어 열립니다."
+          "say": "날이 밝자 김준은 권력을 왕에게 돌려준다고 선언합니다. 닫혀 있던 창고도 드디어 열립니다.",
+          "image": "File:Ganghwa Sanseong North Gate.jpg",
+          "where": "강화산성",
+          "cuts": [
+            {
+              "image": "File:Marukobune 3.jpg",
+              "where": "자료 사진 · 쌀가마"
+            }
+          ]
         },
         {
           "say": "곡식은 태자부터 병사, 동네 사람에게까지 돌아갔습니다. 가장 적게 받은 사람도 세 섬이었습니다.",
+          "image": "File:年貢米俵 (30736313125).jpg",
+          "where": "자료 사진 · 쌀가마",
+          "cuts": [
+            {
+              "image": "File:Japanese Edo Sumidawara.jpg",
+              "where": "자료 사진 · 쌀가마"
+            }
+          ],
           "punch": "창고가 열렸다",
           "punchAt": "가장 적게"
         },
         {
-          "say": "나라는 공을 세운 사람들에게 약속도 합니다. 출신이 천해도 자손까지 벼슬길을 열어 주겠다고요."
+          "say": "나라는 공을 세운 사람들에게 약속도 합니다. 출신이 천해도 자손까지 벼슬길을 열어 주겠다고요.",
+          "image": "File:Painted Eaves at Changdeok Palace.jpg",
+          "where": "자료 사진 · 옛 건물",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Gongbukru Gate Pavilion of Gongsanseong Fortress (2).jpg",
+              "where": "자료 사진 · 공주 공산성"
+            }
+          ]
         },
         {
-          "say": "말하면 안 되던 그 단어가, 이날 하루만큼은 힘을 잃은 셈입니다."
+          "say": "말하면 안 되던 그 단어가, 이날 하루만큼은 힘을 잃은 셈입니다.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063727.jpg",
+          "where": "자료 사진 · 옛 책"
         }
       ]
     },
@@ -525,72 +1200,167 @@
       "lines": [
         {
           "say": "그럼 이긴 사람은 행복하게 살았을까요?",
+          "image": "File:Korea-Gyeongju-Anapji Pond-01.jpg",
+          "where": "자료 사진 · 경주 동궁과 월지",
           "punch": "이긴 사람은?",
           "punchAt": "이긴 사람은",
           "step": 6
         },
         {
-          "say": "최고 권력자가 된 김준은 이런 말을 남깁니다. 나는 권신을 베고 곡식을 풀어 많은 사람을 살렸다."
+          "say": "최고 권력자가 된 김준은 이런 말을 남깁니다. 나는 권신을 베고 곡식을 풀어 많은 사람을 살렸다.",
+          "image": "File:Clevelandart 1928.171.jpg",
+          "where": "고려청자",
+          "cuts": [
+            {
+              "image": "File:논갈이.jpg",
+              "where": "김홍도의 그림 · 조선 시대",
+              "at": "50% 45%"
+            }
+          ]
         },
         {
           "say": "그러니 길거리에 누워 자도, 누가 나를 해치겠느냐.",
+          "image": "File:An Alley in Ganghwa Island.jpg",
+          "where": "지금의 강화도",
           "punch": "누가 나를 해치랴",
           "punchAt": "누가 나를"
         },
         {
           "say": "이런 대사가 나오면 다음 장면은 정해져 있죠. 불안하지 않으신가요?",
+          "image": "File:Col. Henry Stuart Wortley (British - Moonbeam on the Waters - Google Art Project.jpg",
+          "where": "자료 사진 · 밤바다",
+          "at": "50% 40%",
           "punch": "불안한 대사",
           "punchAt": "불안하지"
         },
         {
           "say": "딱 10년 뒤인 1268년. 김준은 궁궐로 불려 갑니다.",
+          "image": "File:Goryeogung Palace Site 05 20170916.jpg",
+          "where": "강화 고려궁 터",
+          "cuts": [
+            {
+              "image": "File:Calm Reflection (71563739).jpeg",
+              "where": "자료 사진 · 경복궁 경회루"
+            }
+          ],
           "punch": "10년 뒤",
           "punchAt": "10년 뒤인"
         },
         {
           "say": "궁 안에는 음식상처럼 꾸민 궤짝이 들어와 있었습니다. 뚜껑 아래에는 음식 대신 커다란 몽둥이가 숨어 있었습니다.",
+          "image": "File:Korea-Joseon-Chest-01.jpg",
+          "where": "조선 시대의 궤",
+          "cuts": [
+            {
+              "image": "File:Korea, Goryeo period - Box and Cover with Inlaid Chrysanthemum and Insect Design - 1928.165 - Cleveland Museum of Art.tif",
+              "where": "고려청자"
+            }
+          ],
           "punch": "음식상이 아니다",
           "punchAt": "커다란 몽둥이가"
         },
         {
           "say": "그걸 준비한 사람은 임연. 10년 전 그 안개 낀 밤, 김준과 같은 편에 섰던 사람입니다.",
+          "image": "File:Mount Hiei in the fog @ Kyoto (13405783564).jpg",
+          "where": "자료 사진 · 안개 낀 산",
+          "cuts": [
+            {
+              "image": "File:Mount Hiei in the fog @ Kyoto (13405784094).jpg",
+              "where": "자료 사진 · 안개 낀 산"
+            }
+          ],
           "punch": "같은 편이었다",
           "punchAt": "같은 편에"
         },
         {
-          "say": "이번에도 미리 안 사람이 있었습니다. 환관 한 명이 알려 주려고 급히 달려갔습니다."
+          "say": "이번에도 미리 안 사람이 있었습니다. 환관 한 명이 알려 주려고 급히 달려갔습니다.",
+          "image": "File:Gwangbongnu Pavilion of Gongsanseong Fortress.jpg",
+          "where": "자료 사진 · 공주 공산성"
         },
         {
           "say": "그런데 김준의 곁에 사람이 너무 많았습니다. 환관은 끝내 그 말을 꺼내지 못했습니다.",
+          "image": "File:Hyewon-Jusageobae.jpg",
+          "where": "신윤복의 그림 · 조선 시대",
+          "cuts": [
+            {
+              "image": "File:Hyewon-Munyeosinmu.jpg",
+              "where": "신윤복의 그림 · 조선 시대"
+            }
+          ],
           "punch": "말하지 못했다",
           "punchAt": "꺼내지 못했습니다"
         },
         {
-          "say": "한 사람은 듣고도 아침으로 미뤘고, 한 사람은 둘러싼 사람들 때문에 듣지도 못했습니다."
+          "say": "한 사람은 듣고도 아침으로 미뤘고, 한 사람은 둘러싼 사람들 때문에 듣지도 못했습니다.",
+          "image": "File:Korea-Andong-Bongjeongsa-Papered door and motak-01.jpg",
+          "where": "자료 사진 · 옛 건물",
+          "cuts": [
+            {
+              "image": "File:Hyewon-Sangchunyaheung.jpg",
+              "where": "신윤복의 그림 · 조선 시대"
+            }
+          ]
         },
         {
-          "say": "고려사는 최의를 어리고 어리석은 사람으로 적었습니다. 정말 그래서 졌을까요?"
+          "say": "고려사는 최의를 어리고 어리석은 사람으로 적었습니다. 정말 그래서 졌을까요?",
+          "image": "File:Or MS Korean 2 PB 11 - 15 Wellcome L0063603.jpg",
+          "where": "자료 사진 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:Or Korean 2 PB 1 - 5 Wellcome L0063598.jpg",
+              "where": "자료 사진 · 옛 책"
+            }
+          ]
         },
         {
           "say": "저는 조금 다르게 봅니다. 그는 몰라서 진 게 아니라, 자기만 안다고 믿어서 졌습니다.",
+          "image": "File:Bukchon Hanok Village, Seoul (14) (26241835987).jpg",
+          "where": "자료 사진 · 북촌 한옥",
           "punch": "자기만 안다고",
           "punchAt": "자기만 안다고"
         },
         {
-          "say": "비밀은 아는 순간부터 새기 시작합니다. 그날 밤 최의에게 필요했던 건 더 많은 정보가 아니라, 지금 움직이는 것이었는지도 모릅니다."
+          "say": "비밀은 아는 순간부터 새기 시작합니다. 그날 밤 최의에게 필요했던 건 더 많은 정보가 아니라, 지금 움직이는 것이었는지도 모릅니다.",
+          "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2688.jpg",
+          "where": "자료 사진 · 경주 동궁과 월지",
+          "cuts": [
+            {
+              "image": "File:Fortifications of Suwon, late 18th century (14) (40422780704).jpg",
+              "where": "자료 사진 · 수원 화성"
+            }
+          ]
         },
         {
-          "say": "물론 밤에 먼저 쳤다면 이겼을지, 그건 아무도 모릅니다."
+          "say": "물론 밤에 먼저 쳤다면 이겼을지, 그건 아무도 모릅니다.",
+          "image": "File:Fortifications of Suwon, late 18th century (29) (41090332882).jpg",
+          "where": "자료 사진 · 수원 화성"
         },
         {
-          "say": "이제 여러분 차례입니다. 해 질 녘에 암살 계획을 들었습니다. 누가 내 편인지는 모릅니다."
+          "say": "이제 여러분 차례입니다. 해 질 녘에 암살 계획을 들었습니다. 누가 내 편인지는 모릅니다.",
+          "image": "File:Korea-Gyeongju-Sunset. on rice.jpg",
+          "where": "자료 사진 · 노을",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Anapji Pond-06.jpg",
+              "where": "자료 사진 · 경주 동궁과 월지",
+              "at": "50% 40%"
+            }
+          ]
         },
         {
           "say": "당신이라면 그 밤에 바로 움직이겠습니까, 아침까지 기다리겠습니까?",
+          "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2691.jpg",
+          "where": "자료 사진 · 경주 동궁과 월지",
           "punch": "밤? 아침?",
           "punchAt": "그 밤에 바로"
         }
       ]
     }
-  ]
+  ],
+  "cover": {
+    "photo": "File:Ancient Wall Protecting The City (181739861).jpeg",
+    "at": "left",
+    "big": ["다 알고도", "당했다"],
+    "small": "그날 밤, 무슨 일이?"
+  }
 }
