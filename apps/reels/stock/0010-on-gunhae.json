@@ -1,0 +1,183 @@
+{
+  "format": "life",
+  "drama": "문무",
+  "title": "김춘추 대신 다른 사람이 죽었다, 그가 쓴 높은 모자",
+  "who": "김춘추, 훗날의 태종 무열왕 (603~661)",
+  "hook": {
+    "text": "김춘추 대신 다른 사람이 죽었다",
+    "highlight": "다른 사람이 죽었다",
+    "photo": "File:Tang dynasty sculpture of court official, late 7th-early 8th century, earthenware with sancai glaze, Honolulu Academy of Arts.JPG",
+    "focus": "50% 0%",
+    "who": "당나라 시대의 관리 인형 · 자료 사진"
+  },
+  "lines": [
+    {
+      "say": "배에 오른 적병이, 높은 모자를 쓴 사람을 붙잡습니다.",
+      "show": "적병이 높은 모자를 쓴 사람을 붙잡습니다",
+      "mark": "높은 모자",
+      "photo": "File:P075 of 'Corea, the hermit nation' - Two-master.jpg",
+      "who": "자료 사진 · 조선 시대의 배",
+      "cuts": [
+        {
+          "photo": "File:Tang dynasty sculpture of court official, late 7th-early 8th century, earthenware with sancai glaze, Honolulu Academy of Arts.JPG",
+          "who": "당나라 시대의 관리 인형",
+          "focus": "50% 3%",
+          "zoom": 1.15
+        }
+      ]
+    },
+    {
+      "say": "김춘추다! 그렇게 믿은 병사들은, 그를 죽입니다.",
+      "show": "김춘추라고 믿고, 그를 죽입니다",
+      "mark": "믿고",
+      "photo": "File:Three kingdom swords.jpg",
+      "who": "삼국시대의 칼",
+      "cuts": [
+        {
+          "photo": "File:2025 (challenge No. 1- old unpublished pics) - Day 223 -Braking waves, Ponta do Sol, Madeira, Portugal 2013 (54714646037).jpg",
+          "who": "자료 사진 · 바다"
+        }
+      ]
+    },
+    {
+      "say": "하지만 진짜 김춘추는, 작은 배로 빠져나갔습니다.",
+      "show": "진짜 김춘추는 작은 배로 빠져나갔습니다",
+      "mark": "작은 배",
+      "photo": "File:Brutto mare.jpg",
+      "who": "자료 사진 · 바다"
+    },
+    {
+      "say": "648년, 당나라에서 돌아오던 바닷길이었어요.",
+      "show": "648년, 당나라에서 돌아오던 바닷길",
+      "mark": "돌아오던",
+      "photo": "File:East Sea BMNG Jan.png",
+      "who": "하늘에서 본 한반도와 바다",
+      "focus": "0% 70%",
+      "cuts": [
+        {
+          "photo": "File:Daming Palace National Heritage Park - Palace Model 01.jpg",
+          "who": "당나라 대명궁 모형"
+        }
+      ]
+    },
+    {
+      "say": "그는 막, 군대를 빌려 주겠다는 황제의 약속을 받았습니다.",
+      "show": "군대를 주겠다는 황제의 약속을 받고",
+      "mark": "황제의 약속",
+      "photo": "File:唐閻立本王會圖 卷 05.jpg",
+      "who": "당나라에 온 사신들 · 옛 그림",
+      "cuts": [
+        {
+          "photo": "File:Daming Palace National Heritage Park - Hanyuan Hall 01.jpg",
+          "who": "당나라 대명궁 터"
+        }
+      ],
+      "focus": "40% 30%",
+      "zoom": 1.25
+    },
+    {
+      "say": "백제군에게 딸을 잃은 지, 6년 만이었죠.",
+      "show": "백제군에게 딸을 잃은 지 6년 만",
+      "mark": "6년 만",
+      "photo": "File:Hapcheon Daeyaseong wall.jpg",
+      "who": "딸이 숨진 합천 대야성 성벽"
+    },
+    {
+      "say": "그런데 바다에서, 고구려 순찰병과 마주친 겁니다.",
+      "show": "바다에서 고구려 순찰병과 마주칩니다",
+      "mark": "고구려 순찰병",
+      "photo": "File:Goguryeo armor.jpg",
+      "who": "고구려 벽화 속 갑옷 무사",
+      "cuts": [
+        {
+          "photo": "File:Goguryeo tomb mural.jpg",
+          "who": "고구려 무용총 벽화"
+        }
+      ]
+    },
+    {
+      "say": "그때 수행원 한 명이, 높은 모자와 큰 옷을 걸칩니다.",
+      "show": "수행원 한 명이 높은 모자와 큰 옷을",
+      "mark": "수행원 한 명",
+      "photo": "File:唐閻立本王會圖 卷 05.jpg",
+      "who": "당나라에 온 사신들 · 옛 그림",
+      "focus": "60% 20%",
+      "zoom": 1.6,
+      "cuts": [
+        {
+          "photo": "File:Tang dynasty sculpture of court official, late 7th-early 8th century, earthenware with sancai glaze, Honolulu Academy of Arts.JPG",
+          "who": "당나라 시대의 관리 인형"
+        }
+      ]
+    },
+    {
+      "say": "그리고 배 위에 가만히 앉았죠. 이름은, 온군해.",
+      "show": "배 위에 가만히 앉은 사람, 온군해",
+      "mark": "온군해",
+      "photo": "File:P075 of 'Corea, the hermit nation' - Two-master.jpg",
+      "who": "자료 사진 · 조선 시대의 배",
+      "focus": "50% 60%",
+      "zoom": 1.5,
+      "cuts": [
+        {
+          "photo": "File:Samguk.JPG",
+          "who": "이 장면이 실린 삼국사기"
+        }
+      ]
+    },
+    {
+      "say": "살아 돌아온 김춘추는, 6년 뒤 왕이 됩니다.",
+      "show": "살아 돌아온 김춘추는 6년 뒤 왕이 됩니다",
+      "mark": "왕이 됩니다",
+      "photo": "File:King Tae-Jong's Tomb 01.jpg",
+      "who": "경주 무열왕릉",
+      "cuts": [
+        {
+          "photo": "File:Iloveconor.com4.jpg",
+          "who": "신라 금관"
+        }
+      ]
+    },
+    {
+      "say": "온군해는 죽은 뒤에야, 높은 벼슬을 받았어요.",
+      "show": "온군해는 죽은 뒤에야 높은 벼슬을",
+      "mark": "죽은 뒤에야",
+      "photo": "File:Tumuli Park, Gyeongju, South Korea (3165750745).jpg",
+      "who": "자료 사진 · 경주의 옛 무덤"
+    },
+    {
+      "say": "그가 누구였는지는, 이 몇 줄 말고 거의 없습니다.",
+      "show": "그의 이야기는 이 몇 줄이 거의 전부입니다",
+      "mark": "이 몇 줄",
+      "photo": "File:Samguk.JPG",
+      "who": "이 장면이 실린 삼국사기",
+      "focus": "50% 40%",
+      "zoom": 1.6
+    }
+  ],
+  "take": {
+    "say": "저는 가만히 앉아 있던 그 시간이, 가장 길었을 것 같습니다.",
+    "show": "앉아 있던 시간이 가장 길었겠죠"
+  },
+  "outro": {
+    "say": "높은 모자 하나가, 훗날의 왕을 살렸습니다.",
+    "show": "높은 모자가 훗날의 왕을 살렸습니다"
+  },
+  "facts": [
+    {
+      "claim": "648년(진덕왕 2년) 김춘추가 당 태종에게서 출병 약속을 받고 돌아오다 바다에서 고구려 순라병을 만남. 수행원 온군해가 高冠大衣로 배 위에 앉자 병사들이 김춘추로 알고 죽임. 춘추는 작은 배로 귀국, 왕이 대아찬을 추증하고 자손에게 상을 줌. 654년 즉위",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷05"
+    },
+    {
+      "claim": "온군해가 김춘추 행세를 하려고 높은 관과 큰 옷을 입고 배 위에 앉아 대신 죽음, 대아찬 추증, 자손에게 후한 상",
+      "url": "https://encykorea.aks.ac.kr/Article/E0038836"
+    },
+    {
+      "claim": "642년 대야성에서 김춘추의 딸이 죽음, 654년 왕위에 오름, 603~661년",
+      "url": "https://ko.wikipedia.org/wiki/태종무열왕"
+    }
+  ],
+  "sources": ["삼국사기", "한국민족문화대백과", "위키백과 태종 무열왕"],
+  "mood": "calm",
+  "ask": "여러분이 온군해였다면, 그 높은 모자를 쓰셨을까요?"
+}

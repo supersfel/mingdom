@@ -42,6 +42,16 @@ describe('uploadMetadata (#394)', () => {
     expect(uploadMetadata('x', '제목만').snippet.description).toBe(`제목만\n\n${SUBSCRIBE_LINE}`);
   });
 
+  it('puts the drama at the end of the YouTube title only (#971)', () => {
+    const tied = '글\n\n<!-- reel {"format":"life","seconds":50,"drama":"문무"} -->\n';
+    expect(uploadMetadata('김춘추 대신 죽은 사람, 그 뒤', tied).snippet.title).toBe(
+      '김춘추 대신 죽은 사람, 그 뒤 | 드라마 「문무」 실제 역사 #Shorts',
+    );
+    const long = uploadMetadata('가'.repeat(120), tied).snippet.title;
+    expect(long.length).toBeLessThanOrEqual(100);
+    expect(long).toContain('「문무」');
+  });
+
   it('keeps the title within YouTube’s 100 characters and drops angle brackets', () => {
     const m = uploadMetadata(`${'가'.repeat(120)} <b>`, body);
     expect(m.snippet.title.length).toBeLessThanOrEqual(100);

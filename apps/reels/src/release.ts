@@ -9,6 +9,8 @@ export interface ReelMeta {
   format: Format;
   /** Length in seconds, one decimal. */
   seconds: number;
+  /** The drama on air this answers; the upload puts it in the YouTube title (#971). */
+  drama?: string;
 }
 
 const META = /<!-- reel (\{.*?\}) -->/;
@@ -33,13 +35,19 @@ export function caption(s: Script): string {
     : (s.ask ?? s.outro.show);
   if (s.format === 'life') {
     const urls = [...new Set((s.facts ?? []).map((f) => f.url))].map((u) => `- ${u}`);
-    return `${s.title}\n\n${ask}\n\n${TRUE_STORY}\n참고한 곳\n${urls.join('\n')}\n\n${LIFE_TAGS.join(' ')}`;
+    const tied = s.drama ? `드라마 「${s.drama}」의 시대를 실제 기록으로 찾아봤어요.\n\n` : '';
+    const tags = s.drama ? [`#${s.drama.replace(/ /g, '')}`, ...LIFE_TAGS] : LIFE_TAGS;
+    return `${s.title}\n\n${ask}\n\n${tied}${TRUE_STORY}\n참고한 곳\n${urls.join('\n')}\n\n${tags.join(' ')}`;
   }
   return `${s.title}\n\n${ask}\n\n${RECONSTRUCTED}\n\n${BASE_TAGS.join(' ')}`;
 }
 
 export function releaseBody(s: Script, seconds: number, credits: string[]): string {
-  const meta: ReelMeta = { format: s.format, seconds: Math.round(seconds * 10) / 10 };
+  const meta: ReelMeta = {
+    format: s.format,
+    seconds: Math.round(seconds * 10) / 10,
+    ...(s.drama && { drama: s.drama }),
+  };
   const photo = credits.length ? `\n\n${[...new Set(credits)].join('\n')}` : '';
   return `${caption(s)}${photo}\n\n<!-- reel ${JSON.stringify(meta)} -->\n`;
 }
@@ -50,7 +58,11 @@ export function readMeta(body: string): ReelMeta | null {
   try {
     const x = JSON.parse(m[1]!) as Partial<ReelMeta>;
     if (typeof x.format !== 'string' || typeof x.seconds !== 'number') return null;
-    return { format: x.format, seconds: x.seconds };
+    return {
+      format: x.format,
+      seconds: x.seconds,
+      ...(typeof x.drama === 'string' && { drama: x.drama }),
+    };
   } catch {
     return null;
   }

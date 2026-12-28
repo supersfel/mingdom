@@ -170,3 +170,12 @@ describe('life sound and text', () => {
     expect(nextFormat({ life: 1, story: 0 }, list, new Date('2026-12-23T01:00:00Z'))).toBe('life');
   });
 });
+
+describe('a life reel tied to a drama on air (#971)', () => {
+  it('takes a short plain name, and only on life reels', () => {
+    expect(checkScript({ ...SAMPLES.life, drama: '문무' })).toEqual([]);
+    for (const drama of ['', '문'.repeat(21), '문무 --> x', 3])
+      expect(checkScript({ ...SAMPLES.life, drama }).join()).toContain('작품 이름');
+    expect(checkScript({ ...SAMPLES.card, drama: '문무' }).join()).toContain('작품 이름');
+  });
+});

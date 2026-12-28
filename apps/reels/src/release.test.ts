@@ -32,4 +32,11 @@ describe('releaseBody / readMeta', () => {
   it('reads nothing from a body without the comment', () => {
     expect(readMeta('그냥 글')).toBeNull();
   });
+  it('remembers the drama a life reel answers, and says so in the caption (#971)', () => {
+    const body = releaseBody({ ...SAMPLES.life, drama: '문무' }, 50, []);
+    expect(readMeta(body)).toEqual({ format: 'life', seconds: 50, drama: '문무' });
+    expect(body).toContain('드라마 「문무」의 시대를 실제 기록으로 찾아봤어요.');
+    expect(body).toMatch(/#문무/);
+    expect(releaseBody(SAMPLES.life, 50, [])).not.toContain('드라마');
+  });
 });
