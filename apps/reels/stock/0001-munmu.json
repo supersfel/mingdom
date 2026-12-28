@@ -1,0 +1,132 @@
+{
+  "format": "life",
+  "title": "문무왕이 항복한 왕자 얼굴에 침을 뱉었다, 5년 뒤의 맹세",
+  "who": "문무왕 (?~681)",
+  "hook": {
+    "text": "문무왕이 항복한 왕자 얼굴에 침을 뱉었다",
+    "highlight": "침을 뱉었다",
+    "photo": "File:Warrior three kingdoms of korea.jpg",
+    "who": "삼국시대 무사 · 자료 사진"
+  },
+  "lines": [
+    {
+      "say": "말 앞에 꿇어앉은 포로. 그 얼굴에 태자가 침을 뱉습니다.",
+      "show": "꿇어앉은 포로의 얼굴에 침을 뱉습니다",
+      "mark": "침을",
+      "photo": "File:Tang dynasty intractable horse (46216963525).jpg",
+      "who": "당나라 시대의 말 인형",
+      "cuts": [
+        {
+          "photo": "File:Goguryeo armor.jpg",
+          "who": "고구려 벽화 속 갑옷 무사"
+        }
+      ]
+    },
+    {
+      "say": "네 아비가 내 누이를 죽였다. 나는 20년을 아파했다.",
+      "show": "\"네 아비가 내 누이를 죽였다\"",
+      "mark": "내 누이",
+      "photo": "File:Three kingdom swords.jpg",
+      "who": "삼국시대의 칼"
+    },
+    {
+      "say": "660년, 의자왕의 아들 부여융과 훗날의 문무왕입니다.",
+      "show": "의자왕의 아들과 훗날의 문무왕",
+      "mark": "훗날의 문무왕",
+      "photo": "File:Buyeo 198.JPG",
+      "who": "백제의 도성, 부여",
+      "cuts": [
+        {
+          "photo": "File:Samguk.JPG",
+          "who": "이 장면이 실린 삼국사기"
+        }
+      ]
+    },
+    {
+      "say": "누이는 18년 전, 백제군에게 무너진 대야성에서 숨졌습니다.",
+      "show": "누이는 18년 전 대야성에서 숨졌습니다",
+      "mark": "대야성",
+      "photo": "File:Hapcheon jukjukbi close.jpg",
+      "who": "대야성이 있던 합천의 신라 비석"
+    },
+    {
+      "say": "부여융은 땅에 엎드린 채, 아무 말도 하지 못했어요.",
+      "show": "엎드린 채 아무 말도 못 했습니다",
+      "mark": "아무 말도",
+      "photo": "File:Jinnamnu Gate Pavilion of Gongsanseong Fortress.jpg",
+      "who": "의자왕이 달아난 공주 공산성"
+    },
+    {
+      "say": "그런데 5년 뒤, 두 사람은 다시 마주 섭니다.",
+      "show": "5년 뒤, 다시 마주 선 두 사람",
+      "mark": "5년 뒤",
+      "photo": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress.jpg",
+      "who": "맹세가 열린 웅진, 지금의 공주"
+    },
+    {
+      "say": "당나라가 그를 돌려보내고, 문무왕에게 화해를 강요한 거예요.",
+      "show": "당나라가 강요한 화해",
+      "mark": "강요한",
+      "photo": "File:唐閻立本王會圖 卷 05.jpg",
+      "who": "당나라에 온 사신들 · 옛 그림",
+      "cuts": [
+        {
+          "photo": "File:Mogao Cave 217.jpg",
+          "who": "당나라 시대 벽화"
+        }
+      ]
+    },
+    {
+      "say": "흰 말을 잡아 제사를 지내고, 그 피를 입에 발랐습니다.",
+      "show": "흰 말의 피를 입에 발랐습니다",
+      "mark": "흰 말의 피",
+      "photo": "File:Han Gan Night-Shining White.jpg",
+      "who": "당나라 화가 한간이 그린 백마"
+    },
+    {
+      "say": "침을 뱉었던 그 입으로, 형제처럼 지내겠다고 맹세한 거예요.",
+      "show": "침 뱉은 입으로, 형제처럼 지내겠다고",
+      "mark": "형제처럼",
+      "photo": "File:Han Gan Night-Shining White.jpg",
+      "who": "당나라 화가 한간이 그린 백마",
+      "focus": "50% 35%",
+      "zoom": 1.3
+    },
+    {
+      "say": "6년 뒤, 신라는 백제 땅을 모두 차지합니다.",
+      "show": "6년 뒤, 백제 땅은 모두 신라의 것",
+      "mark": "6년 뒤",
+      "photo": "File:Korea-Gyeongju-Daewangam-01.jpg",
+      "who": "문무왕의 무덤으로 전하는 대왕암"
+    }
+  ],
+  "take": {
+    "say": "저는 그날 왕의 표정이 가장 궁금합니다.",
+    "show": "그날 왕의 표정이 궁금합니다"
+  },
+  "outro": {
+    "say": "입에 바른 피는, 20년 묵은 마음까지 묶지 못했습니다.",
+    "show": "피의 맹세도 마음은 묶지 못했습니다"
+  },
+  "facts": [
+    {
+      "claim": "660년 7월 13일(음력) 부여융이 항복하자 법민이 말 앞에 꿇리고 얼굴에 침을 뱉으며 '네 아비가 내 누이를 억울하게 죽여 옥에 묻어 20년 동안 마음 아프게 했다'고 함, 융은 엎드려 말이 없음 (원문 唾面罵曰). 642년 대야성 함락 때 품석의 아내인 김춘추의 딸이 죽음",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷05"
+    },
+    {
+      "claim": "당나라가 부여융을 웅진도독으로 보내 회맹을 강요, 665년 8월 취리산에서 백마를 죽여 제사하고 그 피를 입에 발라 맹세, 내용은 형제처럼 화친, 671년 신라가 백제 전 지역 점령 (장소는 공주와 대전 두 설이 있고 공주로 보는 쪽이 많음)",
+      "url": "https://encykorea.aks.ac.kr/Article/E0058281"
+    },
+    {
+      "claim": "부여융이 침을 맞고 엎드린 까닭은 642년 대야성에서 법민의 누이 고타소가 죽은 일, 665년 취리산 회맹",
+      "url": "https://ko.wikipedia.org/wiki/부여융"
+    },
+    {
+      "claim": "665년 8월 왕이 유인원, 웅진도독 부여융과 웅진 취리산에서 백마를 잡아 맹세, 맹세문에 '은혜를 형제같이'",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷06"
+    }
+  ],
+  "sources": ["삼국사기", "한국민족문화대백과", "위키백과 부여융"],
+  "mood": "calm",
+  "ask": "누이를 잃은 태자라면, 여러분은 그 맹세를 할 수 있었을까요?"
+}
