@@ -20,6 +20,7 @@ import {
   type LongScript,
 } from '../long/long.ts';
 import { shotTimes } from '../long/shot-times.ts';
+import { needRoom } from './disk.ts';
 import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
 import { coverClash } from '../long/cover.ts';
 import { eachLimit, keep, lazyEach, noteKept } from '../long/keep.ts';
@@ -208,6 +209,8 @@ export async function makeLong(
     (e) => !opts.draft || !/^(길이가|챕터가|참고 자료가|\d+단계)/.test(e),
   );
   if (errs.length) throw new Error(`롱폼 대본 오류: ${errs.join(' / ')}`);
+  const framesOnly = opts.look || opts.shots || opts.at;
+  if (!framesOnly) await needRoom(dir);
   await mkdir(dir, { recursive: true });
   // The maps first: a cover that hides its country fails before anything is downloaded.
   const regions = await regionsFor(s, dir);
@@ -222,7 +225,7 @@ export async function makeLong(
   ].join('\n');
   // Too long for YouTube is known before the ten-minute render, not at upload time (#823).
   if (!opts.draft) longMetadata(s, desc);
-  if (opts.look || opts.shots || opts.at) {
+  if (framesOnly) {
     const charts = s.chapters.flatMap((c, ci) =>
       c.lines.flatMap((l, li) => (l.chart ? [`c${ci}l${li}`] : [])),
     );
