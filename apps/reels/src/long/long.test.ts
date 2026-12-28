@@ -11,6 +11,7 @@ import {
   storyErrors,
   chapterStarts,
   description,
+  withCredits,
   SAMPLE_LONG,
   estimateMinutes,
   linesOf,
@@ -340,6 +341,14 @@ describe('subtitle highlights (#819)', () => {
 describe('photo credits in the description (#827)', () => {
   const credits = (...c: string[]) =>
     description(SAMPLE_LONG, [0], c).split('사진 (Wikimedia Commons)\n')[1];
+  it('writes only the credits anew, keeping what follows them (#950)', () => {
+    const old = `${description(SAMPLE_LONG, [0], ['사진: The original upl · CC BY 3.0'])}\n\n지도: NASA`;
+    const now = withCredits(old, ['사진: WaffenSS · CC BY 3.0', '사진: B · CC0']);
+    expect(now).toBe(
+      `${description(SAMPLE_LONG, [0], ['사진: WaffenSS · CC BY 3.0', '사진: B · CC0'])}\n\n지도: NASA`,
+    );
+    expect(() => withCredits('사진 없음', [])).toThrow(/출처/);
+  });
   it('leaves out where a photographer lives', () => {
     expect(credits('사진: Greg Schechter from San Francisco, USA · CC BY 2.0')).toBe(
       'CC BY 2.0: Greg Schechter',

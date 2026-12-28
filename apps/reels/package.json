@@ -33,6 +33,7 @@
     "long:gather": "node --experimental-strip-types src/cli/long-gather.ts",
     "long:teaser": "node --experimental-strip-types src/cli/long-teaser.ts",
     "long:upload": "node --experimental-strip-types src/cli/long-upload.ts",
+    "long:credits": "node --experimental-strip-types src/cli/long-credits.ts",
     "long:cover": "node --experimental-strip-types src/cli/long-cover.ts",
     "shorts:bench": "node --experimental-strip-types src/cli/shorts-bench.ts",
     "long:bench": "node --experimental-strip-types src/cli/long-bench.ts",

@@ -38,6 +38,21 @@ export async function keep<T>(
   return { file, ext, meta };
 }
 
+/** Corrects the notes of a kept file; false when nothing is kept under `key`. */
+export async function noteKept<T extends object>(
+  dir: string,
+  key: string,
+  patch: Partial<T>,
+): Promise<boolean> {
+  const base = join(dir, createHash('sha256').update(key).digest('hex').slice(0, 32));
+  const old = await readFile(`${base}.json`, 'utf8').catch(() => null);
+  if (!old) return false;
+  const { ext, meta } = JSON.parse(old) as Made<T>;
+  await writeFile(`${base}.json.tmp`, JSON.stringify({ ext, meta: { ...meta, ...patch } }));
+  await rename(`${base}.json.tmp`, `${base}.json`);
+  return true;
+}
+
 /** Runs `work` over the items, at most `n` at once; results in the items' order. */
 export async function eachLimit<A, B>(
   items: readonly A[],

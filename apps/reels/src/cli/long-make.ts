@@ -22,7 +22,7 @@ import {
 import { shotTimes } from '../long/shot-times.ts';
 import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
 import { coverClash } from '../long/cover.ts';
-import { eachLimit, keep, lazyEach } from '../long/keep.ts';
+import { eachLimit, keep, lazyEach, noteKept } from '../long/keep.ts';
 import { paceNote } from '../long/pace.ts';
 import { longMetadata } from '../long/upload.ts';
 import type { Photos } from '../photos.ts';
@@ -74,9 +74,15 @@ async function regionsFor(s: LongScript, dir: string): Promise<Record<string, Re
   return out;
 }
 
+const keptKey = (image: string, width: number) => `${PHOTO_RULES}|${width}|${image}`;
+
+/** Corrects the credit of a kept photo without downloading it again (#950). */
+export const recredit = (image: string, credit: string, width = LONG_VIDEO_WIDTH) =>
+  noteKept<{ credit: string }>(join(KEPT, 'photo'), keptKey(image, width), { credit });
+
 /** A checked Commons photo at this width, downloaded once and kept. */
 export const keptPhoto = (image: string, width = LONG_VIDEO_WIDTH) =>
-  keep(join(KEPT, 'photo'), `${PHOTO_RULES}|${width}|${image}`, async () => {
+  keep(join(KEPT, 'photo'), keptKey(image, width), async () => {
     const pick = await commonsPhoto(image, width);
     const res = await wiki(pick.url);
     const ext = TYPES[(res.headers.get('content-type') ?? '').split(';')[0]!.trim()];
