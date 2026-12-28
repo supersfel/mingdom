@@ -1,0 +1,1266 @@
+{
+  "title": "김시스터즈는 영어도 모르면서 어떻게 라스베이거스를 사로잡았을까?",
+  "hook": "라스베이거스 무대에서 한 시간 동안 영어로 노래한 소녀들. 그런데 기자의 질문에는 웃기만 합니다.",
+  "ask": "여러분이라면 바나나 한 개에 뜻도 모르는 노래를 외우셨을까요?",
+  "cover": {
+    "photo": "File:Las Vegas 2010 01 - panoramio.jpg",
+    "at": "left",
+    "big": ["영어를 모르고", "라스베이거스로"],
+    "small": "김시스터즈의 비밀"
+  },
+  "ladder": {
+    "title": "세 소녀의 길",
+    "colors": ["#2a1a2e", "#0b0710"],
+    "steps": [
+      {
+        "value": "1950년",
+        "label": "불탄 집",
+        "level": 0
+      },
+      {
+        "value": "1953년",
+        "label": "첫 무대",
+        "level": 0.15
+      },
+      {
+        "value": "1958년",
+        "label": "오디션",
+        "level": 0.35
+      },
+      {
+        "value": "1959년",
+        "label": "라스베이거스",
+        "level": 0.5
+      },
+      {
+        "value": "1963년",
+        "label": "어머니의 무대",
+        "level": 0.75
+      },
+      {
+        "value": "1967년",
+        "label": "세 번의 결혼",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "씨네21: 김시스터즈의 음악 여정을 따라가는 다큐멘터리",
+      "url": "https://cine21.com/news/view/?mag_id=86379"
+    },
+    {
+      "title": "씨네21: 김시스터즈 멤버 김민자 인터뷰",
+      "url": "https://cine21.com/news/view/?mag_id=86380"
+    },
+    {
+      "title": "아시아경제: 한국 최초 걸그룹 언니들이 돌아왔다",
+      "url": "https://view.asiae.co.kr/article/2017020310435544141"
+    },
+    {
+      "title": "서울신문: 기억하나요 김시스터즈",
+      "url": "https://seoul.co.kr/news/entertainment/2017/01/24/20170124024007"
+    },
+    {
+      "title": "HISTORY: For the Original K-Pop Stars",
+      "url": "https://www.history.com/articles/k-pop-origins-korean-war-kim-sisters"
+    },
+    {
+      "title": "The World: The Kim Sisters",
+      "url": "https://theworld.org/stories/2019/05/03/move-over-bts-kim-sisters-were-original-k-pop-stars"
+    },
+    {
+      "title": "Korea Times: From Seoul to Las Vegas",
+      "url": "https://www.koreatimes.co.kr/lifestyle/people-events/20110921/from-seoul-to-las-vegas-story-of-the-kim-sisters"
+    },
+    {
+      "title": "UNLV: Sue Kim Bonifazio",
+      "url": "https://makersteachingmodules.sites.unlv.edu/items/show/10"
+    },
+    {
+      "title": "JSTOR Daily: The Kim Sisters",
+      "url": "https://daily.jstor.org/ladies-and-gentlemen-its-the-kim-sisters"
+    },
+    {
+      "title": "JoongAng Daily: Kim Min-ja 인터뷰",
+      "url": "https://www.koreajoongangdaily.com/lifestyle/the-kim-sisters-pioneering-kpop-stars-recall-their-journey-new-documentary-try-to-remember-tells-the-story-of-the-trio-who-dominated-vegas-strip/11562105"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "웃기만 하는 스타",
+      "lines": [
+        {
+          "say": "시카고의 한 공연장. 노래가 끝나자 기자들이 우르르 몰려왔습니다.",
+          "image": "File:Chicago Auditorium Building, interior from balcony.jpg",
+          "where": "시카고의 극장",
+          "cuts": [
+            {
+              "image": "File:Lady and the Tramp State Lake Theater.jpg",
+              "where": "1950년대 시카고"
+            }
+          ]
+        },
+        {
+          "say": "질문이 쏟아지는데, 세 소녀는 생글생글 웃으며 고개만 끄덕입니다.",
+          "image": "File:Chicago Auditorium Building, theatre detail.jpg",
+          "where": "시카고의 극장",
+          "punch": "웃으며 끄덕끄덕",
+          "punchAt": "생글생글"
+        },
+        {
+          "say": "매니저가 그렇게 하라고 시켰거든요. 사실 이들은 영어를 할 줄 몰랐습니다.",
+          "image": "File:Wrigley Building and Tribune Tower, 1950s, Chicago - Postcard.png",
+          "where": "시카고 · 옛 엽서",
+          "cuts": [
+            {
+              "image": "File:Night View of the Merchandise Mart, Chicago - Front.png",
+              "where": "시카고 · 옛 엽서"
+            }
+          ]
+        },
+        {
+          "say": "잠깐, 방금 한 시간 내내 영어로 노래했는데요?",
+          "image": "File:Nachtconcert van Count Basie in het concertgebouw te Amsterdam, Bestanddeelnr 910-1978.jpg",
+          "where": "자료 사진 · 1959년 공연장",
+          "cuts": [
+            {
+              "image": "File:Neon Museum (44190474462).jpg",
+              "where": "라스베이거스의 옛 간판들",
+              "at": "50% 60%"
+            }
+          ],
+          "punch": "잠깐, 방금은요?",
+          "punchAt": "잠깐"
+        },
+        {
+          "say": "이 팀의 이름은 김시스터즈. 한국에서 온 세 자매라고 했습니다.",
+          "image": "File:KIM SISTERS Harbor Lights 1959 U.S. single.jpg",
+          "where": "김시스터즈의 1959년 음반",
+          "at": "50% 90%"
+        },
+        {
+          "say": "뜻도 모르는 노래로 어떻게 라스베이거스를 사로잡았을까요?",
+          "image": "File:Neon Boneyard (40913540282).jpg",
+          "where": "라스베이거스의 옛 간판들",
+          "cuts": [
+            {
+              "image": "File:Neon Museum, Banquet DSC02189 (41159597360).jpg",
+              "where": "라스베이거스의 옛 간판들"
+            }
+          ]
+        },
+        {
+          "say": "답을 따라가다 보면 바나나 한 개, 위스키 한 병, 그리고 드레스를 꿰매는 바늘이 나옵니다.",
+          "image": "File:A group of ripe bananas sits next to several oranges.jpg",
+          "where": "자료 사진 · 바나나",
+          "cuts": [
+            {
+              "image": "File:1940s bourbon whiskey bottles.jpg",
+              "where": "자료 사진 · 위스키"
+            },
+            {
+              "image": "File:Needle and red thread.jpg",
+              "where": "자료 사진 · 바늘과 실"
+            }
+          ]
+        },
+        {
+          "say": "그리고 하나 더. 이 세 자매는, 사실 세 자매가 아니었습니다.",
+          "image": "File:KIM SISTERS Harbor Lights 1959 U.S. single.jpg",
+          "where": "김시스터즈의 1959년 음반",
+          "at": "50% 90%",
+          "punch": "자매가 아니었다",
+          "punchAt": "사실 세"
+        }
+      ]
+    },
+    {
+      "title": "불탄 집",
+      "lines": [
+        {
+          "say": "1950년, 서울. 음악 소리가 끊이지 않던 집이 있었습니다.",
+          "image": "File:View from Keijo Post Office (c. 1936).jpg",
+          "where": "1930년대 서울",
+          "cuts": [
+            {
+              "image": "File:Whashin Department Store around early 1940s.jpg",
+              "where": "1940년대 서울 화신백화점"
+            }
+          ],
+          "step": 0
+        },
+        {
+          "say": "어머니는 이난영. 목포의 눈물을 부른, 그 시절 최고의 가수였죠.",
+          "image": "File:木浦府庁及郵便局附近.jpg",
+          "where": "자료 사진 · 목포",
+          "cuts": [
+            {
+              "image": "File:Mokpo port - panoramio.jpg",
+              "where": "자료 사진 · 목포"
+            }
+          ]
+        },
+        {
+          "say": "아버지는 김해송. 오빠는 풍각쟁이야를 만든 작곡가였습니다.",
+          "image": "File:Meijiza, Keijo, 1938.jpg",
+          "where": "1938년 서울의 극장",
+          "cuts": [
+            {
+              "image": "File:조선총독부 부감 (cropped).jpg",
+              "where": "옛 서울"
+            }
+          ]
+        },
+        {
+          "say": "그런데 전쟁이 터집니다. 북한군이 집에 들이닥쳐 아버지를 끌고 갔습니다.",
+          "image": "File:Korean War - 60th Anniversary Photo Archive - Scene of Seoul after the recapture of Seoul (Flickr id 14757892683).jpg",
+          "where": "1950년 서울",
+          "cuts": [
+            {
+              "image": "File:A Korean man carrying a child watches a 70th Tank Battalion pass.jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국"
+            }
+          ],
+          "punch": "끌려간 아버지",
+          "punchAt": "아버지를"
+        },
+        {
+          "say": "나중에 감옥에서 죽었다는 말이 전해졌지만, 딸은 그게 사실인지 지금도 모른다고 했습니다.",
+          "image": "File:Company K, 5th Cavalry Regiment soldier with Korean refugees.jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국",
+          "cuts": [
+            {
+              "image": "File:KoreanWarDamage4.jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국"
+            }
+          ]
+        },
+        {
+          "say": "집은 불탔습니다. 가족은 벽돌 창고에 들어가 살았죠.",
+          "image": "File:Korean natives prepare to board an LST during the evacuation of Hungnam, while other refugees unload some of their meager belongings from an ox-cart and load them on a fishing boat HD-SN-99-03138.jpg",
+          "where": "자료 사진 · 1950년 피란민",
+          "cuts": [
+            {
+              "image": "File:Korean natives prepare to board a tank landing ship during the evacuation of Hungnam, while other refugees unload... - NARA - 520781.tif",
+              "where": "자료 사진 · 1950년 피란민"
+            }
+          ]
+        },
+        {
+          "say": "스물두 명의 다른 사람들과 함께였습니다. 화장실도 없었습니다.",
+          "image": "File:Korea – Natives and Native Dwellings - DPLA - 8fad5b9e8f8d542df3e5e7a4c3d738b2 (page 1).jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국",
+          "cuts": [
+            {
+              "image": "File:Koreaanse kinderen, NG-2009-136-27.jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국"
+            }
+          ]
+        },
+        {
+          "say": "며칠씩 굶는 날도 있었습니다. 어머니에게는 먹여야 할 아이가 일곱이었습니다.",
+          "image": "File:Barn leter gjennom søppel (1952) (15385418343).jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국",
+          "cuts": [
+            {
+              "image": "File:Barn bygger hus (1952) (15385545553).jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국"
+            }
+          ]
+        },
+        {
+          "say": "숙자는 그 시절을 이렇게 기억합니다. 아이들은 모두 먹을 것을 달라고 울었고, 어머니는 그걸 다 짊어지고 있었다고요.",
+          "image": "File:Dr. Schulstad med barn ved NORMASH (1952) (16004480252).jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국",
+          "cuts": [
+            {
+              "image": "File:A Korean orphan boy adopted by a motor pool battalion at Inchon, Korea and nursed back to health HD-SN-99-03143.jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국"
+            }
+          ]
+        },
+        {
+          "say": "가진 건 하나뿐이었습니다. 목소리요.",
+          "image": "File:Ilya Lopez, aka Attilia Tironi, performing in a night club in Milan, 1959.jpg",
+          "where": "자료 사진 · 1959년 클럽 가수",
+          "at": "50% 10%",
+          "punch": "목소리 하나",
+          "punchAt": "목소리요"
+        }
+      ]
+    },
+    {
+      "title": "노래 값은 위스키",
+      "lines": [
+        {
+          "say": "어머니는 미군 부대 무대에 섭니다. 노래가 끝나면 병사들이 무언가를 건넸습니다.",
+          "image": "File:Audience reaction to the Bob Hope show at Seoul, Korea. - NARA - 531383.tif",
+          "where": "한국의 미군 위문 공연",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:BobHopeKoreanWar3.jpg",
+              "where": "한국의 미군 위문 공연"
+            }
+          ]
+        },
+        {
+          "say": "돈이 아니었습니다. 위스키와 맥주였죠.",
+          "image": "File:1940s bourbon whiskey bottles.jpg",
+          "where": "자료 사진 · 위스키",
+          "cuts": [
+            {
+              "image": "File:Bottle, whisky (AM 2015.34.56-1).jpg",
+              "where": "자료 사진 · 위스키"
+            }
+          ],
+          "punch": "위스키와 맥주",
+          "punchAt": "위스키와"
+        },
+        {
+          "say": "굶는 집에 술이라니, 이걸 어디에 쓸까요?",
+          "image": "File:Korea – Natives and Native Dwellings - DPLA - 950a729b147ead87d8e5c8f99f320308 (page 1).jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국"
+        },
+        {
+          "say": "답은 암시장입니다. 위스키 한 병이 그곳에서는 쌀이 됐거든요.",
+          "image": "File:Gukje Market Busan South Korea 02.jpg",
+          "where": "자료 사진 · 부산 국제시장",
+          "cuts": [
+            {
+              "image": "File:ABV (6690442095).jpg",
+              "where": "자료 사진 · 위스키"
+            }
+          ],
+          "punch": "위스키가 쌀로",
+          "punchAt": "쌀이"
+        },
+        {
+          "say": "그래서 어머니는 계산을 합니다. 무대가 늘면, 쌀도 는다.",
+          "image": "File:\"USO Show, Hill 10\", May 1969 - 50147082358.jpg",
+          "where": "자료 사진 · 베트남의 위문 공연"
+        },
+        {
+          "say": "혼자서는 안 됩니다. 그런데 집에는 노래하는 피를 물려받은 딸들이 있었습니다.",
+          "image": "File:Koreaanse kinderen, NG-2009-136-26.jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국",
+          "cuts": [
+            {
+              "image": "File:Barn ved NORMASH-leiren (1952) (15819293977).jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국"
+            }
+          ]
+        },
+        {
+          "say": "숙자, 애자, 그리고 막내 민자. 이제 겨우 열 살을 넘긴 아이들이었습니다.",
+          "image": "File:Chow, Kombo, Kim (1952) (16003085151).jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국",
+          "at": "50% 10%",
+          "cuts": [
+            {
+              "image": "File:Koreaanse meisjes met David Ketel, NG-2009-136-25.jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국",
+              "at": "50% 20%"
+            }
+          ]
+        },
+        {
+          "say": "어머니는 암시장에서 미국 음반을 구해 옵니다. 그리고 아이들 앞에 틀어 놓았습니다.",
+          "image": "File:2016-366-113 Spinning with Reclaim Hosting (25982777754).jpg",
+          "where": "자료 사진 · 음반",
+          "cuts": [
+            {
+              "image": "File:Jugoton Yugoslavia Vinilo.jpg",
+              "where": "자료 사진 · 음반"
+            }
+          ]
+        },
+        {
+          "say": "자, 이걸 외워라.",
+          "image": "File:LP player Pickup system.jpg",
+          "where": "자료 사진 · 음반",
+          "punch": "이걸 외워라",
+          "punchAt": "이걸"
+        }
+      ]
+    },
+    {
+      "title": "바나나 한 개",
+      "lines": [
+        {
+          "say": "당연히 아이들은 싫어했습니다. 무슨 말인지 하나도 모르니까요.",
+          "image": "File:Barn ved NORMASH-leiren (1952) (15382798054).jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국",
+          "cuts": [
+            {
+              "image": "File:Dr. Schulstad med barn ved NORMASH (1952) (16004480252).jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국"
+            }
+          ]
+        },
+        {
+          "say": "그때 어머니가 꺼낸 것이 바나나입니다. 전쟁 중의 한국에서는 구경하기도 힘든 과일이었죠.",
+          "image": "File:A group of ripe bananas sits next to several oranges.jpg",
+          "where": "자료 사진 · 바나나",
+          "cuts": [
+            {
+              "image": "File:Banana Bunch.jpg",
+              "where": "자료 사진 · 바나나"
+            }
+          ]
+        },
+        {
+          "say": "규칙은 간단했습니다. 노래를 끝까지 외운 사람만 먹는다.",
+          "image": "File:Angelina Litvin 2015-08-31 (Unsplash RxvLj90CaBQ).jpg",
+          "where": "자료 사진 · 바나나",
+          "punch": "외운 사람만 먹는다",
+          "punchAt": "끝까지"
+        },
+        {
+          "say": "효과는 확실했습니다. 아이들은 영어를 뜻이 아니라 소리로 통째로 외웠습니다.",
+          "image": "File:2014-365-37 In the Groove (12358036875).jpg",
+          "where": "자료 사진 · 음반",
+          "cuts": [
+            {
+              "image": "File:ELAC Miracord turntable.jpg",
+              "where": "자료 사진 · 음반"
+            }
+          ]
+        },
+        {
+          "say": "첫 두 곡은 캔디 앤드 케이크, 그리고 올 버터밀크 스카이.",
+          "image": "File:Coloured beige vinyl (Funkadelic - Maggot Brain - reissue code HIQLP 020).jpg",
+          "where": "자료 사진 · 음반",
+          "cuts": [
+            {
+              "image": "File:2009-365-58- One Turntable (3315783540).jpg",
+              "where": "자료 사진 · 음반"
+            }
+          ]
+        },
+        {
+          "say": "1953년, 세 아이가 미군 앞에 섭니다. 너무 떨려서 한 곳만 뚫어지게 봤다고 합니다.",
+          "image": "File:\"USO Show, Hill 10\", May 1969 - 50147622656.jpg",
+          "where": "자료 사진 · 베트남의 위문 공연",
+          "cuts": [
+            {
+              "image": "File:\"USO Show, Hill 10\", May 1969 (2).jpg",
+              "where": "자료 사진 · 베트남의 위문 공연"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "say": "무대에 오르다 발이 걸려 마이크 받침대를 넘어뜨린 날도 있었습니다.",
+          "image": "File:Radio Program Kimi no Nawa 1953.jpg",
+          "where": "자료 사진 · 1953년 방송국"
+        },
+        {
+          "say": "발음은 엉망이었습니다. 하지만 병사들은 그 노래를 알았죠.",
+          "image": "File:BobHopeKoreanWar3.jpg",
+          "where": "한국의 미군 위문 공연"
+        },
+        {
+          "say": "집을 떠나온 청년들이 소리칩니다. 한 번 더, 한 번 더!",
+          "image": "File:Audience reaction to the Bob Hope show at Seoul, Korea. - NARA - 531383.tif",
+          "where": "한국의 미군 위문 공연",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:Bob Hope show on USS Ticonderoga (CVA-14) off Vietnam in December 1965.jpg",
+              "where": "자료 사진 · 베트남의 위문 공연"
+            }
+          ],
+          "punch": "한 번 더!",
+          "punchAt": "한 번"
+        },
+        {
+          "say": "문제는 아는 노래가 두 곡뿐이었다는 겁니다. 그래서 그 두 곡을 부르고 또 불렀습니다.",
+          "image": "File:2016-366-113 Spinning with Reclaim Hosting (25982777754).jpg",
+          "where": "자료 사진 · 음반",
+          "punch": "딱 두 곡",
+          "punchAt": "두 곡뿐"
+        },
+        {
+          "say": "그렇게 5년. 노래는 늘었고, 악기도 하나씩 손에 익었습니다.",
+          "image": "File:Conn6M1.JPG",
+          "where": "자료 사진 · 색소폰",
+          "cuts": [
+            {
+              "image": "File:1957 King Mortone Double Bass - Blonde Finish.jpg",
+              "where": "자료 사진 · 더블베이스"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "오지 않는 편지",
+      "lines": [
+        {
+          "say": "병사들은 늘 같은 말을 했습니다. 너희는 미국에 가면 스타가 될 거야. 내가 말해 줄게.",
+          "image": "File:Houseboy-skolen (1952) (16004354782).jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국",
+          "cuts": [
+            {
+              "image": "File:Korea – Natives and Native Dwellings - DPLA - c1fca03e8cf93db5e54c5b530939371c (page 1).jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국"
+            }
+          ]
+        },
+        {
+          "say": "처음에는 설레서 잠도 못 잤습니다. 그런데 아무 연락도 오지 않았습니다.",
+          "image": "File:Dr. Schil met Koreaanse kinderen, NG-2009-136-60.jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국",
+          "cuts": [
+            {
+              "image": "File:Korea – Natives and Native Dwellings - DPLA - c19b7d9405ebbc1ef80c8fe857e4c54d (page 1).jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국"
+            }
+          ],
+          "punch": "답장은 없었다",
+          "punchAt": "아무 연락도"
+        },
+        {
+          "say": "한 해, 또 한 해. 아이들은 기대를 접었습니다.",
+          "image": "File:Kinderen aan het strand, NG-2009-136-34.jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국",
+          "at": "50% 95%"
+        },
+        {
+          "say": "그런데 정말로 말해 준 사람들이 있었습니다. 병사 서른 명이 이름을 적은 편지가 미국으로 갔다고 합니다.",
+          "image": "File:K.U.T. Kampala registered cover.jpg",
+          "where": "자료 사진 · 편지 봉투",
+          "cuts": [
+            {
+              "image": "File:Korea – Natives and Native Dwellings - DPLA - 3a49bc1f59a90d027877e6b6baf599d3 (page 1).jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국",
+              "at": "50% 10%"
+            }
+          ]
+        },
+        {
+          "say": "1958년, 미국의 공연 기획자 톰 볼이 한국에 나타납니다.",
+          "image": "File:Milwaukee Road tracks at Wrigley Field, 1950s.jpg",
+          "where": "1950년대 시카고",
+          "cuts": [
+            {
+              "image": "File:Boeing377 Boarding.jpg",
+              "where": "자료 사진 · 1950년대 여객기"
+            }
+          ],
+          "step": 2
+        },
+        {
+          "say": "오디션을 보자는 말은 전에도 많았습니다. 그래서 이번에도 큰 기대는 하지 않았다고 하죠.",
+          "image": "File:Journalists scanning through the paper.png",
+          "where": "자료 사진 · 1974년 신문사",
+          "cuts": [
+            {
+              "image": "File:1952 Paul Hume Marie Handy The Telephone.jpg",
+              "where": "자료 사진 · 1950년대 전화",
+              "at": "50% 50%"
+            }
+          ]
+        },
+        {
+          "say": "세 사람은 미국 인기 그룹의 노래를 화음까지 똑같이 불렀습니다. 그는 그 자리에서 계약하자고 했죠.",
+          "image": "File:The Andrews Sisters 1952.JPG",
+          "where": "자료 사진 · 앤드루 시스터즈",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:Andrews Sisters Billboard 3.jpg",
+              "where": "자료 사진 · 앤드루 시스터즈"
+            }
+          ]
+        },
+        {
+          "say": "다만 조건이 있었습니다. 반응이 좋으면 연장, 나쁘면 짐을 싸서 돌아갈 것.",
+          "image": "File:2012.10.05.175758 Welcome sign Las Vegas Nevada.jpg",
+          "where": "라스베이거스 입구 간판",
+          "cuts": [
+            {
+              "image": "File:Stairwell Boeing377.jpg",
+              "where": "자료 사진 · 1950년대 여객기"
+            }
+          ],
+          "punch": "나쁘면 귀국",
+          "punchAt": "나쁘면"
+        },
+        {
+          "say": "얼마 동안이었을까요? 막내의 기억으로는 짧으면 4주, 길어야 석 달이었습니다.",
+          "image": "File:Jeune femme au téléphone.France.Années 1950.jpg",
+          "where": "자료 사진 · 1950년대 전화",
+          "cuts": [
+            {
+              "image": "File:Public Telephone , Japan 1955 - 2.jpg",
+              "where": "자료 사진 · 1950년대 전화",
+              "at": "50% 50%"
+            }
+          ]
+        },
+        {
+          "say": "정부도 망설였습니다. 이 아이들이 나라의 얼굴이 되어도 괜찮을까. 미국에 있던 한국 대사가 나서서 설득했다고 합니다.",
+          "image": "File:Cover Gilbert Ellice Islands 1949 UPU.jpg",
+          "where": "자료 사진 · 편지 봉투",
+          "cuts": [
+            {
+              "image": "File:Boeing 377 Factory.jpg",
+              "where": "자료 사진 · 1950년대 여객기"
+            }
+          ]
+        },
+        {
+          "say": "비자를 받는 데만 거의 한 해가 걸렸습니다. 떠나는 딸들에게 어머니는 이렇게 말합니다.",
+          "image": "File:LoungeBoeing377.jpg",
+          "where": "자료 사진 · 1950년대 여객기",
+          "cuts": [
+            {
+              "image": "File:CabinBoeing377.jpg",
+              "where": "자료 사진 · 1950년대 여객기"
+            }
+          ]
+        },
+        {
+          "say": "성공하기 전에는, 돌아오지 마라.",
+          "image": "File:Boeing377 Boarding.jpg",
+          "where": "자료 사진 · 1950년대 여객기",
+          "punch": "돌아오지 마라",
+          "punchAt": "돌아오지"
+        }
+      ]
+    },
+    {
+      "title": "첫날 밤 10분",
+      "lines": [
+        {
+          "say": "1959년 1월, 라스베이거스. 사막 한가운데 불빛이 타오르고 있었습니다.",
+          "image": "File:2012.10.04.192137 Welcome sign Las Vegas Nevada.jpg",
+          "where": "라스베이거스 입구 간판",
+          "cuts": [
+            {
+              "image": "File:Gas station Last Frontier hotel.jpg",
+              "where": "옛 라스베이거스 · 1940년대"
+            }
+          ],
+          "step": 3
+        },
+        {
+          "say": "스무 살 안팎의 세 사람은 길가의 가로등부터 신기했다고 합니다. 찻길 건너는 법도 새로 배워야 했죠.",
+          "image": "File:Bonanzastore.jpg",
+          "where": "자료 사진 · 라스베이거스의 밤",
+          "cuts": [
+            {
+              "image": "File:1. Looking north on Wabash toward Madison and Randolf Sts. Stations.jpg",
+              "where": "1960년대 시카고"
+            }
+          ]
+        },
+        {
+          "say": "첫 무대는 선더버드 호텔. 주어진 시간은 고작 10분쯤이었습니다.",
+          "image": "File:El Rancho Las Vegas - Frasher Foto postcard 1940s.jpg",
+          "where": "옛 라스베이거스 · 1940년대",
+          "cuts": [
+            {
+              "image": "File:1950's Pioneer Club.jpg",
+              "where": "1950년대 라스베이거스"
+            }
+          ],
+          "punch": "고작 10분",
+          "punchAt": "고작"
+        },
+        {
+          "say": "여러 나라에서 온 무용수들 사이에 낀, 이름 없는 팀이었거든요.",
+          "image": "File:The Neon Museum (35341889200).jpg",
+          "where": "라스베이거스의 옛 간판들",
+          "cuts": [
+            {
+              "image": "File:Neon Museum, Horseshoe DSC02196 (42920347282).jpg",
+              "where": "라스베이거스의 옛 간판들"
+            }
+          ]
+        },
+        {
+          "say": "노래가 끝났습니다. 그리고 박수가 멈추지 않았습니다.",
+          "image": "File:Nachtconcert van Count Basie in het concertgebouw te Amsterdam, Joe Williams, Bestanddeelnr 910-1979.jpg",
+          "where": "자료 사진 · 1959년 공연장",
+          "punch": "멈추지 않는 박수",
+          "punchAt": "박수가"
+        },
+        {
+          "say": "손님들은 무엇에 놀랐을까요? 영어를 못할 거라고는 짐작하기 어려웠겠죠.",
+          "image": "File:Slot machine players. Las Vegas, Nevada circa 1940 FSA photo by Arthur Rothstein.jpg",
+          "where": "자료 사진 · 1940년쯤 라스베이거스",
+          "cuts": [
+            {
+              "image": "File:Casino sign, Las Vegas, Nevada LCCN2011630291.tif",
+              "where": "자료 사진 · 라스베이거스의 밤"
+            }
+          ]
+        },
+        {
+          "say": "소리로 통째로 외운 화음, 그리고 악기였습니다.",
+          "image": "File:2014-365-37 In the Groove (12358036875).jpg",
+          "where": "자료 사진 · 음반",
+          "cuts": [
+            {
+              "image": "File:Kayagumplayer2.jpg",
+              "where": "자료 사진 · 가야금",
+              "at": "50% 40%"
+            }
+          ]
+        },
+        {
+          "say": "기타, 드럼, 색소폰, 가야금, 심지어 백파이프까지. 한 곡이 끝나면 악기가 바뀌었습니다.",
+          "image": "File:Sax shop, Denmark Street.jpg",
+          "where": "자료 사진 · 색소폰",
+          "cuts": [
+            {
+              "image": "File:Great Highlands Bagpipe.jpg",
+              "where": "자료 사진 · 백파이프"
+            },
+            {
+              "image": "File:Gayageum Traditional Musician, Seoul.jpg",
+              "where": "자료 사진 · 가야금",
+              "at": "50% 20%"
+            }
+          ]
+        },
+        {
+          "say": "스무 가지가 넘었다고 합니다. 셋이서요.",
+          "image": "File:Banjos & Bongos, Lark in the Morning (music shop).jpg",
+          "where": "자료 사진 · 밴조",
+          "cuts": [
+            {
+              "image": "File:DIG13781-081-2 (21417495029).jpg",
+              "where": "자료 사진 · 트롬본"
+            }
+          ],
+          "punch": "악기 20가지",
+          "punchAt": "스무"
+        },
+        {
+          "say": "역할도 나눴습니다. 숙자는 멋진 리더, 애자는 웃기는 사람, 민자는 무표정하게 그 장난을 받아 주는 막내였죠.",
+          "image": "File:The Neon Museum (34887712704).jpg",
+          "where": "라스베이거스의 옛 간판들",
+          "cuts": [
+            {
+              "image": "File:The Neon Museum (34919522983).jpg",
+              "where": "라스베이거스의 옛 간판들"
+            }
+          ]
+        },
+        {
+          "say": "계약은 그렇게 이어졌습니다. 짐은 싸지 않아도 됐죠.",
+          "image": "File:Sands Hotel and Casino c.1967.jpg",
+          "where": "라스베이거스 샌즈 호텔 · 1967년쯤",
+          "cuts": [
+            {
+              "image": "File:Las Vegas 2010 01 - panoramio.jpg",
+              "where": "라스베이거스 입구 간판",
+              "at": "70% 40%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "김치가 들킨 날",
+      "lines": [
+        {
+          "say": "하지만 무대 밖은 달랐습니다. 다음 호텔에서는 자정에 시작해 아침 일곱 시까지 공연했습니다.",
+          "image": "File:The Neon Museum (35597763501).jpg",
+          "where": "라스베이거스의 옛 간판들",
+          "cuts": [
+            {
+              "image": "File:The Neon Museum (34919522983).jpg",
+              "where": "라스베이거스의 옛 간판들"
+            }
+          ],
+          "punch": "자정부터 7시까지",
+          "punchAt": "자정에"
+        },
+        {
+          "say": "한 해에 쉬는 날은 보름이 채 안 됐습니다. 영어는 서부극을 보며 배웠고요.",
+          "image": "File:Card game at the Longbranch Gunsmoke 1963.jpg",
+          "where": "자료 사진 · 미국 서부극",
+          "cuts": [
+            {
+              "image": "File:Gunsmoke cast 1963.JPG",
+              "where": "자료 사진 · 미국 서부극"
+            }
+          ]
+        },
+        {
+          "say": "쇼의 맨 위에 이름을 올리기까지 꼬박 2년이 걸렸습니다. 막내는 그날이 가장 기뻤다고 했죠.",
+          "image": "File:The Neon Museum (35597708401).jpg",
+          "where": "라스베이거스의 옛 간판들",
+          "cuts": [
+            {
+              "image": "File:Las Vegas (36618840875).jpg",
+              "where": "라스베이거스의 옛 간판들"
+            }
+          ]
+        },
+        {
+          "say": "무엇보다 배가 고팠습니다. 음식이 없어서가 아니라, 김치가 없어서요.",
+          "image": "File:Mokpo-Yeongsan River.jpg",
+          "where": "자료 사진 · 목포"
+        },
+        {
+          "say": "결국 배추와 고춧가루를 구해 직접 김치를 담갔습니다. 얼마나 맛있었을까요.",
+          "image": "File:Starr-070730-7855-Brassica rapa-Napa cabbage-Foodland Pukalani-Maui (24890474225).jpg",
+          "where": "자료 사진 · 배추",
+          "cuts": [
+            {
+              "image": "File:Five different Kimchi.jpg",
+              "where": "자료 사진 · 김치"
+            }
+          ]
+        },
+        {
+          "say": "그런데 방송국에서 직원들이 코를 킁킁거립니다. 여기 누구 마늘 먹은 사람 있어요?",
+          "image": "File:Kimchi (25691001490).jpg",
+          "where": "자료 사진 · 김치",
+          "punch": "마늘 먹은 사람?",
+          "punchAt": "마늘"
+        },
+        {
+          "say": "너무 창피해서, 그 뒤로는 김치를 멀리했다고 합니다.",
+          "image": "File:Kimchee (radish?).jpg",
+          "where": "자료 사진 · 김치"
+        },
+        {
+          "say": "대신 편지를 썼습니다. 김치랑 깍두기가 먹고 싶다고요. 그러자 작곡가인 막내의 아버지가 답장을 보냅니다.",
+          "image": "File:Cover Gilbert Ellice Islands 1949 UPU.jpg",
+          "where": "자료 사진 · 편지 봉투",
+          "cuts": [
+            {
+              "image": "File:Gayageum musician Jung Mina.jpg",
+              "where": "자료 사진 · 가야금"
+            }
+          ]
+        },
+        {
+          "say": "노래였습니다. 제목은, 김치 깍두기.",
+          "image": "File:မုန်လာဖြူထုပ်.jpg",
+          "where": "자료 사진 · 배추",
+          "punch": "김치 깍두기",
+          "punchAt": "김치"
+        },
+        {
+          "say": "집에 가자는 말도 나왔습니다. 하지만 셋은 이를 악물었습니다. 돌아가면 다시는 기회가 없으니까요.",
+          "image": "File:City of Las Vegas, Las Vegas Boulevard State Scenic Byway - Neon Night in Las Vegas - NARA - 7717640.jpg",
+          "where": "자료 사진 · 라스베이거스의 밤",
+          "cuts": [
+            {
+              "image": "File:6212-LasVegasStrip-RivieraHotelMarquee.jpg",
+              "where": "라스베이거스 거리 · 1960년대"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "스물두 번의 일요일",
+      "lines": [
+        {
+          "say": "그해 9월, 셋은 텔레비전에 나갑니다. 에드 설리번 쇼. 미국 가족들이 일요일 밤마다 보던 방송이었습니다.",
+          "image": "File:Dusk view of the Ed Sullivan Theatre marquee, New York, New York LCCN2011631249.tif",
+          "where": "에드 설리번 극장",
+          "cuts": [
+            {
+              "image": "File:Ed Sullivan & Sergio Franchi tricking Stanley Kramer.jpg",
+              "where": "에드 설리번",
+              "at": "50% 10%"
+            }
+          ]
+        },
+        {
+          "say": "엘비스 프레슬리도, 나중에는 비틀스도 이 무대에 섰습니다.",
+          "image": "File:Elvis Presley and Ed Sullivan October 1956.jpg",
+          "where": "에드 설리번과 엘비스 · 1956년",
+          "at": "50% 10%",
+          "cuts": [
+            {
+              "image": "File:Dave Clark Five Ed Sullivan Show.JPG",
+              "where": "에드 설리번 쇼 무대의 다른 밴드",
+              "at": "50% 60%"
+            }
+          ]
+        },
+        {
+          "say": "김시스터즈는 이곳에 몇 번이나 나갔을까요? 스물두 번입니다.",
+          "image": "File:The Neon Museum (35559957852).jpg",
+          "where": "라스베이거스의 옛 간판들",
+          "cuts": [
+            {
+              "image": "File:Ed Sullivan Hollywood Walk of Fame.jpg",
+              "where": "에드 설리번의 별"
+            }
+          ],
+          "punch": "스물두 번",
+          "punchAt": "스물두"
+        },
+        {
+          "say": "돈도 쌓였습니다. 밍크코트를 사고 보석을 샀고, 의상과 악기를 담은 여행 가방만 백 개쯤 됐다고 합니다.",
+          "image": "File:StarDust Casino on the final night.jpg",
+          "where": "스타더스트 카지노의 마지막 밤",
+          "cuts": [
+            {
+              "image": "File:Dunes hotel night 1983.jpg",
+              "where": "자료 사진 · 라스베이거스의 밤"
+            }
+          ]
+        },
+        {
+          "say": "한 번 나가기도 힘들다는 무대였습니다. 이듬해에는 유명 잡지 라이프가 이들을 길게 실었죠.",
+          "image": "File:Ed Sullivan - Itzhak Perlman 1958.jpg",
+          "where": "자료 사진 · 에드 설리번 · 1958년",
+          "at": "50% 10%",
+          "cuts": [
+            {
+              "image": "File:Journalists scanning through the paper.png",
+              "where": "자료 사진 · 1974년 신문사"
+            }
+          ]
+        },
+        {
+          "say": "대기실에는 프랭크 시나트라가 있었습니다. 프레슬리는 숙자에게 몇 번이나 데이트를 신청했다고 하죠.",
+          "image": "File:The Kim sisters with their drummer Leonard Espositio and Frank Sinatra (color retouch).jpg",
+          "where": "김시스터즈와 프랭크 시나트라",
+          "at": "50% 0%",
+          "cuts": [
+            {
+              "image": "File:Frank Sinatra & Dean Martin (circa 1963).jpg",
+              "where": "시나트라와 딘 마틴"
+            }
+          ]
+        },
+        {
+          "say": "숙자의 대답은요? 시간이 없었답니다. 쉬는 날이 없었으니까요.",
+          "image": "File:Neon Museum, Denny's DSC02201 (28100890847).jpg",
+          "where": "라스베이거스의 옛 간판들",
+          "punch": "시간이 없었다",
+          "punchAt": "시간이"
+        },
+        {
+          "say": "유럽에서도 불렀습니다. 스페인 방송국에서는 황당한 일이 벌어집니다.",
+          "image": "File:Boeing377Galley.jpg",
+          "where": "자료 사진 · 1950년대 여객기"
+        },
+        {
+          "say": "옆이 트인 드레스를 입고 춤을 추는데, 갑자기 재봉사 두 명이 뛰어든 겁니다.",
+          "image": "File:All set for sewing! – Hand sewing needles and machine sewing needles.jpg",
+          "where": "자료 사진 · 바늘과 실",
+          "punch": "재봉사 난입",
+          "punchAt": "재봉사"
+        },
+        {
+          "say": "다리가 보이면 안 된다면서, 트인 옆자락을 발목까지 꿰매 버렸습니다.",
+          "image": "File:Butterfly needle book, photo 1.JPG",
+          "where": "자료 사진 · 바늘과 실",
+          "cuts": [
+            {
+              "image": "File:Needle and red thread.jpg",
+              "where": "자료 사진 · 바늘과 실"
+            }
+          ]
+        },
+        {
+          "say": "셋은 옴짝달싹 못 하는 채로 노래했습니다. 그 모습이 그대로 방송에 나갔고요.",
+          "image": "File:Ilya Lopez, aka Attilia Tironi, performing in a night club in Milan, 1959.jpg",
+          "where": "자료 사진 · 1959년 클럽 가수",
+          "at": "50% 10%"
+        },
+        {
+          "say": "웃지 못할 날도 있었습니다. 전쟁에서 다리를 잃은 미국인이 공연장에서 소리친 겁니다. 너희 전쟁 때문이라고.",
+          "image": "File:Chicago illinois 1960s hud urbanrenewal rg207 IMG 2689 (7414092664).jpg",
+          "where": "1960년대 시카고",
+          "cuts": [
+            {
+              "image": "File:\"USO Show, Hill 10\", May 1969 - 50147083588.jpg",
+              "where": "자료 사진 · 베트남의 위문 공연"
+            }
+          ]
+        },
+        {
+          "say": "무서웠지만, 관객들의 응원 속에 노래를 끝까지 불렀습니다.",
+          "image": "File:Neon Museum (44190474462).jpg",
+          "where": "라스베이거스의 옛 간판들",
+          "at": "50% 60%"
+        },
+        {
+          "say": "도쿄에서는 공연이 끝난 뒤 화장실로 여자들이 뛰어 들어왔습니다. 그리고 막내의 손을 붙잡고 울었죠.",
+          "image": "File:ELAC Miracord turntable.jpg",
+          "where": "자료 사진 · 음반",
+          "cuts": [
+            {
+              "image": "File:City of Las Vegas, Las Vegas Boulevard State Scenic Byway - Neon Night in Las Vegas - NARA - 7717640.jpg",
+              "where": "자료 사진 · 라스베이거스의 밤"
+            }
+          ]
+        },
+        {
+          "say": "저희, 한국 사람이에요. 들키면 큰일 난다는 그 말에, 막내도 주저앉아 함께 울었습니다.",
+          "image": "File:Public Telephone , Japan 1955 - 2.jpg",
+          "where": "자료 사진 · 1950년대 전화",
+          "at": "50% 50%",
+          "cuts": [
+            {
+              "image": "File:Joueurs coréens de koto.jpg",
+              "where": "자료 사진 · 가야금"
+            }
+          ],
+          "punch": "저희, 한국 사람이에요",
+          "punchAt": "저희"
+        }
+      ]
+    },
+    {
+      "title": "아리랑과 할렐루야",
+      "lines": [
+        {
+          "say": "1963년, 에드 설리번 쇼. 이날 무대에는 네 사람이 섭니다.",
+          "image": "File:THE CARMON DANCE GROUP.jpg",
+          "where": "자료 사진 · 에드 설리번 · 1958년",
+          "cuts": [
+            {
+              "image": "File:Dusk view of the Ed Sullivan Theatre marquee, New York, New York LCCN2011631249.tif",
+              "where": "에드 설리번 극장"
+            }
+          ],
+          "punch": "네 사람",
+          "punchAt": "네 사람",
+          "step": 4
+        },
+        {
+          "say": "세 딸이 영어로 노래합니다. 한국에서 온 우리 어머니를 소개합니다.",
+          "image": "File:Nachtconcert van Count Basie in het concertgebouw te Amsterdam, Joe Williams, Bestanddeelnr 910-1979.jpg",
+          "where": "자료 사진 · 1959년 공연장",
+          "cuts": [
+            {
+              "image": "File:Nachtconcert van Count Basie in het concertgebouw te Amsterdam, Bestanddeelnr 910-1978.jpg",
+              "where": "자료 사진 · 1959년 공연장"
+            }
+          ]
+        },
+        {
+          "say": "우리가 아는 모든 것은 어머니가 가르쳐 주셨어요.",
+          "image": "File:KoreanWarRefugeeWithBaby (cropped).jpg",
+          "where": "자료 사진 · 전쟁 무렵의 한국",
+          "at": "50% 10%",
+          "cuts": [
+            {
+              "image": "File:Korea – Natives and Native Dwellings - DPLA - f3fb8bfc1c065bda152be05a966ce937 (page 1).jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국"
+            }
+          ]
+        },
+        {
+          "say": "그리고 이난영이 걸어 나옵니다. 암시장에서 음반을 사 오던 그 어머니였습니다.",
+          "image": "File:Gukje Market Busan South Korea 02.jpg",
+          "where": "자료 사진 · 부산 국제시장"
+        },
+        {
+          "say": "어머니는 영어로 부르지 않았습니다. 아리랑을 불렀습니다.",
+          "image": "File:Sanjo gayageum.jpg",
+          "where": "자료 사진 · 가야금",
+          "cuts": [
+            {
+              "image": "File:Yellow Sea MokPo 20260925 121357.jpg",
+              "where": "자료 사진 · 목포"
+            }
+          ],
+          "punch": "아리랑",
+          "punchAt": "아리랑을"
+        },
+        {
+          "say": "어머니가 아리랑, 하면 딸들이 할렐루야, 하고 받았습니다. 미국 한복판의 방송에서요.",
+          "image": "File:Korean Ka Ya Kum (Gayageum), Traditional 12-string Instrument.jpg",
+          "where": "자료 사진 · 가야금",
+          "cuts": [
+            {
+              "image": "File:Korea-2007 Gyeongju World Culture Expo-Nongak-01.jpg",
+              "where": "자료 사진 · 장구"
+            }
+          ],
+          "punch": "할렐루야!",
+          "punchAt": "할렐루야"
+        },
+        {
+          "say": "막내는 가장 빛나던 순간 중 하나로 이 무대를 꼽았습니다.",
+          "image": "File:Neon Museum, Star Banquet World DSC02213 (28100880857).jpg",
+          "where": "라스베이거스의 옛 간판들"
+        },
+        {
+          "say": "그리고 두 해 뒤, 이난영은 한국에서 세상을 떠났습니다. 그 무대는 영상으로 남았습니다.",
+          "image": "File:Mokpo port - panoramio.jpg",
+          "where": "자료 사진 · 목포",
+          "cuts": [
+            {
+              "image": "File:Mokpo-Yeongsan River.jpg",
+              "where": "자료 사진 · 목포"
+            }
+          ]
+        },
+        {
+          "say": "1970년, 김시스터즈가 한국에 돌아와 노래합니다. 객석은 꽉 찼죠. 성공하기 전엔 오지 말라던 그 사람만 없었습니다.",
+          "image": "File:Sigongkwan, Seoul, 1957.jpg",
+          "where": "1957년 서울 시공관",
+          "cuts": [
+            {
+              "image": "File:Gayageum Traditional Musician, Seoul.jpg",
+              "where": "자료 사진 · 가야금",
+              "at": "50% 20%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "세 자매의 비밀",
+      "lines": [
+        {
+          "say": "이제 처음의 비밀로 돌아갈 차례입니다. 이 셋은 왜 세 자매가 아니었을까요?",
+          "image": "File:Neon Museum, Star Banquet DSC02205 (42969907481).jpg",
+          "where": "라스베이거스의 옛 간판들",
+          "cuts": [
+            {
+              "image": "File:Las Vegas 2009 14 - panoramio.jpg",
+              "where": "라스베이거스의 옛 간판들"
+            }
+          ]
+        },
+        {
+          "say": "막내 민자의 본명은 이향. 이난영의 딸이 아니라, 오빠의 딸이었습니다. 그러니까 사촌이었죠.",
+          "image": "File:Whashin Department Store around early 1940s.jpg",
+          "where": "1940년대 서울 화신백화점",
+          "cuts": [
+            {
+              "image": "File:First Street of Honmachi Keijo Korea 1930s.png",
+              "where": "1930년대 서울"
+            }
+          ],
+          "punch": "사촌이었다",
+          "punchAt": "사촌"
+        },
+        {
+          "say": "이난영은 조카를 딸로 들이고 이름을 바꿨습니다. 무대에는 자매로 세웠고요.",
+          "image": "File:Meijiza, Keijo, 1938.jpg",
+          "where": "1938년 서울의 극장"
+        },
+        {
+          "say": "막내는 훗날 이렇게 말합니다. 고모가 그렇게 하길 원했다. 하지만 우리는 정말 자매처럼 느꼈다.",
+          "image": "File:Korea-Janggu-01.jpg",
+          "where": "자료 사진 · 장구",
+          "cuts": [
+            {
+              "image": "File:Dr. Kims poliklinikk (1952) (15385420373).jpg",
+              "where": "자료 사진 · 전쟁 무렵의 한국",
+              "at": "50% 5%"
+            }
+          ]
+        },
+        {
+          "say": "어머니가 늘 하던 경고가 있었습니다. 남자를 만나면, 그날로 가수는 끝난다.",
+          "image": "File:Binion'sHorseshoe-LasVegas.jpg",
+          "where": "자료 사진 · 라스베이거스의 밤",
+          "punch": "가수는 끝난다",
+          "punchAt": "가수는"
+        },
+        {
+          "say": "1967년, 셋은 모두 결혼합니다. 그리고 어머니의 말은 맞았습니다.",
+          "image": "File:Las Vegas Hilton 1970s.jpg",
+          "where": "라스베이거스 · 1970년대",
+          "cuts": [
+            {
+              "image": "File:Las Vegas (36618845825).jpg",
+              "where": "라스베이거스의 옛 간판들"
+            }
+          ],
+          "step": 5
+        },
+        {
+          "say": "다툼이 늘었고, 1970년대 초에 막내가 팀을 떠났습니다.",
+          "image": "File:Neon Museum, Stardust DSC02171 (41159614150).jpg",
+          "where": "라스베이거스의 옛 간판들",
+          "cuts": [
+            {
+              "image": "File:Las Vegas 2009 13 - panoramio.jpg",
+              "where": "라스베이거스의 옛 간판들"
+            }
+          ]
+        },
+        {
+          "say": "애자는 1987년에 세상을 떠났습니다. 막내는 남편의 나라 헝가리로 갔고, 숙자와는 연락이 끊겼다고 했죠.",
+          "image": "File:Andrássy út 32, Budapest 2026 (1).jpg",
+          "where": "헝가리 부다페스트",
+          "cuts": [
+            {
+              "image": "File:The Kim sisters with their drummer Leonard Espositio and Frank Sinatra (color retouch).jpg",
+              "where": "김시스터즈와 프랭크 시나트라",
+              "at": "50% 0%"
+            }
+          ]
+        },
+        {
+          "say": "막내에게 후회를 묻자, 히트곡 하나를 남기지 못한 것이라고 했습니다. 음반은 영원히 남으니까요.",
+          "image": "File:Adrian Korte 2016 (Unsplash).jpg",
+          "where": "자료 사진 · 음반",
+          "cuts": [
+            {
+              "image": "File:Close-up of phonograph turntable.jpg",
+              "where": "자료 사진 · 음반"
+            }
+          ],
+          "punch": "히트곡 하나",
+          "punchAt": "히트곡"
+        },
+        {
+          "say": "그럼 처음 질문의 답은 무엇일까요? 영어도 모르는 셋은 어떻게 라스베이거스를 사로잡았을까.",
+          "image": "File:Las Vegas (36618837215).jpg",
+          "where": "라스베이거스의 옛 간판들",
+          "cuts": [
+            {
+              "image": "File:2012.10.05.175945 Welcome sign Las Vegas Nevada.jpg",
+              "where": "라스베이거스 입구 간판"
+            }
+          ]
+        },
+        {
+          "say": "재능이었습니다. 하지만 시작은 꿈이 아니라 쌀이었습니다. 그 노래가 곧 온 가족의 밥이었으니까요.",
+          "image": "File:Korean War - 60th Anniversary Photo Archive - Scene of Seoul after the recapture of Seoul (Flickr id 14757892683).jpg",
+          "where": "1950년 서울",
+          "cuts": [
+            {
+              "image": "File:North Korean refugees use anything that will float to evacuate Hungnam. Here they jam the decks of a South Korean... - NARA - 520782.tif",
+              "where": "자료 사진 · 1950년 피란민"
+            }
+          ],
+          "punch": "꿈이 아니라 쌀",
+          "punchAt": "꿈이"
+        },
+        {
+          "say": "그 노래 덕분에 미국에 자리 잡은 식구가 마흔 명이 넘는다고 합니다.",
+          "image": "File:Las Vegas 2010 01 - panoramio.jpg",
+          "where": "라스베이거스 입구 간판",
+          "at": "70% 40%",
+          "cuts": [
+            {
+              "image": "File:Stairwell Boeing377.jpg",
+              "where": "자료 사진 · 1950년대 여객기"
+            }
+          ]
+        },
+        {
+          "say": "뜻은 몰랐지만, 왜 불러야 하는지는 누구보다 잘 알았던 겁니다.",
+          "image": "File:The Neon Museum (35559941252).jpg",
+          "where": "라스베이거스의 옛 간판들"
+        }
+      ]
+    }
+  ]
+}
