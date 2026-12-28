@@ -1,0 +1,1318 @@
+{
+  "title": "문무왕의 바다 무덤 속에는 무엇이 있을까? 답은 빨래판에 새겨져 있었다",
+  "hook": "삼국을 통일한 문무왕은 바닷속에 묻혔다고 합니다. 그런데 그 무덤을 들여다보니, 아무것도 나오지 않았습니다.",
+  "ask": "여러분이라면 어느 쪽을 고르시겠어요? 언덕만 한 무덤일까요, 바다일까요?",
+  "cover": {
+    "photo": "File:Korea-Gyeongju-Daewangam-01.jpg",
+    "at": "top",
+    "big": ["왕의 무덤이 비었다?"],
+    "small": "문무왕은 어디로 갔을까?"
+  },
+  "ladder": {
+    "title": "사라진 왕을 찾아서",
+    "colors": ["#22333d", "#070d12"],
+    "steps": [
+      {
+        "value": "660년",
+        "label": "침 뱉은 왕자",
+        "level": 0
+      },
+      {
+        "value": "674년",
+        "label": "동생이 왕",
+        "level": 0.12
+      },
+      {
+        "value": "681년",
+        "label": "이상한 유언",
+        "level": 0.25
+      },
+      {
+        "value": "1796년",
+        "label": "밭에서 나온 돌",
+        "level": 0.5
+      },
+      {
+        "value": "1967년",
+        "label": "바다 무덤",
+        "level": 0.7
+      },
+      {
+        "value": "2003년",
+        "label": "레이더",
+        "level": 0.85
+      },
+      {
+        "value": "2009년",
+        "label": "빨래판",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "국사편찬위원회: 경주 문무왕릉비 판독과 번역",
+      "url": "https://db.history.go.kr/id/gskh_005_0010_0020_0030"
+    },
+    {
+      "title": "손호웅·김성범: 문무대왕 수중릉에 대한 지질공학적 연구 (2003년)",
+      "url": "https://koreascience.kr/article/JAKO200310102441651.pub?lang=en"
+    },
+    {
+      "title": "한국민족문화대백과: 경주 문무대왕릉",
+      "url": "https://encykorea.aks.ac.kr/Article/E0019470"
+    },
+    {
+      "title": "한국민족문화대백과: 문무왕릉비",
+      "url": "https://encykorea.aks.ac.kr/Article/E0019474"
+    },
+    {
+      "title": "위키백과: 문무왕 (삼국사기·삼국유사 기사와 연구 정리)",
+      "url": "https://ko.wikipedia.org/wiki/문무왕"
+    },
+    {
+      "title": "한국일보: 문무왕릉비 잃어버린 조각 (2009년)",
+      "url": "https://www.hankookilbo.com/news/article/200909040029631762"
+    },
+    {
+      "title": "경향신문: 문무왕릉비 상단부 (2009년)",
+      "url": "https://www.khan.co.kr/article/200909031812395"
+    },
+    {
+      "title": "울산신문: 빨랫돌과 문무왕릉비 (2009년)",
+      "url": "https://www.ulsanpress.net/news/articleView.html?idxno=3846"
+    },
+    {
+      "title": "경북매일: 용이 된 신라 문무왕 (2023년)",
+      "url": "https://kbmaeil.com/article/202308280370424"
+    },
+    {
+      "title": "경주시: 문무대왕릉",
+      "url": "https://www.gyeongju.go.kr/kingmunmu/page.do?mnu_uid=4295"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "바다 위의 무덤",
+      "lines": [
+        {
+          "say": "경주 앞바다, 모래사장에서 걸어서 3분이면 닿을 거리에 바위섬이 하나 있습니다. 삼국을 통일한 왕, 문무왕의 무덤입니다.",
+          "image": "File:Korea-Gyeongju-Daewangam-01.jpg",
+          "where": "경주 앞바다 대왕암",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Daewangam-03.jpg",
+              "where": "경주 앞바다 대왕암",
+              "at": "80% 30%"
+            }
+          ],
+          "punch": "왕의 무덤?",
+          "punchAt": "문무왕의"
+        },
+        {
+          "say": "사람들은 믿었습니다. 저 바위 한가운데, 물속에 잠긴 큰 돌 밑에 왕의 유골이 있다고요.",
+          "image": "File:Korea-Gyeongju-Daewangam-02.jpg",
+          "where": "경주 앞바다 대왕암",
+          "cuts": [
+            {
+              "image": "File:Clouds Sea (122805477).jpeg",
+              "where": "자료 사진 · 바다와 바위"
+            }
+          ],
+          "punch": "돌 밑에 유골이?",
+          "punchAt": "왕의 유골"
+        },
+        {
+          "say": "그래서 정말로 들여다봤습니다. 그런데 아무것도 없었습니다.",
+          "image": "File:Using ground-penetrating radar - Flickr - The Official CTBTO Photostream.jpg",
+          "where": "자료 사진 · 땅속 레이더",
+          "cuts": [
+            {
+              "image": "File:LINE21.jpg",
+              "where": "자료 사진 · 땅속 레이더 화면"
+            }
+          ],
+          "punch": "아무것도 없었다",
+          "punchAt": "아무것도"
+        },
+        {
+          "say": "그럼 왕은 어디로 갔을까요? 답은 엉뚱한 곳에 있었습니다. 어느 가정집 마당의 빨래판입니다.",
+          "image": "File:@dailyshoot- 2011-04-21- Make a photograph that features water today. -ds522 (5641800231).jpg",
+          "where": "자료 사진 · 수도꼭지",
+          "cuts": [
+            {
+              "image": "File:Lavabo in pietra per lavare i panni.JPG",
+              "where": "자료 사진 · 빨래판"
+            }
+          ],
+          "punch": "빨래판?",
+          "punchAt": "빨래판"
+        },
+        {
+          "say": "농담이 아닙니다. 그 집 사람들은 왕의 비석 위에서 빨래를 하고 있었습니다.",
+          "image": "File:Handen van een vrouw bezig met wassen met een wasbord, Bestanddeelnr 252-0505.jpg",
+          "where": "자료 사진 · 빨래판",
+          "cuts": [
+            {
+              "image": "File:Handen van een vrouw bezig met wassen met een wasbord, Bestanddeelnr 252-0506.jpg",
+              "where": "자료 사진 · 빨래판"
+            }
+          ],
+          "punch": "왕의 비석 위에서",
+          "punchAt": "왕의 비석"
+        },
+        {
+          "say": "오늘은 사라진 왕을 찾아갑니다. 가는 길에 포로의 얼굴에 침을 뱉는 왕자를 만나고,",
+          "image": "File:Warrior three kingdoms of korea.jpg",
+          "where": "자료 사진 · 삼국 시대 무사",
+          "cuts": [
+            {
+              "image": "File:Goguryeo armor.jpg",
+              "where": "자료 사진 · 고구려 벽화의 무사"
+            }
+          ],
+          "punch": "침을 뱉는 왕자",
+          "punchAt": "침을 뱉는"
+        },
+        {
+          "say": "형의 자리를 받아 들고 돌아오는 동생도 만납니다.",
+          "image": "File:唐閻立本王會圖 卷 05.jpg",
+          "where": "자료 사진 · 당나라에 온 사신 그림",
+          "cuts": [
+            {
+              "image": "File:唐朝馬人 01.png",
+              "where": "자료 사진 · 당나라의 기마상"
+            }
+          ],
+          "punch": "형의 자리를?",
+          "punchAt": "형의 자리"
+        },
+        {
+          "say": "이 왕은 왜 무덤을 거부했을까요? 이야기는 그가 아직 왕자였던 여름에 시작됩니다.",
+          "image": "File:초등대한역사 제2편 5.jpg",
+          "where": "문무왕 · 1908년 교과서 그림",
+          "at": "50% 25%",
+          "cuts": [
+            {
+              "image": "File:Gyeongju National Park, Korea - panoramio - gary4now.jpg",
+              "where": "경주 대릉원"
+            }
+          ],
+          "punch": "왜 무덤을 거부했나",
+          "punchAt": "왜 무덤을"
+        }
+      ]
+    },
+    {
+      "title": "말 앞에 꿇은 왕자",
+      "lines": [
+        {
+          "say": "660년 여름입니다. 신라의 태자 법민이 배 100척을 이끌고 서해로 나갑니다. 훗날의 문무왕이죠.",
+          "image": "File:East Sea BMNG Jan.png",
+          "where": "동해와 한반도",
+          "cuts": [
+            {
+              "image": "File:Cruising in the eastern mangroves of Abu Dhabi.jpg",
+              "where": "자료 사진 · 해안"
+            }
+          ],
+          "step": 0
+        },
+        {
+          "say": "당나라 대군이 바다를 건너오고 있었습니다. 목표는 백제였습니다.",
+          "image": "File:Tang dynasty intractable horse (46216963525).jpg",
+          "where": "자료 사진 · 당나라의 말 조각",
+          "cuts": [
+            {
+              "image": "File:唐朝馬人 01.png",
+              "where": "자료 사진 · 당나라의 기마상"
+            }
+          ]
+        },
+        {
+          "say": "백제의 의자왕은 도성을 버리고 밤에 달아납니다. 들어간 곳이 이 산성, 지금의 공주 공산성입니다.",
+          "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress.jpg",
+          "where": "공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress (2).jpg",
+              "where": "공주 공산성"
+            }
+          ],
+          "punch": "밤에 달아났다",
+          "punchAt": "밤에"
+        },
+        {
+          "say": "도성에 남은 왕자 부여융은 문을 열고 나와 항복했습니다.",
+          "image": "File:Jinnamnu Gate Pavilion of Gongsanseong Fortress.jpg",
+          "where": "공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Buyeo 198.JPG",
+              "where": "부여 부소산성"
+            }
+          ]
+        },
+        {
+          "say": "법민은 그를 말 앞에 꿇어앉힙니다. 그리고 얼굴에 침을 뱉습니다.",
+          "image": "File:Goguryeo armor.jpg",
+          "where": "자료 사진 · 고구려 벽화의 무사",
+          "cuts": [
+            {
+              "image": "File:Three kingdom swords.jpg",
+              "where": "자료 사진 · 삼국 시대의 칼"
+            }
+          ],
+          "punch": "얼굴에 침을",
+          "punchAt": "얼굴에 침"
+        },
+        {
+          "say": "잠깐, 이긴 쪽의 태자가 왜 이렇게까지 했을까요? 삼국사기는 그가 한 말을 남겨 두었습니다.",
+          "image": "File:Samguk.JPG",
+          "where": "삼국사기",
+          "cuts": [
+            {
+              "image": "File:Warrior three kingdoms of korea.jpg",
+              "where": "자료 사진 · 삼국 시대 무사"
+            }
+          ]
+        },
+        {
+          "say": "네 아비가 내 누이를 억울하게 죽여 옥 안에 묻었다. 그 일로 나는 20년 동안 마음이 아팠다.",
+          "image": "File:Underground Refrigeration Cellar at Gongsanseong Fortress (2).jpg",
+          "where": "자료 사진 · 쇠창살",
+          "cuts": [
+            {
+              "image": "File:Korea-Proto.3.Kingdoms-Swords-01.jpg",
+              "where": "자료 사진 · 옛 칼"
+            }
+          ],
+          "punch": "네 아비가 내 누이를",
+          "punchAt": "네 아비가"
+        },
+        {
+          "say": "이제 네 목숨은 내 손에 있다. 부여융은 땅에 엎드려 아무 말도 하지 못했습니다.",
+          "image": "File:Korea-Baekje-sword-01.jpg",
+          "where": "백제의 칼",
+          "cuts": [
+            {
+              "image": "File:Jinnamnu Gate Pavilion of Gongsanseong Fortress (2).jpg",
+              "where": "공주 공산성"
+            }
+          ],
+          "punch": "한마디도 못 했다",
+          "punchAt": "아무 말도"
+        },
+        {
+          "say": "복수는 끝났습니다. 그런데 이듬해 아버지가 숨지고, 법민은 왕이 됩니다. 진짜 싸움은 그때부터였습니다.",
+          "image": "File:King Tae-Jong's Tomb 01.jpg",
+          "where": "경주 태종무열왕릉",
+          "cuts": [
+            {
+              "image": "File:Iloveconor.com4.jpg",
+              "where": "금관 · 신라"
+            }
+          ],
+          "punch": "진짜는 이제부터",
+          "punchAt": "진짜 싸움은"
+        }
+      ]
+    },
+    {
+      "title": "동생이 왕이 되어 온다",
+      "lines": [
+        {
+          "say": "668년, 고구려까지 무너집니다. 이제 평화가 올 차례였죠.",
+          "image": "File:Goguryeo tomb mural.jpg",
+          "where": "고구려 벽화",
+          "cuts": [
+            {
+              "image": "File:Goguryeo-Gakjeochong-Ssireumdo-01.jpg",
+              "where": "고구려 벽화"
+            }
+          ]
+        },
+        {
+          "say": "그런데 당나라 군대가 돌아가지 않습니다. 백제 땅도, 고구려 땅도, 신라까지도 다스리려 했습니다.",
+          "image": "File:Mogao Cave 217.jpg",
+          "where": "자료 사진 · 당나라 때 벽화",
+          "cuts": [
+            {
+              "image": "File:East Sea BMNG Jan.png",
+              "where": "동해와 한반도"
+            }
+          ],
+          "punch": "안 돌아간다",
+          "punchAt": "돌아가지 않습니다"
+        },
+        {
+          "say": "어제의 동맹이 적이 됐습니다. 문무왕은 세상에서 가장 큰 나라와 싸우기로 합니다.",
+          "image": "File:Gyeongju Busanseong South Gate.jpg",
+          "where": "문무왕 때 쌓은 경주 부산성",
+          "at": "50% 60%",
+          "cuts": [
+            {
+              "image": "File:Iron Swords with Ring Pommel 고리자루칼.jpg",
+              "where": "신라의 칼"
+            }
+          ],
+          "punch": "동맹이 적으로",
+          "punchAt": "적이 됐습니다"
+        },
+        {
+          "say": "화가 난 당나라 황제는 기막힌 수를 둡니다. 674년, 문무왕의 자리를 빼앗아 다른 사람에게 줍니다.",
+          "image": "File:唐閻立本王會圖 卷 05.jpg",
+          "where": "자료 사진 · 당나라에 온 사신 그림",
+          "cuts": [
+            {
+              "image": "File:Sui or Tang Pottery House & Roof Tiles.jpg",
+              "where": "자료 사진 · 당나라 때 집 모형"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "say": "그 사람은 당나라에 머물던 문무왕의 친동생, 김인문이었습니다.",
+          "image": "File:고구려벽화덕흥군.jpg",
+          "where": "자료 사진 · 고구려 벽화의 사람들",
+          "cuts": [
+            {
+              "image": "File:Sculpture of tortoises.jpg",
+              "where": "국립경주박물관"
+            }
+          ],
+          "punch": "친동생이었다",
+          "punchAt": "친동생"
+        },
+        {
+          "say": "형을 치러 가는 군대와 함께, 동생이 새 왕이 되어 돌아온다는 겁니다. 이런 전쟁이 또 있을까요?",
+          "image": "File:Tang dynasty intractable horse (46216963525).jpg",
+          "where": "자료 사진 · 당나라의 말 조각",
+          "cuts": [
+            {
+              "image": "File:Vajrapani figure NMK Bongwan 11962a.jpg",
+              "where": "자료 사진 · 신장 조각",
+              "at": "50% 20%"
+            }
+          ],
+          "punch": "형을 치러 온다",
+          "punchAt": "형을 치러"
+        },
+        {
+          "say": "문무왕은 고개를 숙입니다. 사신을 보내 용서를 빌죠. 동생은 오던 길에 당나라로 되돌아갑니다.",
+          "image": "File:Korea-Gyeongju-Anapji Pond-05.jpg",
+          "where": "경주 동궁과 월지",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Anapji Pond-04.jpg",
+              "where": "경주 동궁과 월지"
+            }
+          ],
+          "punch": "용서를 빈다?",
+          "punchAt": "용서를 빌죠"
+        },
+        {
+          "say": "그런데 빌면서도 땅은 한 뼘도 내놓지 않았습니다. 성을 쌓고 군대를 보냈습니다.",
+          "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress (4).jpg",
+          "where": "공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress (3).jpg",
+              "where": "공주 공산성"
+            }
+          ],
+          "punch": "땅은 못 준다",
+          "punchAt": "한 뼘도"
+        },
+        {
+          "say": "그리고 676년 겨울 바다에서, 신라의 배들은 첫 싸움에 지고도 다시 나아가 끝내 이깁니다.",
+          "image": "File:2025 (challenge No. 1- old unpublished pics) - Day 223 -Braking waves, Ponta do Sol, Madeira, Portugal 2013 (54714646037).jpg",
+          "where": "자료 사진 · 겨울 바다",
+          "cuts": [
+            {
+              "image": "File:2026 (365 Challenge) - Day 39 - Breaking waves, Ponta do Sol, Madeira, Portugal 2013 (55084088971).jpg",
+              "where": "자료 사진 · 겨울 바다"
+            }
+          ],
+          "punch": "끝내 이겼다",
+          "punchAt": "끝내 이깁니다"
+        },
+        {
+          "say": "당나라 군대는 물러났습니다. 스물한 해 동안 왕으로 산 그에게, 남은 시간은 다섯 해가 채 안 됐습니다.",
+          "image": "File:Hwangnyongsa Temple Site 01.JPG",
+          "where": "경주 황룡사 터",
+          "cuts": [
+            {
+              "image": "File:Hwangnyongsa Temple Site 02.JPG",
+              "where": "경주 황룡사 터"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "무덤은 필요 없다",
+      "lines": [
+        {
+          "say": "681년 7월, 왕이 눈을 감습니다. 그리고 신하들은 이상한 유언을 받아 듭니다.",
+          "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2687.jpg",
+          "where": "경주 동궁과 월지",
+          "cuts": [
+            {
+              "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2690.jpg",
+              "where": "경주 동궁과 월지"
+            }
+          ],
+          "step": 2
+        },
+        {
+          "say": "신라의 왕은 죽으면 산이 됩니다. 경주 시내에 솟은 저 언덕들이 전부 무덤이죠.",
+          "image": "File:Gyeongju, South Korea Gjt0001.jpg",
+          "where": "경주 대릉원",
+          "cuts": [
+            {
+              "image": "File:Daereungwon Tomb Complex.jpg",
+              "where": "경주 대릉원"
+            }
+          ],
+          "punch": "저게 다 무덤",
+          "punchAt": "전부 무덤"
+        },
+        {
+          "say": "문무왕보다 앞서 살았던 왕들은 대개 저렇게 묻혔습니다.",
+          "image": "File:RoyalTombKingNaemul061224.jpg",
+          "where": "경주 내물왕릉",
+          "cuts": [
+            {
+              "image": "File:RoyalTombKingMichu061224.jpg",
+              "where": "경주 미추왕릉"
+            }
+          ]
+        },
+        {
+          "say": "그런데 문무왕의 비석에는 이런 뜻의 글이 새겨져 있습니다.",
+          "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress (4).jpg",
+          "where": "자료 사진 · 공산성 천장의 용",
+          "cuts": [
+            {
+              "image": "File:Steles at Gongsanseong Fortress.jpg",
+              "where": "자료 사진 · 공주의 비석들"
+            }
+          ]
+        },
+        {
+          "say": "세월이 가면 목동들이 그 위에서 노래하고, 여우가 그 옆에 굴을 팔 것이다.",
+          "image": "File:Gyeongjn Bulguksa, - South Korea.jpg",
+          "where": "경주의 옛 무덤",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Daeneungwon-Tumuli Park-01.jpg",
+              "where": "경주 대릉원"
+            }
+          ],
+          "punch": "여우가 굴을 판다",
+          "punchAt": "여우가"
+        },
+        {
+          "say": "평생 땅을 넓힌 왕이, 큰 무덤이 얼마나 덧없는지 알고 있었던 겁니다.",
+          "image": "File:Tumuli Park, Gyeongju, South Korea (3165750745).jpg",
+          "where": "경주 대릉원",
+          "cuts": [
+            {
+              "image": "File:Tumuli Park, Gyeongju, South Korea (3166484782).jpg",
+              "where": "경주 대릉원"
+            }
+          ],
+          "punch": "덧없다",
+          "punchAt": "덧없는지"
+        },
+        {
+          "say": "그래서 명령합니다. 내가 죽고 열흘이 지나면, 불로 태워라. 장례는 검소하게 하라.",
+          "image": "File:Bhogi Festival Bon Fire 1.jpg",
+          "where": "자료 사진 · 불",
+          "cuts": [
+            {
+              "image": "File:Bonfire (32051349026).jpg",
+              "where": "자료 사진 · 불"
+            }
+          ],
+          "punch": "불로 태워라",
+          "punchAt": "불로 태워라"
+        },
+        {
+          "say": "화장은 불교의 방식이었습니다. 신라 왕 가운데 화장해서 동해에 장사 지낸 사람은 그가 처음으로 꼽힙니다.",
+          "image": "File:Bulguksa Temple, Gyeong Ju.jpg",
+          "where": "경주 불국사",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Seokguram-Buddha statue-01.jpg",
+              "where": "경주 석굴암",
+              "at": "50% 25%"
+            }
+          ],
+          "punch": "왕으로는 처음",
+          "punchAt": "처음으로"
+        },
+        {
+          "say": "유언에는 이런 말도 있습니다. 꼭 필요하지 않은 세금은 없애고, 불편한 법은 고쳐라.",
+          "image": "File:Doorkijkje bij Kyong-ju, NG-2009-136-35.jpg",
+          "where": "1950년대 경주",
+          "at": "50% 100%",
+          "cuts": [
+            {
+              "image": "File:1952년 여름 경주 토함산과 불국사 주변 마을.jpg",
+              "where": "1952년 경주"
+            }
+          ],
+          "punch": "세금은 없애라",
+          "punchAt": "세금은"
+        },
+        {
+          "say": "마지막 순간까지 남은 사람들을 걱정한 거죠. 그런데 그가 정말 걱정한 건 따로 있었습니다.",
+          "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2691.jpg",
+          "where": "경주 동궁과 월지",
+          "cuts": [
+            {
+              "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2688.jpg",
+              "where": "경주 동궁과 월지"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "짐승이 되어도 좋다",
+      "lines": [
+        {
+          "say": "삼국유사에는 왕과 스님이 나눈 이야기가 실려 있습니다. 왕이 말합니다.",
+          "image": "File:Memorabilia of the Three Kingdoms in museum.jpg",
+          "where": "삼국유사",
+          "cuts": [
+            {
+              "image": "File:BulguksaTemple001.jpg",
+              "where": "경주 불국사"
+            }
+          ]
+        },
+        {
+          "say": "나는 죽어서 나라를 지키는 큰 용이 되겠소.",
+          "image": "File:청룡 조선고적도보.jpg",
+          "where": "고구려 벽화의 청룡",
+          "cuts": [
+            {
+              "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress (2).jpg",
+              "where": "자료 사진 · 공산성 천장의 용"
+            }
+          ],
+          "punch": "용이 되겠소",
+          "punchAt": "큰 용이"
+        },
+        {
+          "say": "스님이 깜짝 놀랍니다. 용이라 해도 결국 짐승인데, 어찌 짐승으로 태어나려 하십니까?",
+          "image": "File:Korea-Andong-Gwangheungsa-Dancheong-03.jpg",
+          "where": "자료 사진 · 절의 용 그림",
+          "cuts": [
+            {
+              "image": "File:Gyeongbokgung, Seoul - Gyeongbokgung3329.jpg",
+              "where": "자료 사진 · 경복궁의 용 그림"
+            }
+          ],
+          "punch": "용도 짐승인데요?",
+          "punchAt": "결국 짐승"
+        },
+        {
+          "say": "왕의 대답은 이랬습니다. 세상의 영화는 싫어진 지 오래요. 짐승이 된다 해도 내 뜻에 꼭 맞소.",
+          "image": "File:Dragon And Tiger Korean Lantern Festival (175427785).jpeg",
+          "where": "자료 사진 · 용 등불",
+          "cuts": [
+            {
+              "image": "File:금동 용머리 모양 처마 끝 장식과 작은 종 고려-金銅龍頭吐首風鐸 高麗-Rafter finial in the shape of a dragon’s head and wind chime MET h1 1999.263ab.jpg",
+              "where": "자료 사진 · 고려의 용머리 장식"
+            }
+          ],
+          "punch": "내 뜻에 꼭 맞소",
+          "punchAt": "내 뜻에"
+        },
+        {
+          "say": "신하들은 왕을 화장하고, 동해 어귀의 큰 바위 위에서 장사를 지냈습니다. 사람들은 왕이 용이 되었다고 했죠.",
+          "image": "File:Amour bay. Vladivostok. Primorye. Russia. Амурский залив. Владивосток. Приморский край. Россия - panoramio.jpg",
+          "where": "자료 사진 · 바닷가",
+          "cuts": [
+            {
+              "image": "File:Back wash.jpg",
+              "where": "자료 사진 · 바다"
+            }
+          ]
+        },
+        {
+          "say": "이 이야기를 가장 믿고 싶었던 사람은 아들이었을 겁니다. 새 왕은 바다 가까이에 절을 짓습니다. 감은사입니다.",
+          "image": "File:Korea-Gyeongju-Gameunsa temple pagodas-01.jpg",
+          "where": "경주 감은사 터",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Gameunsa temple pagoda-01.jpg",
+              "where": "경주 감은사 터",
+              "at": "50% 30%"
+            }
+          ]
+        },
+        {
+          "say": "그런데 이 절의 바닥이 이상합니다. 법당 밑이 텅 비어 있습니다.",
+          "image": "File:Korea-Gyeongju-Gameunsa temple site remains-01.jpg",
+          "where": "경주 감은사 터",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Gameunsa temple site remains-02.jpg",
+              "where": "경주 감은사 터"
+            }
+          ],
+          "punch": "밑이 비어 있다",
+          "punchAt": "텅 비어"
+        },
+        {
+          "say": "무릎 높이쯤 되는 빈 공간이죠. 삼국유사는 그 이유를 이렇게 전합니다. 용이 된 아버지가 들어와 쉬라고.",
+          "image": "File:Korea-Gyeongju-Gameunsa temple site remains-02.jpg",
+          "where": "경주 감은사 터",
+          "cuts": [
+            {
+              "image": "File:Temple Pillar (242518603).jpeg",
+              "where": "경주 감은사 터"
+            }
+          ],
+          "punch": "아버지 쉬라고",
+          "punchAt": "들어와 쉬라고"
+        },
+        {
+          "say": "전설 속의 구멍이 정말로 땅에 남아 있는 겁니다. 그럼 바위 밑의 무덤도 진짜일까요?",
+          "image": "File:Korea-Gyeongju-Gameunsa temple pagoda-02.jpg",
+          "where": "경주 감은사 터",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Daewangam-04.jpg",
+              "where": "대왕암 앞 바닷가"
+            }
+          ],
+          "punch": "그럼 무덤도?",
+          "punchAt": "그럼 바위"
+        }
+      ]
+    },
+    {
+      "title": "밭에서 나온 왕",
+      "lines": [
+        {
+          "say": "그 전에 먼저 봐 둘 물건이 있습니다. 아들은 아버지의 비석을 세웠습니다. 천 자가 훌쩍 넘는 글을 새겼죠.",
+          "image": "File:Monuments at Geumseoru Gate Pavilion.jpg",
+          "where": "자료 사진 · 공주의 비석들",
+          "cuts": [
+            {
+              "image": "File:Hapcheon jukjukbi close.jpg",
+              "where": "자료 사진 · 신라의 비석 · 합천"
+            }
+          ],
+          "punch": "이걸 기억하세요",
+          "punchAt": "먼저 봐 둘"
+        },
+        {
+          "say": "거기에 왕의 마지막도 적혀 있었습니다. 그런데 비석이 사라집니다. 언제, 누가 깼는지도 모릅니다.",
+          "image": "File:Monuments at Geumseoru Gate Pavilion (2).jpg",
+          "where": "자료 사진 · 공주의 비석들",
+          "cuts": [
+            {
+              "image": "File:Namsan (Gyeongju) 01.JPG",
+              "where": "경주 남산"
+            }
+          ],
+          "punch": "비석이 사라졌다",
+          "punchAt": "비석이 사라집니다"
+        },
+        {
+          "say": "천 년도 더 지난 조선 시대, 경주를 다스리러 온 홍양호가 비석을 찾아 나섭니다. 끝내 못 찾았죠.",
+          "image": "File:Tapgok Valley 01.jpg",
+          "where": "경주 남산 숲길",
+          "cuts": [
+            {
+              "image": "File:Tapgok Valley 02.jpg",
+              "where": "경주 남산 계곡"
+            }
+          ]
+        },
+        {
+          "say": "그가 경주를 떠나고 한참 뒤인 1796년. 한 농부가 밭을 갈다가 쟁기 끝에 무언가 걸립니다.",
+          "image": "File:Cuba - Primitive plow.jpg",
+          "where": "자료 사진 · 밭갈이",
+          "cuts": [
+            {
+              "image": "File:Farmer (432832496).jpg",
+              "where": "자료 사진 · 밭갈이"
+            }
+          ],
+          "step": 3
+        },
+        {
+          "say": "글자가 새겨진 돌이었습니다. 문무왕의 비석이었죠. 그것도 깨진 조각이었습니다.",
+          "image": "File:Inscribed Stone (14177485913).jpg",
+          "where": "자료 사진 · 글자가 새겨진 돌",
+          "cuts": [
+            {
+              "image": "File:고구려 평양성 석편.jpg",
+              "where": "자료 사진 · 글자가 새겨진 돌"
+            }
+          ],
+          "punch": "왕의 비석이었다",
+          "punchAt": "문무왕의"
+        },
+        {
+          "say": "스무 해쯤 뒤에는 추사 김정희가 직접 경주로 옵니다. 밭둑에 쌓인 돌 사이를 뒤지고, 풀숲을 헤칩니다.",
+          "image": "File:KimJeong-hui.jpg",
+          "where": "추사 김정희",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:Najeong 01.JPG",
+              "where": "경주 표암"
+            }
+          ],
+          "punch": "추사가 직접",
+          "punchAt": "추사 김정희"
+        },
+        {
+          "say": "그리고 두 조각을 다 찾아냅니다. 추사답죠? 글씨를 종이에 떠 낸 탁본은 청나라까지 건너갑니다.",
+          "image": "File:Chusa-Silsa gusijang.jpg",
+          "where": "추사의 글씨",
+          "cuts": [
+            {
+              "image": "File:Chusa-Susik.deukgyek-Nanmaengcheob.jpg",
+              "where": "추사의 난초"
+            }
+          ],
+          "punch": "둘 다 찾았다",
+          "punchAt": "두 조각을"
+        },
+        {
+          "say": "그런데 말입니다. 이 돌이 또 사라집니다. 이번에는 아무도 어디로 갔는지 몰랐습니다.",
+          "image": "File:Gyeongju Pyoam 01.JPG",
+          "where": "경주 표암",
+          "cuts": [
+            {
+              "image": "File:Gyeongju National Park, Korea - panoramio.jpg",
+              "where": "경주의 가을 들판"
+            }
+          ],
+          "punch": "또 사라졌다",
+          "punchAt": "또 사라집니다"
+        },
+        {
+          "say": "왕의 비석은 그렇게 잊혔습니다. 남은 건 바다의 바위뿐이었죠.",
+          "image": "File:Korea-Gyeongju-Daewangam-04.jpg",
+          "where": "대왕암 앞 바닷가",
+          "cuts": [
+            {
+              "image": "File:Atsutaku Morai, Ishikari, Hokkaido Prefecture 061-3523, Japan - panoramio.jpg",
+              "where": "자료 사진 · 바다"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "바위에 오른 학자들",
+      "lines": [
+        {
+          "say": "1967년, 학자들이 배를 타고 그 바위에 오릅니다. 눈앞의 모습은 놀라웠습니다.",
+          "image": "File:Korea-Gyeongju-Gampo Port-Ships-01.jpg",
+          "where": "경주 감포항",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Gampo Port-Fishermen-01.jpg",
+              "where": "경주 감포항"
+            }
+          ],
+          "step": 4
+        },
+        {
+          "say": "바위 안쪽이 파여 작은 못이 되어 있었습니다. 물길은 동서남북으로 나 있었죠.",
+          "image": "File:Clouds Sea (122805477).jpeg",
+          "where": "자료 사진 · 바다와 바위",
+          "cuts": [
+            {
+              "image": "File:Cloud shadows on the sea.jpg",
+              "where": "자료 사진 · 동해 위의 구름"
+            }
+          ],
+          "punch": "안에 못이 있다",
+          "punchAt": "작은 못"
+        },
+        {
+          "say": "밖에서는 큰 파도가 치는데, 안쪽의 물은 잔잔합니다.",
+          "image": "File:2026 (365 Challenge) - Day 79 - Stormy weather Ponta do Sol, Madeira, Portugal 2013 (55157956409).jpg",
+          "where": "자료 사진 · 파도",
+          "cuts": [
+            {
+              "image": "File:2024 (challenge No. 1- old unpublished pics) - Day 275 - Breaking wave, Ponta do sol Madeira, Portugal 2013 (54036870171).jpg",
+              "where": "자료 사진 · 파도"
+            }
+          ],
+          "punch": "안은 잔잔하다",
+          "punchAt": "잔잔합니다"
+        },
+        {
+          "say": "그 물속 한가운데에 큰 돌이 누워 있었습니다. 무게는 약 20톤, 승용차 열세 대쯤입니다.",
+          "image": "File:Austin Schmid 2015-10-23 (Unsplash).jpg",
+          "where": "자료 사진 · 물결",
+          "cuts": [
+            {
+              "image": "File:Bulguksa, Gyeongju, South Korea (3184873966).jpg",
+              "where": "자료 사진 · 돌"
+            }
+          ],
+          "punch": "승용차 열세 대",
+          "punchAt": "승용차"
+        },
+        {
+          "say": "누가 봐도 뚜껑처럼 보였습니다. 그럼 그 밑에는 당연히, 왕이 있어야 했죠.",
+          "image": "File:Korea-Gyeongju-Seokguram-Outside view-05.jpg",
+          "where": "자료 사진 · 돌 뚜껑 · 석굴암",
+          "cuts": [
+            {
+              "image": "File:Baekje Ondol site.jpg",
+              "where": "자료 사진 · 돌바닥"
+            }
+          ],
+          "punch": "뚜껑이다!",
+          "punchAt": "뚜껑처럼"
+        },
+        {
+          "say": "세상에 하나뿐인 바닷속 왕릉. 그렇게 세상에 알려졌고, 바위는 그해 사적이 됩니다.",
+          "image": "File:Korea-Gyeongju-Daewangam-01.jpg",
+          "where": "경주 앞바다 대왕암",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Seokguram-10.jpg",
+              "where": "자료 사진 · 경주의 새벽"
+            }
+          ],
+          "punch": "바닷속 왕릉",
+          "punchAt": "바닷속 왕릉"
+        },
+        {
+          "say": "교과서로 배운 분도 많을 겁니다. 그런데 이상하게도, 돌 밑을 본 사람은 아무도 없었습니다.",
+          "image": "File:1953년 석굴암을 찾은 미군 병사들.jpg",
+          "where": "1950년대 경주 석굴암",
+          "cuts": [
+            {
+              "image": "File:1953년 5월 경주 석굴암 안내판.jpg",
+              "where": "1950년대 경주 석굴암"
+            }
+          ],
+          "punch": "본 사람이 없다",
+          "punchAt": "본 사람은"
+        }
+      ]
+    },
+    {
+      "title": "레이더가 본 것",
+      "lines": [
+        {
+          "say": "왕의 무덤을 함부로 파헤칠 수는 없습니다. 그래서 파지 않고 보는 방법을 씁니다. 레이더입니다.",
+          "image": "File:Ground-penetrating radar survey at Tavşanlı Höyük (Fidan 2021, Figure 4).jpg",
+          "where": "자료 사진 · 땅속 레이더",
+          "cuts": [
+            {
+              "image": "File:Ground piercing radar guides New Boston UXO crews (991551).jpeg",
+              "where": "자료 사진 · 땅속 레이더"
+            }
+          ],
+          "punch": "파지 않고 본다",
+          "punchAt": "파지 않고"
+        },
+        {
+          "say": "전파를 땅에 쏘고 돌아오는 신호를 읽습니다. 빈 곳이나 상자가 있으면 모양이 달라지죠.",
+          "image": "File:Ground Penetrating Radar (GPR) is a popular technique that is used in archeology to identiy areas of interest and potential (dcf1debf-6d1d-4557-a61f-a965091ed8a6).JPG",
+          "where": "자료 사진 · 땅속 레이더",
+          "cuts": [
+            {
+              "image": "File:LINE21.jpg",
+              "where": "자료 사진 · 땅속 레이더 화면"
+            }
+          ]
+        },
+        {
+          "say": "바위와 큰 돌 밑을 조사한 연구가 2003년 학술지에 실립니다. 결과는 한 줄로 줄일 수 있습니다.",
+          "image": "File:Radarsurvey.jpg",
+          "where": "자료 사진 · 땅속 레이더",
+          "cuts": [
+            {
+              "image": "File:Pomiary metodą elektrooporową.jpg",
+              "where": "자료 사진 · 땅속 탐사"
+            }
+          ],
+          "step": 5
+        },
+        {
+          "say": "없다. 유골을 담은 상자도, 상자를 넣을 구덩이도, 사람이 만든 어떤 시설도 찾지 못했습니다.",
+          "image": "File:Austin Schmid 2015-10-23 (Unsplash).jpg",
+          "where": "자료 사진 · 물결",
+          "cuts": [
+            {
+              "image": "File:Cloud shadows on the sea.jpg",
+              "where": "자료 사진 · 동해 위의 구름"
+            }
+          ],
+          "punch": "없다",
+          "punchAt": "없다"
+        },
+        {
+          "say": "뚜껑인 줄 알았던 돌은, 원래 그 자리에 있던 바위를 다듬은 것으로 보인다고 했습니다.",
+          "image": "File:Bulguksa, Gyeongju, South Korea (3184875364).jpg",
+          "where": "자료 사진 · 돌",
+          "cuts": [
+            {
+              "image": "File:Gyeongju Busanseong South Gate.jpg",
+              "where": "문무왕 때 쌓은 경주 부산성",
+              "at": "50% 60%"
+            }
+          ],
+          "punch": "뚜껑이 아니었다",
+          "punchAt": "뚜껑인 줄"
+        },
+        {
+          "say": "물을 빼고 살펴본 조사에서도 마찬가지였습니다. 돌방도, 함께 묻은 물건도 나오지 않았습니다.",
+          "image": "File:Cruising in the eastern mangroves of Abu Dhabi.jpg",
+          "where": "자료 사진 · 해안",
+          "cuts": [
+            {
+              "image": "File:Korea-Baekje-Muryeong-beads.jpg",
+              "where": "자료 사진 · 무덤에서 나온 장신구 · 백제"
+            }
+          ]
+        },
+        {
+          "say": "잠깐, 그럼 우리는 수십 년 동안 빈 바위에 절을 한 걸까요?",
+          "image": "File:Korea-Gyeongju-Seokguram-Visitors-01.jpg",
+          "where": "경주 석굴암 가는 길",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Seokguram-18.jpg",
+              "where": "자료 사진 · 경주 석굴암의 법당"
+            }
+          ],
+          "punch": "빈 바위였다고?",
+          "punchAt": "빈 바위"
+        },
+        {
+          "say": "연구자들은 다르게 생각했습니다. 이곳은 뼈를 묻은 자리가 아니라, 뼛가루를 뿌린 제단이라는 겁니다.",
+          "image": "File:Bhogi Festival Bon Fire 4.jpg",
+          "where": "자료 사진 · 불",
+          "cuts": [
+            {
+              "image": "File:2025 (challenge No. 1- old unpublished pics) - Day 124 - Breaking waves at dusk, Ponta do Siol, Madeira, Portugal 2013 (54500421521).jpg",
+              "where": "자료 사진 · 파도"
+            }
+          ],
+          "punch": "묻은 게 아니라",
+          "punchAt": "묻은 자리가"
+        },
+        {
+          "say": "물론 반대하는 학자도 있습니다. 물속을 제대로 발굴한 적은 아직 없으니까요.",
+          "image": "File:Pomiary magnetometrem transduktorowym.jpg",
+          "where": "자료 사진 · 땅속 탐사",
+          "cuts": [
+            {
+              "image": "File:Измерение скорости ветра.jpg",
+              "where": "자료 사진 · 물가의 조사"
+            }
+          ],
+          "punch": "아직 발굴 전",
+          "punchAt": "발굴한 적은"
+        },
+        {
+          "say": "이럴 때 필요한 건 목격자입니다. 그날을 본 사람의 기록. 바로 그 비석 말입니다.",
+          "image": "File:Steles at Gongsanseong Fortress.jpg",
+          "where": "자료 사진 · 공주의 비석들",
+          "cuts": [
+            {
+              "image": "File:Monuments at Geumseoru Gate Pavilion.jpg",
+              "where": "자료 사진 · 공주의 비석들"
+            }
+          ],
+          "punch": "목격자가 필요해",
+          "punchAt": "목격자"
+        }
+      ]
+    },
+    {
+      "title": "빨래판이 된 비석",
+      "lines": [
+        {
+          "say": "사실 한 조각은 이미 나와 있었습니다. 1961년 경주 동부동의 한 가정집에서요.",
+          "image": "File:Doorkijkje bij Kyong-ju, NG-2009-136-35.jpg",
+          "where": "1950년대 경주",
+          "at": "50% 100%",
+          "cuts": [
+            {
+              "image": "File:Baek Je Cultural Festival, Bu Yeo-Gun, South Korea - 111007 (6242029097).jpg",
+              "where": "자료 사진 · 초가집"
+            }
+          ]
+        },
+        {
+          "say": "그때 그 돌이 하던 일이 무엇이었을까요? 빨래판이었습니다.",
+          "image": "File:Mastello in legno per lavare i panni.JPG",
+          "where": "자료 사진 · 빨래판",
+          "cuts": [
+            {
+              "image": "File:Lavabo in pietra per lavare i panni.JPG",
+              "where": "자료 사진 · 빨래판"
+            }
+          ],
+          "punch": "빨래판이었다",
+          "punchAt": "빨래판이었습니다"
+        },
+        {
+          "say": "남은 한 조각은 여전히 오리무중. 그러다 2009년 가을, 수도 검침원 한 사람이 같은 동네의 어느 집에 들어섭니다.",
+          "image": "File:Compteur Eau 01.jpg",
+          "where": "자료 사진 · 수도 계량기",
+          "cuts": [
+            {
+              "image": "File:29.Naivasha Water meter chamber (4426405363).jpg",
+              "where": "자료 사진 · 수도 계량기"
+            }
+          ],
+          "step": 6
+        },
+        {
+          "say": "늘 하던 대로 계량기를 읽습니다. 그런데 수돗가 바닥에 박힌 돌이 눈에 들어옵니다. 글씨가 있습니다.",
+          "image": "File:0940jfBarangays West Kamias Road Creeks Bridges Landmarksfvf 07.jpg",
+          "where": "자료 사진 · 수도 계량기",
+          "cuts": [
+            {
+              "image": "File:4 SAM 3857 (4921714566).jpg",
+              "where": "자료 사진 · 수도꼭지"
+            }
+          ],
+          "punch": "돌에 글씨가?",
+          "punchAt": "글씨가 있습니다"
+        },
+        {
+          "say": "보통은 지나칩니다. 그런데 이 사람은 달랐습니다. 신라 문화를 배우는 모임의 회원이었거든요.",
+          "image": "File:@dailyshoot- 2011-04-21- Make a photograph that features water today. -ds522 (5641800231).jpg",
+          "where": "자료 사진 · 수도꼭지",
+          "cuts": [
+            {
+              "image": "File:Gyeongju National Park, Korea - panoramio.jpg",
+              "where": "경주의 가을 들판"
+            }
+          ],
+          "punch": "하필 이 사람이",
+          "punchAt": "이 사람은"
+        },
+        {
+          "say": "마침 수업에서 옛 비석이 새로 발견됐다는 이야기를 들은 참이었습니다. 그 순간 그 집 수돗가가 떠오릅니다.",
+          "image": "File:Hapcheon jukjukbi close.jpg",
+          "where": "자료 사진 · 신라의 비석 · 합천",
+          "cuts": [
+            {
+              "image": "File:Handen van een vrouw bezig met wassen met een wasbord, Bestanddeelnr 252-0506.jpg",
+              "where": "자료 사진 · 빨래판"
+            }
+          ],
+          "punch": "어, 그 돌!",
+          "punchAt": "그 순간"
+        },
+        {
+          "say": "연락을 받은 박물관 사람들이 달려왔습니다. 시멘트에 박힌 돌에서 이백 자가 넘는 글이 읽혔습니다.",
+          "image": "File:Sculpture of tortoises.jpg",
+          "where": "국립경주박물관",
+          "cuts": [
+            {
+              "image": "File:Inscribed Stone (14177485913).jpg",
+              "where": "자료 사진 · 글자가 새겨진 돌"
+            }
+          ]
+        },
+        {
+          "say": "문무왕릉비의 윗부분. 추사가 찾은 뒤 사라졌던 바로 그 조각이었습니다.",
+          "image": "File:Kim Jeong-hui 0.jpg",
+          "where": "추사 김정희",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:Chusa-Silsa gusijang.jpg",
+              "where": "추사의 글씨"
+            }
+          ],
+          "punch": "추사의 그 돌",
+          "punchAt": "추사가 찾은"
+        },
+        {
+          "say": "이 조각도 빨래판으로 쓰인 것 같다고 했습니다. 두 조각이 나온 곳은 겨우 120미터 떨어져 있었죠.",
+          "image": "File:Handen van een vrouw bezig met wassen met een wasbord, Bestanddeelnr 252-0507.jpg",
+          "where": "자료 사진 · 빨래판",
+          "cuts": [
+            {
+              "image": "File:Handen van een vrouw bezig met wassen met een wasbord, Bestanddeelnr 252-0505.jpg",
+              "where": "자료 사진 · 빨래판"
+            }
+          ],
+          "punch": "이것도 빨래판",
+          "punchAt": "이 조각도"
+        },
+        {
+          "say": "당나라를 몰아낸 왕의 이름 위에서, 누군가는 양말을 빨았던 겁니다. 왕이 알았다면 화를 냈을까요?",
+          "image": "File:20140418 washboard.jpg",
+          "where": "자료 사진 · 빨래판",
+          "cuts": [
+            {
+              "image": "File:Hands of young Negro girl washing clothes on a farm near Penfield, Greene County, Georgia LCCN2017795064.tif",
+              "where": "자료 사진 · 빨래판"
+            }
+          ],
+          "punch": "왕 위에서 양말을",
+          "punchAt": "양말을"
+        }
+      ]
+    },
+    {
+      "title": "고래나루",
+      "lines": [
+        {
+          "say": "이제 비석을 읽을 차례입니다. 뒷면 끝부분, 왕의 장례를 노래한 대목입니다.",
+          "image": "File:Stele in Daereungwon Tomb Complex.jpg",
+          "where": "경주의 옛 표지석",
+          "cuts": [
+            {
+              "image": "File:고구려 평양성 석편.jpg",
+              "where": "자료 사진 · 글자가 새겨진 돌"
+            }
+          ]
+        },
+        {
+          "say": "국사편찬위원회는 이렇게 옮겼습니다. 장작을 쌓아 장사를 지내는 화장을 하니,",
+          "image": "File:Bhogi Festival Bon Fire 12.jpg",
+          "where": "자료 사진 · 불",
+          "cuts": [
+            {
+              "image": "File:Bhogi Festival Bon Fire 6.jpg",
+              "where": "자료 사진 · 불"
+            }
+          ],
+          "punch": "장작을 쌓아",
+          "punchAt": "장작을 쌓아"
+        },
+        {
+          "say": "경진에 뼛가루를 날리셨네.",
+          "image": "File:2025 (challenge No. 1- old unpublished pics) - Day 124 - Breaking waves at dusk, Ponta do Siol, Madeira, Portugal 2013 (54500421521).jpg",
+          "where": "자료 사진 · 파도",
+          "cuts": [
+            {
+              "image": "File:Back wash.jpg",
+              "where": "자료 사진 · 바다"
+            }
+          ],
+          "punch": "뼛가루를 날리셨네",
+          "punchAt": "뼛가루를"
+        },
+        {
+          "say": "경진은 고래 경, 나루 진. 고래나루라는 뜻입니다. 바다로 열린 큰 나루를 가리킨 말로 짐작됩니다.",
+          "image": "File:Atsutaku Morai, Ishikari, Hokkaido Prefecture 061-3523, Japan - panoramio.jpg",
+          "where": "자료 사진 · 바다",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Gampo Port-Ships-01.jpg",
+              "where": "경주 감포항"
+            }
+          ],
+          "punch": "고래나루",
+          "punchAt": "고래나루라는"
+        },
+        {
+          "say": "묻었다가 아닙니다. 날렸다, 입니다. 왕이 떠난 지 한 해 남짓 만에 새긴 글이죠.",
+          "image": "File:2026 (365 Challenge) - Day 39 - Breaking waves, Ponta do Sol, Madeira, Portugal 2013 (55084088971).jpg",
+          "where": "자료 사진 · 겨울 바다",
+          "cuts": [
+            {
+              "image": "File:2026 (365 Challenge) - Day 79 - Stormy weather Ponta do Sol, Madeira, Portugal 2013 (55157956409).jpg",
+              "where": "자료 사진 · 파도"
+            }
+          ],
+          "punch": "묻지 않았다",
+          "punchAt": "묻었다가 아닙니다"
+        },
+        {
+          "say": "다르게 읽는 사람도 있습니다. 그래도 레이더의 답과 비석의 답은 같은 쪽을 가리킵니다.",
+          "image": "File:Ground-penetrating radar survey at Tavşanlı Höyük (Fidan 2021, Figure 4).jpg",
+          "where": "자료 사진 · 땅속 레이더",
+          "cuts": [
+            {
+              "image": "File:Ground Penetrating Radar (GPR) is a popular technique that is used in archeology to identiy areas of interest and potential (dcf1debf-6d1d-4557-a61f-a965091ed8a6).JPG",
+              "where": "자료 사진 · 땅속 레이더"
+            }
+          ],
+          "punch": "두 답이 같다",
+          "punchAt": "같은 쪽을"
+        },
+        {
+          "say": "그러니까 처음 질문의 답은 이렇습니다. 문무왕의 바다 무덤 속에는, 아마 아무것도 없습니다.",
+          "image": "File:Korea-Gyeongju-Daewangam-02.jpg",
+          "where": "경주 앞바다 대왕암",
+          "cuts": [
+            {
+              "image": "File:2024 (challenge No. 1- old unpublished pics) - Day 275 - Breaking wave, Ponta do sol Madeira, Portugal 2013 (54036870171).jpg",
+              "where": "자료 사진 · 파도"
+            }
+          ],
+          "punch": "아무것도 없다",
+          "punchAt": "아마 아무것도"
+        },
+        {
+          "say": "그런데 그게 실패일까요? 그는 무덤이 여우의 굴이 될 거라고 했던 사람입니다.",
+          "image": "File:Royal Tomb of King Seok Talhae.JPG",
+          "where": "경주 탈해왕릉",
+          "cuts": [
+            {
+              "image": "File:Hwangnam-dong Gobungun 01.JPG",
+              "where": "경주의 옛 무덤들"
+            }
+          ]
+        },
+        {
+          "say": "큰 무덤을 남긴 왕들은 언덕 하나에 누워 있습니다. 무덤을 버린 왕은 바다 전체를 가졌죠.",
+          "image": "File:Gyeongju National Park, Korea - panoramio - gary4now (1).jpg",
+          "where": "경주 대릉원",
+          "cuts": [
+            {
+              "image": "File:2025 (challenge No. 1- old unpublished pics) - Day 223 -Braking waves, Ponta do Sol, Madeira, Portugal 2013 (54714646037).jpg",
+              "where": "자료 사진 · 겨울 바다"
+            }
+          ],
+          "punch": "바다 전체를",
+          "punchAt": "바다 전체를"
+        },
+        {
+          "say": "경주에 가시거든 두 곳을 들러 보십시오. 경주의 박물관은 빨래판이었던 비석을 간직하고 있고, 동해에는 그 바위가 있습니다.",
+          "image": "File:Woljeonggyo Bridge.jpg",
+          "where": "경주 월정교",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Daewangam-03.jpg",
+              "where": "경주 앞바다 대왕암",
+              "at": "80% 30%"
+            }
+          ]
+        },
+        {
+          "say": "여러분이라면 어느 쪽을 고르시겠습니까? 언덕만 한 무덤일까요, 바다일까요? 댓글로 남겨 주십시오.",
+          "image": "File:Korea-Gyeongju-Tumuli Park-Entrance-02.jpg",
+          "where": "경주 대릉원",
+          "cuts": [
+            {
+              "image": "File:Temple Pillar (242518603).jpeg",
+              "where": "경주 감은사 터"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
