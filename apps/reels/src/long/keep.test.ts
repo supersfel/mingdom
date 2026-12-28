@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { eachLimit, keep, lazyEach } from './keep.ts';
+import { eachLimit, keep, lazyEach, noteKept } from './keep.ts';
 
 let dir: string;
 beforeEach(async () => void (dir = await mkdtemp(join(tmpdir(), 'keep-'))));
@@ -72,6 +72,26 @@ describe('eachLimit', () => {
       }),
     ).rejects.toThrow('끊김');
     expect(seen).toEqual([0, 1]);
+  });
+});
+
+describe('noteKept: a wrong credit is corrected without a new download (#950)', () => {
+  it('changes only the given note of a kept file', async () => {
+    const made = async () => ({
+      data: Buffer.from('p'),
+      ext: 'jpg',
+      meta: { credit: 'wrong', ratio: 1.5 },
+    });
+    await keep(dir, 'photo|a', made);
+    expect(await noteKept(dir, 'photo|a', { credit: 'right' })).toBe(true);
+    const again = vi.fn(made);
+    const kept = await keep(dir, 'photo|a', again);
+    expect(kept.meta).toEqual({ credit: 'right', ratio: 1.5 });
+    expect(await readFile(kept.file, 'utf8')).toBe('p');
+    expect(again).not.toHaveBeenCalled();
+  });
+  it('says so when nothing is kept', async () => {
+    expect(await noteKept(dir, 'photo|b', { credit: 'x' })).toBe(false);
   });
 });
 

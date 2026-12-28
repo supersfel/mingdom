@@ -13,7 +13,7 @@ import {
   previewLine,
   previewSummary,
 } from '../photos.ts';
-import { commonsUrl, pickCommons } from '../commons.ts';
+import { commonsUrl, pickCommons, unnamedNote } from '../commons.ts';
 import type { Script } from '../script.ts';
 import { lifeShots } from '../shots.ts';
 import {
@@ -232,7 +232,7 @@ export async function previewPics(script: Script): Promise<string[]> {
       out.push(
         found instanceof Error
           ? `${key}: ${title} → 검색 실패: ${found.message}`
-          : `${key}: ${title} → ${found.credit} ${found.url}`,
+          : `${key}: ${title} → ${found.credit} ${found.url}${unnamedNote(found)}`,
       );
     }
     return out;

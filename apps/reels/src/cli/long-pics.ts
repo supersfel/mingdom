@@ -4,7 +4,7 @@
  *   pnpm --filter reels long:pics "<영어 검색어>" [개수=30]
  *   pnpm --filter reels long:pics "Category:Mount Bromo" 50   (when the search server is too busy)
  */
-import { commonsUrl, pickAllCommons, type CommonsPhoto } from '../commons.ts';
+import { commonsUrl, pickAllCommons, unnamedNote, type CommonsPhoto } from '../commons.ts';
 import { wiki } from './photos.ts';
 
 /** Most titles the API takes at once. */
@@ -51,7 +51,7 @@ export async function findLongPics(q: string, n = 30): Promise<string[]> {
   }
   return titles.flatMap((t) => {
     const p = found.get(t);
-    return p ? [`${t}  | ${p.credit} | 가로/세로 ${p.ratio.toFixed(2)}`] : [];
+    return p ? [`${t}  | ${p.credit} | 가로/세로 ${p.ratio.toFixed(2)}${unnamedNote(p)}`] : [];
   });
 }
 

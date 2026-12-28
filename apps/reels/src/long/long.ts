@@ -421,6 +421,21 @@ function groupCredits(credits: string[]): string[] {
   return [...by].map(([licence, who]) => `${licence}: ${[...new Set(who)].join(' / ')}`);
 }
 
+const PHOTOS_HEAD = '사진 (Wikimedia Commons)';
+
+/** The description with its photo credits written anew; everything else stays (#950). */
+export function withCredits(desc: string, credits: string[]): string {
+  const lines = desc.split('\n');
+  const at = lines.indexOf(PHOTOS_HEAD);
+  if (at < 0) throw new Error('설명란에 사진 출처 칸이 없어요');
+  const end = lines.indexOf('', at);
+  return [
+    ...lines.slice(0, at + 1),
+    ...groupCredits(credits),
+    ...(end < 0 ? [] : lines.slice(end)),
+  ].join('\n');
+}
+
 /** The description: hook, chapter list, sources and photo credits. */
 export function description(s: LongScript, starts: number[], credits: string[]): string {
   return [
@@ -432,7 +447,7 @@ export function description(s: LongScript, starts: number[], credits: string[]):
     SOURCES_HEAD,
     ...sourceLines(s),
     '',
-    ...(credits.length ? ['사진 (Wikimedia Commons)', ...groupCredits(credits)] : []),
+    ...(credits.length ? [PHOTOS_HEAD, ...groupCredits(credits)] : []),
     ...(s.chapters.some((c) => c.lines.some((l) => l.scene || l.shots?.length))
       ? ['', '장면 그림은 AI(FLUX.2)로 그렸어요. 사실 관계는 위 참고 자료를 따랐어요.']
       : []),
