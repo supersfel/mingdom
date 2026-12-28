@@ -20,6 +20,7 @@ import {
 import { clearWaitMs, episodeDate, uploadTimes } from '../long/upload.ts';
 import type { Photos } from '../photos.ts';
 import { findUploaded } from '../youtube.ts';
+import { needRoom } from './disk.ts';
 import { keptPhoto, voiceClips } from './long-make.ts';
 import { render, stills } from './render.ts';
 import { accessToken, myChannelId, recentUploads, uploadVideo } from './youtube-io.ts';
@@ -35,6 +36,7 @@ async function make(file: string, dir: string, look: boolean) {
   ) as [Teaser, LongScript];
   const errs = checkTeaser(teaser, episode);
   if (errs.length) throw new Error(`예고 대본 오류: ${errs.join(' / ')}`);
+  if (!look) await needRoom(dir);
   await mkdir(join(dir, 'img'), { recursive: true });
   const photos: Photos = {};
   // One at a time: Wikimedia blocks parallel downloads.
