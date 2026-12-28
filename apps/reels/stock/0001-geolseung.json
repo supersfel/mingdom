@@ -1,0 +1,196 @@
+{
+  "format": "life",
+  "title": "노비가 절의 보물 구슬을 빼앗아 묻었다, 20년 뒤의 주인",
+  "who": "수정 구슬 · 자료 사진",
+  "hook": {
+    "text": "노비가 절의 보물을 빼앗아 묻었다",
+    "highlight": "빼앗아 묻었다",
+    "photo": "File:Boule de cristal.jpg",
+    "who": "수정 구슬 · 자료 사진"
+  },
+  "lines": [
+    {
+      "say": "성이 무너지기 직전, 주지가 구슬 두 알을 품고 달아나려 합니다.",
+      "show": "주지가 구슬 두 알을 품고 달아나려 합니다",
+      "mark": "구슬 두 알",
+      "photo": "File:DiezAlbumsFallOfBaghdad.jpg",
+      "who": "몽골군의 바그다드 공성전 그림",
+      "focus": "0% 40%",
+      "zoom": 1.5,
+      "cuts": [
+        {
+          "photo": "File:Bergkristal.JPG",
+          "who": "수정 구슬 · 자료 사진"
+        }
+      ]
+    },
+    {
+      "say": "절의 노비 걸승이, 그걸 빼앗습니다.",
+      "show": "그걸 빼앗은 절의 노비, 걸승",
+      "mark": "걸승",
+      "photo": "File:Arched Gate of Naksansa Temple.jpg",
+      "who": "양양 낙산사의 홍예문"
+    },
+    {
+      "say": "훔친 게 아니었어요. 땅에 깊이 묻었죠.",
+      "show": "훔친 게 아니라, 땅에 깊이 묻었습니다",
+      "mark": "깊이 묻었습니다",
+      "photo": "File:Ganghwa Sanseong.jpg",
+      "who": "산성 길 · 자료 사진",
+      "cuts": [
+        {
+          "photo": "File:SPECIMEN OF ROCK-CRYSTAL.jpg",
+          "who": "수정 구슬 · 옛 삽화"
+        }
+      ]
+    },
+    {
+      "say": "내가 죽으면, 이 보물은 영영 나오지 못한다.",
+      "show": "\"내가 죽으면, 보물은 영영 못 나온다\"",
+      "mark": "영영",
+      "photo": "File:수월관음도 고려-水月觀音圖 高麗-Water-moon Avalokiteshvara MET DT5289.jpg",
+      "who": "고려의 수월관음도",
+      "focus": "50% 20%",
+      "zoom": 1.6,
+      "cuts": [
+        {
+          "photo": "File:Suwolgwaneumdo (Horim Museum).jpg",
+          "who": "고려의 수월관음도",
+          "focus": "50% 28%",
+          "zoom": 1.5
+        }
+      ]
+    },
+    {
+      "say": "내가 살면, 나라에 바치겠다.",
+      "show": "\"내가 살면, 나라에 바치겠다\"",
+      "mark": "나라에",
+      "photo": "File:Statue of bodhisattva at Naksansa 01.jpg",
+      "who": "낙산사의 관음상"
+    },
+    {
+      "say": "성은 무너졌고, 스님은 숨졌습니다.",
+      "show": "성은 무너졌고, 스님은 숨졌습니다",
+      "mark": "무너졌고",
+      "photo": "File:Bagdad1258.jpg",
+      "who": "몽골군의 바그다드 공성전 그림",
+      "cuts": [
+        {
+          "photo": "File:DiezAlbumsFallOfBaghdad.jpg",
+          "who": "몽골군의 바그다드 공성전 그림",
+          "focus": "100% 100%",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "say": "묻은 곳을 아는 사람은, 이제 걸승 하나뿐.",
+      "show": "묻은 곳을 아는 사람은 이제 그 하나",
+      "mark": "그 하나",
+      "photo": "File:Naksansa-ro, Ganghyeon-myeon, Yangyang-gun, Gangwon-do, South Korea - panoramio.jpg",
+      "who": "지금의 낙산사",
+      "cuts": [
+        {
+          "photo": "File:MET 17104.jpg",
+          "who": "수정 구슬 · 자료 사진"
+        }
+      ]
+    },
+    {
+      "say": "용이 바쳤다는 구슬. 그런데 그는 약속을 지켜요.",
+      "show": "용이 바쳤다는 구슬, 그는 약속을 지킵니다",
+      "mark": "약속",
+      "photo": "File:Uisangdae at Naksansa.jpg",
+      "who": "낙산사 의상대",
+      "cuts": [
+        {
+          "photo": "File:Bergkristal.JPG",
+          "who": "수정 구슬 · 자료 사진",
+          "focus": "50% 50%",
+          "zoom": 1.4
+        }
+      ]
+    },
+    {
+      "say": "1258년, 왕이 군사 열 명을 보내 구슬을 가져옵니다.",
+      "show": "1258년, 왕이 군사 열 명을 보냅니다",
+      "mark": "군사 열 명",
+      "photo": "File:Ganghwa Sanseong East Gate.jpg",
+      "who": "강화산성 동문",
+      "cuts": [
+        {
+          "photo": "File:Goryeogung Palace Site 03 20170916.jpg",
+          "who": "강화도 고려궁 터"
+        }
+      ]
+    },
+    {
+      "say": "궁궐로 옮기는 길엔, 걸승도 함께였죠.",
+      "show": "궁궐로 옮기는 길, 걸승도 함께였습니다",
+      "mark": "함께",
+      "photo": "File:Ganghwa Sanseong North Gate.jpg",
+      "who": "강화산성 북문"
+    },
+    {
+      "say": "그런데 15년 뒤, 그 여의주를 보고 싶다는 사람이 나타나요.",
+      "show": "15년 뒤, 여의주를 보고 싶다는 사람",
+      "mark": "여의주",
+      "photo": "File:Boule de cristal.jpg",
+      "who": "수정 구슬 · 자료 사진",
+      "focus": "50% 50%",
+      "zoom": 1.5,
+      "cuts": [
+        {
+          "photo": "File:Liu-Kuan-Tao-Jagd.JPG",
+          "who": "쿠빌라이의 사냥을 그린 그림"
+        }
+      ]
+    },
+    {
+      "say": "몽골 황제 쿠빌라이의 황후였습니다.",
+      "show": "몽골 황제 쿠빌라이의 황후였습니다",
+      "mark": "황후",
+      "photo": "File:YuanEmperorAlbumKhubilaiPortrait.jpg",
+      "who": "쿠빌라이 칸",
+      "focus": "50% 80%",
+      "zoom": 1.05,
+      "cuts": [
+        {
+          "photo": "File:YuanEmpressAlbumChabi.jpg",
+          "who": "쿠빌라이의 황후 차비",
+          "focus": "50% 80%",
+          "zoom": 1.3
+        }
+      ]
+    }
+  ],
+  "take": {
+    "say": "몽골군을 피해 묻은 보물이, 몽골 황실로 간 겁니다.",
+    "show": "몽골군을 피해 묻은 보물이 몽골 황실로"
+  },
+  "outro": {
+    "say": "나라도 못 지킨 구슬을, 한 번은 노비가 지켜 냈습니다.",
+    "show": "한 번은, 노비가 지켜 냈습니다"
+  },
+  "facts": [
+    {
+      "claim": "삼국유사 권3 낙산이대성 원문: 성이 함락되려 하자 주지 아행이 은합에 두 구슬을 담아 달아나려 했고 절의 노비 걸승이 빼앗아(奪取) 땅에 깊이 묻으며 \"내가 죽으면 두 보주는 끝내 세상에 나타나지 않고, 살면 나라에 바치겠다\"고 맹세함. 아행은 죽고 걸승은 살아 구슬을 파내 감창사에게 바침. 무오년(1258) 11월 야별초 10명이 걸승을 데리고 명주성에서 가져와 내부에 둠. 여의보주는 동해 용이 바쳤다는 설화",
+      "url": "https://zh.wikisource.org/wiki/三國遺事/卷第三"
+    },
+    {
+      "claim": "걸승은 고종 때 낙산사의 노비, 보주를 묻어 보관, 1258년 야별초 10인을 안내해 내부로 옮김",
+      "url": "https://encykorea.aks.ac.kr/Article/E0002052"
+    },
+    {
+      "claim": "고려사 권27 원종 14년(1273) 3월 경오: 황후가 일찍이 낙산사 관음여의주를 보고 싶어 해 송분을 시켜 바침. 두 알 가운데 여의주만 적혀 있어 대본도 여의주라고만 말함",
+      "url": "https://zh.wikisource.org/wiki/高麗史/卷二十七"
+    },
+    {
+      "claim": "고려사 권24: 고종 40년(1253) 10월 병인 몽골군이 양주를 함락. 삼국유사는 갑인년(1254) 10월 22일이라 해 연도가 어긋나므로 대본에서 함락 연도를 뺌. 제목의 \"20년 뒤\"는 고려사의 1253년과 1273년 사이(삼국유사로는 19년)",
+      "url": "https://zh.wikisource.org/wiki/高麗史/卷二十四"
+    }
+  ],
+  "sources": ["삼국유사", "고려사", "한국민족문화대백과"],
+  "mood": "calm",
+  "ask": "여러분이 걸승이라면, 혼자만 아는 보물을 나라에 바쳤을까요?"
+}
