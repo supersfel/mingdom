@@ -1,0 +1,1273 @@
+{
+  "title": "노비가 묻어 지킨 낙산사의 구슬, 마지막에 간 곳은 어디였을까?",
+  "hook": "노비가 목숨 걸고 땅에 묻은 구슬. 나라는 그걸 몽골 황후에게 바칩니다.",
+  "ask": "여러분이 걸승이라면 어떻게 하셨을까요? 나라에 바쳤을까요, 아무도 모르게 두었을까요?",
+  "cover": {
+    "photo": "File:Crystal ball - Fairbanks Museum and Planetarium - DSC04367.JPG",
+    "at": "left",
+    "big": ["노비가 묻고", "황후에게 갔다"],
+    "small": "11년 뒤, 다시 고려에?"
+  },
+  "ladder": {
+    "title": "구슬이 간 길",
+    "colors": ["#14283a", "#08080f"],
+    "steps": [
+      {
+        "value": "신라",
+        "label": "용의 구슬",
+        "level": 0
+      },
+      {
+        "value": "1253년",
+        "label": "땅속",
+        "level": 0.2
+      },
+      {
+        "value": "1258년",
+        "label": "강화 궁궐",
+        "level": 0.4
+      },
+      {
+        "value": "1273년",
+        "label": "몽골 황후",
+        "level": 0.6
+      },
+      {
+        "value": "1284년",
+        "label": "다시 고려",
+        "level": 0.8
+      },
+      {
+        "value": "2006년",
+        "label": "돌탑 속",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "삼국유사 권3 「낙산이대성」·「전후소장사리」 (한문 원문)",
+      "url": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E9%81%BA%E4%BA%8B/%E5%8D%B7%E7%AC%AC%E4%B8%89"
+    },
+    {
+      "title": "고려사 권24 고종 40년·45년 (한문 원문)",
+      "url": "https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E4%BA%8C%E5%8D%81%E5%9B%9B"
+    },
+    {
+      "title": "고려사 권27 원종 14년 (한문 원문)",
+      "url": "https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E4%BA%8C%E5%8D%81%E4%B8%83"
+    },
+    {
+      "title": "고려사 권103 김윤후·이자성 (한문 원문)",
+      "url": "https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E4%B8%80%E7%99%BE%E4%B8%89"
+    },
+    {
+      "title": "고려사 권89 제국대장공주 (한문 원문)",
+      "url": "https://zh.wikisource.org/wiki/%E9%AB%98%E9%BA%97%E5%8F%B2/%E5%8D%B7%E5%85%AB%E5%8D%81%E4%B9%9D"
+    },
+    {
+      "title": "원사 권114 세조 황후 차비 (한문 원문)",
+      "url": "https://zh.wikisource.org/wiki/%E5%85%83%E5%8F%B2/%E5%8D%B7114"
+    },
+    {
+      "title": "한국민족문화대백과: 걸승",
+      "url": "https://encykorea.aks.ac.kr/Article/E0002052"
+    },
+    {
+      "title": "한국민족문화대백과: 송분",
+      "url": "https://encykorea.aks.ac.kr/Article/E0030834"
+    },
+    {
+      "title": "한국민족문화대백과: 낙산사 공중사리탑",
+      "url": "https://encykorea.aks.ac.kr/Article/E0070937"
+    },
+    {
+      "title": "한국민족문화대백과: 개풍 국청사",
+      "url": "https://encykorea.aks.ac.kr/Article/E0006532"
+    },
+    {
+      "title": "한국민족문화대백과: 혼구(무극)",
+      "url": "https://encykorea.aks.ac.kr/Article/E0063890"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "두 번 사라진 구슬",
+      "lines": [
+        {
+          "say": "강원도 양양, 바닷가의 절 낙산사. 이 절에는 용이 바쳤다는 구슬이 있었습니다.",
+          "image": "File:Uisangdae at Naksansa.jpg",
+          "where": "낙산사 의상대",
+          "cuts": [
+            {
+              "image": "File:Arched Gate of Naksansa Temple.jpg",
+              "where": "낙산사 홍예문"
+            }
+          ]
+        },
+        {
+          "say": "몽골군이 쳐들어오자 구슬은 땅속으로 사라집니다. 묻은 사람은 절의 노비였습니다.",
+          "image": "File:DiezAlbumsFallOfBaghdad.jpg",
+          "where": "몽골군의 바그다드 공성전 그림",
+          "cuts": [
+            {
+              "image": "File:Hawe hawea.jpg",
+              "where": "자료 사진 · 괭이"
+            }
+          ]
+        },
+        {
+          "say": "이십 년 뒤, 구슬은 또 사라집니다. 이번에는 몽골 황제의 아내에게로요.",
+          "image": "File:Liu-Kuan-Tao-Jagd.JPG",
+          "where": "쿠빌라이의 사냥 그림",
+          "cuts": [
+            {
+              "image": "File:YuanEmpressAlbumChabi.jpg",
+              "where": "쿠빌라이의 황후 차비",
+              "at": "50% 35%"
+            }
+          ],
+          "punch": "또 사라졌다",
+          "punchAt": "또 사라집니다"
+        },
+        {
+          "say": "여기까지면 흔한 이야기입니다. 약한 나라가 보물을 빼앗겼다.",
+          "image": "File:Mongolian Iron Helmet.jpg",
+          "where": "자료 사진 · 몽골의 투구",
+          "cuts": [
+            {
+              "image": "File:Naksansa-ro, Ganghyeon-myeon, Yangyang-gun, Gangwon-do, South Korea - panoramio.jpg",
+              "where": "지금의 낙산사"
+            }
+          ]
+        },
+        {
+          "say": "그런데 11년 뒤, 이 구슬을 고려에서 똑똑히 봤다는 사람이 나옵니다.",
+          "image": "File:Memorabilia of the Three Kingdoms in museum.jpg",
+          "where": "삼국유사",
+          "cuts": [
+            {
+              "image": "File:MET 17104.jpg",
+              "where": "수정 구슬 · 자료 사진"
+            }
+          ],
+          "punch": "11년 뒤의 목격자",
+          "punchAt": "똑똑히 봤다는"
+        },
+        {
+          "say": "황후에게 간 구슬이 왜 거기 있었을까요?",
+          "image": "File:YuanEmperorAlbumKhubilaiPortrait.jpg",
+          "where": "쿠빌라이 칸",
+          "at": "50% 35%",
+          "cuts": [
+            {
+              "image": "File:Boule de cristal.jpg",
+              "where": "수정 구슬 · 자료 사진"
+            }
+          ],
+          "punch": "왜 거기 있었을까?",
+          "punchAt": "왜 거기"
+        },
+        {
+          "say": "오늘은 이 구슬의 뒤를 밟습니다. 도망치는 주지 스님을 만나고, 노비 문서를 불태우는 장수도 만납니다.",
+          "image": "File:Sacheonwangmun Gate of Naksansa Temple.jpg",
+          "where": "낙산사 사천왕문",
+          "cuts": [
+            {
+              "image": "File:- panoramio (828).jpg",
+              "where": "자료 사진 · 타는 종이"
+            }
+          ]
+        },
+        {
+          "say": "그리고 구슬 앞에 고개를 숙인, 뜻밖의 여인도요.",
+          "image": "File:수월관음도 고려-水月觀音圖 高麗-Water-moon Avalokiteshvara MET DT5289.jpg",
+          "where": "고려의 수월관음도",
+          "at": "50% 20%",
+          "punch": "뜻밖의 여인",
+          "punchAt": "뜻밖의"
+        },
+        {
+          "say": "시작은 바닷가의 어두운 굴입니다.",
+          "image": "File:2025 (challenge No. 1- old unpublished pics) - Day 124 - Breaking waves at dusk, Ponta do Siol, Madeira, Portugal 2013 (54500421521).jpg",
+          "where": "자료 사진 · 바다"
+        }
+      ]
+    },
+    {
+      "title": "용이 바친 구슬",
+      "lines": [
+        {
+          "say": "삼국유사가 전하는 이야기입니다. 신라의 의상 스님이 당나라에서 돌아와 동해로 갑니다.",
+          "image": "File:Buseoksa Temple 03.jpg",
+          "where": "의상이 세운 부석사",
+          "cuts": [
+            {
+              "image": "File:Buseoksa Temple 06.jpg",
+              "where": "의상이 세운 부석사"
+            }
+          ],
+          "step": 0
+        },
+        {
+          "say": "바닷가 굴 안에 관음보살이 산다는 말을 들었기 때문이죠.",
+          "image": "File:Naksansa Temple seaside, South Korea.jpeg",
+          "where": "낙산사 의상대",
+          "cuts": [
+            {
+              "image": "File:Back wash.jpg",
+              "where": "자료 사진 · 바다"
+            }
+          ]
+        },
+        {
+          "say": "이레 동안 몸을 씻고 기도하자, 공중에서 수정 염주 한 꿰미가 내려옵니다.",
+          "image": "File:Rock crystal necklace from Pantikapaion Louvre MND1249.jpg",
+          "where": "수정 목걸이 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Suwolgwaneumdo (Horim Museum).jpg",
+              "where": "고려의 수월관음도",
+              "at": "50% 20%"
+            }
+          ]
+        },
+        {
+          "say": "이어서 동해의 용이 구슬 하나를 바칩니다. 뜻대로 이루어 준다는 구슬, 여의주입니다.",
+          "image": "File:Am CaoLy.jpg",
+          "where": "고려청자 주전자",
+          "at": "50% 0%",
+          "cuts": [
+            {
+              "image": "File:MET 17105.jpg",
+              "where": "수정 구슬 · 자료 사진"
+            }
+          ],
+          "punch": "용의 여의주",
+          "punchAt": "여의주입니다"
+        },
+        {
+          "say": "의상은 그 자리에 절을 짓고 두 보물을 모셔 둡니다. 그 절이 낙산사입니다.",
+          "image": "File:Arched Gate of Naksansa Temple (3).jpg",
+          "where": "낙산사 홍예문",
+          "cuts": [
+            {
+              "image": "File:Hall at Naksansa.jpg",
+              "where": "지금의 낙산사"
+            }
+          ]
+        },
+        {
+          "say": "물론 전설입니다. 용이 구슬을 들고 나왔을 리는 없겠죠.",
+          "image": "File:Bell Pavilion at Buseoksa 02.jpg",
+          "where": "자료 사진 · 부석사의 용 조각",
+          "cuts": [
+            {
+              "image": "File:2026 (365 Challenge) - Day 39 - Breaking waves, Ponta do Sol, Madeira, Portugal 2013 (55084088971).jpg",
+              "where": "자료 사진 · 바다"
+            }
+          ]
+        },
+        {
+          "say": "하지만 기억해 두세요. 전설 속의 물건인데, 이걸 옮기고 지키고 바친 기록은 진짜로 남아 있습니다.",
+          "image": "File:Prajnyaapaaramitaa Hridaya.png",
+          "where": "팔만대장경에서 찍은 글",
+          "cuts": [
+            {
+              "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063729.jpg",
+              "where": "자료 사진 · 옛 책"
+            }
+          ]
+        },
+        {
+          "say": "용은 전설이지만, 구슬은 실제로 있었던 겁니다.",
+          "image": "File:MET 32811.jpg",
+          "where": "수정 구슬 · 자료 사진",
+          "punch": "구슬은 진짜 있었다",
+          "punchAt": "구슬은 실제로"
+        },
+        {
+          "say": "그리고 육백 년 가까이 지나, 그 절 앞에 몽골군이 나타납니다.",
+          "image": "File:Bagdad1258.jpg",
+          "where": "몽골군의 바그다드 공성전 그림",
+          "cuts": [
+            {
+              "image": "File:Horse in Terelj-Gorkhi National park.jpg",
+              "where": "자료 사진 · 몽골 초원"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "성이 무너지던 날",
+      "lines": [
+        {
+          "say": "1253년, 몽골군이 다시 고려로 밀려옵니다. 왕은 강화도에 있었습니다.",
+          "image": "File:Mongolian Iron Helmet.jpg",
+          "where": "자료 사진 · 몽골의 투구",
+          "cuts": [
+            {
+              "image": "File:Ganghwa Sanseong East Gate.jpg",
+              "where": "강화산성"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "say": "섬은 버텼습니다. 하지만 육지의 백성은 그대로 남겨졌죠.",
+          "image": "File:Ganghwa Sanseong East Gate.jpg",
+          "where": "강화산성",
+          "cuts": [
+            {
+              "image": "File:Natural Scenery in Ganghwa Island 6.jpg",
+              "where": "자료 사진 · 강화도"
+            }
+          ]
+        },
+        {
+          "say": "낙산사 사람들은 불상과 구슬을 안고 근처의 양주성으로 들어갑니다. 지금의 양양입니다.",
+          "image": "File:Binillu Pavilion of Naksansa Temple (2).jpg",
+          "where": "낙산사 빈일루",
+          "cuts": [
+            {
+              "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress (5).jpg",
+              "where": "자료 사진 · 공주 공산성"
+            }
+          ]
+        },
+        {
+          "say": "성은 오래 버티지 못합니다. 무너지기 직전, 주지 스님 아행이 움직입니다.",
+          "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress.jpg",
+          "where": "자료 사진 · 공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress.jpg",
+              "where": "자료 사진 · 공주 공산성"
+            }
+          ]
+        },
+        {
+          "say": "은으로 만든 합에 두 보물을 담아 몸에 지니고 달아나려 한 겁니다.",
+          "image": "File:Covered box containing oil bottle and four small covered boxes, Honolulu Museum of Art, 4939.1-6.JPG",
+          "where": "고려청자 합",
+          "cuts": [
+            {
+              "image": "File:Korea, Goryeo period - Box and Cover with Inlaid Chrysanthemum Design - 1918.423 - Cleveland Museum of Art.tif",
+              "where": "고려청자 합"
+            }
+          ]
+        },
+        {
+          "say": "그때 누가 앞을 막아섭니다. 절의 노비, 걸승입니다.",
+          "image": "File:Bell Pavilion at Naksansa 01.jpg",
+          "where": "지금의 낙산사",
+          "cuts": [
+            {
+              "image": "File:Bell Pavilion at Naksansa 02.jpg",
+              "where": "지금의 낙산사"
+            }
+          ],
+          "punch": "노비, 걸승",
+          "punchAt": "걸승입니다"
+        },
+        {
+          "say": "걸승은 은합을 빼앗습니다. 삼국유사는 정말로 빼앗았다고 적었습니다.",
+          "image": "File:Korea, Goryeo period - Box and Cover with Inlaid Phoenix Design - 1916.1186 - Cleveland Museum of Art.tif",
+          "where": "고려청자 합",
+          "cuts": [
+            {
+              "image": "File:Korea, Goryeo period - Box and Cover with Inlaid Chrysanthemum and Insect Design - 1928.165 - Cleveland Museum of Art.tif",
+              "where": "고려청자 합"
+            }
+          ],
+          "punch": "빼앗았다",
+          "punchAt": "정말로 빼앗았다고"
+        },
+        {
+          "say": "잠깐, 그럼 도둑 아닌가요? 다음 행동을 보셔야 합니다.",
+          "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress (4).jpg",
+          "where": "자료 사진 · 공주 공산성",
+          "punch": "그럼 도둑 아닌가?",
+          "punchAt": "도둑"
+        },
+        {
+          "say": "그는 은합을 들고 달아나지 않습니다. 성안의 땅을 깊이 파고 묻어 버립니다.",
+          "image": "File:Hawe hawea.jpg",
+          "where": "자료 사진 · 괭이",
+          "cuts": [
+            {
+              "image": "File:Wooden Shovel (6284817154).jpg",
+              "where": "자료 사진 · 나무 삽"
+            }
+          ]
+        },
+        {
+          "say": "그리고 맹세합니다. 내가 죽으면 이 보물은 영영 세상에 나오지 못할 것이다.",
+          "image": "File:Water-Moon Avalokitesvara (Musee Guimet).jpg",
+          "where": "고려의 수월관음도",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:Suwolgwaneumdo (Horim Museum).jpg",
+              "where": "고려의 수월관음도",
+              "at": "50% 20%"
+            }
+          ],
+          "punch": "\"영영 못 나온다\"",
+          "punchAt": "영영"
+        },
+        {
+          "say": "내가 살아남으면, 나라에 바치겠다.",
+          "image": "File:Natural Scenery in Ganghwa Island 3.jpg",
+          "where": "자료 사진 · 강화도"
+        },
+        {
+          "say": "성은 무너졌고 주지 스님은 숨졌습니다. 살아남은 건 노비였습니다.",
+          "image": "File:Fall Of Baghdad (Diez Albums).jpg",
+          "where": "몽골군의 바그다드 공성전 그림",
+          "cuts": [
+            {
+              "image": "File:Fall Of Baghdad (Diez Albums) (cropped) 2.jpg",
+              "where": "몽골군의 바그다드 공성전 그림"
+            }
+          ]
+        },
+        {
+          "say": "이제 보물이 어디 있는지 아는 사람은 세상에 단 한 명입니다.",
+          "image": "File:Korea Seoraksan.jpg",
+          "where": "자료 사진 · 설악산",
+          "cuts": [
+            {
+              "image": "File:Hwangnam-dong Gobungun 01.JPG",
+              "where": "자료 사진 · 경주의 들판"
+            }
+          ],
+          "punch": "아는 사람은 한 명",
+          "punchAt": "단 한 명"
+        }
+      ]
+    },
+    {
+      "title": "같은 달, 충주",
+      "lines": [
+        {
+          "say": "고려사가 적은 양주 함락은 1253년 10월입니다. 삼국유사는 한 해 뒤로 적어서, 두 책이 어긋납니다.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063723.jpg",
+          "where": "자료 사진 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:Or MS Korean 2 PB 11 - 15 Wellcome L0063603.jpg",
+              "where": "자료 사진 · 옛 책"
+            }
+          ]
+        },
+        {
+          "say": "고려사가 맞다면, 바로 그달에 산 너머 충주도 몽골군에게 에워싸였습니다.",
+          "image": "File:Chungjuho Lake (3).jpg",
+          "where": "충주의 산과 호수",
+          "cuts": [
+            {
+              "image": "File:Cheonhwadae (2).jpg",
+              "where": "자료 사진 · 설악산"
+            }
+          ]
+        },
+        {
+          "say": "충주를 지키던 장수는 김윤후. 스님 출신입니다.",
+          "image": "File:Jinnamnu Gate Pavilion of Gongsanseong Fortress.jpg",
+          "where": "자료 사진 · 공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Korean Goryeo Dynasty gong.jpg",
+              "where": "고려의 쇠북"
+            }
+          ]
+        },
+        {
+          "say": "스무 해쯤 전 처인성에서 몽골군 총사령관이 쓰러졌을 때, 그 성에 있던 스님이 바로 이 사람입니다.",
+          "image": "File:Mongol tents of Genghis Khan (1162-1227) Genghis Khan has the followers of Djamuqua, a Mongol of the Jadjirat tribe thrown into the cauldrons. Persian miniature taken from Jami al-tawarikh (Jami al tawarikh).jpg",
+          "where": "몽골 사람들 · 옛 그림",
+          "cuts": [
+            {
+              "image": "File:Arrowheads AncRus GIM.jpg",
+              "where": "자료 사진 · 옛 화살촉"
+            }
+          ]
+        },
+        {
+          "say": "왕이 큰 벼슬을 내리자 그는 사양했죠. 싸울 때 저는 활도 화살도 없었습니다.",
+          "image": "File:Hall at Naksansa.jpg",
+          "where": "지금의 낙산사",
+          "cuts": [
+            {
+              "image": "File:Bixi at Naksansa.jpg",
+              "where": "지금의 낙산사"
+            }
+          ],
+          "punch": "활도 화살도 없었다",
+          "punchAt": "활도"
+        },
+        {
+          "say": "성은 칠십 일 넘게 갇혔고, 먹을 것이 거의 떨어집니다.",
+          "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress (2).jpg",
+          "where": "자료 사진 · 공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Chungjuho Lake and Woraksan (3).jpg",
+              "where": "충주의 산과 호수"
+            }
+          ]
+        },
+        {
+          "say": "그때 김윤후가 사람들 앞에 섭니다. 힘껏 싸우면 귀하든 천하든 모두 벼슬을 주겠다.",
+          "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress (3).jpg",
+          "where": "자료 사진 · 공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Mongolian Traditional Jewelry.jpg",
+              "where": "자료 사진 · 몽골의 옛 장신구"
+            }
+          ]
+        },
+        {
+          "say": "아무도 안 믿을 말이죠. 그래서 그는 노비 문서를 가져와, 모두가 보는 앞에서 불태웁니다.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063726.jpg",
+          "where": "자료 사진 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:- panoramio (828).jpg",
+              "where": "자료 사진 · 타는 종이"
+            }
+          ],
+          "punch": "노비 문서를 태우다",
+          "punchAt": "불태웁니다"
+        },
+        {
+          "say": "고려사는 그다음을 이렇게 적습니다. 사람들이 모두 죽기로 싸웠다.",
+          "image": "File:Bonfire (32051349026).jpg",
+          "where": "자료 사진 · 불길",
+          "cuts": [
+            {
+              "image": "File:Three kingdom swords.jpg",
+              "where": "자료 사진 · 옛 칼"
+            }
+          ],
+          "punch": "죽기로 싸웠다",
+          "punchAt": "죽기로"
+        },
+        {
+          "say": "몽골군은 끝내 충주를 넘지 못하고 물러납니다. 노비들은 정말로 벼슬을 받았습니다.",
+          "image": "File:Mongols cooking Persian miniature taken from Jami al-tawarikh (Jami al tawarikh) or Universal History by historian Rashid al-din (al din) (1247-1318) Around 1430. Paris, B.N (miniature).jpg",
+          "where": "몽골 사람들 · 옛 그림",
+          "cuts": [
+            {
+              "image": "File:Chungjuho Lake as seen from Woraksan Jungbong Peak.jpg",
+              "where": "충주의 산과 호수"
+            }
+          ]
+        },
+        {
+          "say": "충주에는 앞선 이야기도 있습니다. 스무 해쯤 전에도 몽골군이 왔는데, 관리와 양반이 성을 버리고 달아났습니다.",
+          "image": "File:Jinnamnu Gate Pavilion of Gongsanseong Fortress (2).jpg",
+          "where": "자료 사진 · 공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Underground Refrigeration Cellar at Gongsanseong Fortress.jpg",
+              "where": "자료 사진 · 공주 공산성"
+            }
+          ]
+        },
+        {
+          "say": "남아서 몽골군을 쫓아낸 건 노비들이었죠. 그런데 돌아온 관리들은 은그릇이 없어졌다며 그들부터 의심합니다.",
+          "image": "File:Clevelandart 1917.357.jpg",
+          "where": "고려청자 주전자",
+          "cuts": [
+            {
+              "image": "File:Korea, Goryeo period - Box and Cover with Inlaid Chrysanthemum and Scroll Design - 1928.167 - Cleveland Museum of Art.tif",
+              "where": "고려청자 합"
+            }
+          ]
+        },
+        {
+          "say": "노비들은 이렇게 되묻습니다. 적이 오면 다 숨더니, 왜 우리에게 죄를 씌우느냐.",
+          "image": "File:Korea-Gongju-Gongsanseong-01.jpg",
+          "where": "자료 사진 · 공주 공산성",
+          "punch": "왜 우리 탓인가",
+          "punchAt": "왜 우리에게"
+        },
+        {
+          "say": "자, 다시 걸승입니다. 그도 이 나라의 노비였습니다. 구슬을 파내면 의심부터 받을지 모르는 사람이요.",
+          "image": "File:Binillu Pavilion of Naksansa Temple.jpg",
+          "where": "낙산사 빈일루",
+          "cuts": [
+            {
+              "image": "File:Sacheonwangmun Gate of Naksansa Temple (2).jpg",
+              "where": "낙산사 사천왕문"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "약속",
+      "lines": [
+        {
+          "say": "몽골군이 물러갑니다. 걸승은 묻은 자리로 돌아가 땅을 팝니다.",
+          "image": "File:Horse in Terelj-Gorkhi National park.jpg",
+          "where": "자료 사진 · 몽골 초원",
+          "cuts": [
+            {
+              "image": "File:Manaru Pavilion Site at Gongsanseong Fortress.jpg",
+              "where": "자료 사진 · 풀 덮인 언덕"
+            }
+          ]
+        },
+        {
+          "say": "구슬은 그대로 있었습니다. 이제 그는 무엇이든 할 수 있었죠.",
+          "image": "File:Kühlkugel mit Futteral KGM F502.jpg",
+          "where": "수정 구슬 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:清中期 水晶球-Crystal ball MET 17103.jpg",
+              "where": "수정 구슬 · 자료 사진"
+            }
+          ],
+          "punch": "아무도 모른다",
+          "punchAt": "무엇이든"
+        },
+        {
+          "say": "팔 수도 있었습니다. 숨길 수도 있었습니다. 아는 사람은 자기뿐이니까요.",
+          "image": "File:MET 32811.jpg",
+          "where": "수정 구슬 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Yuan Silver Ingot.jpg",
+              "where": "원나라 은괴"
+            }
+          ]
+        },
+        {
+          "say": "그는 관청으로 갑니다. 지금의 강릉에 있던 창고 관리에게 은합을 통째로 내놓습니다.",
+          "image": "File:Korea, Goryeo period - Box and Cover with Inlaid Chrysanthemum and Insect Design - 1928.165 - Cleveland Museum of Art.jpg",
+          "where": "고려청자 합",
+          "cuts": [
+            {
+              "image": "File:Korea, Goryeo period - Box and Cover with Inlaid Chrysanthemum and Scroll Design - 1921.635 - Cleveland Museum of Art.tif",
+              "where": "고려청자 합"
+            }
+          ]
+        },
+        {
+          "say": "받은 관리의 이름까지 남아 있습니다. 이녹수. 지어낸 이야기에는 드문 꼼꼼함이죠.",
+          "image": "File:Or MS Korean 2 PB 11 - 15 Wellcome L0063601.jpg",
+          "where": "자료 사진 · 옛 책"
+        },
+        {
+          "say": "맹세를 지킨 겁니다. 듣는 사람 하나 없던 맹세를요.",
+          "image": "File:Statue of bodhisattva at Naksansa 01.jpg",
+          "where": "낙산사의 관음상",
+          "at": "50% 25%",
+          "punch": "맹세를 지켰다",
+          "punchAt": "맹세를 지킨"
+        },
+        {
+          "say": "은합은 창고에 들어가고, 관리가 바뀔 때마다 다음 사람 손으로 넘어갑니다.",
+          "image": "File:Goryeo dynasty covered box, Honolulu Museum of Art 44.JPG",
+          "where": "고려청자 합",
+          "cuts": [
+            {
+              "image": "File:Goryeo dynasty box with crane & cloud design, Honolulu Museum of Art 3600.1.JPG",
+              "where": "고려청자 합"
+            }
+          ]
+        },
+        {
+          "say": "1258년 겨울, 강화도의 왕에게 한 스님이 아룁니다. 낙산의 두 보물은 나라의 신령한 보물입니다.",
+          "image": "File:Ganghwa Sanseong North Gate.jpg",
+          "where": "강화산성",
+          "cuts": [
+            {
+              "image": "File:Stupa of Naksansa Temple (3).jpg",
+              "where": "낙산사 공중사리탑",
+              "at": "50% 40%"
+            }
+          ],
+          "step": 2
+        },
+        {
+          "say": "이제 그 성도 지키기 어려우니 궁궐로 옮기십시오. 왕이 허락합니다.",
+          "image": "File:The signboard of Ganghwa Sanseong East Gate.jpg",
+          "where": "강화산성",
+          "cuts": [
+            {
+              "image": "File:Goryeogung Palace Site 03 20170916.jpg",
+              "where": "강화 고려궁 터"
+            }
+          ]
+        },
+        {
+          "say": "왕은 군사 열 명을 뽑습니다. 밤을 지키던 정예, 야별초입니다.",
+          "image": "File:Ganghwa Sanseong.jpg",
+          "where": "강화산성",
+          "cuts": [
+            {
+              "image": "File:Arrowheads AncRus GIM.jpg",
+              "where": "자료 사진 · 옛 화살촉"
+            }
+          ]
+        },
+        {
+          "say": "그리고 길잡이로 걸승을 함께 보냅니다. 절의 노비가 왕의 군사와 나란히 걷는 겁니다.",
+          "image": "File:Korea-Seoraksan-Buddhist.temple-02.jpg",
+          "where": "자료 사진 · 설악산",
+          "cuts": [
+            {
+              "image": "File:- panoramio - gary4now (4).jpg",
+              "where": "자료 사진 · 설악산"
+            }
+          ],
+          "punch": "노비와 야별초",
+          "punchAt": "걸승을"
+        },
+        {
+          "say": "구슬은 무사히 궁궐에 들어갑니다. 군사들은 상으로 은 한 근과 쌀 다섯 섬씩을 받습니다.",
+          "image": "File:Goryeogung Palace Site 05 20170916.jpg",
+          "where": "강화 고려궁 터",
+          "cuts": [
+            {
+              "image": "File:Yuan Silver Ingot.jpg",
+              "where": "원나라 은괴"
+            }
+          ]
+        },
+        {
+          "say": "걸승은 무엇을 받았을까요? 책에는 한 글자도 없습니다.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063728.jpg",
+          "where": "자료 사진 · 옛 책",
+          "punch": "한 글자도 없다",
+          "punchAt": "한 글자도"
+        }
+      ]
+    },
+    {
+      "title": "보고 싶다는 사람",
+      "lines": [
+        {
+          "say": "세상이 뒤집힙니다. 고려는 몽골과 화해하고, 왕은 섬에서 나옵니다.",
+          "image": "File:Scenery in Ganghwa Island.jpg",
+          "where": "자료 사진 · 강화도",
+          "cuts": [
+            {
+              "image": "File:Old Kaesong.jpg",
+              "where": "개성의 옛 동네"
+            }
+          ]
+        },
+        {
+          "say": "끝까지 싸우겠다는 사람들도 있었습니다. 야별초가 속한 삼별초죠. 그들은 제주도까지 밀려갑니다.",
+          "image": "File:2025 (challenge No. 1- old unpublished pics) - Day 223 -Braking waves, Ponta do Sol, Madeira, Portugal 2013 (54714646037).jpg",
+          "where": "자료 사진 · 바다",
+          "cuts": [
+            {
+              "image": "File:Clouds Sea (122805477).jpeg",
+              "where": "자료 사진 · 바다"
+            }
+          ]
+        },
+        {
+          "say": "그 싸움이 막바지이던 1273년 봄, 고려사에 짧은 한 줄이 적힙니다.",
+          "image": "File:A Forbidden Land - Voyages to the Corea (1880) - Frontispiece.png",
+          "where": "자료 사진 · 조선의 바다 · 1880년 책",
+          "cuts": [
+            {
+              "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063728.jpg",
+              "where": "자료 사진 · 옛 책"
+            }
+          ],
+          "step": 3
+        },
+        {
+          "say": "황후가 일찍이 낙산사의 관음여의주를 보고 싶어 하여, 송분을 시켜 바쳤다.",
+          "image": "File:元代后半身像 冊 元世祖后.jpg",
+          "where": "차비(오른쪽)와 다른 황후",
+          "cuts": [
+            {
+              "image": "File:Water-Moon Avalokiteshvara (Metropolitan Museum of Art).jpg",
+              "where": "고려의 수월관음도",
+              "at": "50% 20%"
+            }
+          ],
+          "punch": "황후에게 바쳤다",
+          "punchAt": "시켜 바쳤다"
+        },
+        {
+          "say": "고려사는 이 한 줄에 아무 감정도 붙이지 않았습니다. 억울했다는 말도, 아까웠다는 말도요.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063727.jpg",
+          "where": "자료 사진 · 옛 책"
+        },
+        {
+          "say": "황후. 몽골 황제 쿠빌라이의 아내입니다. 이 무렵 그 자리에 있던 사람은 차비였습니다.",
+          "image": "File:YuanEmperorAlbumKhubilaiFull.jpg",
+          "where": "쿠빌라이 칸",
+          "at": "100% 40%",
+          "cuts": [
+            {
+              "image": "File:YuanEmpressAlbumChabiAndTaji.jpg",
+              "where": "차비(오른쪽)와 다른 황후"
+            }
+          ]
+        },
+        {
+          "say": "양양의 절에 있던 구슬 이야기가, 어떻게 황궁까지 갔을까요? 그건 적혀 있지 않습니다.",
+          "image": "File:Arched Gate of Naksansa Temple (2).jpg",
+          "where": "낙산사 홍예문",
+          "cuts": [
+            {
+              "image": "File:Fr. 2810 Tav. 42v.jpg",
+              "where": "쿠빌라이의 행차 · 유럽의 옛 그림"
+            }
+          ]
+        },
+        {
+          "say": "심부름을 맡은 송분도 묘한 사람입니다. 세 해 전 군사를 움직여, 섬에서 나가기를 거부하던 집권자를 무너뜨린 장수였습니다.",
+          "image": "File:Caravan Silk Road.jpg",
+          "where": "비단길의 행렬 · 옛 지도",
+          "cuts": [
+            {
+              "image": "File:Bourdaret-EnCorée-p120a.jpg",
+              "where": "개성 가는 길 · 옛 사진"
+            }
+          ]
+        },
+        {
+          "say": "한때 야별초가 옮겨 온 구슬을, 이제 그 장수가 들고 떠납니다.",
+          "image": "File:MET 17106.jpg",
+          "where": "수정 구슬 · 자료 사진"
+        },
+        {
+          "say": "몽골군을 피해 땅에 묻었던 보물이, 이십 년 만에 제 발로 몽골에 간 셈입니다.",
+          "image": "File:Gorkhi-Terelj National Park 01.JPG",
+          "where": "자료 사진 · 몽골 초원",
+          "cuts": [
+            {
+              "image": "File:KhubilaiOnTheHunt.jpg",
+              "where": "쿠빌라이의 사냥 그림"
+            }
+          ],
+          "punch": "제 발로 몽골에",
+          "punchAt": "제 발로"
+        },
+        {
+          "say": "대부분의 이야기는 여기서 끝납니다. 나라가 보물을 지키지 못했다.",
+          "image": "File:Korea-Goryeo-Suweol.Gwaneumdo-Guimet.jpg",
+          "where": "고려의 수월관음도",
+          "at": "50% 20%"
+        },
+        {
+          "say": "그런데 삼국유사의 다른 장을 펼치면, 이상한 글이 하나 나옵니다.",
+          "image": "File:Memorabilia of the Three Kingdoms in museum.jpg",
+          "where": "삼국유사",
+          "cuts": [
+            {
+              "image": "File:Or MS Korean 2 PB 11 - 15 Wellcome L0063601.jpg",
+              "where": "자료 사진 · 옛 책"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "내가 그 자리에 있었다",
+      "lines": [
+        {
+          "say": "글쓴이의 이름은 무극. 삼국유사를 엮은 일연의 제자로 알려진 스님입니다.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063726.jpg",
+          "where": "자료 사진 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:Tripitaka Koreana 05.jpg",
+              "where": "해인사 장경판전"
+            }
+          ]
+        },
+        {
+          "say": "1284년, 고려의 수도 개경. 국청사라는 절에서 금탑을 고치는 일이 끝납니다.",
+          "image": "File:Old Kaesong.jpg",
+          "where": "개성의 옛 동네",
+          "cuts": [
+            {
+              "image": "File:Nordkorea Kaesong.jpg",
+              "where": "개성의 옛 동네"
+            }
+          ],
+          "step": 4
+        },
+        {
+          "say": "왕과 왕비가 묘각사라는 절에 나와 큰 법회를 엽니다. 그리고 보물이 나옵니다.",
+          "image": "File:Korean Goryeo Dynasty bell2.jpg",
+          "where": "고려의 종",
+          "at": "50% 30%",
+          "cuts": [
+            {
+              "image": "File:Buseoksa Temple 01.jpg",
+              "where": "의상이 세운 부석사"
+            }
+          ]
+        },
+        {
+          "say": "부처의 치아라고 전해 온 것. 그리고, 낙산의 수정 염주와 여의주.",
+          "image": "File:Perles remontées en collier - Mésopotamie - Tello (Girsu) - 3500-3000 av. J.-C. - Louvre - AO 14243.jpg",
+          "where": "수정 목걸이 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:MET 17106.jpg",
+              "where": "수정 구슬 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "황후에게 간 지 11년 만입니다. 여의주가 고려에 있습니다.",
+          "image": "File:Boule de cristal.jpg",
+          "where": "수정 구슬 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Kaesong 1.jpg",
+              "where": "개성 풍경"
+            }
+          ],
+          "punch": "고려에 있다",
+          "punchAt": "여의주가 고려에"
+        },
+        {
+          "say": "왕과 신하, 모인 사람들이 모두 우러러보고 머리에 받들었다고 합니다.",
+          "image": "File:(Cropped) Transcription of Avatamsaka Sutra (The Flower Garland Sutra), Zhou Version, in Silver and Gold on Indigo Paper, Volumes 5 and 6. Goryeo Dynastry, 14th century.png",
+          "where": "은으로 쓴 옛 불경",
+          "cuts": [
+            {
+              "image": "File:Buseoksa Temple 02.jpg",
+              "where": "의상이 세운 부석사"
+            }
+          ]
+        },
+        {
+          "say": "지어낸 말일까요? 무극은 바로 이어서 적습니다. 나도 그 모임에 있었다.",
+          "image": "File:Or MS Korean 2 PB 16 - 19 Wellcome L0063724.jpg",
+          "where": "자료 사진 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:Tripitaka Koreana 02.jpg",
+              "where": "해인사 장경판전"
+            }
+          ],
+          "punch": "\"나도 거기 있었다\"",
+          "punchAt": "나도 그"
+        },
+        {
+          "say": "모인 사람이 한둘이 아니었으니, 없는 구슬을 있다고 쓰기는 어려웠을 겁니다.",
+          "image": "File:Tripitaka Koreana 05.jpg",
+          "where": "해인사 장경판전"
+        },
+        {
+          "say": "그는 부처의 치아는 길이까지 적고, 사리는 없었다고 꼬집습니다. 본 대로 적는 사람이었던 거죠.",
+          "image": "File:Tripitaka Koreana 03.jpg",
+          "where": "해인사 장경판전"
+        },
+        {
+          "say": "이 자리에서 가장 놀라운 사람은 왕의 옆에 있습니다.",
+          "image": "File:Korean Goryeo Dynasty gong.jpg",
+          "where": "고려의 쇠북"
+        },
+        {
+          "say": "왕비는 고려 사람이 아니었습니다. 쿠빌라이의 딸, 몽골의 공주입니다.",
+          "image": "File:Mongols cooking Persian miniature taken from Jami al-tawarikh (Jami al tawarikh) or Universal History by historian Rashid al-din (al din) (1247-1318) Around 1430. Paris, B.N (miniature).jpg",
+          "where": "몽골 사람들 · 옛 그림",
+          "cuts": [
+            {
+              "image": "File:KhubilaiOnTheHunt.jpg",
+              "where": "쿠빌라이의 사냥 그림"
+            }
+          ],
+          "punch": "쿠빌라이의 딸",
+          "punchAt": "쿠빌라이의 딸"
+        },
+        {
+          "say": "몽골군을 피해 숨겼던 구슬 앞에, 몽골 황제의 딸이 고려의 왕비가 되어 서 있었던 겁니다.",
+          "image": "File:DPRK - (40064155305).png",
+          "where": "개성의 옛 동네",
+          "cuts": [
+            {
+              "image": "File:Water-Moon Avalokitesvara (Freer Gallery of Art).jpg",
+              "where": "고려의 수월관음도",
+              "at": "50% 20%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "어떻게 돌아왔을까",
+      "lines": [
+        {
+          "say": "그럼 구슬은 어떻게 돌아왔을까요? 여기서부터는 기록이 없습니다. 짐작만 할 수 있습니다.",
+          "image": "File:Beautiful Foliage In South Korea (187194125).jpeg",
+          "where": "자료 사진 · 설악산",
+          "cuts": [
+            {
+              "image": "File:Bourdaret-EnCorée-p120a.jpg",
+              "where": "개성 가는 길 · 옛 사진"
+            }
+          ]
+        },
+        {
+          "say": "첫째. 황후가 보고 나서 돌려보냈다. 고려사는 보고 싶어 했다고 적었으니까요.",
+          "image": "File:元世祖后.jpg",
+          "where": "쿠빌라이의 황후 차비",
+          "at": "50% 35%",
+          "cuts": [
+            {
+              "image": "File:Fall Of Baghdad (Diez Albums) (cropped).jpg",
+              "where": "몽골군의 바그다드 공성전 그림"
+            }
+          ],
+          "punch": "돌려보냈다?",
+          "punchAt": "돌려보냈다"
+        },
+        {
+          "say": "황후 차비에게는 이런 이야기가 전합니다. 남송이 무너지고 그 나라 보물이 궁궐 뜰에 쌓였을 때입니다.",
+          "image": "File:Mongolian Empire Bronze Mirror.jpg",
+          "where": "몽골 제국의 거울",
+          "cuts": [
+            {
+              "image": "File:Deksel, geslepen in twaalf verticale facetten, BK-17103-1.jpg",
+              "where": "수정 그릇 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "황제가 마음껏 고르라고 하자, 그는 둘러보고 그냥 나갑니다. 이유를 묻자 이렇게 답하죠.",
+          "image": "File:ACM-Cup with cover03559.jpg",
+          "where": "수정 그릇 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Fr. 2810 Tav. 42v.jpg",
+              "where": "쿠빌라이의 행차 · 유럽의 옛 그림"
+            }
+          ]
+        },
+        {
+          "say": "남이 자손에게 주려고 모은 것을, 내가 어찌 차마 하나라도 갖겠습니까.",
+          "image": "File:Gasparo miseroni, coppa in cristallo di rocca, oro e smalto, 1550-75 circa, 04.jpg",
+          "where": "수정 그릇 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Gasparo miseroni (attr.), tazza con mostro marino, 1550-75 circa 01.jpg",
+              "where": "수정 그릇 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그런 사람이라면 돌려줬을지도 모릅니다. 하지만 구슬을 두고 한 말은 아닙니다.",
+          "image": "File:Persian painting of Hülegü’s army attacking city with siege engine.jpg",
+          "where": "몽골군의 바그다드 공성전 그림"
+        },
+        {
+          "say": "둘째. 공주가 시집올 때 가져왔다. 그럴듯하지만, 그렇게 적힌 글은 없습니다.",
+          "image": "File:Horse race in mongolian steppes.jpg",
+          "where": "자료 사진 · 몽골 초원",
+          "punch": "공주가 가져왔다?",
+          "punchAt": "공주가"
+        },
+        {
+          "say": "셋째. 둘 중 하나는 진짜가 아니었다. 고려가 다른 구슬을 보냈거나, 탑에 넣은 것이 다른 구슬이거나.",
+          "image": "File:MET 17104.jpg",
+          "where": "수정 구슬 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:SPECIMEN OF ROCK-CRYSTAL.jpg",
+              "where": "수정 구슬 · 옛 삽화"
+            }
+          ],
+          "punch": "하나는 가짜?",
+          "punchAt": "진짜가"
+        },
+        {
+          "say": "눈여겨볼 것이 하나 더 있습니다. 황후에게 갔다고 적힌 건 여의주뿐입니다. 수정 염주가 갔다는 말은 없습니다.",
+          "image": "File:Collier sassanide Musée Mariemont 08112015.jpg",
+          "where": "수정 목걸이 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Perles remontées en collier - Mésopotamie - Tello (Girsu) - 3500-3000 av. J.-C. - Louvre - AO 14243.jpg",
+              "where": "수정 목걸이 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "어느 쪽인지 말해 주는 글은 아직 찾지 못했습니다.",
+          "image": "File:TripitakaKoreana1915.jpg",
+          "where": "해인사 장경판전 · 1915년",
+          "cuts": [
+            {
+              "image": "File:Tripitaka Koreana.jpg",
+              "where": "해인사 장경판전"
+            }
+          ]
+        },
+        {
+          "say": "확실한 건 하나입니다. 1284년의 고려 사람들은, 그것이 낙산의 구슬이라고 믿었습니다.",
+          "image": "File:Statue of bodhisattva at Naksansa 02.jpg",
+          "where": "낙산사의 관음상"
+        }
+      ]
+    },
+    {
+      "title": "금탑 속으로",
+      "lines": [
+        {
+          "say": "법회가 끝나고, 구슬은 국청사의 금탑 안으로 들어갑니다. 우리가 찾은 마지막 기록입니다.",
+          "image": "File:Miniature pagoda.jpg",
+          "where": "고려의 작은 탑",
+          "at": "50% 50%",
+          "cuts": [
+            {
+              "image": "File:(Cropped) Transcription of Avatamsaka Sutra (The Flower Garland Sutra), Zhou Version, in Silver and Gold on Indigo Paper, Volume 34. Goryeo Dynastry, 1334.png",
+              "where": "은으로 쓴 옛 불경"
+            }
+          ]
+        },
+        {
+          "say": "국청사는 지금 남아 있지 않습니다. 그 금탑이 어떻게 됐는지도 찾지 못했습니다.",
+          "image": "File:Tomb of King Munjong of Goryeo (Kyongrung) in 1910s.webp",
+          "where": "고려 문종의 무덤 · 1910년대",
+          "cuts": [
+            {
+              "image": "File:Cheonhwadae.jpg",
+              "where": "자료 사진 · 설악산"
+            }
+          ]
+        },
+        {
+          "say": "땅에서 나온 구슬이, 이번에는 탑과 함께 사라진 겁니다.",
+          "image": "File:Hoes, Warring States period, Jingzhou Museum3.jpg",
+          "where": "자료 사진 · 괭이",
+          "cuts": [
+            {
+              "image": "File:Stupa of Naksansa Temple (4).jpg",
+              "where": "낙산사 공중사리탑",
+              "at": "50% 40%"
+            }
+          ],
+          "punch": "탑과 함께 사라졌다",
+          "punchAt": "탑과 함께"
+        },
+        {
+          "say": "낙산사는 그 뒤로도 여러 번 불탔습니다. 2005년 봄에는 산불이 절을 덮쳤죠. 종까지 녹아내렸습니다.",
+          "image": "File:\"Parilla, cordero\" (8576626661).jpg",
+          "where": "자료 사진 · 불길",
+          "cuts": [
+            {
+              "image": "File:Fires near (bottom) and north (up) of the Hanul Nuclear Power Plant, South Korea - March 5th, 2022 (51920371174).jpg",
+              "where": "자료 사진 · 2022년 동해안 산불"
+            }
+          ]
+        },
+        {
+          "say": "이듬해, 불길을 견딘 돌탑을 고치던 사람들이 안에서 무언가를 발견합니다.",
+          "image": "File:Stupa of Naksansa Temple.jpg",
+          "where": "낙산사 공중사리탑",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Stupa of Naksansa Temple (2).jpg",
+              "where": "낙산사 공중사리탑",
+              "at": "50% 40%"
+            }
+          ],
+          "step": 5
+        },
+        {
+          "say": "비단에 싸인 합이 나옵니다. 청동 안에 은, 은 안에 금. 그 안에는 작은 유리병이 있었습니다.",
+          "image": "File:Korea, Goryeo period - Box and Cover with Inlaid Crane Design - 1918.424 - Cleveland Museum of Art.tif",
+          "where": "고려청자 합",
+          "cuts": [
+            {
+              "image": "File:Korea, Goryeo period - Box and Cover with Chrysanthemum and Scroll Design - 1928.169 - Cleveland Museum of Art.tif",
+              "where": "고려청자 합"
+            }
+          ]
+        },
+        {
+          "say": "혹시, 그 구슬이었을까요?",
+          "image": "File:清中期 水晶球-Crystal ball MET 17103.jpg",
+          "where": "수정 구슬 · 자료 사진",
+          "punch": "그 구슬이었을까?",
+          "punchAt": "그 구슬"
+        },
+        {
+          "say": "아닙니다. 1692년에 넣은 사리였습니다. 부처의 유골로 모신 작은 알갱이죠.",
+          "image": "File:Stupa of Naksansa Temple (5).jpg",
+          "where": "낙산사 공중사리탑",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Bottega fiorentina, coppa baccellata in cristallo di rocca, 1590-1610 ca.jpg",
+              "where": "수정 그릇 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그래도 낯익은 장면입니다. 귀한 것을 합에 담아 깊이 넣어 두고, 언젠가 누가 꺼내 주기를 바라는 마음이요.",
+          "image": "File:Goryeo dynasty box with crane & cloud design, Honolulu Museum of Art 3600.1.JPG",
+          "where": "고려청자 합"
+        },
+        {
+          "say": "칠백오십 년 전 한 노비도 그렇게 했습니다.",
+          "image": "File:Hoe, axe, sickle, whetstone - 10-14c - Meshkov house.jpg",
+          "where": "자료 사진 · 괭이",
+          "cuts": [
+            {
+              "image": "File:Wooden Shovel (6284817154).jpg",
+              "where": "자료 사진 · 나무 삽"
+            }
+          ]
+        },
+        {
+          "say": "이 구슬을 스쳐 간 사람은 많습니다. 스님과 왕, 장군과 황후까지.",
+          "image": "File:Bixi at Naksansa.jpg",
+          "where": "지금의 낙산사",
+          "cuts": [
+            {
+              "image": "File:YuanEmperorAlbumKhubilaiFull.jpg",
+              "where": "쿠빌라이 칸",
+              "at": "100% 40%"
+            }
+          ]
+        },
+        {
+          "say": "그런데 삼국유사가 맹세까지 옮겨 적은 사람은 한 명입니다. 노비 걸승.",
+          "image": "File:Arched Gate of Naksansa Temple.jpg",
+          "where": "낙산사 홍예문",
+          "cuts": [
+            {
+              "image": "File:Statue of bodhisattva at Naksansa 03.jpg",
+              "where": "낙산사의 관음상"
+            }
+          ],
+          "punch": "노비 걸승",
+          "punchAt": "노비 걸승"
+        },
+        {
+          "say": "여러분이 그 땅을 다시 파낸 사람이라면, 어떻게 하셨을까요? 나라에 바쳤을까요, 아무도 모르게 두었을까요?",
+          "image": "File:Hwangnam-dong Gobungun 01.JPG",
+          "where": "자료 사진 · 경주의 들판",
+          "cuts": [
+            {
+              "image": "File:Naksansa Temple seaside, South Korea.jpeg",
+              "where": "낙산사 의상대"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
