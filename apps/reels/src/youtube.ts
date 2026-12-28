@@ -3,6 +3,7 @@
  * Autopilot (#403, 사용자 2026-12-10 "관리까지 다 자동화"): reels that passed the self-check go up
  * PUBLIC; `private` stays available. Pure helpers here; the network calls live in cli/.
  */
+import { readMeta } from './release.ts';
 
 /** Channel management: upload, change privacy, read stats and comments, with one consent. */
 export const UPLOAD_SCOPE = 'https://www.googleapis.com/auth/youtube';
@@ -64,14 +65,17 @@ export function uploadMetadata(
 ): UploadMetadata {
   // YouTube rejects < and > in titles and descriptions.
   const clean = (s: string) => s.replace(/[<>]/g, '').trim();
+  // Shorts that reached 10만 on small channels answered a drama on air and named it (#971).
+  const drama = readMeta(body)?.drama;
+  const tail = `${drama ? ` | 드라마 「${drama.replace(/[<>]/g, '')}」 실제 역사` : ''}${SHORTS}`;
   const base = clean(name)
-    .slice(0, TITLE_MAX - SHORTS.length)
+    .slice(0, TITLE_MAX - tail.length)
     .trim();
   const description = withSubscribe(clean(body.replace(HIDDEN, '')).slice(0, 4800));
   const tags = [...description.matchAll(/#([\p{L}\p{N}_]+)/gu)].map((m) => m[1]!);
   return {
     snippet: {
-      title: `${base}${SHORTS}`,
+      title: `${base}${tail}`,
       description,
       tags: [...new Set(tags)].slice(0, 15),
       categoryId: '22',

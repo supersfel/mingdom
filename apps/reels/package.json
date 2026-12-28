@@ -35,6 +35,7 @@
     "long:upload": "node --experimental-strip-types src/cli/long-upload.ts",
     "long:credits": "node --experimental-strip-types src/cli/long-credits.ts",
     "long:cover": "node --experimental-strip-types src/cli/long-cover.ts",
+    "topic:odds": "node --experimental-strip-types src/cli/topic-odds.ts",
     "shorts:bench": "node --experimental-strip-types src/cli/shorts-bench.ts",
     "long:bench": "node --experimental-strip-types src/cli/long-bench.ts",
     "long:sheets": "node --experimental-strip-types src/cli/long-sheets.ts",

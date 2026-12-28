@@ -66,6 +66,11 @@ export interface Script {
   who?: string;
   /** Life reels: the question for the caption and first comment, when the outro tells the ending (#937). */
   ask?: string;
+  /**
+   * Life reels: the drama on air whose scene this answers ('문무', #971). Only the YouTube title,
+   * caption and tags name it; the release keeps the plain title so stock and duplicates still match.
+   */
+  drama?: string;
   /** Life reels: what was checked, and where (two sites or more). */
   facts?: Fact[];
   /** Card reels: what people said, summarized in our own words (never quoted). */
@@ -105,6 +110,9 @@ export const voteSay = (v: Vote) => `${v.question} ${v.a}면 1, ${v.b}면 2. 댓
  */
 export const voteFirst = (s: Pick<Script, 'format' | 'vote'>): boolean =>
   s.vote !== undefined && (s.format === 'card' || s.format === 'story');
+
+/** Goes into a hidden HTML comment and a hashtag, so letters, digits and spaces only. */
+const DRAMA = /^[\p{L}\p{N}][\p{L}\p{N} ]{0,19}$/u;
 
 const FORMATS: readonly Format[] = ['card', 'story', 'top3', 'toon', 'life'];
 /** Syllables per second of a finished reel, pauses included (measured 2026-12-08 at +50%/+62%, #315). */
@@ -281,6 +289,8 @@ export function checkScript(x: unknown): string[] {
     )
       errors.push(`반응은 ${LIMITS.reaction}자 이하, reply는 true/false`);
   }
+  if (x.drama !== undefined && !(x.format === 'life' && isStr(x.drama) && DRAMA.test(x.drama)))
+    errors.push('작품 이름(drama)은 실화 인물 편에만, 글자·숫자·띄어쓰기 20자 이하');
   if (x.format === 'toon') {
     errors.push(...toonErrors(x as unknown as Script));
     if (pics.length) errors.push('만화형은 그림 검색어(pic) 대신 컷마다 art를 써요');
