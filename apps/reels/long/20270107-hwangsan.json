@@ -1,0 +1,1334 @@
+{
+  "title": "계백의 5천 명은 네 번을 이기고 왜 다섯 번째에 무너졌을까? | 드라마 「문무」 실제 역사",
+  "hook": "5만 대군이 5천 명에게 네 번을 졌습니다. 그날 장군은 열여섯 살 아들을 불렀습니다.",
+  "ask": "여러분이 품일이었다면, 물을 마시고 돌아서는 아들에게 뭐라고 하셨을까요?",
+  "cover": {
+    "photo": "File:Goguryeo armor.jpg",
+    "at": "left",
+    "big": ["네 번 이긴", "계백"],
+    "small": "한 소년을 살려 보냈다"
+  },
+  "ladder": {
+    "title": "황산벌로 가는 날들",
+    "colors": ["#33291c", "#120a0a"],
+    "steps": [
+      {
+        "value": "5월 26일",
+        "label": "출발",
+        "level": 0
+      },
+      {
+        "value": "6월 21일",
+        "label": "약속",
+        "level": 0.2
+      },
+      {
+        "value": "7월 9일",
+        "label": "황산벌",
+        "level": 0.5
+      },
+      {
+        "value": "7월 11일",
+        "label": "하루 늦다",
+        "level": 0.66
+      },
+      {
+        "value": "7월 18일",
+        "label": "항복",
+        "level": 0.82
+      },
+      {
+        "value": "이듬해 봄",
+        "label": "다시 전쟁",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "삼국사기 신라본기 태종무열왕 (한문 원문)",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷05"
+    },
+    {
+      "title": "삼국사기 열전 「관창」「계백」「김영윤」 (한문 원문)",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷47"
+    },
+    {
+      "title": "삼국사기 백제본기 의자왕 (한문 원문)",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷28"
+    },
+    {
+      "title": "국사편찬위원회 한국사데이터베이스: 삼국사기 「관창」",
+      "url": "https://db.history.go.kr/item/compareViewer.do?levelId=sg_047_0080_0020"
+    },
+    {
+      "title": "문동석, 「660년 7월 백제와 신라의 황산벌 전투」, 신라사학보 38 (2016)",
+      "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002185039"
+    },
+    {
+      "title": "한국민족문화대백과사전: 황산벌전투",
+      "url": "https://encykorea.aks.ac.kr/Article/E0065183"
+    },
+    {
+      "title": "우리역사넷: 계백",
+      "url": "https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_n100300&code=kc_age_10"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "온 군대의 표적",
+      "lines": [
+        {
+          "say": "660년 여름, 지금의 충남 논산 들판입니다.",
+          "image": "File:Baekje Historical Museum - panoramio.jpg",
+          "where": "백제군사박물관 · 충남 논산",
+          "cuts": [
+            {
+              "image": "File:Korea-Andong-Hahoe Folk Village-Overview-02.jpg",
+              "where": "자료 사진 · 안동의 들판"
+            }
+          ]
+        },
+        {
+          "say": "신라군이 열 배나 많았습니다. 그런데 네 번을 부딪쳐 네 번 다 밀려납니다.",
+          "image": "File:개마무사.jpg",
+          "where": "고구려 벽화의 기마 무사",
+          "cuts": [
+            {
+              "image": "File:Kofun Era Haniwa Terracotta Figurine (29435259944).jpg",
+              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+            }
+          ],
+          "punch": "네 번 다 졌다",
+          "punchAt": "네 번 다"
+        },
+        {
+          "say": "그때 장군 하나가 아들을 말 앞에 세웁니다. 내 아이는 이제 열여섯이다.",
+          "image": "File:Haniwa Horse LACMA M.2008.102 (2 of 3).jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "at": "40% 10%",
+          "cuts": [
+            {
+              "image": "File:Haniwa Terracotta Figurines (29768203610).jpg",
+              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+            }
+          ],
+          "punch": "이제 열여섯이다",
+          "punchAt": "이제 열여섯"
+        },
+        {
+          "say": "오늘 싸움에서, 온 군대의 표적이 될 수 있겠느냐?",
+          "image": "File:Warrior three kingdoms of korea.jpg",
+          "where": "삼국 시대 무사 모형",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:Goguryeo collections in Jilin Provincial Museum 5.jpg",
+              "where": "고구려의 갑옷 입은 말 모형"
+            }
+          ],
+          "punch": "온 군대의 표적?",
+          "punchAt": "온 군대의"
+        },
+        {
+          "say": "소년은 적진에 갔다가 살아서 돌아옵니다. 그리고 물 한 모금을 마시고, 다시 들어갑니다.",
+          "image": "File:Jongchinbu Well.jpg",
+          "where": "자료 사진 · 옛 우물 · 서울",
+          "cuts": [
+            {
+              "image": "File:Kofun Era Haniwa Terracotta Figurine (29949307392).jpg",
+              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+            }
+          ]
+        },
+        {
+          "say": "화랑의 용기였을까요? 우리는 그렇게 배웠습니다.",
+          "image": "File:Goguryeo tomb mural.jpg",
+          "where": "고구려 벽화의 사냥",
+          "cuts": [
+            {
+              "image": "File:Saejae Bubong.jpg",
+              "where": "자료 사진 · 문경새재"
+            }
+          ]
+        },
+        {
+          "say": "그런데 같은 책을 조금 더 읽으면 이상한 게 보입니다. 장군들에게는 시간이 없었습니다.",
+          "image": "File:Samguk.JPG",
+          "where": "삼국사기",
+          "cuts": [
+            {
+              "image": "File:Saejae downstream.jpg",
+              "where": "자료 사진 · 문경새재"
+            }
+          ],
+          "punch": "시간이 없었다",
+          "punchAt": "시간이"
+        },
+        {
+          "say": "그날 신라군은 누구와 무슨 약속을 했을까요? 그리고 소년의 아버지는 이듬해, 누구와 나란히 싸우게 될까요?",
+          "image": "File:Goguryeo armor.jpg",
+          "where": "고구려 벽화의 무사",
+          "cuts": [
+            {
+              "image": "File:KYKH002 0000 0019 충청도 연산현지도.jpg",
+              "where": "옛 연산현 지도 · 황산벌이 있던 곳"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "바다 위의 약속",
+      "lines": [
+        {
+          "say": "5월 26일, 신라의 왕과 김유신이 군대를 이끌고 경주를 떠납니다.",
+          "image": "File:Korea-Gyeongju-Anapji Pond-04.jpg",
+          "where": "경주 동궁과 월지",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Anapji Pond-01.jpg",
+              "where": "경주 동궁과 월지"
+            }
+          ],
+          "step": 0
+        },
+        {
+          "say": "목표는 서쪽의 백제였습니다. 그런데 군대는 북쪽으로 올라갑니다. 지금의 경기도 이천까지요.",
+          "image": "File:Tapgok Valley 02.jpg",
+          "where": "자료 사진 · 경주 남산",
+          "cuts": [
+            {
+              "image": "File:Saejae Yeongnamdaero rock.jpg",
+              "where": "자료 사진 · 문경새재"
+            }
+          ],
+          "punch": "왜 북쪽으로?",
+          "punchAt": "북쪽으로"
+        },
+        {
+          "say": "까닭은 바다에 있었습니다. 당나라 군대가 배를 타고 건너오고 있었거든요.",
+          "image": "File:East Sea BMNG Jan.png",
+          "where": "하늘에서 본 한반도와 바다",
+          "cuts": [
+            {
+              "image": "File:Atsutaku Morai, Ishikari, Hokkaido Prefecture 061-3523, Japan - panoramio.jpg",
+              "where": "자료 사진 · 바다"
+            }
+          ]
+        },
+        {
+          "say": "삼국사기는 배들이 천 리에 걸쳐 이어졌다고 적었습니다. 군사가 13만이었다고 하죠.",
+          "image": "File:P075 of 'Corea, the hermit nation' - Two-master.jpg",
+          "where": "자료 사진 · 1871년 조선의 배",
+          "cuts": [
+            {
+              "image": "File:Dragon Boat Seoul War Memorial.jpg",
+              "where": "자료 사진 · 옛 배 모형"
+            }
+          ],
+          "punch": "배가 천 리",
+          "punchAt": "천 리에"
+        },
+        {
+          "say": "신라의 태자가 배 100척을 이끌고 서해의 섬으로 마중을 나갑니다. 지금의 덕적도로 보는 곳입니다.",
+          "image": "File:Korea-Gyeongju-Daewangam-02.jpg",
+          "where": "자료 사진 · 경주 바다",
+          "cuts": [
+            {
+              "image": "File:Clouds Sea (122805477).jpeg",
+              "where": "자료 사진 · 바다"
+            }
+          ]
+        },
+        {
+          "say": "당나라 대장군 소정방이 말합니다. 7월 10일, 백제의 남쪽에서 만납시다.",
+          "image": "File:Tang dynasty tomb sculpture of guardian warrior, late 7th-early 8th century, earthenware with sancai glaze, Honolulu Academy of Arts.JPG",
+          "where": "당나라 도자기 무사",
+          "at": "50% 0%",
+          "cuts": [
+            {
+              "image": "File:City Walls of the Ming and Qing Dynasties (54089427601).jpg",
+              "where": "시안의 성벽"
+            }
+          ],
+          "punch": "7월 10일에 만나자",
+          "punchAt": "7월 10일",
+          "step": 1
+        },
+        {
+          "say": "태자가 답합니다. 대장군이 오셨다는 말만 들으면, 왕께서는 이부자리에서 아침을 드시고라도 달려오실 겁니다.",
+          "image": "File:Korea-Gyeongju-Anapji Pond-07.jpg",
+          "where": "경주 동궁과 월지",
+          "cuts": [
+            {
+              "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2688.jpg",
+              "where": "경주 동궁과 월지의 밤"
+            }
+          ]
+        },
+        {
+          "say": "이부자리에서 먹는 아침이라니, 재미있는 말이죠? 그만큼 서두르겠다는 뜻입니다.",
+          "image": "File:Korea-Gyeongju-Anapji Pond-05.jpg",
+          "where": "경주 동궁과 월지",
+          "cuts": [
+            {
+              "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2691.jpg",
+              "where": "경주 동궁과 월지의 밤"
+            }
+          ]
+        },
+        {
+          "say": "소정방은 기뻐했습니다. 이제 남은 날은 스무 날도 되지 않았습니다.",
+          "image": "File:Three lady polo players and foreign groom on horseback, China, Tang dynasty, earthenware, HAA.jpg",
+          "where": "당나라 말 탄 인형",
+          "cuts": [
+            {
+              "image": "File:City Walls of the Ming and Qing Dynasties (54089429421).jpg",
+              "where": "시안의 성벽"
+            }
+          ],
+          "punch": "스무 날도 안 남았다",
+          "punchAt": "스무 날도"
+        }
+      ]
+    },
+    {
+      "title": "지나간 고개",
+      "lines": [
+        {
+          "say": "같은 때, 백제의 궁궐은 둘로 갈라져 있었습니다.",
+          "image": "File:Baek Je Cultural Festival, Bu Yeo-Gun, South Korea - 111007 (6242035331).jpg",
+          "where": "백제 시장 모형 · 부여",
+          "cuts": [
+            {
+              "image": "File:Baek Je Cultural Festival, Bu Yeo-Gun, South Korea - 111007 (6242026151).jpg",
+              "where": "백제 방 모형 · 부여"
+            }
+          ]
+        },
+        {
+          "say": "한 신하가 말합니다. 배에서 막 내린 당나라 군사는 지쳐 있을 겁니다. 그때 쳐야 합니다.",
+          "image": "File:Boat on Baengmagang River 02.jpg",
+          "where": "부여 백마강의 배",
+          "cuts": [
+            {
+              "image": "File:2024 (challenge No. 1- old unpublished pics) - Day 275 - Breaking wave, Ponta do sol Madeira, Portugal 2013 (54036870171).jpg",
+              "where": "자료 사진 · 파도"
+            }
+          ],
+          "punch": "당나라부터 치자",
+          "punchAt": "그때 쳐야"
+        },
+        {
+          "say": "다른 신하 상영이 고개를 젓습니다. 당나라의 길은 막아 두고, 신라부터 꺾어야 합니다.",
+          "image": "File:Korea-Baekje-sword-01.jpg",
+          "where": "백제의 칼",
+          "cuts": [
+            {
+              "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress (3).jpg",
+              "where": "공주 공산성"
+            }
+          ],
+          "punch": "신라부터 꺾자",
+          "punchAt": "신라부터"
+        },
+        {
+          "say": "이 상영이라는 이름을 기억해 두십시오. 마지막에 다시 나옵니다.",
+          "image": "File:Jar with Short Necks.jpg",
+          "where": "자료 사진 · 삼국 시대 항아리",
+          "cuts": [
+            {
+              "image": "File:唐閻立本王會圖 卷 05.jpg",
+              "where": "당나라에 온 사신들 · 옛 그림"
+            }
+          ],
+          "punch": "상영, 기억하세요",
+          "punchAt": "상영이라는"
+        },
+        {
+          "say": "왕은 고르지 못합니다. 그래서 귀양 가 있던 신하 흥수에게까지 사람을 보내 묻습니다.",
+          "image": "File:Joryeong wonteo.jpg",
+          "where": "자료 사진 · 문경새재",
+          "cuts": [
+            {
+              "image": "File:Boat on Baengmagang River 01.jpg",
+              "where": "부여 백마강의 배"
+            }
+          ]
+        },
+        {
+          "say": "흥수의 답은 분명했습니다. 강어귀와 탄현이라는 고개, 이 두 곳을 막으십시오.",
+          "image": "File:Saejae Mapaebong.jpg",
+          "where": "자료 사진 · 문경새재",
+          "cuts": [
+            {
+              "image": "File:Saejae downstream.jpg",
+              "where": "자료 사진 · 문경새재"
+            }
+          ]
+        },
+        {
+          "say": "한 사람이 창 한 자루로 만 명을 막을 수 있는 길입니다.",
+          "image": "File:Saejae Jogokgwan wall.jpg",
+          "where": "자료 사진 · 문경새재",
+          "cuts": [
+            {
+              "image": "File:Saejae cairns.jpg",
+              "where": "자료 사진 · 문경새재"
+            }
+          ],
+          "punch": "창 하나로 만 명",
+          "punchAt": "창 한 자루로"
+        },
+        {
+          "say": "그런데 신하들이 믿지 않습니다. 오래 갇혀 있던 사람이라 왕을 원망하고 있을 거라고요.",
+          "image": "File:Hexenturm innen 066.JPG",
+          "where": "자료 사진 · 지하 감옥의 입구",
+          "cuts": [
+            {
+              "image": "File:Buyeo 198.JPG",
+              "where": "자료 사진 · 부여 부소산성"
+            }
+          ]
+        },
+        {
+          "say": "말이 오가는 사이에 소식이 들어옵니다. 신라군이 이미 그 고개를 넘었습니다.",
+          "image": "File:Saejae first gate.jpg",
+          "where": "자료 사진 · 문경새재",
+          "cuts": [
+            {
+              "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress (4).jpg",
+              "where": "공주 공산성"
+            }
+          ],
+          "punch": "이미 넘었다",
+          "punchAt": "이미 그 고개를"
+        }
+      ]
+    },
+    {
+      "title": "계백의 다짐",
+      "lines": [
+        {
+          "say": "왕은 장군 계백에게 죽기를 각오한 군사 5천 명을 맡깁니다.",
+          "image": "File:Maya Cave, section3, Kizil Caves, 2nd half of 6th century CE.jpg",
+          "where": "실크로드 벽화 속 무사들",
+          "cuts": [
+            {
+              "image": "File:Korea-Baekje-sword-01.jpg",
+              "where": "백제의 칼"
+            }
+          ]
+        },
+        {
+          "say": "계백은 이렇게 말합니다. 한 나라가 두 나라의 큰 군대를 맞는구나. 나라가 살아남을지 알 수 없다.",
+          "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress.jpg",
+          "where": "공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress.jpg",
+              "where": "공주 공산성"
+            }
+          ]
+        },
+        {
+          "say": "가족이 붙잡혀 노비가 될까 두렵다. 그는 그렇게 말하고, 가족의 목숨을 제 손으로 거둡니다.",
+          "image": "File:At the campfire (Unsplash).jpg",
+          "where": "자료 사진 · 모닥불",
+          "cuts": [
+            {
+              "image": "File:Baekje Royal Tombs Park 2.jpg",
+              "where": "부여 백제 왕릉원"
+            }
+          ]
+        },
+        {
+          "say": "훌륭하다고만 말하기는 어려운 일입니다. 조선의 학자들도 이 일을 두고 의견이 갈렸습니다.",
+          "image": "File:함양 청계서원.jpg",
+          "where": "자료 사진 · 함양 청계서원",
+          "cuts": [
+            {
+              "image": "File:Tumuli Park, Gyeongju, South Korea (3165750745).jpg",
+              "where": "자료 사진 · 경주의 옛 무덤"
+            }
+          ],
+          "punch": "의견이 갈렸다",
+          "punchAt": "의견이"
+        },
+        {
+          "say": "계백은 신라군보다 먼저 험한 곳을 차지하고, 진영을 세 군데에 세웁니다.",
+          "image": "File:Saejae Yongchujeong partial.jpg",
+          "where": "자료 사진 · 문경새재",
+          "cuts": [
+            {
+              "image": "File:KYKH002 0000 0026 충청도 공주목지도.jpg",
+              "where": "옛 공주 지도"
+            }
+          ],
+          "punch": "먼저 자리를 잡다",
+          "punchAt": "먼저 험한 곳을"
+        },
+        {
+          "say": "그리고 군사들에게 옛이야기를 하나 들려줍니다. 옛날 월나라 왕은 5천 명으로 70만 대군을 이겼다.",
+          "image": "File:Nuotio.JPG",
+          "where": "자료 사진 · 모닥불",
+          "cuts": [
+            {
+              "image": "File:Yuan Saddle (19847025391).jpg",
+              "where": "자료 사진 · 옛 안장"
+            }
+          ]
+        },
+        {
+          "say": "오늘 저마다 힘을 다해 이기자. 그래서 나라에 받은 은혜를 갚자.",
+          "image": "File:Jinnamnu Gate Pavilion of Gongsanseong Fortress.jpg",
+          "where": "공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Baekje Royal Tombs Park 1.jpg",
+              "where": "부여 백제 왕릉원"
+            }
+          ]
+        },
+        {
+          "say": "숫자만 보면 이길 수 없는 싸움입니다. 그런데 신라군에게는 날짜가 있었습니다.",
+          "image": "File:KYKH002 0000 0019 충청도 연산현지도.jpg",
+          "where": "옛 연산현 지도 · 황산벌이 있던 곳",
+          "cuts": [
+            {
+              "image": "File:논산(1942)(10000-1).jpg",
+              "where": "1942년 논산 지도"
+            }
+          ]
+        },
+        {
+          "say": "하루만 붙잡아도 약속은 깨집니다. 계백이 그걸 알았는지는 적혀 있지 않습니다.",
+          "image": "File:Inscribed Stone (14177485913).jpg",
+          "where": "자료 사진 · 글자 새긴 옛 돌",
+          "cuts": [
+            {
+              "image": "File:Korea-Andong-Rice field in Igaeri-01.jpg",
+              "where": "자료 사진 · 안동의 들판"
+            }
+          ],
+          "punch": "하루만 버티면",
+          "punchAt": "하루만"
+        }
+      ]
+    },
+    {
+      "title": "약속 하루 전",
+      "lines": [
+        {
+          "say": "7월 9일, 신라군이 황산벌에 닿습니다. 약속한 날의 바로 전날이었습니다.",
+          "image": "File:Korea-Andong-Hahoe Folk Village-Overview-02.jpg",
+          "where": "자료 사진 · 안동의 들판",
+          "cuts": [
+            {
+              "image": "File:Korea-Andong-Hahoe Folk Village-Overview-01.jpg",
+              "where": "자료 사진 · 안동의 들판"
+            }
+          ],
+          "punch": "약속 하루 전",
+          "punchAt": "바로 전날",
+          "step": 2
+        },
+        {
+          "say": "김유신은 군대를 셋으로 나눕니다. 세 갈래로 치고 들어갈 생각이었습니다.",
+          "image": "File:Haniwa Terracotta Figurines (30062084555).jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "cuts": [
+            {
+              "image": "File:綿貫観音山古墳出土 埴輪群像 (馬列).JPG",
+              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+            }
+          ]
+        },
+        {
+          "say": "첫 번째 싸움에서 밀려납니다. 두 번째도, 세 번째도 마찬가지였습니다.",
+          "image": "File:Haniwa Terracotta Figurine (30028127756).jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "cuts": [
+            {
+              "image": "File:Haniwa Terracotta Figurine (30028130976).jpg",
+              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+            }
+          ]
+        },
+        {
+          "say": "그리고 네 번째. 삼국사기는 군사들의 힘이 다했다고 적었습니다.",
+          "image": "File:Han Jade Horse.jpg",
+          "where": "옥으로 만든 옛 말",
+          "cuts": [
+            {
+              "image": "File:Haniwa Terracotta Figurines (29434703754).jpg",
+              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+            }
+          ],
+          "punch": "힘이 다했다",
+          "punchAt": "힘이 다했다"
+        },
+        {
+          "say": "잠깐, 군사가 열 배인데 왜 못 이길까요?",
+          "image": "File:Tokyo National Museum Heiseikan (52504334013).jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "punch": "열 배인데 왜?",
+          "punchAt": "열 배인데"
+        },
+        {
+          "say": "좋은 자리는 계백이 먼저 차지했습니다. 좁고 험한 곳에서는 5만 명이 한꺼번에 싸우기 어렵습니다.",
+          "image": "File:Saejae Yongchujeong partial.jpg",
+          "where": "자료 사진 · 문경새재",
+          "cuts": [
+            {
+              "image": "File:Saejae Yeongnamdaero rock.jpg",
+              "where": "자료 사진 · 문경새재"
+            }
+          ]
+        },
+        {
+          "say": "게다가 신라군은 한 달 넘게 길 위에 있던 군대였습니다.",
+          "image": "File:Saejae cairns.jpg",
+          "where": "자료 사진 · 문경새재",
+          "cuts": [
+            {
+              "image": "File:Tapgok Valley 02.jpg",
+              "where": "자료 사진 · 경주 남산"
+            }
+          ]
+        },
+        {
+          "say": "약속한 곳까지는 지금이라면 차로 한 시간이 안 걸립니다. 그 길이 열리지 않았습니다.",
+          "image": "File:K-E55-FUi.jpg",
+          "where": "자료 사진 · 안개",
+          "cuts": [
+            {
+              "image": "File:Korea-Andong-Hahoe Folk Village-Field-01.jpg",
+              "where": "자료 사진 · 안동의 들판"
+            }
+          ]
+        },
+        {
+          "say": "그리고 내일이 바로 그날입니다.",
+          "image": "File:문경의 아침.jpg",
+          "where": "자료 사진 · 문경의 아침",
+          "punch": "내일이 그날이다",
+          "punchAt": "내일이"
+        }
+      ]
+    },
+    {
+      "title": "먼저 간 아들",
+      "lines": [
+        {
+          "say": "먼저 나선 사람은 김유신의 동생, 장군 흠순이었습니다. 그가 아들 반굴을 부릅니다.",
+          "image": "File:Warrior three kingdoms of korea.jpg",
+          "where": "삼국 시대 무사 모형",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:Three kingdom swords.jpg",
+              "where": "삼국 시대의 칼"
+            }
+          ]
+        },
+        {
+          "say": "신하에게는 충성만 한 것이 없고, 자식에게는 효도만 한 것이 없다.",
+          "image": "File:Vajrapani figure NMK Bongwan 11962a.jpg",
+          "where": "돌에 새긴 신라의 무사",
+          "at": "50% 0%",
+          "cuts": [
+            {
+              "image": "File:Bulguksa-Gyeongju-Korea-2007-04.jpg",
+              "where": "자료 사진 · 불국사의 처마"
+            }
+          ]
+        },
+        {
+          "say": "위태로울 때 목숨을 바치면, 충과 효를 둘 다 이루는 것이다.",
+          "image": "File:Vajrapani figure NMK Bongwan 11962b.jpg",
+          "where": "돌에 새긴 신라의 무사",
+          "at": "50% 0%",
+          "cuts": [
+            {
+              "image": "File:Iron Swords with Ring Pommel 고리자루칼.jpg",
+              "where": "신라의 칼"
+            }
+          ],
+          "punch": "충과 효를 둘 다",
+          "punchAt": "충과 효를"
+        },
+        {
+          "say": "아버지가 아들에게 한 말입니다. 죽으라는 말을 이렇게 할 수도 있는 걸까요?",
+          "image": "File:Korea-Andong-Hahoe Folk Village-Field-03.jpg",
+          "where": "자료 사진 · 안동의 들판",
+          "cuts": [
+            {
+              "image": "File:Korea-Andong-Hahoe Folk Village-Reed-01.jpg",
+              "where": "자료 사진 · 안동의 들판"
+            }
+          ]
+        },
+        {
+          "say": "반굴은 말씀을 잘 알아들었다고 답합니다. 그리고 적진으로 들어가 힘껏 싸우다 죽습니다.",
+          "image": "File:Horse-head shaped haniwa, Japan, 400-600 AD, earthenware - British Museum - DSC01462.jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "cuts": [
+            {
+              "image": "File:Dongshouprocessionmural.jpg",
+              "where": "고구려 안악 3호분 벽화"
+            }
+          ],
+          "punch": "돌아오지 못했다",
+          "punchAt": "힘껏 싸우다"
+        },
+        {
+          "say": "반굴에게는 아들이 있었습니다. 그 아이도 자라 장수가 되고, 훗날 싸움터에서 물러서지 않다가 목숨을 잃습니다.",
+          "image": "File:Gyeongjn Bulguksa, - South Korea.jpg",
+          "where": "자료 사진 · 경주의 옛 무덤",
+          "cuts": [
+            {
+              "image": "File:Hwangnam-dong Gobungun 01.JPG",
+              "where": "자료 사진 · 경주의 들판"
+            }
+          ]
+        },
+        {
+          "say": "소식을 들은 왕이 울며 말했습니다. 그 아버지가 없었다면 그 아들도 없었을 것이다.",
+          "image": "File:Royal Tomb of King Seok Talhae.JPG",
+          "where": "자료 사진 · 경주의 왕릉",
+          "cuts": [
+            {
+              "image": "File:RoyalTombKingNaemul061224.jpg",
+              "where": "자료 사진 · 경주의 왕릉"
+            }
+          ],
+          "punch": "그 아버지에 그 아들",
+          "punchAt": "그 아버지가"
+        },
+        {
+          "say": "다시 황산벌입니다. 한 사람의 죽음으로는 길이 열리지 않았습니다. 이번에는 다른 장군이 아들을 부릅니다.",
+          "image": "File:Korea-Andong-Hahoe Folk Village-Field-02.jpg",
+          "where": "자료 사진 · 안동의 들판",
+          "cuts": [
+            {
+              "image": "File:Haniwa Horse LACMA M.2008.102 (3 of 3).jpg",
+              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "본보기, 또는 과녁",
+      "lines": [
+        {
+          "say": "장군 품일의 아들 관창. 열여섯 살입니다. 말을 타고 활을 쏠 줄 알고, 사람들과 잘 어울리던 화랑이었습니다.",
+          "image": "File:Goguryeo tomb mural.jpg",
+          "where": "고구려 벽화의 사냥",
+          "cuts": [
+            {
+              "image": "File:개마무사.jpg",
+              "where": "고구려 벽화의 기마 무사"
+            }
+          ]
+        },
+        {
+          "say": "아버지는 아들을 말 앞에 세우고, 여러 장군을 가리키며 말합니다.",
+          "image": "File:MET 69 249 192144.jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "cuts": [
+            {
+              "image": "File:Goguryeo collections in Jilin Provincial Museum 5.jpg",
+              "where": "고구려의 갑옷 입은 말 모형"
+            }
+          ]
+        },
+        {
+          "say": "오늘 싸움에서, 온 군대의 표적이 될 수 있겠느냐?",
+          "image": "File:Goguryeo armor.jpg",
+          "where": "고구려 벽화의 무사",
+          "cuts": [
+            {
+              "image": "File:Tapgok Valley 01.jpg",
+              "where": "자료 사진 · 경주 남산"
+            }
+          ],
+          "punch": "온 군대의 표적",
+          "punchAt": "온 군대의"
+        },
+        {
+          "say": "책에 적힌 글자가 정말로 표적입니다. 본보기라는 뜻으로 읽지만, 과녁이라는 뜻도 있는 말이죠.",
+          "image": "File:Samguk.JPG",
+          "where": "삼국사기",
+          "cuts": [
+            {
+              "image": "File:Korea-Goguryeo-Words.in.stone.jpg",
+              "where": "고구려의 글자 새긴 돌"
+            }
+          ],
+          "punch": "본보기? 과녁?",
+          "punchAt": "과녁이라는"
+        },
+        {
+          "say": "같은 책의 다른 곳에는 이런 말로 남아 있습니다. 오늘이 이름을 세우고 부귀를 얻을 때다. 어찌 용기가 없겠느냐.",
+          "image": "File:Iloveconor.com4.jpg",
+          "where": "신라 금관",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Anapji Pond-06.jpg",
+              "where": "경주 동궁과 월지"
+            }
+          ]
+        },
+        {
+          "say": "관창의 대답은 한 글자였습니다. 네.",
+          "image": "File:Clevelandart 1957.27.jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "at": "60% 20%",
+          "punch": "네.",
+          "punchAt": "네."
+        },
+        {
+          "say": "그는 창 한 자루를 들고 혼자 적진으로 달려갑니다. 그리고 곧 붙잡힙니다.",
+          "image": "File:Kofun Era Haniwa Terracotta Figurine (29949307392).jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "cuts": [
+            {
+              "image": "File:Korea-Andong-Hahoe Folk Village-Reed-01.jpg",
+              "where": "자료 사진 · 안동의 들판"
+            }
+          ],
+          "punch": "곧 붙잡혔다",
+          "punchAt": "곧 붙잡힙니다"
+        }
+      ]
+    },
+    {
+      "title": "투구를 벗기자",
+      "lines": [
+        {
+          "say": "붙잡힌 소년이 계백 앞에 끌려옵니다. 계백은 투구를 벗기게 합니다.",
+          "image": "File:城山1号墳 (香取市) 出土 人物埴輪.JPG",
+          "where": "일본의 옛 무사 모형 · 6세기 무렵",
+          "cuts": [
+            {
+              "image": "File:Jinnamnu Gate Pavilion of Gongsanseong Fortress.jpg",
+              "where": "공주 공산성"
+            }
+          ]
+        },
+        {
+          "say": "투구 아래에서 나온 건 아이의 얼굴이었습니다.",
+          "image": "File:綿貫観音山古墳出土 埴輪群像 (祭礼場面).JPG",
+          "where": "일본의 옛 무사 모형 · 6세기 무렵",
+          "cuts": [
+            {
+              "image": "File:綿貫観音山古墳出土 埴輪群像 (参列場面).JPG",
+              "where": "일본의 옛 무사 모형 · 6세기 무렵",
+              "at": "35% 0%"
+            }
+          ],
+          "punch": "아이의 얼굴",
+          "punchAt": "아이의"
+        },
+        {
+          "say": "계백은 차마 해치지 못합니다. 어리고 용감한 것을 아꼈다고 적혀 있습니다.",
+          "image": "File:Pavillion at Baekje - panoramio.jpg",
+          "where": "부여 궁남지",
+          "cuts": [
+            {
+              "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress (5).jpg",
+              "where": "자료 사진 · 공산성의 숲"
+            }
+          ]
+        },
+        {
+          "say": "그가 탄식합니다. 신라에는 맞설 수가 없겠구나. 소년도 이러한데 장정들은 어떻겠는가.",
+          "image": "File:Korea-Gongju-Gongsanseong-01.jpg",
+          "where": "공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Baekje Royal Tombs Park 2.jpg",
+              "where": "부여 백제 왕릉원"
+            }
+          ],
+          "punch": "소년도 이러한데",
+          "punchAt": "소년도"
+        },
+        {
+          "say": "떠나기 전 제 가족의 목숨을 거둔 사람이, 적의 아들은 살려 보냅니다.",
+          "image": "File:Changing Color (179845685).jpeg",
+          "where": "자료 사진 · 가을 잎",
+          "cuts": [
+            {
+              "image": "File:Baekje Royal Tombs Park 1.jpg",
+              "where": "부여 백제 왕릉원"
+            }
+          ],
+          "punch": "적의 아들은 살렸다",
+          "punchAt": "적의 아들은"
+        },
+        {
+          "say": "여기서 끝났다면 얼마나 좋았을까요.",
+          "image": "File:Bulguksa Lake scenery.jpg",
+          "where": "자료 사진 · 가을 연못"
+        },
+        {
+          "say": "돌아온 관창이 아버지에게 말합니다. 장수를 베지 못하고 깃발도 뺏지 못한 건, 죽음이 두려워서가 아닙니다.",
+          "image": "File:Cavallo haniwa, v-vi secolo.jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "cuts": [
+            {
+              "image": "File:Haniwa Terracotta Figurine (30028127756).jpg",
+              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+            }
+          ]
+        },
+        {
+          "say": "누가 그를 탓했다는 기록은 없습니다. 이제 됐다고 말렸다는 기록도 없습니다.",
+          "image": "File:Tapgok Valley 01.jpg",
+          "where": "자료 사진 · 경주 남산",
+          "cuts": [
+            {
+              "image": "File:Tumuli Park, Gyeongju, South Korea (3166484782).jpg",
+              "where": "자료 사진 · 나무"
+            }
+          ],
+          "punch": "말린 사람도 없었다",
+          "punchAt": "이제 됐다고"
+        },
+        {
+          "say": "그는 우물물을 손으로 떠서 마십니다. 그리고 다시 적진으로 향합니다.",
+          "image": "File:Haeinsa Temple 11.jpg",
+          "where": "자료 사진 · 해인사의 우물",
+          "cuts": [
+            {
+              "image": "File:Water well in Yangdong Village.jpg",
+              "where": "경주 양동마을의 우물",
+              "at": "50% 40%"
+            }
+          ],
+          "punch": "물 한 모금",
+          "punchAt": "우물물을"
+        }
+      ]
+    },
+    {
+      "title": "돌아온 말",
+      "lines": [
+        {
+          "say": "이번에는 계백도 보내 주지 않았습니다.",
+          "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress (5).jpg",
+          "where": "자료 사진 · 공산성의 숲",
+          "cuts": [
+            {
+              "image": "File:Baekhwajeon Pavilion.jpg",
+              "where": "자료 사진 · 부여의 안개 낀 나무"
+            }
+          ]
+        },
+        {
+          "say": "말이 돌아옵니다. 안장에는 소년의 머리가 매여 있었습니다.",
+          "image": "File:Liao Saddle (13969824330).jpg",
+          "where": "자료 사진 · 옛 안장",
+          "cuts": [
+            {
+              "image": "File:Qing Saddle (19165187363).jpg",
+              "where": "자료 사진 · 옛 안장"
+            }
+          ],
+          "punch": "말이 돌아왔다",
+          "punchAt": "말이 돌아옵니다"
+        },
+        {
+          "say": "아버지는 그 얼굴을 들고 소매로 피를 닦습니다.",
+          "image": "File:Chinese saddle, Ming dynasty, Wanli period (1572-1620), wood and lacquer.JPG",
+          "where": "자료 사진 · 옛 안장",
+          "cuts": [
+            {
+              "image": "File:Bronze Saddle Part (13970750329).jpg",
+              "where": "옛 청동 안장 조각"
+            }
+          ]
+        },
+        {
+          "say": "내 아이의 얼굴이 살아 있는 것 같구나. 나랏일에 죽었으니 다행이다.",
+          "image": "File:Korea-Gyeongju-Seokguram-10.jpg",
+          "where": "자료 사진 · 석굴암의 저녁",
+          "cuts": [
+            {
+              "image": "File:Tumuli Park, Gyeongju, South Korea (3166484782).jpg",
+              "where": "자료 사진 · 나무"
+            }
+          ]
+        },
+        {
+          "say": "이 짧은 말에서, 아버지의 마음을 어떻게 읽어야 할까요?",
+          "image": "File:Gyeongju National Park, Korea - panoramio - gary4now (1).jpg",
+          "where": "자료 사진 · 경주의 옛 무덤",
+          "cuts": [
+            {
+              "image": "File:Gyeongju National Park, Korea - panoramio - gary4now.jpg",
+              "where": "자료 사진 · 경주의 옛 무덤"
+            }
+          ]
+        },
+        {
+          "say": "그 모습을 온 군대가 봤습니다. 북을 울리고 소리치며 한꺼번에 달려 나갑니다.",
+          "image": "File:Drum at Bulguksa-Gyeongju-Korea-03.jpg",
+          "where": "자료 사진 · 불국사의 북",
+          "cuts": [
+            {
+              "image": "File:Korea-Buan County-Naesosa-Drum and bell-01.jpg",
+              "where": "자료 사진 · 내소사의 북"
+            }
+          ],
+          "punch": "북이 울린다",
+          "punchAt": "북을 울리고"
+        },
+        {
+          "say": "네 번을 버틴 백제군이 이번에는 무너집니다. 계백도 그 자리에서 죽습니다.",
+          "image": "File:Dragon Drum in Daejeon 01.jpg",
+          "where": "자료 사진 · 대전의 북",
+          "cuts": [
+            {
+              "image": "File:Nuotio.JPG",
+              "where": "자료 사진 · 모닥불"
+            }
+          ],
+          "punch": "계백이 쓰러지다",
+          "punchAt": "계백도"
+        },
+        {
+          "say": "지친 군대를 한 번 더 뛰게 할 무언가. 장군들이 찾던 건 그것이었을지도 모릅니다.",
+          "image": "File:WLA brooklynmuseum Horse Head 5th-6th century.jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "cuts": [
+            {
+              "image": "File:Korea-Buk-02.jpg",
+              "where": "자료 사진 · 서울의 북"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "하루 늦은 대가",
+      "lines": [
+        {
+          "say": "신라군이 당나라 진영에 닿습니다. 하루가 늦은 7월 11일로 봅니다.",
+          "image": "File:Boat on Baengmagang River 01.jpg",
+          "where": "부여 백마강의 배",
+          "cuts": [
+            {
+              "image": "File:Wrist rest from China, Tang dynasty (618-906), earthenware with sancai glaze, HAA.JPG",
+              "where": "당나라 상자"
+            }
+          ],
+          "punch": "하루가 늦었다",
+          "punchAt": "하루가 늦은",
+          "step": 3
+        },
+        {
+          "say": "소정방의 대답은 차가웠습니다. 기한을 어겼으니, 신라 장수 김문영의 목을 베겠다.",
+          "image": "File:Tang dynasty tomb sculpture of guardian warrior, late 7th-early 8th century, earthenware with sancai glaze, HAA.JPG",
+          "where": "당나라 무사 인형",
+          "at": "50% 0%",
+          "cuts": [
+            {
+              "image": "File:Tang dynasty tomb sculpture of guardian warrior, late 7th-early 8th century, earthenware with sancai glaze, Honolulu Academy of Arts.JPG",
+              "where": "당나라 도자기 무사",
+              "at": "50% 0%"
+            }
+          ],
+          "punch": "늦은 죄",
+          "punchAt": "기한을 어겼으니"
+        },
+        {
+          "say": "아들들을 앞세우고 달려온 군대에게 한 말입니다.",
+          "image": "File:Korea-Andong-Rice field in Igaeri-01.jpg",
+          "where": "자료 사진 · 안동의 들판",
+          "cuts": [
+            {
+              "image": "File:Gyeongjn Bulguksa, - South Korea.jpg",
+              "where": "자료 사진 · 경주의 옛 무덤"
+            }
+          ]
+        },
+        {
+          "say": "김유신이 나섭니다. 대장군은 황산벌의 싸움을 보지도 않고, 늦은 것만 죄로 삼으려 하는가.",
+          "image": "File:2nd Cent. BC to 2nd Cent. AD Han Dynasty Bronze Horse.jpg",
+          "where": "중국의 옛 말 인형",
+          "cuts": [
+            {
+              "image": "File:Jin Pottery Horse.jpg",
+              "where": "중국의 옛 말 인형"
+            }
+          ]
+        },
+        {
+          "say": "죄 없이 욕을 당할 수는 없다. 먼저 당나라 군대와 싸우고, 그다음에 백제를 깨겠다.",
+          "image": "File:Three kingdom swords.jpg",
+          "where": "삼국 시대의 칼",
+          "cuts": [
+            {
+              "image": "File:Iron Swords with Ring Pommel 고리자루칼.jpg",
+              "where": "신라의 칼"
+            }
+          ],
+          "punch": "당나라부터 치겠다",
+          "punchAt": "먼저 당나라"
+        },
+        {
+          "say": "도끼를 짚고 선 그의 머리카락이 곤두서고, 허리의 칼이 저절로 튀어나왔다고 합니다.",
+          "image": "File:Bulguksa Temple, Gyeongju - Bulguska2648.jpg",
+          "where": "자료 사진 · 불국사 사천왕상",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:Devil Guard at the Bulguksa Temple Gate - panoramio.jpg",
+              "where": "사천왕상",
+              "at": "50% 20%"
+            }
+          ],
+          "punch": "칼이 튀어나왔다",
+          "punchAt": "허리의 칼이"
+        },
+        {
+          "say": "소정방의 부하가 발을 밟으며 귀띔합니다. 신라 군사들이 들고일어날 것 같습니다.",
+          "image": "File:Kinesisk figur från 618-906 - Hallwylska museet - 96180.tif",
+          "where": "당나라 때 말 탄 사람 인형",
+          "at": "50% 10%",
+          "cuts": [
+            {
+              "image": "File:Three lady polo players and foreign groom on horseback, China, Tang dynasty, earthenware, HAA.jpg",
+              "where": "당나라 말 탄 인형"
+            }
+          ]
+        },
+        {
+          "say": "소정방은 김문영을 놓아줍니다. 장군들이 왜 그렇게 서둘렀는지 이제 보이시죠? 늦으면 누군가 목을 내놓아야 하는 약속이었습니다.",
+          "image": "File:City Walls of the Ming and Qing Dynasties (54089429421).jpg",
+          "where": "시안의 성벽",
+          "cuts": [
+            {
+              "image": "File:Chinese molded earthenware with polychrome high relief of a guardian, Tang dynasty, Honolulu Academy of Arts.jpg",
+              "where": "당나라 도자기"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "아버지 옆에 선 사람",
+      "lines": [
+        {
+          "say": "7월 18일, 백제의 의자왕이 항복합니다. 황산벌에서 아흐레가 지난 날이었습니다.",
+          "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress (4).jpg",
+          "where": "공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress (2).jpg",
+              "where": "공주 공산성"
+            }
+          ],
+          "step": 4
+        },
+        {
+          "say": "신라의 왕은 관창에게 벼슬을 내리고, 집에는 비단과 곡식 100섬을 보냅니다.",
+          "image": "File:Korea-Andong-Hahoe Folk Village-Field-01.jpg",
+          "where": "자료 사진 · 안동의 들판",
+          "cuts": [
+            {
+              "image": "File:Korea-Andong-Hahoe Folk Village-Overview-01.jpg",
+              "where": "자료 사진 · 안동의 들판"
+            }
+          ],
+          "punch": "곡식 100섬",
+          "punchAt": "곡식 100섬"
+        },
+        {
+          "say": "그런데 황산벌에서 붙잡혀 살아남은 백제 사람들이 있습니다. 충상과 상영을 비롯한 스무 명 남짓입니다.",
+          "image": "File:唐閻立本王會圖 卷 05.jpg",
+          "where": "당나라에 온 사신들 · 옛 그림",
+          "cuts": [
+            {
+              "image": "File:Baek Je Cultural Festival, Bu Yeo-Gun, South Korea - 111007 (6242035331).jpg",
+              "where": "백제 시장 모형 · 부여"
+            }
+          ],
+          "punch": "살아남은 사람들",
+          "punchAt": "살아남은"
+        },
+        {
+          "say": "상영, 기억하십니까? 신라부터 꺾자고 했던 신하와 이름이 같습니다. 같은 사람으로 보입니다.",
+          "image": "File:Jar with Short Necks.jpg",
+          "where": "자료 사진 · 삼국 시대 항아리",
+          "cuts": [
+            {
+              "image": "File:Baek Je Cultural Festival, Bu Yeo-Gun, South Korea - 111007 (6242026151).jpg",
+              "where": "백제 방 모형 · 부여"
+            }
+          ],
+          "punch": "그 상영이다",
+          "punchAt": "상영, 기억"
+        },
+        {
+          "say": "그해 겨울, 신라는 두 사람에게 벼슬을 줍니다. 어제의 적이 신라의 장수가 된 겁니다.",
+          "image": "File:Korea-Gyeongju-Anapji Pond-03.jpg",
+          "where": "경주 동궁과 월지",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Anapji Pond-02.jpg",
+              "where": "경주 동궁과 월지"
+            }
+          ],
+          "punch": "적에서 신라 장수로",
+          "punchAt": "어제의 적이"
+        },
+        {
+          "say": "이듬해 봄, 백제를 되살리려는 사람들이 일어납니다. 신라가 보낸 군대의 대장은 품일, 관창의 아버지였습니다.",
+          "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress.jpg",
+          "where": "공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Saejae first gate.jpg",
+              "where": "자료 사진 · 문경새재"
+            }
+          ],
+          "step": 5
+        },
+        {
+          "say": "그리고 품일을 돕는 장수들의 이름에, 충상이 있습니다.",
+          "image": "File:고구려 평양성 석편.jpg",
+          "where": "고구려 평양성의 돌",
+          "cuts": [
+            {
+              "image": "File:Inscribed Stone (14177485913).jpg",
+              "where": "자료 사진 · 글자 새긴 옛 돌"
+            }
+          ],
+          "punch": "충상이 옆에 있다",
+          "punchAt": "충상이 있습니다"
+        },
+        {
+          "say": "아들이 죽은 싸움에서 맞은편에 서 있던 사람입니다. 둘은 이제 같은 편이 되어, 백제 사람들과 싸우러 갑니다.",
+          "image": "File:Kyushu National Museum 20230224 66.jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "cuts": [
+            {
+              "image": "File:Namsan (Gyeongju) 01.JPG",
+              "where": "자료 사진 · 경주의 들판"
+            }
+          ]
+        },
+        {
+          "say": "품일의 군사는 뜻밖의 공격에 무너져 달아납니다. 둘이 무슨 말을 나눴는지는 적혀 있지 않습니다.",
+          "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress (3).jpg",
+          "where": "공주 공산성",
+          "cuts": [
+            {
+              "image": "File:Saejae Mapaebong.jpg",
+              "where": "자료 사진 · 문경새재"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "누가 표적을 골랐나",
+      "lines": [
+        {
+          "say": "네 번을 이긴 계백은 다섯 번째에 무너졌습니다. 그런데 5만 대군은 왜 열여섯 살을 앞세웠을까요?",
+          "image": "File:Baekje Historical Museum - panoramio.jpg",
+          "where": "백제군사박물관 · 충남 논산",
+          "cuts": [
+            {
+              "image": "File:Haniwa Horse LACMA M.2008.102 (2 of 3).jpg",
+              "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+              "at": "40% 10%"
+            }
+          ]
+        },
+        {
+          "say": "용기를 보여 주려고, 라고 배웠습니다. 그런데 날짜를 나란히 놓으면 다른 답이 보입니다. 내일까지 가야 했습니다.",
+          "image": "File:Haniwa Terracotta Figurines (30062084555).jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "cuts": [
+            {
+              "image": "File:K-E12-F1.jpg",
+              "where": "자료 사진 · 안개"
+            }
+          ],
+          "punch": "내일까지 가야 했다",
+          "punchAt": "내일까지"
+        },
+        {
+          "say": "한 연구자는 한 걸음 더 나갑니다. 신라는 이 싸움이 얼마나 힘들었는지 보여 줘야 했고, 그래서 관창이 필요했다고요.",
+          "image": "File:KYKH002 0000 0026 충청도 공주목지도.jpg",
+          "where": "옛 공주 지도",
+          "cuts": [
+            {
+              "image": "File:고구려 평양성 석편.jpg",
+              "where": "고구려 평양성의 돌"
+            }
+          ],
+          "punch": "관창이 필요했다",
+          "punchAt": "관창이"
+        },
+        {
+          "say": "어디까지가 사실이고 어디부터가 다듬은 이야기인지, 지금은 가려낼 수 없습니다.",
+          "image": "File:Tumuli Park, Gyeongju, South Korea (3165750745).jpg",
+          "where": "자료 사진 · 경주의 옛 무덤",
+          "cuts": [
+            {
+              "image": "File:Bulguksa Lake scenery.jpg",
+              "where": "자료 사진 · 가을 연못"
+            }
+          ]
+        },
+        {
+          "say": "다만 남아 있는 기록에서 하나는 분명합니다. 표적을 고른 건 소년이 아니었습니다.",
+          "image": "File:Clevelandart 1957.27.jpg",
+          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "at": "60% 20%",
+          "cuts": [
+            {
+              "image": "File:Namsan (Gyeongju) 01.JPG",
+              "where": "자료 사진 · 경주의 들판"
+            }
+          ],
+          "punch": "소년이 고르지 않았다",
+          "punchAt": "표적을 고른"
+        },
+        {
+          "say": "기록 속에서 그를 살려 돌려보낸 어른은, 적장 계백뿐이었습니다.",
+          "image": "File:Changing Color (179845685).jpeg",
+          "where": "자료 사진 · 가을 잎",
+          "cuts": [
+            {
+              "image": "File:Pavillion at Baekje - panoramio.jpg",
+              "where": "부여 궁남지"
+            }
+          ],
+          "punch": "적장 계백뿐",
+          "punchAt": "적장 계백"
+        },
+        {
+          "say": "여러분이 품일이었다면, 물을 마시고 돌아서는 아들에게 뭐라고 하셨을까요? 댓글로 남겨 주십시오.",
+          "image": "File:Water well in Yangdong Village.jpg",
+          "where": "경주 양동마을의 우물",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Korea-Gyeongju-Seokguram-10.jpg",
+              "where": "자료 사진 · 석굴암의 저녁"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
