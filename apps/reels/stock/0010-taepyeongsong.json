@@ -1,0 +1,179 @@
+{
+  "format": "life",
+  "drama": "문무",
+  "title": "훗날의 문무왕이 황제에게 비단을 바쳤다, 거기 적힌 무서운 한 줄",
+  "who": "김법민, 훗날의 문무왕 (?~681)",
+  "hook": {
+    "text": "문무왕이 황제에게 비단을 바쳤다",
+    "highlight": "비단을 바쳤다",
+    "photo": "File:Court Ladies Preparing Newly Woven Silk (cropped to show the ironing).jpg",
+    "focus": "45% 50%",
+    "who": "비단을 펴는 당나라 궁녀들 · 옛 그림"
+  },
+  "lines": [
+    {
+      "say": "당나라 황제 앞에, 비단이 펼쳐집니다.",
+      "show": "당나라 황제 앞에 비단이 펼쳐집니다",
+      "mark": "비단",
+      "photo": "File:Court Ladies Preparing Newly Woven Silk (cropped to show the ironing).jpg",
+      "who": "비단을 펴는 당나라 궁녀들 · 옛 그림",
+      "cuts": [
+        {
+          "photo": "File:Fragment MET DP272821.jpg",
+          "who": "자료 사진 · 옛 비단"
+        }
+      ],
+      "focus": "25% 40%",
+      "zoom": 2
+    },
+    {
+      "say": "거기엔 글자가, 무늬처럼 짜여 있었죠.",
+      "show": "글자가 무늬처럼 짜여 있었습니다",
+      "mark": "글자",
+      "photo": "File:Tang Textile (9949848213).jpg",
+      "who": "당나라 시대의 비단 조각",
+      "zoom": 1.5
+    },
+    {
+      "say": "명을 어기는 오랑캐는, 하늘의 벌을 받으리라.",
+      "show": "“명을 어기는 오랑캐는 하늘의 벌을 받으리라”",
+      "mark": "하늘의 벌",
+      "photo": "File:Tang dynasty tomb sculpture of guardian warrior, late 7th-early 8th century, earthenware with sancai glaze, HAA.JPG",
+      "who": "당나라 시대의 무사 인형",
+      "focus": "50% 5%",
+      "zoom": 1.2,
+      "cuts": [
+        {
+          "photo": "File:Three kingdom swords.jpg",
+          "who": "삼국시대의 칼"
+        }
+      ]
+    },
+    {
+      "say": "650년, 신라의 여왕이 지어 보낸 시였어요.",
+      "show": "650년, 신라의 여왕이 지어 보낸 시",
+      "mark": "신라의 여왕",
+      "photo": "File:Iloveconor.com4.jpg",
+      "who": "신라 금관",
+      "cuts": [
+        {
+          "photo": "File:Samguk.JPG",
+          "who": "이 시가 실린 삼국사기"
+        }
+      ]
+    },
+    {
+      "say": "황제를 해와 달에 빗댄, 스무 줄짜리 찬사였죠.",
+      "show": "황제를 해와 달에 빗댄 스무 줄짜리 찬사",
+      "mark": "해와 달",
+      "photo": "File:Tang Textile (9949855533).jpg",
+      "who": "당나라 시대의 비단 조각",
+      "zoom": 1.4
+    },
+    {
+      "say": "들고 간 사람은 김춘추의 맏아들, 법민이었습니다.",
+      "show": "들고 간 사람은 김춘추의 맏아들 법민",
+      "mark": "법민",
+      "photo": "File:唐閻立本王會圖 卷 05.jpg",
+      "who": "당나라에 온 사신들 · 옛 그림",
+      "focus": "40% 30%",
+      "zoom": 1.25,
+      "cuts": [
+        {
+          "focus": "62% 20%",
+          "zoom": 1.7
+        }
+      ]
+    },
+    {
+      "say": "백제에 시달리던 신라는, 당나라 군대가 간절했거든요.",
+      "show": "신라는 당나라 군대가 간절했습니다",
+      "mark": "간절",
+      "photo": "File:Hapcheon Daeyaseong wall.jpg",
+      "who": "백제군에게 무너졌던 대야성 성벽"
+    },
+    {
+      "say": "황제는 기뻐하며, 법민에게 벼슬까지 내립니다.",
+      "show": "황제는 기뻐하며 벼슬까지 내립니다",
+      "mark": "벼슬",
+      "photo": "File:Tang dynasty sculpture of court official, late 7th-early 8th century, earthenware with sancai glaze, Honolulu Academy of Arts.JPG",
+      "who": "당나라 시대의 관리 인형",
+      "focus": "50% 0%",
+      "cuts": [
+        {
+          "photo": "File:Daming Palace National Heritage Park - Palace Model 01.jpg",
+          "who": "당나라 대명궁 모형"
+        }
+      ]
+    },
+    {
+      "say": "그런데 24년 뒤, 그 황제가 크게 화를 냅니다.",
+      "show": "24년 뒤, 그 황제가 크게 화를 냅니다",
+      "mark": "24년 뒤",
+      "photo": "File:Qianling Mausoleum, Tomb of Emperor Tang Gaozong and Empress Wu Zetian (9906422734).jpg",
+      "who": "그 황제, 당 고종의 무덤"
+    },
+    {
+      "say": "왕이 된 법민이, 당나라에 맞서고 있었거든요.",
+      "show": "왕이 된 법민이 당나라에 맞섰습니다",
+      "mark": "맞섰습니다",
+      "photo": "File:Warrior three kingdoms of korea.jpg",
+      "who": "삼국시대의 무사",
+      "cuts": [
+        {
+          "photo": "File:Goguryeo armor.jpg",
+          "who": "고구려 벽화 속 갑옷 무사"
+        }
+      ]
+    },
+    {
+      "say": "황제는 왕의 자리를 동생에게 주고, 군대를 보냅니다.",
+      "show": "왕의 자리를 동생에게 주고 군대를 보냅니다",
+      "mark": "동생에게",
+      "photo": "File:Tang dynasty intractable horse (46216963525).jpg",
+      "who": "당나라 시대의 말 인형",
+      "cuts": [
+        {
+          "photo": "File:Brutto mare.jpg",
+          "who": "자료 사진 · 바다"
+        }
+      ]
+    },
+    {
+      "say": "하지만 2년 뒤, 물러간 쪽은 당나라였습니다.",
+      "show": "2년 뒤, 물러간 쪽은 당나라였습니다",
+      "mark": "당나라",
+      "photo": "File:Korea-Gyeongju-Daewangam-01.jpg",
+      "who": "문무왕의 바다 무덤, 경주 대왕암"
+    }
+  ],
+  "take": {
+    "say": "저는 그가 그 한 줄을, 평생 기억했을 것 같습니다.",
+    "show": "그 한 줄을 평생 기억했겠죠"
+  },
+  "outro": {
+    "say": "명을 어기면 벌을 받는다던 시, 그걸 바친 사람이 명을 어긴 왕이 됐습니다.",
+    "show": "시를 바친 사람이 명을 어긴 왕이 됐습니다"
+  },
+  "facts": [
+    {
+      "claim": "650년(진덕왕 4년) 왕이 비단을 짜 오언태평송을 지어 춘추의 아들 법민을 보내 당 황제에게 바침(王織錦作五言太平頌). 5자 20구, 深仁偕日月, 外夷違命者 剪覆被天殃. 고종이 가상히 여겨 법민을 태부경에 임명",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷05"
+    },
+    {
+      "claim": "674년(문무왕 14년) 문무왕이 고구려 유민을 받아들이고 백제 옛 땅을 차지하자 당 고종이 크게 노해 관작을 빼앗고 동생 김인문을 신라왕으로 세워 유인궤 등에게 군사를 주어 보냄. 675년 매소성, 676년 기벌포에서 싸움(675년에 사죄하고 관작을 돌려받은 기록도 있어 영상에서는 다시 왕이 됐다고 말하지 않음)",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷07"
+    },
+    {
+      "claim": "치당태평송은 650년 진덕여왕이 당 고종에게 보낸 한시, 『삼국사기』 권5 수록",
+      "url": "https://encykorea.aks.ac.kr/Article/E0058348"
+    },
+    {
+      "claim": "나당 전쟁은 670~676년, 신라가 승리해 대동강 이남을 차지",
+      "url": "https://ko.wikipedia.org/wiki/나당_전쟁"
+    }
+  ],
+  "sources": ["삼국사기", "한국민족문화대백과", "위키백과 나당 전쟁"],
+  "mood": "calm",
+  "ask": "여러분이 법민이었다면, 그 시를 웃으며 바칠 수 있었을까요?"
+}
