@@ -80,6 +80,16 @@ describe('creditName', () => {
   });
 });
 
+describe('a museum that left the maker blank (#954)', () => {
+  it.each(['not researched', 'Not recorded', 'Artist unknown', 'N/A'])(
+    'names the museum instead of "%s"',
+    (artist) => {
+      expect(creditName({ artist, attribution: 'Auckland Museum' })).toBe('Auckland Museum');
+      expect(creditName({ artist })).toBe('');
+    },
+  );
+});
+
 describe('pickCommons credit', () => {
   const reply = (license: string, meta: object, user = 'Bot') => ({
     query: {

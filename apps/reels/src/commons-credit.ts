@@ -29,7 +29,7 @@ export const plain = (html: string) =>
 
 /** Text that names nobody. */
 const NOBODY =
-  /^(null|저자|미상.*|anonymous|unknown( author)?|the user's homepage|own work)$|unknown|미상|\bnotified if you use\b/i;
+  /^(null|저자|미상.*|anonymous|unknown( author)?|the user's homepage|own work|not (researched|recorded)|n\/a)$|unknown|미상|\bnotified if you use\b/i;
 
 /** Sentences around a name: a file that was moved here by someone else. */
 const MOVED = [
