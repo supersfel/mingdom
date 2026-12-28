@@ -37,3 +37,25 @@ export const oddsLine = (name: string, o: Odds): string =>
     ? `${name}: 0편`
     : `${name}: ${o.count}편(${o.channels}채널) · 중앙값 ${Math.round(o.median).toLocaleString('en-US')}회 · ` +
       `1만 회 넘음 ${Math.round((100 * o.hits) / o.count)}%${o.count < FEW ? ' (편이 적어 참고만)' : ''}`;
+
+const HISTORY = /실제|기록|실화|역사|실존|삼국사기|삼국유사|고려사|실록/;
+/** Footage and talk about the show itself: big numbers we cannot get, as we use no scenes (#973). */
+const SHOW = /선공개|리뷰|하이라이트|몰아보기|클립|명장면|반응/;
+
+/** The kind of video we make: what the records say, not the show's scenes. */
+export const isHistory = (title: string): boolean => HISTORY.test(title) && !SHOW.test(title);
+
+/** Channels with two or more videos on both sides: where the word had the higher median, and lower. */
+export function sameChannel(videos: OddsVideo[], word: string): { up: number; down: number } {
+  const by = new Map<string, { on: number[]; off: number[] }>();
+  for (const v of videos) {
+    const c = by.get(v.channelId) ?? { on: [], off: [] };
+    (v.title.includes(word) ? c.on : c.off).push(v.views);
+    by.set(v.channelId, c);
+  }
+  const both = [...by.values()].filter((c) => c.on.length > 1 && c.off.length > 1);
+  return {
+    up: both.filter((c) => median(c.on) > median(c.off)).length,
+    down: both.filter((c) => median(c.on) < median(c.off)).length,
+  };
+}

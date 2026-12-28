@@ -5,7 +5,7 @@
  * failures are in the sample too. 200 quota units per word (up to 5) plus about 200; seconds.
  */
 import { isoSeconds } from '../long/bench.ts';
-import { odds, oddsLine } from '../topic-odds.ts';
+import { isHistory, odds, oddsLine, sameChannel } from '../topic-odds.ts';
 import { get } from './long-bench.ts';
 import { accessToken } from './youtube-io.ts';
 
@@ -87,6 +87,13 @@ for (const [name, min, max] of [
 ] as const) {
   const some = videos.filter((v) => v.seconds >= min && v.seconds <= max);
   console.log(`\n${name}`);
-  for (const w of words) console.log(`  ${oddsLine(w, odds(some, w))}`);
+  for (const w of words) {
+    const on = some.filter((v) => isHistory(v.title));
+    const { up, down } = sameChannel(some, w);
+    console.log(`  ${oddsLine(w, odds(some, w))}`);
+    console.log(`    ${oddsLine('우리 같은 실제 기록 편만', odds(on, w))}`);
+    if (up + down)
+      console.log(`    같은 채널 안에서 이 말이 있는 쪽이 높은 곳 ${up}, 낮은 곳 ${down}`);
+  }
   console.log(`  ${oddsLine('같은 채널의 다른 주제', odds(some, words, true))}`);
 }
