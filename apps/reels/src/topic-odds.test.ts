@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { odds, oddsLine } from './topic-odds.ts';
+import { isHistory, odds, oddsLine, sameChannel } from './topic-odds.ts';
 
 const v = (channelId: string, title: string, views: number) => ({ channelId, title, views });
 
@@ -21,5 +21,38 @@ describe('odds (#971)', () => {
     expect(oddsLine('김춘추', odds(all, '김춘추'))).toBe(
       '김춘추: 3편(2채널) · 중앙값 900회 · 1만 회 넘음 33% (편이 적어 참고만)',
     );
+  });
+});
+
+describe('isHistory (#971)', () => {
+  it('keeps the kind of video we make', () => {
+    expect(isHistory('[신의 구슬 5회 예고] 고개를 지킨 사람들｜1258년 박달재 실제 기록')).toBe(
+      true,
+    );
+    expect(isHistory('노비 출신 김준이 주인 최의를 벤 날 | 역사 인물')).toBe(true);
+  });
+  it('drops scene clips, reviews and reactions, which we cannot make', () => {
+    expect(isHistory('군기 빠진 야별초, 단체 MT 현장 #신의구슬 #JTBC')).toBe(false);
+    expect(isHistory('신의구슬 5화 리뷰: 가짜 보주 뒤에 숨겨진 진실, 실제 역사')).toBe(false);
+    expect(isHistory('신의 구슬 해외반응, 고려 역사까지 찾아본다')).toBe(false);
+  });
+});
+
+describe('sameChannel (#971)', () => {
+  const two = (c: string, on: number, off: number) => [
+    v(c, '문무 하나', on),
+    v(c, '문무 둘', on),
+    v(c, '하나', off),
+    v(c, '둘', off),
+  ];
+  it('counts channels where the word did better and worse', () => {
+    const all = [...two('a', 900, 100), ...two('b', 50, 100), ...two('c', 80, 10)];
+    expect(sameChannel(all, '문무')).toEqual({ up: 2, down: 1 });
+  });
+  it('skips channels with fewer than two on either side', () => {
+    expect(sameChannel([v('a', '문무', 900), v('a', '하나', 1), v('a', '둘', 1)], '문무')).toEqual({
+      up: 0,
+      down: 0,
+    });
   });
 });
