@@ -1,0 +1,174 @@
+{
+  "format": "life",
+  "title": "잔칫날 왕비의 조카가 칼을 맞았다, 그 밤이 남긴 집",
+  "who": "호러스 알렌 (1858~1932)",
+  "hook": {
+    "text": "잔칫날 왕비의 조카가 칼을 맞았다",
+    "highlight": "칼을 맞았다",
+    "photo": "File:South Korea, Prince Min Yong Ik, Korean officials and American naval officers (cropped).jpg",
+    "who": "1883년, 미국에 간 민영익 일행"
+  },
+  "lines": [
+    {
+      "say": "우체국이 문을 연 걸 축하하던, 저녁 자리였죠.",
+      "show": "우체국 개국을 축하하던 저녁이었습니다",
+      "mark": "축하하던",
+      "photo": "File:Gyeongbokgung East Walls 1884.jpg",
+      "who": "1884년의 경복궁 담장",
+      "cuts": [
+        {
+          "focus": "30% 50%",
+          "zoom": 1.8
+        }
+      ]
+    },
+    {
+      "say": "밖으로 나갔던 민영익이, 피투성이로 돌아옵니다.",
+      "show": "밖에 나간 민영익이 다쳐서 돌아옵니다",
+      "mark": "민영익",
+      "photo": "File:South Korea, Prince Min Yong Ik, Korean officials and American naval officers (cropped).jpg",
+      "who": "1883년, 미국에 간 민영익 일행",
+      "focus": "50% 30%",
+      "zoom": 1.6
+    },
+    {
+      "say": "1884년 12월, 갑신정변이 시작된 밤이었습니다.",
+      "show": "1884년 12월, 갑신정변의 밤",
+      "mark": "갑신정변",
+      "photo": "File:Sinmumun 1884.jpg",
+      "who": "1884년의 경복궁 신무문",
+      "cuts": [
+        {
+          "photo": "File:Gyeonghoeru 1884.jpg",
+          "who": "1884년의 경회루"
+        }
+      ]
+    },
+    {
+      "say": "급히 불려 온 건, 조선에 온 지 석 달 된 미국 의사 알렌.",
+      "show": "조선에 온 지 석 달 된 의사 알렌",
+      "mark": "의사 알렌",
+      "photo": "File:Horace Newton Allen.jpg",
+      "who": "호러스 알렌"
+    },
+    {
+      "say": "방에는 이미, 한의사 열네 명이 모여 있었어요.",
+      "show": "방에는 이미 한의사 열네 명",
+      "mark": "열네 명",
+      "photo": "File:Horace Newton Allen.jpg",
+      "who": "호러스 알렌",
+      "focus": "50% 25%",
+      "zoom": 1
+    },
+    {
+      "say": "그는 반대를 밀어내고, 상처를 꿰매기 시작합니다.",
+      "show": "반대를 밀어내고 상처를 꿰맵니다",
+      "mark": "꿰맵니다",
+      "photo": "File:Foreign ministers to the Korean Empire, 1901.jpg",
+      "who": "1901년의 알렌(왼쪽에서 두 번째)",
+      "cuts": [
+        {
+          "who": "1901년의 알렌",
+          "focus": "27% 15%",
+          "zoom": 2.6
+        }
+      ]
+    },
+    {
+      "say": "명주실까지 써서, 꿰맨 곳만 스물일곱 군데.",
+      "show": "꿰맨 곳만 스물일곱 군데",
+      "mark": "스물일곱",
+      "photo": "File:Horace Newton Allen.jpg",
+      "who": "호러스 알렌",
+      "focus": "50% 60%",
+      "zoom": 1.1
+    },
+    {
+      "say": "민영익은 살아났고, 왕은 이 의사를 믿게 됩니다.",
+      "show": "민영익은 살아났습니다",
+      "mark": "살아났습니다",
+      "photo": "File:South Korea, Prince Min Yong Ik, Korean officials and American naval officers (cropped).jpg",
+      "who": "1883년, 미국에 간 민영익 일행",
+      "focus": "50% 20%",
+      "zoom": 1.2,
+      "cuts": [
+        {
+          "photo": "File:Gyeonghoeru 1884.jpg",
+          "who": "1884년의 경회루",
+          "focus": "20% 50%",
+          "zoom": 1.6
+        }
+      ]
+    },
+    {
+      "say": "이듬해, 조선의 첫 서양식 병원이 문을 열죠.",
+      "show": "이듬해, 조선의 첫 서양식 병원",
+      "mark": "첫 서양식 병원",
+      "photo": "File:Gwanghyewon.jpg",
+      "who": "첫 서양식 병원, 제중원",
+      "cuts": [
+        {
+          "photo": "File:Gwanghyewon Main Door.jpg",
+          "who": "다시 지은 병원의 문"
+        }
+      ]
+    },
+    {
+      "say": "그런데 병원이 된 그 집에는, 주인이 따로 있었습니다.",
+      "show": "그 집에는 주인이 따로 있었습니다",
+      "mark": "주인이 따로",
+      "photo": "File:Gwanghyewon.jpg",
+      "who": "첫 서양식 병원, 제중원",
+      "focus": "40% 50%",
+      "zoom": 2,
+      "cuts": [
+        {
+          "photo": "File:Jejungwon.jpg",
+          "who": "다시 지은 병원, 연세대"
+        }
+      ]
+    },
+    {
+      "say": "사흘 만에 무너진 정변에서, 목숨을 잃은 홍영식.",
+      "show": "정변에서 목숨을 잃은 홍영식의 집",
+      "mark": "홍영식",
+      "photo": "File:Jejungwon.jpg",
+      "who": "다시 지은 병원, 연세대",
+      "focus": "50% 40%",
+      "zoom": 1.7
+    }
+  ],
+  "take": {
+    "say": "저는 이 집이, 그 밤의 가장 뜻밖의 결말 같습니다.",
+    "show": "그 밤의 가장 뜻밖의 결말입니다"
+  },
+  "outro": {
+    "say": "정변을 이끈 사람의 집이, 사람을 살리는 집이 됐습니다.",
+    "show": "정변을 이끈 이의 집이 병원이 됐습니다"
+  },
+  "facts": [
+    {
+      "claim": "1884년 12월 4일 우정국 축하 잔치, 밖으로 나간 민영익이 칼을 맞고 돌아옴, 한의사 14명의 반대를 밀어내고 꿰맴, 그해 여름~9월에 조선에 옴",
+      "url": "https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20200310/joseon-images-the-first-noble-patient"
+    },
+    {
+      "claim": "1884년 9월 내한, 명주실 봉합, 스물일곱 군데를 꿰맴, 12월 8일 소생 보고, 홍영식은 참살되고 그의 집이 병원으로 개조됨",
+      "url": "https://pressian.com/pages/articles/95840"
+    },
+    {
+      "claim": "민영익 치료로 고종과 가까워지고 병원 설립을 건의, 고종이 첫 서양식 병원을 세움",
+      "url": "https://en.wikipedia.org/wiki/Horace_Newton_Allen"
+    },
+    {
+      "claim": "첫 근대식 병원, 처음 이름 광혜원, 곧 제중원. 지금 헌법재판소 자리, 연세대에 다시 지음 (문 연 날은 자료마다 달라 대본에서 뺌)",
+      "url": "https://www.koreajoongangdaily.com/lifestyle/a-modern-hospital-started-by-chance/11719590"
+    },
+    {
+      "claim": "병원 건물로 홍영식의 집을 씀",
+      "url": "https://encykorea.aks.ac.kr/Article/E0051479"
+    }
+  ],
+  "sources": ["프레시안", "코리아타임스", "코리아중앙데일리"],
+  "mood": "calm",
+  "ask": "뜻밖의 일이 좋은 결말로 이어진 적 있나요?"
+}

@@ -1,0 +1,179 @@
+{
+  "format": "life",
+  "title": "숨진 사람에게 종신형이 내려졌다, 그가 두드린 문",
+  "who": "이준 (1859~1907)",
+  "hook": {
+    "text": "숨진 사람에게 종신형이 내려졌다",
+    "highlight": "종신형",
+    "photo": "File:The Korean Delegates to the Hague (1907).png",
+    "who": "1907년의 이준",
+    "focus": "0% 0%",
+    "zoom": 1.7
+  },
+  "lines": [
+    {
+      "say": "판결이 나왔을 때, 그는 이미 세상에 없었습니다.",
+      "show": "판결 때, 그는 이미 세상에 없었습니다",
+      "mark": "이미 세상에",
+      "photo": "File:Death of Yi Tjoune (Yi Jun) in a local newspaper of The Hague.jpg",
+      "who": "1907년 7월, 그의 죽음을 전한 신문",
+      "cuts": [
+        {
+          "photo": "File:Yi Tjoune (Yi Jun) in 1907.png",
+          "who": "1907년의 이준"
+        }
+      ]
+    },
+    {
+      "say": "벌을 받은 건, 지구 반대편까지 간 여행이었죠.",
+      "show": "벌을 받은 건, 지구 반대편까지 간 여행",
+      "mark": "지구 반대편",
+      "photo": "File:The Korean Delegates to the Hague (1907).png",
+      "who": "1907년, 이준·이상설·이위종"
+    },
+    {
+      "say": "1907년, 고종의 밀명을 받은 세 사람이 헤이그에 닿습니다.",
+      "show": "고종의 밀명을 받고 헤이그에 온 세 사람",
+      "mark": "고종의 밀명",
+      "photo": "File:The Korean Delegates to the Hague (1907).png",
+      "who": "1907년, 이준·이상설·이위종",
+      "focus": "0% 0%",
+      "zoom": 1.9,
+      "cuts": [
+        {
+          "photo": "File:The Korean Delegates to the Hague (1907).png",
+          "who": "1907년, 이준·이상설·이위종",
+          "focus": "100% 10%",
+          "zoom": 1.9
+        }
+      ]
+    },
+    {
+      "say": "세계 평화를 논하는 회의. 하지만 문은 열리지 않았어요.",
+      "show": "평화를 논하는 회의, 문은 닫혀 있었습니다",
+      "mark": "닫혀",
+      "photo": "File:Gezicht op de Grafelijke zalen in Den Haag, RP-P-2019-1147.jpg",
+      "who": "옛 사진 속 헤이그 회의장 건물",
+      "cuts": [
+        {
+          "focus": "50% 85%",
+          "zoom": 1.6
+        }
+      ]
+    },
+    {
+      "say": "외교권을 빼앗긴 나라라서, 낄 수 없었던 겁니다.",
+      "show": "외교권을 빼앗긴 나라라서",
+      "mark": "빼앗긴 나라",
+      "photo": "File:Keeping the Peace - DPLA - 3cea8654442e711275c51542980ec9f7.jpg",
+      "who": "1907년 미국 신문의 만평",
+      "cuts": [
+        {
+          "focus": "10% 25%",
+          "zoom": 2.2
+        }
+      ]
+    },
+    {
+      "say": "세 사람은 돌아서는 대신, 기자들을 찾아갑니다.",
+      "show": "돌아서는 대신, 기자들을 찾아갑니다",
+      "mark": "기자들",
+      "photo": "File:The Korean Delegates to the Hague (1907).png",
+      "who": "1907년, 이준·이상설·이위종",
+      "focus": "50% 30%",
+      "zoom": 1.6
+    },
+    {
+      "say": "회의 소식을 전하던 신문에, 세 얼굴이 실렸죠.",
+      "show": "회의를 전하던 신문에 실린 세 얼굴",
+      "mark": "세 얼굴",
+      "photo": "File:Courrier de la Confèrence de la Paix, No. 18. Vendredi 5 Juillet 1907.jpg",
+      "who": "1907년 7월 5일, 평화회의보",
+      "cuts": [
+        {
+          "focus": "50% 28%",
+          "zoom": 2.4
+        }
+      ]
+    },
+    {
+      "say": "그런데 7월 14일, 이준이 호텔에서 갑자기 숨집니다.",
+      "show": "7월 14일, 호텔에서 갑자기 숨집니다",
+      "mark": "갑자기",
+      "photo": "File:한국저작권위원회 2018 김성래 해외 유럽 네덜란드 0044.jpg",
+      "who": "그 호텔 건물, 지금은 이준 기념관",
+      "cuts": [
+        {
+          "photo": "File:The Korean Delegates to the Hague (1907).png",
+          "who": "1907년의 이준",
+          "focus": "8% 0%",
+          "zoom": 2.4
+        }
+      ]
+    },
+    {
+      "say": "왜 숨졌는지는, 지금도 말이 엇갈립니다.",
+      "show": "왜 숨졌는지는 지금도 엇갈립니다",
+      "mark": "지금도",
+      "photo": "File:한국저작권위원회 2018 김성래 해외 유럽 네덜란드 0044.jpg",
+      "who": "그 호텔 건물, 지금은 이준 기념관",
+      "focus": "50% 30%",
+      "zoom": 2
+    },
+    {
+      "say": "그곳 신문은, 운구를 따른 사람이 둘뿐이었다고 적었어요.",
+      "show": "운구를 따른 사람은 둘뿐이었습니다",
+      "mark": "둘뿐",
+      "photo": "File:Death of Yi Tjoune (Yi Jun) in a local newspaper of The Hague.jpg",
+      "who": "1907년 7월, 헤이그 신문",
+      "cuts": [
+        {
+          "photo": "File:The Korean Delegates to the Hague (1907).png",
+          "who": "그중 한 명, 동료 이상설(가운데)",
+          "focus": "50% 45%",
+          "zoom": 2.2
+        }
+      ]
+    },
+    {
+      "say": "그가 고국 땅에 묻힌 건, 56년 뒤였습니다.",
+      "show": "고국 땅에 묻힌 건 56년 뒤",
+      "mark": "56년 뒤",
+      "photo": "File:Yi Tjoune (Yi Jun) in 1907.png",
+      "who": "1907년의 이준"
+    }
+  ],
+  "take": {
+    "say": "저는 그 쓸쓸한 장례길이, 자꾸 마음에 남습니다.",
+    "show": "그 쓸쓸한 장례길이 마음에 남습니다"
+  },
+  "outro": {
+    "say": "그의 죄는, 닫힌 문 앞에서 나라를 말한 것이었습니다.",
+    "show": "닫힌 문 앞에서 나라를 말한 죄였습니다"
+  },
+  "facts": [
+    {
+      "claim": "고종이 밀사로 보냄, 1907년 6월 25일경 헤이그 도착, 외교권 박탈로 본회의 참석 봉쇄, 7월 14일 사망, 사인에는 여러 논란, 7월 17일 이상설이 임시로 묻음, 1963년 유해가 서울 수유리로",
+      "url": "https://encykorea.aks.ac.kr/Article/E0076974"
+    },
+    {
+      "claim": "회의장에 들어가지 못함, 궐석재판에서 이상설 사형, 이준과 이위종 종신징역 (선고 날짜는 자료마다 달라 대본에서 뺌)",
+      "url": "https://www.lawtimes.co.kr/opinion/187770"
+    },
+    {
+      "claim": "일본이 궐석 재판을 열어 이위종과 이미 죽은 이준에게 종신형",
+      "url": "https://ko.wikipedia.org/wiki/헤이그_특사_사건"
+    },
+    {
+      "claim": "이준이 묵던 호텔 건물이 지금 이준평화박물관, 사인은 밝혀지지 않음, 죽은 지 56년 뒤 유해가 서울로",
+      "url": "https://www.koreajoongangdaily.com/korea/global-history-lessons-in-the-hague/11275940"
+    },
+    {
+      "claim": "1907년 7월 17일 헤이그 신문(Haagsche Courant) 원문: 운구를 따른 사람은 이상설과 호텔 주인뿐. 뺨의 종기 수술 뒤 숨졌다고 적음 (사인은 논란이라 대본에서 단정하지 않음)",
+      "url": "https://commons.wikimedia.org/wiki/File:Death_of_Yi_Tjoune_(Yi_Jun)_in_a_local_newspaper_of_The_Hague.jpg"
+    }
+  ],
+  "sources": ["한국민족문화대백과", "법률신문", "코리아중앙데일리", "1907년 헤이그 신문"],
+  "mood": "calm",
+  "ask": "여러분이라면 닫힌 문 앞에서 어떻게 했을까요?"
+}
