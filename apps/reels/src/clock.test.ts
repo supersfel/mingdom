@@ -54,6 +54,25 @@ describe('planClock', () => {
     expect(p.twistEnd).toBeLessThan(p.askStart);
   });
 
+  it('moves from the first frame: days pass and dots light within half a second (#1023)', () => {
+    expect(p.mainStart).toBe(0);
+    const early = progressAt(0.5, p.mainStart, p.mainEnd, true);
+    expect(dateOf(2025, early).day).toBeGreaterThanOrEqual(5);
+    expect((births.main.flows[0]!.total * early) / births.per).toBeGreaterThan(30);
+  });
+
+  it('keeps a running start honest: never backwards, no jump, exactly the total at the end', () => {
+    let last = progressAt(0, 0, 30, true);
+    expect(last).toBe(0);
+    for (let t = 0.1; t <= 30; t += 0.1) {
+      const now = progressAt(t, 0, 30, true);
+      expect(now).toBeGreaterThanOrEqual(last);
+      expect(now - last).toBeLessThan(0.005);
+      last = now;
+    }
+    expect(progressAt(30, 0, 30, true)).toBe(1);
+  });
+
   it('runs the year from 0 to 1 and holds', () => {
     expect(progressAt(p.mainStart, p.mainStart, p.mainEnd)).toBe(0);
     expect(progressAt(p.mainEnd, p.mainStart, p.mainEnd)).toBe(1);

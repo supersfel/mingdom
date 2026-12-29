@@ -64,11 +64,14 @@ function Dots({
   share,
   before,
   per,
+  pop,
 }: {
   leg: ClockLeg;
   share: number;
   before: number;
   per: number;
+  /** How much larger a dot is while new. */
+  pop: number;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
@@ -88,13 +91,13 @@ function Dots({
         if (f.tone === 'birth') {
           g.fillStyle = isNew ? '#fff6c2' : YELLOW;
           g.beginPath();
-          g.arc(x, y, isNew ? 5 : 2.6, 0, Math.PI * 2);
+          g.arc(x, y, isNew ? 5 * pop : 2.6, 0, Math.PI * 2);
           g.fill();
         } else {
           g.strokeStyle = isNew ? '#e4ebff' : 'rgba(159,176,208,0.75)';
           g.lineWidth = 1.4;
           g.beginPath();
-          g.arc(x, y, isNew ? 4.5 : 2.4, 0, Math.PI * 2);
+          g.arc(x, y, isNew ? 4.5 * pop : 2.4, 0, Math.PI * 2);
           g.stroke();
         }
       }
@@ -161,8 +164,10 @@ export function ClockSim({ script, sound = true }: ClockProps) {
   const inTwist = t >= p.finaleEnd;
   const leg: ClockLeg = inTwist ? script.twist : script.main;
   const [start, end] = inTwist ? [p.twistStart, p.twistEnd] : [p.mainStart, p.mainEnd];
-  const share = progressAt(t, start, end);
-  const before = progressAt(t - 0.35, start, end);
+  const share = progressAt(t, start, end, !inTwist);
+  const before = progressAt(t - 0.35, start, end, !inTwist);
+  // The first few dots are drawn large so the opening visibly moves on a phone.
+  const pop = inTwist ? 1 : interpolate(t, [0, 4], [2.6, 1], clamp);
   const { month, day } = dateOf(leg.year, share);
 
   const rates = interpolate(
@@ -209,6 +214,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
           share={inTwist && t < p.twistStart ? 0 : share}
           before={before}
           per={script.per}
+          pop={pop}
         />
       </div>
       <div

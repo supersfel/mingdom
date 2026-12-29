@@ -48,8 +48,8 @@ export interface ClockPlan {
   total: number;
 }
 
-/** Short: a still first second loses the feed (#847). */
-const INTRO = 0.8;
+/** None: a still first second loses the feed (#847), and 0.8 s of zeros was one (#1023). */
+const INTRO = 0;
 const MAIN = 30;
 const FINALE = 4.5;
 const SWITCH = 2;
@@ -68,13 +68,20 @@ export function planClock(_s: ClockScript): ClockPlan {
   return { mainStart, mainEnd, finaleEnd, twistStart, twistEnd, askStart, total: askStart + ASK };
 }
 
-/** Share of the year passed at time t: a gentle start and finish, steady in between. */
-export function progressAt(t: number, start: number, end: number): number {
+/**
+ * Share of the year passed at time t: a gentle start and finish, steady in between. `running`
+ * starts at full speed instead, for the opening of the video.
+ */
+export function progressAt(t: number, start: number, end: number, running = false): number {
   if (t <= start) return 0;
   if (t >= end) return 1;
   const x = (t - start) / (end - start);
   // Smoothstep on the first and last 6%, linear in the middle.
   const e = 0.06;
+  if (running) {
+    const speed = 1 / (1 - e / 2);
+    return x > 1 - e ? 1 - (speed * (1 - x) * (1 - x)) / (2 * e) : x * speed;
+  }
   if (x < e) return (x * x) / (2 * e) / (1 - e);
   if (x > 1 - e) return 1 - ((1 - x) * (1 - x)) / (2 * e) / (1 - e);
   return (x - e / 2) / (1 - e);
