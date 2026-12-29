@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { coverClash, coverError, type LongCover } from './cover.ts';
+import {
+  coverClash,
+  coverError,
+  COVER_TYPE,
+  thumbLayout,
+  thumbSecond,
+  type LongCover,
+} from './cover.ts';
 import { checkLong, type LongScript } from './long.ts';
 
 const cover: LongCover = {
@@ -79,5 +86,48 @@ describe('a photo cover (#821)', () => {
     expect(
       coverError({ photo, ...words, small: '거기 있어서는 절대로 안 될 물건이 있었다' }),
     ).toMatch(/길어요/);
+  });
+});
+
+describe('thumbLayout: the words of the thumbnail, read at phone size (#1032)', () => {
+  const photo = (c: Partial<LongCover>): LongCover => ({
+    photo: 'File:A.jpg',
+    at: 'left',
+    big: ['다 알고도', '당했다'],
+    ...c,
+  });
+  it('grows short words well past the size they have in the video, up to a limit', () => {
+    const t = thumbLayout(photo({ small: '그날 밤, 무슨 일이?' }));
+    expect(t.big).toBeGreaterThanOrEqual(COVER_TYPE.big * 1.5);
+    expect(t.small).toBeGreaterThan(COVER_TYPE.small);
+    expect(thumbLayout(photo({ big: ['끝'] })).big).toBe(t.big);
+  });
+  it('keeps long words inside the frame and never smaller than in the video', () => {
+    const long = thumbLayout(photo({ big: ['광부들 월급이', '나라 빚의 담보?'] }));
+    expect(long.big).toBeLessThan(thumbLayout(photo({})).big);
+    expect(long.big).toBeGreaterThanOrEqual(COVER_TYPE.big);
+    for (const at of ['left', 'right', 'top'] as const) {
+      const { box } = thumbLayout(photo({ at }));
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.w).toBeLessThanOrEqual(1920);
+      expect(box.y + box.h).toBeLessThanOrEqual(1080);
+    }
+  });
+  it('fits two big lines side by side at the top', () => {
+    const one = thumbLayout(photo({ at: 'top', big: ['왕의 무덤이'] })).big;
+    const two = thumbLayout(photo({ at: 'top', big: ['왕의 무덤이', '비어 있었다'] })).big;
+    expect(two).toBeLessThan(one);
+  });
+  it('leaves a map cover as it is: its country was checked against the smaller words', () => {
+    expect(thumbLayout(cover)).toMatchObject({ big: COVER_TYPE.big, small: COVER_TYPE.small });
+  });
+});
+
+describe('thumbSecond: the thumbnail never shows the scene after the cover (#1032)', () => {
+  it('takes a photo right away and waits for a map only as long as the hook lasts', () => {
+    expect(thumbSecond({ photo: 'File:A.jpg', at: 'left', big: ['끝'] }, 2.4)).toBe(1);
+    expect(thumbSecond(cover, 7)).toBe(3.2);
+    expect(thumbSecond(cover, 2.4)).toBeCloseTo(2.3);
+    expect(thumbSecond(undefined, 7)).toBe(1);
   });
 });

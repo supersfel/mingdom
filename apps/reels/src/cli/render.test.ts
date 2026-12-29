@@ -11,7 +11,7 @@ vi.mock('@remotion/renderer', () => ({
     props: inputProps,
   }),
 }));
-const { render } = await import('./render.ts');
+const { render, thumbnail } = await import('./render.ts');
 
 describe('the cover frame of a render', () => {
   beforeEach(() => renderStill.mockClear());
@@ -34,5 +34,16 @@ describe('the cover frame of a render', () => {
       composition: { props: { a: 1 } },
       scale: 0.5,
     });
+  });
+});
+
+describe('a thumbnail without the video (#1032)', () => {
+  beforeEach(() => renderStill.mockClear());
+  it('draws the same frame the render would have saved', async () => {
+    const thumb = { file: 't.jpg', at: 1, props: { still: true }, scale: 2 / 3 };
+    await render('Long', 'o.mp4', { a: 1 }, undefined, thumb);
+    const withVideo = renderStill.mock.lastCall![0];
+    expect(await thumbnail('Long', { a: 1 }, undefined, thumb)).toBe('t.jpg');
+    expect(renderStill.mock.lastCall![0]).toEqual(withVideo);
   });
 });

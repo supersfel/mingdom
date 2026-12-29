@@ -37,6 +37,53 @@ function plateWidth(text: string, size: number): number {
   return em * size + COVER_TYPE.pad * 2;
 }
 
+/** Width of the big lines together: at the top they sit side by side. */
+function bigWidth(big: string[], at: LongCover['at'], size: number): number {
+  const widths = big.map((b) => plateWidth(b, size));
+  return at === 'top'
+    ? widths.reduce((a, w) => a + w + COVER_TYPE.gap, -COVER_TYPE.gap)
+    : Math.max(...widths);
+}
+
+/** Where the words of a photo thumbnail go: wider than in the video, where they share it with subtitles. */
+const THUMB_BOXES = {
+  left: { x: 50, y: 60, w: 1120, h: 960 },
+  right: { x: 750, y: 60, w: 1120, h: 960 },
+  top: { x: 50, y: 30, w: 1820, h: 480 },
+} as const;
+const THUMB_MAX = { big: 220, small: 112 } as const;
+
+/**
+ * The words of the thumbnail (#1032), as large as their side allows: at the size a phone
+ * lists videos the video's own sizes were hard to read. A map keeps those, as coverClash checked them.
+ */
+export function thumbLayout(c: LongCover): {
+  box: { x: number; y: number; w: number; h: number };
+  big: number;
+  small: number;
+} {
+  const { big, small } = COVER_TYPE;
+  if (!c.photo) return { box: COVER_BOXES[c.at], big, small };
+  const box = THUMB_BOXES[c.at];
+  const fit = (min: number, max: number, width: (size: number) => number) => {
+    let size = max;
+    while (size > min && width(size) > box.w) size -= 2;
+    return size;
+  };
+  return {
+    box,
+    big: fit(big, THUMB_MAX.big, (n) => bigWidth(c.big, c.at, n)),
+    small: fit(small, THUMB_MAX.small, (n) => plateWidth(c.small ?? '', n)),
+  };
+}
+
+/** Seconds into the hook when an opening map is drawn. */
+export const COVER_READY = 3.2;
+
+/** When to take the thumbnail: a photo is there at once, a map as late as its hook lasts (#1032). */
+export const thumbSecond = (c: LongCover | undefined, hookEnd: number): number =>
+  c?.map ? Math.min(COVER_READY, Math.max(0, hookEnd - 0.1)) : 1;
+
 const filled = (x: unknown): x is string => typeof x === 'string' && x.trim().length > 0;
 
 /** Why this cannot be the first screen, or null. Takes unknown: scripts are hand-written JSON. */
@@ -58,13 +105,8 @@ export function coverError(x: unknown): string | null {
   const room = COVER_BOXES[c.at as LongCover['at']].w;
   const big = (Array.isArray(c.big) ? c.big : []) as unknown[];
   if (big.length < 1 || big.length > 2 || !big.every(filled)) return '첫 화면 big은 1~2줄이에요';
-  const widths = big.map((b) => plateWidth(b, COVER_TYPE.big));
-  // At the top the big ones sit side by side.
-  const wide =
-    c.at === 'top'
-      ? widths.reduce((a, w) => a + w + COVER_TYPE.gap, -COVER_TYPE.gap)
-      : Math.max(...widths);
-  if (wide > room) return `첫 화면 big이 ${c.at} 자리보다 길어요. 줄여요`;
+  if (bigWidth(big, c.at as LongCover['at'], COVER_TYPE.big) > room)
+    return `첫 화면 big이 ${c.at} 자리보다 길어요. 줄여요`;
   if (c.small === undefined) return null;
   if (!filled(c.small) || plateWidth(c.small, COVER_TYPE.small) > room)
     return `첫 화면 small이 비었거나 ${c.at} 자리보다 길어요`;

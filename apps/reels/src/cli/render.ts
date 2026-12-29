@@ -35,6 +35,47 @@ async function withBundle<T>(
   }
 }
 
+interface Thumb {
+  file: string;
+  /** Seconds. */
+  at: number;
+  props?: Record<string, unknown>;
+  scale?: number;
+}
+
+const drawThumb = (
+  serveUrl: string,
+  composition: Awaited<ReturnType<typeof selectComposition>>,
+  inputProps: Record<string, unknown>,
+  thumb: Thumb,
+) =>
+  renderStill({
+    ...browser,
+    // The frame is drawn with the composition's props; inputProps alone would change nothing.
+    composition: { ...composition, props: { ...composition.props, ...thumb.props } },
+    serveUrl,
+    output: thumb.file,
+    inputProps: { ...inputProps, ...thumb.props },
+    imageFormat: 'jpeg',
+    jpegQuality: 82,
+    scale: thumb.scale ?? 0.5,
+    frame: Math.min(composition.durationInFrames - 1, Math.round(thumb.at * composition.fps)),
+  });
+
+/** Only the thumbnail of a video that is already rendered (#1032). */
+export async function thumbnail(
+  id: string,
+  inputProps: Record<string, unknown>,
+  publicDir: string | undefined,
+  thumb: Thumb,
+) {
+  return withBundle(publicDir, async (serveUrl) => {
+    const composition = await selectComposition({ serveUrl, id, inputProps, ...browser });
+    await drawThumb(serveUrl, composition, inputProps, thumb);
+    return thumb.file;
+  });
+}
+
 /**
  * Renders one composition to an mp4 (H.264, the format every app accepts).
  * With `thumb`, also saves a JPEG cover frame from the same bundle.
@@ -44,7 +85,7 @@ export async function render(
   out: string,
   inputProps: Record<string, unknown> = {},
   publicDir?: string,
-  thumb?: { file: string; at: number; props?: Record<string, unknown>; scale?: number },
+  thumb?: Thumb,
   crf = 18,
 ) {
   return withBundle(publicDir, async (serveUrl) => {
@@ -58,19 +99,7 @@ export async function render(
       inputProps,
       crf,
     });
-    if (thumb)
-      await renderStill({
-        ...browser,
-        // The frame is drawn with the composition's props; inputProps alone would change nothing.
-        composition: { ...composition, props: { ...composition.props, ...thumb.props } },
-        serveUrl,
-        output: thumb.file,
-        inputProps: { ...inputProps, ...thumb.props },
-        imageFormat: 'jpeg',
-        jpegQuality: 82,
-        scale: thumb.scale ?? 0.5,
-        frame: Math.min(composition.durationInFrames - 1, Math.round(thumb.at * composition.fps)),
-      });
+    if (thumb) await drawThumb(serveUrl, composition, inputProps, thumb);
     return out;
   });
 }

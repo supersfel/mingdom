@@ -1,7 +1,7 @@
 /**
  * Long-form knowledge video (#767): script JSON → Commons photos + calm narration → 16:9 mp4,
  * cover still and a YouTube description with chapters, sources and photo credits.
- *   pnpm --filter reels long:make <script.json> [outDir] [--draft] [--look] [--shots] [--at 0,2.5,5]
+ *   pnpm --filter reels long:make <script.json> [outDir] [--draft] [--look] [--shots] [--thumb] [--at 0,2.5,5]
  */
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
@@ -19,6 +19,7 @@ import {
   WORLD,
   type LongScript,
 } from '../long/long.ts';
+import { COVER_READY, thumbSecond } from '../long/cover.ts';
 import { shotTimes } from '../long/shot-times.ts';
 import { withBed } from './bed.ts';
 import { needRoom } from './disk.ts';
@@ -33,7 +34,7 @@ import { parseBoundaries, timeline } from '../voice.ts';
 import { commonsPhoto, TYPES, wiki } from './photos.ts';
 import { MAP_CREDITS, regionData, type RegionData } from './long-map.ts';
 import { sheets } from './long-sheets.ts';
-import { render, stills } from './render.ts';
+import { render, stills, thumbnail } from './render.ts';
 
 /** Photos fill a full HD frame here, not a 1080px-wide short. */
 const LONG_VIDEO_WIDTH = 1920;
@@ -190,28 +191,25 @@ function narrate(s: LongScript, dir: string): Promise<Track> {
   return voiceClips(lines, dir, { rate: LONG_RATE, gap: GAP, hold });
 }
 
-/** Seconds into the hook when the opening map and its words are all in (Long.tsx, Opening). */
-const COVER_READY = 3.2;
-
 /** Frames `look` saves: enough to see most scenes and every map and chart. */
 const LOOKS = 24;
 
 /**
  * `draft` skips the length/chapter/source minimums, to try the look on a short sample.
  * `look` saves still frames instead of the half-hour render, to check pictures first; `at` picks the seconds
- * and `shots` takes one per picture and puts them on sheets (shots-1.jpg …).
+ * and `shots` takes one per picture and puts them on sheets (shots-1.jpg …). `thumb` draws only thumb.jpg again.
  */
 export async function makeLong(
   s: LongScript,
   dir: string,
-  opts: { draft?: boolean; look?: boolean; shots?: boolean; at?: number[] } = {},
+  opts: { draft?: boolean; look?: boolean; shots?: boolean; at?: number[]; thumb?: boolean } = {},
 ) {
   const errs = [...checkLong(s), ...repeatErrors(s)].filter(
     (e) => !opts.draft || !/^(길이가|챕터가|참고 자료가|\d+단계)/.test(e),
   );
   if (errs.length) throw new Error(`롱폼 대본 오류: ${errs.join(' / ')}`);
   const framesOnly = opts.look || opts.shots || opts.at;
-  if (!framesOnly) await needRoom(dir);
+  if (!framesOnly && !opts.thumb) await needRoom(dir);
   await mkdir(dir, { recursive: true });
   // The maps first: a cover that hides its country fails before anything is downloaded.
   const regions = await regionsFor(s, dir);
@@ -256,15 +254,19 @@ export async function makeLong(
     const out = [`${files.length}장: ${dir}`, ...made].join('\n');
     return { out, minutes: track.duration / 60, desc: '' };
   }
-  const out = join(dir, 'long.mp4');
   const thumb = {
     file: join(dir, 'thumb.jpg'),
-    at: s.cover ? COVER_READY : 1,
+    at: thumbSecond(s.cover, track.clips[0]!.end),
     // The cover's thumbnail goes without subtitles.
     props: s.cover ? { still: true } : {},
     // 1280×720, the size YouTube asks for.
     scale: 2 / 3,
   };
+  if (opts.thumb) {
+    const out = await thumbnail('Long', { script: s, track, photos, regions }, dir, thumb);
+    return { out, minutes: track.duration / 60, desc: '' };
+  }
+  const out = join(dir, 'long.mp4');
   await render('Long', out, { script: s, track, photos, regions }, dir, thumb, CRF);
   await withBed(out);
   await writeFile(join(dir, 'description.txt'), desc);
@@ -292,6 +294,7 @@ if (process.argv[1]?.endsWith('long-make.ts')) {
     draft: process.argv.includes('--draft'),
     look: process.argv.includes('--look'),
     shots: process.argv.includes('--shots'),
+    thumb: process.argv.includes('--thumb'),
     ...(at && { at }),
   });
   console.log(`${r.out} (${r.minutes.toFixed(1)}분)${'pace' in r ? ` · ${r.pace}` : ''}`);
