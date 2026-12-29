@@ -7051,3 +7051,236 @@ button.meal-picks__label[aria-expanded='true'] {
   font-size: 13px;
   color: var(--sub);
 }
+
+/* 국내 당일치기 (#1002) */
+.outing-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.outing-date label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sub);
+}
+.outing-date input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+}
+:root[data-theme='dark'] .outing-date input {
+  color-scheme: dark;
+}
+:root[data-theme='light'] .outing-date input {
+  color-scheme: light;
+}
+.outing-date__error {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--red-text);
+}
+.outing {
+  display: grid;
+  gap: 14px;
+}
+.outing-map {
+  height: 260px;
+  min-height: 0;
+}
+.outing-line {
+  stroke: var(--primary);
+}
+.outing-pin {
+  position: absolute;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border-radius: 99px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgb(16 24 40 / 0.25);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.outing-pin--right {
+  left: 0;
+  transform: translate(1px, -50%);
+}
+.outing-pin--left {
+  right: 0;
+  flex-direction: row-reverse;
+  padding: 4px 4px 4px 10px;
+  transform: translate(-1px, -50%);
+}
+.outing-pin b,
+.outing-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 800;
+}
+.outing-pin.is-on {
+  background: var(--text);
+  color: var(--on-text);
+}
+.outing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.outing-home {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 15px;
+  color: var(--sub);
+}
+.outing-home strong {
+  color: var(--text);
+}
+.outing-time {
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.outing-nohome,
+.outing-foot {
+  padding: 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sub);
+}
+.outing-stop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  text-align: left;
+  transition: transform 0.15s;
+}
+.outing-stop:active {
+  transform: scale(0.98);
+}
+@media (min-width: 600px) {
+  .outing-stop.is-open {
+    outline: 2px solid var(--primary);
+  }
+}
+.outing-stop img {
+  flex: none;
+  border-radius: 14px;
+  object-fit: cover;
+  background: var(--press);
+}
+.outing-stop__text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.outing-stop__time {
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.outing-stop__text strong {
+  font-size: 16px;
+}
+.outing-stop__menu {
+  font-size: 13px;
+  color: var(--sub);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.outing-stop__more {
+  font-size: 20px;
+  color: var(--sub);
+}
+.outing-leg__link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--sub);
+}
+.outing-leg__text {
+  flex: 1;
+}
+.outing-leg__go {
+  flex: none;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+.outing-menus {
+  display: grid;
+  gap: 8px;
+}
+.outing-menus h4 {
+  margin: 0;
+  font-size: 15px;
+}
+.outing-menus ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.outing-menus li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  font-size: 15px;
+}
+.outing-menus__price {
+  font-weight: 700;
+  text-align: right;
+}
+.outing-menus small {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--sub);
+}
+.outing-menus__tip {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pd__links a.outing-primary {
+  background: var(--accent-strong);
+  color: var(--on-accent);
+}

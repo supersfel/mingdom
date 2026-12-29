@@ -170,6 +170,9 @@ describe('GET /api/overview', () => {
     expect(img).toContain('https://thumb.wikimedia.org');
     // Trip map pins (#163): OpenStreetMap tiles only.
     expect(img).toContain('https://cyberjapandata.gsi.go.jp');
+    // Day trips in Korea (#1002): map tiles and the shops' own Naver photos.
+    expect(img).toContain('https://tile.openstreetmap.org');
+    expect(img).toContain('https://search.pstatic.net');
     expect(img).not.toContain('*');
   });
 
