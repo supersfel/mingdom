@@ -2,8 +2,8 @@ import { execFile } from 'node:child_process';
 import { writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
-import { releaseBody, releaseTag } from '../release.ts';
-import type { Script } from '../script.ts';
+import { releaseTag } from '../release.ts';
+import type { ReelFormat } from '../script.ts';
 
 const run = promisify(execFile);
 const REPO = 'supersfel/mingdom';
@@ -13,15 +13,13 @@ const REPO = 'supersfel/mingdom';
  * (no token in code or files). Returns the release page URL.
  */
 export async function publish(
-  script: Script,
-  seconds: number,
-  credits: string[],
+  reel: { title: string; format: ReelFormat; body: string },
   video: string,
   thumb: string,
 ): Promise<string> {
-  const tag = releaseTag(new Date(), script.format);
+  const tag = releaseTag(new Date(), reel.format);
   const notes = join(dirname(video), 'release.md');
-  await writeFile(notes, releaseBody(script, seconds, credits));
+  await writeFile(notes, reel.body);
   // Arguments go straight to gh (no shell), so titles with quotes or $ are safe.
   const { stdout } = await run(
     'gh',
@@ -35,7 +33,7 @@ export async function publish(
       REPO,
       '--prerelease',
       '--title',
-      script.title,
+      reel.title,
       '--notes-file',
       notes,
     ],

@@ -4,16 +4,17 @@
  * monetization gates, progress toward them, what works across reels, and the strategy file the
  * weekly review changes. Network calls live in cli/ops-report.ts.
  */
-import type { Format } from './script.ts';
+import type { ReelFormat as Format } from './script.ts';
 import { UPLOAD_GAP_MS } from './youtube.ts';
 
-export const FORMATS: readonly Format[] = ['card', 'story', 'top3', 'toon', 'life'];
+export const FORMATS: readonly Format[] = ['card', 'story', 'top3', 'toon', 'life', 'sim'];
 export const FORMAT_LABEL: Record<Format, string> = {
   card: '이슈 정리',
   story: '썰',
   top3: 'TOP3',
   toon: '만화 썰',
   life: '실화 인물',
+  sim: '숫자 시뮬레이션',
 };
 
 export interface Gate {
@@ -316,7 +317,7 @@ export interface Strategy {
 export const DEFAULT_STRATEGY: Strategy = {
   perDay: 1,
   // TOP3 out (사용자 2026-12-15 + 조회 244·1회): one story with a hook holds people.
-  formats: { story: 0.8, card: 0.2, top3: 0, toon: 0, life: 0 },
+  formats: { story: 0.8, card: 0.2, top3: 0, toon: 0, life: 0, sim: 0 },
   experiments: [],
   log: [],
 };
@@ -431,7 +432,7 @@ export function parseDecide(args: string[]): Decision {
   if (perDay !== undefined) out.perDay = Number(perDay);
   const formats = get('--formats')[0];
   if (formats !== undefined) {
-    const f = { card: 0, story: 0, top3: 0, toon: 0, life: 0 } as Record<Format, number>;
+    const f = { card: 0, story: 0, top3: 0, toon: 0, life: 0, sim: 0 } as Record<Format, number>;
     for (const part of formats.split(',')) {
       const [k = '', v = ''] = part.split('=');
       if (!(FORMATS as readonly string[]).includes(k)) throw new Error(`모르는 형식이에요: ${k}`);

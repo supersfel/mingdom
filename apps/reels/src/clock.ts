@@ -9,6 +9,8 @@ export interface ClockFlow {
   label: string;
   total: number;
   tone: 'birth' | 'death';
+  /** What happens once, for "2분 4초마다 …": 아기 1명, 1명이 떠나요. */
+  one: string;
 }
 
 export interface ClockLeg {
@@ -23,9 +25,15 @@ export interface ClockScript {
   question: [string, string];
   /** People per dot. */
   per: number;
+  /** Counted in: 명, 쌍, 개. */
+  unit: string;
   main: ClockLeg;
   twist: ClockLeg & { question: string };
   ask: string;
+  /** Under the question, asking for a comment: "태어난 해를 댓글로 알려 주세요". */
+  reply: string;
+  /** Why it must not go out for now. */
+  hold?: string;
   sources: string[];
   assume: string[];
 }
@@ -40,7 +48,8 @@ export interface ClockPlan {
   total: number;
 }
 
-const INTRO = 2;
+/** Short: a still first second loses the feed (#847). */
+const INTRO = 0.8;
 const MAIN = 30;
 const FINALE = 4.5;
 const SWITCH = 2;
@@ -92,6 +101,13 @@ export function every(total: number, year: number): string {
   return m ? `${m}분 ${s % 60}초` : `${s}초`;
 }
 
+/** "2분 4초마다 아기 1명" · "1.7초마다 1명" · "1초마다 204개" */
+export function rateLine(f: ClockFlow, year: number, unit: string): string {
+  const seconds = ((leap(year) ? 366 : 365) * 86400) / f.total;
+  if (seconds < 1) return `1초마다 ${Math.round(1 / seconds).toLocaleString('en-US')}${unit}`;
+  return `${seconds < 10 ? `${+seconds.toFixed(1)}초` : every(f.total, year)}마다 ${f.one}`;
+}
+
 export function clockErrors(s: ClockScript, dots = 10_400): string[] {
   const errs: string[] = [];
   s.question.forEach((q, i) => {
@@ -113,5 +129,6 @@ export function clockErrors(s: ClockScript, dots = 10_400): string[] {
   }
   if (!s.twist.question) errs.push('두 번째 질문이 비었어요');
   if (!s.ask) errs.push('끝 질문(ask)이 비었어요');
+  if (!s.reply) errs.push('댓글 부탁(reply)이 비었어요');
   return errs;
 }

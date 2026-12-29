@@ -33,6 +33,8 @@ export interface SimScript {
   item: { name: string; /** Height of one item, metres. */ size: number };
   climb: SimLeg;
   twist: SimLeg & { question: string };
+  /** Why it must not go out for now. */
+  hold?: string;
   /** The comment question at the end. */
   ask: string;
   /** Where every number comes from (description). */

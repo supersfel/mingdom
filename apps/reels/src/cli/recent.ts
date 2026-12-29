@@ -13,6 +13,7 @@ import {
   slotTaken,
 } from '../recent.ts';
 import { loadStrategy } from './ops-store.ts';
+import { shelf } from './stock.ts';
 
 const run = promisify(execFile);
 const REPO = 'repos/supersfel/mingdom';
@@ -66,11 +67,20 @@ export async function recent(now = new Date()) {
     toonTries(),
     readSlotTaken(now),
   ]);
+  // An empty (or unreadable) sims shelf must not cost the slot: the next format takes it (#1023).
+  const sims =
+    formats.sim > 0
+      ? await shelf('sims').then(
+          (s) => s.left,
+          () => 0,
+        )
+      : 0;
+  const mix = sims > 0 ? formats : { ...formats, sim: 0 };
   const list = recentReels(JSON.parse(stdout) as RawRelease[], now, 7);
   return {
     today: madeToday(list, now),
     slotTaken: taken,
-    next: nextFormat(formats, list, now, tries),
+    next: nextFormat(mix, list, now, tries),
     toonReady: !toonBlocked(list, tries, now),
     last7days: list,
   };

@@ -174,6 +174,7 @@ const FORMAT_LABELS = new Map([
   ['story', '썰'],
   ['toon', '만화 썰'],
   ['life', '실화 인물'],
+  ['sim', '숫자 시뮬레이션'],
   ['top3', 'TOP3'],
 ]);
 

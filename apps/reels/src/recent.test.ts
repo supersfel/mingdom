@@ -161,6 +161,24 @@ describe('nextFormat (#603)', () => {
   });
 });
 
+describe('nextFormat with sims (#1023)', () => {
+  const r = (format: string, at: string) => ({ title: 't', at, format });
+  const mix = { life: 0.67, sim: 0.33 };
+  const now = new Date('2026-12-30T10:00:00Z'); // 19:00 KST
+  it('starts sims when the week has none', () => {
+    const week = [...Array(20)].map(() => r('life', '2026-12-28T00:00:00Z'));
+    expect(nextFormat(mix, week, now)).toBe('sim');
+  });
+  it('makes at most one a Korean day, however far behind its share', () => {
+    expect(nextFormat(mix, [r('sim', '2026-12-29T23:00:00Z')], now)).toBe('life'); // 08:00 today
+    expect(
+      nextFormat(mix, [r('life', now.toISOString()), r('sim', '2026-12-29T14:00:00Z')], now),
+    ).toBe('life');
+    const late = [...Array(6)].map(() => r('life', '2026-12-29T03:00:00Z'));
+    expect(nextFormat(mix, [r('sim', '2026-12-29T14:00:00Z'), ...late], now)).toBe('sim');
+  });
+});
+
 describe('toon tries (#621)', () => {
   it('names a try tag by its UTC minute and reads the time back', () => {
     const tag = toonTryTag(new Date('2026-12-18T03:09:41Z'));

@@ -8,16 +8,37 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
-import { dateOf, every, planClock, progressAt, type ClockLeg, type ClockScript } from '../clock.ts';
+import {
+  dateOf,
+  planClock,
+  progressAt,
+  rateLine,
+  type ClockLeg,
+  type ClockScript,
+} from '../clock.ts';
 import { fmtCount } from '../sim.ts';
 import KOREA from '../../sims/korea.json';
+import { SAFE, VIDEO } from '../video.ts';
 import { FONT } from './fonts.ts';
 
 export type ClockProps = { script: ClockScript; sound?: boolean };
 
-const W = 1080;
-const MAP_X = 60;
-const MAP_Y = 560;
+/**
+ * Top to bottom inside SAFE (#1023): question, calendar, counters, map. YouTube's title and buttons
+ * cover the bottom 420px, so the numbers sit above the map.
+ */
+const DATE_Y = SAFE.top + 220;
+const COUNTERS_Y = 590;
+const MAP_Y = 815;
+const MAP_SCALE = (VIDEO.height - SAFE.bottom - MAP_Y) / KOREA.h;
+const MAP_X = (VIDEO.width - KOREA.w * MAP_SCALE) / 2;
+const onMap = {
+  position: 'absolute',
+  left: MAP_X,
+  top: MAP_Y,
+  transform: `scale(${MAP_SCALE})`,
+  transformOrigin: '0 0',
+} as const;
 const YELLOW = '#ffd23f';
 const GRAY = '#9fb0d0';
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
@@ -79,14 +100,7 @@ function Dots({
       }
     });
   });
-  return (
-    <canvas
-      ref={ref}
-      width={map.w}
-      height={map.h}
-      style={{ position: 'absolute', left: MAP_X, top: MAP_Y }}
-    />
-  );
+  return <canvas ref={ref} width={map.w} height={map.h} style={onMap} />;
 }
 
 function Counter({
@@ -95,36 +109,45 @@ function Counter({
   color,
   y,
   sub,
+  unit,
 }: {
   label: string;
   value: number;
   color: string;
   y: number;
   sub?: string;
+  unit: string;
 }) {
   return (
     <div
       style={{
         position: 'absolute',
         top: y,
-        left: 70,
-        right: 70,
+        left: SAFE.left,
+        right: SAFE.right,
         display: 'flex',
         alignItems: 'baseline',
         justifyContent: 'space-between',
       }}
     >
-      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 46, color: '#e8eefc' }}>
+      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 42, color: '#e8eefc' }}>
         {label}
         {sub && (
-          <div style={{ fontSize: 32, fontWeight: 700, color: GRAY, marginTop: 6 }}>{sub}</div>
+          <div style={{ fontSize: 32, fontWeight: 700, color: GRAY, marginTop: 4 }}>{sub}</div>
         )}
       </div>
       <div
-        style={{ fontFamily: FONT, fontWeight: 900, fontSize: 92, color, letterSpacing: '-0.03em' }}
+        style={{
+          fontFamily: FONT,
+          fontWeight: 900,
+          fontSize: 78,
+          lineHeight: 1.15,
+          color,
+          letterSpacing: '-0.03em',
+        }}
       >
         {fmtCount(value)}
-        <span style={{ fontSize: 50 }}>명</span>
+        <span style={{ fontSize: 44 }}>{unit}</span>
       </div>
     </div>
   );
@@ -142,7 +165,6 @@ export function ClockSim({ script, sound = true }: ClockProps) {
   const before = progressAt(t - 0.35, start, end);
   const { month, day } = dateOf(leg.year, share);
 
-  const intro = interpolate(t, [0, 0.5], [0, 1], clamp);
   const rates = interpolate(
     t,
     [p.mainStart + 0.8, p.mainStart + 1.3, p.mainStart + 8, p.mainStart + 8.6],
@@ -172,11 +194,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
       style={{ background: 'linear-gradient(#0b1430, #060a18 60%, #04060f)', overflow: 'hidden' }}
     >
       {/* map */}
-      <svg
-        width={map.w}
-        height={map.h}
-        style={{ position: 'absolute', left: MAP_X, top: MAP_Y, opacity: intro * dim }}
-      >
+      <svg width={map.w} height={map.h} style={{ ...onMap, opacity: dim }}>
         <path
           d={map.path}
           fill="rgba(60,90,160,0.18)"
@@ -196,43 +214,41 @@ export function ClockSim({ script, sound = true }: ClockProps) {
       <div
         style={{
           position: 'absolute',
-          left: MAP_X + map.w - 330,
-          top: MAP_Y + map.h - 70,
-          opacity: intro,
+          left: MAP_X + map.w * MAP_SCALE - 250,
+          top: VIDEO.height - SAFE.bottom - 50,
           fontFamily: FONT,
           fontWeight: 700,
           fontSize: 30,
           color: GRAY,
         }}
       >
-        <span style={{ color: YELLOW }}>●</span> 점 하나 = {script.per}명
+        <span style={{ color: YELLOW }}>●</span> 점 하나 = {fmtCount(script.per)}
+        {script.unit}
       </div>
 
       {/* pinned question */}
       <div
         style={{
           position: 'absolute',
-          top: 100,
+          top: SAFE.top,
           left: 0,
           right: 0,
           textAlign: 'center',
-          opacity: intro,
         }}
       >
-        <div style={{ ...pill(62), display: 'inline-block' }}>{script.question[0]}</div>
-        <div style={{ height: 14 }} />
-        <div style={{ ...pill(84, YELLOW), display: 'inline-block' }}>{script.question[1]}</div>
+        <div style={{ ...pill(56), display: 'inline-block' }}>{script.question[0]}</div>
+        <div style={{ height: 10 }} />
+        <div style={{ ...pill(76, YELLOW), display: 'inline-block' }}>{script.question[1]}</div>
       </div>
 
       {/* calendar */}
       <div
         style={{
           position: 'absolute',
-          top: 340,
+          top: DATE_Y,
           left: 0,
           right: 0,
           textAlign: 'center',
-          opacity: intro,
         }}
       >
         <div
@@ -240,11 +256,12 @@ export function ClockSim({ script, sound = true }: ClockProps) {
             fontFamily: FONT,
             fontWeight: 900,
             color: '#fff',
-            fontSize: 92,
+            fontSize: 80,
+            lineHeight: 1.1,
             letterSpacing: '-0.03em',
           }}
         >
-          <span style={{ fontSize: 56, color: GRAY, marginRight: 18 }}>{leg.year}년</span>
+          <span style={{ fontSize: 50, color: GRAY, marginRight: 18 }}>{leg.year}년</span>
           {month}월 {day}일
         </div>
         <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginTop: 14 }}>
@@ -272,11 +289,11 @@ export function ClockSim({ script, sound = true }: ClockProps) {
         <div
           style={{
             position: 'absolute',
-            top: 560,
+            top: MAP_Y + 10,
             left: 0,
             right: 0,
             textAlign: 'center',
-            opacity: switchIn,
+            opacity: switchIn * (1 - ask),
           }}
         >
           <span style={pill(64, '#1a1300', YELLOW)}>{script.twist.question}</span>
@@ -287,7 +304,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
       <div
         style={{
           position: 'absolute',
-          top: 600,
+          top: MAP_Y + 15,
           left: 0,
           right: 0,
           textAlign: 'center',
@@ -297,24 +314,24 @@ export function ClockSim({ script, sound = true }: ClockProps) {
         {script.main.flows.map((f) => (
           <div key={f.label} style={{ marginBottom: 14 }}>
             <span style={pill(44, f.tone === 'birth' ? YELLOW : '#e8eefc')}>
-              {every(f.total, script.main.year)}마다{' '}
-              {f.tone === 'birth' ? '아기 1명' : '1명이 떠나요'}
+              {rateLine(f, script.main.year, script.unit)}
             </span>
           </div>
         ))}
       </div>
 
       {/* counters */}
-      <div style={{ opacity: intro * (1 - ask) }}>
+      <div style={{ opacity: 1 - ask }}>
         {leg.flows.map((f, i) => (
           <Counter
             key={f.label + leg.year}
             label={f.label}
             value={Math.round(f.total * (inTwist && t < p.twistStart ? 0 : share))}
             color={f.tone === 'birth' ? YELLOW : GRAY}
-            y={1500 + i * 150}
+            y={COUNTERS_Y + i * 105}
+            unit={script.unit}
             {...(inTwist && f.tone === 'birth' && mainBirth
-              ? { sub: `${script.main.year}년엔 ${fmtCount(mainBirth.total)}명` }
+              ? { sub: `${script.main.year}년엔 ${fmtCount(mainBirth.total)}${script.unit}` }
               : {})}
           />
         ))}
@@ -324,7 +341,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
         <div
           style={{
             position: 'absolute',
-            top: 900,
+            top: 1080,
             left: 0,
             right: 0,
             textAlign: 'center',
@@ -339,7 +356,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
         <div
           style={{
             position: 'absolute',
-            top: 1000,
+            top: 1180,
             left: 0,
             right: 0,
             textAlign: 'center',
@@ -387,7 +404,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
                 color: YELLOW,
               }}
             >
-              태어난 해를 댓글로 알려 주세요
+              {script.reply}
             </div>
           </div>
         </AbsoluteFill>

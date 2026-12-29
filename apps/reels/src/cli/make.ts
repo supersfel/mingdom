@@ -1,6 +1,7 @@
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { duplicateBlock, publishBlock, toonBlocked, withSlot } from '../recent.ts';
+import { releaseBody, simReleaseBody } from '../release.ts';
 import { checkScript, lengthError, SAMPLES, type Script } from '../script.ts';
 import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
 import { loadStrategy } from './ops-store.ts';
@@ -9,6 +10,7 @@ import { drawToon } from './toon-art.ts';
 import { publish } from './publish.ts';
 import { claimSlot, recent, releaseSlot, toonTries } from './recent.ts';
 import { render } from './render.ts';
+import { checkSim, isSim, renderSim, type AnySim } from './sim-make.ts';
 import { speak } from './speak.ts';
 import { thumbAt } from '../track.ts';
 
@@ -44,16 +46,18 @@ async function skipped(reason: string): Promise<null> {
   return null;
 }
 
+type Opts = { voice?: 'female' | 'male'; publish?: boolean; quota?: boolean };
+
 /**
- * Script → photos + voice → mp4. Returns the video path, or null when `quota` stopped an
- * automatic reel (app requests pass no quota).
+ * Script → photos + voice → mp4 (a sim draws itself, #1023). Returns the video path, or null when
+ * `quota` stopped an automatic reel (app requests pass no quota).
  */
 export async function make(
-  script: Script,
+  script: Script | AnySim,
   dir: string,
-  opts: { voice?: 'female' | 'male'; publish?: boolean; quota?: boolean } = {},
+  opts: Opts = {},
 ): Promise<string | null> {
-  const errors = checkScript(script);
+  const errors = isSim(script) ? checkSim(script) : checkScript(script);
   if (errors.length) throw new Error(`대본 오류: ${errors.join(' / ')}`);
   // Check before spending minutes rendering…
   const early = opts.publish && opts.quota ? await quotaBlock() : null;
@@ -73,11 +77,12 @@ export async function make(
 }
 
 /** Render (and publish) once the slot question is settled. Null when the late check stopped it. */
-async function build(
-  script: Script,
-  dir: string,
-  opts: { voice?: 'female' | 'male'; publish?: boolean; quota?: boolean },
-): Promise<string | null> {
+async function build(script: Script | AnySim, dir: string, opts: Opts): Promise<string | null> {
+  if (isSim(script)) {
+    const { out, thumb, seconds } = await renderSim(script, dir);
+    const body = simReleaseBody(script, seconds);
+    return post({ title: script.title, format: 'sim', body }, out, thumb, opts);
+  }
   await mkdir(dir, { recursive: true });
   // Toon reels draw their own panels (#545); the others look for photos and drawings.
   const photos =
@@ -100,17 +105,27 @@ async function build(
     file: thumb,
     at: thumbAt(track),
   });
-  if (opts.publish) {
-    // …and again right before publishing: another run may have filled the slot meanwhile.
-    const late = opts.quota ? await quotaBlock() : null;
-    if (late) return skipped(late);
-    // Requests too: a retried run must not post the same reel twice (#691).
-    const twice = duplicateBlock((await recent()).last7days, script.title);
-    if (twice) return skipped(twice);
-    // One line per source: いらすとや appears once however many drawings are used.
-    const credits = [...new Set(Object.values(photos).map((p) => p.credit))];
-    console.log(await publish(script, track.duration, credits, out, thumb));
-  }
+  // One line per source: いらすとや appears once however many drawings are used.
+  const credits = [...new Set(Object.values(photos).map((p) => p.credit))];
+  const body = releaseBody(script, track.duration, credits);
+  return post({ title: script.title, format: script.format, body }, out, thumb, opts);
+}
+
+/** Publishes a rendered reel if asked. The video's path, or null when a late check stopped it. */
+async function post(
+  reel: Parameters<typeof publish>[0],
+  out: string,
+  thumb: string,
+  opts: Opts,
+): Promise<string | null> {
+  if (!opts.publish) return out;
+  // …and again right before publishing: another run may have filled the slot meanwhile.
+  const late = opts.quota ? await quotaBlock() : null;
+  if (late) return skipped(late);
+  // Requests too: a retried run must not post the same reel twice (#691).
+  const twice = duplicateBlock((await recent()).last7days, reel.title);
+  if (twice) return skipped(twice);
+  console.log(await publish(reel, out, thumb));
   return out;
 }
 
@@ -119,7 +134,7 @@ if (process.argv[1]?.endsWith('make.ts')) {
   const arg = process.argv[2] ?? 'sample:card';
   const script = arg.startsWith('sample:')
     ? SAMPLES[arg.slice(7) as keyof typeof SAMPLES]
-    : (JSON.parse(await readFile(arg, 'utf8')) as Script);
+    : (JSON.parse(await readFile(arg, 'utf8')) as Script | AnySim);
   const rest = process.argv.slice(3).filter((a) => !a.startsWith('--'));
   const dir = resolve(rest[0] ?? `out/${arg.replace(/\W+/g, '-')}`);
   const opts = {

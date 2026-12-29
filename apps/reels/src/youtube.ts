@@ -45,8 +45,7 @@ const SHORTS = ' #Shorts';
  * One line asking viewers to subscribe (#496): 3천 조회에 구독 1명, 어디에도 권하는 말이 없었다.
  * Goes under the vote in the description and at the end of the channel's first comment.
  */
-export const SUBSCRIBE_LINE =
-  '매일 새 사연이 올라와요. 구독하면 다음 이야기도 바로 볼 수 있어요 🔔';
+export const SUBSCRIBE_LINE = '매일 새 영상이 올라와요. 구독하면 다음 영상도 바로 볼 수 있어요 🔔';
 
 /** Puts the subscribe line before the hashtag block (or at the end), once. */
 function withSubscribe(description: string): string {

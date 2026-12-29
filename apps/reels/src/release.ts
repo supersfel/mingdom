@@ -1,4 +1,6 @@
-import type { Format, Script } from './script.ts';
+import type { ClockScript } from './clock.ts';
+import type { ReelFormat, Script } from './script.ts';
+import type { SimScript } from './sim.ts';
 
 /**
  * How a finished reel is stored as a GitHub release (prerelease, tag `reels/…`):
@@ -6,7 +8,7 @@ import type { Format, Script } from './script.ts';
  * meta comment. hq's 릴스 tab reads the same format (apps/hq/src/shared/reels.ts).
  */
 export interface ReelMeta {
-  format: Format;
+  format: ReelFormat;
   /** Length in seconds, one decimal. */
   seconds: number;
   /** The drama on air this answers; the upload puts it in the YouTube title (#971). */
@@ -23,7 +25,7 @@ export const TRUE_STORY = '※ 공개된 실제 기록과 사진을 바탕으로
 const LIFE_TAGS = ['#실화', '#인물', '#역사'];
 
 /** `reels/20261207-0930-card`, in Korean time. */
-export function releaseTag(at: Date, format: Format): string {
+export function releaseTag(at: Date, format: ReelFormat): string {
   const k = new Date(at.getTime() + 9 * 3600_000).toISOString();
   return `reels/${k.slice(0, 10).replace(/-/g, '')}-${k.slice(11, 16).replace(':', '')}-${format}`;
 }
@@ -50,6 +52,17 @@ export function releaseBody(s: Script, seconds: number, credits: string[]): stri
   };
   const photo = credits.length ? `\n\n${[...new Set(credits)].join('\n')}` : '';
   return `${caption(s)}${photo}\n\n<!-- reel ${JSON.stringify(meta)} -->\n`;
+}
+
+/** A voiceless data sim's caption (#1023): the question, then where every number comes from. */
+export function simCaption(s: SimScript | ClockScript): string {
+  const list = (xs: string[]) => xs.map((x) => `- ${x}`).join('\n');
+  return `${s.title}\n\n${s.ask}\n\n자료\n${list(s.sources)}\n\n가정·연출\n${list(s.assume)}\n\n#통계 #시뮬레이션 #한국`;
+}
+
+export function simReleaseBody(s: SimScript | ClockScript, seconds: number): string {
+  const meta: ReelMeta = { format: 'sim', seconds: Math.round(seconds * 10) / 10 };
+  return `${simCaption(s)}\n\n<!-- reel ${JSON.stringify(meta)} -->\n`;
 }
 
 export function readMeta(body: string): ReelMeta | null {

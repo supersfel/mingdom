@@ -1,6 +1,14 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { clockErrors, dateOf, every, planClock, progressAt, type ClockScript } from './clock.ts';
+import {
+  clockErrors,
+  dateOf,
+  every,
+  rateLine,
+  planClock,
+  progressAt,
+  type ClockScript,
+} from './clock.ts';
 
 const births = JSON.parse(readFileSync('sims/0002-births.json', 'utf8')) as ClockScript;
 
@@ -19,6 +27,20 @@ describe('every', () => {
     expect(every(254_500, 2025)).toBe('2분 4초');
     expect(every(363_400, 2025)).toBe('1분 27초');
     expect(every(1_006_645, 1970)).toBe('31초');
+  });
+});
+
+describe('rateLine (#1023)', () => {
+  it('says one per so long when rare, so many per second when not', () => {
+    expect(
+      rateLine({ label: '', total: 254_341, tone: 'birth', one: '아기 1명' }, 2025, '명'),
+    ).toBe('2분 4초마다 아기 1명');
+    expect(rateLine({ label: '', total: 18_940_000, tone: 'birth', one: '1명' }, 2025, '명')).toBe(
+      '1.7초마다 1명',
+    );
+    expect(rateLine({ label: '', total: 6_417_730_000, tone: 'birth', one: '' }, 2025, '개')).toBe(
+      '1초마다 204개',
+    );
   });
 });
 
@@ -48,6 +70,19 @@ describe('clockErrors', () => {
       const s = JSON.parse(readFileSync(`sims/${f}`, 'utf8')) as { kind: string };
       if (s.kind === 'clock') expect(clockErrors(s as ClockScript), f).toEqual([]);
     }
+  });
+
+  it('says its topic in the pinned question, so no two openings look the same (#1023)', () => {
+    const all = readdirSync('sims')
+      .filter((x) => /^\d+-.*\.json$/.test(x))
+      .map((f) =>
+        (JSON.parse(readFileSync(`sims/${f}`, 'utf8')) as ClockScript).question.join(' '),
+      );
+    expect(new Set(all).size).toBe(all.length);
+  });
+
+  it('needs the closing line that asks for a comment', () => {
+    expect(clockErrors({ ...births, reply: '' }).join()).toContain('reply');
   });
 
   it('needs sources and dots that fit the map', () => {
