@@ -28,3 +28,4 @@ export * from './prepaid.ts';
 export * from './hours-short.ts';
 export * from './notes.ts';
 export * from './kml.ts';
+export * from './outings.ts';

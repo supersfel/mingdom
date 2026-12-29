@@ -188,6 +188,9 @@ export function createApp({
           'https://upload.wikimedia.org',
           // Trip map (#163): keyless pale base map of 국토지리원 (GSI), labels are ours.
           'https://cyberjapandata.gsi.go.jp',
+          // 국내 당일치기 (#1002): 지도 바탕과 가게가 네이버지도에 올린 사진.
+          'https://tile.openstreetmap.org',
+          'https://search.pstatic.net',
           ...GITHUB_ASSETS,
         ],
         // Reel videos: GitHub release downloads redirect to its asset hosts.
