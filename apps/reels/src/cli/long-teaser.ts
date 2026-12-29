@@ -3,6 +3,7 @@
  *   pnpm --filter reels long:teaser make   long/teasers/<episode>.json out/teaser-<slug> [--look]
  *   pnpm --filter reels long:teaser upload long/teasers/<episode>.json out/teaser-<slug> [--private]
  * `upload` waits while another video is within 2 hours (#656), and needs the episode online.
+ * A public teaser takes today's evening reel slot, so the day stays at its planned count (#988).
  */
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -19,9 +20,11 @@ import {
 } from '../long/teaser.ts';
 import { clearWaitMs, episodeDate, uploadTimes } from '../long/upload.ts';
 import type { Photos } from '../photos.ts';
+import { eveningSlot, withSlot } from '../recent.ts';
 import { findUploaded } from '../youtube.ts';
 import { needRoom } from './disk.ts';
 import { keptPhoto, voiceClips } from './long-make.ts';
+import { claimSlot, releaseSlot } from './recent.ts';
 import { render, stills } from './render.ts';
 import { accessToken, myChannelId, recentUploads, uploadVideo } from './youtube-io.ts';
 
@@ -89,7 +92,21 @@ async function upload(file: string, dir: string, privacy: 'public' | 'private') 
     return console.log(
       `예고 업로드 안 함: 다른 영상과 2시간 넘게 떨어지도록 ${Math.ceil(wait / 60_000)}분 뒤에 올려요 (#656)`,
     );
-  const id = already?.youtube ?? (await uploadVideo(token, meta, join(dir, 'teaser.mp4')));
+  const send = () => uploadVideo(token, meta, join(dir, 'teaser.mp4'));
+  const evening = eveningSlot(new Date());
+  const id =
+    already?.youtube ??
+    (privacy === 'private'
+      ? await send()
+      : await withSlot(
+          () => claimSlot(evening),
+          () => releaseSlot(evening),
+          send,
+        ));
+  if (!id)
+    return console.log(
+      '예고 업로드 안 함: 오늘 저녁 릴스 자리가 이미 찼어요. 하루 4편이 되지 않게 내일 올려요 (#988)',
+    );
   // Logged first, so the id is known even if the note below fails.
   console.log(
     `${already ? '이미 올라가 있어요' : `올렸어요 (${privacy})`}: https://youtu.be/${id}`,

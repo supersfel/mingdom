@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  eveningSlot,
   growReady,
   nextFormat,
   recentReels,
@@ -304,5 +305,14 @@ describe('kstDay (#730)', () => {
   it('dates a morning upload on its Korean day, not the UTC day before', () => {
     expect(kstDay(Date.parse('2026-12-13T23:31:00Z'))).toBe('2026-12-14');
     expect(kstDay(Date.parse('2026-12-14T10:12:00Z'))).toBe('2026-12-14');
+  });
+});
+
+describe('eveningSlot', () => {
+  it("is the same Korean day's third slot, so a teaser takes the evening reel's place (#988)", () => {
+    expect(slotKey(eveningSlot(new Date('2026-12-29T05:20:00Z')))).toBe('20261229-3'); // 14:20 KST
+    expect(slotKey(eveningSlot(new Date('2026-12-28T23:30:00Z')))).toBe('20261229-3'); // 08:30 KST
+    expect(slotKey(eveningSlot(new Date('2026-12-29T14:59:00Z')))).toBe('20261229-3'); // 23:59 KST
+    expect(slotKey(eveningSlot(new Date('2026-12-29T15:00:00Z')))).toBe('20261230-3'); // next day
   });
 });
