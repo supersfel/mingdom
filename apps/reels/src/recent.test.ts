@@ -5,6 +5,7 @@ import {
   nextFormat,
   recentReels,
   slotKey,
+  slotTaken,
   slotsToFree,
   toonBlocked,
   toonTryTag,
@@ -314,5 +315,26 @@ describe('eveningSlot', () => {
     expect(slotKey(eveningSlot(new Date('2026-12-28T23:30:00Z')))).toBe('20261229-3'); // 08:30 KST
     expect(slotKey(eveningSlot(new Date('2026-12-29T14:59:00Z')))).toBe('20261229-3'); // 23:59 KST
     expect(slotKey(eveningSlot(new Date('2026-12-29T15:00:00Z')))).toBe('20261230-3'); // next day
+  });
+});
+
+describe('slotTaken (#1010): the cloud run stops before sending a script to a filled slot', () => {
+  const evening = new Date('2026-12-29T10:08:00Z'); // 19:08 KST, slot 3
+
+  it('is true when a teaser or another run already claimed this slot', () => {
+    expect(slotTaken(['refs/tags/reels-slot/20261229-3'], evening)).toBe(true);
+  });
+
+  it('ignores the other slots of the day and longer tags with the same start', () => {
+    const refs = [
+      'refs/tags/reels-slot/20261229-1',
+      'refs/tags/reels-slot/20261228-3',
+      'refs/tags/reels-slot/20261229-30',
+    ];
+    expect(slotTaken(refs, evening)).toBe(false);
+  });
+
+  it('is false when nothing was claimed', () => {
+    expect(slotTaken([], evening)).toBe(false);
   });
 });
