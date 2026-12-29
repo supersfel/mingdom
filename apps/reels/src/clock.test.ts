@@ -7,6 +7,7 @@ import {
   rateLine,
   planClock,
   progressAt,
+  rewindAt,
   type ClockScript,
 } from './clock.ts';
 
@@ -54,9 +55,18 @@ describe('planClock', () => {
     expect(p.twistEnd).toBeLessThan(p.askStart);
   });
 
-  it('moves from the first frame: days pass and dots light within half a second (#1023)', () => {
-    expect(p.mainStart).toBe(0);
-    const early = progressAt(0.5, p.mainStart, p.mainEnd, true);
+  it('opens on a full map and rewinds to 1 January within a second (#1034)', () => {
+    expect(rewindAt(0, p.mainStart)).toBe(1);
+    expect(rewindAt(p.mainStart, p.mainStart)).toBe(0);
+    expect(p.mainStart).toBeLessThanOrEqual(1);
+    // Already moving on the third frame, and never forwards.
+    expect(rewindAt(0.1, p.mainStart)).toBeLessThan(0.99);
+    for (let t = 0.05; t <= p.mainStart; t += 0.05)
+      expect(rewindAt(t, p.mainStart)).toBeLessThan(rewindAt(t - 0.05, p.mainStart));
+  });
+
+  it('then days pass and dots light within half a second (#1023)', () => {
+    const early = progressAt(p.mainStart + 0.5, p.mainStart, p.mainEnd, true);
     expect(dateOf(2025, early).day).toBeGreaterThanOrEqual(5);
     expect((births.main.flows[0]!.total * early) / births.per).toBeGreaterThan(30);
   });
@@ -84,6 +94,14 @@ describe('planClock', () => {
 });
 
 describe('clockErrors', () => {
+  it('blocks a promised length the year does not take (#1034)', () => {
+    const wrong = { ...births, question: ['1년 치 탄생과 이별을', '1분으로 줄이면?'] };
+    expect(clockErrors(wrong as ClockScript).join()).toContain('30초');
+    expect(clockErrors({ ...births, title: '1년을 1분으로 줄이면, 한국' }).join()).toContain(
+      '30초',
+    );
+  });
+
   it('passes every stocked clock sim', () => {
     for (const f of readdirSync('sims').filter((x) => /^\d+-.*\.json$/.test(x))) {
       const s = JSON.parse(readFileSync(`sims/${f}`, 'utf8')) as { kind: string };

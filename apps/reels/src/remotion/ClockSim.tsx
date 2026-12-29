@@ -12,6 +12,7 @@ import {
   dateOf,
   planClock,
   progressAt,
+  rewindAt,
   rateLine,
   type ClockLeg,
   type ClockScript,
@@ -115,7 +116,8 @@ function Counter({
   unit,
 }: {
   label: string;
-  value: number;
+  /** null while the opening rewinds: the lit map shows, the answer does not. */
+  value: number | null;
   color: string;
   y: number;
   sub?: string;
@@ -149,7 +151,7 @@ function Counter({
           letterSpacing: '-0.03em',
         }}
       >
-        {fmtCount(value)}
+        {value === null ? '?' : fmtCount(value)}
         <span style={{ fontSize: 44 }}>{unit}</span>
       </div>
     </div>
@@ -164,10 +166,11 @@ export function ClockSim({ script, sound = true }: ClockProps) {
   const inTwist = t >= p.finaleEnd;
   const leg: ClockLeg = inTwist ? script.twist : script.main;
   const [start, end] = inTwist ? [p.twistStart, p.twistEnd] : [p.mainStart, p.mainEnd];
-  const share = progressAt(t, start, end, !inTwist);
-  const before = progressAt(t - 0.35, start, end, !inTwist);
+  const rewinding = t < p.mainStart;
+  const share = rewinding ? rewindAt(t, p.mainStart) : progressAt(t, start, end, !inTwist);
+  const before = rewinding ? share : progressAt(t - 0.35, start, end, !inTwist);
   // The first few dots are drawn large so the opening visibly moves on a phone.
-  const pop = inTwist ? 1 : interpolate(t, [0, 4], [2.6, 1], clamp);
+  const pop = inTwist ? 1 : interpolate(t, [p.mainStart, p.mainStart + 4], [2.6, 1], clamp);
   const { month, day } = dateOf(leg.year, share);
 
   const rates = interpolate(
@@ -332,7 +335,9 @@ export function ClockSim({ script, sound = true }: ClockProps) {
           <Counter
             key={f.label + leg.year}
             label={f.label}
-            value={Math.round(f.total * (inTwist && t < p.twistStart ? 0 : share))}
+            value={
+              rewinding ? null : Math.round(f.total * (inTwist && t < p.twistStart ? 0 : share))
+            }
             color={f.tone === 'birth' ? YELLOW : GRAY}
             y={COUNTERS_Y + i * 105}
             unit={script.unit}

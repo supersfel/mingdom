@@ -1,5 +1,5 @@
 /**
- * "1년을 1분으로 줄이면?" clock sims (#1017). A calendar runs January → December while dots
+ * "1년을 30초로 줄이면?" clock sims (#1017). A calendar runs January → December while dots
  * light up on a map of Korea and counters climb, all from official yearly totals — no assumed
  * sizes (the user, 2026-12-29: "몇 개월이 중점이어야", "신뢰성 있는 게 아니잖아").
  * Then a second year (the twist) runs faster for contrast.
@@ -48,9 +48,13 @@ export interface ClockPlan {
   total: number;
 }
 
-/** None: a still first second loses the feed (#847), and 0.8 s of zeros was one (#1023). */
-const INTRO = 0;
-const MAIN = 30;
+/**
+ * The rewind: the video opens on the finished, lit-up map and runs back to 1 January. An unlit map
+ * with zeros was a dark, empty first frame, the kind viewers swiped away (#847, #1034).
+ */
+const INTRO = 1;
+/** Seconds the year takes. The title and question promise this number (clockErrors checks). */
+export const MAIN = 30;
 const FINALE = 4.5;
 const SWITCH = 2;
 const TWIST = 9;
@@ -87,6 +91,14 @@ export function progressAt(t: number, start: number, end: number, running = fals
   return (x - e / 2) / (1 - e);
 }
 
+/** Share of the year still lit while the opening rewinds: 1 at t = 0, 0 once the year starts. */
+export function rewindAt(t: number, mainStart: number): number {
+  if (t <= 0) return 1;
+  if (t >= mainStart) return 0;
+  const x = t / mainStart;
+  return 1 - x * x * (3 - 2 * x);
+}
+
 const leap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
@@ -121,6 +133,11 @@ export function clockErrors(s: ClockScript, dots = 10_400): string[] {
     if (q.length > QUESTION_MAX)
       errs.push(`질문 ${i + 1}줄이 ${q.length}자예요 (${QUESTION_MAX}자까지)`);
   });
+  for (const text of [s.title, ...s.question]) {
+    const said = /(\d+)(분|초)(?:으)?로 줄이면/.exec(text);
+    if (said && Number(said[1]) * (said[2] === '분' ? 60 : 1) !== MAIN)
+      errs.push(`"${said[0]}"이라고 했는데 1년은 ${MAIN}초 동안 흘러요: ${text}`);
+  }
   if (s.sources.length < 2) errs.push('출처는 2개 이상 적어요');
   if (!s.assume.length) errs.push('가정·연출을 적어요 (assume)');
   for (const leg of [s.main, s.twist]) {
