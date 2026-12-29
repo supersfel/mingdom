@@ -1,0 +1,184 @@
+{
+  "format": "life",
+  "title": "암살 계획을 전날 저녁에 들었다, 아침에 먼저 온 것",
+  "who": "최의, 고려의 권력자 (?~1258)",
+  "hook": {
+    "text": "암살 계획을 전날 저녁에 들었다",
+    "highlight": "전날 저녁에",
+    "photo": "File:Hyewon-Jeongbyeonyahwa.jpg",
+    "who": "조선 시대 그림 · 우물가의 밤",
+    "focus": "72% 100%",
+    "zoom": 1.7
+  },
+  "lines": [
+    {
+      "say": "해 질 녘, 부하가 달려와 암살 계획을 알립니다.",
+      "show": "해 질 녘, 부하가 암살 계획을 알립니다",
+      "mark": "암살 계획",
+      "photo": "File:Korea-Andong-Hahoe Folk Village-Sunset glow-01.jpg",
+      "who": "자료 사진 · 안동의 해 질 녘",
+      "cuts": [
+        {
+          "photo": "File:Bukchon Hanok Village 05.jpg",
+          "who": "자료 사진 · 한옥"
+        }
+      ]
+    },
+    {
+      "say": "누가 꾸몄는지도, 다 들었습니다.",
+      "show": "누가 꾸몄는지도 다 들었습니다",
+      "mark": "누가",
+      "photo": "File:Hyewon-Jeongbyeonyahwa.jpg",
+      "who": "조선 시대 그림 · 우물가의 밤",
+      "focus": "72% 100%",
+      "zoom": 2.3
+    },
+    {
+      "say": "그런데 그는, 내일 아침에 치기로 합니다.",
+      "show": "그런데 내일 아침에 치기로 합니다",
+      "mark": "내일 아침",
+      "photo": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2688.jpg",
+      "who": "자료 사진 · 경주의 밤",
+      "cuts": [
+        {
+          "photo": "File:Korea-Andong-Bongjeongsa-Papered door and motak-01.jpg",
+          "who": "자료 사진 · 문살"
+        }
+      ]
+    },
+    {
+      "say": "밤에는 할 수 있는 게 없다는, 신하의 말 때문이었죠.",
+      "show": "“밤에는 할 수 있는 게 없습니다”",
+      "mark": "밤",
+      "photo": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2691.jpg",
+      "who": "자료 사진 · 경주의 밤",
+      "cuts": [
+        {
+          "photo": "File:Or MS Korean 2 PB 11 - 15 Wellcome L0063601.jpg",
+          "who": "자료 사진 · 옛 책"
+        }
+      ]
+    },
+    {
+      "say": "1258년, 62년째 고려를 쥔 집안의 주인, 최의였습니다.",
+      "show": "62년째 고려를 쥔 집안의 주인, 최의",
+      "mark": "62년째",
+      "photo": "File:Ganghwa Sanseong East Gate.jpg",
+      "who": "강화산성 동문",
+      "cuts": [
+        {
+          "focus": "50% 40%",
+          "zoom": 1.6
+        }
+      ]
+    },
+    {
+      "say": "그런데 그 비밀을, 곁에서 들은 사람이 있었어요.",
+      "show": "그 비밀을 곁에서 들은 사람이 있었습니다",
+      "mark": "곁에서",
+      "photo": "File:Korea-Snow in Andong-Papered door in a Hanok-01.jpg",
+      "who": "자료 사진 · 한옥의 문"
+    },
+    {
+      "say": "밀고한 부하의 딸, 암살을 꾸민 김준의 며느리였죠.",
+      "show": "밀고한 부하의 딸이자 김준의 며느리",
+      "mark": "며느리",
+      "photo": "File:Miindo-Yun.family.of.Haenam-d1.jpg",
+      "who": "조선 시대 미인도 · 본인 아님",
+      "cuts": [
+        {
+          "photo": "File:Hyewon-Nojungsangbong.jpg",
+          "who": "조선 시대 그림 · 길에서 만난 사람들"
+        }
+      ]
+    },
+    {
+      "say": "딸이 알리자, 김준은 그 밤에 바로 움직입니다.",
+      "show": "딸이 알리자 김준은 그 밤에 움직입니다",
+      "mark": "그 밤에",
+      "photo": "File:Bhogi Festival Bon Fire 12.jpg",
+      "who": "자료 사진 · 불",
+      "cuts": [
+        {
+          "photo": "File:Three kingdom swords.jpg",
+          "who": "자료 사진 · 옛 칼"
+        }
+      ]
+    },
+    {
+      "say": "거리에는, 최의가 벌써 죽었다고 외치게 했죠.",
+      "show": "“최의가 죽었다!” 거리에 퍼진 거짓말",
+      "mark": "죽었다",
+      "photo": "File:Hyewon-Nosangtakbal.jpg",
+      "who": "조선 시대 그림 · 거리의 사람들",
+      "cuts": [
+        {
+          "photo": "File:Bukchon Hanok Village 06.jpg",
+          "who": "자료 사진 · 한옥 골목"
+        }
+      ]
+    },
+    {
+      "say": "짙은 안개에, 그의 집은 아무것도 몰랐습니다.",
+      "show": "짙은 안개에 아무것도 몰랐습니다",
+      "mark": "안개",
+      "photo": "File:Mount Hiei in the fog @ Kyoto (13405783564).jpg",
+      "who": "자료 사진 · 안개",
+      "cuts": [
+        {
+          "photo": "File:Bukchon Hanok Village, Seoul (10) (40218724985).jpg",
+          "who": "자료 사진 · 한옥"
+        }
+      ]
+    },
+    {
+      "say": "새벽, 군대가 벽을 부수고 들어옵니다.",
+      "show": "새벽, 군대가 벽을 부수고 들어옵니다",
+      "mark": "벽을",
+      "photo": "File:Saejae Jogokgwan wall.jpg",
+      "who": "자료 사진 · 문경새재 성벽"
+    },
+    {
+      "say": "외삼촌이 업고 달아나려 했지만, 무거워서 업지 못했어요.",
+      "show": "외삼촌은 그가 무거워 업지 못했습니다",
+      "mark": "무거워",
+      "photo": "File:Gate at Hwaseong Fortress.jpg",
+      "who": "자료 사진 · 수원 화성",
+      "cuts": [
+        {
+          "photo": "File:문경의 아침.jpg",
+          "who": "자료 사진 · 문경의 아침"
+        }
+      ]
+    }
+  ],
+  "take": {
+    "say": "저는 자기만 안다고 믿은 게, 실수였다고 봅니다.",
+    "show": "자기만 안다고 믿은 게 실수였죠"
+  },
+  "outro": {
+    "say": "그가 기다리던 아침, 먼저 온 건 상대의 군대였습니다. 62년 권력이 그렇게 끝났어요.",
+    "show": "먼저 온 건 상대의 군대였습니다"
+  },
+  "facts": [
+    {
+      "claim": "최양백과 이주 등이 계획을 최의에게 알림. 해 질 녘 유능이 밤에는 할 수 있는 것이 없으니 날이 새면 김인준(김준)을 쳐도 늦지 않다고 하자 최의가 따름. 최양백의 딸(김준의 아들 대재의 아내)이 듣고 알림. 짙은 안개로 최의 집 병사는 몰랐고 새벽에 야별초가 벽을 부수고 들어감. 외삼촌 거성원발이 업으려 했으나 몸이 무거워 못 업음",
+      "url": "https://zh.wikisource.org/wiki/高麗史/卷一百二十九"
+    },
+    {
+      "claim": "김준이 삼별초를 활터에 모으고 길에서 영공(최의)이 죽었다고 외치게 하자 듣는 사람이 다 모임",
+      "url": "https://zh.wikisource.org/wiki/高麗史/卷一百三十"
+    },
+    {
+      "claim": "같은 사건과 딸이 알린 일이 고려사절요에도 나옴(사람을 시켜 알렸다고 적음)",
+      "url": "https://zh.wikisource.org/wiki/高麗史節要/卷十七"
+    },
+    {
+      "claim": "1258년(고종 45년) 무오정변으로 1196년부터 62년 이어진 최씨 정권이 끝남",
+      "url": "https://encykorea.aks.ac.kr/Article/E0019177"
+    }
+  ],
+  "sources": ["고려사", "고려사절요", "한국민족문화대백과"],
+  "mood": "calm",
+  "ask": "여러분이 최의라면, 그 밤에 바로 움직였을까요?"
+}
