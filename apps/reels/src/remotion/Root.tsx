@@ -9,6 +9,9 @@ import { Toon } from './Toon.tsx';
 import { Long, LONG_VIDEO, type LongProps } from './Long.tsx';
 import { TeaserVideo, type TeaserProps } from './Teaser.tsx';
 import { SAMPLE_LONG } from '../long/long.ts';
+import { planSim } from '../sim.ts';
+import SAMPLE_SIM from '../../sims/0001-ramen.json';
+import { Sim, type SimProps } from './Sim.tsx';
 
 const size = { fps: VIDEO.fps, width: VIDEO.width, height: VIDEO.height };
 const length = ({ props }: { props: ReelProps }) => ({
@@ -80,6 +83,16 @@ export function Root() {
         }
         calculateMetadata={({ props }: { props: TeaserProps }) => ({
           durationInFrames: Math.max(1, frames(props.track.duration)),
+        })}
+      />
+      <Composition
+        id="Sim"
+        component={Sim}
+        {...size}
+        durationInFrames={frames(60)}
+        defaultProps={{ script: SAMPLE_SIM, sound: false } as SimProps}
+        calculateMetadata={({ props }: { props: SimProps }) => ({
+          durationInFrames: frames(planSim(props.script).total),
         })}
       />
       <Composition
