@@ -1,0 +1,168 @@
+{
+  "format": "life",
+  "drama": "문무",
+  "title": "연개소문의 유언을 세 아들이 어겼다, 맏아들이 향한 곳",
+  "who": "연개소문, 고구려의 권력자 (7세기)",
+  "hook": {
+    "text": "연개소문의 유언을 세 아들이 어겼다",
+    "highlight": "세 아들이",
+    "photo": "File:Man - Anak Tomb No. 3.jpg",
+    "who": "고구려 무덤 벽화 속 주인 · 본인 아님",
+    "focus": "50% 35%",
+    "zoom": 1.7
+  },
+  "lines": [
+    {
+      "say": "너희 형제는, 물과 물고기처럼 사이좋게 지내라.",
+      "show": "“형제는 물과 물고기처럼 지내라”",
+      "mark": "물과 물고기",
+      "photo": "File:Goguryeo-Gakjeochong-Inner life.jpg",
+      "who": "고구려 무덤 벽화 · 집 안의 모습"
+    },
+    {
+      "say": "벼슬을 다투면, 이웃의 웃음거리가 된다.",
+      "show": "“벼슬을 다투면 이웃의 웃음거리가 된다”",
+      "mark": "웃음거리",
+      "photo": "File:Goguryeo-Gakjeochong-Inner life.jpg",
+      "who": "고구려 무덤 벽화 · 집 안의 모습",
+      "focus": "50% 55%",
+      "zoom": 1.8
+    },
+    {
+      "say": "고구려를 쥐고 있던, 연개소문의 유언이었죠.",
+      "show": "고구려를 쥐고 있던 연개소문의 유언",
+      "mark": "연개소문",
+      "photo": "File:Goguryeo armor.jpg",
+      "who": "고구려 벽화 속 갑옷 무사"
+    },
+    {
+      "say": "뒤를 이은 맏아들 남생이, 지방의 성을 돌던 때였습니다.",
+      "show": "맏아들 남생이 지방의 성을 돌던 때",
+      "mark": "맏아들 남생",
+      "photo": "File:Goguryeo tomb mural.jpg",
+      "who": "고구려 무용총 벽화",
+      "cuts": [
+        {
+          "photo": "File:Pyeng-yang, looking down the Ta-dong River from the wall.jpg",
+          "who": "성벽에서 본 평양 대동강 · 옛 사진"
+        }
+      ]
+    },
+    {
+      "say": "누군가 두 동생에게 속삭입니다. 형이 너희를 없애려 한다.",
+      "show": "“형이 너희를 없애려 한다”",
+      "mark": "없애려",
+      "photo": "File:Goguryeo-Gakjeochong-Ssireumdo-01.jpg",
+      "who": "고구려 무덤 벽화 · 씨름하는 두 사람",
+      "cuts": [
+        {
+          "photo": "File:Goguryeo-Gakjeochong-Inner life.jpg",
+          "who": "고구려 무덤 벽화 · 집 안의 모습",
+          "focus": "88% 50%",
+          "zoom": 2.4
+        }
+      ],
+      "focus": "62% 85%",
+      "zoom": 1.5
+    },
+    {
+      "say": "형에게도 속삭이죠. 동생들이 문을 안 열어 줄 거라고.",
+      "show": "“동생들이 문을 안 열어 줄 것이다”",
+      "mark": "문을",
+      "photo": "File:Twee meisjes kijken uit over het water en een poort , Pyongyang, Korea, RP-F-2000-9-50.jpg",
+      "who": "평양의 옛 문 · 옛 사진"
+    },
+    {
+      "say": "남생이 몰래 보낸 사람을, 동생들이 붙잡습니다.",
+      "show": "남생이 몰래 보낸 사람이 붙잡힙니다",
+      "mark": "몰래",
+      "photo": "File:Goguryeo tomb mural.jpg",
+      "who": "고구려 무용총 벽화",
+      "focus": "35% 85%",
+      "zoom": 1.8
+    },
+    {
+      "say": "둘째 남건은 군대를 일으키고, 형의 아들을 죽입니다.",
+      "show": "둘째 남건은 형의 아들을 죽입니다",
+      "mark": "형의 아들",
+      "photo": "File:Three kingdom swords.jpg",
+      "who": "삼국시대의 칼",
+      "cuts": [
+        {
+          "photo": "File:Goguryeo-Gakjeochong-Ssireumdo-01.jpg",
+          "who": "고구려 무덤 벽화 · 씨름하는 두 사람",
+          "focus": "62% 88%",
+          "zoom": 2.6
+        }
+      ]
+    },
+    {
+      "say": "쫓긴 남생이 향한 곳은, 아버지의 적 당나라였어요.",
+      "show": "남생이 향한 곳은 아버지의 적, 당나라",
+      "mark": "당나라",
+      "photo": "File:Tang dynasty intractable horse (46216963525).jpg",
+      "who": "당나라 시대의 말 인형",
+      "cuts": [
+        {
+          "photo": "File:Daming Palace National Heritage Park - Palace Model 01.jpg",
+          "who": "당나라 대명궁 모형"
+        }
+      ]
+    },
+    {
+      "say": "그리고 당나라 군대의, 길잡이가 됩니다.",
+      "show": "당나라 군대의 길잡이가 됩니다",
+      "mark": "길잡이",
+      "photo": "File:Tang dynasty tomb sculpture of guardian warrior, late 7th-early 8th century, earthenware with sancai glaze, HAA.JPG",
+      "who": "당나라 시대의 무사 인형",
+      "focus": "50% 5%",
+      "zoom": 1.2
+    },
+    {
+      "say": "668년 평양성이 열리고, 고구려는 무너졌습니다.",
+      "show": "668년, 고구려가 무너졌습니다",
+      "mark": "무너졌습니다",
+      "photo": "File:YongmyongsaPyongyang.png",
+      "who": "평양 영명사와 대동강 · 옛 사진",
+      "cuts": [
+        {
+          "photo": "File:Pyeng-yang, looking down the Ta-dong River from the wall.jpg",
+          "who": "성벽에서 본 평양 대동강 · 옛 사진"
+        }
+      ]
+    }
+  ],
+  "take": {
+    "say": "속삭인 사람의 이름은, 기록에 없습니다. 저는 그게 제일 무섭습니다.",
+    "show": "속삭인 사람의 이름은 기록에 없습니다"
+  },
+  "outro": {
+    "say": "이웃의 웃음거리가 된다던 그 유언은, 이웃 나라 일본의 역사책에 남았습니다.",
+    "show": "그 유언은 이웃 나라 일본의 역사책에 남았습니다"
+  },
+  "facts": [
+    {
+      "claim": "고려(고구려) 대신 개금(연개소문)이 죽으며 아이들에게 '너희 형제는 물고기와 물처럼 화목하고 작위를 다투지 말라. 그러지 않으면 반드시 이웃의 웃음거리가 될 것이다'라고 유언함(汝等兄弟，和如魚水，勿爭爵位。若不如是，必為鄰咲). 숨진 해는 자료마다 달라(664~666년) 영상에서 말하지 않음",
+      "url": "https://zh.wikisource.org/wiki/日本書紀/卷第廿七"
+    },
+    {
+      "claim": "맏아들 남생이 막리지가 되어 여러 성을 돌 때 누군가 두 동생에게 형이 없애려 한다고, 남생에게는 동생들이 들이지 않을 것이라고 말함(或謂, 이름 없음). 남생이 몰래 보낸 사람을 동생들이 붙잡고 남건이 군사를 내어 침. 남생은 당으로 달아났고 가언충은 남생 형제가 다투어 길잡이가 됐다고 말함. 668년 9월 평양이 함락됨",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷22"
+    },
+    {
+      "claim": "남건이 남생의 아들 헌충을 죽임. 남생은 이적과 함께 평양을 공격해 왕을 사로잡음",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷49"
+    },
+    {
+      "claim": "남건이 남산과 모의해 남생의 아들 헌충을 죽이고 권력을 잡음",
+      "url": "https://encykorea.aks.ac.kr/Article/E0036727"
+    },
+    {
+      "claim": "남생이 당나라에 항복해 고구려 사정을 알리고 당나라 군대의 길잡이(향도)가 됨",
+      "url": "https://encykorea.aks.ac.kr/Article/E0003323"
+    }
+  ],
+  "sources": ["일본서기", "삼국사기", "한국민족문화대백과"],
+  "mood": "calm",
+  "ask": "여러분이 남생이었다면, 동생들을 믿고 평양으로 돌아갔을까요?"
+}
