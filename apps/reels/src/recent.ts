@@ -78,6 +78,13 @@ export function slotKey(now: Date): string {
   return `${kst.toISOString().slice(0, 10).replace(/-/g, '')}-${h < 11 ? 1 : h < 16 ? 2 : 3}`;
 }
 
+/**
+ * A time in today's evening slot (#988). A long-form teaser is a Short too, so it takes the evening
+ * reel's place instead of making a fourth one: since uploads went out one at a time (12/19), the
+ * morning after a day with 4+ Shorts got 0–1 views 3 times out of 3, else 1 time out of 8.
+ */
+export const eveningSlot = (now: Date): Date => new Date(`${kstDay(now.getTime())}T19:00:00+09:00`);
+
 export const SLOT_PREFIX = 'reels-slot/';
 
 /** A run claims its slot before rendering; publishing can land this much later (#700). */
