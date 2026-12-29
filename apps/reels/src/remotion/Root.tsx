@@ -12,6 +12,9 @@ import { SAMPLE_LONG } from '../long/long.ts';
 import { planSim } from '../sim.ts';
 import SAMPLE_SIM from '../../sims/0001-ramen.json';
 import { Sim, type SimProps } from './Sim.tsx';
+import { ClockSim, type ClockProps } from './ClockSim.tsx';
+import { planClock, type ClockScript } from '../clock.ts';
+import SAMPLE_CLOCK from '../../sims/0002-births.json';
 
 const size = { fps: VIDEO.fps, width: VIDEO.width, height: VIDEO.height };
 const length = ({ props }: { props: ReelProps }) => ({
@@ -93,6 +96,16 @@ export function Root() {
         defaultProps={{ script: SAMPLE_SIM, sound: false } as SimProps}
         calculateMetadata={({ props }: { props: SimProps }) => ({
           durationInFrames: frames(planSim(props.script).total),
+        })}
+      />
+      <Composition
+        id="Clock"
+        component={ClockSim}
+        {...size}
+        durationInFrames={frames(60)}
+        defaultProps={{ script: SAMPLE_CLOCK as ClockScript, sound: false } as ClockProps}
+        calculateMetadata={({ props }: { props: ClockProps }) => ({
+          durationInFrames: frames(planClock(props.script).total),
         })}
       />
       <Composition

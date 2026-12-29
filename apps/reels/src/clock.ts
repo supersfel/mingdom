@@ -1,0 +1,117 @@
+/**
+ * "1년을 1분으로 줄이면?" clock sims (#1017). A calendar runs January → December while dots
+ * light up on a map of Korea and counters climb, all from official yearly totals — no assumed
+ * sizes (the user, 2026-12-29: "몇 개월이 중점이어야", "신뢰성 있는 게 아니잖아").
+ * Then a second year (the twist) runs faster for contrast.
+ */
+
+export interface ClockFlow {
+  label: string;
+  total: number;
+  tone: 'birth' | 'death';
+}
+
+export interface ClockLeg {
+  year: number;
+  flows: ClockFlow[];
+  finale: string;
+}
+
+export interface ClockScript {
+  kind: 'clock';
+  title: string;
+  question: [string, string];
+  /** People per dot. */
+  per: number;
+  main: ClockLeg;
+  twist: ClockLeg & { question: string };
+  ask: string;
+  sources: string[];
+  assume: string[];
+}
+
+export interface ClockPlan {
+  mainStart: number;
+  mainEnd: number;
+  finaleEnd: number;
+  twistStart: number;
+  twistEnd: number;
+  askStart: number;
+  total: number;
+}
+
+const INTRO = 2;
+const MAIN = 30;
+const FINALE = 4.5;
+const SWITCH = 2;
+const TWIST = 9;
+const HOLD = 4;
+const ASK = 4.5;
+export const QUESTION_MAX = 14;
+
+export function planClock(_s: ClockScript): ClockPlan {
+  const mainStart = INTRO;
+  const mainEnd = mainStart + MAIN;
+  const finaleEnd = mainEnd + FINALE;
+  const twistStart = finaleEnd + SWITCH;
+  const twistEnd = twistStart + TWIST;
+  const askStart = twistEnd + HOLD;
+  return { mainStart, mainEnd, finaleEnd, twistStart, twistEnd, askStart, total: askStart + ASK };
+}
+
+/** Share of the year passed at time t: a gentle start and finish, steady in between. */
+export function progressAt(t: number, start: number, end: number): number {
+  if (t <= start) return 0;
+  if (t >= end) return 1;
+  const x = (t - start) / (end - start);
+  // Smoothstep on the first and last 6%, linear in the middle.
+  const e = 0.06;
+  if (x < e) return (x * x) / (2 * e) / (1 - e);
+  if (x > 1 - e) return 1 - ((1 - x) * (1 - x)) / (2 * e) / (1 - e);
+  return (x - e / 2) / (1 - e);
+}
+
+const leap = (y: number) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+export function dateOf(year: number, share: number): { month: number; day: number } {
+  const days = leap(year) ? 366 : 365;
+  let d = Math.min(days - 1, Math.floor(share * days));
+  for (let m = 0; m < 12; m++) {
+    const len = DAYS[m]! + (m === 1 && leap(year) ? 1 : 0);
+    if (d < len) return { month: m + 1, day: d + 1 };
+    d -= len;
+  }
+  return { month: 12, day: 31 };
+}
+
+/** "2분 4초": how often one happens across the year. */
+export function every(total: number, year: number): string {
+  const s = Math.round(((leap(year) ? 366 : 365) * 86400) / total);
+  const m = Math.floor(s / 60);
+  return m ? `${m}분 ${s % 60}초` : `${s}초`;
+}
+
+export function clockErrors(s: ClockScript, dots = 10_400): string[] {
+  const errs: string[] = [];
+  s.question.forEach((q, i) => {
+    if (q.length > QUESTION_MAX)
+      errs.push(`질문 ${i + 1}줄이 ${q.length}자예요 (${QUESTION_MAX}자까지)`);
+  });
+  if (s.sources.length < 2) errs.push('출처는 2개 이상 적어요');
+  if (!s.assume.length) errs.push('가정·연출을 적어요 (assume)');
+  for (const leg of [s.main, s.twist]) {
+    if (!leg.flows.length) errs.push(`${leg.year}년 흐름이 없어요`);
+    for (const f of leg.flows) {
+      const need = Math.ceil(f.total / s.per);
+      if (need > dots)
+        errs.push(
+          `${leg.year}년 ${f.label}: 점 ${need}개가 필요한데 지도엔 ${dots}개예요 (per를 키워요)`,
+        );
+    }
+    if (!leg.finale) errs.push(`${leg.year}년 결론(finale)이 비었어요`);
+  }
+  if (!s.twist.question) errs.push('두 번째 질문이 비었어요');
+  if (!s.ask) errs.push('끝 질문(ask)이 비었어요');
+  return errs;
+}
