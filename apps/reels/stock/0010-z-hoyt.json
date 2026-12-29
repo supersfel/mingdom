@@ -1,0 +1,160 @@
+{
+  "format": "life",
+  "title": "휠체어를 민 아버지는 꼴찌에서 두 번째였다, 아들의 소원 하나",
+  "who": "2008년, 아들을 밀고 달리는 딕 호이트",
+  "hook": {
+    "text": "휠체어를 민 아버지, 꼴찌에서 두 번째였다",
+    "highlight": "꼴찌에서 두 번째",
+    "photo": "File:Team hoyt.jpg",
+    "who": "2008년, 아들을 밀고 달리는 딕 호이트"
+  },
+  "lines": [
+    {
+      "say": "달리기 선수도 아닌, 서른여섯 살 아버지였죠.",
+      "show": "달리기 선수도 아닌 서른여섯 살 아버지",
+      "mark": "서른여섯 살",
+      "photo": "File:Team hoyt.jpg",
+      "who": "2008년, 아들을 밀고 달리는 딕 호이트",
+      "focus": "65% 5%",
+      "zoom": 1.8
+    },
+    {
+      "say": "같이 뛰자고 한 건, 휠체어에 앉은 아들이었습니다.",
+      "show": "같이 뛰자고 한 건 휠체어의 아들",
+      "mark": "휠체어의 아들",
+      "photo": "File:Secretary Kerry Greets the Hoyts Before Firing the Starting Gun for the Push-Rim Wheelchair Divisions of the Boston Marathon (26231362850).jpg",
+      "who": "아들 릭 호이트 (2016년)",
+      "focus": "88% 85%",
+      "zoom": 2.4
+    },
+    {
+      "say": "다친 운동선수를 돕는, 8킬로미터 자선 달리기였거든요.",
+      "show": "다친 선수를 돕는 8km 자선 달리기",
+      "mark": "8km",
+      "photo": "File:Mayor Raymond L. Flynn running in 1985 Boston Marathon (9504751796).jpg",
+      "who": "자료 사진 · 1985년 보스턴 마라톤",
+      "focus": "50% 60%",
+      "zoom": 1.2,
+      "cuts": [
+        {
+          "photo": "File:Boston Marathon runner (10086076954).jpg",
+          "who": "자료 사진 · 옛 보스턴 마라톤",
+          "focus": "50% 30%",
+          "zoom": 1.3
+        }
+      ]
+    },
+    {
+      "say": "그날 밤, 아들 릭이 말합니다.",
+      "show": "그날 밤, 아들 릭이 말합니다",
+      "mark": "아들 릭",
+      "photo": "File:Secretary Kerry Greets the Hoyts Before Firing the Starting Gun for the Push-Rim Wheelchair Divisions of the Boston Marathon (26231362850).jpg",
+      "who": "아들 릭 호이트 (2016년)",
+      "focus": "92% 70%",
+      "zoom": 3
+    },
+    {
+      "say": "달릴 때는, 장애가 없는 것 같아요.",
+      "show": "\"달릴 때는 장애가 없는 것 같아요\"",
+      "mark": "장애가 없는",
+      "photo": "File:Team hoyt.jpg",
+      "who": "2008년, 아들을 밀고 달리는 딕 호이트",
+      "focus": "35% 70%",
+      "zoom": 1.5
+    },
+    {
+      "say": "태어났을 때, 시설에 보내라던 아이였습니다.",
+      "show": "태어났을 때 시설에 보내라던 아이",
+      "mark": "시설에 보내라던",
+      "photo": "File:Secretary Kerry Greets the Hoyts Before Firing the Starting Gun for the Push-Rim Wheelchair Divisions of the Boston Marathon (26231362850).jpg",
+      "who": "아들 릭 호이트 (2016년)",
+      "focus": "88% 90%",
+      "zoom": 1.9
+    },
+    {
+      "say": "아버지는 빈 휠체어에 시멘트 포대를 싣고 연습합니다.",
+      "show": "빈 휠체어에 시멘트 포대를 싣고 연습",
+      "mark": "시멘트 포대",
+      "photo": "File:Team hoyt.jpg",
+      "who": "2008년, 아들을 밀고 달리는 딕 호이트",
+      "focus": "45% 85%",
+      "zoom": 2.2,
+      "cuts": [
+        {
+          "photo": "File:Team hoyt.jpg",
+          "who": "2008년, 아들을 밀고 달리는 딕 호이트",
+          "focus": "85% 90%",
+          "zoom": 2.4
+        }
+      ]
+    },
+    {
+      "say": "보스턴 마라톤만 서른두 번.",
+      "show": "보스턴 마라톤만 32번",
+      "mark": "32번",
+      "photo": "File:Secretary Kerry Watches the Competitors Leave the Starting Line After Firing the Starting Gun for the Men's Push-Rim Wheelchair Division of the Boston Marathon (26411886372).jpg",
+      "who": "2016년 보스턴 마라톤 출발선",
+      "focus": "80% 90%",
+      "zoom": 1.6
+    },
+    {
+      "say": "두 사람은 천 번 넘게, 함께 결승선을 지났습니다.",
+      "show": "천 번 넘게 함께 달렸습니다",
+      "mark": "천 번 넘게",
+      "photo": "File:Mayor Raymond L. Flynn running in 1985 Boston Marathon (9504751796).jpg",
+      "who": "자료 사진 · 1985년 보스턴 마라톤",
+      "focus": "60% 90%",
+      "zoom": 1.8,
+      "cuts": [
+        {
+          "photo": "File:Secretary Kerry Greets the Hoyts Before Firing the Starting Gun for the Push-Rim Wheelchair Divisions of the Boston Marathon (26231362850).jpg",
+          "who": "아버지 딕 호이트 (2016년)",
+          "focus": "22% 15%",
+          "zoom": 2.6
+        }
+      ]
+    },
+    {
+      "say": "누가 릭에게 묻습니다. 아버지께 하나를 드린다면?",
+      "show": "아버지께 딱 하나를 드린다면?",
+      "mark": "딱 하나",
+      "photo": "File:Secretary Kerry Greets the Hoyts Before Firing the Starting Gun for the Push-Rim Wheelchair Divisions of the Boston Marathon (26231362850).jpg",
+      "who": "아들 릭 호이트 (2016년)",
+      "focus": "92% 72%",
+      "zoom": 2.7
+    }
+  ],
+  "take": {
+    "say": "저는 이 대답을, 몇 번이나 다시 읽었습니다.",
+    "show": "몇 번이나 다시 읽은 대답"
+  },
+  "outro": {
+    "say": "아버지를 의자에 앉히고, 한 번만 제가 밀어 드리고 싶어요.",
+    "show": "\"한 번만 제가 밀어 드리고 싶어요\""
+  },
+  "ask": "여러분은 부모님께 딱 하나를 해 드릴 수 있다면 무엇을 하고 싶으세요?",
+  "facts": [
+    {
+      "claim": "1977년 봄 마비된 라크로스 선수를 돕는 5마일 달리기, 끝에서 두 번째, 그날 밤 \"달릴 때는 장애가 없는 것 같다\", \"아버지를 의자에 앉히고 한 번만 내가 밀고 싶다\", 2009년 보스턴이 1000번째 대회",
+      "url": "https://teamhoyt.com/about-us/"
+    },
+    {
+      "claim": "1977년 자선 달리기에서 끝에서 두 번째, 보스턴 마라톤 32번(1980~2014), 1,000번 넘는 대회, 아버지 2021년·아들 2023년 별세",
+      "url": "https://www.bu.edu/articles/2023/alum-and-boston-marathon-fixture-rick-hoyt-dies"
+    },
+    {
+      "claim": "1,000번 넘는 대회와 보스턴 마라톤 32번",
+      "url": "https://www.cbsnews.com/boston/news/rick-hoyt-dead-boston-marathon-obituary/"
+    },
+    {
+      "claim": "첫 달리기 때 아버지는 36세이고 달리기 선수가 아니었음, 의사들이 시설을 권함, 시멘트 포대를 휠체어에 싣고 연습",
+      "url": "https://en.wikipedia.org/wiki/Team_Hoyt"
+    },
+    {
+      "claim": "시멘트 포대를 실은 휠체어로 연습",
+      "url": "https://www.legacy.com/news/dick-hoyt-1940-2021-iconic-marathoner-who-ran-pushing-his-son"
+    }
+  ],
+  "sources": ["팀 호이트 재단", "보스턴대학교", "CBS 보스턴", "레거시닷컴"],
+  "mood": "calm"
+}
