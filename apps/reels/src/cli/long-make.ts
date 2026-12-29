@@ -20,6 +20,7 @@ import {
   type LongScript,
 } from '../long/long.ts';
 import { shotTimes } from '../long/shot-times.ts';
+import { withBed } from './bed.ts';
 import { needRoom } from './disk.ts';
 import { AI_CREDIT, DEFAULT_STYLE, SCENE_RATIO, sceneImage } from './long-art.ts';
 import { coverClash } from '../long/cover.ts';
@@ -265,6 +266,7 @@ export async function makeLong(
     scale: 2 / 3,
   };
   await render('Long', out, { script: s, track, photos, regions }, dir, thumb, CRF);
+  await withBed(out);
   await writeFile(join(dir, 'description.txt'), desc);
   // long:upload checks the video was made from the script as it is now.
   await writeFile(join(dir, 'script.json'), JSON.stringify(s));

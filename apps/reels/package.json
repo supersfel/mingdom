@@ -43,6 +43,7 @@
     "long:links": "node --experimental-strip-types src/cli/long-links.ts",
     "long:stats": "node --experimental-strip-types src/cli/long-stats.ts",
     "out:clean": "node --experimental-strip-types src/cli/out-clean.ts",
+    "bed": "node --experimental-strip-types src/cli/bed.ts",
     "sim:make": "node --experimental-strip-types src/cli/sim-make.ts"
   },
   "dependencies": {

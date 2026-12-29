@@ -22,6 +22,7 @@ import {
   type Episode,
 } from '../long/upload.ts';
 import { findUploaded } from '../youtube.ts';
+import { withBed } from './bed.ts';
 import {
   accessToken,
   myChannelId,
@@ -69,6 +70,8 @@ async function main(file: string, dir: string, privacy: 'public' | 'private') {
     return console.log(
       `롱폼 업로드 안 함: 다른 영상과 2시간 넘게 떨어지도록 ${Math.ceil(wait / 60_000)}분 뒤에 올려요 (#656)`,
     );
+  // Episodes rendered before #1018 have only the voice.
+  if (!already) await withBed(join(dir, 'long.mp4'));
   const id = already?.youtube ?? (await uploadVideo(token, meta, join(dir, 'long.mp4')));
   // Logged first, so the id is known even if a step below fails.
   console.log(

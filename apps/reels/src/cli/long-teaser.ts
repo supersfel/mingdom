@@ -22,6 +22,7 @@ import { clearWaitMs, episodeDate, uploadTimes } from '../long/upload.ts';
 import type { Photos } from '../photos.ts';
 import { eveningSlot, withSlot } from '../recent.ts';
 import { findUploaded } from '../youtube.ts';
+import { withBed } from './bed.ts';
 import { needRoom } from './disk.ts';
 import { keptPhoto, voiceClips } from './long-make.ts';
 import { claimSlot, releaseSlot } from './recent.ts';
@@ -61,6 +62,7 @@ async function make(file: string, dir: string, look: boolean) {
   }
   const out = join(dir, 'teaser.mp4');
   await render('Teaser', out, props, dir);
+  await withBed(out);
   const credits = [...new Set(Object.values(photos).map((p) => p.credit))];
   await writeFile(join(dir, 'credits.json'), JSON.stringify(credits));
   await writeFile(join(dir, 'script.json'), JSON.stringify(teaser));
@@ -92,7 +94,11 @@ async function upload(file: string, dir: string, privacy: 'public' | 'private') 
     return console.log(
       `예고 업로드 안 함: 다른 영상과 2시간 넘게 떨어지도록 ${Math.ceil(wait / 60_000)}분 뒤에 올려요 (#656)`,
     );
-  const send = () => uploadVideo(token, meta, join(dir, 'teaser.mp4'));
+  const send = async () => {
+    // Teasers rendered before #1018 have only the voice.
+    await withBed(join(dir, 'teaser.mp4'));
+    return uploadVideo(token, meta, join(dir, 'teaser.mp4'));
+  };
   const evening = eveningSlot(new Date());
   const id =
     already?.youtube ??
