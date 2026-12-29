@@ -9,6 +9,7 @@
     "small": "토끼가 그를 살렸다?"
   },
   "ladder": {
+    "photos": "full",
     "title": "김춘추의 18년",
     "colors": ["#1f2a33", "#0b0a10"],
     "steps": [
@@ -288,7 +289,8 @@
           "cuts": [
             {
               "image": "File:Warrior three kingdoms of korea.jpg",
-              "where": "삼국 시대 무사 모형"
+              "where": "삼국 시대 무사 모형",
+              "at": "50% 0%"
             }
           ],
           "punch": "두 임금의 뜰을 밟겠다",
@@ -507,6 +509,7 @@
           "say": "김유신은 약속을 지킵니다. 용사 3천 명을 뽑아 국경으로 갈 날을 잡습니다.",
           "image": "File:Warrior three kingdoms of korea.jpg",
           "where": "삼국 시대 무사 모형",
+          "at": "50% 0%",
           "cuts": [
             {
               "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress.jpg",
