@@ -1,0 +1,1292 @@
+{
+  "title": "미국에서 돌아올 때는 왜 두 시간이 더 걸릴까? 답은 1924년에 적혀 있었다",
+  "hook": "인천에서 로스앤젤레스까지 열한 시간. 그런데 겨울에 돌아올 때는 두 시간 넘게 더 걸립니다.",
+  "ask": "당신이라면 그 보고서를 어느 나라 말로 쓰시겠습니까? 댓글로 알려 주십시오.",
+  "cover": {
+    "photo": "File:Contrails 3May 2025 (10).jpg",
+    "at": "right",
+    "big": ["갈 때 11시간", "올 때 13시간"],
+    "small": "두 시간은 어디로 갔을까?"
+  },
+  "ladder": {
+    "title": "바람의 기록",
+    "colors": ["#1c3a55", "#0b1626"],
+    "steps": [
+      {
+        "value": "1924년",
+        "label": "풍선",
+        "level": 0
+      },
+      {
+        "value": "1926년",
+        "label": "보고서",
+        "level": 0.15
+      },
+      {
+        "value": "1944년",
+        "label": "도쿄 하늘",
+        "level": 0.4
+      },
+      {
+        "value": "1945년",
+        "label": "태평양",
+        "level": 0.55
+      },
+      {
+        "value": "1987년",
+        "label": "종이학",
+        "level": 0.8
+      },
+      {
+        "value": "오늘",
+        "label": "비행기",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "미국기상학회보: 오이시의 관측 (Lewis, 2003)",
+      "url": "https://www.aos.wisc.edu/~aos610/HW2_Lewis_BAMS_Ooishi.pdf"
+    },
+    {
+      "title": "에어로루트: 대한항공 인천~로스앤젤레스 2026/27 겨울 시간표",
+      "url": "https://www.aeroroutes.com/eng/260701-kenw26lax"
+    },
+    {
+      "title": "에어로코너: 갈 때와 올 때 항로가 다른 까닭",
+      "url": "https://aerocorner.com/blog/transatlantic-jet-stream-routes/"
+    },
+    {
+      "title": "알래스카대학교: 태평양의 제트기류",
+      "url": "https://www.gi.alaska.edu/alaska-science-forum/amazing-flying-machines-allow-time-travel"
+    },
+    {
+      "title": "에어로루트: 대한항공 로스앤젤레스 여름 시간표 (2023)",
+      "url": "https://aeroroutes.com/eng/230303-kelax"
+    },
+    {
+      "title": "미국 기상청: 날마다 띄우는 관측 풍선",
+      "url": "https://www.weather.gov/upperair/factsheet"
+    },
+    {
+      "title": "위키백과: 1944년 11월 1일 도쿄 정찰",
+      "url": "https://en.wikipedia.org/wiki/1_November_1944_reconnaissance_sortie_over_Japan"
+    },
+    {
+      "title": "핸셀 장군 회고록 5장",
+      "url": "https://ibiblio.org/hyperwar/AAF/Hansell/Hansell-5.html"
+    },
+    {
+      "title": "위키백과: 풍선 폭탄",
+      "url": "https://en.wikipedia.org/wiki/Fu-Go_balloon_bomb"
+    },
+    {
+      "title": "미국 원자력 유산 재단: 풍선 폭탄",
+      "url": "https://ahf.nuclearmuseum.org/ahf/history/japanese-balloon-bombs-fu-go/"
+    },
+    {
+      "title": "위키백과: 미첼 기념지",
+      "url": "https://en.wikipedia.org/wiki/Mitchell_Recreation_Area"
+    },
+    {
+      "title": "미국 지질조사국: 이치노미야의 모래",
+      "url": "https://www.usgs.gov/media/images/two-samples-beach-sediment-ichinomiya-japan"
+    },
+    {
+      "title": "기네스: 가장 빠른 대서양 횡단 여객기",
+      "url": "https://guinnessworldrecords.com/world-records/601621-fastest-subsonic-transatlantic-commercial-flight"
+    },
+    {
+      "title": "레딩대학교: 난기류 연구 (2023)",
+      "url": "https://www.reading.ac.uk/news/2023/Research-News/Aviation-turbulence-strengthened-as-the-world-warmed"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "같은 길, 다른 시간",
+      "lines": [
+        {
+          "say": "비행기도 같고 거리도 같습니다. 조종사가 일부러 천천히 가는 것도 아닙니다.",
+          "image": "File:Incheon International Airport Seoul Korea - panoramio (1).jpg",
+          "where": "인천공항",
+          "cuts": [
+            {
+              "image": "File:KE B77W interior.jpg",
+              "where": "여객기 안"
+            }
+          ],
+          "punch": "거리는 같다",
+          "punchAt": "거리도"
+        },
+        {
+          "say": "지구가 동쪽으로 도니까 그렇다고요? 그 말이 맞다면 결과는 거꾸로여야 합니다.",
+          "image": "File:12 00 az (5367501395).jpg",
+          "where": "지구본",
+          "cuts": [
+            {
+              "image": "File:Straalstroom.jpg",
+              "where": "우주에서 본 제트기류 구름"
+            }
+          ]
+        },
+        {
+          "say": "서쪽으로 가는 한국행이 더 빨라야 하니까요. 땅이 마중을 나오는 셈이죠.",
+          "image": "File:2013-05-02 18.30.54 최광모.jpg",
+          "where": "인천공항",
+          "cuts": [
+            {
+              "image": "File:A hand holds a magnifying tool above a globe.jpg",
+              "where": "지구본"
+            }
+          ],
+          "punch": "더 빨라야 한다",
+          "punchAt": "더 빨라야"
+        },
+        {
+          "say": "오늘은 이 두 시간을 훔쳐 간 범인을 쫓습니다.",
+          "image": "File:Incheon International Airport (49357547443).jpg",
+          "where": "인천공항",
+          "cuts": [
+            {
+              "image": "File:Contrails 3May 2025 (10).jpg",
+              "where": "비행운 · 자료 사진"
+            }
+          ],
+          "punch": "시간 도둑",
+          "punchAt": "훔쳐"
+        },
+        {
+          "say": "그 범인은 세계 최신 폭격기를 도쿄 하늘에서 자동차만큼 느리게 만들었습니다.",
+          "image": "File:B-29 Bomber on a long range mission in late 1945.jpg",
+          "where": "B-29 폭격기 · 1945년 무렵",
+          "cuts": [
+            {
+              "image": "File:45th Bombardment Squadron Boeing B-29-40-BW Superfortress 42-24579 2.jpg",
+              "where": "B-29 폭격기 · 1945년 무렵"
+            }
+          ],
+          "punch": "자동차만큼 느리게",
+          "punchAt": "자동차만큼"
+        },
+        {
+          "say": "그런데 그보다 이십 년 전에, 한 사람이 이미 범인의 정체를 보고서에 적어 두었습니다.",
+          "image": "File:Kinshicho 1920s.jpg",
+          "where": "1920년대 도쿄",
+          "cuts": [
+            {
+              "image": "File:1919 Bulgara Lando 70-71.jpg",
+              "where": "에스페란토 책 · 1919년"
+            }
+          ]
+        },
+        {
+          "say": "온 세상이 읽으라고 쓴 보고서였죠. 그런데 거의 아무도 읽지 않았습니다.",
+          "image": "File:1919 Bulgara Lando 80-81.jpg",
+          "where": "에스페란토 책 · 1919년",
+          "cuts": [
+            {
+              "image": "File:1949 Komercaj Leteroj 10-11.jpg",
+              "where": "에스페란토 책 · 자료 사진"
+            }
+          ],
+          "punch": "아무도 안 읽었다",
+          "punchAt": "아무도"
+        },
+        {
+          "say": "꼼꼼히 읽은 곳이 하나 있기는 했습니다. 거기서부터 이야기가 무거워집니다.",
+          "image": "File:342-FH-3B23429d (17972164518).jpg",
+          "where": "일본군의 종이 풍선 · 1945년 미국",
+          "cuts": [
+            {
+              "image": "File:342-FH-3B23432 (18160047105).jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "자전은 범인이 아니다",
+      "lines": [
+        {
+          "say": "먼저 지구 자전부터 풀어 보죠. 당신이 지금 제자리에서 껑충 뛴다고 해 보겠습니다.",
+          "image": "File:Girls playing hopskotch in Gandhi's Sabarmati Ashram, Gujarat, India.jpg",
+          "where": "사방치기 · 인도",
+          "cuts": [
+            {
+              "image": "File:HK SYP 西環 Sai Ying Pun 西營盤郵政局 Sai Ying Pun Post Office 兒童遊樂場 Children's Playground August 2025 N13P 10.jpg",
+              "where": "사방치기 · 홍콩"
+            }
+          ]
+        },
+        {
+          "say": "땅은 그사이 동쪽으로 수백 미터를 움직입니다. 그런데 당신은 같은 자리에 내려앉습니다.",
+          "image": "File:Child exploring a glowing globe with fascination in a dimly lit room during evening hours.jpg",
+          "where": "지구본",
+          "cuts": [
+            {
+              "image": "File:202008 Universitätsschule Dresden Stammgruppenraum Grundstufe.jpg",
+              "where": "지구본"
+            }
+          ],
+          "punch": "왜 제자리일까?",
+          "punchAt": "같은 자리"
+        },
+        {
+          "say": "당신도, 방 안의 공기도, 이미 땅과 같이 돌고 있기 때문입니다.",
+          "image": "File:Dua buah glob.jpg",
+          "where": "지구본",
+          "cuts": [
+            {
+              "image": "File:A hand holds a magnifying tool above a globe.jpg",
+              "where": "지구본"
+            }
+          ]
+        },
+        {
+          "say": "하늘도 마찬가지입니다. 비행기는 땅과 함께 도는 공기 속에 떠 있습니다. 자전은 범인이 아닙니다.",
+          "image": "File:College of DuPage Students Launch Science Balloon 2018 4.jpg",
+          "where": "기구에서 본 지구",
+          "cuts": [
+            {
+              "image": "File:Contrails 3May 2025 (3).jpg",
+              "where": "비행운 · 자료 사진"
+            }
+          ],
+          "punch": "자전은 무죄",
+          "punchAt": "범인이"
+        },
+        {
+          "say": "그럼 남는 용의자는 하나입니다. 그 공기가 땅보다 더 빨리 움직이고 있다면요?",
+          "image": "File:High Altitude Balloon Flight - Over 117K Feet2.png",
+          "where": "기구에서 본 지구",
+          "cuts": [
+            {
+              "image": "File:Straalstroom.jpg",
+              "where": "우주에서 본 제트기류 구름"
+            }
+          ]
+        },
+        {
+          "say": "공항의 무빙워크를 떠올려 보십시오. 타고 걸으면 빠르고, 거꾸로 걸으면 제자리걸음이죠.",
+          "image": "File:Manchester Airport sky walk.jpg",
+          "where": "무빙워크 · 영국 맨체스터공항",
+          "cuts": [
+            {
+              "image": "File:Manchester Airport Skylink (37111751642).jpg",
+              "where": "무빙워크 · 영국 맨체스터공항"
+            }
+          ]
+        },
+        {
+          "say": "여객기가 나는 높이에, 그런 무빙워크가 정말로 깔려 있습니다. 방향은 언제나 거의 동쪽입니다.",
+          "image": "File:Contrails 3May 2025 (12).jpg",
+          "where": "비행운 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:NNVL - US Jet Stream 2012-03-02.png",
+              "where": "제트기류 지도 · 2012년 미국"
+            }
+          ],
+          "punch": "하늘의 무빙워크",
+          "punchAt": "무빙워크가"
+        },
+        {
+          "say": "이걸 꾸준히 재어 기록한 사람은 비행기를 타지 않았습니다. 고무풍선을 들고 있었죠.",
+          "image": "File:Artemis II Recovery Preparations (NHQ202604080010).jpg",
+          "where": "기상 풍선 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:2024-07-02 Weather Balloon Launch 027 (1).jpg",
+              "where": "기상 풍선 · 자료 사진"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "풍선을 쫓는 사람",
+      "lines": [
+        {
+          "say": "1924년 12월의 어느 아침, 도쿄 북동쪽의 들판입니다.",
+          "image": "File:Kasumigaseki.jpg",
+          "where": "1920년대 도쿄",
+          "cuts": [
+            {
+              "image": "File:Kototoi Dango circa 1927.jpg",
+              "where": "1920년대 도쿄"
+            }
+          ],
+          "step": 0
+        },
+        {
+          "say": "관측소장 오이시 와사부로가 맑은 하늘을 올려다봅니다. 전날의 비구름은 간데없습니다.",
+          "image": "File:Chōmeiji Sakuramochi circa 1927.jpg",
+          "where": "1920년대 도쿄",
+          "cuts": [
+            {
+              "image": "File:Kameido view from Kinshicho.jpg",
+              "where": "1920년대 도쿄"
+            }
+          ]
+        },
+        {
+          "say": "독일에서 하늘 재는 법을 익힌 물리학자입니다. 이 들판도 그가 직접 찾아다니며 골랐습니다.",
+          "image": "File:Ballonkorb MW.jpg",
+          "where": "기상 관측 기구 · 1891년 독일",
+          "cuts": [
+            {
+              "image": "File:Fukagawa Kinshibori.jpg",
+              "where": "1920년대 도쿄"
+            }
+          ]
+        },
+        {
+          "say": "그는 풍선 하나를 놓습니다. 수소를 채운 고무풍선입니다.",
+          "image": "File:Early-weather-balloon.jpg",
+          "where": "옛 기상 풍선",
+          "cuts": [
+            {
+              "image": "File:2024-07-02 Weather Balloon Launch 019.jpg",
+              "where": "기상 풍선 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그리고 망원경이 달린 측량기에 눈을 붙입니다. 풍선이 어디로 가는지 눈으로만 쫓는 겁니다.",
+          "image": "File:80-G-468258 (28194161721).jpg",
+          "where": "풍선을 쫓는 기상 관측병 · 1940년대 미국",
+          "cuts": [
+            {
+              "image": "File:Altazimuth theodolite, by George Adams, London, c. 1750 - Putnam Gallery - Harvard University - DSC07928.jpg",
+              "where": "옛 측량기 · 자료 사진"
+            }
+          ],
+          "punch": "눈으로만 쫓는다",
+          "punchAt": "눈으로만"
+        },
+        {
+          "say": "구름이 끼면 끝입니다. 놓치면 처음부터 다시죠. 그런데 이날은 삼십 분이 지나도 풍선이 보입니다.",
+          "image": "File:2024-07-02 Weather Balloon Launch 027 (1).jpg",
+          "where": "기상 풍선 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:2024-07-02 Weather Balloon Launch 025 (1).jpg",
+              "where": "기상 풍선 · 자료 사진"
+            },
+            {
+              "image": "File:GlobusSonda.jpg",
+              "where": "남극의 기상 풍선"
+            }
+          ]
+        },
+        {
+          "say": "높이 구 킬로미터를 넘어섭니다. 그때 비행기들이 다니던 길보다 훨씬 위입니다.",
+          "image": "File:College of DuPage Students Launch Science Balloon 2018 10.jpg",
+          "where": "기구에서 본 지구",
+          "cuts": [
+            {
+              "image": "File:College of DuPage Students Launch Science Balloon 2018 12.jpg",
+              "where": "기구에서 본 지구"
+            }
+          ]
+        },
+        {
+          "say": "숫자를 계산하던 그의 손이 멈췄을지도 모릅니다. 바람이 초속 72미터였습니다.",
+          "image": "File:Alcobendas - Museo Nacional de Ciencia y Tecnología (MUNCYT) 105.jpg",
+          "where": "옛 측량기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:College of DuPage Students Launch Science Balloon 2018 9.jpg",
+              "where": "기구에서 본 지구"
+            }
+          ],
+          "punch": "초속 72m",
+          "punchAt": "72미터"
+        },
+        {
+          "say": "시속으로 이백육십 킬로미터쯤. 고속열차가 달리는 속도로 공기가 통째로 흘러가고 있었습니다.",
+          "image": "File:KTX high speed rail.jpg",
+          "where": "KTX",
+          "cuts": [
+            {
+              "image": "File:KTX at seoul station.JPG",
+              "where": "KTX"
+            }
+          ],
+          "punch": "고속열차만 한 바람",
+          "punchAt": "고속열차가"
+        },
+        {
+          "say": "잘못 잰 걸까요? 그는 의심하는 대신 계속 띄웁니다. 두 해 동안 모은 기록이 천이백 번을 넘습니다.",
+          "image": "File:Artemis II Recovery Preparations (NHQ202604080010).jpg",
+          "where": "기상 풍선 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Corp1617 - Flickr - NOAA Photo Library.jpg",
+              "where": "남극의 기상 풍선"
+            }
+          ],
+          "punch": "천이백 번 넘게",
+          "punchAt": "천이백"
+        },
+        {
+          "say": "결과는 같았습니다. 겨울이면 그 높이에는 서쪽에서 거센 바람이 불어왔습니다.",
+          "image": "File:Corp2767 - Flickr - NOAA Photo Library.jpg",
+          "where": "남극의 기상 풍선",
+          "cuts": [
+            {
+              "image": "File:High Altitude Balloon Flight - Over 117K Feet.png",
+              "where": "기구에서 본 지구"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "모두가 읽으라고 쓴 글",
+      "lines": [
+        {
+          "say": "1926년, 그는 첫 보고서를 냅니다. 세계의 기상학자들에게 보낼 글입니다.",
+          "image": "File:Kudanzaka Jinbocho Nickolai Cathedral.jpg",
+          "where": "1920년대 도쿄",
+          "cuts": [
+            {
+              "image": "File:Kiyosubashi bridge.jpg",
+              "where": "1920년대 도쿄"
+            }
+          ],
+          "step": 1
+        },
+        {
+          "say": "일본어로 쓰면 바깥에서 읽을 사람이 거의 없습니다. 영어로 쓸까요, 독일어로 쓸까요?",
+          "image": "File:1986 Akada Leksikono 32-33.jpg",
+          "where": "에스페란토 책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:1972 Bulgara konversacilibro 02-03.jpg",
+              "where": "에스페란토 책 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그가 고른 말은 에스페란토였습니다. 누구의 모국어도 아닌, 모두를 위해 만든 말이죠.",
+          "image": "File:Bonvenon en nia mondo (Bent Jensenius).jpg",
+          "where": "에스페란토 책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:ADORU.jpg",
+              "where": "에스페란토 책 · 자료 사진"
+            }
+          ],
+          "punch": "모두를 위한 말",
+          "punchAt": "모두를"
+        },
+        {
+          "say": "그는 이 말을 아꼈습니다. 나중에는 일본 에스페란토 단체를 이끌기까지 합니다.",
+          "image": "File:Ginza line in early Showa era.jpg",
+          "where": "개통 무렵의 도쿄 지하철"
+        },
+        {
+          "say": "한 번 하고 만 것도 아닙니다. 1944년까지 낸 보고서 열아홉 권이 전부 에스페란토입니다.",
+          "image": "File:1949 Komercaj Leteroj 58-59.jpg",
+          "where": "에스페란토 책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:1949 Komercaj Leteroj 62-63.jpg",
+              "where": "에스페란토 책 · 자료 사진"
+            }
+          ],
+          "punch": "열아홉 권 전부",
+          "punchAt": "열아홉"
+        },
+        {
+          "say": "뜻은 아름다웠습니다. 어느 나라 편도 아닌 말로, 새로 찾은 바람을 알린 겁니다.",
+          "image": "File:1919 Bulgara Lando 70-71.jpg",
+          "where": "에스페란토 책 · 1919년",
+          "cuts": [
+            {
+              "image": "File:Blue Globe (5863645855).jpg",
+              "where": "지구본"
+            }
+          ]
+        },
+        {
+          "say": "결과는요? 어느 나라 사람도 제대로 읽지 않았습니다.",
+          "image": "File:1949 Komercaj Leteroj 12-13.jpg",
+          "where": "에스페란토 책 · 자료 사진",
+          "punch": "모두가 안 읽었다",
+          "punchAt": "제대로 읽지"
+        },
+        {
+          "say": "조금 답답하시죠? 저도 그렇습니다. 몇 장만 넘겨 봤어도 알 수 있었을 텐데요.",
+          "image": "File:1958 Esperanto Manuel 3.jpeg",
+          "where": "에스페란토 책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Mitsukoshi Dry-Goods Store.jpg",
+              "where": "1920년대 도쿄"
+            }
+          ]
+        },
+        {
+          "say": "말 때문만은 아니었을 겁니다. 그때 일본의 과학은 바깥에서 크게 쳐주지 않았다고 하니까요.",
+          "image": "File:Cafe Printemps Interior.jpg",
+          "where": "1920년대 도쿄",
+          "cuts": [
+            {
+              "image": "File:Great Kanto Earthquake memorial hall.jpg",
+              "where": "1920년대 도쿄"
+            }
+          ]
+        },
+        {
+          "say": "보고서는 세계 곳곳으로 갔지만 사실상 무시당했습니다. 그렇게 십팔 년이 흐릅니다.",
+          "image": "File:1949 Komercaj Leteroj 10-11.jpg",
+          "where": "에스페란토 책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:2004 Esperanto Everesto 18-19.jpg",
+              "where": "에스페란토 책 · 자료 사진"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "멈춰 선 폭격기",
+      "lines": [
+        {
+          "say": "1944년 11월. 미군 정찰기 한 대가 도쿄 상공 만 미터쯤으로 들어옵니다.",
+          "image": "File:B-29 Doc McConnell Air Force Base July 17, 2016.jpg",
+          "where": "B-29 폭격기 · 오늘날",
+          "cuts": [
+            {
+              "image": "File:504th Bombardment Group over Mount Fuji 1945.jpg",
+              "where": "후지산 위의 B-29 · 1945년"
+            }
+          ],
+          "step": 2
+        },
+        {
+          "say": "가장 새로운 폭격기를 고쳐 만든 비행기입니다. 일본 전투기가 쫓아왔지만 끝내 잡지 못했습니다.",
+          "image": "File:2015 WWII Flyover of DC (16810786773).jpg",
+          "where": "B-29 폭격기 · 오늘날",
+          "cuts": [
+            {
+              "image": "File:B-29-1 Nov. 1943 US Air Force Photo (16562481635).jpg",
+              "where": "B-29 폭격기 · 1945년 무렵"
+            }
+          ]
+        },
+        {
+          "say": "그런데 조종사가 이상한 걸 느낍니다. 아래로 보이는 도쿄가 좀처럼 지나가지 않습니다.",
+          "image": "File:499th Bomb Group B-29 over Mount Fuji 1945.jpg",
+          "where": "후지산 위의 B-29 · 1945년",
+          "at": "50% 0%",
+          "cuts": [
+            {
+              "image": "File:Cityscape of Tokyo, view from Tokyo Skytree (2016-01-04 by louisredon @Pixabay 1141165).jpg",
+              "where": "요즘 도쿄"
+            }
+          ],
+          "punch": "도쿄가 안 지나간다",
+          "punchAt": "좀처럼"
+        },
+        {
+          "say": "엔진은 힘껏 도는데, 땅에서 재면 때때로 시속 백십 킬로미터쯤. 고속도로를 달리는 자동차만 합니다.",
+          "image": "File:45th Bombardment Squadron Boeing B-29-40-BW Superfortress 42-24579 2.jpg",
+          "where": "B-29 폭격기 · 1945년 무렵",
+          "cuts": [
+            {
+              "image": "File:20230509 Luzon daytime overflight 22.jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ],
+          "punch": "자동차만 한 속도",
+          "punchAt": "자동차만"
+        },
+        {
+          "say": "잠깐, 고장일까요? 아닙니다. 비행기는 무빙워크를 거꾸로 걷고 있었습니다.",
+          "image": "File:Manchester Airport sky walk.jpg",
+          "where": "무빙워크 · 영국 맨체스터공항",
+          "cuts": [
+            {
+              "image": "File:B-29 (16561338232).jpg",
+              "where": "B-29 폭격기 · 1945년 무렵"
+            }
+          ]
+        },
+        {
+          "say": "삼 주 뒤에는 정반대의 일이 벌어집니다. 폭격기 백열한 대가 도쿄로 떠납니다.",
+          "image": "File:40bg-42-42795-landingattinian-1945.jpg",
+          "where": "B-29 폭격기 · 1945년 무렵",
+          "cuts": [
+            {
+              "image": "File:501st Bombardment Group B-29 takeoff Northwest Field Guam 1945.jpg",
+              "where": "B-29 폭격기 · 1945년 무렵"
+            }
+          ]
+        },
+        {
+          "say": "이번에는 바람을 등에 업었습니다. 땅에서 잰 속도가 시속 칠백 킬로미터를 넘깁니다.",
+          "image": "File:19th Bombardment Group B-29 Superfortresses 1945.jpg",
+          "where": "B-29 폭격기 · 1945년 무렵",
+          "cuts": [
+            {
+              "image": "File:6th Bombardment Group B-29s 1945.jpg",
+              "where": "B-29 폭격기 · 1945년 무렵"
+            }
+          ],
+          "punch": "이번엔 너무 빠르다",
+          "punchAt": "시속"
+        },
+        {
+          "say": "조준할 틈이 없습니다. 첫 목표를 폭격한 비행기는 스물네 대뿐이었습니다. 구름도 두꺼웠고요.",
+          "image": "File:Bombsight.jpg",
+          "where": "조준경으로 본 땅 · 1910년대",
+          "cuts": [
+            {
+              "image": "File:Lowry Field - Bombsight Maintenene.jpg",
+              "where": "조준경 정비 · 미국"
+            },
+            {
+              "image": "File:497th Bomb Group B-29 Formation.jpg",
+              "where": "B-29 폭격기 · 1945년 무렵"
+            }
+          ]
+        },
+        {
+          "say": "세계 최신 무기가 이름도 모르는 바람 앞에서 쩔쩔맨 겁니다.",
+          "image": "File:504th Bombardment Group over Mount Fuji 1945.jpg",
+          "where": "후지산 위의 B-29 · 1945년",
+          "cuts": [
+            {
+              "image": "File:19th Bombardment Group - B-29 Superfotress - World War II.jpg",
+              "where": "B-29 폭격기 · 1945년 무렵"
+            }
+          ],
+          "punch": "바람에 졌다",
+          "punchAt": "바람 앞에서"
+        },
+        {
+          "say": "도쿄에서 멀지 않은 관측소에는, 그 바람의 기록이 이십 년째 쌓여 있었습니다.",
+          "image": "File:Kasumigaseki 2.jpg",
+          "where": "1920년대 도쿄",
+          "cuts": [
+            {
+              "image": "File:1949 Komercaj Leteroj 58-59.jpg",
+              "where": "에스페란토 책 · 자료 사진"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "유일한 독자",
+      "lines": [
+        {
+          "say": "그런데 그 기록을 꼼꼼히 읽은 사람들이 있었습니다. 일본군입니다.",
+          "image": "File:342-FH-3B23429d (17972164518).jpg",
+          "where": "일본군의 종이 풍선 · 1945년 미국",
+          "cuts": [
+            {
+              "image": "File:342-FH-3B23429b (17539468473).jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ],
+          "punch": "유일한 독자",
+          "punchAt": "일본군"
+        },
+        {
+          "say": "군은 미국 본토를 칠 방법을 찾고 있었습니다. 비행기는 닿지 않고, 배는 모자랐죠.",
+          "image": "File:蓮沼海浜公園付近（九十九里浜、山武市） - panoramio.jpg",
+          "where": "지바 구주쿠리 해변",
+          "at": "50% 100%",
+          "cuts": [
+            {
+              "image": "File:かんぽの宿下３ - panoramio.jpg",
+              "where": "지바 구주쿠리 해변"
+            }
+          ]
+        },
+        {
+          "say": "한 기상학자가 오이시의 숫자를 받아 태평양 위의 바람을 그려 봅니다.",
+          "image": "File:Altazimuth theodolite, by George Adams, London, c. 1750 - Putnam Gallery - Harvard University - DSC07928.jpg",
+          "where": "옛 측량기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:High Altitude Balloon Flight - Over 117K Feet.png",
+              "where": "기구에서 본 지구"
+            }
+          ]
+        },
+        {
+          "say": "그런데 그 기상학자조차 숫자를 의심했습니다. 바람이 너무 셌거든요. 그래서 따로 다시 계산해 봅니다.",
+          "image": "File:64-242-AN Sextant, Theodolite (5456307704).jpg",
+          "where": "옛 측량기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:1949 Komercaj Leteroj 28-29.jpg",
+              "where": "에스페란토 책 · 자료 사진"
+            }
+          ],
+          "punch": "너무 센 바람",
+          "punchAt": "바람이 너무"
+        },
+        {
+          "say": "답은 같았습니다. 겨울에 풍선을 띄우면 며칠 안에 바람이 미국까지 데려다준다.",
+          "image": "File:342-FH-3B23429c (17972344110).jpg",
+          "where": "일본군의 종이 풍선 · 1945년 미국",
+          "cuts": [
+            {
+              "image": "File:342-FH-3B23441a (18160025565).jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ],
+          "punch": "바람이 데려다준다",
+          "punchAt": "바람이"
+        },
+        {
+          "say": "풍선의 재료는 종이였습니다. 닥나무 종이를 곤약으로 쑨 풀로 겹겹이 붙였습니다.",
+          "image": "File:構樹樹皮樣本.jpg",
+          "where": "닥나무 껍질",
+          "cuts": [
+            {
+              "image": "File:Knolle Tränenbaum.jpg",
+              "where": "곤약의 알줄기"
+            },
+            {
+              "image": "File:Kamisuki LCCN2009615107.jpg",
+              "where": "종이 뜨는 사람 · 옛 그림"
+            }
+          ],
+          "punch": "종이와 곤약 풀",
+          "punchAt": "닥나무"
+        },
+        {
+          "say": "붙인 사람은 여학생들이었습니다. 수업 대신 풍선을 만들어야 했죠.",
+          "image": "File:美々津和紙 - panoramio.jpg",
+          "where": "햇볕에 말리는 종이 · 일본",
+          "cuts": [
+            {
+              "image": "File:342-FH-3B23441c (17972137638).jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ]
+        },
+        {
+          "say": "지름 10미터짜리 풍선이라 넓은 곳이 필요했습니다. 그래서 스모 경기장에서 부풀려 봤습니다.",
+          "image": "File:Kokugikan.jpg",
+          "where": "료고쿠 국기관 · 1920년대 말",
+          "cuts": [
+            {
+              "image": "File:342-FH-3B23429a (17972348980).jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ]
+        },
+        {
+          "say": "이제 문제는 밤입니다. 태평양을 건너려면 며칠을 떠 있어야 하는데, 조종할 사람이 없습니다.",
+          "image": "File:初日の出Surfing - panoramio.jpg",
+          "where": "지바 구주쿠리 해변",
+          "cuts": [
+            {
+              "image": "File:500px photo (24001289).jpeg",
+              "where": "비행기 창밖 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "밤이면 풍선이 식어 가라앉습니다. 그래서 모래주머니를 둘러 달고, 낮아질 때마다 떨어뜨리게 했죠.",
+          "image": "File:342-FH-3B23428 (18160060525).jpg",
+          "where": "일본군의 종이 풍선 · 1945년 미국",
+          "cuts": [
+            {
+              "image": "File:342-FH-3B23426 (18160066205).jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ]
+        },
+        {
+          "say": "모래가 다 떨어질 즈음이면 미국입니다. 남은 짐은 폭탄이었습니다.",
+          "image": "File:342-FH-3B23425 (17972184518).jpg",
+          "where": "일본군의 종이 풍선 · 1945년 미국",
+          "cuts": [
+            {
+              "image": "File:342-FH-3B23433 (17537463564).jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "모래가 말해 준 것",
+      "lines": [
+        {
+          "say": "1944년 11월부터 이듬해 봄까지, 풍선 구천여 개가 바람에 실려 떠납니다.",
+          "image": "File:Boso 20160811154156 (31381689373).jpg",
+          "where": "지바 구주쿠리 해변",
+          "cuts": [
+            {
+              "image": "File:342-FH-3B23430 (17972341910).jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ],
+          "step": 3
+        },
+        {
+          "say": "북미에서 발견된 건 삼백 개쯤입니다. 백 개에 세 개꼴이죠.",
+          "image": "File:342-FH-3B23435 (17537456924).jpg",
+          "where": "일본군의 종이 풍선 · 1945년 미국",
+          "cuts": [
+            {
+              "image": "File:342-FH-3B23441d (17973802839).jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ],
+          "punch": "100개에 3개",
+          "punchAt": "백 개에"
+        },
+        {
+          "say": "미국은 처음에 믿지 못했습니다. 바다 건너 일본에서 풍선이 날아온다고요?",
+          "image": "File:342-FH-3B23424 (18156536642).jpg",
+          "where": "일본군의 종이 풍선 · 1945년 미국",
+          "cuts": [
+            {
+              "image": "File:Japanese war balloon - NARA - 285261.jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ]
+        },
+        {
+          "say": "잠수함에서 띄웠을까요? 아니면 미국 안에서 누가 몰래 날린 걸까요? 추측만 무성했습니다.",
+          "image": "File:Kujukuri be️️️ach 6.jpg",
+          "where": "지바 구주쿠리 해변",
+          "cuts": [
+            {
+              "image": "File:342-FH-3B23434 (18160038915).jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            },
+            {
+              "image": "File:342-FH-3B23432 (18160047105).jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ]
+        },
+        {
+          "say": "답은 모래주머니 안에 있었습니다. 지질학자들이 그 모래를 현미경 아래에 놓습니다.",
+          "image": "File:342-FH-3B23428 (18160060525).jpg",
+          "where": "일본군의 종이 풍선 · 1945년 미국",
+          "cuts": [
+            {
+              "image": "File:Elphidium crispum 1 Foraminifera.jpg",
+              "where": "모래 속 작은 껍데기 · 이탈리아"
+            }
+          ],
+          "punch": "모래가 증인",
+          "punchAt": "답은"
+        },
+        {
+          "say": "작은 껍데기와 광물을 맞춰 보니 미국의 모래가 아니었습니다. 일본의 바닷가였죠.",
+          "image": "File:九十九里浜 2.jpg",
+          "where": "구주쿠리 해변의 조개껍데기",
+          "cuts": [
+            {
+              "image": "File:Ammonia beccarii 1 Foraminifera.jpg",
+              "where": "모래 속 작은 껍데기 · 이탈리아"
+            }
+          ]
+        },
+        {
+          "say": "후보로 짚은 해변 가운데 한 곳에서, 정말로 풍선이 떠오르고 있었습니다.",
+          "image": "File:Kujukuri be️️️ach 8.jpg",
+          "where": "지바 구주쿠리 해변",
+          "cuts": [
+            {
+              "image": "File:Kujukuri be️️️ach 9.jpg",
+              "where": "지바 구주쿠리 해변"
+            }
+          ]
+        },
+        {
+          "say": "미국은 신문사와 방송국에 부탁합니다. 풍선 이야기를 하지 말아 달라고요.",
+          "image": "File:Työmies print.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Een krantenrotatiepers, het papier loopt over de rollen, Bestanddeelnr 252-0349.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "신문은 입을 다물었고, 일본은 풍선이 얼마나 닿았는지 알기 어려웠습니다.",
+          "image": "File:Op de expeditie-afdeling worden de kranten naar bestemming gebundeld, Bestanddeelnr 252-0357.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Een krantenrotatiepers, achter het bedrukte papier, op de voorgrond de op de per, Bestanddeelnr 252-0348.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ],
+          "punch": "조용한 신문",
+          "punchAt": "입을"
+        },
+        {
+          "say": "하지만 그 침묵에는 값이 있었습니다. 숲에서 풍선을 봐도 무엇인지 아는 사람이 드물었던 겁니다.",
+          "image": "File:Crew member standing on rock formation Winema Hotshots, Fremont-Winema National Forest (25390859481).jpg",
+          "where": "오리건의 숲",
+          "cuts": [
+            {
+              "image": "File:Fallen Logs in Forest-Fremont Winema (32464497832).jpg",
+              "where": "오리건의 숲"
+            }
+          ]
+        },
+        {
+          "say": "1945년 5월, 오리건의 숲으로 소풍을 간 교회 사람들이 땅에 놓인 풍선을 발견합니다.",
+          "image": "File:Boulders and Brush along Stream-Fremont Winema (32464398692).jpg",
+          "where": "오리건의 숲",
+          "cuts": [
+            {
+              "image": "File:Artificial Regeneration - General - DPLA - 0583439df5611279bdf1d7b4852673a2.jpg",
+              "where": "오리건의 숲"
+            }
+          ]
+        },
+        {
+          "say": "여섯 사람이 목숨을 잃었습니다. 다섯은 아이들이었습니다.",
+          "image": "File:MITCHELL MONUMENT-FREMONT WINEMA (24758139929).jpg",
+          "where": "미첼 기념비 · 오리건",
+          "cuts": [
+            {
+              "image": "File:A quiet winter morning.jpg",
+              "where": "숲의 겨울 아침 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그 뒤에야 미국 정부는 침묵을 풀고, 풍선을 만지지 말라고 알립니다.",
+          "image": "File:Field of Wildflowers-Fremont Winema (24830205890).jpg",
+          "where": "오리건의 숲",
+          "cuts": [
+            {
+              "image": "File:Mitchell Monument, Bly, Oregon (6149865447).jpg",
+              "where": "미첼 기념비 · 오리건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "이름을 얻은 바람",
+      "lines": [
+        {
+          "say": "전쟁이 끝나고, 시카고의 학자들이 이 바람을 연구해 세상에 알립니다.",
+          "image": "File:Carl-Gustaf Rossby arriving at Western Air Express.jpg",
+          "where": "칼구스타프 로스뷔 · 시카고대 기상학자",
+          "cuts": [
+            {
+              "image": "File:Carl-Gustaf Rossby, 1935.jpg",
+              "where": "칼구스타프 로스뷔 · 시카고대 기상학자"
+            }
+          ]
+        },
+        {
+          "say": "이름은 제트기류. 북반구를 구불구불 도는 공기의 강입니다.",
+          "image": "File:Jet Stream Convergence.jpg",
+          "where": "우주에서 본 제트기류 구름",
+          "cuts": [
+            {
+              "image": "File:Jet stream clouds south of Cape Blanc, north Atlantic coast of Africa photographed by TIROS VIII (2268-162).jpg",
+              "where": "우주에서 본 제트기류 구름"
+            }
+          ],
+          "punch": "공기의 강",
+          "punchAt": "공기의"
+        },
+        {
+          "say": "오이시가 숫자로 적어 둔 지 이십 년이 넘은 뒤였습니다.",
+          "image": "File:Kudanzaka Jinbocho Nickolai Cathedral.jpg",
+          "where": "1920년대 도쿄",
+          "cuts": [
+            {
+              "image": "File:Kinshicho 1920s.jpg",
+              "where": "1920년대 도쿄"
+            }
+          ]
+        },
+        {
+          "say": "그의 숫자는 얼마나 맞았을까요? 뒷날 한 학자가 요즘 기록과 나란히 놓아 봤습니다.",
+          "image": "File:1972 Bulgara konversacilibro 02-03.jpg",
+          "where": "에스페란토 책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Dismantled Radiosonde - Kolkata 2012-01-23 8707.JPG",
+              "where": "기상 풍선에 단 기계"
+            }
+          ]
+        },
+        {
+          "say": "너무 세다고 의심받던 숫자입니다. 틀렸다면 두 선은 크게 어긋나야 하죠.",
+          "image": "File:64-242-AN Sextant, Theodolite (5456307704).jpg",
+          "where": "옛 측량기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Alcobendas - Museo Nacional de Ciencia y Tecnología (MUNCYT) 105.jpg",
+              "where": "옛 측량기 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "두 선은 놀랄 만큼 비슷했습니다. 눈으로 쫓은 풍선이 현대의 기계와 맞먹은 겁니다.",
+          "image": "File:80-G-468258 (28194161721).jpg",
+          "where": "풍선을 쫓는 기상 관측병 · 1940년대 미국",
+          "cuts": [
+            {
+              "image": "File:2024-07-02 Weather Balloon Launch 019.jpg",
+              "where": "기상 풍선 · 자료 사진"
+            }
+          ],
+          "punch": "눈이 기계만큼",
+          "punchAt": "눈으로"
+        },
+        {
+          "say": "그가 하던 일은 지금도 이어집니다. 세계 곳곳의 관측소가 날마다 풍선을 띄워 이 바람을 잽니다.",
+          "image": "File:GlobusSonda.jpg",
+          "where": "남극의 기상 풍선",
+          "cuts": [
+            {
+              "image": "File:Corp2767 - Flickr - NOAA Photo Library.jpg",
+              "where": "남극의 기상 풍선"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "종이학 천 마리",
+      "lines": [
+        {
+          "say": "1987년, 오리건의 유가족에게 일본에서 온 선물이 닿습니다. 종이학 천 마리였습니다.",
+          "image": "File:Thousand Paper Cranes (7115811393).jpg",
+          "where": "종이학 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:折鶴.jpg",
+              "where": "종이학 · 자료 사진"
+            }
+          ],
+          "step": 4,
+          "punch": "종이학 천 마리",
+          "punchAt": "종이학"
+        },
+        {
+          "say": "접은 사람들은 전쟁 때 풍선을 붙이던 여학생들이었습니다. 어느새 중년이 돼 있었죠.",
+          "image": "File:平和記念公園, 廣島, Hiroshima (6241299470).jpg",
+          "where": "종이학 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Origami crane strings in Hiroshima 2015-09-03.jpg",
+              "where": "종이학 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그때도 종이였고, 이번에도 종이였습니다. 한 번은 폭탄을 달고, 한 번은 사과를 담고 바다를 건넜습니다.",
+          "image": "File:Origami cranes in Nagasaki.jpg",
+          "where": "종이학 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Japanese war balloon - NARA - 285259.jpg",
+              "where": "일본군의 종이 풍선 · 1945년 미국"
+            }
+          ]
+        },
+        {
+          "say": "숲에는 여섯 사람의 이름을 새긴 비석이 서 있고, 그 곁에 벚나무도 심겼습니다.",
+          "image": "File:Mitchell Monument, Bly, Oregon (6149865447).jpg",
+          "where": "미첼 기념비 · 오리건",
+          "cuts": [
+            {
+              "image": "File:MITCHELL MONUMENT-FREMONT WINEMA (24758139929).jpg",
+              "where": "미첼 기념비 · 오리건"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "오늘, 그 바람 위에서",
+      "lines": [
+        {
+          "say": "이제 비행기는 이 바람을 모르고 부딪히지 않습니다. 갈 때는 올라타고, 올 때는 비켜 가죠.",
+          "image": "File:Airplane contrail over Quebec City.jpg",
+          "where": "비행운 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Contrails 3May 2025 (9).jpg",
+              "where": "비행운 · 자료 사진"
+            }
+          ],
+          "step": 5,
+          "punch": "타거나 비켜 가거나",
+          "punchAt": "갈 때는"
+        },
+        {
+          "say": "그래서 두 길은 모양부터 다릅니다. 갈 때는 바람을 따라가고, 올 때는 북쪽으로 돌아 피하는 식입니다.",
+          "image": "File:Jet Stream Convergence.jpg",
+          "where": "우주에서 본 제트기류 구름",
+          "cuts": [
+            {
+              "image": "File:Contrails 3May 2025 (17).jpg",
+              "where": "비행운 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그래도 다 피하지는 못합니다. 겨울에 돌아오는 비행기가 두 시간 넘게 더 걸리는 까닭입니다.",
+          "image": "File:500px photo (24001289).jpeg",
+          "where": "비행기 창밖 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean Air IFE.png",
+              "where": "여객기 안"
+            }
+          ]
+        },
+        {
+          "say": "여름에는 바람이 약해집니다. 같은 노선의 여름 시간표를 보면 차이가 한 시간 남짓으로 줄어듭니다.",
+          "image": "File:KE B77W interior.jpg",
+          "where": "여객기 안",
+          "cuts": [
+            {
+              "image": "File:Approaching Incheon International Airport (ICN), South Korea 🇰🇷.jpg",
+              "where": "인천공항"
+            }
+          ],
+          "punch": "여름엔 한 시간",
+          "punchAt": "한 시간"
+        },
+        {
+          "say": "2020년 2월, 뉴욕을 떠난 여객기가 네 시간 오십육 분 만에 런던에 내렸습니다.",
+          "image": "File:British Airways Boeing 747 Photo 081 (13836951634).jpg",
+          "where": "영국항공 보잉 747",
+          "cuts": [
+            {
+              "image": "File:Departure (30752674407).jpg",
+              "where": "런던 히스로공항"
+            }
+          ]
+        },
+        {
+          "say": "땅에서 잰 속도는 시속 천삼백 킬로미터. 땅 근처의 소리보다 빠릅니다.",
+          "image": "File:Contrails 3May 2025 (30).jpg",
+          "where": "비행운 · 자료 사진",
+          "punch": "소리보다 빠르다?",
+          "punchAt": "소리보다"
+        },
+        {
+          "say": "그런데 음속을 넘은 건 아닙니다. 비행기는 평소처럼 날았고, 나머지는 바람이 밀어 줬으니까요.",
+          "image": "File:Cumulus over China Sea from BA 747-400.JPG",
+          "where": "비행기 창밖 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Contrails 3May 2025 (12).jpg",
+              "where": "비행운 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "공짜는 아닙니다. 이 강의 가장자리에서는 맑은 하늘에서도 비행기가 덜컥 흔들립니다.",
+          "image": "File:2010년 8월 태국 055 Kwangmo's iPhone.jpg",
+          "where": "비행기 창밖 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:27- 52 feels like heaven - Flickr - Scarleth Marie.jpg",
+              "where": "비행기 창밖 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "북대서양에서는 심하게 흔들리는 시간이 사십 년 사이 절반 넘게 늘었다는 연구도 있습니다.",
+          "image": "File:College of DuPage Students Launch Science Balloon 2018 5.jpg",
+          "where": "기구에서 본 지구",
+          "cuts": [
+            {
+              "image": "File:..Een raam naar aarde - panoramio.jpg",
+              "where": "비행기 창밖 · 자료 사진"
+            }
+          ],
+          "punch": "절반 넘게 늘었다",
+          "punchAt": "절반"
+        },
+        {
+          "say": "기후가 따뜻해지면서 바람의 결이 거칠어진 것으로 연구진은 봅니다.",
+          "image": "File:College of DuPage Students Launch Science Balloon 2018 21.jpg",
+          "where": "기구에서 본 지구",
+          "cuts": [
+            {
+              "image": "File:ABERT RIM PANORAMIC-FREMONT WINEMA (24499779724).jpg",
+              "where": "오리건의 숲"
+            }
+          ]
+        },
+        {
+          "say": "그러니 창밖이 맑아도 안전띠는 매고 계십시오. 바람은 보이지 않으니까요.",
+          "image": "File:Macro Mondays, Cloth-Textile - Seatbelt (Explored, 2017-03-27) - Flickr - Max G6.jpg",
+          "where": "안전띠",
+          "cuts": [
+            {
+              "image": "File:Bombardier CS100 (23095432129).jpg",
+              "where": "여객기 통로"
+            }
+          ]
+        },
+        {
+          "say": "다음에 미국에서 돌아올 때, 화면 속 비행기가 유난히 느리게 간다면 떠올려 보십시오.",
+          "image": "File:Approaching Incheon International Airport (ICN), South Korea 🇰🇷.jpg",
+          "where": "인천공항",
+          "cuts": [
+            {
+              "image": "File:Incheon International Airport (49357547443).jpg",
+              "where": "인천공항"
+            }
+          ]
+        },
+        {
+          "say": "백 년 전 한 사람이 풍선을 쫓아 그 바람을 찾았고, 모두가 읽기를 바랐습니다.",
+          "image": "File:Early-weather-balloon.jpg",
+          "where": "옛 기상 풍선",
+          "cuts": [
+            {
+              "image": "File:Chōmeiji Sakuramochi circa 1927.jpg",
+              "where": "1920년대 도쿄"
+            }
+          ]
+        },
+        {
+          "say": "늦었지만, 오늘 당신이 읽었습니다.",
+          "image": "File:1949 Komercaj Leteroj 62-63.jpg",
+          "where": "에스페란토 책 · 자료 사진",
+          "punch": "오늘 당신이 읽었다",
+          "punchAt": "오늘"
+        },
+        {
+          "say": "당신이라면 그 보고서를 어느 나라 말로 쓰시겠습니까?",
+          "image": "File:Bonvenon en nia mondo (Bent Jensenius).jpg",
+          "where": "에스페란토 책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:2004 Esperanto Everesto 18-19.jpg",
+              "where": "에스페란토 책 · 자료 사진"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
