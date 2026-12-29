@@ -1,0 +1,63 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { clockErrors, dateOf, every, planClock, progressAt, type ClockScript } from './clock.ts';
+
+const births = JSON.parse(readFileSync('sims/0002-births.json', 'utf8')) as ClockScript;
+
+describe('dateOf', () => {
+  it('turns a share of the year into a calendar day', () => {
+    expect(dateOf(2025, 0)).toEqual({ month: 1, day: 1 });
+    expect(dateOf(2025, 31 / 365)).toEqual({ month: 2, day: 1 });
+    expect(dateOf(2025, 1)).toEqual({ month: 12, day: 31 });
+    // 1972 had a 29 February.
+    expect(dateOf(1972, 59 / 366)).toEqual({ month: 2, day: 29 });
+  });
+});
+
+describe('every', () => {
+  it('says how often one happens', () => {
+    expect(every(254_500, 2025)).toBe('2분 4초');
+    expect(every(363_400, 2025)).toBe('1분 27초');
+    expect(every(1_006_645, 1970)).toBe('31초');
+  });
+});
+
+describe('planClock', () => {
+  const p = planClock(births);
+  it('fits a Short, phases in order', () => {
+    expect(p.total).toBeGreaterThan(50);
+    expect(p.total).toBeLessThan(62);
+    expect(p.mainStart).toBeLessThan(p.mainEnd);
+    expect(p.mainEnd).toBeLessThan(p.twistStart);
+    expect(p.twistEnd).toBeLessThan(p.askStart);
+  });
+
+  it('runs the year from 0 to 1 and holds', () => {
+    expect(progressAt(p.mainStart, p.mainStart, p.mainEnd)).toBe(0);
+    expect(progressAt(p.mainEnd, p.mainStart, p.mainEnd)).toBe(1);
+    expect(progressAt(p.mainEnd + 3, p.mainStart, p.mainEnd)).toBe(1);
+    const mid = progressAt((p.mainStart + p.mainEnd) / 2, p.mainStart, p.mainEnd);
+    expect(mid).toBeGreaterThan(0.3);
+    expect(mid).toBeLessThan(0.7);
+  });
+});
+
+describe('clockErrors', () => {
+  it('passes every stocked clock sim', () => {
+    for (const f of readdirSync('sims').filter((x) => /^\d+-.*\.json$/.test(x))) {
+      const s = JSON.parse(readFileSync(`sims/${f}`, 'utf8')) as { kind: string };
+      if (s.kind === 'clock') expect(clockErrors(s as ClockScript), f).toEqual([]);
+    }
+  });
+
+  it('needs sources and dots that fit the map', () => {
+    const bad: ClockScript = {
+      ...births,
+      sources: ['하나'],
+      per: 10,
+    };
+    const errs = clockErrors(bad, 4000);
+    expect(errs.some((e) => e.includes('출처'))).toBe(true);
+    expect(errs.some((e) => e.includes('점'))).toBe(true);
+  });
+});

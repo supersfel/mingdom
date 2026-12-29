@@ -58,7 +58,7 @@ describe('simErrors', () => {
   it('passes every stocked sim', () => {
     for (const f of readdirSync('sims').filter((x) => x.endsWith('.json'))) {
       const s = JSON.parse(readFileSync(`sims/${f}`, 'utf8')) as SimScript;
-      expect(simErrors(s), f).toEqual([]);
+      if (s.kind === 'sim') expect(simErrors(s), f).toEqual([]);
     }
   });
 

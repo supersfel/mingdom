@@ -6,10 +6,11 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { padWav } from '../sim-music.ts';
 import { planSim, simErrors, type SimScript } from '../sim.ts';
+import { clockErrors, planClock, type ClockScript } from '../clock.ts';
 import { SFX, toneWav } from '../sfx.ts';
 import { render } from './render.ts';
 
-export function simDescription(s: SimScript): string {
+export function simDescription(s: SimScript | ClockScript): string {
   return [
     s.title,
     '',
@@ -27,19 +28,20 @@ export function simDescription(s: SimScript): string {
 
 if (process.argv[1]?.endsWith('sim-make.ts')) {
   const file = process.argv[2] ?? 'sims/0001-ramen.json';
-  const script = JSON.parse(await readFile(file, 'utf8')) as SimScript;
-  const errs = simErrors(script);
+  const script = JSON.parse(await readFile(file, 'utf8')) as SimScript | ClockScript;
+  const clock = script.kind === 'clock';
+  const errs = clock ? clockErrors(script) : simErrors(script);
   if (errs.length) throw new Error(`대본 오류: ${errs.join(' / ')}`);
   const dir = resolve(process.argv[3] ?? `out/sim-${file.replace(/\W+/g, '-')}`);
   await mkdir(dir, { recursive: true });
-  const plan = planSim(script);
-  await writeFile(join(dir, 'sim-pad.wav'), padWav(plan.total));
+  const total = clock ? planClock(script).total : planSim(script).total;
+  await writeFile(join(dir, 'sim-pad.wav'), padWav(total));
   await writeFile(join(dir, 'sfx-tick.wav'), toneWav(SFX.tick));
   await writeFile(join(dir, 'description.txt'), simDescription(script));
   const out = join(dir, 'reel.mp4');
-  await render('Sim', out, { script, sound: true }, dir, {
+  await render(clock ? 'Clock' : 'Sim', out, { script, sound: true }, dir, {
     file: join(dir, 'thumb.jpg'),
-    at: plan.climbStart + 20,
+    at: clock ? 22 : 22,
   });
   console.log(out);
 }
