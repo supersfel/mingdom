@@ -27,6 +27,7 @@ W=/c/dev/mingdom-autopilot
 [ -d $W ] || git -C /c/dev/mingdom worktree add --detach $W origin/main
 cd $W && git fetch -q origin
 pnpm install --frozen-lockfile >/dev/null
+(cd apps/reels && pnpm -s out:clean)   # 옛 렌더 청소 (#993). 39GB까지 쌓인 적이 있다
 ```
 
 - **겹침 방지**: `$W/.autopilot.lock`이 있고 3시간이 안 됐으면 다른 바퀴가 도는 중이다 → 일지에 "건너뜀"만 남기고 끝낸다. 아니면 지금 시각을 써 넣고, 끝날 때 지운다. (1시간마다 돌아 겹치기 쉽다. 건너뜀은 정상이다)
