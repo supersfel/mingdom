@@ -40,4 +40,11 @@ describe('linkProblem', () => {
     expect(at(503)).toMatch(/^직접 보기.*503/);
     expect(at(null)).toMatch(/^직접 보기.*응답 없음/);
   });
+
+  it('does not call a page gone when the whole site answers 404 (#1026)', () => {
+    const gone = { status: 404, finalUrl: url };
+    expect(linkProblem(url, gone, 404)).toMatch(/^직접 보기.*사이트 전체/);
+    expect(linkProblem(url, gone, 200)).toMatch(/^바꾸기.*404/);
+    expect(linkProblem(url, gone, null)).toMatch(/^바꾸기.*404/);
+  });
 });

@@ -4,7 +4,7 @@
  *   pnpm --filter reels long:links [long/<file>.json …]
  */
 import { readdir, readFile } from 'node:fs/promises';
-import { linkProblem, type Opened } from '../long/links.ts';
+import { isGone, linkProblem, type Opened } from '../long/links.ts';
 import type { LongScript } from '../long/long.ts';
 
 const AT_ONCE = 8;
@@ -47,7 +47,9 @@ const problems: string[] = [];
 await Promise.all(
   Array.from({ length: AT_ONCE }, async () => {
     for (let url = queue.pop(); url; url = queue.pop()) {
-      const p = linkProblem(url, await open(url));
+      const got = await open(url);
+      const home = isGone(got.status) ? (await open(new URL('/', url).href)).status : null;
+      const p = linkProblem(url, got, home);
       if (p) problems.push(`${p}\n  ${url}\n  ${usedBy.get(url)!.join(', ')}`);
     }
   }),
