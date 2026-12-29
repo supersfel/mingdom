@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isHistory, odds, oddsLine, sameChannel } from './topic-odds.ts';
+import { examples, isHistory, odds, oddsLine, sameChannel } from './topic-odds.ts';
 
 const v = (channelId: string, title: string, views: number) => ({ channelId, title, views });
 
@@ -54,5 +54,22 @@ describe('sameChannel (#971)', () => {
       up: 0,
       down: 0,
     });
+  });
+});
+
+describe('examples (#1008): a word can mean something else, so show what was counted', () => {
+  const all = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => v('a', `정전 ${n}`, n * 100));
+  it('gives the most watched titles and the ones around the median', () => {
+    const { top, middle } = examples([...all, v('a', '다른 이야기', 9_999)], '정전');
+    expect(top.map((x) => x.views)).toEqual([900, 800, 700]);
+    expect(middle.map((x) => x.views)).toEqual([600, 500, 400]);
+  });
+  it('never lists a video twice when there are few', () => {
+    const { top, middle } = examples(all.slice(0, 4), '정전');
+    expect(top.map((x) => x.views)).toEqual([400, 300, 200]);
+    expect(middle.map((x) => x.views)).toEqual([100]);
+  });
+  it('is empty when nothing matched', () => {
+    expect(examples(all, '없음')).toEqual({ top: [], middle: [] });
   });
 });

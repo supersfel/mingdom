@@ -38,6 +38,21 @@ export const oddsLine = (name: string, o: Odds): string =>
     : `${name}: ${o.count}편(${o.channels}채널) · 중앙값 ${Math.round(o.median).toLocaleString('en-US')}회 · ` +
       `1만 회 넘음 ${Math.round((100 * o.hits) / o.count)}%${o.count < FEW ? ' (편이 적어 참고만)' : ''}`;
 
+const SHOWN = 3;
+
+/**
+ * Titles behind a word's numbers: the most watched, and the ones around the median. Matching is by
+ * letters only, so "정전" also counts 휴전 stories; the titles show whether the number can be used.
+ */
+export function examples(
+  videos: OddsVideo[],
+  word: string,
+): { top: OddsVideo[]; middle: OddsVideo[] } {
+  const on = videos.filter((v) => v.title.includes(word)).sort((a, b) => b.views - a.views);
+  const from = Math.max(SHOWN, Math.floor((on.length - SHOWN) / 2));
+  return { top: on.slice(0, SHOWN), middle: on.slice(from, from + SHOWN) };
+}
+
 const HISTORY = /실제|기록|실화|역사|실존|삼국사기|삼국유사|고려사|실록/;
 /** Footage and talk about the show itself: big numbers we cannot get, as we use no scenes (#973). */
 const SHOW = /선공개|리뷰|하이라이트|몰아보기|클립|명장면|반응/;
