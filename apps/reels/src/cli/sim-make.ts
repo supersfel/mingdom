@@ -10,6 +10,7 @@ import { planSim, simErrors, type SimScript } from '../sim.ts';
 import { clockErrors, planClock, type ClockScript } from '../clock.ts';
 import { simCaption } from '../release.ts';
 import { SFX, toneWav } from '../sfx.ts';
+import { withLoudness } from './bed.ts';
 import { render, stills } from './render.ts';
 import sharp from 'sharp';
 
@@ -36,6 +37,7 @@ export async function renderSim(
   const thumb = join(dir, 'thumb.jpg');
   const id = script.kind === 'clock' ? 'Clock' : 'Sim';
   await render(id, out, { script, sound: true }, dir, { file: thumb, at: 22 });
+  await withLoudness(out);
   return { out, thumb, seconds };
 }
 
