@@ -1,0 +1,180 @@
+{
+  "format": "life",
+  "title": "뗏목 하나로 133일을 버틴 선원, 구조된 뒤 한 말",
+  "who": "뗏목 위의 푼 림 (미 해군 훈련 자료용 재연)",
+  "hook": {
+    "text": "뗏목 하나로 바다에서 133일을 버텼다",
+    "highlight": "133일",
+    "photo": "File:Poom i jego tratwa.jpg",
+    "who": "뗏목 위의 푼 림 (미 해군 훈련 자료용 재연)"
+  },
+  "lines": [
+    {
+      "say": "어뢰를 맞은 배가, 이 분 만에 가라앉습니다.",
+      "show": "어뢰를 맞고 2분 만에 가라앉은 배",
+      "mark": "2분",
+      "photo": "File:Atlantic convoy underway c1942.jpg",
+      "who": "자료 사진 · 1942년쯤 대서양의 수송선",
+      "cuts": [
+        {
+          "photo": "File:Allied convoy underway in the Atlantic Ocean near Iceland, circa in 1942 (80-G-72409).jpg",
+          "who": "자료 사진 · 1942년 대서양"
+        }
+      ]
+    },
+    {
+      "say": "살아남은 건, 스물네 살 식당 선원 한 명이었죠.",
+      "show": "살아남은 건 스물네 살 식당 선원 한 명",
+      "mark": "한 명",
+      "photo": "File:80-G-42356 (27048304586).jpg",
+      "who": "푼 림 (1943년)",
+      "focus": "88% 15%",
+      "zoom": 2.2
+    },
+    {
+      "say": "그는 이 미터 반짜리, 나무 뗏목에 오릅니다.",
+      "show": "2.5m짜리 나무 뗏목",
+      "mark": "나무 뗏목",
+      "photo": "File:Poom i jego tratwa.jpg",
+      "who": "뗏목 위의 푼 림 (미 해군 훈련 자료용 재연)",
+      "focus": "50% 90%",
+      "zoom": 1.5,
+      "cuts": [
+        {
+          "photo": "File:Frederikssund, Denmark (Unsplash).jpg",
+          "who": "자료 사진 · 바다"
+        }
+      ]
+    },
+    {
+      "say": "먹을 것은 오십오 일 만에 바닥났습니다.",
+      "show": "식량은 55일 만에 바닥났습니다",
+      "mark": "55일",
+      "photo": "File:Poom i jego tratwa.jpg",
+      "who": "뗏목 위의 푼 림 (미 해군 훈련 자료용 재연)",
+      "focus": "50% 70%",
+      "zoom": 2.4
+    },
+    {
+      "say": "그는 손전등을 뜯어, 용수철로 낚싯바늘을 만듭니다.",
+      "show": "손전등 용수철로 만든 낚싯바늘",
+      "mark": "낚싯바늘",
+      "photo": "File:80-G-42356 (27048304586).jpg",
+      "who": "낚싯바늘 만든 법을 보여 주는 푼 림 (1943년)",
+      "focus": "62% 85%",
+      "zoom": 2.4,
+      "cuts": [
+        {
+          "photo": "File:80-G-42356 (27048304586).jpg",
+          "who": "낚싯바늘 만든 법을 보여 주는 푼 림 (1943년)"
+        }
+      ]
+    },
+    {
+      "say": "빗물을 받아 마시고, 갈매기를 잡아먹었죠.",
+      "show": "빗물을 마시고 갈매기를 잡았습니다",
+      "mark": "빗물",
+      "photo": "File:Rain droplets.jpg",
+      "who": "자료 사진 · 빗방울",
+      "cuts": [
+        {
+          "photo": "File:Here comes rain again.jpg",
+          "who": "자료 사진 · 빗방울"
+        }
+      ]
+    },
+    {
+      "say": "상어까지, 뗏목 위로 끌어 올립니다.",
+      "show": "상어까지 뗏목 위로",
+      "mark": "상어",
+      "photo": "File:Requin océanique (Carcharhinus longimanus) sous DCP dérivant (Ifremer 00577-68942 - 27930).jpg",
+      "who": "자료 사진 · 대양의 상어",
+      "cuts": [
+        {
+          "photo": "File:Requin océanique (Carcharhinus longimanus) sous DCP dérivant (Ifremer 00577-68942 - 27929).jpg",
+          "who": "자료 사진 · 대양의 상어"
+        }
+      ]
+    },
+    {
+      "say": "지나가던 배는, 그를 보고도 그냥 갔습니다.",
+      "show": "배는 그를 보고도 그냥 갔습니다",
+      "mark": "그냥 갔습니다",
+      "photo": "File:Convoy001.jpg",
+      "who": "자료 사진 · 2차 대전 때 대서양의 화물선"
+    },
+    {
+      "say": "비행기도 그를 봤지만, 폭풍이 뗏목을 밀어냈죠.",
+      "show": "비행기가 본 뒤엔 폭풍이 왔습니다",
+      "mark": "폭풍",
+      "photo": "File:Carneiros com chuva - panoramio.jpg",
+      "who": "자료 사진 · 브라질 바다의 비구름",
+      "cuts": [
+        {
+          "photo": "File:Poom i jego tratwa.jpg",
+          "who": "뗏목 위의 푼 림 (미 해군 훈련 자료용 재연)",
+          "focus": "50% 100%",
+          "zoom": 1.9
+        }
+      ]
+    },
+    {
+      "say": "날짜 세기를 그만두고, 보름달을 셌습니다.",
+      "show": "날짜 대신 보름달을 셌습니다",
+      "mark": "보름달",
+      "photo": "File:Belt-of-venus.jpg",
+      "who": "자료 사진 · 달"
+    },
+    {
+      "say": "백서른셋째 날, 브라질 어부들이 그를 발견합니다.",
+      "show": "133일째, 브라질 어부들이 발견",
+      "mark": "브라질 어부들",
+      "photo": "File:Jangadas ao mar (12078281536).jpg",
+      "who": "자료 사진 · 브라질의 고기잡이배",
+      "cuts": [
+        {
+          "photo": "File:Jangada solitária em mar cinza (12371406515).jpg",
+          "who": "자료 사진 · 브라질의 고기잡이배"
+        }
+      ]
+    },
+    {
+      "say": "사흘 뒤, 그는 제 발로 땅을 밟았습니다.",
+      "show": "사흘 뒤, 제 발로 땅을 밟았습니다",
+      "mark": "제 발로",
+      "photo": "File:80-G-42356 (27048304586).jpg",
+      "who": "푼 림 (1943년)",
+      "focus": "90% 10%",
+      "zoom": 2.6
+    }
+  ],
+  "take": {
+    "say": "저는 이 기록보다, 그의 대답이 더 오래 남았습니다.",
+    "show": "기록보다 오래 남은 대답"
+  },
+  "outro": {
+    "say": "아무도 이 기록을, 깰 일이 없기를 바랍니다.",
+    "show": "\"아무도 이 기록을 깰 일이 없기를\""
+  },
+  "ask": "여러분이라면 뗏목 위에서 무엇을 가장 먼저 하셨을까요?",
+  "facts": [
+    {
+      "claim": "1942년 11월 23일 침몰한 벤로몬드호의 유일한 생존자, 1918년생, 약 2분 만에 침몰, 2.4m 나무 뗏목, 빗물·바닷새·상어, 지나간 화물선, 순찰기 뒤의 폭풍, 보름달 세기, 1943년 4월 5일 브라질 어부들이 구조, 사흘 뒤 벨렝에 내릴 때 걸을 수 있었음",
+      "url": "https://en.wikipedia.org/wiki/Poon_Lim"
+    },
+    {
+      "claim": "133일, 손전등 부품으로 만든 낚싯바늘, 상어를 잡음, 그를 지나친 화물선, 순찰기와 폭풍, 혼자 걸어서 배에서 내림, \"I hope no one will ever have to break that record\"",
+      "url": "https://www.todayifoundout.com/?p=38039"
+    },
+    {
+      "claim": "미 해군 1943년 7월 21일 사진 설명: 전등 용수철로 낚싯바늘을 만든 법을 제독에게 보여 줌, 식량 55일분, 그 뒤 물고기와 새로 버팀",
+      "url": "https://commons.wikimedia.org/wiki/File:80-G-42356_(27048304586).jpg"
+    },
+    {
+      "claim": "133일 표류하고 브라질 어부들이 구조, 다른 생존자는 끝내 못 찾음",
+      "url": "https://maritimequest.com/daily_event_archive/2006/nov/23_poon_lim.htm"
+    }
+  ],
+  "sources": ["미 해군·미국 국립문서보관소", "영문 위키백과", "TodayIFoundOut", "MaritimeQuest"],
+  "mood": "calm"
+}
