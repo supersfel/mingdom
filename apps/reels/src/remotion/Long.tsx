@@ -12,7 +12,7 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { cutsOf, mapView } from '../long/cuts.ts';
-import { COVER_BOXES, COVER_TYPE, type LongCover } from '../long/cover.ts';
+import { COVER_BOXES, COVER_TYPE, thumbLayout, type LongCover } from '../long/cover.ts';
 import {
   highlightParts,
   linesOf,
@@ -45,7 +45,7 @@ export interface LongProps {
   photos: Photos;
   /** Region maps by line key (#789), made by long:make before rendering. */
   regions?: Record<string, RegionData>;
-  /** For the thumbnail: no subtitles. */
+  /** For the thumbnail: no subtitles, and the cover's words large and all in. */
   still?: boolean;
   [key: string]: unknown;
 }
@@ -311,20 +311,26 @@ function Opening({
   cover,
   data,
   photo,
+  still,
 }: {
   cover: LongCover;
   data: RegionData | undefined;
   photo: Photos[string] | undefined;
+  still?: boolean | undefined;
 }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { x, y, w, h } = COVER_BOXES[cover.at];
+  const type = still ? thumbLayout(cover) : { ...COVER_TYPE, box: COVER_BOXES[cover.at] };
+  const { x, y, w, h } = type.box;
+  // A short hook ends before the last line is in, so the thumbnail does not wait for it (#1032).
   const pop = (i: number) =>
-    spring({
-      frame: frame - (0.4 + i * OPENING_STEP) * fps,
-      fps,
-      config: { damping: 15, stiffness: 150 },
-    });
+    still
+      ? 1
+      : spring({
+          frame: frame - (0.4 + i * OPENING_STEP) * fps,
+          fps,
+          config: { damping: 15, stiffness: 150 },
+        });
   const top = cover.at === 'top';
   // Growing from the words' side pushes the photo's subject away from them.
   const zoom = 1.25 + (0.015 * frame) / fps;
@@ -381,13 +387,13 @@ function Opening({
           }}
         >
           {cover.big.map((b, i) => (
-            <div key={b} style={{ ...row(i), fontSize: COVER_TYPE.big, color: i ? '#fff' : GOLD }}>
+            <div key={b} style={{ ...row(i), fontSize: type.big, color: i ? '#fff' : GOLD }}>
               {b}
             </div>
           ))}
         </div>
         {cover.small && (
-          <div style={{ ...row(cover.big.length), fontSize: COVER_TYPE.small, color: '#fff' }}>
+          <div style={{ ...row(cover.big.length), fontSize: type.small, color: '#fff' }}>
             {cover.small}
           </div>
         )}
@@ -699,7 +705,12 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
             )}
             {chapter && <ChapterCard index={+chapter[1]!} title={l.text} />}
             {l.key === 'hook' && script.cover && opened && (
-              <Opening cover={script.cover} data={regions?.hook} photo={photos.cover} />
+              <Opening
+                cover={script.cover}
+                data={regions?.hook}
+                photo={photos.cover}
+                still={still}
+              />
             )}
             {l.key === 'hook' && !(script.cover && opened) && (
               <AbsoluteFill
