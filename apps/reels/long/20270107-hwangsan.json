@@ -120,7 +120,7 @@
           "say": "오늘 싸움에서, 온 군대의 표적이 될 수 있겠느냐?",
           "image": "File:Warrior three kingdoms of korea.jpg",
           "where": "삼국 시대 무사 모형",
-          "at": "50% 20%",
+          "at": "50% 0%",
           "cuts": [
             {
               "image": "File:Goguryeo collections in Jilin Provincial Museum 5.jpg",
@@ -625,7 +625,7 @@
           "say": "먼저 나선 사람은 김유신의 동생, 장군 흠순이었습니다. 그가 아들 반굴을 부릅니다.",
           "image": "File:Warrior three kingdoms of korea.jpg",
           "where": "삼국 시대 무사 모형",
-          "at": "50% 20%",
+          "at": "50% 0%",
           "cuts": [
             {
               "image": "File:Three kingdom swords.jpg",
