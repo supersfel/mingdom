@@ -187,6 +187,24 @@ describe('analyzeVideos', () => {
     expect(text).toMatch(/원인 모를 것 1개: 「혼자 올린 것」.*스튜디오/);
     expect(text).not.toMatch(/「붙여 올린 것」.*스튜디오/);
   });
+  it('names a reel still at 0 views six hours after upload, before the day is over (#992)', () => {
+    const now = new Date('2026-12-29T06:00:00Z');
+    const at = (h: number) => new Date(now.getTime() - h * 3_600_000).toISOString();
+    const early = (over: Partial<VideoPerf>) =>
+      analyzeVideos(
+        [video({ ageDays: 0, title: '아침 편', views: 0, ...over })],
+        now,
+      ).findings.filter((f) => f.includes('6시간'));
+    expect(early({ uploadedAt: at(6) })).toEqual([
+      '올린 지 6시간이 넘도록 조회 0회예요: 「아침 편」. 전날 올린 쇼츠 수를 먼저 봐요 (#988).',
+    ]);
+    expect(early({ uploadedAt: at(5.9) })).toEqual([]);
+    expect(early({ uploadedAt: at(7), views: 1 })).toEqual([]);
+    expect(early({})).toEqual([]);
+    // From a day on the ordinary unserved finding covers it, so it is not said twice.
+    expect(early({ uploadedAt: at(30), ageDays: 1 })).toEqual([]);
+  });
+
   it('asks for no studio check when every unserved reel was uploaded back to back', () => {
     const vids = [
       ...[1, 2, 3].map((i) => video({ id: `c${i}`, format: 'card', views: 900 })),

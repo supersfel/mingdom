@@ -203,7 +203,10 @@ function uploadedNextToAnother(v: VideoPerf, all: VideoPerf[]): boolean {
   });
 }
 
-export function analyzeVideos(videos: VideoPerf[]): Analysis {
+/** A reel usually has dozens of views within two hours; none at all by now is worth a look (#992). */
+const ZERO_VIEW_MS = 6 * 3_600_000;
+
+export function analyzeVideos(videos: VideoPerf[], now = new Date()): Analysis {
   const limit = unservedLimit(videos);
   const isUnserved = (v: VideoPerf) => v.ageDays >= 1 && v.views <= limit;
   const unserved = videos.filter(isUnserved);
@@ -238,6 +241,16 @@ export function analyzeVideos(videos: VideoPerf[]): Analysis {
       `노출이 안 된 영상 ${unserved.length}개 (하루 넘게 조회 ${limit} 이하, 비교에서는 뺐어요): ${parts.join(' · ')}.`,
     );
   }
+  const zero = videos.filter(
+    (v) =>
+      v.ageDays < 1 &&
+      v.views === 0 &&
+      now.getTime() - Date.parse(v.uploadedAt ?? '') >= ZERO_VIEW_MS,
+  );
+  if (zero.length)
+    findings.push(
+      `올린 지 6시간이 넘도록 조회 0회예요: ${zero.map((v) => `「${v.title}」`).join(', ')}. 전날 올린 쇼츠 수를 먼저 봐요 (#988).`,
+    );
   if (mature.length < MIN_SAMPLE) {
     findings.push(
       `아직 ${MATURE_DAYS}일 지난 영상이 ${mature.length}개라 판단하기 일러요 (최소 ${MIN_SAMPLE}개). 주기·형식은 그대로 두고 데이터를 모아요.`,

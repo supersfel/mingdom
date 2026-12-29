@@ -170,7 +170,7 @@ const channel: ChannelMetrics = liveChannel(
   videos,
 );
 
-const analysis = analyzeVideos(videos);
+const analysis = analyzeVideos(videos, now);
 const ypp = yppGates(today).map((g) => yppProgress(channel, g));
 const strategy = await strategyToUpdate();
 
