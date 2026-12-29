@@ -165,6 +165,7 @@
           "say": "오늘은 사라진 왕을 찾아갑니다. 가는 길에 포로의 얼굴에 침을 뱉는 왕자를 만나고,",
           "image": "File:Warrior three kingdoms of korea.jpg",
           "where": "자료 사진 · 삼국 시대 무사",
+          "at": "50% 0%",
           "cuts": [
             {
               "image": "File:Goguryeo armor.jpg",
@@ -273,7 +274,8 @@
           "cuts": [
             {
               "image": "File:Warrior three kingdoms of korea.jpg",
-              "where": "자료 사진 · 삼국 시대 무사"
+              "where": "자료 사진 · 삼국 시대 무사",
+              "at": "50% 0%"
             }
           ]
         },
