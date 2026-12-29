@@ -50,18 +50,46 @@ function pill(size: number, color = '#fff', bg = 'rgba(8,12,24,0.78)'): React.CS
 
 /** Sky by altitude (log10 of metres): day sky → deep blue → space. */
 const skyTop = (lg: number) =>
-  interpolateColors(lg, [-1, 2, 3.6, 4.6, 5.3, 6], ['#8fc8ff', '#6fb2f5', '#3d7fd6', '#173a7a', '#060b1e', '#02030a']);
+  interpolateColors(
+    lg,
+    [-1, 2, 3.6, 4.6, 5.3, 6],
+    ['#8fc8ff', '#6fb2f5', '#3d7fd6', '#173a7a', '#060b1e', '#02030a'],
+  );
 const skyBottom = (lg: number) =>
-  interpolateColors(lg, [-1, 2, 3.6, 4.6, 5.3, 6], ['#d9efff', '#b4dcff', '#7fb6ef', '#2d5ca8', '#0b1636', '#03050f']);
+  interpolateColors(
+    lg,
+    [-1, 2, 3.6, 4.6, 5.3, 6],
+    ['#d9efff', '#b4dcff', '#7fb6ef', '#2d5ca8', '#0b1636', '#03050f'],
+  );
 
-function Landmark({ stop, y, passed, pop, flip }: { stop: SimStop; y: number; passed: boolean; pop: number; flip: boolean }) {
+function Landmark({
+  stop,
+  y,
+  passed,
+  pop,
+  flip,
+}: {
+  stop: SimStop;
+  y: number;
+  passed: boolean;
+  pop: number;
+  flip: boolean;
+}) {
   if (y < -200 || y > H + 220) return null;
   const color = passed ? YELLOW : 'rgba(255,255,255,0.85)';
   // Under the pinned question the landmark fades out, so the two never overlap.
   const fade = interpolate(y, [330, 470], [0, 1], clamp);
   return (
     <div style={{ opacity: fade }}>
-      <div style={{ position: 'absolute', [flip ? 'right' : 'left']: 60, top: y - 170, width: 190, height: 170 }}>
+      <div
+        style={{
+          position: 'absolute',
+          [flip ? 'right' : 'left']: 60,
+          top: y - 170,
+          width: 190,
+          height: 170,
+        }}
+      >
         <Icon kind={iconOf(stop)} />
       </div>
       <div
@@ -91,7 +119,16 @@ function Landmark({ stop, y, passed, pop, flip }: { stop: SimStop; y: number; pa
   );
 }
 
-type IconKind = 'person' | 'building' | 'tower' | 'mountain' | 'plane' | 'space' | 'station' | 'satellite' | 'moon';
+type IconKind =
+  | 'person'
+  | 'building'
+  | 'tower'
+  | 'mountain'
+  | 'plane'
+  | 'space'
+  | 'station'
+  | 'satellite'
+  | 'moon';
 
 export function iconOf(stop: SimStop): IconKind {
   if (stop.icon) return stop.icon as IconKind;
@@ -115,55 +152,153 @@ function Icon({ kind }: { kind: IconKind }) {
       return (
         <svg {...box}>
           <circle cx={95} cy={38} r={22} fill="#ffe0bd" stroke="#5a3a22" strokeWidth={4} />
-          <path d="M60 170 L66 92 Q95 70 124 92 L130 170 Z" fill="#3e7bd6" stroke="#1d3d70" strokeWidth={4} />
+          <path
+            d="M60 170 L66 92 Q95 70 124 92 L130 170 Z"
+            fill="#3e7bd6"
+            stroke="#1d3d70"
+            strokeWidth={4}
+          />
         </svg>
       );
     case 'building':
       return (
         <svg {...box}>
-          <path d="M55 170 L70 20 L120 20 L135 170 Z" fill="#f2c14e" stroke="#7a5a14" strokeWidth={4} />
+          <path
+            d="M55 170 L70 20 L120 20 L135 170 Z"
+            fill="#f2c14e"
+            stroke="#7a5a14"
+            strokeWidth={4}
+          />
           {Array.from({ length: 7 }, (_, i) => (
-            <rect key={i} x={78} y={34 + i * 19} width={34} height={8} rx={2} fill="#fff6d8" opacity={0.9} />
+            <rect
+              key={i}
+              x={78}
+              y={34 + i * 19}
+              width={34}
+              height={8}
+              rx={2}
+              fill="#fff6d8"
+              opacity={0.9}
+            />
           ))}
         </svg>
       );
     case 'tower':
       return (
         <svg {...box}>
-          <path d="M70 170 Q82 70 95 2 Q108 70 120 170 Z" fill="#cfd8e3" stroke="#4a5868" strokeWidth={4} />
-          <path d="M83 120 L107 120 M86 80 L104 80 M89 45 L101 45" stroke="#4a5868" strokeWidth={4} />
+          <path
+            d="M70 170 Q82 70 95 2 Q108 70 120 170 Z"
+            fill="#cfd8e3"
+            stroke="#4a5868"
+            strokeWidth={4}
+          />
+          <path
+            d="M83 120 L107 120 M86 80 L104 80 M89 45 L101 45"
+            stroke="#4a5868"
+            strokeWidth={4}
+          />
         </svg>
       );
     case 'mountain':
       return (
         <svg {...box}>
-          <path d="M0 170 L80 20 L120 80 L140 55 L190 170 Z" fill="#6d7f8f" stroke="#2f3a44" strokeWidth={4} />
+          <path
+            d="M0 170 L80 20 L120 80 L140 55 L190 170 Z"
+            fill="#6d7f8f"
+            stroke="#2f3a44"
+            strokeWidth={4}
+          />
           <path d="M58 60 L80 20 L100 52 L88 48 L78 62 Z" fill="#fff" />
         </svg>
       );
     case 'plane':
       return (
         <svg {...box}>
-          <path d="M10 112 L150 98 Q182 96 182 108 Q182 120 150 120 L10 124 Z" fill="#fff" stroke="#3a4a5c" strokeWidth={4} />
-          <path d="M80 110 L120 60 L134 60 L112 112 Z M86 118 L118 150 L130 150 L110 118 Z M20 112 L14 82 L28 82 L42 110 Z" fill="#e5ecf4" stroke="#3a4a5c" strokeWidth={4} />
+          <path
+            d="M10 112 L150 98 Q182 96 182 108 Q182 120 150 120 L10 124 Z"
+            fill="#fff"
+            stroke="#3a4a5c"
+            strokeWidth={4}
+          />
+          <path
+            d="M80 110 L120 60 L134 60 L112 112 Z M86 118 L118 150 L130 150 L110 118 Z M20 112 L14 82 L28 82 L42 110 Z"
+            fill="#e5ecf4"
+            stroke="#3a4a5c"
+            strokeWidth={4}
+          />
         </svg>
       );
     case 'station':
       return (
         <svg {...box}>
-          <rect x={80} y={70} width={30} height={60} rx={6} fill="#dfe6ee" stroke="#3a4a5c" strokeWidth={4} />
-          <rect x={10} y={84} width={64} height={32} fill="#2f5fb3" stroke="#1b2f55" strokeWidth={4} />
-          <rect x={116} y={84} width={64} height={32} fill="#2f5fb3" stroke="#1b2f55" strokeWidth={4} />
+          <rect
+            x={80}
+            y={70}
+            width={30}
+            height={60}
+            rx={6}
+            fill="#dfe6ee"
+            stroke="#3a4a5c"
+            strokeWidth={4}
+          />
+          <rect
+            x={10}
+            y={84}
+            width={64}
+            height={32}
+            fill="#2f5fb3"
+            stroke="#1b2f55"
+            strokeWidth={4}
+          />
+          <rect
+            x={116}
+            y={84}
+            width={64}
+            height={32}
+            fill="#2f5fb3"
+            stroke="#1b2f55"
+            strokeWidth={4}
+          />
           <path d="M74 100 L116 100" stroke="#3a4a5c" strokeWidth={6} />
         </svg>
       );
     case 'satellite':
       return (
         <svg {...box}>
-          <rect x={78} y={74} width={34} height={40} rx={4} fill="#f2c14e" stroke="#6b5212" strokeWidth={4} />
-          <rect x={20} y={82} width={52} height={24} fill="#2f5fb3" stroke="#1b2f55" strokeWidth={4} />
-          <rect x={118} y={82} width={52} height={24} fill="#2f5fb3" stroke="#1b2f55" strokeWidth={4} />
-          <path d="M95 74 L95 50 M84 46 Q95 34 106 46" stroke="#cfd8e3" strokeWidth={4} fill="none" />
+          <rect
+            x={78}
+            y={74}
+            width={34}
+            height={40}
+            rx={4}
+            fill="#f2c14e"
+            stroke="#6b5212"
+            strokeWidth={4}
+          />
+          <rect
+            x={20}
+            y={82}
+            width={52}
+            height={24}
+            fill="#2f5fb3"
+            stroke="#1b2f55"
+            strokeWidth={4}
+          />
+          <rect
+            x={118}
+            y={82}
+            width={52}
+            height={24}
+            fill="#2f5fb3"
+            stroke="#1b2f55"
+            strokeWidth={4}
+          />
+          <path
+            d="M95 74 L95 50 M84 46 Q95 34 106 46"
+            stroke="#cfd8e3"
+            strokeWidth={4}
+            fill="none"
+          />
         </svg>
       );
     case 'moon':
@@ -178,7 +313,12 @@ function Icon({ kind }: { kind: IconKind }) {
     default:
       return (
         <svg {...box}>
-          <path d="M95 10 Q125 50 120 120 L70 120 Q65 50 95 10 Z" fill="#f4f6fa" stroke="#3a4a5c" strokeWidth={4} />
+          <path
+            d="M95 10 Q125 50 120 120 L70 120 Q65 50 95 10 Z"
+            fill="#f4f6fa"
+            stroke="#3a4a5c"
+            strokeWidth={4}
+          />
           <path d="M70 120 L55 150 L75 140 Z M120 120 L135 150 L115 140 Z" fill="#d8432f" />
           <path d="M82 124 Q95 170 108 124 Z" fill="#ffb03b" />
           <circle cx={95} cy={64} r={12} fill="#7fb6ef" stroke="#3a4a5c" strokeWidth={4} />
@@ -211,7 +351,8 @@ function Clouds({ yOf }: { yOf: (h: number) => number }) {
               width: c.w,
               height: c.w * 0.36,
               borderRadius: c.w,
-              background: 'radial-gradient(ellipse at 50% 60%, rgba(255,255,255,0.95), rgba(255,255,255,0.55) 55%, rgba(255,255,255,0) 72%)',
+              background:
+                'radial-gradient(ellipse at 50% 60%, rgba(255,255,255,0.95), rgba(255,255,255,0.55) 55%, rgba(255,255,255,0) 72%)',
             }}
           />
         );
@@ -221,7 +362,19 @@ function Clouds({ yOf }: { yOf: (h: number) => number }) {
 }
 
 /** The stack: bag lines low down, a solid warm column higher up, a crimped bag on top. */
-function Stack({ yTop, yGround, lgTop, size, s }: { yTop: number; yGround: number; lgTop: number; size: number; s: number }) {
+function Stack({
+  yTop,
+  yGround,
+  lgTop,
+  size,
+  s,
+}: {
+  yTop: number;
+  yGround: number;
+  lgTop: number;
+  size: number;
+  s: number;
+}) {
   const width = 230;
   const top = Math.max(-40, yTop);
   const bottom = Math.min(H + 40, yGround);
@@ -265,7 +418,12 @@ function Stack({ yTop, yGround, lgTop, size, s }: { yTop: number; yGround: numbe
       ))}
       {/* the crimped top bag */}
       <svg
-        style={{ position: 'absolute', left: CX - width / 2 - 10, top: yTop - 46, scale: String(s) }}
+        style={{
+          position: 'absolute',
+          left: CX - width / 2 - 10,
+          top: yTop - 46,
+          scale: String(s),
+        }}
         width={width + 20}
         height={56}
         viewBox={`0 0 ${width + 20} 56`}
@@ -297,7 +455,8 @@ function Earth({ lg }: { lg: number }) {
         height: r * 2,
         borderRadius: '50%',
         opacity: show,
-        background: 'radial-gradient(circle at 40% 30%, #6fc3ff, #2c7fd0 45%, #164c8f 70%, #0b2a55)',
+        background:
+          'radial-gradient(circle at 40% 30%, #6fc3ff, #2c7fd0 45%, #164c8f 70%, #0b2a55)',
         boxShadow: `0 0 ${r * 0.08}px ${r * 0.03}px rgba(120,200,255,0.55)`,
       }}
     />
@@ -344,7 +503,12 @@ export function Sim({ script, sound = true }: SimProps) {
   const toast = reached ? interpolate(t - reached.at, [0, 0.15, 1.1, 1.4], [0, 1, 1, 0], clamp) : 0;
 
   const intro = interpolate(t, [0, 0.6], [0, 1], clamp);
-  const drop = spring({ frame, fps, config: { damping: 12, stiffness: 120 }, durationInFrames: 20 });
+  const drop = spring({
+    frame,
+    fps,
+    config: { damping: 12, stiffness: 120 },
+    durationInFrames: 20,
+  });
   const finale = interpolate(t, [p.climbEnd + 0.2, p.climbEnd + 0.8], [0, 1], clamp);
   const finaleOut = interpolate(t, [p.finaleEnd - 0.3, p.finaleEnd], [1, 0], clamp);
   const twistQ = interpolate(t, [p.finaleEnd, p.finaleEnd + 0.5], [0, 1], clamp);
@@ -357,7 +521,12 @@ export function Sim({ script, sound = true }: SimProps) {
     .map((k) => k.t);
 
   return (
-    <AbsoluteFill style={{ background: `linear-gradient(${skyTop(lgTop)}, ${skyBottom(lgTop)})`, overflow: 'hidden' }}>
+    <AbsoluteFill
+      style={{
+        background: `linear-gradient(${skyTop(lgTop)}, ${skyBottom(lgTop)})`,
+        overflow: 'hidden',
+      }}
+    >
       {STARS.map((s, i) => (
         <div
           key={i}
@@ -369,7 +538,8 @@ export function Sim({ script, sound = true }: SimProps) {
             height: s.r * 2,
             borderRadius: '50%',
             background: '#fff',
-            opacity: interpolate(lgTop, [4.8, 5.6], [0, 0.9], clamp) * (0.5 + 0.5 * Math.sin(t * 2 + i)),
+            opacity:
+              interpolate(lgTop, [4.8, 5.6], [0, 0.9], clamp) * (0.5 + 0.5 * Math.sin(t * 2 + i)),
           }}
         />
       ))}
@@ -389,29 +559,68 @@ export function Sim({ script, sound = true }: SimProps) {
       {stops.map((st, i) => {
         const at = passedAt(st);
         const pop = at === null ? 0 : interpolate(t - at, [0, 0.12, 0.5], [0, 1, 0], clamp);
-        return <Landmark key={st.label + st.at} stop={st} y={yOf(st.at)} passed={at !== null} pop={pop} flip={i % 2 === 1} />;
+        return (
+          <Landmark
+            key={st.label + st.at}
+            stop={st}
+            y={yOf(st.at)}
+            passed={at !== null}
+            pop={pop}
+            flip={i % 2 === 1}
+          />
+        );
       })}
       <Stack yTop={yOf(top)} yGround={yGround} lgTop={lgTop} size={size} s={t < 1 ? drop : 1} />
 
       {/* pinned question */}
-      <div style={{ position: 'absolute', top: 120, left: 0, right: 0, textAlign: 'center', opacity: intro }}>
+      <div
+        style={{
+          position: 'absolute',
+          top: 120,
+          left: 0,
+          right: 0,
+          textAlign: 'center',
+          opacity: intro,
+        }}
+      >
         <div style={{ ...pill(62), display: 'inline-block', background: 'rgba(8,12,24,0.72)' }}>
           {script.question[0]}
         </div>
         <div style={{ height: 14 }} />
-        <div style={{ ...pill(84, YELLOW), display: 'inline-block', background: 'rgba(8,12,24,0.72)' }}>
+        <div
+          style={{ ...pill(84, YELLOW), display: 'inline-block', background: 'rgba(8,12,24,0.72)' }}
+        >
           {script.question[1]}
         </div>
       </div>
 
       {inTwist && (
-        <div style={{ position: 'absolute', top: 400, left: 0, right: 0, textAlign: 'center', opacity: twistQ, scale: String(0.9 + 0.1 * twistQ) }}>
+        <div
+          style={{
+            position: 'absolute',
+            top: 400,
+            left: 0,
+            right: 0,
+            textAlign: 'center',
+            opacity: twistQ,
+            scale: String(0.9 + 0.1 * twistQ),
+          }}
+        >
           <span style={pill(58, '#1a1300', YELLOW)}>{script.twist.question}</span>
         </div>
       )}
 
       {toast > 0 && t < p.climbEnd + 0.1 + (inTwist ? 100 : 0) && (
-        <div style={{ position: 'absolute', top: inTwist ? 520 : 420, left: 0, right: 0, textAlign: 'center', opacity: toast }}>
+        <div
+          style={{
+            position: 'absolute',
+            top: inTwist ? 520 : 420,
+            left: 0,
+            right: 0,
+            textAlign: 'center',
+            opacity: toast,
+          }}
+        >
           <span style={pill(50)}>{reached!.st.label} 넘었어요</span>
         </div>
       )}
@@ -449,11 +658,26 @@ export function Sim({ script, sound = true }: SimProps) {
 
       {/* climb answer: how far toward the target */}
       {t >= p.climbEnd && t < p.finaleEnd && (
-        <div style={{ position: 'absolute', top: 560, left: 90, right: 90, opacity: finale * finaleOut }}>
+        <div
+          style={{
+            position: 'absolute',
+            top: 560,
+            left: 90,
+            right: 90,
+            opacity: finale * finaleOut,
+          }}
+        >
           <div style={{ textAlign: 'center', marginBottom: 34 }}>
             <span style={pill(64, '#1a1300', YELLOW)}>{script.climb.finale}</span>
           </div>
-          <div style={{ position: 'relative', height: 36, borderRadius: 18, background: 'rgba(255,255,255,0.22)' }}>
+          <div
+            style={{
+              position: 'relative',
+              height: 36,
+              borderRadius: 18,
+              background: 'rgba(255,255,255,0.22)',
+            }}
+          >
             <div
               style={{
                 position: 'absolute',
@@ -477,19 +701,58 @@ export function Sim({ script, sound = true }: SimProps) {
 
       {/* twist answer: the gap to the target */}
       {t >= p.twistEnd && (
-        <div style={{ position: 'absolute', top: 1040, left: 0, right: 0, textAlign: 'center', opacity: twistDone * (1 - ask) }}>
+        <div
+          style={{
+            position: 'absolute',
+            top: 1040,
+            left: 0,
+            right: 0,
+            textAlign: 'center',
+            opacity: twistDone * (1 - ask),
+          }}
+        >
           <span style={pill(60, '#1a1300', YELLOW)}>{script.twist.finale}</span>
         </div>
       )}
 
       {/* the comment question */}
       {t >= p.askStart && (
-        <AbsoluteFill style={{ background: `rgba(4,6,14,${0.72 * ask})`, justifyContent: 'center', alignItems: 'center' }}>
-          <div style={{ opacity: ask, scale: String(0.92 + 0.08 * ask), textAlign: 'center', padding: '0 60px' }}>
-            <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 76, color: '#fff', lineHeight: 1.3, letterSpacing: '-0.02em' }}>
+        <AbsoluteFill
+          style={{
+            background: `rgba(4,6,14,${0.72 * ask})`,
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
+          <div
+            style={{
+              opacity: ask,
+              scale: String(0.92 + 0.08 * ask),
+              textAlign: 'center',
+              padding: '0 60px',
+            }}
+          >
+            <div
+              style={{
+                fontFamily: FONT,
+                fontWeight: 900,
+                fontSize: 76,
+                color: '#fff',
+                lineHeight: 1.3,
+                letterSpacing: '-0.02em',
+              }}
+            >
               {script.ask}
             </div>
-            <div style={{ marginTop: 40, fontFamily: FONT, fontWeight: 800, fontSize: 46, color: YELLOW }}>
+            <div
+              style={{
+                marginTop: 40,
+                fontFamily: FONT,
+                fontWeight: 800,
+                fontSize: 46,
+                color: YELLOW,
+              }}
+            >
               댓글로 알려 주세요
             </div>
           </div>

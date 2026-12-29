@@ -52,7 +52,10 @@ export function padWav(seconds: number, volume = 0.5): Uint8Array {
     const since = t - step * EIGHTH;
     const note = chord[ARP[step % ARP.length]!]! * 2;
     const pluck = Math.exp(-since * 5.5);
-    s += (Math.sin(2 * Math.PI * note * since) + 0.3 * Math.sin(4 * Math.PI * note * since)) * pluck * 0.9;
+    s +=
+      (Math.sin(2 * Math.PI * note * since) + 0.3 * Math.sin(4 * Math.PI * note * since)) *
+      pluck *
+      0.9;
     // Bass on each half bar.
     const half = t % (CHORD_SECONDS / 2);
     s += Math.sin(2 * Math.PI * (chord[0]! / 2) * t) * Math.exp(-half * 1.6) * 0.8;

@@ -158,7 +158,8 @@ export function fmtHeight(m: number): string {
 export function simErrors(s: SimScript): string[] {
   const errs: string[] = [];
   s.question.forEach((q, i) => {
-    if (q.length > QUESTION_MAX) errs.push(`질문 ${i + 1}줄이 ${q.length}자예요 (${QUESTION_MAX}자까지)`);
+    if (q.length > QUESTION_MAX)
+      errs.push(`질문 ${i + 1}줄이 ${q.length}자예요 (${QUESTION_MAX}자까지)`);
   });
   if (s.sources.length < 2) errs.push('출처는 2개 이상 적어요');
   if (s.assume.length < 1) errs.push('가정·연출을 적어요 (assume)');
@@ -167,10 +168,12 @@ export function simErrors(s: SimScript): string[] {
     ['twist', s.twist],
   ] as const) {
     [...leg.stops, leg.target].forEach((st) => {
-      if (st.label.length > LABEL_MAX) errs.push(`랜드마크 이름 "${st.label}"이 ${LABEL_MAX}자를 넘어요`);
+      if (st.label.length > LABEL_MAX)
+        errs.push(`랜드마크 이름 "${st.label}"이 ${LABEL_MAX}자를 넘어요`);
     });
     leg.stops.forEach((st, i) => {
-      if (i && st.at <= leg.stops[i - 1]!.at) errs.push(`${name} 랜드마크 순서가 높이순이 아니에요`);
+      if (i && st.at <= leg.stops[i - 1]!.at)
+        errs.push(`${name} 랜드마크 순서가 높이순이 아니에요`);
     });
     if (!leg.finale) errs.push(`${name} 결론(finale)이 비었어요`);
   }

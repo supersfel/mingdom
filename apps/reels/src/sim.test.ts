@@ -1,13 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import {
-  fmtCount,
-  fmtHeight,
-  heightAt,
-  planSim,
-  simErrors,
-  type SimScript,
-} from './sim.ts';
+import { fmtCount, fmtHeight, heightAt, planSim, simErrors, type SimScript } from './sim.ts';
 
 const ramen = JSON.parse(readFileSync('sims/0001-ramen.json', 'utf8')) as SimScript;
 
@@ -77,7 +70,11 @@ describe('simErrors', () => {
       assume: [],
       climb: {
         ...ramen.climb,
-        stops: [ramen.climb.stops[1]!, ramen.climb.stops[0]!, { at: 1e9, label: '아주 긴 랜드마크 이름' }],
+        stops: [
+          ramen.climb.stops[1]!,
+          ramen.climb.stops[0]!,
+          { at: 1e9, label: '아주 긴 랜드마크 이름' },
+        ],
       },
     };
     const errs = simErrors(bad);
