@@ -16,7 +16,7 @@ async function watch(page, id) {
   for (let i = 0; i < 20; i++) {
     const ready = await page.evaluate(
       () =>
-        (document.querySelector('#movie_player')?.getDuration?.() ?? 0) > 0 &&
+        (document.querySelector('video')?.duration ?? 0) > 0 &&
         !document.querySelector('.ad-showing'),
     );
     if (ready) break;

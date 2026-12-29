@@ -9,7 +9,11 @@ await quiet(page);
 for (let i = 0; i < 40; i++) {
   const s = await page.evaluate(() => {
     const mp = document.querySelector('#movie_player');
-    return { d: mp?.getDuration?.() ?? 0, ad: !!document.querySelector('.ad-showing') };
+    const video = document.querySelector('video');
+    return {
+      d: mp?.getDuration?.() || video?.duration || 0,
+      ad: !!document.querySelector('.ad-showing'),
+    };
   });
   if (s.d > 0 && !s.ad) break;
   await page.waitForTimeout(1500);
@@ -23,7 +27,7 @@ await page.evaluate(() => {
     const v = document.querySelector('video');
     v.muted = true;
     v.pause();
-    const dur = mp.getDuration();
+    const dur = mp.getDuration() || v.duration; // the player API answers 0 since 2026-12 (#1015)
     const pr = mp.getPlayerResponse();
     const tracks = pr?.captions?.playerCaptionsTracklistRenderer?.captionTracks ?? [];
     const t =
