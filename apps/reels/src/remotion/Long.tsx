@@ -33,7 +33,7 @@ import type { Track } from '../track.ts';
 import { FONT } from './fonts.ts';
 import { RegionMap } from './RegionMap.tsx';
 import { Gauge, GAUGE_SECONDS, Journey, LadderHud } from './Ladder.tsx';
-import { shadeAt, stepsByLine, worldByLine } from '../long/ladder.ts';
+import { photosAsCards, shadeAt, stepsByLine, worldByLine } from '../long/ladder.ts';
 import type { RegionData } from '../cli/long-map.ts';
 
 /** Horizontal full HD for long-form (#767). */
@@ -632,7 +632,7 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
                 length={cut.end - cut.start}
                 view={cut.view}
                 focus={cut.at}
-                card={!!colors}
+                card={photosAsCards(script.ladder)}
               />
             </Sequence>
           )

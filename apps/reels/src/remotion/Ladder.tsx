@@ -169,7 +169,8 @@ export function LadderHud({ ladder, step, fade }: { ladder: Ladder; step: number
         right: 50,
         padding: '18px 26px',
         borderRadius: 22,
-        background: 'rgba(5,8,16,0.72)',
+        // Over a full-screen photo it needs a firmer backing to stay readable.
+        background: `rgba(5,8,16,${ladder.photos === 'full' ? 0.9 : 0.72})`,
         fontFamily: FONT,
         opacity: k,
         minWidth: 250,
