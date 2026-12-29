@@ -87,6 +87,10 @@ export const eveningSlot = (now: Date): Date => new Date(`${kstDay(now.getTime()
 
 export const SLOT_PREFIX = 'reels-slot/';
 
+/** True when the slot `now` falls in is already claimed, by a reel or a long-form teaser (#1010). */
+export const slotTaken = (refs: string[], now: Date): boolean =>
+  refs.includes(`refs/tags/${SLOT_PREFIX}${slotKey(now)}`);
+
 /** A run claims its slot before rendering; publishing can land this much later (#700). */
 const CLAIM_LEAD_MS = 20 * 60_000;
 

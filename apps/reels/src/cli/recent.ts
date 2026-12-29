@@ -10,6 +10,7 @@ import {
   type RawRelease,
   slotKey,
   SLOT_PREFIX,
+  slotTaken,
 } from '../recent.ts';
 import { loadStrategy } from './ops-store.ts';
 
@@ -34,6 +35,21 @@ export async function toonTries(): Promise<string[]> {
   }
 }
 
+/** Whether this slot is claimed (#1010). False if it can't be read: publishing checks again (#638). */
+async function readSlotTaken(now: Date): Promise<boolean> {
+  try {
+    const { stdout } = await run(
+      'gh',
+      ['api', `${REPO}/git/matching-refs/tags/${SLOT_PREFIX}${slotKey(now)}`, '--jq', '.[].ref'],
+      { timeout: 60_000 },
+    );
+    return slotTaken(stdout.split(/\r?\n/), now);
+  } catch (e) {
+    console.warn(`시간대 자리를 못 읽었어요: ${(e as Error).message.slice(0, 200)}`);
+    return false;
+  }
+}
+
 /**
  * Reels made in the last 7 days, today's count and the format the next automatic reel should be
  * (strategy.json shares vs the last 7 days, #603; toon waits 24h after a release or try, #621),
@@ -41,17 +57,19 @@ export async function toonTries(): Promise<string[]> {
  *   node --experimental-strip-types src/cli/recent.ts
  */
 export async function recent(now = new Date()) {
-  const [{ stdout }, { formats }, tries] = await Promise.all([
+  const [{ stdout }, { formats }, tries, taken] = await Promise.all([
     run('gh', ['api', `${REPO}/releases?per_page=100`], {
       timeout: 60_000,
       maxBuffer: 20_000_000,
     }),
     loadStrategy(),
     toonTries(),
+    readSlotTaken(now),
   ]);
   const list = recentReels(JSON.parse(stdout) as RawRelease[], now, 7);
   return {
     today: madeToday(list, now),
+    slotTaken: taken,
     next: nextFormat(formats, list, now, tries),
     toonReady: !toonBlocked(list, tries, now),
     last7days: list,
