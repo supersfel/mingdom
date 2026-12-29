@@ -4,6 +4,7 @@ import { duplicateBlock, publishBlock, toonBlocked, withSlot } from '../recent.t
 import { releaseBody, simReleaseBody } from '../release.ts';
 import { checkScript, lengthError, SAMPLES, type Script } from '../script.ts';
 import { SFX, SFX_FILES, toneWav } from '../sfx.ts';
+import { withBed } from './bed.ts';
 import { loadStrategy } from './ops-store.ts';
 import { findCommons, findPhotos } from './photos.ts';
 import { drawToon } from './toon-art.ts';
@@ -105,6 +106,7 @@ async function build(script: Script | AnySim, dir: string, opts: Opts): Promise<
     file: thumb,
     at: thumbAt(track),
   });
+  await withBed(out);
   // One line per source: いらすとや appears once however many drawings are used.
   const credits = [...new Set(Object.values(photos).map((p) => p.credit))];
   const body = releaseBody(script, track.duration, credits);
