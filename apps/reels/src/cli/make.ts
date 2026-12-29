@@ -67,7 +67,9 @@ export async function make(
     () => releaseSlot(slot),
     async () => ({ out: await build(script, dir, opts) }),
   );
-  return held ? held.out : skipped('같은 시간대를 다른 실행(PC/클라우드)이 먼저 맡았어요');
+  return held
+    ? held.out
+    : skipped('같은 시간대를 다른 실행(PC/클라우드)이나 롱폼 예고가 먼저 맡았어요');
 }
 
 /** Render (and publish) once the slot question is settled. Null when the late check stopped it. */

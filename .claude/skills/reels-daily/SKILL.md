@@ -54,7 +54,7 @@ cat out/ops/strategy.json   # 하루 개수(perDay)·형식 비중(formats)·실
 
 ```bash
 pnpm -s collect             # out/topics/<시각>.json
-pnpm -s recent              # 최근 7일에 만든 릴스 제목 + 오늘 개수 + next(만들 형식)
+pnpm -s recent              # 최근 7일에 만든 릴스 제목 + 오늘 개수 + next(만들 형식) + slotTaken(true면 자동 릴스는 만들지 않음, #1010)
 ```
 
 - **자동 릴스는 클라우드(reels-cloud)가 주 담당이다** (#538): PC 예약 실행과 클라우드 실행이 같은 시각(08·12·19시쯤)에 돌아 둘 다 `today < perDay`를 보고 하나씩 만들어 하루 계획을 넘겼다 (12/15 4개, 12/16 08시 2개). 그래서 PC는 **오늘 Reels 워크플로 수동 실행(`workflow_dispatch`)이 실패했거나, 지금보다 40분 넘게 지난 클라우드 시각(08:10·12:10·19:10) 수보다 `today`가 적을 때만** 자동 릴스를 1개 만든다. 아니면 요청만 처리한다.
