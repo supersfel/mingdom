@@ -1,0 +1,185 @@
+{
+  "format": "life",
+  "drama": "문무",
+  "title": "효자로 이름난 왕이 조카를 내쫓았다, 15년 뒤 벼슬을 받은 41명",
+  "who": "의자왕, 백제의 마지막 왕 (?~660)",
+  "hook": {
+    "text": "효자로 이름난 왕이 조카를 내쫓았다",
+    "highlight": "조카를 내쫓았다",
+    "photo": "File:August Asia Secret Gardens - Seoul King Palaces - Master Asia Photography 2013 Glänzende Tugend shining virtues glänzendes Glück - panoramio (3).jpg",
+    "focus": "50% 45%",
+    "zoom": 1.25,
+    "who": "백제 왕궁을 되살린 곳, 부여 · 왕의 자리"
+  },
+  "lines": [
+    {
+      "say": "조카가 쫓겨난 곳은, 바다 건너 섬이었습니다.",
+      "show": "쫓겨난 곳은 바다 건너 섬",
+      "mark": "섬",
+      "photo": "File:Brutto mare.jpg",
+      "who": "자료 사진 · 바다",
+      "cuts": [
+        {
+          "photo": "File:P075 of 'Corea, the hermit nation' - Two-master.jpg",
+          "who": "옛 돛배 그림 · 자료"
+        }
+      ]
+    },
+    {
+      "say": "높은 벼슬아치와, 이름난 이들 40여 명도 함께였죠.",
+      "show": "높은 벼슬아치와 이름난 40여 명도 함께",
+      "mark": "40여 명",
+      "photo": "File:August Asia Secret Gardens - Seoul King Palaces - Master Asia Photography 2013 Glänzende Tugend shining virtues glänzendes Glück - panoramio (5).jpg",
+      "who": "백제 왕궁을 되살린 곳, 부여",
+      "focus": "50% 40%",
+      "zoom": 1.7,
+      "cuts": [
+        {
+          "photo": "File:August Asia Secret Gardens - Seoul King Palaces - Master Asia Photography 2013 Glänzende Tugend shining virtues glänzendes Glück - panoramio (1).jpg",
+          "who": "백제 왕궁을 되살린 곳, 부여",
+          "focus": "50% 30%",
+          "zoom": 1.5
+        }
+      ]
+    },
+    {
+      "say": "642년, 의자왕의 어머니가 숨진 무렵이었어요.",
+      "show": "642년, 어머니가 숨진 무렵",
+      "mark": "어머니가 숨진",
+      "photo": "File:Korea-Baekje-Incense.burner-01.jpg",
+      "who": "백제의 향로",
+      "focus": "50% 30%",
+      "zoom": 1.2
+    },
+    {
+      "say": "그런데 이 왕은, 소문난 효자였습니다.",
+      "show": "이 왕은 소문난 효자였습니다",
+      "mark": "소문난 효자",
+      "photo": "File:Sosan hurrying home to his mother.jpg",
+      "who": "효자 증자 이야기를 그린 옛 그림",
+      "focus": "8% 80%",
+      "cuts": [
+        {
+          "focus": "10% 90%",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "say": "형제와도 우애가 깊어, 해동의 증자라 불렸죠.",
+      "show": "형제와도 우애가 깊어 “해동의 증자”",
+      "mark": "해동의 증자",
+      "photo": "File:Half Portraits of the Great Sage and Virtuous Men of Old - Zeng Shen Ziyu (曾參 子輿).jpg",
+      "who": "효자로 이름난 공자의 제자, 증자",
+      "focus": "50% 40%",
+      "cuts": [
+        {
+          "focus": "50% 45%",
+          "zoom": 1.6
+        }
+      ]
+    },
+    {
+      "say": "삼국사기에는, 이 추방이 나오지 않습니다.",
+      "show": "삼국사기에는 이 추방이 없습니다",
+      "mark": "없습니다",
+      "photo": "File:Samguk.JPG",
+      "who": "삼국사기"
+    },
+    {
+      "say": "일본의 옛 책에, 백제 사람들이 전한 말로 남았어요.",
+      "show": "일본의 옛 책에 전한 말로 남았습니다",
+      "mark": "일본의 옛 책",
+      "photo": "File:Asuka Palace Ruins, ido-1.jpg",
+      "who": "그 말이 전해진 때의 일본 궁궐 터, 아스카",
+      "cuts": [
+        {
+          "photo": "File:Asuka Palace Ruins, gaikan.jpg",
+          "who": "일본 아스카의 궁궐 터"
+        }
+      ]
+    },
+    {
+      "say": "쫓겨난 조카도, 그해 일본에 와 있었습니다.",
+      "show": "쫓겨난 조카도 그해 일본에 있었습니다",
+      "mark": "일본에",
+      "photo": "File:Asuka-dera Asuka Nara pref05n4272.jpg",
+      "who": "그때도 있던 절 아스카데라 · 건물은 뒤에 지음"
+    },
+    {
+      "say": "좋은 말을 선물받았지만, 한 달 뒤 아들을 잃습니다.",
+      "show": "말을 선물받고, 한 달 뒤 아들을 잃습니다",
+      "mark": "아들을",
+      "photo": "File:Haniwa Horse LACMA M.2008.102 (3 of 3).jpg",
+      "who": "일본의 옛 말 모형 · 5~6세기 무렵",
+      "cuts": [
+        {
+          "photo": "File:Cloud shadows on the sea.jpg",
+          "who": "자료 사진 · 바다 위 구름"
+        }
+      ]
+    },
+    {
+      "say": "그리고 15년 뒤, 왕이 새 벼슬을 내립니다.",
+      "show": "15년 뒤, 왕이 새 벼슬을 내립니다",
+      "mark": "15년 뒤",
+      "photo": "File:August Asia Secret Gardens - Seoul King Palaces - Master Asia Photography 2013 Glänzende Tugend shining virtues glänzendes Glück - panoramio (1).jpg",
+      "who": "백제 왕궁을 되살린 곳, 부여",
+      "focus": "50% 45%",
+      "zoom": 1.4
+    },
+    {
+      "say": "좌평, 백제에서 가장 높은 벼슬이었죠.",
+      "show": "좌평, 백제에서 가장 높은 벼슬",
+      "mark": "좌평",
+      "photo": "File:Korea-Baekje-Gold diadem-01.jpg",
+      "who": "백제 왕의 금 장식",
+      "cuts": [
+        {
+          "focus": "25% 50%",
+          "zoom": 1.8
+        }
+      ]
+    },
+    {
+      "say": "한꺼번에, 마흔한 명이 받았습니다.",
+      "show": "한꺼번에 마흔한 명이 받았습니다",
+      "mark": "마흔한 명",
+      "photo": "File:唐閻立本王會圖 卷 05.jpg",
+      "who": "자료 그림 · 옛 나라들의 사신",
+      "focus": "40% 30%",
+      "zoom": 1.25,
+      "cuts": [
+        {
+          "focus": "62% 20%",
+          "zoom": 1.7
+        }
+      ]
+    }
+  ],
+  "take": {
+    "say": "저는 효자라는 소문이, 이 일을 가려 줬다고 봅니다.",
+    "show": "효자라는 소문이 가려 준 일"
+  },
+  "outro": {
+    "say": "그 마흔한 명은, 모두 왕의 아들이었습니다. 조카는 섬으로, 아들은 벼슬로 보낸 거죠.",
+    "show": "마흔한 명은 모두 왕의 아들이었습니다"
+  },
+  "facts": [
+    {
+      "claim": "642년(고교쿠 원년) 2월 기사: 백제 조문사의 수행원들이 \"올해 정월 국주의 어머니가 죽었고, 아우 왕자의 아이 교기와 그 어머니의 누이 4명, 내좌평 기미, 이름 높은 사람 40여 명이 섬으로 쫓겨났다\"고 말함. 4월에 소가 대신이 교기에게 좋은 말 1필과 쇠 20정을 줌, 5월에 교기의 아이가 죽음. 연대와 교기가 누구인지는 연구자마다 의견이 갈려 이름은 말하지 않음",
+      "url": "https://zh.wikisource.org/wiki/日本書紀/卷第廿四"
+    },
+    {
+      "claim": "교기는 의자왕의 조카, 642년 정월 내좌평 기미와 40여 명과 함께 섬으로 추방되어 곧 일본으로 건너감",
+      "url": "https://encykorea.aks.ac.kr/Article/E0005445"
+    },
+    {
+      "claim": "의자왕은 어버이를 효로 섬기고 형제와 우애가 있어 해동증자로 불림(事親以孝 與兄弟以友 時號海東曾子). 657년(17년) 정월 왕의 서자 41명을 좌평으로 삼고 식읍을 줌. 이 권에 교기나 추방 기사는 없음",
+      "url": "https://zh.wikisource.org/wiki/三國史記/卷28"
+    }
+  ],
+  "sources": ["삼국사기", "일본서기", "한국민족문화대백과"],
+  "mood": "calm",
+  "ask": "여러분은 의자왕을 효자로 기억해야 한다고 보세요?"
+}
