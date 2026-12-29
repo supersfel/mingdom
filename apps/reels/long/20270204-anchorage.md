@@ -1,10 +1,11 @@
 # 파리 가는 비행기는 왜 알래스카에 들렀을까? 화산이 터진 밤, 길이 바뀌었다
 
 - 이슈: #1029. 형식: 한국인이 겪은 비행기 궁금증에서 시작하는 실제 기록 이야기 (사다리는 연도로만 쓴다)
-- 단계: **조사·대본 초고·남은 확인·사진 1차 고르기 끝** (2026-12-30). `.json`·렌더는 아직 없다
+- 단계: **대본 `.json`·사진 배치·장면 점검 끝, 렌더만 남음** (2026-12-30). 10장, 98줄, 정지 화면 계산으로 8.1분, 서로 다른 사진 125장. 사진 장면을 전부 두 번 봤다(지도를 고친 뒤 한 번 더). 두 번째에 만화 캐릭터 인형이 찍힌 지구본 사진을 찾아 뺐다. 음성은 듣지 못함
 - **만들지는 2027-01-13에 정한다**: 비행기 첫 편(`20270111-wind.md`)의 48시간 조회가 1,000회를 넘으면 바로 사진과 렌더로 간다. 못 넘으면 접는다. 파일 이름의 날짜(2/4)는 대화 편(2/2) 다음 빈자리이고, 만들기로 하면 앞당긴다
 - **예외 하나**: 우리 항공사가 러시아 하늘로 돌아간다는 발표나 확정 보도가 나오면 1/13을 기다리지 않고 그날 바로 만든다. 결말이 "다시 열린 하늘"로 바뀌고 찾는 사람도 는다. 12/29에 재개방 기대 기사가 나왔다(아래 "지금 상황"). 매 바퀴 볼 필요는 없고 하루 한 번 "러시아 영공 대한항공"만 검색한다
-- 먼저 할 일(만들기로 하면): 모자란 사진 → `.json` → `--shots`
+- 만들기로 하면: 아래 "렌더 직전에 다시 볼 것" → `pnpm --filter reels long:make long/20270204-anchorage.json out/long-anchorage-1` → `long:sheets`. 음성과 사진은 이미 받아 뒀다
+- **대본의 최종본은 `.json`이다.** 아래 "대본"은 초고라 숫자 표기와 몇 줄이 다르다
 
 ## 왜 이 질문인가 (2026-12-30에 잼, `topic:odds`, 작은 채널 롱폼)
 
@@ -77,7 +78,7 @@
 
 공용의 자유 이용 사진이고 `long:gather`가 CC BY-SA를 걸렀다. 이름은 `File:` 뒤.
 
-- **표지 후보**: `MtRedoubtedit1.jpg` (1990년 4월 21일 진짜 분화, 노을빛 버섯구름, 2,980px). 화산이 가운데 있어 글자 자리를 `--at 0.5`로 먼저 본다. 12월 15일이나 1월의 사진이 아니니 `where`에 "1990년 4월 분화"라고 적는다
+- **표지**: `Redoubt volcano 4-4-09 Game McGimsey.jpg` (2009년). 1990년 4월 분화 사진 `MtRedoubtedit1.jpg`는 표지로 확대하면 산이 잘려 무엇인지 안 보여서 1장과 6장에만 쓴다
 - 화산: `Redoubt volcano 4-4-09 Game McGimsey.jpg`, `Mt. Redoubt2009.jpg`, `Mt Redoubt 2009-03-21 1237756418 ak231.JPG`, `Steam Cloud On The Flank Of Mt Redoubt Alaska (149060857).jpeg`, `Volcano view (51080510377).jpg` (2009년 것은 연도를 적는다)
 - **1980년대 대한항공 747**: `Korean Air Lines Boeing 747SP-B5 HL7457 (26441229411).jpg`(1983), `Korean Air Lines Boeing 747-2B5B HL7454 (26050888585).jpg`(1984), `Korean Air Lines Boeing 747-2B5B HL7443 "I Love New York " sticker (25956288833).jpg`(1980), `FRANKFURT OCT 1985 KOREAN AIR BOEING 747-300 HL7468.jpg`(1985)
 - **쓰지 않는다**: HL7442 사진 두 장(`20559-186-HL7442…`). 1983년에 격추된 바로 그 비행기다
@@ -85,7 +86,7 @@
 - 9장 화물기: `Korean Air Cargo 747 with the Chugach Mountains involved (6310587919).jpg`, `Korean Airlines 747 Freighter Ted Stevens International Airport.jpg`, `Korean Air Cargo 747 lifting off from ANC (5971922601).jpg`
 - KLM 747과 조종석: `KLM Boeing 747 Cockpit.jpg`, `KLM Boeing 747-400 PH-BFR (5822038327).jpg`, `KLM Boeing 747-400 PH-BFD at Narita International Airport 2014.jpg` (사고 비행기는 PH-BFC라 "같은 기종"이라고 적는다)
 - 하바롭스크·모스크바: `2016-09-12-khv-stella.jpg`(도시 이름 표지), `Мост через р.Амур - panoramio.jpg`, `20190218 114343 Sheremetyevo International Airport.jpg`
-- **모자란 것**: 북극 얼음(모은 바다얼음은 대부분 남극 스노힐섬이라 못 쓴다, "Arctic Ocean" 분류를 찾는다), 1980년대 김포와 파리, 옛 앵커리지 공항 안과 면세점, 1957년 SAS 비행기(찾은 DC-7은 다른 회사 것)
+- **모자랐던 것을 채움** (2026-12-30): 1957년 코펜하겐~도쿄 첫 편에 쓰인 것으로 보이는 비행기 LN-MOD(`Berliner Philaharmonic orchestra.jpg`, 다른 날 악단과 찍은 사진이라 "1950년대"라고만 적음), 북극점 얼음(`View of the North Pole (26746021751).jpg`), 1980년대 파리 지하철역. 옛 앵커리지 공항 안과 면세점 사진은 못 찾아 니가타·헬싱키공항 가게로 대신하고 화면에 그 이름을 적었다
 
 ## 대본
 

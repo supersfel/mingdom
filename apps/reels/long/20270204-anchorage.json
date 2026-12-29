@@ -1,0 +1,1354 @@
+{
+  "title": "파리 가는 비행기는 왜 알래스카에 들렀을까? 화산이 터진 밤, 길이 바뀌었다",
+  "hook": "1980년대, 서울에서 파리로 가는 비행기는 먼저 알래스카로 갔습니다. 길을 잘못 든 게 아닙니다.",
+  "ask": "닫힌 하늘 가운데 어디가 가장 먼저 열리면 좋겠습니까? 댓글로 알려 주십시오.",
+  "cover": {
+    "photo": "File:Redoubt volcano 4-4-09 Game McGimsey.jpg",
+    "at": "left",
+    "big": ["파리 가는데", "왜 알래스카?"],
+    "small": "화산이 바꾼 하늘길"
+  },
+  "ladder": {
+    "title": "파리 가는 길",
+    "photos": "full",
+    "colors": ["#1c3a55", "#0b1626"],
+    "steps": [
+      {
+        "value": "1957년",
+        "label": "북극",
+        "level": 0
+      },
+      {
+        "value": "1975년",
+        "label": "파리",
+        "level": 0.2
+      },
+      {
+        "value": "1989년",
+        "label": "화산재",
+        "level": 0.45
+      },
+      {
+        "value": "1990년 1월",
+        "label": "소련 하늘",
+        "level": 0.6
+      },
+      {
+        "value": "1990년 3월",
+        "label": "새 노선",
+        "level": 0.75
+      },
+      {
+        "value": "오늘",
+        "label": "닫힌 하늘",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "서울신문: 901편, 소련 하늘로 (1990-01-07)",
+      "url": "https://www.seoul.co.kr/news/1990/01/07/19900107015004"
+    },
+    {
+      "title": "서울신문: 유럽 노선 소련 영공 통과 (1990-03-28)",
+      "url": "https://www.seoul.co.kr/news/1990/03/28/19900328005002"
+    },
+    {
+      "title": "서울신문: 이상재 기장 (1990-04-01)",
+      "url": "https://www.seoul.co.kr/news/1990/04/01/19900401005002"
+    },
+    {
+      "title": "서울신문: 모스크바 첫 취항 (1990-04-02)",
+      "url": "https://www.seoul.co.kr/news/1990/04/02/19900402011001"
+    },
+    {
+      "title": "크리스천 사이언스 모니터: 앵커리지공항 (1991)",
+      "url": "https://www.csmonitor.com/1991/0116/afuel.html"
+    },
+    {
+      "title": "미국 지질조사국: 화산재와 항공기",
+      "url": "https://pubs.usgs.gov/fs/fs030-97/"
+    },
+    {
+      "title": "알래스카대학교: 리다우트 화산 30년",
+      "url": "https://www.gi.alaska.edu/alaska-science-forum/redoubts-big-impact-30-years-ago"
+    },
+    {
+      "title": "This Day in Aviation: 1957년 북극 항로",
+      "url": "https://www.thisdayinaviation.com/tag/ln-mod/"
+    },
+    {
+      "title": "대한항공: 파리 취항 50주년",
+      "url": "https://www.newswire.co.kr/newsRead.php?no=1012511"
+    },
+    {
+      "title": "HistoryNet: 902편",
+      "url": "https://www.historynet.com/kal-902-is-down-when-the-soviets-attacked-an-airliner.htm"
+    },
+    {
+      "title": "노리모노뉴스: 앵커리지의 우동",
+      "url": "https://trafficnews.jp/post/116145/3"
+    },
+    {
+      "title": "Voyages d’Affaires: 대한항공 우회 (2022)",
+      "url": "https://www.voyages-d-affaires.com/en/?p=122395"
+    },
+    {
+      "title": "핀에어: 다시 북극 위로",
+      "url": "https://www.finnair.com/en/bluewings/world-of-finnair/flying-over-the-north-pole--well-planned-is-half-done--2557594"
+    },
+    {
+      "title": "조선비즈: 러시아 하늘 (2026-12-29)",
+      "url": "https://m.news.nate.com/view/20261229n11053"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "이상한 지도",
+      "lines": [
+        {
+          "say": "지도를 펴 보죠. 파리는 서울의 서북쪽입니다. 그런데 비행기는 동북쪽으로 떠났습니다.",
+          "image": "File:Gimpo International Airport.jpg",
+          "where": "김포공항 · 자료 사진",
+          "chart": {
+            "kind": "region",
+            "view": {
+              "lat": 45,
+              "lon": 64,
+              "span": 155
+            },
+            "pins": [
+              {
+                "name": "서울",
+                "lat": 37.57,
+                "lon": 126.98
+              },
+              {
+                "name": "파리",
+                "lat": 48.86,
+                "lon": 2.35
+              }
+            ]
+          }
+        },
+        {
+          "say": "곧게 그으면 구천 킬로미터가 안 됩니다. 실제로 난 길은 1만 4,500킬로미터였습니다.",
+          "image": "File:Anchorage and Mile High Peak.jpg",
+          "where": "앵커리지",
+          "chart": {
+            "kind": "map",
+            "stops": [
+              {
+                "name": "서울",
+                "lat": 37.57,
+                "lon": 126.98
+              },
+              {
+                "name": "앵커리지",
+                "lat": 61.17,
+                "lon": -149.99
+              },
+              {
+                "name": "파리",
+                "lat": 48.86,
+                "lon": 2.35
+              }
+            ]
+          }
+        },
+        {
+          "say": "서울에서 부산까지 열 번도 넘게 갈 거리를 더 난 겁니다.",
+          "image": "File:Korean Air Lines Boeing 747-2B5B HL7454 (26050888585).jpg",
+          "where": "대한항공 보잉 747 · 1984년",
+          "cuts": [
+            {
+              "image": "File:Contrails 3May 2025 (10).jpg",
+              "where": "비행운 · 자료 사진"
+            }
+          ],
+          "punch": "왜 돌아갔을까?",
+          "punchAt": "더 난"
+        },
+        {
+          "say": "비행기가 멀리 못 날아서였다고요? 반은 맞습니다. 하지만 나머지 반이 더 큽니다.",
+          "image": "File:Korean Air Lines Boeing 747-2B5B HL7443 \"I Love New York \" sticker (25956288833).jpg",
+          "where": "대한항공 보잉 747 · 1980년",
+          "cuts": [
+            {
+              "image": "File:Airport-4 (Atlanta).jpg",
+              "where": "대한항공 보잉 747 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "가까운 길 위에, 들어가면 안 되는 하늘이 있었습니다.",
+          "image": "File:Nad Sibirju 01.jpg",
+          "where": "시베리아 상공",
+          "cuts": [
+            {
+              "image": "File:Contrails 3May 2025 (3).jpg",
+              "where": "비행운 · 자료 사진"
+            }
+          ],
+          "punch": "닫힌 하늘",
+          "punchAt": "들어가면"
+        },
+        {
+          "say": "그 하늘을 피하려고 사람들은 북극을 넘었습니다. 알래스카의 공항은 하루하루가 대목이었죠.",
+          "image": "File:Aerial photograph Greenland 2023-10-14-3.jpg",
+          "where": "그린란드",
+          "cuts": [
+            {
+              "image": "File:Anchorage from Earthquake Park.jpg",
+              "where": "앵커리지"
+            }
+          ]
+        },
+        {
+          "say": "그러던 어느 겨울, 알래스카에서 화산이 터집니다.",
+          "image": "File:MtRedoubtedit1.jpg",
+          "where": "리다우트 화산 · 1990년 4월 분화",
+          "punch": "화산이 터졌다",
+          "punchAt": "화산이"
+        },
+        {
+          "say": "엔진 네 개가 모두 꺼진 여객기가 산을 향해 떨어집니다.",
+          "image": "File:PH-BFF KLM Royal Dutch Airlines Boeing 747-406(M) at Schiphol (AMS - EHAM), The Netherlands pic3.JPG",
+          "where": "같은 기종 · 보잉 747",
+          "cuts": [
+            {
+              "image": "File:Alaskan skyscrapers (2652175924).jpg",
+              "where": "추가치산맥 · 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "그리고 몇 주 뒤, 파리로 가던 우리 비행기가 정기편으로는 가 본 적 없는 하늘로 들어섭니다.",
+          "image": "File:Korean Air Boeing 747-2B5B HL7443 (26148591105).jpg",
+          "where": "대한항공 보잉 747 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Northern Siberia areal view. Frozen lakes.jpg",
+              "where": "시베리아 상공"
+            }
+          ]
+        },
+        {
+          "say": "화산은 어떻게 파리 가는 길을 바꿨을까요?",
+          "image": "File:Mt. Redoubt2009.jpg",
+          "where": "리다우트 화산 · 2009년",
+          "punch": "길을 바꾼 화산",
+          "punchAt": "화산은"
+        }
+      ]
+    },
+    {
+      "title": "북극 위의 약속",
+      "lines": [
+        {
+          "step": 0,
+          "say": "1957년 2월, 코펜하겐 공항에 프로펠러 비행기 한 대가 섭니다. 목적지는 도쿄입니다.",
+          "image": "File:Airport Bromma (2).jpg",
+          "where": "스칸디나비아항공 비행기 · 1950년대",
+          "cuts": [
+            {
+              "image": "File:Berliner Philaharmonic orchestra.jpg",
+              "where": "스칸디나비아항공 비행기 · 1950년대"
+            }
+          ]
+        },
+        {
+          "say": "예전 길은 남쪽으로 돌아 쉰 시간쯤 걸렸습니다. 이번에는 위로 갑니다. 북극을 넘어서요.",
+          "image": "File:Airport Frankfurt.jpg",
+          "where": "스칸디나비아항공 비행기 · 1950년대",
+          "cuts": [
+            {
+              "image": "File:Airport Bromma (3).jpg",
+              "where": "스칸디나비아항공 비행기 · 1950년대"
+            }
+          ],
+          "punch": "위로 간다",
+          "punchAt": "위로"
+        },
+        {
+          "say": "같은 날 도쿄에서도 형제 비행기가 떴습니다. 코펜하겐으로 가는 비행기였죠.",
+          "image": "File:The Royal Danish Ballet.jpg",
+          "where": "스칸디나비아항공 비행기 · 1950년대",
+          "cuts": [
+            {
+              "image": "File:Kastrup Airport (2).jpg",
+              "where": "코펜하겐공항"
+            }
+          ]
+        },
+        {
+          "say": "두 비행기는 북극 하늘에서 만났습니다. 아래로는 얼음뿐인 곳에서요.",
+          "image": "File:View of the North Pole (26746021751).jpg",
+          "where": "북극점의 얼음",
+          "cuts": [
+            {
+              "image": "File:\"Veslekari-ekspedisjonen\", 1928. Landskap med is - no-nb digifoto 20160121 00055 bldsa veslekari n06 a.jpg",
+              "where": "북극해 탐험대 · 1928년"
+            }
+          ],
+          "punch": "북극에서 만나다",
+          "punchAt": "만났습니다"
+        },
+        {
+          "say": "도쿄까지 서른두 시간쯤. 열여덟 시간 가까이를 줄였습니다.",
+          "image": "File:Airport Frankfurt.jpg",
+          "where": "스칸디나비아항공 비행기 · 1950년대",
+          "cuts": [
+            {
+              "image": "File:Kastrup Airport CPH, Copenhagen. Flight kitchen 1950s, 1960s (5).jpg",
+              "where": "코펜하겐공항 기내식 주방"
+            }
+          ]
+        },
+        {
+          "say": "그런데 그 먼 길을 한 번에 갈 수는 없었습니다. 어딘가에서 기름을 넣어야 했죠.",
+          "image": "File:Airport Bromma (3).jpg",
+          "where": "스칸디나비아항공 비행기 · 1950년대",
+          "cuts": [
+            {
+              "image": "File:\"Veslekari-ekspedisjonen\", 1928. Mannskap forsøker å skyve unna skruis - no-nb digifoto 20160121 00060 bldsa veslekari n19 a.jpg",
+              "where": "북극해 탐험대 · 1928년"
+            }
+          ]
+        },
+        {
+          "say": "지구본을 위에서 내려다보면 답이 보입니다. 유럽과 아시아 사이, 북쪽 길목에 알래스카가 있습니다.",
+          "image": "File:Arctic sea ice at record low in March 2026 (P-070208-00-24).jpg",
+          "where": "북극 얼음 지도 · 2026년",
+          "cuts": [
+            {
+              "image": "File:Blue Globe (5863645855).jpg",
+              "where": "지구본"
+            }
+          ],
+          "punch": "길목",
+          "punchAt": "길목에"
+        },
+        {
+          "say": "그 길목의 공항이 앵커리지입니다. 여기서 이 도시의 전성기가 시작됩니다.",
+          "image": "File:Anchorage 1959 Nygren.jpg",
+          "where": "앵커리지 · 1959년",
+          "cuts": [
+            {
+              "image": "File:Anchorage Alaska 1 July 1915.jpg",
+              "where": "앵커리지 · 1915년"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "모두가 내리는 공항",
+      "lines": [
+        {
+          "step": 1,
+          "say": "1975년 3월, 대한항공이 파리로 가는 첫 여객편을 띄웁니다. 승객은 이백열다섯 명이었습니다.",
+          "image": "File:Korean Air Lines Boeing 747-2B5B HL7454 (26050888585).jpg",
+          "where": "대한항공 보잉 747 · 1984년",
+          "cuts": [
+            {
+              "image": "File:Paris-Orly airport.jpg",
+              "where": "오를리공항 · 파리"
+            }
+          ]
+        },
+        {
+          "say": "이 노선도 앵커리지를 거쳤습니다. 1980년대에 유럽에 다녀온 분이라면 기억하실지도 모르겠습니다.",
+          "image": "File:Korean Air Lines Boeing 747SP-B5 HL7457 (26441229411).jpg",
+          "where": "대한항공 보잉 747 · 1983년",
+          "cuts": [
+            {
+              "image": "File:Châtelet-les-Halles, quais du RER, dans les années 1980.jpg",
+              "where": "파리 · 1980년대"
+            }
+          ]
+        },
+        {
+          "say": "파리에 가는데, 새벽에 눈 덮인 산이 보입니다. 내려서 기다렸다가 다시 타야 했죠.",
+          "image": "File:Anchorage at sunset.jpg",
+          "where": "앵커리지",
+          "cuts": [
+            {
+              "image": "File:Anchorage and the Chugach Mountains.jpg",
+              "where": "앵커리지"
+            }
+          ],
+          "punch": "여기가 어디지?",
+          "punchAt": "눈 덮인"
+        },
+        {
+          "say": "서울에서 앵커리지까지 약 육천 킬로미터. 거기서 파리까지 다시 칠천오백 킬로미터를 날아야 했습니다.",
+          "image": "File:Korean Air Boeing 747-4B5 HL7492 (27734723846).jpg",
+          "where": "대한항공 보잉 747 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Aerial of Meares Glacier and Unakwik Inlet.jpg",
+              "where": "추가치산맥 · 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "우리만 그런 게 아니었습니다. 일본, 프랑스, 영국, 독일 비행기가 다 여기 내렸습니다.",
+          "image": "File:Anchorage Downtown.jpg",
+          "where": "앵커리지",
+          "cuts": [
+            {
+              "image": "File:KLM Boeing 747-400 - Amsterdam Schiphol (3244840716).jpg",
+              "where": "KLM 보잉 747 · 스히폴공항"
+            }
+          ]
+        },
+        {
+          "say": "기름을 넣는 동안 승객들은 갈 곳이 하나였습니다. 면세점입니다.",
+          "image": "File:Niigata Airport Shop.JPG",
+          "where": "니가타공항",
+          "cuts": [
+            {
+              "image": "File:Helsinki 2011 Trip- A Fresh Image?.jpg",
+              "where": "헬싱키공항"
+            }
+          ]
+        },
+        {
+          "say": "두 층짜리 이 가게는 알래스카에서 가장 많이 파는 소매점이 됐습니다.",
+          "image": "File:Anchorage from conference venue.jpg",
+          "where": "앵커리지",
+          "cuts": [
+            {
+              "image": "File:명품관·전문식당가 Gimpo Airport Goumet Avenue - panoramio.jpg",
+              "where": "김포공항 · 자료 사진"
+            }
+          ],
+          "punch": "알래스카 1등 가게",
+          "punchAt": "가장 많이"
+        },
+        {
+          "say": "눈과 곰의 땅에서 제일 장사가 잘되는 곳이, 떠날 사람들만 들르는 가게였던 겁니다.",
+          "image": "File:Alaska Railroad passenger train near Portage, AK.jpg",
+          "where": "알래스카 철도",
+          "cuts": [
+            {
+              "image": "File:Alaska, United States (Unsplash).jpg",
+              "where": "추가치산맥 · 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "일본 여행객들에게는 공항 우동집이 전설로 남았습니다. 맛 때문은 아니었답니다.",
+          "image": "File:Kake udon by Joe Jones in Tokyo.jpg",
+          "where": "우동 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Japanese Sanuki Udon.jpg",
+              "where": "우동 · 자료 사진"
+            }
+          ],
+          "punch": "전설의 우동",
+          "punchAt": "우동집이"
+        },
+        {
+          "say": "1989년 한 해에 이 공항을 지난 국제선 승객은 158만 명이었습니다.",
+          "image": "File:Anchorage and Mile High Peak.jpg",
+          "where": "앵커리지",
+          "cuts": [
+            {
+              "image": "File:터미널에서 Sunset of Gimpo Airport - panoramio.jpg",
+              "where": "김포공항 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그런데 이 풍경은 사실, 다른 곳의 하늘이 닫혀 있어서 생긴 것이었습니다.",
+          "image": "File:Another shot of the mudflats from Little O'Malley (5452882794).jpg",
+          "where": "앵커리지 근처 갯벌",
+          "cuts": [
+            {
+              "image": "File:Contrails 3May 2025 (12).jpg",
+              "where": "비행운 · 자료 사진"
+            }
+          ],
+          "punch": "남의 덕",
+          "punchAt": "닫혀"
+        }
+      ]
+    },
+    {
+      "title": "들어가면 안 되는 하늘",
+      "lines": [
+        {
+          "say": "서울에서 파리로 가장 가까운 줄을 그어 보겠습니다. 줄은 절반 넘게 한 나라 위를 지납니다. 소련입니다.",
+          "image": "File:32385-Moscow - 9244065785.jpg",
+          "where": "모스크바",
+          "chart": {
+            "kind": "map",
+            "stops": [
+              {
+                "name": "서울",
+                "lat": 37.57,
+                "lon": 126.98
+              },
+              {
+                "name": "소련",
+                "lat": 63.3,
+                "lon": 74.7
+              },
+              {
+                "name": "파리",
+                "lat": 48.86,
+                "lon": 2.35
+              }
+            ]
+          }
+        },
+        {
+          "say": "우리나라와는 아직 외교 관계도 없던 나라였습니다. 그 하늘로는 들어갈 수 없었죠.",
+          "image": "File:34751-Moscow - 9246843790.jpg",
+          "where": "모스크바",
+          "cuts": [
+            {
+              "image": "File:34749-Moscow.jpg",
+              "where": "모스크바"
+            }
+          ]
+        },
+        {
+          "say": "서쪽으로 가면 중국이 있었습니다. 그쪽도 닫혀 있었습니다. 북쪽은 말할 것도 없고요.",
+          "image": "File:ISS057-E-134085 - View of Earth.jpg",
+          "where": "톈산산맥 · 우주에서",
+          "cuts": [
+            {
+              "image": "File:ISS057-E-111433 - View of Tian Shan - Mongolküre Town (Zhaosu County) - Tekes River - Xiate - Muzart river valley - Engilchek Valley - Narynkol (cropped).jpg",
+              "where": "톈산산맥 · 우주에서"
+            }
+          ]
+        },
+        {
+          "say": "그러니 남은 길은 바다로 나가 북극으로 돌아가는 길이었습니다.",
+          "image": "File:09-APR-2022 - FI681 KEF-SEA (B737 MAX 9 - TF-ICA) (01).jpg",
+          "where": "그린란드",
+          "cuts": [
+            {
+              "image": "File:Aerial photograph of glaciers over Greenland 2.jpg",
+              "where": "그린란드"
+            }
+          ]
+        },
+        {
+          "say": "하지만 북극 근처의 하늘은 만만하지 않습니다. 나침반이 제구실을 못 하는 곳이니까요.",
+          "image": "File:Brújula sobre mesa de madera.jpg",
+          "where": "나침반",
+          "cuts": [
+            {
+              "image": "File:Boussole 01.JPG",
+              "where": "나침반"
+            }
+          ],
+          "punch": "나침반이 안 듣는다",
+          "punchAt": "나침반이"
+        },
+        {
+          "say": "1978년, 파리를 떠나 앵커리지로 가던 우리 여객기가 길을 벗어나 소련 하늘로 들어갔습니다.",
+          "image": "File:Brújula sobre mesa de madera con pañuelo y estuche de piel.jpg",
+          "where": "나침반",
+          "cuts": [
+            {
+              "image": "File:View of Franz Josef Land from a Konvers-Avia Mil Mi-2 helicopter.jpg",
+              "where": "북극 위 헬기 조종석"
+            }
+          ]
+        },
+        {
+          "say": "전투기의 공격을 받은 비행기는 얼어붙은 호수 위에 내렸습니다. 두 사람이 목숨을 잃었습니다.",
+          "image": "File:Northern Siberia areal view. Frozen lakes.jpg",
+          "where": "시베리아 상공",
+          "cuts": [
+            {
+              "image": "File:Р. Амур - panoramio.jpg",
+              "where": "아무르강 다리 · 하바롭스크"
+            }
+          ]
+        },
+        {
+          "say": "다섯 해 뒤인 1983년에는, 앵커리지에서 기름을 넣고 서울로 오던 비행기가 격추됐습니다. 269명이 돌아오지 못했습니다.",
+          "image": "File:De-Friz - Sedanka.jpg",
+          "where": "블라디보스토크 근처",
+          "cuts": [
+            {
+              "image": "File:Aniva 2024-08 1724040361.tif",
+              "where": "사할린"
+            }
+          ]
+        },
+        {
+          "say": "그 하늘은 그냥 닫힌 문이 아니었습니다. 두려운 하늘이었습니다.",
+          "image": "File:Flying over the Arctic rocks.jpg",
+          "where": "북극의 하늘",
+          "punch": "두려운 하늘",
+          "punchAt": "두려운"
+        },
+        {
+          "say": "그러니 1980년대가 끝날 때까지, 이 길이 바뀔 거라고 믿은 사람은 많지 않았을 겁니다.",
+          "image": "File:Panneaux d'indication, gare d'Austerlitz, vers 1989.jpg",
+          "where": "파리 · 1980년대",
+          "cuts": [
+            {
+              "image": "File:Korean Air Lines Boeing 747-2B5B HL7443 \"I Love New York \" sticker (25956288833).jpg",
+              "where": "대한항공 보잉 747 · 1980년"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "엔진 네 개가 꺼지다",
+      "lines": [
+        {
+          "step": 2,
+          "say": "1989년이 저물던 12월, 암스테르담에서 온 새 점보기가 앵커리지로 내려갑니다.",
+          "image": "File:KLM 747-400 on short final for runway 06 (32995485295).jpg",
+          "where": "같은 기종 · 보잉 747",
+          "cuts": [
+            {
+              "image": "File:KLM Boeing 747-400 PH-BFI (10205056596).jpg",
+              "where": "같은 기종 · 보잉 747"
+            }
+          ]
+        },
+        {
+          "say": "승객 231명. 앞에 시커먼 구름이 보입니다. 조종사들은 먹구름인 줄 알았습니다.",
+          "image": "File:KLM Boeing 747 Cockpit.jpg",
+          "where": "보잉 747 조종석",
+          "cuts": [
+            {
+              "image": "File:Mt Redoubt 2009-03-31 1238559492 ak231.jpg",
+              "where": "리다우트 화산 · 2009년"
+            }
+          ],
+          "punch": "먹구름?",
+          "punchAt": "먹구름"
+        },
+        {
+          "say": "구름이 아니었습니다. 리다우트 화산이 뿜은 재였습니다.",
+          "image": "File:Mt Redoubt 2009-04-16 1240009202 ak231.JPG",
+          "where": "리다우트 화산 · 2009년",
+          "cuts": [
+            {
+              "image": "File:Redoubt volcano 4-4-09 Game McGimsey.jpg",
+              "where": "리다우트 화산 · 2009년"
+            }
+          ],
+          "punch": "화산재였다",
+          "punchAt": "화산이"
+        },
+        {
+          "say": "재는 엔진 속에서 녹아 유리처럼 달라붙었습니다. 공기가 막히자 엔진이 멎습니다. 하나가 아니라 넷 모두요.",
+          "image": "File:Andesitic ash (February 2006 ash eruption from Soufriere Hills Volcano, Montserrat, Lesser Antilles Volcanic Arc, eastern Caribbean Sea).jpg",
+          "where": "화산재 · 몬트세랫섬",
+          "cuts": [
+            {
+              "image": "File:KLM Boeing 747-400 PH-BFI nose section (10205055606).jpg",
+              "where": "같은 기종 · 보잉 747"
+            }
+          ],
+          "punch": "넷 모두",
+          "punchAt": "넷 모두"
+        },
+        {
+          "say": "당신이 그 비행기에 타고 있다고 생각해 보십시오. 엔진 소리가 사라집니다. 조종실에는 유황 냄새가 찹니다.",
+          "image": "File:KE B77W interior.jpg",
+          "where": "여객기 안 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:KLM Boeing 747 Cockpit.jpg",
+              "where": "보잉 747 조종석"
+            }
+          ]
+        },
+        {
+          "say": "비행기는 눈 덮인 산맥 쪽으로 내려갑니다. 8천 미터 하늘에서 4천 미터까지요.",
+          "image": "File:Aerial of Meares Glacier and Unakwik Inlet.jpg",
+          "where": "추가치산맥 · 알래스카",
+          "cuts": [
+            {
+              "image": "File:Alaskan skyscrapers (2652175924).jpg",
+              "where": "추가치산맥 · 알래스카"
+            }
+          ]
+        },
+        {
+          "say": "조종사들은 시동을 걸고, 또 겁니다. 여섯 번, 일곱 번.",
+          "image": "File:Mt Redoubt 2009-04-16 1240009380 ak231.JPG",
+          "where": "리다우트 화산 · 2009년",
+          "cuts": [
+            {
+              "image": "File:Alaska, United States (Unsplash).jpg",
+              "where": "추가치산맥 · 알래스카"
+            }
+          ],
+          "punch": "한 번 더",
+          "punchAt": "또 겁니다"
+        },
+        {
+          "say": "그때 뜻밖의 일이 벌어집니다. 식은 유리가 저절로 깨져 떨어져 나간 겁니다.",
+          "image": "File:Gray obsidian 27.jpg",
+          "where": "흑요석 · 화산 유리",
+          "cuts": [
+            {
+              "image": "File:Gray obsidian 45.jpg",
+              "where": "흑요석 · 화산 유리"
+            }
+          ],
+          "punch": "유리가 깨졌다",
+          "punchAt": "깨져"
+        },
+        {
+          "say": "엔진이 하나둘 되살아났습니다. 앞 유리가 재에 긁혀 뿌연 채로, 비행기는 앵커리지에 내렸습니다.",
+          "image": "File:Eyjafjallajokull Gigjokull in ash.jpg",
+          "where": "화산재 덮인 산 · 아이슬란드",
+          "cuts": [
+            {
+              "image": "File:KLM Boeing 747-400 PH-BFP at Narita airport 2014.jpg",
+              "where": "같은 기종 · 보잉 747"
+            }
+          ]
+        },
+        {
+          "say": "다친 사람은 없었습니다. 수리비는 8천만 달러였습니다. 여섯 달도 안 된 새 비행기였는데 엔진 넷을 다 갈아야 했죠.",
+          "image": "File:KLM Boeing 747-400 PH-BFI nose section (10205055606).jpg",
+          "where": "같은 기종 · 보잉 747",
+          "cuts": [
+            {
+              "image": "File:KLM Boeing 747-400 PH-BFV (9026825659).jpg",
+              "where": "같은 기종 · 보잉 747"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "1월 6일 밤, 김포",
+      "lines": [
+        {
+          "say": "해가 바뀌어 1월 3일, 화산이 다시 터집니다.",
+          "image": "File:MtRedoubtedit1.jpg",
+          "where": "리다우트 화산 · 1990년 4월 분화",
+          "cuts": [
+            {
+              "image": "File:Volcano view (51080510377).jpg",
+              "where": "리다우트 화산"
+            }
+          ]
+        },
+        {
+          "say": "유럽 가는 비행기는 캐나다로, 미국 가는 비행기는 하와이로 돌았습니다. 많게는 20시간씩 늦어졌습니다.",
+          "image": "File:金浦机场 - panoramio.jpg",
+          "where": "김포공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:KLM Boeing 747-400 - Amsterdam Schiphol (3244840716).jpg",
+              "where": "KLM 보잉 747 · 스히폴공항"
+            }
+          ],
+          "punch": "20시간 지연",
+          "punchAt": "20시간"
+        },
+        {
+          "step": 3,
+          "say": "1월 6일 저녁, 파리행 비행기도 앵커리지에 내릴 수 없게 됩니다. 김포에서 발이 묶였죠.",
+          "image": "File:Q482493 Gimpo Airport A04.jpg",
+          "where": "김포공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:金浦机场 - panoramio.jpg",
+              "where": "김포공항 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "대한항공 901편. 원래는 저녁 일곱 시 오십 분에 떠나 알래스카에서 쉬어 갈 비행기였습니다.",
+          "image": "File:명품관·전문식당가 Gimpo Airport Goumet Avenue - panoramio.jpg",
+          "where": "김포공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:체크인 국내 Domestic Check-In 金浦空港の内部 - panoramio.jpg",
+              "where": "김포공항 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그런데 밤 열 시 반, 이 비행기가 떠납니다. 앵커리지 쪽이 아니었습니다.",
+          "image": "File:Gimpo International Airport (cropped).jpg",
+          "where": "김포공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:FRANKFURT OCTOBER 1985 KOREAN AIR BOEING 747-300 HL7468.jpg",
+              "where": "대한항공 보잉 747 · 1985년"
+            }
+          ]
+        },
+        {
+          "say": "일본 니가타를 지나 하바롭스크로, 다시 모스크바로. 소련 하늘 한복판을 가로지르는 길이었습니다.",
+          "image": "File:Niigata Airport Observation Deck.JPG",
+          "where": "니가타공항",
+          "chart": {
+            "kind": "map",
+            "stops": [
+              {
+                "name": "서울",
+                "lat": 37.57,
+                "lon": 126.98
+              },
+              {
+                "name": "하바롭스크",
+                "lat": 48.53,
+                "lon": 135.19
+              },
+              {
+                "name": "모스크바",
+                "lat": 55.97,
+                "lon": 37.41
+              },
+              {
+                "name": "파리",
+                "lat": 48.86,
+                "lon": 2.35
+              }
+            ]
+          }
+        },
+        {
+          "say": "화산으로 하늘길이 마비되자 우리 쪽이 협의에 나섰고, 소련이 허가한 겁니다.",
+          "image": "File:34751-Moscow - 9246843790.jpg",
+          "where": "모스크바",
+          "cuts": [
+            {
+              "image": "File:2016-09-12-khv-stella.jpg",
+              "where": "하바롭스크"
+            }
+          ]
+        },
+        {
+          "say": "올림픽 때 선수단 전세기가 지난 적은 있었습니다. 하지만 표를 사서 타는 정기편으로는 처음이었습니다.",
+          "image": "File:Koreanolympiccommitteebuilding.jpg",
+          "where": "서울올림픽기념관",
+          "cuts": [
+            {
+              "image": "File:FRANKFURT OCT 1985 KOREAN AIR BOEING 747-300 HL7468.jpg",
+              "where": "대한항공 보잉 747 · 1985년"
+            }
+          ],
+          "punch": "정기편 최초",
+          "punchAt": "처음"
+        },
+        {
+          "say": "비행기에는 290명이 타고 있었습니다. 앵커리지에 들를 줄 알고 표를 산 사람들이었을 겁니다.",
+          "image": "File:KE B77W interior.jpg",
+          "where": "여객기 안 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:터미널에서 Sunset of Gimpo Airport - panoramio.jpg",
+              "where": "김포공항 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "여섯 해 남짓 전에 여객기가 격추된 바로 그 나라의 하늘을, 허락을 받고 지나갑니다.",
+          "image": "File:Aerial view of Khabarovsk.jpg",
+          "where": "하바롭스크",
+          "cuts": [
+            {
+              "image": "File:Aerial view towards Olëkminsk in afternoon - panoramio.jpg",
+              "where": "시베리아 상공"
+            }
+          ]
+        },
+        {
+          "say": "놀라운 건 시간입니다. 피해서 가는 길인데, 원래 길보다 두 시간쯤 빠를 거라고 했습니다.",
+          "image": "File:FRANKFURT OCT 1985 KOREAN AIR BOEING 747-300 HL7468.jpg",
+          "where": "대한항공 보잉 747 · 1985년",
+          "cuts": [
+            {
+              "image": "File:OktPtis.jpg",
+              "where": "러시아 상공"
+            }
+          ],
+          "punch": "피했더니 더 빠르다",
+          "punchAt": "빠를"
+        }
+      ]
+    },
+    {
+      "title": "화산만의 일이었을까",
+      "lines": [
+        {
+          "say": "여기서 짚고 갈 게 있습니다. 화산이 혼자 하늘을 연 건 아닙니다.",
+          "image": "File:Mt. Redoubt2009.jpg",
+          "where": "리다우트 화산 · 2009년",
+          "cuts": [
+            {
+              "image": "File:Redoubt1.jpg",
+              "where": "리다우트 화산 · 2009년"
+            }
+          ],
+          "punch": "화산 혼자?",
+          "punchAt": "혼자"
+        },
+        {
+          "say": "대한항공 사람들은 1988년 여름에 이미 모스크바를 찾아가 이 길을 의논했습니다.",
+          "image": "File:Moskau-Roter Platz-22-Historisches Museum-2012-gje.jpg",
+          "where": "모스크바",
+          "cuts": [
+            {
+              "image": "File:34749-Moscow.jpg",
+              "where": "모스크바"
+            }
+          ]
+        },
+        {
+          "say": "처음에 우리가 바란 건 지나가는 허락이었습니다. 그런데 소련이 뜻밖의 말을 꺼냅니다.",
+          "image": "File:32385-Moscow - 9244065785.jpg",
+          "where": "모스크바",
+          "cuts": [
+            {
+              "image": "File:20190218 114343 Sheremetyevo International Airport.jpg",
+              "where": "모스크바 셰레메티예보공항"
+            }
+          ]
+        },
+        {
+          "say": "자기들도 서울에 오고 싶다는 거였습니다. 서울이 올림픽을 치른 뒤였죠.",
+          "image": "File:Koreanolympiccommitteebuilding.jpg",
+          "where": "서울올림픽기념관",
+          "cuts": [
+            {
+              "image": "File:Korean Air Lines Boeing 747SP-B5 HL7457 (26441229411).jpg",
+              "where": "대한항공 보잉 747 · 1983년"
+            }
+          ],
+          "punch": "우리도 가고 싶다",
+          "punchAt": "자기들도"
+        },
+        {
+          "say": "냉전이 녹고 있었습니다. 문은 이미 삐걱거리며 열리는 중이었습니다.",
+          "image": "File:Мост через р. Амур - panoramio (2).jpg",
+          "where": "아무르강 다리 · 하바롭스크",
+          "cuts": [
+            {
+              "image": "File:Мост через р.Амур - panoramio.jpg",
+              "where": "아무르강 다리 · 하바롭스크"
+            }
+          ]
+        },
+        {
+          "say": "당시 교통부 관계자도 1월의 비행을 두고 시험비행을 겸한 것이라고 했습니다.",
+          "image": "File:Q482493 Gimpo Airport A08.jpg",
+          "where": "김포공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Q482493 Gimpo Airport A07.jpg",
+              "where": "김포공항 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그러니 이렇게 말하는 게 맞겠습니다. 화산은 문을 만든 게 아니라, 열리던 문을 확 밀었습니다.",
+          "image": "File:Mt Redoubt 2009-03-21 1237756418 ak231.JPG",
+          "where": "리다우트 화산 · 2009년",
+          "cuts": [
+            {
+              "image": "File:Redoubt volcano 4-4-09 Game McGimsey.jpg",
+              "where": "리다우트 화산 · 2009년"
+            }
+          ],
+          "punch": "문을 밀었다",
+          "punchAt": "밀었습니다"
+        }
+      ]
+    },
+    {
+      "title": "4천 킬로미터가 사라지다",
+      "lines": [
+        {
+          "step": 4,
+          "say": "1990년 3월 말, 임시로 열렸던 길이 진짜 노선이 됩니다.",
+          "image": "File:Amurbridge2.jpg",
+          "where": "아무르강 다리 · 하바롭스크",
+          "cuts": [
+            {
+              "image": "File:Мост через р. Амур - panoramio (2).jpg",
+              "where": "아무르강 다리 · 하바롭스크"
+            }
+          ]
+        },
+        {
+          "say": "만 사천오백 킬로미터이던 길이 1만 900킬로미터로 줄었습니다. 서울에서 부산을 다섯 번 오갈 만큼입니다.",
+          "image": "File:Contrails 3May 2025 (3).jpg",
+          "where": "비행운 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Мост через р.Амур - panoramio.jpg",
+              "where": "아무르강 다리 · 하바롭스크"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "-3,600km",
+            "label": "서울에서 파리까지 줄어든 길"
+          }
+        },
+        {
+          "say": "열여덟 시간 반 걸리던 파리가 열네 시간대로 들어왔습니다.",
+          "image": "File:Paris Orly Terminal sud (44204798301).jpg",
+          "where": "오를리공항 · 파리",
+          "cuts": [
+            {
+              "image": "File:Pavillon d'honneur Orly.JPG",
+              "where": "오를리공항 · 파리"
+            }
+          ]
+        },
+        {
+          "say": "공짜는 아니었습니다. 한 번 지날 때마다 소련에 8천 달러를 냈죠.",
+          "image": "File:Moskau-Roter Platz-22-Historisches Museum-2012-gje.jpg",
+          "where": "모스크바",
+          "cuts": [
+            {
+              "image": "File:40181-Moscow - 9244056781.jpg",
+              "where": "모스크바"
+            }
+          ]
+        },
+        {
+          "say": "그래도 남는 장사였습니다. 아낀 기름값이 2만 달러쯤이었으니까요.",
+          "image": "File:Korean Air Boeing 747-4B5 HL7404 (25127667839).jpg",
+          "where": "대한항공 보잉 747 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:FRANKFURT OCTOBER 1985 KOREAN AIR BOEING 747-300 HL7468.jpg",
+              "where": "대한항공 보잉 747 · 1985년"
+            }
+          ],
+          "punch": "그래도 이득",
+          "punchAt": "남는"
+        },
+        {
+          "say": "이제 유럽으로 가는 비행기가 매주 일곱 편씩 그 하늘을 지납니다. 지난해까지만 해도 없던 노선이죠.",
+          "image": "File:Korean Air Boeing 747-2B5B HL7443 (26148591105).jpg",
+          "where": "대한항공 보잉 747 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Landing to Nizhnevartovsk.jpg",
+              "where": "시베리아 상공"
+            }
+          ]
+        },
+        {
+          "say": "3월 31일 밤, 모스크바에 처음으로 승객을 내려 줄 비행기가 김포를 떠납니다. 기장은 쉰여덟 살 이상재였습니다.",
+          "image": "File:Q482493 Gimpo Airport A09.jpg",
+          "where": "김포공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Gimpo International Airport.jpg",
+              "where": "김포공항 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "동해를 건넌 비행기에 영어 목소리가 들려옵니다. 여기는 하바롭스크.",
+          "image": "File:2016-09-12-khv-stella.jpg",
+          "where": "하바롭스크",
+          "cuts": [
+            {
+              "image": "File:Вид на мост. Июль 2014 г. - panoramio.jpg",
+              "where": "하바롭스크"
+            }
+          ],
+          "punch": "여기는 하바롭스크",
+          "punchAt": "여기는"
+        },
+        {
+          "say": "기장에게는 그냥 지나칠 수 없는 곳이 있었습니다. 1983년의 그 바다와 가장 가까운 자리입니다.",
+          "image": "File:2024-09-29-Sakhalin-panorama.jpg",
+          "where": "사할린",
+          "cuts": [
+            {
+              "image": "File:De-Friz - Sedanka.jpg",
+              "where": "블라디보스토크 근처"
+            }
+          ]
+        },
+        {
+          "say": "그는 떠나기 전에, 기도하는 마음으로 지나가겠다고 말했습니다.",
+          "image": "File:Aniva 2024-08 1724040305.tif",
+          "where": "사할린",
+          "cuts": [
+            {
+              "image": "File:Aniva 2024-08 1724040361.tif",
+              "where": "사할린"
+            }
+          ]
+        },
+        {
+          "say": "모스크바까지 열 시간 십칠 분. 알래스카에 들르지 않고 곧장 날아간 시간입니다.",
+          "image": "File:Korean Air Boeing 747-4B5 HL7404 (25127667839).jpg",
+          "where": "대한항공 보잉 747 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:OktPtis.jpg",
+              "where": "러시아 상공"
+            }
+          ]
+        },
+        {
+          "say": "새벽 두 시가 다 된 모스크바 공항에는 교민 쉰여 명이 태극기를 들고 서 있었습니다.",
+          "image": "File:20190218 144824 Sheremetyevo Airport.jpg",
+          "where": "모스크바 셰레메티예보공항",
+          "cuts": [
+            {
+              "image": "File:Sheremetyevo-airport-moscow-june-2013.jpg",
+              "where": "모스크바 셰레메티예보공항"
+            }
+          ]
+        },
+        {
+          "say": "그 가운데는 우리말을 전혀 못 하는 아이들도 있었다고 기자는 적었습니다.",
+          "image": "File:20190218 114343 Sheremetyevo International Airport.jpg",
+          "where": "모스크바 셰레메티예보공항",
+          "cuts": [
+            {
+              "image": "File:20190915 Sheremetyevo.jpg",
+              "where": "모스크바 셰레메티예보공항"
+            }
+          ],
+          "punch": "태극기를 든 아이들",
+          "punchAt": "우리말을"
+        }
+      ]
+    },
+    {
+      "title": "조용해진 공항",
+      "lines": [
+        {
+          "say": "앵커리지는 어떻게 됐을까요? 일 년 만에 국제선 승객이 넷 가운데 하나꼴로 줄었습니다.",
+          "image": "File:Anchorage from Earthquake Park.jpg",
+          "where": "앵커리지",
+          "cuts": [
+            {
+              "image": "File:Anchorage from conference venue.jpg",
+              "where": "앵커리지"
+            }
+          ],
+          "punch": "4명 중 1명이 사라졌다",
+          "punchAt": "넷 가운데"
+        },
+        {
+          "say": "대한항공은 앵커리지에 들르던 유럽 왕복편을 모두 시베리아 쪽으로 옮겼습니다.",
+          "image": "File:Korean Air Boeing 747-4B5 HL7492 (27734723846).jpg",
+          "where": "대한항공 보잉 747 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Nad Sibirju 01.jpg",
+              "where": "시베리아 상공"
+            }
+          ]
+        },
+        {
+          "say": "그런데 공항은 망하지 않았습니다. 사람이 떠난 자리에 상자가 왔거든요.",
+          "image": "File:Korean Air Cargo 747 with the Chugach Mountains involved (6310587919).jpg",
+          "where": "앵커리지공항의 화물기",
+          "cuts": [
+            {
+              "image": "File:Expediteurs in vrachtgebouw Schiphol aan het werk, opdracht Luchtvrachtmail, Bestanddeelnr 926-0742.jpg",
+              "where": "스히폴공항 화물 창고"
+            }
+          ],
+          "punch": "상자가 왔다",
+          "punchAt": "상자가"
+        },
+        {
+          "say": "화물은 어디 들렀다 가도 불평하지 않습니다. 기름을 덜 싣고 짐을 더 싣는 편이 이득이었죠.",
+          "image": "File:Korean Air Cargo 747 lifting off from ANC (5971922601).jpg",
+          "where": "앵커리지공항의 화물기",
+          "cuts": [
+            {
+              "image": "File:Expediteurs in vrachtgebouw Schiphol aan het werk, opdracht Luchtvrachtmail, Bestanddeelnr 926-0746.jpg",
+              "where": "스히폴공항 화물 창고"
+            }
+          ]
+        },
+        {
+          "say": "당신이 미국에서 산 물건도, 어쩌면 앵커리지에 한 번 내렸다 왔을지 모릅니다.",
+          "image": "File:2015-07-18 11.06.13 박스 서랍 등.jpg",
+          "where": "택배 상자 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:PANC (42206100610).jpg",
+              "where": "앵커리지공항의 화물기"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "다시 닫힌 하늘",
+      "lines": [
+        {
+          "step": 5,
+          "say": "그렇게 삼십 년 넘게, 유럽 가는 길은 시베리아 위로 났습니다. 다들 원래 그런 줄 알았습니다.",
+          "image": "File:Aerial view towards Olëkminsk in afternoon - panoramio.jpg",
+          "where": "시베리아 상공",
+          "cuts": [
+            {
+              "image": "File:Incheon International Airport Seoul Korea - panoramio (1).jpg",
+              "where": "인천공항"
+            }
+          ]
+        },
+        {
+          "say": "2022년 3월, 전쟁이 나자 우리 비행기는 다시 러시아 하늘을 피합니다.",
+          "image": "File:Incheon International Airport (49357547443).jpg",
+          "where": "인천공항",
+          "cuts": [
+            {
+              "image": "File:Contrails 3May 2025 (10).jpg",
+              "where": "비행운 · 자료 사진"
+            }
+          ],
+          "punch": "다시 돌아간다",
+          "punchAt": "다시"
+        },
+        {
+          "say": "러시아가 우리를 막은 건 아니었습니다. 위험을 생각해 우리 쪽이 들어가지 않은 겁니다.",
+          "image": "File:Incheon International Airport Seoul Korea - panoramio (1).jpg",
+          "where": "인천공항",
+          "cuts": [
+            {
+              "image": "File:Contrails 3May 2025 (12).jpg",
+              "where": "비행운 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "이번에는 중국과 카자흐스탄 쪽으로 돌았습니다. 예전에는 닫혀 있던 하늘이죠.",
+          "image": "File:ISS057-E-111433 - View of Tian Shan - Mongolküre Town (Zhaosu County) - Tekes River - Xiate - Muzart river valley - Engilchek Valley - Narynkol (cropped).jpg",
+          "where": "톈산산맥 · 우주에서",
+          "cuts": [
+            {
+              "image": "File:ISS057-E-134085 - View of Earth.jpg",
+              "where": "톈산산맥 · 우주에서"
+            }
+          ]
+        },
+        {
+          "say": "파리 가는 길은 두 시간쯤 길어졌습니다.",
+          "image": "File:Paris-Orly airport.jpg",
+          "where": "오를리공항 · 파리",
+          "cuts": [
+            {
+              "image": "File:Paris Orly Terminal sud (44204798301).jpg",
+              "where": "오를리공항 · 파리"
+            }
+          ]
+        },
+        {
+          "say": "핀란드 비행기는 도쿄로 가면서 북극 쪽으로 기수를 돌렸습니다. 육십오 년 전의 그 길로요.",
+          "image": "File:Helsinki 2011 Trip- A Fresh Image?.jpg",
+          "where": "헬싱키공항",
+          "cuts": [
+            {
+              "image": "File:Aerial photograph Greenland 2023-10-14-3.jpg",
+              "where": "그린란드"
+            }
+          ],
+          "punch": "북극으로 돌아가다",
+          "punchAt": "육십오 년"
+        },
+        {
+          "say": "하늘에는 벽이 없습니다. 하지만 하늘길을 정하는 건 거리만이 아니었습니다.",
+          "image": "File:09-APR-2022 - FI681 KEF-SEA (B737 MAX 9 - TF-ICA) (01).jpg",
+          "where": "그린란드",
+          "cuts": [
+            {
+              "image": "File:Blue Globe (5863645855).jpg",
+              "where": "지구본"
+            }
+          ]
+        },
+        {
+          "say": "어느 나라와 사이가 좋은지, 어디서 전쟁이 났는지, 때로는 어느 산이 터졌는지가 정합니다.",
+          "image": "File:Aerial view of Khabarovsk.jpg",
+          "where": "하바롭스크",
+          "cuts": [
+            {
+              "image": "File:Volcano view (51080510377).jpg",
+              "where": "리다우트 화산"
+            }
+          ]
+        },
+        {
+          "say": "다음에 유럽행 비행기를 타면 앞 화면의 지도를 한번 보십시오. 선이 휘어 있다면 까닭이 있습니다.",
+          "image": "File:Incheon International Airport (49357547443).jpg",
+          "where": "인천공항",
+          "cuts": [
+            {
+              "image": "File:ADM-Aeolus-Greenland-Hires.jpg",
+              "where": "그린란드"
+            }
+          ]
+        },
+        {
+          "say": "그리고 이상재 기장이 가장 안타까워한 하늘은 따로 있었습니다.",
+          "image": "File:Q482493 Gimpo Airport A09.jpg",
+          "where": "김포공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Q482493 Gimpo Airport A07.jpg",
+              "where": "김포공항 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "소련까지 열한 시간을 날면서, 한 시간 거리인 북녘 하늘은 날지 못한다는 것이었습니다.",
+          "image": "File:Gimpo International Airport (cropped).jpg",
+          "where": "김포공항 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Q482493 Gimpo Airport A08.jpg",
+              "where": "김포공항 · 자료 사진"
+            }
+          ],
+          "punch": "한 시간 거리",
+          "punchAt": "한 시간"
+        },
+        {
+          "say": "그 하늘은 우리 비행기에 지금도 닫혀 있습니다.",
+          "image": "File:Flying over the Arctic rocks.jpg",
+          "where": "북극의 하늘",
+          "cuts": [
+            {
+              "image": "File:Redoubt1.jpg",
+              "where": "리다우트 화산 · 2009년"
+            }
+          ]
+        },
+        {
+          "say": "당신이라면, 닫힌 하늘 가운데 어디가 가장 먼저 열리면 좋겠습니까?",
+          "image": "File:Aerial photograph of glaciers over Greenland 2.jpg",
+          "where": "그린란드",
+          "cuts": [
+            {
+              "image": "File:Steam Cloud On The Flank Of Mt Redoubt Alaska (149060857).jpeg",
+              "where": "리다우트 화산 · 2009년"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
