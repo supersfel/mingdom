@@ -116,6 +116,7 @@ icon: 🎬
 - **사다리 엔진(#817, 2026-12-26)**: 대본 `ladder`(단계·level·colors)와 줄 `step`. 단계가 바뀌면 3초 게이지 화면(`Gauge`), 오른쪽 사다리(`LadderHud`), 깊이에 따라 색이 바뀌는 배경(`Journey`) 위 사진 카드. 7초 넘는 줄은 사진 2장(`longLineErrors`). 시범: `long/drafts/20261226-sea-ch1-sample.json`
 - **자막 숫자 강조·자율 업로드(#819, 2026-12-26)**: 자막에서 숫자가 든 단어는 금색(`highlightParts`). 롱폼 업로드는 사용자 확인 없이 Claude 채점(첫 60초 + 전체 10곳)과 `checkLong` 통과로 결정
 - **편집 속도(#887, 2026-12-27)**: TTS +40%, 줄 사이 0.12초, 게이지 2초, 구도 2.5초, 사진 들어올 때 당김, 큰 글자 `punch`(16자, 검사 `punchErrors`, `punchAt`의 말을 하는 순간에 뜸 #823). 시범 1장 5.1 → 6.3음절/초
+- **렌더 청소(#993, 2026-12-29)**: `pnpm --filter reels out:clean`이 `out/`에서 대본·예고가 가리키는 편마다 가장 새 렌더와 하루 안의 것만 남긴다. autopilot이 매 바퀴 돌린다 (39GB → 11GB)
 
 - 8~15분 가로(1920×1080) 지식 영상: `src/long/long.ts`(대본 형식·검사·설명란), `src/remotion/Long.tsx`, `pnpm long:make`, `pnpm long:pics`·`long:gather`(사진 후보 모으기·시트, #824), `pnpm long:links`(안 올린 편의 참고 자료가 열리는지, #907), `pnpm long:stats`(올린 편과 예고의 조회·지속률·유입, #883), `pnpm long:heard`(올린 편의 유튜브 자동 자막을 대본과 대조해 다르게 들린 곳을 보여 줌, #926), `scripts/studio/reach.mjs`(올린 편의 노출수·클릭률을 스튜디오에서 읽음, #916), `pnpm long:cover`(올린 편에 우리 표지를 걸고 지금 표지와 자동 후보를 보여 줌, #885), `pnpm long:upload`(사용자 확인 전이거나 렌더 뒤 대본이 바뀌었으면 안 올림, 다른 영상과 앞뒤 2시간이 안 떨어지면 몇 분 뒤인지 알려 주고 멈춤 #905)
 - 사진은 Wikimedia Commons에서 정확한 파일 이름으로만 써요(CC0·퍼블릭 도메인·CC BY). 목소리는 Edge TTS InJoon +15%
