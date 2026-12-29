@@ -42,7 +42,8 @@
     "long:heard": "node --experimental-strip-types src/cli/long-heard.ts",
     "long:links": "node --experimental-strip-types src/cli/long-links.ts",
     "long:stats": "node --experimental-strip-types src/cli/long-stats.ts",
-    "out:clean": "node --experimental-strip-types src/cli/out-clean.ts"
+    "out:clean": "node --experimental-strip-types src/cli/out-clean.ts",
+    "sim:make": "node --experimental-strip-types src/cli/sim-make.ts"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.548",
