@@ -5,6 +5,7 @@ import {
   countUp,
   downScreen,
   ladderErrors,
+  photosAsCards,
   shadeAt,
   stepsByLine,
   worldByLine,
@@ -159,5 +160,15 @@ describe('the depth counter', () => {
           );
       });
     }
+  });
+});
+
+describe('photosAsCards (#1036)', () => {
+  const colors: [string, string] = ['#112233', '#000000'];
+  it('floats photos as cards only over a coloured world that should show', () => {
+    expect(photosAsCards({ colors })).toBe(true);
+    expect(photosAsCards({ colors, photos: 'full' })).toBe(false);
+    expect(photosAsCards({})).toBe(false);
+    expect(photosAsCards(undefined)).toBe(false);
   });
 });

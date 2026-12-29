@@ -22,7 +22,16 @@ export interface Ladder {
   colors?: [string, string];
   /** The journey climbs (sky, heat): the gauge fills from the bottom up, not down like the sea (#823). */
   up?: boolean;
+  /**
+   * "full": photos fill the screen instead of floating as cards (#1036). For stories whose world
+   * colour says nothing, and so that any frame YouTube picks as the cover reads on a phone.
+   */
+  photos?: 'full';
 }
+
+/** Whether photos float as cards over the coloured world: only then does the world show. */
+export const photosAsCards = (l: Pick<Ladder, 'colors' | 'photos'> | undefined): boolean =>
+  !!l?.colors && l.photos !== 'full';
 
 /** How far down the screen a level sits, 0 (top) to 1 (bottom). */
 export const downScreen = (l: Pick<Ladder, 'up'>, level: number) => (l.up ? 1 - level : level);
