@@ -40,7 +40,10 @@ export async function renderSim(
 }
 
 /** The moments worth a look before a full render: opening, pace, answers, closing question. */
-const LOOK = [0, 6, 31, 35, 44, 50, 55];
+const LOOK = {
+  Sim: [0, 6, 31, 35, 44, 50, 55],
+  Clock: [0, 0.6, 1.3, 7, 33, 45, 49, 54],
+};
 
 /** One strip of stills (look.jpg), so a script can be checked in seconds (#1023). */
 export async function lookSim(script: AnySim, dir: string): Promise<string> {
@@ -48,7 +51,7 @@ export async function lookSim(script: AnySim, dir: string): Promise<string> {
   if (errs.length) throw new Error(`대본 오류: ${errs.join(' / ')}`);
   await mkdir(dir, { recursive: true });
   const id = script.kind === 'clock' ? 'Clock' : 'Sim';
-  const files = await stills(id, dir, LOOK, { script, sound: false }, dir);
+  const files = await stills(id, dir, LOOK[id], { script, sound: false }, dir);
   const [w, h] = [360, 640];
   const parts = await Promise.all(files.map((f) => sharp(f).resize(w, h).toBuffer()));
   const out = join(dir, 'look.jpg');
