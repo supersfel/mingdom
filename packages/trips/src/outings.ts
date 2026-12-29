@@ -101,6 +101,75 @@ export function parseHome(body: string | undefined): OutingHome | null {
   }
 }
 
+/**
+ * What a visit comes with, place by place (#1006): what is offered, when it can be reserved and an
+ * order that fits. These are the user's own arrangements, so like home they live only in D1.
+ */
+export interface Visit {
+  offer: string;
+  /** Won the offer covers; absent when it is a set menu instead of an amount. */
+  credit?: number;
+  /** First and last time that can be reserved, "HH:MM". */
+  window?: [string, string];
+  /** `price` is missing when the shop does not publish one. */
+  order: { name: string; price?: number; why: string }[];
+  tip: string;
+  /** Photos to take there. */
+  shots: string[];
+}
+export interface VisitPlan {
+  note: string;
+  stops: Record<string, Visit>;
+}
+export const OUTING_VISITS = 'outing:visits';
+/** One entry per tick, its body "<stop id>:<what>". */
+export const OUTING_TICK = 'outing:tick';
+
+const isClock = (v: unknown) => typeof v === 'string' && /^\d{2}:\d{2}$/.test(v);
+const isVisit = (v: unknown): v is Visit => {
+  const x = v as Partial<Visit> | null;
+  return (
+    !!x &&
+    typeof x === 'object' &&
+    typeof x.offer === 'string' &&
+    typeof x.tip === 'string' &&
+    (x.credit === undefined || Number.isFinite(x.credit)) &&
+    (x.window === undefined ||
+      (Array.isArray(x.window) && x.window.length === 2 && x.window.every(isClock))) &&
+    Array.isArray(x.order) &&
+    x.order.every(
+      (o) =>
+        !!o &&
+        typeof o.name === 'string' &&
+        typeof o.why === 'string' &&
+        (o.price === undefined || Number.isFinite(o.price)),
+    ) &&
+    Array.isArray(x.shots) &&
+    x.shots.every((s) => typeof s === 'string')
+  );
+};
+
+/** The saved plan; a broken place is left out rather than taking the rest with it. */
+export function parseVisits(body: string | undefined): VisitPlan | null {
+  if (!body) return null;
+  try {
+    const p = JSON.parse(body) as Partial<VisitPlan> | null;
+    if (!p || typeof p !== 'object' || !p.stops || typeof p.stops !== 'object') return null;
+    return {
+      note: typeof p.note === 'string' ? p.note : '',
+      stops: Object.fromEntries(Object.entries(p.stops).filter(([, v]) => isVisit(v))),
+    };
+  } catch {
+    return null;
+  }
+}
+
+export const orderTotal = (order: Visit['order']) =>
+  order.reduce((sum, o) => sum + (o.price ?? 0), 0);
+
+export const reservable = ([from, to]: readonly [string, string], time: string) =>
+  time >= from && time <= to;
+
 export const naverPlaceUrl = (spot: Pick<Spot, 'placeId'>) =>
   `https://map.naver.com/p/entry/place/${spot.placeId}`;
 

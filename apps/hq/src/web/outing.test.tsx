@@ -35,10 +35,12 @@ function api(entries: unknown[], fail = false) {
     vi.fn(async (url: string, init?: RequestInit) => {
       const json = (d: unknown, status = 200) => new Response(JSON.stringify(d), { status });
       if (!init?.method) return json({ entries, course: {}, version: '' });
-      const body = JSON.parse(String(init.body)) as Record<string, unknown>;
+      const body = JSON.parse(String(init.body ?? '{}')) as Record<string, unknown>;
       posts.push({ method: init.method, url, body });
       if (fail) return json({ error: '저장 거절' }, 400);
-      return json(init.method === 'POST' ? { ...row('x', ''), ...body } : { ok: true });
+      return json(
+        init.method === 'POST' ? { ...row(`x${posts.length}`, ''), ...body } : { ok: true },
+      );
     }),
   );
 }
@@ -133,5 +135,83 @@ describe('홍대 당일치기 화면 (#1002)', () => {
     api([]);
     show();
     expect(await screen.findByRole('heading', { name: '홍대 당일치기' })).toBeTruthy();
+  });
+});
+
+describe('가게별 방문 조건 (#1006)', () => {
+  const visits = JSON.stringify({
+    note: '글 첫 부분에 표시해요',
+    stops: {
+      '23platter': {
+        offer: '식사 제공',
+        credit: 30000,
+        window: ['12:00', '19:00'],
+        order: [{ name: '시험 파스타', price: 14000, why: '대표' }],
+        tip: '시험 팁',
+        shots: ['간판', '음식'],
+      },
+      jeongche: {
+        offer: '식사 제공',
+        credit: 10000,
+        window: ['12:00', '19:00'],
+        order: [{ name: '비싼 회', price: 14000, why: '대표' }],
+        tip: '',
+        shots: [],
+      },
+    },
+  });
+  const openStop = async (name: string) => {
+    await open();
+    await screen.findByText('글 첫 부분에 표시해요');
+    await userEvent.click(screen.getByRole('button', { name: name + ' 자세히 보기' }));
+    return screen.findByRole('article', { name });
+  };
+
+  it('shows the order that fits what is offered, instead of the general picks', async () => {
+    api([row('outing:visits', visits)]);
+    const d = await openStop('23플래터');
+    expect(within(d).getByText('시험 파스타')).toBeTruthy();
+    expect(within(d).queryByText('쉬림프스테이크피자')).toBeNull();
+    expect(within(d).getByText(/합계 14,000원/).textContent).toContain('16,000원 남아요');
+    expect(within(d).getByText(/12:00–19:00/)).toBeTruthy();
+  });
+
+  it('warns when the order costs more than offered or the time cannot be reserved', async () => {
+    api([row('outing:visits', visits)]);
+    const d = await openStop('정체 (망원정체)');
+    expect(within(d).getByText(/4,000원 넘어요/)).toBeTruthy();
+    expect(within(d).getByText(/예약할 수 없는 시간/)).toBeTruthy();
+  });
+
+  it('saves each tick as its own entry, so quick taps never overwrite each other', async () => {
+    api([row('outing:visits', visits)]);
+    const d = await openStop('23플래터');
+    fireEvent.click(within(d).getByRole('checkbox', { name: '예약했어요' }));
+    fireEvent.click(within(d).getByRole('checkbox', { name: '간판' }));
+    await waitFor(() => expect(posts).toHaveLength(2));
+    expect(posts.map((p) => [p.method, p.body.scope, p.body.body])).toEqual([
+      ['POST', 'outing:tick', '23platter:booked'],
+      ['POST', 'outing:tick', '23platter:간판'],
+    ]);
+    expect(await screen.findByText('예약함')).toBeTruthy();
+  });
+
+  it('takes a saved tick off again', async () => {
+    api([row('outing:visits', visits), row('outing:tick', '23platter:간판')]);
+    const d = await openStop('23플래터');
+    const box = within(d).getByRole<HTMLInputElement>('checkbox', { name: '간판' });
+    expect(box.checked).toBe(true);
+    fireEvent.click(box);
+    await waitFor(() => expect(box.checked).toBe(false));
+    expect(posts[0]!.method).toBe('DELETE');
+  });
+
+  it('takes a tick back and says why when it was not saved', async () => {
+    api([row('outing:visits', visits)], true);
+    const d = await openStop('23플래터');
+    const box = within(d).getByRole<HTMLInputElement>('checkbox', { name: '예약했어요' });
+    fireEvent.click(box);
+    expect((await within(d).findByRole('alert')).textContent).toContain('저장 거절');
+    expect(box.checked).toBe(false);
   });
 });

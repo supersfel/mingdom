@@ -6,8 +6,12 @@ import {
   naverPlaceUrl,
   naverRouteUrl,
   outingShareText,
+  orderTotal,
   parseHome,
+  parseVisits,
+  reservable,
   type Spot,
+  type Visit,
 } from './outings.ts';
 import { TRIPS } from './index.ts';
 import { toMinutes } from './timeline.ts';
@@ -108,4 +112,32 @@ describe('outingShareText', () => {
   });
   it('works before a date is picked', () =>
     expect(outingShareText(HONGDAE_DAY, null).split('\n')[0]).toBe('[홍대 당일치기]'));
+});
+
+describe('visit plan (#1006)', () => {
+  const stop: Visit = {
+    offer: '식사 제공',
+    credit: 30000,
+    window: ['12:00', '19:00'],
+    order: [
+      { name: '가', price: 14000, why: '대표' },
+      { name: '나', price: 12000, why: '인기' },
+    ],
+    tip: '팁',
+    shots: ['간판'],
+  };
+  it('reads what was saved and drops broken places only', () => {
+    const plan = parseVisits(JSON.stringify({ note: '메모', stops: { a: stop, b: { offer: 1 } } }));
+    expect(plan).toEqual({ note: '메모', stops: { a: stop } });
+  });
+  it('is null when missing or broken', () => {
+    for (const bad of [undefined, '{', 'null', '[]', '{"note":"x"}'])
+      expect(parseVisits(bad)).toBeNull();
+  });
+  it('adds up the order', () => expect(orderTotal(stop.order)).toBe(26000));
+  it('knows whether a time can be reserved, ends included', () => {
+    expect(reservable(['12:00', '19:00'], '13:00')).toBe(true);
+    expect(reservable(['12:00', '19:00'], '19:00')).toBe(true);
+    expect(reservable(['12:00', '19:00'], '19:30')).toBe(false);
+  });
 });

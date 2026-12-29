@@ -7284,3 +7284,60 @@ button.meal-picks__label[aria-expanded='true'] {
   background: var(--accent-strong);
   color: var(--on-accent);
 }
+
+/* 가게별 방문 조건 (#1006) */
+.outing-note {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.outing-stop__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.outing-stop__tags .tag {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.outing-total {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: right;
+}
+.outing-total.is-over,
+.outing-late {
+  color: var(--red-text);
+}
+.outing-ticks {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.outing-ticks h4 {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+.outing-tick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 15px;
+}
+.outing-tick input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--accent-strong);
+}
+.outing-tick input:checked + span {
+  color: var(--sub);
+}

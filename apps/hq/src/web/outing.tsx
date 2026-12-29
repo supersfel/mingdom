@@ -3,17 +3,23 @@ import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react';
 import {
   OUTING_DATE,
   OUTING_HOME,
+  OUTING_TICK,
+  OUTING_VISITS,
   formatDay,
   naverPlaceUrl,
   naverReviewUrl,
   naverRouteUrl,
   outingShareText,
+  orderTotal,
   parseHome,
+  parseVisits,
+  reservable,
   tripStatus,
   type LegMode,
   type Outing,
   type OutingStop,
   type Spot,
+  type Visit,
 } from '@mingdom/trips';
 import { retryAfterDeploy } from './reload-on-stale.ts';
 import { useWide } from './tickets.tsx';
@@ -44,6 +50,7 @@ export function OutingView({
 
   const { stops, legs } = outing;
   const home = parseHome(store.entries.find((e) => e.scope === OUTING_HOME)?.body);
+  const visits = parseVisits(store.entries.find((e) => e.scope === OUTING_VISITS)?.body);
   const savedDate = store.entries.find((e) => e.scope === OUTING_DATE)?.body ?? '';
   const date = /^\d{4}-\d{2}-\d{2}$/.test(savedDate) ? savedDate : null;
   const selected = picked ?? (wide ? stops[0]!.id : null);
@@ -84,6 +91,7 @@ export function OutingView({
           >
             <OutingMap stops={stops} selected={selected} onSelect={setPicked} />
           </Suspense>
+          {visits?.note && <p className="outing-note">{visits.note}</p>}
           <ol className="outing-list" aria-label="코스">
             {home ? (
               <>
@@ -101,6 +109,8 @@ export function OutingView({
               <StopRows
                 key={s.id}
                 stop={s}
+                visit={visits?.stops[s.id]}
+                booked={!!tickOf(store, s.id, 'booked')}
                 n={i + 1}
                 open={selected === s.id}
                 onOpen={() => toggle(s.id)}
@@ -133,6 +143,7 @@ export function OutingView({
               <StopDetail
                 key={stop.id}
                 stop={stop}
+                visit={visits?.stops[stop.id]}
                 from={at > 0 ? stops[at - 1] : (home ?? undefined)}
                 mode={at > 0 ? legs[at - 1]!.mode : 'transit'}
                 checked={outing.checked}
@@ -248,6 +259,8 @@ function Leg({ from, to, mode, text }: { from: Spot; to: Spot; mode: LegMode; te
 
 function StopRows({
   stop,
+  visit,
+  booked,
   n,
   open,
   onOpen,
@@ -255,6 +268,8 @@ function StopRows({
   leg,
 }: {
   stop: OutingStop;
+  visit: Visit | undefined;
+  booked: boolean;
   n: number;
   open: boolean;
   onOpen: () => void;
@@ -286,8 +301,18 @@ function StopRows({
             </span>
             <strong>{stop.name}</strong>
             <span className="outing-stop__menu">
-              {stop.icon} {stop.menus[0]!.name}
+              {stop.icon} {visit?.order[0]?.name ?? stop.menus[0]!.name}
             </span>
+            {visit && (
+              <span className="outing-stop__tags">
+                <span className="tag">{visit.offer}</span>
+                {visit.window && (
+                  <span className={`tag ${booked ? 'tag--green' : 'tag--warn'}`}>
+                    {booked ? '예약함' : '예약 전'}
+                  </span>
+                )}
+              </span>
+            )}
           </span>
           <span className="outing-stop__more" aria-hidden>
             ›
@@ -299,8 +324,118 @@ function StopRows({
   );
 }
 
+const tickOf = (store: TripStore, stopId: string, what: string) =>
+  store.entries.find((e) => e.scope === OUTING_TICK && e.body === `${stopId}:${what}`);
+
+const won = (n: number) => `${n.toLocaleString('ko-KR')}원`;
+
+/** The order that fits what is offered, the reservation and the photos to take (#1006). */
+function VisitCard({ stop, visit, store }: { stop: OutingStop; visit: Visit; store: TripStore }) {
+  const [error, setError] = useState<string | null>(null);
+  const total = orderTotal(visit.order);
+  const left = visit.credit === undefined ? null : visit.credit - total;
+  const tick = (what: string, label: string) => (
+    <Tick
+      key={what}
+      label={label}
+      entry={tickOf(store, stop.id, what)}
+      store={store}
+      body={`${stop.id}:${what}`}
+      onResult={setError}
+    />
+  );
+  return (
+    <>
+      <section className="outing-menus" aria-label="이렇게 주문해요">
+        <h4>이렇게 주문해요 · {visit.offer}</h4>
+        <ul>
+          {visit.order.map((o) => (
+            <li key={o.name}>
+              <b>{o.name}</b>
+              <span className="outing-menus__price">
+                {o.price === undefined ? '매장 확인' : won(o.price)}
+              </span>
+              <small>{o.why}</small>
+            </li>
+          ))}
+        </ul>
+        {left !== null && (
+          <p className={`outing-total ${left < 0 ? 'is-over' : ''}`}>
+            합계 {won(total)} ·{' '}
+            {left < 0 ? `${won(-left)} 넘어요` : left ? `${won(left)} 남아요` : '딱 맞아요'}
+          </p>
+        )}
+        {visit.tip && <p className="outing-menus__tip">💡 {visit.tip}</p>}
+      </section>
+      <section className="outing-ticks" aria-label="챙길 것">
+        {visit.window && (
+          <>
+            <h4>예약</h4>
+            <p>
+              {visit.window[0]}–{visit.window[1]} 사이에 예약할 수 있어요.
+              {!reservable(visit.window, stop.time) && (
+                <strong className="outing-late"> {stop.time}은 예약할 수 없는 시간이에요.</strong>
+              )}
+            </p>
+            {tick('booked', '예약했어요')}
+          </>
+        )}
+        {visit.shots.length > 0 && <h4>찍을 사진</h4>}
+        {visit.shots.map((s) => tick(s, s))}
+        {error && (
+          <p className="outing-date__error" role="alert">
+            체크를 저장 못 했어요 · {error}
+          </p>
+        )}
+      </section>
+    </>
+  );
+}
+
+/** One checkbox kept as its own entry: quick taps and two phones never overwrite each other. */
+function Tick({
+  label,
+  entry,
+  store,
+  body,
+  onResult,
+}: {
+  label: string;
+  entry: { id: string } | undefined;
+  store: TripStore;
+  body: string;
+  onResult: (error: string | null) => void;
+}) {
+  // What was tapped, shown at once; null when the saved state is what counts.
+  const [wish, setWish] = useState<boolean | null>(null);
+  const change = async (on: boolean) => {
+    if (wish !== null) return;
+    setWish(on);
+    onResult(
+      on
+        ? await store.add({ kind: 'note', scope: OUTING_TICK, body })
+        : entry
+          ? await store.remove(entry.id)
+          : null,
+    );
+    setWish(null);
+  };
+  return (
+    <label className="outing-tick">
+      <input
+        type="checkbox"
+        checked={wish ?? !!entry}
+        disabled={store.status === 'loading'}
+        onChange={(e) => void change(e.target.checked)}
+      />
+      <span>{label}</span>
+    </label>
+  );
+}
+
 function StopDetail({
   stop,
+  visit,
   from,
   mode,
   checked,
@@ -308,6 +443,7 @@ function StopDetail({
   titleId,
 }: {
   stop: OutingStop;
+  visit: Visit | undefined;
   from: Spot | undefined;
   mode: LegMode;
   checked: string;
@@ -346,19 +482,23 @@ function StopDetail({
         </div>
       </div>
       <p className="pd__blurb">{stop.blurb}</p>
-      <section className="outing-menus" aria-label="추천 메뉴">
-        <h4>추천 메뉴</h4>
-        <ul>
-          {stop.menus.map((menu) => (
-            <li key={menu.name}>
-              <b>{menu.name}</b>
-              <span className="outing-menus__price">{menu.price}</span>
-              <small>{menu.why}</small>
-            </li>
-          ))}
-        </ul>
-        <p className="outing-menus__tip">💡 {stop.tip}</p>
-      </section>
+      {visit ? (
+        <VisitCard stop={stop} visit={visit} store={store} />
+      ) : (
+        <section className="outing-menus" aria-label="추천 메뉴">
+          <h4>추천 메뉴</h4>
+          <ul>
+            {stop.menus.map((menu) => (
+              <li key={menu.name}>
+                <b>{menu.name}</b>
+                <span className="outing-menus__price">{menu.price}</span>
+                <small>{menu.why}</small>
+              </li>
+            ))}
+          </ul>
+          <p className="outing-menus__tip">💡 {stop.tip}</p>
+        </section>
+      )}
       <div className="pd__links">
         {from && (
           <RouteLink from={from} to={stop} mode={mode} className="outing-primary">
