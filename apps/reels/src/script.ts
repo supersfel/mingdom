@@ -7,6 +7,8 @@ import { toonErrors, type Art } from './toon.ts';
  * so the checks below are what keeps a reel short, readable and on time.
  */
 export type Format = 'card' | 'story' | 'top3' | 'toon' | 'life';
+/** Every kind of reel that goes out: spoken scripts, and voiceless data sims (sims/, #1023). */
+export type ReelFormat = Format | 'sim';
 
 /** One more picture inside a line (#940): the same choices as the line's own. */
 export type Cut = Pick<Line, 'photo' | 'focus' | 'zoom' | 'who'>;

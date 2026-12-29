@@ -78,6 +78,7 @@ describe('formatLabel', () => {
     expect(formatLabel('story')).toBe('썰');
     expect(formatLabel('top3')).toBe('TOP3');
     expect(formatLabel('toon')).toBe('만화 썰');
+    expect(formatLabel('sim')).toBe('숫자 시뮬레이션');
     expect(formatLabel('???')).toBe('릴스');
     expect(formatLabel('constructor')).toBe('릴스');
   });

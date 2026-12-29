@@ -14,6 +14,13 @@ describe('nextStock (#749)', () => {
   it('compares titles without caring about spaces', () => {
     expect(nextStock([item('1.json', '한  번 ')], ['한 번'])).toEqual({ next: null, left: 0 });
   });
+  it('leaves out what is on hold (#1023)', () => {
+    const held = { ...item('0001.json', '라면'), hold: '어림 크기' };
+    expect(nextStock([held, item('0002.json', '출생')], [])).toEqual({
+      next: '0002.json',
+      left: 1,
+    });
+  });
   it('has none when empty', () => expect(nextStock([], [])).toEqual({ next: null, left: 0 }));
 });
 
