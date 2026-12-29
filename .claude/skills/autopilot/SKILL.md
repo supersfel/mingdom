@@ -32,6 +32,7 @@ pnpm install --frozen-lockfile >/dev/null
 
 - **겹침 방지**: `$W/.autopilot.lock`이 있고 3시간이 안 됐으면 다른 바퀴가 도는 중이다 → 일지에 "건너뜀"만 남기고 끝낸다. 아니면 지금 시각을 써 넣고, 끝날 때 지운다. (1시간마다 돌아 겹치기 쉽다. 건너뜀은 정상이다)
 - 폴더가 더러우면(전 바퀴가 중간에 끊김) 그 브랜치의 이슈(`autopilot` 레이블)를 이어서 한다. 이을 수 없으면 `git stash -u -m "autopilot <날짜>"` 후 일지에 적는다.
+- `git show origin/main:<파일>`은 Git Bash가 경로로 잘못 바꿔 실패한다. 앞에 `MSYS_NO_PATHCONV=1`을 붙인다 (2026-12-29).
 - `scripts/flow/*`는 worktree에서도 된다 (main 대신 `origin/main`에서 브랜치를 딴다).
 
 ## 0-1. 유튜브 채널 (매 바퀴 0순위, 사용자 지시 2026-12-14: "유튜브가 실제로 수익이 날 수 있게 관리")
