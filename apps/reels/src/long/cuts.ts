@@ -1,5 +1,6 @@
 /** When each picture of a long-form video is on screen, and where its maps point (#779). */
 import type { LongShot, MapStop } from './long.ts';
+import type { PhotoMark } from './mark.ts';
 
 /** No picture keeps the same framing longer than this (seconds): viewers called stills boring. */
 export const MAX_STILL = 2.5;
@@ -12,6 +13,8 @@ export interface Cut {
   where?: string;
   /** The part of the photo to keep in the frame (LongPicture.at). */
   at?: string;
+  /** The circle and name on it (LongPicture.mark). */
+  mark?: PhotoMark;
   start: number;
   end: number;
   /** Which framing, 0..VIEWS-1: 0 is the whole picture. */
@@ -41,6 +44,7 @@ export function cutsOf(
       key: shot.key,
       ...(shot.where && { where: shot.where }),
       ...(shot.at && { at: shot.at }),
+      ...(shot.mark && { mark: shot.mark }),
       start: start + (length * k) / n,
       end: start + (length * (k + 1)) / n,
       view: k % VIEWS,

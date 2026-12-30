@@ -27,6 +27,7 @@ import {
   chartSeconds,
   picturesOf,
 } from '../long/long.ts';
+import { markOnScreen, type PhotoMark } from '../long/mark.ts';
 import { CHART_COLORS, SHADE, shadeOf } from '../long/shade.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
@@ -69,19 +70,29 @@ interface PictureProps {
   view: number;
   /** The part that stays in the frame, e.g. a face at "50% 0%"; else each view picks its own. */
   focus: string | undefined;
+  mark: PhotoMark | undefined;
   /** On a ladder episode (#817): a framed card over the journey instead of the whole screen. */
   card?: boolean;
 }
 
+interface MarkProps {
+  x: number;
+  y: number;
+  box: { width: number; height: number };
+  text: string;
+  enter: boolean;
+}
+
 /** The picture of a line, slowly drifting in (Ken Burns), so a still never looks frozen. */
-function Picture({ file, ratio, length, view, focus, card }: PictureProps) {
+function Picture({ file, ratio, length, view, focus, mark, card }: PictureProps) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const k = Math.min(1, t / Math.max(length, 1));
   const wide = (ratio ?? 0) >= 1.2;
   const { zoom, at: usual } = FRAMES[view]!;
-  const at = focus ?? usual;
+  // The zoom grows from the marked part, so it never leaves the frame.
+  const at = mark?.at ?? focus ?? usual;
   // Upright photos stay whole, so they only step in a little.
   // #887: each picture lands with a quick push (0.25 s), then drifts.
   const snap = interpolate(t, [0, 0.25], [0.08, 0], {
@@ -91,6 +102,13 @@ function Picture({ file, ratio, length, view, focus, card }: PictureProps) {
   const scale = (wide ? zoom : 1 + (zoom - 1) / 3) + 0.07 * k + snap;
   const opacity = interpolate(t, [0, CUT], [0, 1], { extrapolateRight: 'clamp' });
   const cardWidth = wide ? 1380 : Math.min(1380, Math.round(776 * Math.max(ratio ?? 0.75, 0.5)));
+  const named = (box: { width: number; height: number }, whole: boolean) => {
+    const spot =
+      mark && ratio
+        ? markOnScreen({ box, ratio, whole, focus, origin: at, scale, spot: mark.at })
+        : null;
+    return spot && mark && <Mark {...spot} box={box} text={mark.text} enter={view === 0} />;
+  };
   if (card)
     return (
       <AbsoluteFill style={{ opacity }}>
@@ -120,6 +138,7 @@ function Picture({ file, ratio, length, view, focus, card }: PictureProps) {
               transformOrigin: at,
             }}
           />
+          {named({ width: cardWidth, height: 776 }, false)}
         </div>
       </AbsoluteFill>
     );
@@ -161,7 +180,62 @@ function Picture({ file, ratio, length, view, focus, card }: PictureProps) {
           transformOrigin: at,
         }}
       />
+      {named(LONG_VIDEO, !wide)}
     </AbsoluteFill>
+  );
+}
+
+const RING = 130;
+
+/** A ring on the part being talked about and its name beside it, on the side with more room (#1093). */
+function Mark({ x, y, box, text, enter }: MarkProps) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  // Only the photo's first framing draws it in; later ones carry it on.
+  const k = enter
+    ? interpolate(frame / fps, [0.3, 0.6], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.out(Easing.cubic),
+      })
+    : 1;
+  const right = x < box.width / 2;
+  const gap = RING / 2 + 18;
+  return (
+    <div style={{ opacity: k }}>
+      <div
+        style={{
+          position: 'absolute',
+          left: x - RING / 2,
+          top: y - RING / 2,
+          width: RING,
+          height: RING,
+          boxSizing: 'border-box',
+          borderRadius: '50%',
+          border: `7px solid ${GOLD}`,
+          boxShadow: '0 0 0 3px rgba(0,0,0,0.55), inset 0 0 0 3px rgba(0,0,0,0.55)',
+          transform: `scale(${1.5 - 0.5 * k})`,
+        }}
+      />
+      <div
+        style={{
+          position: 'absolute',
+          top: y,
+          ...(right ? { left: x + gap } : { right: box.width - x + gap }),
+          transform: 'translateY(-50%)',
+          fontFamily: FONT,
+          fontWeight: 800,
+          fontSize: 46,
+          color: '#fff',
+          background: 'rgba(0,0,0,0.78)',
+          padding: '8px 22px',
+          borderRadius: 12,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {text}
+      </div>
+    </div>
   );
 }
 
@@ -632,6 +706,7 @@ export function Long({ script, track, photos, regions, still }: LongProps) {
                 length={cut.end - cut.start}
                 view={cut.view}
                 focus={cut.at}
+                mark={cut.mark}
                 card={photosAsCards(script.ladder)}
               />
             </Sequence>
