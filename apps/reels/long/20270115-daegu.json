@@ -1,0 +1,1850 @@
+{
+  "title": "대구에서 부산 가는 고속도로는 왜 경주로 돌아갔을까? 곧장 가는 길도 있었다",
+  "hook": "대구에서 부산은 남쪽인데, 고속도로는 동쪽 경주로 달려갑니다.",
+  "ask": "1968년으로 돌아간다면 경주로 돌아가시겠어요, 빚을 내서라도 곧장 뚫으시겠어요?",
+  "cover": {
+    "map": {
+      "kind": "region",
+      "terrain": true,
+      "view": {
+        "lat": 35.42,
+        "lon": 128.55,
+        "span": 2.1
+      },
+      "roads": [
+        {
+          "file": "gyeongbu-south",
+          "color": "old"
+        },
+        {
+          "file": "daegu-busan"
+        }
+      ],
+      "pins": [
+        {
+          "name": "대구",
+          "lat": 35.87,
+          "lon": 128.65
+        },
+        {
+          "name": "경주",
+          "lat": 35.84,
+          "lon": 129.21
+        },
+        {
+          "name": "부산",
+          "lat": 35.2,
+          "lon": 129.08
+        }
+      ]
+    },
+    "at": "left",
+    "big": ["왜 부산을", "경주로 돌아갈까"],
+    "small": "곧장 가는 길도 있었다"
+  },
+  "sources": [
+    {
+      "title": "국가기록원: 서울~부산 고속도로 후보 노선",
+      "url": "https://theme.archives.go.kr/next/gyeongbu/makePlan04.do"
+    },
+    {
+      "title": "국가기록원: 대구~부산 구간 공사",
+      "url": "https://theme.archives.go.kr/next/gyeongbu/makeMaking06.do"
+    },
+    {
+      "title": "한국도로공사 도로교통연구원 보고서 (2020)",
+      "url": "https://www.codil.or.kr/filebank/original/RK/OTKCRK210810/OTKCRK210810.pdf"
+    },
+    {
+      "title": "경남신문: 청도 남성현터널",
+      "url": "https://knnews.co.kr/news/articleView.php?idxno=756288"
+    },
+    {
+      "title": "매일신문: 대구~부산 새 고속도로 (2006)",
+      "url": "https://www.imaeil.com/page/view/2006010310452735302"
+    },
+    {
+      "title": "경남신문: 통행료 8,500원 (2006)",
+      "url": "https://knnews.co.kr/news/articleView.php?idxno=547610"
+    },
+    {
+      "title": "매일신문: 개통 1년 (2007)",
+      "url": "https://www.imaeil.com/page/view/2007012410204995494"
+    },
+    {
+      "title": "쿠키뉴스: 통행료 인하 (2020)",
+      "url": "https://www.kukinews.com/article/view/kuk202012230140"
+    },
+    {
+      "title": "한국일보: 언양~영천 6차로 개통 (2018)",
+      "url": "https://www.hankookilbo.com/news/article/201812121034067594"
+    },
+    {
+      "title": "시사저널: 고속철도 경주 노선 (1998)",
+      "url": "https://www.sisajournal.com/news/articleView.html?idxno=85141"
+    },
+    {
+      "title": "서울신문: KTX 2단계 개통 (2010)",
+      "url": "https://m.go.seoul.co.kr/news/2010/10/29/20101029005014"
+    },
+    {
+      "title": "경향신문: 고속도로 건설계획 (2026)",
+      "url": "https://khan.co.kr/article/202612162048005"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "곧은 길과 도는 길",
+      "lines": [
+        {
+          "say": "지도에 흰 선을 그려 보겠습니다. 대구를 떠난 길이 부산을 등지고 동쪽으로, 경주까지 갑니다.",
+          "image": "File:AH1sign-Daegu,Korea.jpg",
+          "where": "대구 부근 경부고속도로",
+          "cuts": [
+            {
+              "image": "File:Daegu platform.jpg",
+              "where": "대구역"
+            }
+          ],
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.42,
+              "lon": 128.9,
+              "span": 1.9
+            },
+            "roads": [
+              {
+                "file": "gyeongbu-south",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "경주",
+                "lat": 35.84,
+                "lon": 129.21
+              },
+              {
+                "name": "부산",
+                "lat": 35.2,
+                "lon": 129.08
+              }
+            ]
+          }
+        },
+        {
+          "say": "경주에서 그제야 방향을 꺾어 언양과 양산을 지나 부산으로 내려오죠. 반원을 그리는 셈입니다.",
+          "image": "File:Korean route 35 near Hopo station 20090221.jpg",
+          "where": "35번 국도 · 양산 쪽",
+          "cuts": [
+            {
+              "image": "File:AH6sign-Gyeongjoo.Korea.jpg",
+              "where": "경주 가는 길의 안내판"
+            }
+          ]
+        },
+        {
+          "say": "이번엔 노란 선입니다. 청도와 밀양을 지나 거의 곧장 내려갑니다. 38년 뒤에 생긴 길입니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.42,
+              "lon": 128.9,
+              "span": 1.9
+            },
+            "roads": [
+              {
+                "file": "gyeongbu-south",
+                "color": "old"
+              },
+              {
+                "file": "daegu-busan"
+              }
+            ],
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "밀양",
+                "lat": 35.5,
+                "lon": 128.75
+              },
+              {
+                "name": "경주",
+                "lat": 35.84,
+                "lon": 129.21
+              },
+              {
+                "name": "부산",
+                "lat": 35.2,
+                "lon": 129.08
+              }
+            ]
+          }
+        },
+        {
+          "say": "두 길의 차이는 40km쯤. 고속도로로 20분 넘게 더 달려야 하는 거리입니다.",
+          "image": "File:South Korea Expressway (9).jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:South Korean West Coast Expressway.jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ],
+          "punch": "20분 더",
+          "punchAt": "20분"
+        },
+        {
+          "say": "경주랑 울산이 큰 도시니까 일부러 들렀겠지. 저도 그런 줄 알았습니다.",
+          "image": "File:Woljeonggyo Bridge.jpg",
+          "where": "월정교 · 경주",
+          "cuts": [
+            {
+              "image": "File:Shade Of Taehwagang (71978891).jpeg",
+              "where": "태화강 · 울산"
+            }
+          ],
+          "punch": "일부러 들렀겠지?",
+          "punchAt": "일부러"
+        },
+        {
+          "say": "그런데 기록을 펴 보니 순서가 달랐습니다. 곧장 가는 길도 책상 위에 올라와 있었습니다.",
+          "image": "File:Byram - Petit Jap deviendra grand !, 1908 (page 162 crop).jpg",
+          "where": "대구 장터 · 1908년",
+          "cuts": [
+            {
+              "image": "File:Le Tour du monde-63-p350.jpg",
+              "where": "옛 밀양 관아 그림 · 19세기"
+            }
+          ],
+          "punch": "곧장 가는 안도",
+          "punchAt": "곧장 가는"
+        },
+        {
+          "say": "더 이상한 것도 있습니다. 기차는 그 곧은 길을 이미 60년 넘게 달리고 있었습니다.",
+          "image": "File:Miryang station saemaeul.jpg",
+          "where": "새마을호 · 밀양역",
+          "cuts": [
+            {
+              "image": "File:산노진역.jpg",
+              "where": "삼랑진 부근 · 1905년"
+            }
+          ],
+          "punch": "기차는 이미?",
+          "punchAt": "기차는"
+        },
+        {
+          "say": "그러면 고속도로는 왜 못 갔을까요? 그리고 나중에 생긴 KTX는 왜 또 경주로 갔을까요?",
+          "image": "File:1951년 대구역 주변.jpg",
+          "where": "대구역 앞 · 1951년",
+          "cuts": [
+            {
+              "image": "File:신경주역 - 20160725 120639.jpg",
+              "where": "신경주역"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "책상 위의 네 가지 길",
+      "lines": [
+        {
+          "say": "1968년 봄으로 가 보겠습니다. 나라에서 처음으로 서울과 부산을 고속도로로 이으려던 때입니다.",
+          "image": "File:경부고속도로-수원-오산간 개통4-1968.jpg",
+          "where": "고속도로 개통 · 1968년",
+          "cuts": [
+            {
+              "image": "File:1953년 대구 시내 중심가 로터리에서 교통 수신호하는 경찰관과 태백관 냉면점 옆 짐수레꾼들.jpg",
+              "where": "대구 시내 · 1953년"
+            }
+          ]
+        },
+        {
+          "say": "서울 쪽은 벌써 땅을 파고 있었습니다. 그런데 대구에서 부산까지는 아직 선도 못 정했습니다.",
+          "image": "File:Byram - Petit Jap deviendra grand !, 1908 (page 163 crop).jpg",
+          "where": "대구 · 1908년",
+          "cuts": [
+            {
+              "image": "File:Daegu platform 2.jpg",
+              "where": "대구역"
+            }
+          ],
+          "punch": "선도 못 정했다",
+          "punchAt": "선도"
+        },
+        {
+          "say": "당신이 그 책상 앞에 앉아 있다고 해 보겠습니다. 지도에는 선이 네 개 놓여 있습니다.",
+          "image": "File:99-Surveying For The Panama Railroad in 1850.jpg",
+          "where": "철길 측량 그림 · 1850년",
+          "cuts": [
+            {
+              "image": "File:Le Tour du monde-63-p345.jpg",
+              "where": "옛 밀양 그림 · 19세기"
+            }
+          ],
+          "punch": "선택지는 네 개",
+          "punchAt": "네 개"
+        },
+        {
+          "say": "첫째, 서쪽으로 크게 돌아 마산을 거치는 길. 남쪽 바닷가 도시를 잇는 선입니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.42,
+              "lon": 128.8,
+              "span": 1.9
+            },
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "마산",
+                "lat": 35.21,
+                "lon": 128.58
+              },
+              {
+                "name": "부산",
+                "lat": 35.2,
+                "lon": 129.08
+              }
+            ]
+          }
+        },
+        {
+          "say": "둘째, 밀양으로 내려가는 길. 자를 대고 그은 것처럼 가장 곧습니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.4,
+              "lon": 128.88,
+              "span": 1.8
+            },
+            "roads": [
+              {
+                "file": "daegu-busan"
+              }
+            ],
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "밀양",
+                "lat": 35.5,
+                "lon": 128.75
+              },
+              {
+                "name": "부산",
+                "lat": 35.2,
+                "lon": 129.08
+              }
+            ]
+          }
+        },
+        {
+          "say": "셋째, 산을 가로질러 언양으로 빠지는 길. 넷째가 영천과 경주를 거쳐 도는 길입니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.4,
+              "lon": 128.95,
+              "span": 1.85
+            },
+            "roads": [
+              {
+                "file": "gyeongbu-south",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "경주",
+                "lat": 35.84,
+                "lon": 129.21
+              },
+              {
+                "name": "언양",
+                "lat": 35.56,
+                "lon": 129.12
+              },
+              {
+                "name": "부산",
+                "lat": 35.2,
+                "lon": 129.08
+              }
+            ]
+          }
+        },
+        {
+          "say": "거리만 보면 답은 뻔합니다. 저라면 밀양에 동그라미를 치고 퇴근했을 겁니다.",
+          "image": "File:Miryang from west4.jpg",
+          "where": "밀양 시내",
+          "cuts": [
+            {
+              "image": "File:Miryang river island.jpg",
+              "where": "밀양강"
+            }
+          ],
+          "punch": "답은 밀양?",
+          "punchAt": "밀양에"
+        },
+        {
+          "say": "밀양은 만만한 동네도 아닙니다. 옛날부터 부산에서 대구로 올라가는 길목이었습니다.",
+          "image": "File:Le Tour du monde-63-p345.jpg",
+          "where": "옛 밀양 그림 · 19세기",
+          "cuts": [
+            {
+              "image": "File:Le Tour du monde-63-p355.jpg",
+              "where": "옛 밀양 성벽 그림 · 19세기"
+            }
+          ]
+        },
+        {
+          "say": "실제로 의견은 갈렸습니다. 경주와 언양이냐, 밀양이나 마산이냐. 기록에도 그렇게 남아 있습니다.",
+          "image": "File:1952년 경주 첨성대.jpg",
+          "where": "첨성대 · 1952년",
+          "cuts": [
+            {
+              "image": "File:Miryang bridge25.jpg",
+              "where": "밀양강 다리"
+            }
+          ],
+          "punch": "의견이 갈렸다",
+          "punchAt": "갈렸습니다"
+        },
+        {
+          "say": "그런데 이 네 개의 선은 하나씩 지워집니다. 지운 것은 사람이 아니라 땅이었습니다.",
+          "image": "File:Paljoryeong view south.jpg",
+          "where": "팔조령에서 본 청도",
+          "cuts": [
+            {
+              "image": "File:Korea-Andong-Gasong Village-Cheongnyangsan and Nakdong River-01.jpg",
+              "where": "낙동강 · 안동"
+            }
+          ],
+          "punch": "땅이 지웠다",
+          "punchAt": "땅이었습니다"
+        }
+      ]
+    },
+    {
+      "title": "하나씩 지워진 선",
+      "lines": [
+        {
+          "say": "먼저 마산입니다. 이 길로 가면 낙동강을 만나는데, 한 번이 아닙니다.",
+          "image": "File:Korea-Andong-Hahoe Folk Village surrounded by Nakdong River-01.jpg",
+          "where": "낙동강 · 안동",
+          "cuts": [
+            {
+              "image": "File:Busan subway Hopo station platform.jpg",
+              "where": "낙동강 옆 호포역 · 부산과 양산 사이"
+            }
+          ]
+        },
+        {
+          "say": "세 번이나 건너야 했습니다. 강폭이 넓으니 다리도 길어야 하죠.",
+          "image": "File:1st Cav at Naktong River.jpg",
+          "where": "낙동강 · 1950년",
+          "cuts": [
+            {
+              "image": "File:Korea-Yecheon County-Gigokri-Nakdong River-01.jpg",
+              "where": "낙동강 · 예천"
+            }
+          ],
+          "punch": "강을 세 번",
+          "punchAt": "세 번이나"
+        },
+        {
+          "say": "지금이야 다리 하나쯤 뚝딱 같지만, 그때는 긴 다리 하나하나가 큰돈이었습니다. 마산에 줄이 그어집니다.",
+          "image": "File:BukhangBridgeConstructing.jpg",
+          "where": "다리 공사 · 부산",
+          "cuts": [
+            {
+              "image": "File:Jungang Line img181.jpg",
+              "where": "철길 다리 · 자료 사진"
+            }
+          ],
+          "punch": "마산, 탈락",
+          "punchAt": "줄이"
+        },
+        {
+          "say": "다음은 언양으로 곧장 넘어가는 길. 지도를 산이 보이게 바꿔 보겠습니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.65,
+              "lon": 128.95,
+              "span": 0.95
+            },
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "가지산",
+                "lat": 35.62,
+                "lon": 129
+              },
+              {
+                "name": "언양",
+                "lat": 35.56,
+                "lon": 129.12
+              }
+            ]
+          }
+        },
+        {
+          "say": "가운데가 가지산입니다. 높이가 1,200m를 넘는 산이 길을 막고 서 있습니다.",
+          "image": "File:View from Eden Valley, Yangsan, South Korea (3184909808).jpg",
+          "where": "산골짜기 · 양산",
+          "chart": {
+            "kind": "number",
+            "value": "1,240m",
+            "label": "가지산 높이"
+          }
+        },
+        {
+          "say": "요즘은 이 산 밑으로도 터널이 지나갑니다. 하지만 1968년의 사람들에게는 넘기 어려운 벽이었습니다.",
+          "image": "File:Gaji Tunnel.jpg",
+          "where": "가지산터널 · 울산과 밀양 사이",
+          "cuts": [
+            {
+              "image": "File:View from Eden Valley, Yangsan, South Korea (3184906246).jpg",
+              "where": "산골짜기 · 양산"
+            }
+          ],
+          "punch": "언양도 탈락",
+          "punchAt": "벽이었습니다"
+        },
+        {
+          "say": "이제 밀양이 남았습니다. 거리가 가장 짧은, 아까 동그라미를 쳤던 그 길입니다.",
+          "image": "File:Miryang riverwalk.jpg",
+          "where": "밀양강",
+          "cuts": [
+            {
+              "image": "File:Miryang from south.jpg",
+              "where": "밀양 삼랑진 쪽에서 본 시내"
+            }
+          ]
+        },
+        {
+          "say": "그런데 대구를 벗어나자마자 문제가 생깁니다. 대구와 밀양 사이를 산줄기가 가로지르고 있습니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.61,
+              "lon": 128.75,
+              "span": 1.05
+            },
+            "roads": [
+              {
+                "file": "daegu-busan"
+              }
+            ],
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "청도",
+                "lat": 35.65,
+                "lon": 128.74
+              },
+              {
+                "name": "밀양",
+                "lat": 35.5,
+                "lon": 128.75
+              }
+            ]
+          }
+        },
+        {
+          "say": "이 산을 뚫고 넘는 공사비가 발목을 잡았습니다. 가장 짧은 선이 가장 비싼 선이었던 겁니다.",
+          "image": "File:Miryang Sungjin valley.jpg",
+          "where": "밀양 삼랑진의 골짜기",
+          "cuts": [
+            {
+              "image": "File:Gleisbohrwagen, Montabert (Lyon), Baustelle des ersten Gotthard-Strassentunnels (01).jpg",
+              "where": "바위에 구멍을 뚫는 기계 · 스위스"
+            }
+          ],
+          "punch": "짧은데 비싸다",
+          "punchAt": "가장 비싼"
+        },
+        {
+          "say": "마지막으로 남은 것이 경주. 영천의 들판을 지나고 산 사이의 넓은 골짜기를 따라갑니다.",
+          "image": "File:1952년 여름 경주 토함산과 불국사 주변 마을.jpg",
+          "where": "불국사 아랫마을 · 1952년",
+          "cuts": [
+            {
+              "image": "File:BK0006 1951년 대구 K-2비행장 외곽 논에 모심기에 대민지원하는 군인들.jpg",
+              "where": "모내기 · 대구, 1951년"
+            }
+          ],
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.69,
+              "lon": 129,
+              "span": 1.3
+            },
+            "roads": [
+              {
+                "file": "gyeongbu-south",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "영천",
+                "lat": 35.97,
+                "lon": 128.94
+              },
+              {
+                "name": "경주",
+                "lat": 35.84,
+                "lon": 129.21
+              },
+              {
+                "name": "언양",
+                "lat": 35.56,
+                "lon": 129.12
+              }
+            ]
+          }
+        },
+        {
+          "say": "멀지만 땅이 순합니다. 길이 경주를 고른 게 아니라, 경주만 남은 셈이죠.",
+          "image": "File:RoyalTombKingNaemul061224.jpg",
+          "where": "신라 왕릉 · 경주",
+          "cuts": [
+            {
+              "image": "File:Doorkijkje bij Kyong-ju, NG-2009-136-35.jpg",
+              "where": "경주 · 옛 사진"
+            }
+          ],
+          "punch": "경주만 남았다",
+          "punchAt": "경주만"
+        },
+        {
+          "say": "이 설명은 회의록은 아닙니다. 국토개발연구원장을 지낸 사람의 말을 1984년 신문이 옮긴 것입니다.",
+          "image": "File:Gyeongju Station 1960s old.jpg",
+          "where": "경주역 · 1960년대쯤",
+          "cuts": [
+            {
+              "image": "File:1905년 부산 동구 초량동의 경부철도 부산사무소.jpg",
+              "where": "경부철도 부산사무소 · 1905년"
+            }
+          ]
+        },
+        {
+          "say": "경주와 울산을 이으려는 뜻도 있었을 겁니다. 하지만 짧은 길을 못 고른 이유로는 산과 돈이 먼저 적혀 있습니다.",
+          "image": "File:울산 현대조선소 전경 1976.jpg",
+          "where": "울산의 조선소 · 1976년",
+          "cuts": [
+            {
+              "image": "File:Adamgn1.jpg",
+              "where": "동궁과 월지 · 경주"
+            }
+          ],
+          "punch": "산과 돈",
+          "punchAt": "산과 돈이"
+        }
+      ]
+    },
+    {
+      "title": "열다섯 달의 공사",
+      "lines": [
+        {
+          "say": "4월 25일, 드디어 선이 정해집니다. 대구, 영천, 경주, 언양, 양산, 그리고 부산.",
+          "image": "File:1951년 대구역 주변.jpg",
+          "where": "대구역 앞 · 1951년",
+          "cuts": [
+            {
+              "image": "File:Tongdosa-Korea-Kannon-Hall.jpg",
+              "where": "통도사 · 양산"
+            }
+          ],
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.4,
+              "lon": 128.95,
+              "span": 2.2
+            },
+            "roads": [
+              {
+                "file": "gyeongbu-south",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "영천",
+                "lat": 35.97,
+                "lon": 128.94
+              },
+              {
+                "name": "경주",
+                "lat": 35.84,
+                "lon": 129.21
+              },
+              {
+                "name": "언양",
+                "lat": 35.56,
+                "lon": 129.12
+              },
+              {
+                "name": "부산",
+                "lat": 35.2,
+                "lon": 129.08
+              }
+            ]
+          }
+        },
+        {
+          "say": "공사는 그해 9월에 시작해 이듬해 12월에 끝납니다. 열다섯 달 남짓이었습니다.",
+          "image": "File:경부고속도로-수원-오산간 개통4-1968.jpg",
+          "where": "고속도로 개통 · 1968년",
+          "cuts": [
+            {
+              "image": "File:SBB Historic - 103 52 - Hauenstein-Nordportal, Betonmischer, Arbeiter.tif",
+              "where": "터널 공사장 · 스위스"
+            }
+          ],
+          "punch": "겨우 열다섯 달",
+          "punchAt": "열다섯 달"
+        },
+        {
+          "say": "130km가 넘는 길입니다. 하루도 안 쉬고 매일 280m씩 길이 자라난 속도입니다.",
+          "image": "File:Korean highway Expressway in South Korea (9).jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Highway55-JungnyeongTunnel2.jpg",
+              "where": "죽령터널 · 자료 사진"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "280m",
+            "label": "하루에 생긴 길"
+          }
+        },
+        {
+          "say": "그 비결 가운데 하나가 땅입니다. 대구에서 경주 남쪽까지 73km를 가는 동안 터널은 단 하나였습니다.",
+          "image": "File:Expressway No.100 Suri Tunnel 20240722.jpg",
+          "where": "터널 입구 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (7).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ],
+          "punch": "터널은 단 하나",
+          "punchAt": "단 하나"
+        },
+        {
+          "say": "산을 만나면 뚫지 않고 비켜 갔다는 뜻입니다. 돌아가는 대신, 빨리 끝낼 수 있었습니다.",
+          "image": "File:View from Eden Valley, Yangsan, South Korea (3184906246).jpg",
+          "where": "산골짜기 · 양산",
+          "cuts": [
+            {
+              "image": "File:South Korean West Coast Expressway.jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "돌아가는 길은 틀린 답이 아니었습니다. 가난하고 급했던 시절에 고를 수 있던 답이었죠.",
+          "image": "File:1953년 대구 시내 중심가 로터리에서 교통 수신호하는 경찰관과 태백관 냉면점 옆 짐수레꾼들.jpg",
+          "where": "대구 시내 · 1953년",
+          "cuts": [
+            {
+              "image": "File:BK0006 1951년 대구 K-2비행장 외곽 논에 모심기에 대민지원하는 군인들.jpg",
+              "where": "모내기 · 대구, 1951년"
+            }
+          ]
+        },
+        {
+          "say": "그런데 여기서 이상한 점이 하나 남습니다. 그 산을, 누군가는 벌써 뚫었습니다.",
+          "image": "File:순고쿠와 사이도를 지나면서.jpg",
+          "where": "경부선 옆 풍경 · 1905년쯤",
+          "cuts": [
+            {
+              "image": "File:Cheongdo Paljoryeong road south.jpg",
+              "where": "팔조령 · 대구와 청도 사이"
+            }
+          ],
+          "punch": "누가 벌써 뚫었다",
+          "punchAt": "누군가는"
+        }
+      ]
+    },
+    {
+      "title": "산을 먼저 뚫은 기차",
+      "lines": [
+        {
+          "say": "청도로 가 보겠습니다. 대구에서 산 하나를 넘으면 나오는, 감으로 이름난 고장입니다.",
+          "image": "File:Daebong persimmon.jpg",
+          "where": "감",
+          "cuts": [
+            {
+              "image": "File:감나무가 있는 농촌 주택 - panoramio.jpg",
+              "where": "감나무 집 · 대구"
+            }
+          ]
+        },
+        {
+          "say": "산기슭에 낡은 굴이 하나 있습니다. 입구 돌에는 한자로 명치 37년이라고 새겨져 있습니다.",
+          "image": "File:Paljoryeong view south.jpg",
+          "where": "팔조령에서 본 청도",
+          "cuts": [
+            {
+              "image": "File:KORAIL Cheongdo Station December 10 2008.JPG",
+              "where": "청도역"
+            }
+          ],
+          "punch": "명치 37년?",
+          "punchAt": "명치"
+        },
+        {
+          "say": "우리가 쓰는 해로 바꾸면 1904년입니다. 고속도로보다 60년도 더 전이죠.",
+          "image": "File:Groundbreaking ceremony of Gyeongbu Line at Busan, 1901.jpg",
+          "where": "경부선 기공식 · 부산, 1901년",
+          "cuts": [
+            {
+              "image": "File:산노진역.jpg",
+              "where": "삼랑진 부근 · 1905년"
+            }
+          ],
+          "chart": {
+            "kind": "timeline",
+            "at": 0,
+            "items": [
+              {
+                "when": "1904년",
+                "what": "기차 굴"
+              },
+              {
+                "when": "1969년",
+                "what": "경주로 도는 고속도로"
+              },
+              {
+                "when": "2006년",
+                "what": "밀양으로 곧장"
+              },
+              {
+                "when": "2010년",
+                "what": "KTX도 경주로"
+              }
+            ]
+          }
+        },
+        {
+          "say": "이름은 남성현터널. 서울과 부산을 잇던 경부선 기차가 이 굴을 지나 밀양으로 내려갔습니다.",
+          "image": "File:1905년 3월 8일 서울 영등포 경부철도 개통식.jpg",
+          "where": "경부철도 개통식 · 1905년",
+          "cuts": [
+            {
+              "image": "File:1905년 5월 1일 부산 초량의 경부철도개통 축하장.jpg",
+              "where": "경부철도 개통 축하 · 부산, 1905년"
+            }
+          ],
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.4,
+              "lon": 128.85,
+              "span": 1.8
+            },
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "청도",
+                "lat": 35.65,
+                "lon": 128.74
+              },
+              {
+                "name": "밀양",
+                "lat": 35.5,
+                "lon": 128.75
+              },
+              {
+                "name": "부산",
+                "lat": 35.2,
+                "lon": 129.08
+              }
+            ]
+          }
+        },
+        {
+          "say": "길이는 1km 남짓. 그런데 동네 사람들은 이 굴을 십 리 굴이라고 불렀답니다.",
+          "image": "File:Highway55-JungnyeongTunnel2.jpg",
+          "where": "죽령터널 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Le Tour du monde-63-p355.jpg",
+              "where": "옛 밀양 성벽 그림 · 19세기"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "1,015m",
+            "label": "남성현터널"
+          }
+        },
+        {
+          "say": "십 리면 4km입니다. 캄캄한 굴이 그만큼 길게 느껴졌나 봅니다.",
+          "image": "File:Korean highway Expressway in South Korea Tunnel.jpg",
+          "where": "고속도로 터널 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:순고쿠와 사이도를 지나면서.jpg",
+              "where": "경부선 옆 풍경 · 1905년쯤"
+            }
+          ],
+          "punch": "네 배로 느꼈다",
+          "punchAt": "그만큼"
+        },
+        {
+          "say": "자, 그럼 다시 묻게 됩니다. 기차는 지나갔는데 고속도로는 왜 못 갔을까요?",
+          "image": "File:Miryang train river.jpg",
+          "where": "경부선 화물열차 · 밀양",
+          "cuts": [
+            {
+              "image": "File:Miryang station saemaeul.jpg",
+              "where": "새마을호 · 밀양역"
+            }
+          ],
+          "punch": "그럼 왜?",
+          "punchAt": "왜 못"
+        },
+        {
+          "say": "굴의 크기를 보겠습니다. 높이가 5.3m, 폭은 4.5m. 기차 한 대가 겨우 지나갑니다.",
+          "image": "File:Miryang station big.jpg",
+          "where": "밀양역",
+          "cuts": [
+            {
+              "image": "File:Miryang KTX.jpg",
+              "where": "밀양역"
+            }
+          ]
+        },
+        {
+          "say": "고속도로는 차가 오가는 네 줄이 필요합니다. 같은 산이라도 훨씬 큰 구멍을, 그것도 나란히 뚫어야 하죠.",
+          "image": "File:Bjørvikatunellen.jpg",
+          "where": "터널 공사 · 노르웨이",
+          "cuts": [
+            {
+              "image": "File:NSB, Ringebu - no-nb digifoto 20150206 00041 NB MIT FNR 15868.jpg",
+              "where": "터널을 뚫는 사람들 · 노르웨이"
+            },
+            {
+              "image": "File:NSB, Ringebu - no-nb digifoto 20150206 00043 NB MIT FNR 15867.jpg",
+              "where": "터널을 뚫는 사람들 · 노르웨이"
+            }
+          ],
+          "punch": "훨씬 큰 구멍",
+          "punchAt": "훨씬 큰"
+        },
+        {
+          "say": "이건 제 풀이입니다. 다만 기차가 넘은 산을 자동차 길이 못 넘은 까닭으로는 그럴듯합니다.",
+          "image": "File:Construction work at Norwegian national road 13 in Erfjord.JPG",
+          "where": "터널 공사 · 노르웨이",
+          "cuts": [
+            {
+              "image": "File:1905년 부산 동구 초량동의 경부철도 부산사무소.jpg",
+              "where": "경부철도 부산사무소 · 1905년"
+            }
+          ]
+        },
+        {
+          "say": "그 굴은 1937년에 문을 닫습니다. 아랫마을에 더 큰 굴이 생겼거든요.",
+          "image": "File:KORAIL Cheongdo Station December 10 2008.JPG",
+          "where": "청도역",
+          "cuts": [
+            {
+              "image": "File:Miryang train river.jpg",
+              "where": "경부선 화물열차 · 밀양"
+            }
+          ]
+        },
+        {
+          "say": "버려진 굴은 어떻게 됐을까요? 2006년부터 감으로 만든 와인이 그 안에서 익어 갔습니다.",
+          "image": "File:Castello di Amorosa, 12th century medieval Tuscan-style castle Winery; featuring hand-crafted Italian style wines in California LCCN2013632628.tif",
+          "where": "와인 저장고 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:A Persimmon Fruit (1).JPG",
+              "where": "감"
+            }
+          ],
+          "punch": "와인 창고가 됐다",
+          "punchAt": "와인이"
+        },
+        {
+          "say": "여름에도 겨울에도 온도가 거의 같아서 와인을 두기에 딱 좋다고 합니다. 산을 뚫은 값을 백 년 뒤에 이렇게 돌려받네요.",
+          "image": "File:2016 04 15 inglenook 017.jpg",
+          "where": "와인 저장고 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Castello di Amorosa Winery, Napa Valley, California, USA (7721359992).jpg",
+              "where": "와인 저장고 · 자료 사진"
+            },
+            {
+              "image": "File:Wine storage at Artesa Vineyards & Winery 2.jpg",
+              "where": "와인 저장고 · 자료 사진"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "돌아서 얻은 것",
+      "lines": [
+        {
+          "say": "다시 고속도로로 돌아오겠습니다. 멀리 돌아간 길은 손해만 봤을까요?",
+          "image": "File:Asian Highways 1 South Korea (2).jpg",
+          "where": "고속버스에서 본 경부고속도로",
+          "cuts": [
+            {
+              "image": "File:RoyalTombKingNaemul061224.jpg",
+              "where": "신라 왕릉 · 경주"
+            }
+          ],
+          "punch": "손해만 봤을까?",
+          "punchAt": "손해만"
+        },
+        {
+          "say": "길이 지나간 자리를 보겠습니다. 경주, 그 옆의 포항, 그리고 아래의 울산입니다.",
+          "image": "File:January Pohang Korea - Master Asia Photography 2015 Yapan Sea - panoramio.jpg",
+          "where": "포항 바다",
+          "cuts": [
+            {
+              "image": "File:Ulsan Bridge over the Taehwa River2.jpg",
+              "where": "울산대교"
+            }
+          ],
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.7,
+              "lon": 129.05,
+              "span": 1.5
+            },
+            "roads": [
+              {
+                "file": "gyeongbu-south",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "경주",
+                "lat": 35.84,
+                "lon": 129.21
+              },
+              {
+                "name": "포항",
+                "lat": 36.02,
+                "lon": 129.36
+              },
+              {
+                "name": "울산",
+                "lat": 35.54,
+                "lon": 129.33
+              }
+            ]
+          }
+        },
+        {
+          "say": "포항에는 제철소가, 울산에는 조선소와 공장이 들어섭니다. 쇠와 배와 자동차를 만드는 도시들이죠.",
+          "image": "File:Pohang Korea ISS020-E-09011 lrg.jpg",
+          "where": "우주에서 본 포항과 제철소",
+          "cuts": [
+            {
+              "image": "File:울산 현대조선소 전경 1976.jpg",
+              "where": "울산의 조선소 · 1976년"
+            }
+          ]
+        },
+        {
+          "say": "무거운 짐을 실은 트럭에게는 이 길이 돌아가는 길이 아니었습니다. 집 앞을 지나는 길이었습니다.",
+          "image": "File:Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg",
+          "where": "울산의 조선소 · 2023년",
+          "cuts": [
+            {
+              "image": "File:Pyeongtaek City Sejong Pyeongtaek-ro Road 20240729.jpg",
+              "where": "길 위의 차들 · 자료 사진"
+            },
+            {
+              "image": "File:Pohang - panoramio.jpg",
+              "where": "포항항"
+            }
+          ],
+          "punch": "집 앞을 지난다",
+          "punchAt": "집 앞을"
+        },
+        {
+          "say": "경주도 달라집니다. 수학여행 버스가 고속도로를 타고 줄줄이 들어왔죠. 그 시절의 단체 사진 뒤에는 늘 불국사가 있습니다.",
+          "image": "File:Bulguksa Temple, Gyeongju - Bulguska2645.jpg",
+          "where": "불국사 · 경주",
+          "cuts": [
+            {
+              "image": "File:Bulguksa-Gyeongju-Korea-2007-01.jpg",
+              "where": "불국사 · 경주"
+            }
+          ],
+          "punch": "수학여행의 도시",
+          "punchAt": "수학여행"
+        },
+        {
+          "say": "국가기록원도 이 구간의 특징을 그렇게 적었습니다. 관광지와 공업 도시를 함께 이은 길이라고요.",
+          "image": "File:Bulguksa Temple, Gyeongju - Bulguska2643.jpg",
+          "where": "불국사 · 경주",
+          "cuts": [
+            {
+              "image": "File:Ulsan Bridge over the Taehwa River.jpg",
+              "where": "울산대교"
+            }
+          ]
+        },
+        {
+          "say": "산을 못 뚫어서 돌아간 길이 도시들을 하나로 엮은 겁니다. 약점이 쓸모가 됐습니다.",
+          "image": "File:January Pohang Korea - Master Asia Photography 2015 Yapan Sea - panoramio (10).jpg",
+          "where": "포항의 밤바다",
+          "cuts": [
+            {
+              "image": "File:Jangdokdae at Tongdosa Temple.jpg",
+              "where": "통도사 · 양산"
+            }
+          ],
+          "punch": "약점이 쓸모로",
+          "punchAt": "쓸모가"
+        },
+        {
+          "say": "그래도 부산만 바라보고 달리는 사람에게는 여전히 먼 길이었습니다. 그렇게 서른 해가 넘게 흐릅니다.",
+          "image": "File:Pyeongtaek rest area in South Korea expressway highway.jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (4).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "38년 뒤의 곧은 길",
+      "lines": [
+        {
+          "say": "그리고 2006년 겨울, 지워졌던 선이 되살아납니다. 산속 굴에 와인이 들어가던 바로 그해입니다.",
+          "image": "File:Daegu Busan Expressway Yongsan Tunnel.jpg",
+          "where": "대구부산고속도로 용산터널",
+          "cuts": [
+            {
+              "image": "File:Miryang river island.jpg",
+              "where": "밀양강"
+            }
+          ],
+          "chart": {
+            "kind": "timeline",
+            "at": 2,
+            "items": [
+              {
+                "when": "1904년",
+                "what": "기차 굴"
+              },
+              {
+                "when": "1969년",
+                "what": "경주로 도는 고속도로"
+              },
+              {
+                "when": "2006년",
+                "what": "밀양으로 곧장"
+              },
+              {
+                "when": "2010년",
+                "what": "KTX도 경주로"
+              }
+            ]
+          }
+        },
+        {
+          "say": "대구에서 청도와 밀양을 지나 김해까지 82km. 예전에 산 때문에 접었던 바로 그쪽입니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.4,
+              "lon": 128.88,
+              "span": 1.8
+            },
+            "roads": [
+              {
+                "file": "daegu-busan"
+              }
+            ],
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "청도",
+                "lat": 35.65,
+                "lon": 128.74
+              },
+              {
+                "name": "밀양",
+                "lat": 35.5,
+                "lon": 128.75
+              },
+              {
+                "name": "부산",
+                "lat": 35.2,
+                "lon": 129.08
+              }
+            ]
+          }
+        },
+        {
+          "say": "이번에는 산을 피하지 않았습니다. 다리를 놓고, 굴을 뚫고, 그대로 밀고 나갔습니다.",
+          "image": "File:Daegu Busan Expressway Yongsan Tunnel.jpg",
+          "where": "대구부산고속도로 용산터널",
+          "cuts": [
+            {
+              "image": "File:South Korean Highway Expressway (3).jpg",
+              "where": "공사 중인 다리 기둥 · 자료 사진"
+            }
+          ],
+          "punch": "그대로 밀고 갔다",
+          "punchAt": "그대로"
+        },
+        {
+          "say": "다리가 104개, 터널이 13개. 옛길의 앞쪽 절반에 터널이 하나였던 것과 비교해 보십시오.",
+          "image": "File:Yi Sun-sin Bridge in construction2.jpg",
+          "where": "다리 공사 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea Tunnel.jpg",
+              "where": "고속도로 터널 · 자료 사진"
+            }
+          ],
+          "chart": {
+            "kind": "bars",
+            "title": "대구~부산 새 길",
+            "items": [
+              {
+                "label": "다리",
+                "value": 104,
+                "text": "104개"
+              },
+              {
+                "label": "터널",
+                "value": 13,
+                "text": "13개"
+              }
+            ]
+          }
+        },
+        {
+          "say": "길의 40%가 허공이거나 산속입니다. 보통 고속도로의 두 배가 넘는 몫이죠.",
+          "image": "File:Yi Sun-sin Bridge in construction1.jpg",
+          "where": "다리 공사 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Expressway No.100 Suri Tunnel 20240722.jpg",
+              "where": "터널 입구 · 자료 사진"
+            }
+          ],
+          "chart": {
+            "kind": "bars",
+            "title": "다리와 터널이 차지하는 몫",
+            "items": [
+              {
+                "label": "대구~부산 새 길",
+                "value": 40,
+                "text": "40%"
+              },
+              {
+                "label": "보통 고속도로",
+                "value": 20,
+                "text": "20%까지"
+              }
+            ]
+          }
+        },
+        {
+          "say": "들어간 돈은 2조 원이 넘습니다. 처음 그 책상에서는 꿈도 못 꿀 숫자였겠죠.",
+          "image": "File:SBB Historic - 103 52 - Hauenstein-Nordportal, Betonmischer, Arbeiter.tif",
+          "where": "터널 공사장 · 스위스",
+          "cuts": [
+            {
+              "image": "File:대구선 금호읍 도심구간 (공사중).jpg",
+              "where": "철길 다리 공사 · 영천"
+            }
+          ],
+          "punch": "2조 원 넘게",
+          "punchAt": "2조"
+        },
+        {
+          "say": "한 시간 반 걸리던 길이 한 시간이 됐습니다. 그럼 다들 좋아했을까요?",
+          "image": "File:Gwangandaegyo Bridge in Busan, South Korea (iau2207b).jpg",
+          "where": "부산 광안리",
+          "cuts": [
+            {
+              "image": "File:Daegu Citybus 805.JPG",
+              "where": "대구 시내"
+            }
+          ],
+          "punch": "30분 단축",
+          "punchAt": "한 시간이"
+        },
+        {
+          "say": "요금소 앞에서 표정이 바뀝니다. 옛길로 가면 5,600원, 새 길은 8,500원이었습니다.",
+          "image": "File:Seohaean Expressway West Seoul Toll Gate 20231113 (01).jpg",
+          "where": "고속도로 요금소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean highway Okcheon IC tollgate Expressway in South Korea.jpg",
+              "where": "고속도로 요금소 · 자료 사진"
+            }
+          ],
+          "chart": {
+            "kind": "bars",
+            "title": "2006년 승용차 통행료",
+            "items": [
+              {
+                "label": "경주로 도는 길",
+                "value": 5600,
+                "text": "5,600원"
+              },
+              {
+                "label": "밀양으로 곧장",
+                "value": 8500,
+                "text": "8,500원"
+              }
+            ]
+          }
+        },
+        {
+          "say": "짧은 길이 더 비쌉니다. 민간 회사가 돈을 대고 지었으니, 통행료로 돌려받아야 했거든요.",
+          "image": "File:Seohaean Expressway West Seoul Toll Gate 20231113 (02).jpg",
+          "where": "고속도로 요금소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korea Expressway tollgate ic.jpg",
+              "where": "고속도로 요금소 · 자료 사진"
+            }
+          ],
+          "punch": "짧은데 더 비싸다",
+          "punchAt": "더 비쌉니다"
+        },
+        {
+          "say": "그런데도 차는 몰렸습니다. 첫해가 가기 전에 하루 7만 대를 넘겼죠. 시간의 값은 그만큼 컸습니다.",
+          "image": "File:Pyeongtaek City Sejong Pyeongtaek-ro Road 20240729.jpg",
+          "where": "길 위의 차들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Asian Highways 1 South Korea (2).jpg",
+              "where": "고속버스에서 본 경부고속도로"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "7만 대",
+            "label": "첫해, 하루에 지나간 차"
+          }
+        },
+        {
+          "say": "통행료는 한때 만 원을 넘겼다가, 2020년 크리스마스이브에 5,000원으로 뚝 떨어집니다.",
+          "image": "File:Pyeongtaek tollgate in South Korea expressway highway.jpg",
+          "where": "고속도로 요금소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Gwangan Bridge and Gwangalli Beach - Gwangalli2721.jpg",
+              "where": "광안대교 · 부산"
+            }
+          ],
+          "punch": "반값이 됐다",
+          "punchAt": "뚝"
+        },
+        {
+          "say": "옛길도 가만있지 않았습니다. 2018년 겨울, 일곱 해 공사 끝에 좁던 구간이 여섯 차로로 넓어집니다.",
+          "image": "File:AH1sign-Daegu,Korea.jpg",
+          "where": "대구 부근 경부고속도로",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (9).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "굽은 곳도 폈습니다. 반세기 만에 두 길이 비로소 제대로 겨루게 된 겁니다.",
+          "image": "File:Korean route 35 near Hopo station 20090221.jpg",
+          "where": "35번 국도 · 양산 쪽",
+          "cuts": [
+            {
+              "image": "File:South Korea Expressway (9).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ],
+          "punch": "이제 진짜 승부",
+          "punchAt": "비로소"
+        }
+      ]
+    },
+    {
+      "title": "KTX도 똑같이 갈라졌다",
+      "lines": [
+        {
+          "say": "그사이 똑같은 문제가 한 번 더 나왔습니다. 이번에는 기차입니다.",
+          "image": "File:KTX in Seoul.jpg",
+          "where": "KTX · 서울역",
+          "cuts": [
+            {
+              "image": "File:Korean KTX.jpg",
+              "where": "KTX"
+            }
+          ],
+          "punch": "이번엔 KTX",
+          "punchAt": "기차입니다"
+        },
+        {
+          "say": "대구에서 부산까지 고속철도를 놓아야 하는데, 밀양이냐 경주냐. 어디서 많이 듣던 질문이죠.",
+          "image": "File:KTX(구 SRT) 연결한 모습.jpg",
+          "where": "KTX-산천",
+          "cuts": [
+            {
+              "image": "File:Singyeongju Station sign.JPG",
+              "where": "신경주역 안내판"
+            }
+          ],
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.4,
+              "lon": 128.95,
+              "span": 1.8
+            },
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "밀양",
+                "lat": 35.5,
+                "lon": 128.75
+              },
+              {
+                "name": "경주",
+                "lat": 35.84,
+                "lon": 129.21
+              },
+              {
+                "name": "부산",
+                "lat": 35.2,
+                "lon": 129.08
+              }
+            ]
+          }
+        },
+        {
+          "say": "계산은 밀양 편이었습니다. 39km 짧고, 돈도 1조 원쯤 덜 든다는 평가가 있었습니다.",
+          "image": "File:Miryang station.jpg",
+          "where": "밀양역",
+          "cuts": [
+            {
+              "image": "File:Miryang bridge25.jpg",
+              "where": "밀양강 다리"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "39km",
+            "label": "밀양이 더 짧다"
+          }
+        },
+        {
+          "say": "1990년 연구에서도 밀양이 가장 낫다고 봤습니다. 이번에는 산을 뚫을 기술도 있었고요.",
+          "image": "File:Miryang from west4.jpg",
+          "where": "밀양 시내",
+          "cuts": [
+            {
+              "image": "File:NSB, Ringebu - no-nb digifoto 20150206 00043 NB MIT FNR 15867.jpg",
+              "where": "터널을 뚫는 사람들 · 노르웨이"
+            }
+          ],
+          "punch": "이번엔 밀양?",
+          "punchAt": "가장 낫다"
+        },
+        {
+          "say": "그런데 결과는 또 경주였습니다.",
+          "image": "File:신경주역 - 20160725 120639.jpg",
+          "where": "신경주역",
+          "cuts": [
+            {
+              "image": "File:Singyeongju Station 02.JPG",
+              "where": "신경주역"
+            }
+          ],
+          "punch": "또 경주",
+          "punchAt": "또 경주"
+        },
+        {
+          "say": "왜 바뀌었는지는 지금도 말이 많습니다. 하지만 그 까닭을 분명하게 적어 둔 기록은 찾지 못했습니다.",
+          "image": "File:Gyeongju Station 2025-03.jpg",
+          "where": "경주역 · 2025년",
+          "cuts": [
+            {
+              "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2690.jpg",
+              "where": "동궁과 월지 · 경주"
+            }
+          ],
+          "punch": "기록은 없었다",
+          "punchAt": "찾지 못했습니다"
+        },
+        {
+          "say": "분명한 건 지도입니다. 경주로 돌면 경주, 포항, 울산 사람까지 함께 탈 수 있습니다.",
+          "image": "File:울산역 20261116 06.jpg",
+          "where": "울산역 안내판",
+          "cuts": [
+            {
+              "image": "File:Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg",
+              "where": "울산의 조선소 · 2023년"
+            }
+          ],
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.42,
+              "lon": 129,
+              "span": 2.3
+            },
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "경주",
+                "lat": 35.84,
+                "lon": 129.21
+              },
+              {
+                "name": "포항",
+                "lat": 36.02,
+                "lon": 129.36
+              },
+              {
+                "name": "울산",
+                "lat": 35.54,
+                "lon": 129.33
+              },
+              {
+                "name": "부산",
+                "lat": 35.2,
+                "lon": 129.08
+              }
+            ]
+          }
+        },
+        {
+          "say": "2010년 가을, 돌아가는 고속철도가 달리기 시작합니다. 서울에서 부산까지 22분이 줄었습니다.",
+          "image": "File:Korail KTX-2.jpg",
+          "where": "KTX-산천",
+          "cuts": [
+            {
+              "image": "File:울산역 20261116 05.jpg",
+              "where": "울산역"
+            }
+          ],
+          "chart": {
+            "kind": "timeline",
+            "at": 3,
+            "items": [
+              {
+                "when": "1904년",
+                "what": "기차 굴"
+              },
+              {
+                "when": "1969년",
+                "what": "경주로 도는 고속도로"
+              },
+              {
+                "when": "2006년",
+                "what": "밀양으로 곧장"
+              },
+              {
+                "when": "2010년",
+                "what": "KTX도 경주로"
+              }
+            ]
+          }
+        },
+        {
+          "say": "재미있지 않습니까? 전에는 KTX도 밀양을 지나는 옛 철길을 썼습니다. 그런데 돌아가는 새 길이 더 빨랐습니다.",
+          "image": "File:KTX-산천 중련연결.jpg",
+          "where": "KTX-산천",
+          "cuts": [
+            {
+              "image": "File:Miryang KTX.jpg",
+              "where": "밀양역"
+            }
+          ],
+          "punch": "돌아가는데 빠르다",
+          "punchAt": "더 빨랐습니다"
+        },
+        {
+          "say": "짧은 길이 늘 빠른 길은 아니었습니다. 얼마나 곧게, 얼마나 잘 만든 길이냐가 더 중요했죠.",
+          "image": "File:Singyeongju Station 01.JPG",
+          "where": "신경주역",
+          "cuts": [
+            {
+              "image": "File:August In Gyeongju (242517229).jpeg",
+              "where": "신경주역"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "지워진 선은 다시 그려진다",
+      "lines": [
+        {
+          "say": "이제 마지막 선입니다. 1968년의 책상에서 지워진 선이 하나 더 있었죠. 가지산이 막던 언양 쪽입니다.",
+          "image": "File:Gaji Tunnel.jpg",
+          "where": "가지산터널 · 울산과 밀양 사이",
+          "cuts": [
+            {
+              "image": "File:Cheongdo Paljoryeong road south.jpg",
+              "where": "팔조령 · 대구와 청도 사이"
+            }
+          ],
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.65,
+              "lon": 128.95,
+              "span": 0.95
+            },
+            "pins": [
+              {
+                "name": "경산",
+                "lat": 35.82,
+                "lon": 128.74
+              },
+              {
+                "name": "가지산",
+                "lat": 35.62,
+                "lon": 129
+              },
+              {
+                "name": "언양",
+                "lat": 35.56,
+                "lon": 129.12
+              }
+            ]
+          }
+        },
+        {
+          "say": "지난 12월, 경산에서 울산까지 잇는 고속도로가 나라 계획에 들어갔습니다. 약 50km입니다.",
+          "image": "File:Ulsan Bridge over the Taehwa River2.jpg",
+          "where": "울산대교",
+          "cuts": [
+            {
+              "image": "File:Shade Of Taehwagang (71978891).jpeg",
+              "where": "태화강 · 울산"
+            }
+          ],
+          "chart": {
+            "kind": "number",
+            "value": "50km",
+            "label": "경산에서 울산까지"
+          }
+        },
+        {
+          "say": "똑같은 선은 아닙니다. 언제 짓는다는 날짜도 아직 없습니다. 그래도 비슷한 쪽으로 다시 선이 그어졌습니다.",
+          "image": "File:View from Eden Valley, Yangsan, South Korea (3184909808).jpg",
+          "where": "산골짜기 · 양산",
+          "cuts": [
+            {
+              "image": "File:South Korean Highway Expressway (3).jpg",
+              "where": "공사 중인 다리 기둥 · 자료 사진"
+            }
+          ],
+          "punch": "58년 만에 다시",
+          "punchAt": "다시 선이"
+        },
+        {
+          "say": "정리해 보겠습니다. 고속도로가 경주로 돌아간 것은, 경주가 커서만은 아니었습니다.",
+          "image": "File:Bulguksa Temple, Gyeongju - Bulguska2632.jpg",
+          "where": "불국사 · 경주",
+          "cuts": [
+            {
+              "image": "File:Donggung Palace & Wolji Pond, Gyeongju - Donggung2687.jpg",
+              "where": "동궁과 월지 · 경주"
+            }
+          ]
+        },
+        {
+          "say": "곧은 길은 처음부터 있었습니다. 다만 그때는 산을 뚫을 돈이 부담이었습니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.42,
+              "lon": 128.9,
+              "span": 1.9
+            },
+            "roads": [
+              {
+                "file": "gyeongbu-south",
+                "color": "old"
+              },
+              {
+                "file": "daegu-busan"
+              }
+            ],
+            "pins": [
+              {
+                "name": "대구",
+                "lat": 35.87,
+                "lon": 128.65
+              },
+              {
+                "name": "밀양",
+                "lat": 35.5,
+                "lon": 128.75
+              },
+              {
+                "name": "경주",
+                "lat": 35.84,
+                "lon": 129.21
+              },
+              {
+                "name": "부산",
+                "lat": 35.2,
+                "lon": 129.08
+              }
+            ]
+          }
+        },
+        {
+          "say": "그래서 돌아갔고, 그 덕에 도시들이 이어졌고, 형편이 나아지자 곧은 길을 마저 냈습니다.",
+          "image": "File:An aerial view of Pier 8, Port of Pusan, 1998.jpg",
+          "where": "부산항 · 1998년",
+          "cuts": [
+            {
+              "image": "File:Ulsan Bridge over the Taehwa River.jpg",
+              "where": "울산대교"
+            }
+          ],
+          "punch": "돌아가고, 다시 뚫고",
+          "punchAt": "형편이"
+        },
+        {
+          "say": "길은 땅이 정하는 것 같지만, 사실은 그때 가진 돈과 시간이 정합니다.",
+          "image": "File:Gwangandaegyo Bridge in Busan, South Korea (iau2207b).jpg",
+          "where": "부산 광안리",
+          "cuts": [
+            {
+              "image": "File:99-Surveying For The Panama Railroad in 1850.jpg",
+              "where": "철길 측량 그림 · 1850년"
+            }
+          ],
+          "punch": "돈과 시간이 정한다",
+          "punchAt": "돈과 시간이"
+        },
+        {
+          "say": "다음에 부산에 가신다면 갈림길에서 한번 떠올려 보십시오. 왼쪽은 1968년의 답, 오른쪽은 2006년의 답입니다.",
+          "image": "File:AH6sign-Gyeongjoo.Korea.jpg",
+          "where": "경주 가는 길의 안내판",
+          "cuts": [
+            {
+              "image": "File:In cruise ship - panoramio.jpg",
+              "where": "부산 앞바다"
+            }
+          ]
+        },
+        {
+          "say": "여러분이 그 책상 앞에 있었다면 어느 선을 고르시겠습니까? 돌아가는 길인가요, 빚을 내서라도 뚫는 길인가요? 댓글로 알려 주십시오.",
+          "image": "File:Doorkijkje bij Kyong-ju, NG-2009-136-35.jpg",
+          "where": "경주 · 옛 사진",
+          "cuts": [
+            {
+              "image": "File:Gwangan Bridge and Gwangalli Beach - Gwangalli2721.jpg",
+              "where": "광안대교 · 부산"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

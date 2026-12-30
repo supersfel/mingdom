@@ -22,6 +22,7 @@ import {
   type LonLat,
 } from '../long/geo.ts';
 import type { RegionChart } from '../long/long.ts';
+import { askJpeg, isJpeg } from '../long/map-picture.ts';
 import { roadPath } from '../long/roads.ts';
 
 export const MAP_W = 1920;
@@ -42,9 +43,14 @@ export interface RegionData {
   value?: string;
 }
 
-async function cached(name: string, fetcher: () => Promise<Buffer>): Promise<string> {
+/** `ok` looks at a kept file: a bad one is fetched again. */
+async function cached(
+  name: string,
+  fetcher: () => Promise<Buffer>,
+  ok: (kept: Buffer) => boolean = () => true,
+): Promise<string> {
   const file = join(CACHE, name);
-  if (existsSync(file)) return file;
+  if (existsSync(file) && ok(await readFile(file))) return file;
   await mkdir(CACHE, { recursive: true });
   await writeFile(file, await fetcher());
   return file;
@@ -84,11 +90,11 @@ export async function satellite(b: Box, terrain = false): Promise<string> {
   const bbox = [b.south, b.west, b.north, b.east].map((n) => n.toFixed(4)).join(',');
   const layer = terrain ? 'ASTER_GDEM_Color_Shaded_Relief' : 'BlueMarble_ShadedRelief_Bathymetry';
   const name = `${terrain ? 'dem' : 'bm'}-${createHash('sha256').update(bbox).digest('hex').slice(0, 16)}.jpg`;
-  return cached(name, () =>
+  const ask = () =>
     get(
       `https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=${layer}&CRS=EPSG:4326&BBOX=${bbox}&WIDTH=${MAP_W}&HEIGHT=${MAP_H}&FORMAT=image/jpeg`,
-    ),
-  );
+    );
+  return cached(name, () => askJpeg(ask), isJpeg);
 }
 
 /** Everything the frame draws for one region chart; the picture is copied into `dir/file`. */
