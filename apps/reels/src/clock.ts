@@ -19,6 +19,41 @@ export interface ClockLeg {
   finale: string;
 }
 
+/**
+ * What makes one video look unlike the next (#1049): five stocked scripts shared one map, one
+ * yellow and one opening frame, so only the title told them apart.
+ */
+export interface ClockLook {
+  /** Counters, dots and pills. */
+  accent: string;
+  /** Background, top and bottom. */
+  night: [string, string];
+  /** Drawn beside the map and on every new dot. */
+  icon: ClockIcon;
+}
+
+/** Pictures in a 24×24 box, filled even-odd. */
+export const CLOCK_ICONS = {
+  star: 'M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6l-6.2 3.5 1.4-7L2 9.3l7-.8Z',
+  heart: 'M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.5A5 5 0 0 1 22 8c0 4-3 7.5-10 13Z',
+  plane:
+    'M12 2c1 0 1.6 1.2 1.6 3v4.5L22 15v2l-8.4-2.6V19l2.4 1.8V22l-4-1-4 1v-1.2l2.4-1.8v-4.6L2 17v-2l8.4-5.5V5c0-1.8.6-3 1.6-3Z',
+  house: 'M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3Z',
+  camera:
+    'M3 6h4.5L9 3.5h6L16.5 6H21v14H3ZM12 8.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM12 10.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z',
+  box: 'M6 3h12l3 4.5H3ZM3 9h7v5h4V9h7v12H3Z',
+} as const;
+export type ClockIcon = keyof typeof CLOCK_ICONS;
+
+/** Text on an accent pill. */
+export const CLOCK_ON_ACCENT = '#1a1300';
+
+const COUNTER_H = 105;
+export const COUNTERS_Y = 590;
+/** One counter leaves its second row to the map. Two rows end where the map used to start. */
+export const mapTop = (flows: number): number => COUNTERS_Y + 15 + COUNTER_H * Math.max(1, flows);
+export const counterY = (i: number): number => COUNTERS_Y + i * COUNTER_H;
+
 export interface ClockScript {
   kind: 'clock';
   title: string;
@@ -27,6 +62,7 @@ export interface ClockScript {
   per: number;
   /** Counted in: 명, 쌍, 개. */
   unit: string;
+  look: ClockLook;
   main: ClockLeg;
   twist: ClockLeg & { question: string };
   ask: string;
@@ -138,6 +174,9 @@ export function clockErrors(s: ClockScript, dots = 10_400): string[] {
     if (said && Number(said[1]) * (said[2] === '분' ? 60 : 1) !== MAIN)
       errs.push(`"${said[0]}"이라고 했는데 1년은 ${MAIN}초 동안 흘러요: ${text}`);
   }
+  if (!s.look) errs.push('색과 그림을 정해요 (look)');
+  else if (!Object.hasOwn(CLOCK_ICONS, s.look.icon))
+    errs.push(`그림 "${s.look.icon}"은 없어요 (${Object.keys(CLOCK_ICONS).join(', ')})`);
   if (s.sources.length < 2) errs.push('출처는 2개 이상 적어요');
   if (!s.assume.length) errs.push('가정·연출을 적어요 (assume)');
   for (const leg of [s.main, s.twist]) {

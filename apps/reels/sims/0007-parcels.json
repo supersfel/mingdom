@@ -4,6 +4,11 @@
   "question": ["1년 치 택배를", "30초로 줄이면?"],
   "per": 1000000,
   "unit": "개",
+  "look": {
+    "accent": "#c9b0ff",
+    "night": ["#23164a", "#080512"],
+    "icon": "box"
+  },
   "main": {
     "year": 2025,
     "flows": [

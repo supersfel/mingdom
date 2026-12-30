@@ -9,12 +9,17 @@ import {
   useVideoConfig,
 } from 'remotion';
 import {
+  CLOCK_ICONS,
+  CLOCK_ON_ACCENT,
+  counterY,
   dateOf,
+  mapTop,
   planClock,
   progressAt,
   rewindAt,
   rateLine,
   type ClockLeg,
+  type ClockLook,
   type ClockScript,
 } from '../clock.ts';
 import { fmtCount } from '../sim.ts';
@@ -29,18 +34,19 @@ export type ClockProps = { script: ClockScript; sound?: boolean };
  * cover the bottom 420px, so the numbers sit above the map.
  */
 const DATE_Y = SAFE.top + 220;
-const COUNTERS_Y = 590;
-const MAP_Y = 815;
-const MAP_SCALE = (VIDEO.height - SAFE.bottom - MAP_Y) / KOREA.h;
-const MAP_X = (VIDEO.width - KOREA.w * MAP_SCALE) / 2;
-const onMap = {
-  position: 'absolute',
-  left: MAP_X,
-  top: MAP_Y,
-  transform: `scale(${MAP_SCALE})`,
-  transformOrigin: '0 0',
-} as const;
-const YELLOW = '#ffd23f';
+/** The map fills what the counters leave. */
+function placeMap(top: number) {
+  const scale = (VIDEO.height - SAFE.bottom - top) / KOREA.h;
+  const left = (VIDEO.width - KOREA.w * scale) / 2;
+  const style = {
+    position: 'absolute',
+    left,
+    top,
+    transform: `scale(${scale})`,
+    transformOrigin: '0 0',
+  } as const;
+  return { style, right: left + KOREA.w * scale };
+}
 const GRAY = '#9fb0d0';
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 const map = KOREA as { w: number; h: number; path: string; dots: [number, number][] };
@@ -66,6 +72,8 @@ function Dots({
   before,
   per,
   pop,
+  look,
+  style,
 }: {
   leg: ClockLeg;
   share: number;
@@ -73,6 +81,8 @@ function Dots({
   per: number;
   /** How much larger a dot is while new. */
   pop: number;
+  look: ClockLook;
+  style: React.CSSProperties;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
@@ -82,6 +92,7 @@ function Dots({
     g.clearRect(0, 0, map.w, map.h);
     g.fillStyle = 'rgba(120,150,210,0.16)';
     for (const [x, y] of map.dots) g.fillRect(x - 1, y - 1, 2, 2);
+    const icon = new Path2D(CLOCK_ICONS[look.icon]);
     const n = map.dots.length;
     leg.flows.forEach((f) => {
       const lit = Math.min(n, Math.round((f.total * share) / per));
@@ -90,10 +101,21 @@ function Dots({
         const [x, y] = map.dots[f.tone === 'birth' ? i : n - 1 - i]!;
         const isNew = i >= fresh;
         if (f.tone === 'birth') {
-          g.fillStyle = isNew ? '#fff6c2' : YELLOW;
-          g.beginPath();
-          g.arc(x, y, isNew ? 5 * pop : 2.6, 0, Math.PI * 2);
-          g.fill();
+          if (isNew) {
+            // New ones wear the video's picture, then settle into a dot.
+            const k = (15 * pop) / 24;
+            g.save();
+            g.translate(x - 12 * k, y - 12 * k);
+            g.scale(k, k);
+            g.fillStyle = '#fffbe8';
+            g.fill(icon, 'evenodd');
+            g.restore();
+          } else {
+            g.fillStyle = look.accent;
+            g.beginPath();
+            g.arc(x, y, 2.6, 0, Math.PI * 2);
+            g.fill();
+          }
         } else {
           g.strokeStyle = isNew ? '#e4ebff' : 'rgba(159,176,208,0.75)';
           g.lineWidth = 1.4;
@@ -104,7 +126,7 @@ function Dots({
       }
     });
   });
-  return <canvas ref={ref} width={map.w} height={map.h} style={onMap} />;
+  return <canvas ref={ref} width={map.w} height={map.h} style={style} />;
 }
 
 function Counter({
@@ -172,6 +194,11 @@ export function ClockSim({ script, sound = true }: ClockProps) {
   // The first few dots are drawn large so the opening visibly moves on a phone.
   const pop = inTwist ? 1 : interpolate(t, [p.mainStart, p.mainStart + 4], [2.6, 1], clamp);
   const { month, day } = dateOf(leg.year, share);
+  const { look } = script;
+  const mapY = mapTop(script.main.flows.length);
+  const place = placeMap(mapY);
+  // The big picture beside the map beats once a month.
+  const beat = rewinding ? 0 : 1 - Math.min(1, ((share * 12) % 1) * 3);
 
   const rates = interpolate(
     t,
@@ -199,14 +226,17 @@ export function ClockSim({ script, sound = true }: ClockProps) {
 
   return (
     <AbsoluteFill
-      style={{ background: 'linear-gradient(#0b1430, #060a18 60%, #04060f)', overflow: 'hidden' }}
+      style={{
+        background: `linear-gradient(${look.night[0]}, ${look.night[1]} 75%)`,
+        overflow: 'hidden',
+      }}
     >
       {/* map */}
-      <svg width={map.w} height={map.h} style={{ ...onMap, opacity: dim }}>
+      <svg width={map.w} height={map.h} style={{ ...place.style, opacity: dim }}>
         <path
           d={map.path}
-          fill="rgba(60,90,160,0.18)"
-          stroke="rgba(150,180,240,0.45)"
+          fill="rgba(255,255,255,0.07)"
+          stroke="rgba(255,255,255,0.32)"
           strokeWidth={2}
           strokeLinejoin="round"
         />
@@ -218,12 +248,14 @@ export function ClockSim({ script, sound = true }: ClockProps) {
           before={before}
           per={script.per}
           pop={pop}
+          look={look}
+          style={place.style}
         />
       </div>
       <div
         style={{
           position: 'absolute',
-          left: MAP_X + map.w * MAP_SCALE - 250,
+          left: place.right - 250,
           top: VIDEO.height - SAFE.bottom - 50,
           fontFamily: FONT,
           fontWeight: 700,
@@ -231,9 +263,25 @@ export function ClockSim({ script, sound = true }: ClockProps) {
           color: GRAY,
         }}
       >
-        <span style={{ color: YELLOW }}>●</span> 점 하나 = {fmtCount(script.per)}
+        <span style={{ color: look.accent }}>●</span> 점 하나 = {fmtCount(script.per)}
         {script.unit}
       </div>
+
+      {/* what is being counted, at a glance */}
+      <svg
+        viewBox="0 0 24 24"
+        style={{
+          position: 'absolute',
+          left: SAFE.left,
+          top: 1290,
+          width: 190,
+          height: 190,
+          opacity: dim,
+          scale: String(1 + 0.14 * beat),
+        }}
+      >
+        <path d={CLOCK_ICONS[look.icon]} fill={look.accent} fillRule="evenodd" />
+      </svg>
 
       {/* pinned question */}
       <div
@@ -247,7 +295,9 @@ export function ClockSim({ script, sound = true }: ClockProps) {
       >
         <div style={{ ...pill(56), display: 'inline-block' }}>{script.question[0]}</div>
         <div style={{ height: 10 }} />
-        <div style={{ ...pill(76, YELLOW), display: 'inline-block' }}>{script.question[1]}</div>
+        <div style={{ ...pill(76, look.accent), display: 'inline-block' }}>
+          {script.question[1]}
+        </div>
       </div>
 
       {/* calendar */}
@@ -287,7 +337,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
                   overflow: 'hidden',
                 }}
               >
-                <div style={{ width: `${fill * 100}%`, height: '100%', background: YELLOW }} />
+                <div style={{ width: `${fill * 100}%`, height: '100%', background: look.accent }} />
               </div>
             );
           })}
@@ -298,14 +348,14 @@ export function ClockSim({ script, sound = true }: ClockProps) {
         <div
           style={{
             position: 'absolute',
-            top: MAP_Y + 10,
+            top: mapY + (script.main.flows.length > 1 ? 10 : 45), // below "2025년엔 …"
             left: 0,
             right: 0,
             textAlign: 'center',
             opacity: switchIn * (1 - ask),
           }}
         >
-          <span style={pill(64, '#1a1300', YELLOW)}>{script.twist.question}</span>
+          <span style={pill(64, CLOCK_ON_ACCENT, look.accent)}>{script.twist.question}</span>
         </div>
       )}
 
@@ -313,7 +363,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
       <div
         style={{
           position: 'absolute',
-          top: MAP_Y + 15,
+          top: mapY + 15,
           left: 0,
           right: 0,
           textAlign: 'center',
@@ -322,7 +372,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
       >
         {script.main.flows.map((f) => (
           <div key={f.label} style={{ marginBottom: 14 }}>
-            <span style={pill(44, f.tone === 'birth' ? YELLOW : '#e8eefc')}>
+            <span style={pill(44, f.tone === 'birth' ? look.accent : '#e8eefc')}>
               {rateLine(f, script.main.year, script.unit)}
             </span>
           </div>
@@ -338,8 +388,8 @@ export function ClockSim({ script, sound = true }: ClockProps) {
             value={
               rewinding ? null : Math.round(f.total * (inTwist && t < p.twistStart ? 0 : share))
             }
-            color={f.tone === 'birth' ? YELLOW : GRAY}
-            y={COUNTERS_Y + i * 105}
+            color={f.tone === 'birth' ? look.accent : GRAY}
+            y={counterY(i)}
             unit={script.unit}
             {...(inTwist && f.tone === 'birth' && mainBirth
               ? { sub: `${script.main.year}년엔 ${fmtCount(mainBirth.total)}${script.unit}` }
@@ -360,7 +410,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
             scale: String(0.9 + 0.1 * finale),
           }}
         >
-          <span style={pill(64, '#1a1300', YELLOW)}>{script.main.finale}</span>
+          <span style={pill(64, CLOCK_ON_ACCENT, look.accent)}>{script.main.finale}</span>
         </div>
       )}
       {t >= p.twistEnd && (
@@ -374,7 +424,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
             opacity: twistDone * (1 - ask),
           }}
         >
-          <span style={pill(64, '#1a1300', YELLOW)}>{script.twist.finale}</span>
+          <span style={pill(64, CLOCK_ON_ACCENT, look.accent)}>{script.twist.finale}</span>
         </div>
       )}
 
@@ -412,7 +462,7 @@ export function ClockSim({ script, sound = true }: ClockProps) {
                 fontFamily: FONT,
                 fontWeight: 800,
                 fontSize: 46,
-                color: YELLOW,
+                color: look.accent,
               }}
             >
               {script.reply}
