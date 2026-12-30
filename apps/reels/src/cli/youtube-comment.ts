@@ -1,7 +1,8 @@
 // Starts the comment thread on every uploaded reel that has none from us yet (#432):
 //   pnpm --filter reels youtube:comment
 // Posts the reel's vote question as the channel's first comment, then marks the release so it is
-// never posted twice. Private uploads are skipped by YouTube's own rules (comment fails → logged).
+// never posted twice. A reel booked for later waits until it is public (#1052). Private uploads are
+// skipped by YouTube's own rules (comment fails → logged).
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { readSeeded, readUpload, seedCommentText, withSeeded } from '../youtube.ts';
@@ -18,9 +19,10 @@ interface Release {
 }
 
 const { stdout } = await run('gh', ['api', `repos/${REPO}/releases?per_page=30`]);
-const todo = (JSON.parse(stdout) as Release[]).filter(
-  (r) => TAG.test(r.tag_name) && readUpload(r.body ?? '') && !readSeeded(r.body ?? ''),
-);
+const todo = (JSON.parse(stdout) as Release[]).filter((r) => {
+  const up = readUpload(r.body ?? '');
+  return TAG.test(r.tag_name) && up && Date.parse(up.at) <= Date.now() && !readSeeded(r.body ?? '');
+});
 if (!todo.length) console.log('comment: nothing to do');
 let token: string | null = null;
 // At most 3 a run (50 quota each).

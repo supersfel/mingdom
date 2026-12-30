@@ -18,7 +18,7 @@ import {
   withTeaser,
   type Teaser,
 } from '../long/teaser.ts';
-import { clearWaitMs, episodeDate, uploadTimes } from '../long/upload.ts';
+import { clearWaitMs, episodeDate, TEASER_CLEAR_OF, uploadTimes } from '../long/upload.ts';
 import type { Photos } from '../photos.ts';
 import { eveningSlot, withSlot } from '../recent.ts';
 import { findUploaded } from '../youtube.ts';
@@ -89,7 +89,7 @@ async function upload(file: string, dir: string, privacy: 'public' | 'private') 
   const token = await accessToken();
   const mine = await recentUploads(token, await myChannelId(token));
   const already = findUploaded(mine, meta.snippet.title, episodeDate(file));
-  const wait = already ? 0 : clearWaitMs(uploadTimes(mine), new Date());
+  const wait = already ? 0 : clearWaitMs(uploadTimes(mine), new Date(), TEASER_CLEAR_OF);
   if (wait > 0)
     return console.log(
       `예고 업로드 안 함: 다른 영상과 2시간 넘게 떨어지도록 ${Math.ceil(wait / 60_000)}분 뒤에 올려요 (#656)`,

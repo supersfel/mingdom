@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { description, SAMPLE_LONG } from './long.ts';
 import {
   clearWaitMs,
+  TEASER_CLEAR_OF,
   episodeDate,
   longMetadata,
   uploadBlock,
@@ -83,17 +84,26 @@ describe('keeping uploads apart (#656)', () => {
   it('stays 2 hours away from the last upload and the next daily reel (#656)', () => {
     const wait = (now: string, last?: string) =>
       clearWaitMs(last ? [Date.parse(last)] : [], new Date(now)) / 60_000;
-    // 12:12 reel: 14:12 is the first free minute.
-    expect(wait('2026-12-26T14:00:00+09:00', '2026-12-26T12:12:00+09:00')).toBe(12);
-    expect(wait('2026-12-26T15:00:00+09:00', '2026-12-26T12:12:00+09:00')).toBe(0);
+    // Noon (12:12), 15:40 and 19:00 reels leave no free time in between (#1052): after 21:00.
+    expect(wait('2026-12-26T14:00:00+09:00', '2026-12-26T12:12:00+09:00')).toBe(420);
+    expect(wait('2026-12-26T15:00:00+09:00', '2026-12-26T12:12:00+09:00')).toBe(360);
     // 17:30: the 19:00 reel is too close, so after 21:00.
     expect(wait('2026-12-26T17:30:00+09:00')).toBe(210);
-    // 06:30: 08:00 and then 12:00 (free at 10:00, exactly 2 hours before noon).
-    expect(wait('2026-12-26T06:30:00+09:00')).toBe(210);
+    // The reel made at 08:00 opens at 15:40, so the morning is free until 10:00.
+    expect(wait('2026-12-26T06:30:00+09:00')).toBe(0);
+    expect(wait('2026-12-26T10:00:00+09:00')).toBe(0);
     expect(wait('2026-12-26T23:30:00+09:00')).toBe(0);
     // The long video planned for 19:00, then after the evening reel went up at 19:12.
     expect(wait('2026-12-27T19:01:00+09:00')).toBe(119);
     expect(wait('2026-12-27T21:05:00+09:00', '2026-12-27T19:12:00+09:00')).toBe(7);
+  });
+
+  it('lets a teaser go up in the evening slot it takes over (#1052)', () => {
+    const wait = (now: string) => clearWaitMs([], new Date(now), TEASER_CLEAR_OF) / 60_000;
+    // From 17:40, two hours after the reel that opens at 15:40.
+    expect(wait('2026-12-26T15:00:00+09:00')).toBe(160);
+    expect(wait('2026-12-26T17:40:00+09:00')).toBe(0);
+    expect(wait('2026-12-26T18:50:00+09:00')).toBe(0);
   });
 });
 
