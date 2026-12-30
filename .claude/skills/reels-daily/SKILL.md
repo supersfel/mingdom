@@ -103,6 +103,7 @@ test -f "$USERPROFILE/.mingdom/youtube-token.json" && pnpm -s upload && { pnpm -
 # upload: 안 올린 최신 릴스, 마지막 줄 = youtu.be 링크. 썸네일·대본이 찜찜하면 upload --private 후 이슈로 알림
 ```
 
+- 11시 전에 올리면 바로 공개되지 않고 그날 15:40에 공개되게 예약된다 (#1052). 앱에서 요청한 편은 `pnpm -s upload --no-hold`로 바로 공개한다.
 - 공개는 자체 점검(3·4번, reels-style 7번)을 통과했을 때만. 하루 `perDay`개 넘게 올리지 않는다 (ADR 0009).
 - `not connected`·`token request failed: 400 invalid_grant`이면 토큰이 만료된 것: 5번처럼 이슈를 남기고 #325에 "유튜브 다시 연결"을 추가한다. 영상 만들기 자체는 실패가 아니다.
 

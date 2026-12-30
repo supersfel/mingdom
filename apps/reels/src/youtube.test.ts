@@ -4,6 +4,7 @@ import {
   UPLOAD_GAP_MS,
   authUrl,
   findUploaded,
+  goesPublicAt,
   readUpload,
   statsFromApi,
   uploadMetadata,
@@ -170,6 +171,41 @@ describe('uploadWaitMs (#656: back-to-back uploads get no Shorts exposure)', () 
   it('ignores an unreadable upload time', () => {
     expect(uploadWaitMs([up('not a date')], now)).toBe(0);
   });
+
+  it('lets a reel go up well before one that is booked for later (#1052)', () => {
+    // Noon reel at 12:00 KST, morning reel booked for 15:40 KST.
+    expect(uploadWaitMs([up('2026-12-20T06:40:00Z')], now)).toBe(0);
+  });
+
+  it('keeps the gap on both sides of a booked reel (#1052)', () => {
+    expect(uploadWaitMs([up('2026-12-20T04:00:00Z')], now)).toBe(3 * 3600_000);
+    // The first free time after one upload may still sit too close to the next one.
+    const bodies = [up('2026-12-20T02:30:00Z'), up('2026-12-20T06:00:00Z')];
+    expect(uploadWaitMs(bodies, now)).toBe(5 * 3600_000);
+  });
+});
+
+describe('goesPublicAt (#1052: morning Shorts often get no exposure)', () => {
+  it('books a morning reel for 15:40 the same Korean day', () => {
+    expect(goesPublicAt(new Date('2026-12-30T23:11:00Z'))).toBe('2026-12-31T06:40:00.000Z');
+    expect(goesPublicAt(new Date('2026-12-31T01:59:00Z'))).toBe('2026-12-31T06:40:00.000Z');
+  });
+
+  it('leaves the noon and evening reels alone', () => {
+    expect(goesPublicAt(new Date('2026-12-31T02:00:00Z'))).toBeNull();
+    expect(goesPublicAt(new Date('2026-12-31T10:11:00Z'))).toBeNull();
+  });
+
+  it('uploads a booked reel as private with its public time', () => {
+    const at = '2026-12-31T06:40:00.000Z';
+    expect(uploadMetadata('x', body, 'public', at).status).toEqual({
+      privacyStatus: 'private',
+      publishAt: at,
+      selfDeclaredMadeForKids: false,
+    });
+    // A reel held back on purpose stays private: it never opens by itself.
+    expect(uploadMetadata('x', body, 'private', at).status).not.toHaveProperty('publishAt');
+  });
 });
 
 // The upload went through but its record did not: never post the same Short twice (#735).
@@ -194,6 +230,21 @@ describe('findUploaded', () => {
   it('ignores an older video that only shares the title', () => {
     const items = [item('old', '치킨 #Shorts', '2026-12-01T00:00:00Z')];
     expect(findUploaded(items, '치킨 #Shorts', since)).toBeNull();
+  });
+
+  it('finds a booked reel that is not public yet (#1052)', () => {
+    const booked = {
+      snippet: {
+        title: '치킨 #Shorts',
+        resourceId: { videoId: 'soon' },
+        publishedAt: '2026-12-22T03:20:00Z',
+      },
+      contentDetails: {},
+    };
+    expect(findUploaded([booked], '치킨 #Shorts', since)).toEqual({
+      youtube: 'soon',
+      at: '2026-12-22T03:20:00Z',
+    });
   });
 
   it('is null for an empty channel or odd items', () => {

@@ -250,7 +250,7 @@ export function analyzeVideos(videos: VideoPerf[], now = new Date()): Analysis {
   );
   if (zero.length)
     findings.push(
-      `올린 지 6시간이 넘도록 조회 0회예요: ${zero.map((v) => `「${v.title}」`).join(', ')}. 전날 올린 쇼츠 수를 먼저 봐요 (#988).`,
+      `올린 지 6시간이 넘도록 조회 0회예요: ${zero.map((v) => `「${v.title}」`).join(', ')}. 올린 시각과 스튜디오 제한 표시를 봐요 (#992).`,
     );
   if (mature.length < MIN_SAMPLE) {
     findings.push(

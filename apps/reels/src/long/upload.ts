@@ -1,4 +1,4 @@
-import { UPLOAD_GAP_MS, type Privacy, type UploadMetadata } from '../youtube.ts';
+import { MORNING_OPENS, UPLOAD_GAP_MS, type Privacy, type UploadMetadata } from '../youtube.ts';
 import { SOURCES_HEAD, sourceLines, type LongScript } from './long.ts';
 
 /** YouTube's limits. The description's is in bytes: Korean letters take three. */
@@ -113,15 +113,17 @@ export const uploadTimes = (items: unknown[]): number[] =>
     )
     .filter(Number.isFinite);
 
-/** When the daily reels go up, KST hours (reels.yml starts 20 minutes earlier). */
-const REEL_HOURS = [8, 12, 19];
+/** When the daily reels open, KST hours: the morning one waits until the afternoon (#1052). */
+const REEL_HOURS = [12, MORNING_OPENS, 19];
+/** A teaser takes the evening reel's place (#988), so it only stays clear of the other two. */
+export const TEASER_CLEAR_OF = [12, MORNING_OPENS];
 const HOUR = 3600_000;
 
 /** How long until an upload is 2 hours clear of every other upload, before and after (0 = go). */
-export function clearWaitMs(uploads: number[], now: Date): number {
+export function clearWaitMs(uploads: number[], now: Date, reelHours = REEL_HOURS): number {
   const start = now.getTime();
   const midnight = Math.floor((start + 9 * HOUR) / (24 * HOUR)) * 24 * HOUR - 9 * HOUR;
-  const reels = [0, 1].flatMap((d) => REEL_HOURS.map((h) => midnight + (d * 24 + h) * HOUR));
+  const reels = [0, 1].flatMap((d) => reelHours.map((h) => midnight + (d * 24 + h) * HOUR));
   let t = Math.max(start, ...uploads.map((u) => u + UPLOAD_GAP_MS));
   for (const r of reels) if (Math.abs(r - t) < UPLOAD_GAP_MS) t = r + UPLOAD_GAP_MS;
   return t - start;

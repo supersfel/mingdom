@@ -124,7 +124,10 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: |
-          pnpm -s upload
+          # 아침 편은 15:40에 공개되게 예약한다 (#1052). 앱 요청은 바로 공개.
+          hold=
+          [ -n "$REQUEST" ] && hold=--no-hold
+          pnpm -s upload $hold
           pnpm -s youtube:comment || echo "첫 댓글 실패(권한 확인)"
           pnpm -s youtube:stats && pnpm -s ops:report || echo "지표 갱신 실패"
 

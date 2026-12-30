@@ -196,7 +196,7 @@ describe('analyzeVideos', () => {
         now,
       ).findings.filter((f) => f.includes('6시간'));
     expect(early({ uploadedAt: at(6) })).toEqual([
-      '올린 지 6시간이 넘도록 조회 0회예요: 「아침 편」. 전날 올린 쇼츠 수를 먼저 봐요 (#988).',
+      '올린 지 6시간이 넘도록 조회 0회예요: 「아침 편」. 올린 시각과 스튜디오 제한 표시를 봐요 (#992).',
     ]);
     expect(early({ uploadedAt: at(5.9) })).toEqual([]);
     expect(early({ uploadedAt: at(7), views: 1 })).toEqual([]);

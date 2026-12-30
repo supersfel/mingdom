@@ -31,6 +31,8 @@ export interface UploadMetadata {
   };
   status: {
     privacyStatus: Privacy;
+    /** When YouTube opens a private video by itself (#1052). */
+    publishAt?: string;
     selfDeclaredMadeForKids: false;
     /** YouTube's "altered or synthetic content" label: realistic AI-drawn scenes (#780). */
     containsSyntheticMedia?: boolean;
@@ -61,6 +63,7 @@ export function uploadMetadata(
   name: string,
   body: string,
   privacy: Privacy = 'public',
+  publishAt: string | null = null,
 ): UploadMetadata {
   // YouTube rejects < and > in titles and descriptions.
   const clean = (s: string) => s.replace(/[<>]/g, '').trim();
@@ -80,12 +83,19 @@ export function uploadMetadata(
       categoryId: '22',
       defaultLanguage: 'ko',
     },
-    status: { privacyStatus: privacy, selfDeclaredMadeForKids: false },
+    status: {
+      // YouTube takes publishAt only on a private video, and opens it at that time.
+      ...(publishAt && privacy === 'public'
+        ? { privacyStatus: 'private', publishAt }
+        : { privacyStatus: privacy }),
+      selfDeclaredMadeForKids: false,
+    },
   };
 }
 
 export interface UploadRecord {
   youtube: string;
+  /** When it went public, or will (a booked morning reel, #1052). */
   at: string;
 }
 
@@ -112,14 +122,39 @@ export function readUpload(body: string): UploadRecord | null {
  */
 export const UPLOAD_GAP_MS = 2 * 3600_000;
 
-/** How long to wait before the next upload, from the release bodies' upload lines (0 = go). */
+/**
+ * How long to wait before the next upload, from the release bodies' upload lines (0 = go).
+ * A reel booked for later counts too: the wait ends clear of every upload, before and after.
+ */
 export function uploadWaitMs(bodies: string[], now: Date, gapMs = UPLOAD_GAP_MS): number {
-  let last = -Infinity;
-  for (const b of bodies) {
-    const t = Date.parse(readUpload(b)?.at ?? '');
-    if (Number.isFinite(t) && t > last) last = t;
-  }
-  return Math.max(0, last + gapMs - now.getTime());
+  const times = bodies
+    .map((b) => Date.parse(readUpload(b)?.at ?? ''))
+    .filter(Number.isFinite)
+    .sort((a, b) => a - b);
+  let t = now.getTime();
+  for (const u of times) if (Math.abs(u - t) < gapMs) t = u + gapMs;
+  return t - now.getTime();
+}
+
+const HOUR = 3600_000;
+const KST = 9 * HOUR;
+
+/** Reels uploaded before this KST hour are the morning slot (same edge as `slotKey`). */
+const MORNING_ENDS = 11;
+
+/** The KST hour a morning reel opens: 15:40, over 3 hours from both the noon and evening reels. */
+export const MORNING_OPENS = 15 + 40 / 60;
+
+/**
+ * When a reel uploaded now should open, or null for right away (#1052). Of the 12 morning reels
+ * uploaded one at a time (12/19–12/30), 5 stuck at 0–15 views; no noon or evening reel did.
+ * The cause is unknown, so the morning reel is still made at 8 but opens in the afternoon.
+ */
+export function goesPublicAt(now: Date): string | null {
+  const kst = now.getTime() + KST;
+  const midnight = Math.floor(kst / (24 * HOUR)) * 24 * HOUR;
+  if (kst - midnight >= MORNING_ENDS * HOUR) return null;
+  return new Date(midnight - KST + MORNING_OPENS * HOUR).toISOString();
 }
 
 /** Puts (or replaces) the upload line just before the reel meta line. */
@@ -139,11 +174,12 @@ export function findUploaded(items: unknown[], title: string, since: string): Up
   const plain = (x: string) => x.normalize('NFC').replace(/\s+/g, ' ').trim();
   for (const item of items) {
     const { snippet, contentDetails } = (item ?? {}) as {
-      snippet?: { title?: string; resourceId?: { videoId?: string } };
+      snippet?: { title?: string; publishedAt?: string; resourceId?: { videoId?: string } };
       contentDetails?: { videoPublishedAt?: string };
     };
     const id = snippet?.resourceId?.videoId;
-    const at = contentDetails?.videoPublishedAt;
+    // A booked reel is not public yet, so it only has the time it was added (#1052).
+    const at = contentDetails?.videoPublishedAt ?? snippet?.publishedAt;
     if (!id || !at || plain(snippet?.title ?? '') !== plain(title)) continue;
     if (Date.parse(at) >= Date.parse(since)) return { youtube: id, at };
   }
