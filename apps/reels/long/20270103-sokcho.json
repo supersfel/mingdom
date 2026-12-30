@@ -1,0 +1,1655 @@
+{
+  "title": "속초 가는 고속도로는 왜 양양으로 갈까? 산 북쪽엔 이미 터널이 있었다",
+  "hook": "속초로 가는 고속도로인데, 길은 속초가 아니라 양양으로 달려갑니다.",
+  "ask": "속초 갈 때 고속도로로 가시나요, 미시령으로 가시나요?",
+  "cover": {
+    "map": {
+      "kind": "region",
+      "terrain": true,
+      "view": {
+        "lat": 37.93,
+        "lon": 127.95,
+        "span": 2.25
+      },
+      "roads": [
+        {
+          "file": "old-sokcho",
+          "color": "old"
+        },
+        {
+          "file": "seoul-yangyang"
+        }
+      ],
+      "pins": [
+        {
+          "name": "속초",
+          "lat": 38.207,
+          "lon": 128.59
+        },
+        {
+          "name": "양양",
+          "lat": 38.075,
+          "lon": 128.62
+        }
+      ]
+    },
+    "at": "left",
+    "big": ["왜 속초가", "아니라 양양?"],
+    "small": "북쪽엔 터널이 있었다"
+  },
+  "sources": [
+    {
+      "title": "한국일보: 동서고속도로 노선 확정 (1997)",
+      "url": "https://www.hankookilbo.com/news/article/199710280030328082"
+    },
+    {
+      "title": "강원일보: 동홍천~양양 추진 확정 (2007)",
+      "url": "https://www.kwnews.co.kr/article/200711260650283"
+    },
+    {
+      "title": "뉴시스: 동홍천~양양 개통 (2017)",
+      "url": "https://mobile.newsis.com/view/NISX20170629_0014969338"
+    },
+    {
+      "title": "노컷뉴스: 개통 뒤 44번 국도와 용대리 (2017)",
+      "url": "https://www.nocutnews.co.kr/news/4839126"
+    },
+    {
+      "title": "메트로신문: 동해고속도로 양양~속초 개통 (2016)",
+      "url": "https://www.metroseoul.co.kr/article/2016112200072"
+    },
+    {
+      "title": "부산일보: 가장 긴 터널은 인제양양터널 (2020)",
+      "url": "https://www.busan.com/view/busan/view.php?code=2020060411170641445"
+    },
+    {
+      "title": "강원도민일보: 미시령터널 보전금 (2023)",
+      "url": "https://www.kado.net/news/articleView.html?idxno=1218713"
+    },
+    {
+      "title": "한국일보: 법정으로 간 미시령터널 (2024)",
+      "url": "https://hankookilbo.com/News/Read/A2024020514390005936"
+    },
+    {
+      "title": "한국일보: 미시령터널 기준 통행량 (2021)",
+      "url": "https://www.hankookilbo.com/News/Read/A2021102010140001143"
+    },
+    {
+      "title": "한국일보: 미시령터널 협약 (2014)",
+      "url": "https://www.hankookilbo.com/news/article/201410221573498303"
+    },
+    {
+      "title": "경향신문: 미시령터널 지역 화폐 (2026)",
+      "url": "https://www.khan.co.kr/article/202607301115021/"
+    },
+    {
+      "title": "뉴시스: 춘천~속초 철도 (2026)",
+      "url": "https://www.newsis.com/view/NISX20261228_0003925707"
+    },
+    {
+      "title": "경향신문: 고속도로 건설계획 (2026)",
+      "url": "https://khan.co.kr/article/202612162048005"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "두 개의 길",
+      "lines": [
+        {
+          "say": "지도에 흰 선을 하나 그려 보겠습니다. 인제를 지나 미시령을 넘어 속초로 들어가는 옛길입니다.",
+          "image": "File:Seoraksan National Park 02.jpg",
+          "where": "울산바위가 보이는 길 · 속초 부근",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.98,
+              "lon": 128.2,
+              "span": 1.35
+            },
+            "roads": [
+              {
+                "file": "old-sokcho",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "인제",
+                "lat": 38.07,
+                "lon": 128.17
+              },
+              {
+                "name": "속초",
+                "lat": 38.207,
+                "lon": 128.59
+              }
+            ]
+          }
+        },
+        {
+          "say": "이번엔 노란 선입니다. 서울에서 온 고속도로죠. 그런데 속초를 비켜서 양양으로 갑니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.93,
+              "lon": 128.12,
+              "span": 1.55
+            },
+            "roads": [
+              {
+                "file": "old-sokcho",
+                "color": "old"
+              },
+              {
+                "file": "seoul-yangyang"
+              }
+            ],
+            "pins": [
+              {
+                "name": "속초",
+                "lat": 38.207,
+                "lon": 128.59
+              },
+              {
+                "name": "양양",
+                "lat": 38.075,
+                "lon": 128.62
+              }
+            ]
+          }
+        },
+        {
+          "say": "설악산이 막고 있으니까 어쩔 수 없었겠지. 저도 그렇게 생각했습니다.",
+          "image": "File:Cheonhwadae (2).jpg",
+          "where": "설악산 천화대",
+          "cuts": [
+            {
+              "image": "File:Seoraksan- Part I - Seoraksan3374.jpg",
+              "where": "설악산"
+            }
+          ],
+          "punch": "설악산 때문이지?",
+          "punchAt": "설악산이"
+        },
+        {
+          "say": "그런데 이상합니다. 설악산 북쪽에는 산을 뚫은 터널이 이미 있었습니다. 고속도로보다 11년이나 먼저요.",
+          "image": "File:Daegu Busan Expressway Yongsan Tunnel.jpg",
+          "where": "터널 입구 · 자료 사진",
+          "at": "50% 100%",
+          "cuts": [
+            {
+              "image": "File:Seoraksan- Part II - Seoraksan3402.jpg",
+              "where": "설악산에서 본 울산바위"
+            }
+          ],
+          "punch": "터널이 있었다",
+          "punchAt": "산을 뚫은"
+        },
+        {
+          "say": "고속도로가 열린 여름, 그 터널에서는 차가 사라졌습니다. 열 대 중 여섯 대가요.",
+          "image": "File:Expressway No.100 Suri Tunnel 20240722.jpg",
+          "where": "터널 입구 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:- panoramio - gary4now (4).jpg",
+              "where": "설악산"
+            }
+          ],
+          "punch": "10대 중 6대",
+          "punchAt": "열 대 중"
+        },
+        {
+          "say": "그리고 강원도 앞으로 해마다 백억 원이 넘는 청구서가 쌓이기 시작했습니다.",
+          "image": "File:20151003최광모RX10DSC03237.JPG",
+          "where": "은행 창구 · 강릉",
+          "at": "50% 60%",
+          "cuts": [
+            {
+              "image": "File:2014-04-22 IMG 7253 최광모.JPG",
+              "where": "설악산 골짜기"
+            }
+          ],
+          "punch": "1년에 100억?",
+          "punchAt": "백억 원이"
+        },
+        {
+          "say": "길은 왜 속초로 곧장 가지 않았을까요? 그리고 먼저 뚫은 터널은 왜 빚이 됐을까요?",
+          "image": "File:Seoraksan- Part I - Seoraksan3388.jpg",
+          "where": "설악산에서 본 바닷가 도시",
+          "cuts": [
+            {
+              "image": "File:Daepo Port, Sokcho 02.jpg",
+              "where": "바다에서 본 속초와 설악산"
+            }
+          ]
+        },
+        {
+          "say": "답은 두 길의 순서에 있습니다. 옛 고갯길부터 올라가 보겠습니다.",
+          "image": "File:Korea National Road 44.jpg",
+          "where": "44번 국도 · 홍천",
+          "cuts": [
+            {
+              "image": "File:Misiryeong SA.jpg",
+              "where": "미시령 고갯마루의 옛 휴게소",
+              "at": "50% 60%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "눈이 오면 닫히던 고개",
+      "lines": [
+        {
+          "say": "고속도로가 없던 시절, 속초 가는 길은 강을 따라가는 국도였습니다.",
+          "image": "File:Korea National Route 46 - Deungseon Bridge.jpg",
+          "where": "46번 국도 등선교 · 춘천",
+          "cuts": [
+            {
+              "image": "File:- panoramio - gary4now (2).jpg",
+              "where": "설악산"
+            }
+          ]
+        },
+        {
+          "say": "홍천을 지나 인제, 원통. 옥수수 파는 가게를 몇 번이나 지나치면 앞에 산이 벽처럼 섭니다.",
+          "image": "File:Wontong-ri, Buk-myeon, Inje-gun.jpg",
+          "where": "인제 원통리",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 38.02,
+              "lon": 128.13,
+              "span": 1.05
+            },
+            "roads": [
+              {
+                "file": "old-sokcho",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "홍천",
+                "lat": 37.69,
+                "lon": 127.88
+              },
+              {
+                "name": "인제",
+                "lat": 38.07,
+                "lon": 128.17
+              },
+              {
+                "name": "미시령",
+                "lat": 38.215,
+                "lon": 128.437
+              }
+            ]
+          }
+        },
+        {
+          "say": "그 벽을 넘는 고개 가운데 하나가 미시령입니다. 서쪽을 돌아보면 이런 골짜기가 보이죠.",
+          "image": "File:Misiryeong West.jpg",
+          "where": "미시령에서 본 서쪽"
+        },
+        {
+          "say": "고갯마루에는 휴게소가 있었습니다. 여기서 숨을 고르고 나면, 발밑에 동해가 펼쳐졌습니다.",
+          "image": "File:Misiryeong SA.jpg",
+          "where": "미시령 고갯마루의 옛 휴게소",
+          "at": "50% 60%",
+          "cuts": [
+            {
+              "image": "File:Seoraksan- Part I - Seoraksan3388.jpg",
+              "where": "설악산에서 본 바닷가 도시"
+            }
+          ]
+        },
+        {
+          "say": "낭만은 여기까지입니다. 굽이가 심하고, 겨울에 눈이 쌓이면 길이 막혔습니다.",
+          "image": "File:Korean highway Expressway in South Korea (2).jpg",
+          "where": "눈길 감속 안내 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (3).jpg",
+              "where": "감속 안내 · 자료 사진"
+            }
+          ],
+          "punch": "겨울이면 막혔다",
+          "punchAt": "겨울에"
+        },
+        {
+          "say": "속초 사람에게 겨울은, 서울이 갑자기 멀어지는 계절이었던 셈입니다.",
+          "image": "File:Sokcho 20200217 142857.jpg",
+          "where": "속초의 겨울 바다",
+          "cuts": [
+            {
+              "image": "File:Madeungryeong.jpg",
+              "where": "설악산 마등령"
+            }
+          ]
+        },
+        {
+          "say": "그래서 2006년, 고개 밑으로 터널이 뚫립니다. 미시령터널입니다.",
+          "image": "File:Gaji Tunnel.jpg",
+          "where": "터널 입구 · 자료 사진",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 38.2,
+              "lon": 128.45,
+              "span": 0.42
+            },
+            "roads": [
+              {
+                "file": "old-sokcho",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "미시령",
+                "lat": 38.215,
+                "lon": 128.437
+              },
+              {
+                "name": "속초",
+                "lat": 38.207,
+                "lon": 128.59
+              }
+            ]
+          }
+        },
+        {
+          "say": "길이는 3.5km쯤. 고갯길보다 7km가 짧아졌습니다.",
+          "image": "File:Korean highway Expressway in South Korea Tunnel.jpg",
+          "where": "고속도로 터널 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "7km",
+            "label": "고갯길보다 짧아진 길"
+          }
+        },
+        {
+          "say": "시간으로는 20분 넘게 줄었습니다. 굽이굽이 넘던 산을 몇 분 만에 빠져나오는 겁니다.",
+          "image": "File:Highway55-JungnyeongTunnel2.jpg",
+          "where": "죽령터널 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Seoraksan National Park 02.jpg",
+              "where": "울산바위가 보이는 길 · 속초 부근"
+            }
+          ],
+          "punch": "20분 단축",
+          "punchAt": "20분"
+        },
+        {
+          "say": "터널을 나오면 정면에 울산바위가 서 있습니다. 이제 속초는 가까워졌습니다. 다들 그렇게 믿었죠.",
+          "image": "File:Ulsanbawi.jpg",
+          "where": "울산바위",
+          "cuts": [
+            {
+              "image": "File:Ulsanbawi as seen from Gongnyong Ridge.jpg",
+              "where": "공룡능선에서 본 울산바위와 속초"
+            }
+          ]
+        },
+        {
+          "say": "그런데 이 터널이 열리기 한참 전에, 서울에서는 전혀 다른 선이 그려져 있었습니다.",
+          "image": "File:20241023 영등포고가차도.jpg",
+          "where": "46번 국도 · 서울",
+          "cuts": [
+            {
+              "image": "File:20240714 경인로 46번국도.jpg",
+              "where": "46번 국도 · 서울"
+            }
+          ],
+          "punch": "다른 선?",
+          "punchAt": "전혀 다른"
+        }
+      ]
+    },
+    {
+      "title": "1997년에 그어진 선",
+      "lines": [
+        {
+          "say": "시간을 되감아 보겠습니다. 1997년 가을, 건설교통부가 새 고속도로 노선을 발표합니다.",
+          "image": "File:경부고속도로-수원-오산간 개통4-1968.jpg",
+          "where": "고속도로 개통 · 1968년",
+          "chart": {
+            "kind": "timeline",
+            "at": 0,
+            "items": [
+              {
+                "when": "1997년",
+                "what": "고속도로는 양양으로"
+              },
+              {
+                "when": "2006년",
+                "what": "미시령터널 개통"
+              },
+              {
+                "when": "2017년",
+                "what": "고속도로 개통"
+              }
+            ]
+          }
+        },
+        {
+          "say": "서울에서 춘천을 지나 양양까지, 약 160km. 이름은 동서고속도로였습니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.85,
+              "lon": 127.9,
+              "span": 2.1
+            },
+            "roads": [
+              {
+                "file": "seoul-yangyang"
+              }
+            ],
+            "pins": [
+              {
+                "name": "서울",
+                "lat": 37.56,
+                "lon": 127.12
+              },
+              {
+                "name": "춘천",
+                "lat": 37.88,
+                "lon": 127.73
+              },
+              {
+                "name": "양양",
+                "lat": 38.075,
+                "lon": 128.62
+              }
+            ]
+          }
+        },
+        {
+          "say": "신문에는 나들목과 분기점 이름이 하나하나 적혀 있습니다. 바닷가 쪽 분기점은 양양이었습니다.",
+          "image": "File:Naksansa-ro, Ganghyeon-myeon, Yangyang-gun, Gangwon-do, South Korea - panoramio.jpg",
+          "where": "낙산사 가는 길 · 양양",
+          "cuts": [
+            {
+              "image": "File:Hall at Naksansa.jpg",
+              "where": "낙산사 · 양양"
+            }
+          ],
+          "punch": "이미 양양",
+          "punchAt": "양양이었습니다"
+        },
+        {
+          "say": "속초가 아닙니다. 미시령터널을 파기도 전에, 고속도로의 끝은 양양이라고 적혀 있었던 겁니다.",
+          "image": "File:Daepo Port, Sokcho 03.jpg",
+          "where": "대포항 · 속초",
+          "cuts": [
+            {
+              "image": "File:Arched Gate of Naksansa Temple.jpg",
+              "where": "낙산사 홍예문 · 양양"
+            }
+          ],
+          "punch": "터널보다 먼저",
+          "punchAt": "파기도 전에"
+        },
+        {
+          "say": "다만 그때는 종이 위의 선이었습니다. 특히 춘천에서 양양까지가 문제였죠.",
+          "image": "File:Hyeon-ri, Girin-myeon, Inje-gun.jpg",
+          "where": "인제 현리",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (4).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "산은 깊은데 사는 사람은 적습니다. 돈을 낼 회사가 없을 거라고 본 겁니다. 그래서 나랏돈으로 짓기로 합니다.",
+          "image": "File:20200711 163410 items places in south korea IMG 3406.jpg",
+          "where": "고랭지 밭 · 강릉",
+          "cuts": [
+            {
+              "image": "File:20200711 164826 items places in south korea IMG 3419.jpg",
+              "where": "산골 밭과 길 · 강릉"
+            }
+          ],
+          "punch": "돈이 안 되는 길",
+          "punchAt": "돈을 낼"
+        },
+        {
+          "say": "그 뒤로 10년. 2007년에는 이 구간이 아예 뒤로 미뤄질 뻔했습니다.",
+          "image": "File:20200711 162940 items places in south korea IMG 3402.jpg",
+          "where": "고랭지 밭 · 강릉",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (7).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그해 봄 연구에서는 순위가 밀렸다가, 11월이 되어서야 짓는 쪽으로 굳어졌습니다.",
+          "image": "File:South Korean Highway Expressway (3).jpg",
+          "where": "공사 중인 다리 기둥 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:4대강정비사업-금호강지류1.jpg",
+              "where": "공사장 굴착기 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "바로 그 10년 사이에 미시령터널이 먼저 태어납니다. 순서를 기억해 두십시오.",
+          "image": "File:Gaji Tunnel.jpg",
+          "where": "터널 입구 · 자료 사진",
+          "chart": {
+            "kind": "timeline",
+            "at": 1,
+            "items": [
+              {
+                "when": "1997년",
+                "what": "고속도로는 양양으로"
+              },
+              {
+                "when": "2006년",
+                "what": "미시령터널 개통"
+              },
+              {
+                "when": "2017년",
+                "what": "고속도로 개통"
+              }
+            ]
+          }
+        },
+        {
+          "say": "선은 고속도로가 먼저, 길은 터널이 먼저. 이 엇갈림이 나중에 큰돈이 됩니다.",
+          "image": "File:South Korea Expressway (9).jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Pyeongtaek City Heat Wave Warning Information Board in Sejong Pyeongtaek-ro Road 20240729.jpg",
+              "where": "길 위의 안내판 · 자료 사진"
+            }
+          ],
+          "punch": "순서가 엇갈렸다",
+          "punchAt": "이 엇갈림이"
+        }
+      ]
+    },
+    {
+      "title": "왜 하필 양양이었을까",
+      "lines": [
+        {
+          "say": "그러면 왜 양양이었을까요? 솔직히 말씀드리면, 그 까닭을 적어 둔 정부 문서는 찾지 못했습니다.",
+          "image": "File:Arched Gate of Naksansa Temple.jpg",
+          "where": "낙산사 홍예문 · 양양",
+          "cuts": [
+            {
+              "image": "File:Statue of bodhisattva at Naksansa 02.jpg",
+              "where": "낙산사 · 양양"
+            }
+          ],
+          "punch": "문서는 없었다",
+          "punchAt": "찾지 못했습니다"
+        },
+        {
+          "say": "대신 지도를 보면 짐작할 수 있는 것이 있습니다. 바닷가를 따라가는 길을 하나 더 그려 보겠습니다.",
+          "image": "File:Naksansa-ro, Ganghyeon-myeon, Yangyang-gun, Gangwon-do, South Korea - panoramio.jpg",
+          "where": "낙산사 가는 길 · 양양",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.92,
+              "lon": 128.62,
+              "span": 1.3
+            },
+            "roads": [
+              {
+                "file": "seoul-yangyang"
+              },
+              {
+                "file": "donghae"
+              }
+            ],
+            "pins": [
+              {
+                "name": "속초",
+                "lat": 38.207,
+                "lon": 128.59
+              },
+              {
+                "name": "양양",
+                "lat": 38.075,
+                "lon": 128.62
+              },
+              {
+                "name": "강릉",
+                "lat": 37.76,
+                "lon": 128.88
+              }
+            ]
+          }
+        },
+        {
+          "say": "동해고속도로입니다. 서울에서 온 길은 양양에서 이 길과 만납니다.",
+          "image": "File:20151008 최광모 SONY DSC-RX10 DSC03764 20151024.JPG",
+          "where": "바닷가 길 · 강릉",
+          "cuts": [
+            {
+              "image": "File:20151008 최광모 SONY DSC-RX10 DSC03765 20151024.JPG",
+              "where": "바닷가 솔밭 · 강릉"
+            }
+          ]
+        },
+        {
+          "say": "여기서 왼쪽으로 꺾으면 속초, 오른쪽으로 꺾으면 강릉입니다. 하나의 길로 두 방향을 다 가는 자리죠.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 38.05,
+              "lon": 128.62,
+              "span": 0.62
+            },
+            "roads": [
+              {
+                "file": "seoul-yangyang"
+              },
+              {
+                "file": "donghae"
+              }
+            ],
+            "pins": [
+              {
+                "name": "속초",
+                "lat": 38.207,
+                "lon": 128.59
+              },
+              {
+                "name": "양양",
+                "lat": 38.075,
+                "lon": 128.62
+              }
+            ]
+          }
+        },
+        {
+          "say": "만약 미시령 쪽으로 곧장 갔다면 어땠을까요? 속초에는 좋지만, 강릉 쪽으로 가려면 한참 내려와야 합니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.99,
+              "lon": 128.55,
+              "span": 1.15
+            },
+            "roads": [
+              {
+                "file": "old-sokcho",
+                "color": "old"
+              },
+              {
+                "file": "donghae"
+              }
+            ],
+            "pins": [
+              {
+                "name": "속초",
+                "lat": 38.207,
+                "lon": 128.59
+              },
+              {
+                "name": "강릉",
+                "lat": 37.76,
+                "lon": 128.88
+              }
+            ]
+          }
+        },
+        {
+          "say": "설악산도 있습니다. 노란 길은 국립공원의 큰 봉우리들을 남쪽으로 비켜 갑니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 38.05,
+              "lon": 128.42,
+              "span": 0.75
+            },
+            "roads": [
+              {
+                "file": "seoul-yangyang"
+              }
+            ],
+            "pins": [
+              {
+                "name": "설악산",
+                "lat": 38.119,
+                "lon": 128.44
+              },
+              {
+                "name": "양양",
+                "lat": 38.075,
+                "lon": 128.62
+              }
+            ]
+          }
+        },
+        {
+          "say": "하지만 산을 피했다고 하기엔 이상합니다. 비켜 간 자리도 온통 산이거든요.",
+          "image": "File:Outer Seorak as seen from Sinseonbong Peak.jpg",
+          "where": "설악산",
+          "cuts": [
+            {
+              "image": "File:Seoraksan- Part I - Seoraksan3383.jpg",
+              "where": "설악산"
+            }
+          ],
+          "punch": "여기도 산인데?",
+          "punchAt": "온통 산"
+        },
+        {
+          "say": "그러니까 설악산이 막아서 못 갔다는 말은 반만 맞습니다. 북쪽도 뚫렸고, 남쪽도 뚫었습니다.",
+          "image": "File:Cheonhwadae.jpg",
+          "where": "설악산 천화대",
+          "cuts": [
+            {
+              "image": "File:Seoraksan- Part I - Seoraksan3384.jpg",
+              "where": "설악산"
+            }
+          ],
+          "punch": "반만 맞다",
+          "punchAt": "반만 맞습니다"
+        },
+        {
+          "say": "그리고 고속도로로 속초까지 못 가는 것도 아닙니다. 양양에서 북쪽으로 이어진 길이 2016년에 먼저 열렸습니다.",
+          "image": "File:South Korean West Coast Expressway.jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Sokcho, Gangwon Province, South Korea November 2024.jpg",
+              "where": "속초 시내 · 2024년"
+            }
+          ]
+        },
+        {
+          "say": "그 길이 18.5km. 서울에서 온 차는 양양에서 한 번 꺾어 속초로 올라갑니다.",
+          "image": "File:Daepo Port, Sokcho 01.jpg",
+          "where": "대포항 · 속초",
+          "chart": {
+            "kind": "number",
+            "value": "18.5km",
+            "label": "양양에서 속초까지"
+          }
+        },
+        {
+          "say": "이제 남은 것은 산입니다. 넘을 수 없으면, 밑으로 가야죠.",
+          "image": "File:Seoraksan- Part I - Seoraksan3366.jpg",
+          "where": "설악산",
+          "cuts": [
+            {
+              "image": "File:Seoraksan National Park - panoramio.jpg",
+              "where": "설악산"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "산 밑으로 간 71.7km",
+      "lines": [
+        {
+          "say": "동홍천에서 양양까지 71.7km. 이 구간은 땅 위를 달리는 길이 오히려 드뭅니다.",
+          "image": "File:Korean highway Expressway in South Korea (7).jpg",
+          "where": "고속도로 · 자료 사진",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.93,
+              "lon": 128.3,
+              "span": 0.95
+            },
+            "roads": [
+              {
+                "file": "seoul-yangyang"
+              }
+            ],
+            "pins": [
+              {
+                "name": "인제",
+                "lat": 38.07,
+                "lon": 128.17
+              },
+              {
+                "name": "양양",
+                "lat": 38.075,
+                "lon": 128.62
+              }
+            ]
+          }
+        },
+        {
+          "say": "터널이 35곳. 전부 이으면 43km가 넘습니다.",
+          "image": "File:Korean highway Expressway in South Korea Tunnel.jpg",
+          "where": "고속도로 터널 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "35곳",
+            "label": "터널"
+          }
+        },
+        {
+          "say": "터널을 나왔다 싶으면 곧 다리입니다. 다리만 쉰여덟 곳이죠.",
+          "image": "File:South Korean Highway Expressway (3).jpg",
+          "where": "공사 중인 다리 기둥 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Construction work at Norwegian national road 13 in Erfjord.JPG",
+              "where": "터널 공사 · 노르웨이"
+            }
+          ],
+          "punch": "터널, 다리, 터널",
+          "punchAt": "다리만"
+        },
+        {
+          "say": "터널과 다리를 합치면 전체의 73%. 백 미터를 달리면 일흔 미터쯤은 산속이거나 허공입니다.",
+          "image": "File:Bjørvikatunellen.jpg",
+          "where": "터널 공사 · 노르웨이",
+          "chart": {
+            "kind": "bars",
+            "title": "동홍천에서 양양까지",
+            "items": [
+              {
+                "label": "터널과 다리",
+                "value": 73,
+                "text": "73%"
+              },
+              {
+                "label": "땅 위의 길",
+                "value": 27,
+                "text": "27%"
+              }
+            ]
+          }
+        },
+        {
+          "say": "마지막 산은 가장 두꺼웠습니다. 인제와 양양 사이, 백두대간입니다.",
+          "image": "File:Seoraksan- Part I - Seoraksan3374.jpg",
+          "where": "설악산",
+          "cuts": [
+            {
+              "image": "File:Seoraksan, Inje-gun, South Korea (Unsplash).jpg",
+              "where": "설악산 · 인제"
+            }
+          ]
+        },
+        {
+          "say": "바위에 구멍을 뚫고, 깨고, 돌을 실어 내고, 다시 뚫습니다. 산속에서는 이 일이 끝없이 되풀이됩니다.",
+          "image": "File:Schwefelkiesgrube Einheit20 Gleislosbohrwagen 1.JPG",
+          "where": "바위에 구멍을 뚫는 기계 · 독일",
+          "cuts": [
+            {
+              "image": "File:NSB, Ringebu - no-nb digifoto 20150206 00043 NB MIT FNR 15867.jpg",
+              "where": "터널을 뚫는 사람들 · 노르웨이"
+            },
+            {
+              "image": "File:NSB, Ringebu - no-nb digifoto 20150206 00041 NB MIT FNR 15868.jpg",
+              "where": "터널을 뚫는 사람들 · 노르웨이"
+            }
+          ]
+        },
+        {
+          "say": "그렇게 만든 터널이 11km. 우리나라에서 가장 긴 도로 터널, 인제양양터널입니다.",
+          "image": "File:Gleisbohrwagen, Montabert (Lyon), Baustelle des ersten Gotthard-Strassentunnels (01).jpg",
+          "where": "바위에 구멍을 뚫는 기계 · 스위스",
+          "chart": {
+            "kind": "number",
+            "value": "11km",
+            "label": "인제양양터널"
+          }
+        },
+        {
+          "say": "시속 100km로 달려도 6분 넘게 하늘이 안 보입니다. 노래 두 곡이 끝날 때쯤 출구가 나오죠.",
+          "image": "File:Daegu Busan Expressway Yongsan Tunnel.jpg",
+          "where": "터널 입구 · 자료 사진",
+          "at": "50% 100%",
+          "punch": "6분 동안 산속",
+          "punchAt": "6분"
+        },
+        {
+          "say": "이 구간에 들어간 돈은 2조 3천억 원이 넘습니다.",
+          "image": "File:Schwefelkiesgrube Einheit22 Gleislosbohrwagen 2.JPG",
+          "where": "바위에 구멍을 뚫는 기계 · 독일",
+          "cuts": [
+            {
+              "image": "File:SBB Historic - 103 52 - Hauenstein-Nordportal, Betonmischer, Arbeiter.tif",
+              "where": "터널 공사장 · 스위스"
+            }
+          ]
+        },
+        {
+          "say": "그리고 2017년 여름이 시작되던 날 저녁, 마침내 길이 열립니다.",
+          "image": "File:Korea Expressway tollgate ic.jpg",
+          "where": "고속도로 요금소 · 자료 사진",
+          "chart": {
+            "kind": "timeline",
+            "at": 2,
+            "items": [
+              {
+                "when": "1997년",
+                "what": "고속도로는 양양으로"
+              },
+              {
+                "when": "2006년",
+                "what": "미시령터널 개통"
+              },
+              {
+                "when": "2017년",
+                "what": "고속도로 개통"
+              }
+            ]
+          }
+        },
+        {
+          "say": "서울에서 양양까지는 25km가 줄었습니다. 종이 위의 선이 진짜 길이 되기까지, 꼬박 스무 해가 걸렸습니다.",
+          "image": "File:Pyeongtaek tollgate in South Korea expressway highway.jpg",
+          "where": "고속도로 요금소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Pyeongtaek rest area in South Korea expressway highway.jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ],
+          "punch": "20년 만에",
+          "punchAt": "스무 해가"
+        }
+      ]
+    },
+    {
+      "title": "그해 여름, 차가 사라졌다",
+      "lines": [
+        {
+          "say": "여름휴가가 시작됐습니다. 새 길의 첫 여름입니다.",
+          "image": "File:카라멜서프빌리지 - 2024 - DJI 0383.jpg",
+          "where": "바다와 서핑 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:설 연휴의 인삼렌드 휴게소 - panoramio.jpg",
+              "where": "명절의 고속도로 휴게소 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "양양 나들목으로 나온 차는 한 해 전 16만 대에서 38만 대로 뛰었습니다.",
+          "image": "File:Seohaean Expressway West Seoul Toll Gate 20231113 (02).jpg",
+          "where": "요금소 · 자료 사진",
+          "chart": {
+            "kind": "bars",
+            "title": "양양 나들목으로 나온 차 (7~8월)",
+            "items": [
+              {
+                "label": "2016년",
+                "value": 16,
+                "text": "16만 대"
+              },
+              {
+                "label": "2017년",
+                "value": 38,
+                "text": "38만 대"
+              }
+            ]
+          }
+        },
+        {
+          "say": "두 배가 넘습니다. 서핑보드를 실은 차가 양양 바다로 몰려들었습니다.",
+          "image": "File:카라멜서프빌리지 - 2024 - P1147299.jpg",
+          "where": "서핑 · 자료 사진",
+          "at": "50% 30%",
+          "cuts": [
+            {
+              "image": "File:카라멜서프빌리지 - 2024 - P1147851.jpg",
+              "where": "서핑 · 자료 사진"
+            }
+          ],
+          "punch": "두 배 넘게",
+          "punchAt": "두 배가"
+        },
+        {
+          "say": "같은 여름, 미시령터널은 어땠을까요? 속초로 가던 차가 48만 대였습니다. 한 해 뒤에는 18만 대로 줄었습니다.",
+          "image": "File:Expressway No.100 Suri Tunnel 20240722.jpg",
+          "where": "터널 입구 · 자료 사진",
+          "chart": {
+            "kind": "bars",
+            "title": "미시령터널, 속초 쪽 (여름 휴가철)",
+            "items": [
+              {
+                "label": "2016년",
+                "value": 48,
+                "text": "48만 대"
+              },
+              {
+                "label": "2017년",
+                "value": 18.5,
+                "text": "18만 대"
+              }
+            ]
+          }
+        },
+        {
+          "say": "30만 대가 한꺼번에 옆길로 옮겨 간 겁니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 38,
+              "lon": 128.3,
+              "span": 1.2
+            },
+            "roads": [
+              {
+                "file": "old-sokcho",
+                "color": "old"
+              },
+              {
+                "file": "seoul-yangyang"
+              }
+            ],
+            "pins": [
+              {
+                "name": "용대리",
+                "lat": 38.21,
+                "lon": 128.36
+              },
+              {
+                "name": "양양",
+                "lat": 38.075,
+                "lon": 128.62
+              }
+            ]
+          }
+        },
+        {
+          "say": "터널 바로 앞에 용대리라는 마을이 있습니다. 겨울바람에 명태를 말리는, 황태로 이름난 곳입니다.",
+          "image": "File:Hwangtae (Gadus chalcogrammus).jpg",
+          "where": "황태 덕장"
+        },
+        {
+          "say": "30년 넘게 황태를 판 상인은 그해 여름, 기자에게 이렇게 말했습니다.",
+          "image": "File:Drying fish at Daepo Port.jpg",
+          "where": "말리는 생선 · 속초 대포항",
+          "cuts": [
+            {
+              "image": "File:20151003최광모RX10DSC03249.JPG",
+              "where": "시장 · 강릉"
+            }
+          ]
+        },
+        {
+          "say": "작년에는 평일에도 백만 원쯤 팔았는데, 올해는 8만 원, 10만 원이라고요.",
+          "image": "File:Seafood restaurant at Daepo Port 02.jpg",
+          "where": "대게 간판 · 속초 대포항",
+          "cuts": [
+            {
+              "image": "File:Drying squid at Daepo Port 01.jpg",
+              "where": "말리는 오징어 · 속초 대포항"
+            }
+          ],
+          "punch": "100만 → 10만",
+          "punchAt": "올해는"
+        },
+        {
+          "say": "길이 막혀야 손님이 섰습니다. 신호에 걸린 차가 옥수수를 사 갔죠. 이제는 막힐 차가 없습니다.",
+          "image": "File:Korea National Road 44.jpg",
+          "where": "44번 국도 · 홍천",
+          "cuts": [
+            {
+              "image": "File:Pyeongtaek City Sejong Pyeongtaek-ro Road 20240729.jpg",
+              "where": "길 위의 차들 · 자료 사진"
+            }
+          ],
+          "punch": "막혀야 팔렸다",
+          "punchAt": "길이 막혀야"
+        },
+        {
+          "say": "누군가에게는 한 시간을 벌어 준 길이, 누군가에게는 손님을 데려간 길이 됐습니다.",
+          "image": "File:Expressway 100 Sanbon IC 20240722.jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Daegwallyeong sheep farm2.jpg",
+              "where": "대관령"
+            }
+          ]
+        },
+        {
+          "say": "그런데 진짜 큰 계산서는 가게가 아니라 도청으로 갔습니다.",
+          "image": "File:Jeongan Albam Service Area.jpg",
+          "where": "고속도로 휴게소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:20151003최광모RX10DSC03237.JPG",
+              "where": "은행 창구 · 강릉",
+              "at": "50% 60%"
+            }
+          ],
+          "punch": "도청으로?",
+          "punchAt": "도청으로"
+        }
+      ]
+    },
+    {
+      "title": "터널에 걸린 약속",
+      "lines": [
+        {
+          "say": "미시령터널을 짓는 데는 2,580억 원이 들었습니다. 그중 964억 원을 민간 회사가 냈습니다.",
+          "image": "File:230814 복합물류지하차도.jpg",
+          "where": "지하차도 입구 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:4대강정비사업-금호강지류1.jpg",
+              "where": "공사장 굴착기 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "회사는 통행료로 돈을 돌려받습니다. 지금 승용차는 한 번에 3,400원입니다.",
+          "image": "File:Pyeongtaek tollgate in South Korea expressway highway.jpg",
+          "where": "고속도로 요금소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korea Expressway tollgate ic.jpg",
+              "where": "고속도로 요금소 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그런데 차가 적게 오면 어떡할까요? 그래서 약속을 하나 했습니다.",
+          "image": "File:Korean highway Expressway in South Korea Sign.jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:South Korea Expressway Signs.jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ],
+          "punch": "차가 안 오면?",
+          "punchAt": "차가 적게"
+        },
+        {
+          "say": "정해 둔 기준보다 차가 모자라면, 그만큼을 강원도가 채워 준다는 약속입니다.",
+          "image": "File:Korean highway Okcheon IC tollgate Expressway in South Korea.jpg",
+          "where": "고속도로 요금소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (4).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ],
+          "punch": "강원도가 채운다",
+          "punchAt": "강원도가"
+        },
+        {
+          "say": "그 기준이 한 해 735만 대. 하루로 치면 2만 대쯤입니다.",
+          "image": "File:Korean highway Expressway in South Korea Ansan.jpg",
+          "where": "고속도로 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "735만 대",
+            "label": "한 해에 지나갈 거라던 차"
+          }
+        },
+        {
+          "say": "이 숫자의 80%쯤에 못 미치면 돈을 채워야 합니다. 결과는 어땠을까요?",
+          "image": "File:South Korea Expressway (9).jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:South Korean West Coast Expressway.jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "개통한 뒤 2021년까지, 기준을 넘긴 해가 한 번도 없었습니다. 고속도로가 열리기 전에도요.",
+          "image": "File:2014-04-22 IMG 7254 최광모.JPG",
+          "where": "설악산 골짜기",
+          "cuts": [
+            {
+              "image": "File:Seoraksan- Part II - Seoraksan3402.jpg",
+              "where": "설악산에서 본 울산바위"
+            }
+          ],
+          "punch": "0번",
+          "punchAt": "한 번도"
+        },
+        {
+          "say": "처음부터 너무 크게 잡은 숫자였던 겁니다. 그런 터널 옆에, 더 빠른 길이 하나 더 생긴 거죠.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 38.07,
+              "lon": 128.35,
+              "span": 0.95
+            },
+            "roads": [
+              {
+                "file": "old-sokcho",
+                "color": "old"
+              },
+              {
+                "file": "seoul-yangyang"
+              }
+            ],
+            "pins": [
+              {
+                "name": "미시령",
+                "lat": 38.215,
+                "lon": 128.437
+              },
+              {
+                "name": "양양",
+                "lat": 38.075,
+                "lon": 128.62
+              }
+            ]
+          }
+        },
+        {
+          "say": "몰랐을까요? 2014년에 강원도 관계자는 이렇게 말했습니다. 약속할 때 고속도로 계획을 알고 있었다고.",
+          "image": "File:20240714 경인로 46번국도.jpg",
+          "where": "46번 국도 · 서울",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (9).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ],
+          "punch": "알고 있었다",
+          "punchAt": "알고 있었다고"
+        },
+        {
+          "say": "알면서도, 차는 계속 늘어날 거라고 봤다는 겁니다.",
+          "image": "File:Pyeongtaek City Sejong Pyeongtaek-ro Road 20240729.jpg",
+          "where": "길 위의 차들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:20240922 46번 국도.jpg",
+              "where": "46번 국도 · 서울 쪽",
+              "at": "50% 60%"
+            }
+          ]
+        },
+        {
+          "say": "기억하십니까? 고속도로의 선은 1997년에 이미 그어져 있었습니다. 터널 회사는 그 뒤에 만들어졌죠.",
+          "image": "File:경부고속도로-수원-오산간 개통4-1968.jpg",
+          "where": "고속도로 개통 · 1968년",
+          "chart": {
+            "kind": "timeline",
+            "at": 0,
+            "items": [
+              {
+                "when": "1997년",
+                "what": "고속도로는 양양으로"
+              },
+              {
+                "when": "2006년",
+                "what": "미시령터널 개통"
+              },
+              {
+                "when": "2017년",
+                "what": "고속도로 개통"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "쌓이는 청구서",
+      "lines": [
+        {
+          "say": "이제 청구서를 펴 보겠습니다. 2020년 몫이 137억 원.",
+          "image": "File:Seohaean Expressway West Seoul Toll Gate 20231113 (01).jpg",
+          "where": "요금소 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "137억 원",
+            "label": "2020년 몫"
+          }
+        },
+        {
+          "say": "다음 해가 147억, 그다음 해가 157억 원. 해마다 십억 원씩 불어납니다.",
+          "image": "File:Seohaean Expressway West Seoul Toll Gate 20231113 (02).jpg",
+          "where": "요금소 · 자료 사진",
+          "chart": {
+            "kind": "bars",
+            "title": "강원도가 채워야 할 몫",
+            "items": [
+              {
+                "label": "2020년",
+                "value": 137,
+                "text": "137억"
+              },
+              {
+                "label": "2021년",
+                "value": 147,
+                "text": "147억"
+              },
+              {
+                "label": "2022년",
+                "value": 157,
+                "text": "157억"
+              }
+            ]
+          }
+        },
+        {
+          "say": "하루로 나누면 4천만 원이 넘습니다. 밤에 자는 동안에도 쌓이는 돈입니다.",
+          "image": "File:춘천역 (2023 겨울).jpg",
+          "where": "춘천역의 밤",
+          "cuts": [
+            {
+              "image": "File:Sokcho 20200217 142857.jpg",
+              "where": "속초의 겨울 바다"
+            }
+          ],
+          "punch": "하루 4천만 원",
+          "punchAt": "4천만 원이"
+        },
+        {
+          "say": "물론 이 몇 해에는 코로나도 있었습니다. 전부 고속도로 탓이라고 할 수는 없습니다.",
+          "image": "File:간성터미널 외부.png",
+          "where": "간성터미널 · 고성",
+          "cuts": [
+            {
+              "image": "File:간성터미널 대합실.png",
+              "where": "간성터미널 · 고성"
+            }
+          ]
+        },
+        {
+          "say": "그럼 이 돈은 누구에게 갈까요? 터널 회사의 가장 큰 주인은, 뜻밖에도 국민연금공단입니다.",
+          "image": "File:Pyeongtaek rest area in South Korea expressway highway.jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:20151003최광모RX10DSC03249.JPG",
+              "where": "시장 · 강릉"
+            }
+          ],
+          "punch": "국민연금?",
+          "punchAt": "국민연금공단입니다"
+        },
+        {
+          "say": "우리가 매달 내는 그 국민연금 말입니다. 강원도의 세금이 우리 노후 자금으로 들어가는 모양이 된 거죠.",
+          "image": "File:Sokcho, Gangwon Province, South Korea November 2024.jpg",
+          "where": "속초 시내 · 2024년",
+          "cuts": [
+            {
+              "image": "File:춘천역.JPG",
+              "where": "춘천역"
+            }
+          ]
+        },
+        {
+          "say": "강원도는 다시 협상하자고 합니다. 고속도로가 생겨서 사정이 완전히 달라졌다는 겁니다.",
+          "image": "File:20200711 162946 items places in south korea IMG 3403.jpg",
+          "where": "고랭지 밭 · 강릉",
+          "cuts": [
+            {
+              "image": "File:20200711 163410 items places in south korea IMG 3406.jpg",
+              "where": "고랭지 밭 · 강릉"
+            }
+          ]
+        },
+        {
+          "say": "회사 쪽 말도 들어 봐야 합니다. 정해진 절차로 맺은 약속이니 지켜야 한다는 겁니다. 연금은 국민의 돈이기도 하고요.",
+          "image": "File:Hyeon-ri, Girin-myeon, Inje-gun.jpg",
+          "where": "인제 현리",
+          "cuts": [
+            {
+              "image": "File:춘천역 신역사.JPG",
+              "where": "춘천역"
+            }
+          ],
+          "punch": "약속은 약속?",
+          "punchAt": "지켜야"
+        },
+        {
+          "say": "강원도는 2021년 몫과 이듬해 몫을 주지 않았고, 다툼은 법정으로 갔습니다.",
+          "image": "File:20200711 162940 items places in south korea IMG 3402.jpg",
+          "where": "고랭지 밭 · 강릉",
+          "cuts": [
+            {
+              "image": "File:Madeungryeong.jpg",
+              "where": "설악산 마등령"
+            }
+          ]
+        },
+        {
+          "say": "그 뒤에 어떻게 끝났는지는, 제가 찾은 기록에는 나오지 않았습니다.",
+          "image": "File:Bridge (187189899).jpeg",
+          "where": "설악산",
+          "cuts": [
+            {
+              "image": "File:Outer Seorak as seen from Sinseonbong Peak.jpg",
+              "where": "설악산"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "다시 속초로 가는 길",
+      "lines": [
+        {
+          "say": "지난여름에는 이런 일도 있었습니다. 미시령터널을 지나간 사람을 추첨해서 지역 화폐를 줬습니다.",
+          "image": "File:Highway55-JungnyeongTunnel2.jpg",
+          "where": "죽령터널 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Footbridge at Seoraksan National Park.jpg",
+              "where": "설악산"
+            }
+          ],
+          "punch": "지나가면 선물?",
+          "punchAt": "지나간"
+        },
+        {
+          "say": "한때는 줄을 서서 넘던 고개였습니다. 이제는 와 달라고 선물을 겁니다.",
+          "image": "File:Misiryeong East.jpg",
+          "where": "미시령에서 본 동쪽",
+          "cuts": [
+            {
+              "image": "File:Misiryeong West.jpg",
+              "where": "미시령에서 본 서쪽"
+            }
+          ]
+        },
+        {
+          "say": "그런데 지도에 선이 하나 더 그어지고 있습니다. 이번에는 기차입니다.",
+          "image": "File:231226 청량리역 KTX-이음.jpg",
+          "where": "KTX-이음 · 청량리역",
+          "cuts": [
+            {
+              "image": "File:춘천역.JPG",
+              "where": "춘천역"
+            }
+          ],
+          "punch": "이번엔 기차",
+          "punchAt": "기차입니다"
+        },
+        {
+          "say": "춘천에서 화천, 양구, 인제를 거쳐 속초까지. 93.7km를 지금 짓고 있습니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 38.05,
+              "lon": 128.15,
+              "span": 1.25
+            },
+            "pins": [
+              {
+                "name": "춘천",
+                "lat": 37.88,
+                "lon": 127.73
+              },
+              {
+                "name": "화천",
+                "lat": 38.106,
+                "lon": 127.708
+              },
+              {
+                "name": "양구",
+                "lat": 38.11,
+                "lon": 127.99
+              },
+              {
+                "name": "인제",
+                "lat": 38.07,
+                "lon": 128.17
+              },
+              {
+                "name": "속초",
+                "lat": 38.207,
+                "lon": 128.59
+              }
+            ]
+          }
+        },
+        {
+          "say": "이 기차는 양양으로 돌아가지 않습니다. 옛길이 지나던 인제를 거쳐, 속초로 곧장 들어갑니다.",
+          "image": "File:Wontong-ri, Buk-myeon, Inje-gun.jpg",
+          "where": "인제 원통리",
+          "cuts": [
+            {
+              "image": "File:Pedestrian bridge at Daepo Port 01.jpg",
+              "where": "대포항 · 속초"
+            }
+          ],
+          "punch": "이번엔 속초로",
+          "punchAt": "속초로 곧장"
+        },
+        {
+          "say": "고속도로도 더 올라갈 계획입니다. 속초에서 고성까지 41km가, 지난 12월에 나라 계획에 들어갔습니다.",
+          "image": "File:간성터미널 외부.png",
+          "where": "간성터미널 · 고성",
+          "cuts": [
+            {
+              "image": "File:Drying squid at Daepo Port 02.jpg",
+              "where": "말리는 오징어 · 속초 대포항"
+            }
+          ]
+        },
+        {
+          "say": "정리해 보겠습니다. 고속도로가 양양으로 간 것은, 설악산이 막아서만은 아니었습니다.",
+          "image": "File:Cheonhwadae.jpg",
+          "where": "설악산 천화대",
+          "cuts": [
+            {
+              "image": "File:Ulsanbawi as seen from Gongnyong Ridge.jpg",
+              "where": "공룡능선에서 본 울산바위와 속초"
+            }
+          ]
+        },
+        {
+          "say": "선은 터널보다 먼저 그어져 있었고, 양양은 남북으로 갈라지기 좋은 자리였습니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 38.02,
+              "lon": 128.4,
+              "span": 1.45
+            },
+            "roads": [
+              {
+                "file": "old-sokcho",
+                "color": "old"
+              },
+              {
+                "file": "seoul-yangyang"
+              },
+              {
+                "file": "donghae"
+              }
+            ],
+            "pins": [
+              {
+                "name": "속초",
+                "lat": 38.207,
+                "lon": 128.59
+              },
+              {
+                "name": "양양",
+                "lat": 38.075,
+                "lon": 128.62
+              },
+              {
+                "name": "강릉",
+                "lat": 37.76,
+                "lon": 128.88
+              }
+            ]
+          }
+        },
+        {
+          "say": "비싼 것은 산이 아니라 순서였습니다. 큰길이 온다는 걸 알면서, 그 옆에 차가 넘칠 거라고 약속한 것.",
+          "image": "File:Seoraksan National Park - panoramio.jpg",
+          "where": "설악산",
+          "cuts": [
+            {
+              "image": "File:Seohaean Expressway West Seoul Toll Gate 20231113 (01).jpg",
+              "where": "요금소 · 자료 사진"
+            }
+          ],
+          "punch": "비싼 건 순서",
+          "punchAt": "순서였습니다"
+        },
+        {
+          "say": "지도의 선 하나가 마을의 장사를 바꾸고, 20년 뒤의 세금을 바꿉니다.",
+          "image": "File:20200711 164826 items places in south korea IMG 3419.jpg",
+          "where": "산골 밭과 길 · 강릉",
+          "cuts": [
+            {
+              "image": "File:Seafood restaurant at Daepo Port 01.jpg",
+              "where": "횟집 거리 · 속초 대포항"
+            }
+          ]
+        },
+        {
+          "say": "다음에 속초에 가신다면, 한 번쯤 옛길로 빠져 보셔도 좋겠습니다. 터널 끝에서 울산바위가 기다립니다.",
+          "image": "File:Ulsanbawi.jpg",
+          "where": "울산바위",
+          "cuts": [
+            {
+              "image": "File:- panoramio - gary4now (5).jpg",
+              "where": "울산바위"
+            }
+          ]
+        },
+        {
+          "say": "여러분은 속초에 갈 때 어느 길로 가십니까? 고속도로인가요, 미시령인가요? 댓글로 알려 주십시오.",
+          "image": "File:Ferry in Sokcho.jpg",
+          "where": "갯배 · 속초",
+          "cuts": [
+            {
+              "image": "File:Pedestrian bridge at Daepo Port 02.jpg",
+              "where": "대포항 · 속초"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
