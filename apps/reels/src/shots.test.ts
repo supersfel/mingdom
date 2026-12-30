@@ -240,7 +240,9 @@ describe('titleSize (#1056: the third line of a title went under the photo)', ()
   const width = 960;
   const all = readdirSync(join(import.meta.dirname, '../stock'))
     .filter((f) => f.endsWith('.json'))
-    .map((f) => JSON.parse(readFileSync(join(import.meta.dirname, '../stock', f), 'utf8')) as Script)
+    .map(
+      (f) => JSON.parse(readFileSync(join(import.meta.dirname, '../stock', f), 'utf8')) as Script,
+    )
     .filter((s) => s.format === 'life');
   it('shrinks a title whose highlight cannot break, until two lines hold it', () => {
     const size = titleSize('4할 타자가 불붙은 전투기에서 뛰어나왔다', '불붙은 전투기', width);
