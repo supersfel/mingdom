@@ -113,8 +113,8 @@ export function RegionMap({ data, zoom = 1.12 }: { data: RegionData; zoom?: numb
               <clipPath id="west-first">
                 <rect width={roadGo} height={1080} />
               </clipPath>
-              {data.roads.map((r) => (
-                <g key={r.d.slice(0, 40)}>
+              {data.roads.map((r, i) => (
+                <g key={i}>
                   <path d={r.d} stroke="rgba(0,0,0,0.75)" strokeWidth={r.old ? 13 : 19} />
                   <path d={r.d} stroke={r.old ? OLD_ROAD : LINE} strokeWidth={r.old ? 6 : 11} />
                 </g>
