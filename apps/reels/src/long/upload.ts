@@ -128,3 +128,12 @@ export function clearWaitMs(uploads: number[], now: Date, reelHours = REEL_HOURS
   for (const r of reels) if (Math.abs(r - t) < UPLOAD_GAP_MS) t = r + UPLOAD_GAP_MS;
   return t - start;
 }
+
+/** One episode a day (#1084, ADR 0017). Under 24 hours, so the evening slot does not drift later. */
+const LONG_GAP_MS = 20 * HOUR;
+
+/** Like clearWaitMs, but also a day after the previous episode (`last`, null = none up yet). */
+export function longWaitMs(uploads: number[], last: number | null, now: Date): number {
+  const from = Math.max(now.getTime(), last === null ? 0 : last + LONG_GAP_MS);
+  return from - now.getTime() + clearWaitMs(uploads, new Date(from));
+}
