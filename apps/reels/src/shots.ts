@@ -149,3 +149,33 @@ export function revealCut(text: string, mark: string, p: number): number {
   }
   return text.length;
 }
+
+/** The title over a 실화 photo: two lines at most, the third went under the photo (#1056). */
+export const TITLE = { size: 100, lines: 2 } as const;
+
+/** Width in em of the title's font, from measured widths (Pretendard Black, a little on the safe side). */
+const emOf = (text: string) =>
+  [...text].reduce((n, c) => n + (/\s/.test(c) ? 0.22 : /[가-힣]/.test(c) ? 0.88 : 0.6), 0);
+
+/** Lines the title takes: words break only at plain spaces, and never inside the highlight (#595). */
+function titleLines(text: string, mark: string, room: number): number {
+  const whole = mark ? text.split(mark).join(mark.replace(/\s/g, '\u00a0')) : text;
+  let lines = 1;
+  let used = 0;
+  for (const word of whole.split(' ')) {
+    const w = emOf(word);
+    if (w > room) return Infinity;
+    if (used && used + emOf(' ') + w > room) {
+      lines++;
+      used = w;
+    } else used += (used ? emOf(' ') : 0) + w;
+  }
+  return lines;
+}
+
+/** Largest title size, up to TITLE.size, at which the whole title stays above the photo. */
+export function titleSize(text: string, mark: string, width: number): number {
+  let size: number = TITLE.size;
+  while (size > 40 && titleLines(text, mark, width / size) > TITLE.lines) size -= 2;
+  return size;
+}

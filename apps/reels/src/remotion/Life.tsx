@@ -13,6 +13,7 @@ import {
   REVEAL,
   revealCut,
   shotPhoto,
+  titleSize,
   type Shot,
 } from '../shots.ts';
 import { SAFE, VIDEO } from '../video.ts';
@@ -44,6 +45,8 @@ export function Life({ script, track, photos }: ReelProps) {
     shot.since === 'hook'
       ? openingPush(since)
       : 0.03 + Math.min(0.14, since * 0.018) + Math.max(0, 0.05 - since * 0.25);
+  const title = glue(script.hook.text);
+  const titleMark = glue(script.hook.highlight);
   const line = captionOf(script, key);
   const hook = key === 'hook';
   // The title's second half lands as the photo jumps, where the captions go next.
@@ -77,7 +80,7 @@ export function Life({ script, track, photos }: ReelProps) {
           alignItems: 'center',
           justifyContent: 'center',
           textAlign: 'center',
-          fontSize: 100,
+          fontSize: titleSize(title, titleMark, VIDEO.width - SAFE.left * 2),
           lineHeight: 1.12,
           wordBreak: 'keep-all',
           textWrap: 'balance',
@@ -86,7 +89,7 @@ export function Life({ script, track, photos }: ReelProps) {
         }}
       >
         <div>
-          <Marked text={glue(script.hook.text)} mark={glue(script.hook.highlight)} accent={GOLD} />
+          <Marked text={title} mark={titleMark} accent={GOLD} />
         </div>
       </div>
       <div style={{ position: 'absolute', top: PHOTO.top, boxShadow: '0 0 60px rgba(0,0,0,0.6)' }}>
