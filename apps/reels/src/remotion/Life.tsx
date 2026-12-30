@@ -2,16 +2,16 @@ import { useMemo, type CSSProperties } from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import type { Photo } from '../photos.ts';
 import {
-  earlyPunch,
   frameOf,
   glue,
   lifeShots,
   scheduleShots,
   OPENING,
-  openingPush,
   promiseOf,
+  pushOf,
   REVEAL,
   revealCut,
+  sheetShots,
   shotPhoto,
   titleSize,
   type Shot,
@@ -40,11 +40,6 @@ export function Life({ script, track, photos }: ReelProps) {
   const shot = shots.findLast((s) => t >= s.start - 0.05) ?? shots[0]!;
   const order = shots.map((s) => s.key);
   const photo = shotPhoto(photos, order, shot.key);
-  const since = Math.max(0, t - shot.from);
-  const push =
-    shot.since === 'hook'
-      ? openingPush(since)
-      : 0.03 + Math.min(0.14, since * 0.018) + Math.max(0, 0.05 - since * 0.25);
   const title = glue(script.hook.text);
   const titleMark = glue(script.hook.highlight);
   const line = captionOf(script, key);
@@ -93,7 +88,7 @@ export function Life({ script, track, photos }: ReelProps) {
         </div>
       </div>
       <div style={{ position: 'absolute', top: PHOTO.top, boxShadow: '0 0 60px rgba(0,0,0,0.6)' }}>
-        <PhotoFrame photo={photo} shot={shot} push={push} punch={hook ? 0 : earlyPunch(shot, t)} />
+        <PhotoFrame photo={photo} shot={shot} {...pushOf(shot, t)} />
       </div>
       {line.text && (
         <div
@@ -203,25 +198,33 @@ export const SHEET = { columns: 3, scale: 0.34, caption: 64 } as const;
 export const sheetSize = (script: ReelProps['script']) => ({
   width: Math.ceil(VIDEO.width * SHEET.scale) * SHEET.columns,
   height:
-    Math.ceil(lifeShots(script).length / SHEET.columns) *
+    // One more: the opening is shown twice.
+    Math.ceil((lifeShots(script).length + 1) / SHEET.columns) *
     (Math.ceil(PHOTO.height * SHEET.scale) + SHEET.caption),
 });
-export function LifeSheet({ script, photos }: ReelProps) {
-  const shots = lifeShots(script);
-  const order = shots.map((s) => s.key);
+export function LifeSheet({ script, track, photos }: ReelProps) {
+  const shots = sheetShots(script, track.clips);
+  const order = shots.slice(1).map((s) => s.shot.key);
   const width = Math.ceil(VIDEO.width * SHEET.scale);
   const height = Math.ceil(PHOTO.height * SHEET.scale);
   return (
     <AbsoluteFill style={{ background: '#17120c', flexDirection: 'row', flexWrap: 'wrap' }}>
-      {shots.map((shot) => (
-        <div key={shot.key} style={{ width, height: height + SHEET.caption }}>
+      {shots.map(({ shot, push, punch }, i) => (
+        <div key={i} style={{ width, height: height + SHEET.caption }}>
           <div style={{ width, height, overflow: 'hidden' }}>
             <div style={{ transform: `scale(${SHEET.scale})`, transformOrigin: '0 0' }}>
-              <PhotoFrame photo={shotPhoto(photos, order, shot.key)} shot={shot} push={0.08} />
+              <PhotoFrame
+                photo={shotPhoto(photos, order, shot.key)}
+                shot={shot}
+                push={push}
+                punch={punch}
+              />
             </div>
           </div>
           <div style={{ ...HOOK, color: '#fff', fontSize: 19, padding: 6, fontWeight: 700 }}>
-            {shot.key === 'hook' ? `제목: ${script.hook.text}` : captionOf(script, shot.key).text}
+            {shot.key === 'hook'
+              ? `${i ? '다가간 뒤' : '첫 화면'}: ${script.hook.text}`
+              : captionOf(script, shot.key).text}
           </div>
         </div>
       ))}

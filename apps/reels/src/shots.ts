@@ -133,6 +133,28 @@ export function earlyPunch(line: { start: number; end: number }, t: number): num
   return EARLY.by * p * (2 - p);
 }
 
+/** How much closer than framed a shot is at `t` seconds on the reel's clock. */
+export function pushOf(shot: TimedShot, t: number): { push: number; punch: number } {
+  const since = Math.max(0, t - shot.from);
+  return {
+    push:
+      shot.since === 'hook'
+        ? openingPush(since)
+        : 0.03 + Math.min(0.14, since * 0.018) + Math.max(0, 0.05 - since * 0.25),
+    punch: shot.key === 'hook' ? 0 : earlyPunch(shot, t),
+  };
+}
+
+/**
+ * The shot sheet: every shot as it ends, when it is closest. It used to show them all barely
+ * moved, so a face that lost its chin 0.8 seconds in looked fine there (#1069).
+ */
+export function sheetShots(script: Script, clips: Parameters<typeof scheduleShots>[1]) {
+  const shots = scheduleShots(lifeShots(script), clips);
+  const closest = shots.map((shot) => ({ shot, ...pushOf(shot, shot.end) }));
+  return shots[0] ? [{ shot: shots[0], push: 0, punch: 0 }, ...closest] : [];
+}
+
 /** The caption is all there after this much of its line, so it can still be read whole. */
 export const REVEAL = 0.6;
 

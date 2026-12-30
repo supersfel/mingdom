@@ -7,7 +7,7 @@
     "text": "김춘추 대신 다른 사람이 죽었다",
     "highlight": "다른 사람이 죽었다",
     "photo": "File:Tang dynasty sculpture of court official, late 7th-early 8th century, earthenware with sancai glaze, Honolulu Academy of Arts.JPG",
-    "focus": "50% 0%",
+    "focus": "50% 7%",
     "who": "당나라 시대의 관리 인형 · 자료 사진"
   },
   "lines": [
@@ -21,8 +21,8 @@
         {
           "photo": "File:Tang dynasty sculpture of court official, late 7th-early 8th century, earthenware with sancai glaze, Honolulu Academy of Arts.JPG",
           "who": "당나라 시대의 관리 인형",
-          "focus": "50% 3%",
-          "zoom": 1.15
+          "focus": "50% 2%",
+          "zoom": 1
         }
       ]
     },
