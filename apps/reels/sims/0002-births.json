@@ -4,6 +4,11 @@
   "question": ["1년 치 탄생과 이별을", "30초로 줄이면?"],
   "per": 100,
   "unit": "명",
+  "look": {
+    "accent": "#ffd23f",
+    "night": ["#0b1430", "#04060f"],
+    "icon": "star"
+  },
   "main": {
     "year": 2025,
     "flows": [

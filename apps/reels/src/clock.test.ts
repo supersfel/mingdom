@@ -1,15 +1,18 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
+  CLOCK_ON_ACCENT,
   clockErrors,
   dateOf,
   every,
+  mapTop,
   rateLine,
   planClock,
   progressAt,
   rewindAt,
   type ClockScript,
 } from './clock.ts';
+import { contrast } from './theme.ts';
 
 const births = JSON.parse(readFileSync('sims/0002-births.json', 'utf8')) as ClockScript;
 
@@ -90,6 +93,36 @@ describe('planClock', () => {
     const mid = progressAt((p.mainStart + p.mainEnd) / 2, p.mainStart, p.mainEnd);
     expect(mid).toBeGreaterThan(0.3);
     expect(mid).toBeLessThan(0.7);
+  });
+});
+
+const clocks = readdirSync('sims')
+  .filter((x) => /^\d+-.*\.json$/.test(x))
+  .map((f) => JSON.parse(readFileSync(`sims/${f}`, 'utf8')) as ClockScript)
+  .filter((s) => s.kind === 'clock');
+
+describe('look (#1049)', () => {
+  it('gives every video its own colour and its own picture', () => {
+    expect(new Set(clocks.map((s) => s.look.accent)).size).toBe(clocks.length);
+    expect(new Set(clocks.map((s) => s.look.icon)).size).toBe(clocks.length);
+    expect(new Set(clocks.map((s) => s.look.night[0])).size).toBe(clocks.length);
+  });
+
+  it('keeps the numbers readable on the background and on the pills', () => {
+    for (const { look, title } of clocks) {
+      for (const bg of look.night) expect(contrast(look.accent, bg), title).toBeGreaterThan(4.5);
+      expect(contrast(CLOCK_ON_ACCENT, look.accent), title).toBeGreaterThan(4.5);
+    }
+  });
+
+  it('blocks a script without a look or with an unknown picture', () => {
+    expect(clockErrors({ ...births, look: undefined as never }).join()).toContain('look');
+    const ufo = { ...births.look, icon: 'ufo' as never };
+    expect(clockErrors({ ...births, look: ufo }).join()).toContain('ufo');
+  });
+
+  it('draws the map larger when there is one counter', () => {
+    expect(mapTop(1)).toBeLessThan(mapTop(2));
   });
 });
 

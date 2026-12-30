@@ -4,6 +4,11 @@
   "question": ["1년 치 해외여행을", "30초로 줄이면?"],
   "per": 3000,
   "unit": "명",
+  "look": {
+    "accent": "#7fd8ff",
+    "night": ["#07304a", "#030d14"],
+    "icon": "plane"
+  },
   "main": {
     "year": 2025,
     "flows": [

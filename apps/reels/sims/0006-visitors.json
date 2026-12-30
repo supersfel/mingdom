@@ -4,6 +4,11 @@
   "question": ["1년 치 외국인 관광을", "30초로 줄이면?"],
   "per": 2000,
   "unit": "명",
+  "look": {
+    "accent": "#ffb070",
+    "night": ["#371b09", "#0e0703"],
+    "icon": "camera"
+  },
   "main": {
     "year": 2025,
     "flows": [
