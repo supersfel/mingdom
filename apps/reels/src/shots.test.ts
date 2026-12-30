@@ -12,8 +12,10 @@ import {
   OPENING,
   openingPush,
   promiseOf,
+  pushOf,
   revealCut,
   scheduleShots,
+  sheetShots,
   shotPhoto,
   TITLE,
   titleSize,
@@ -260,5 +262,29 @@ describe('titleSize (#1056: the third line of a title went under the photo)', ()
     expect(all.length).toBeGreaterThan(10);
     for (const s of all)
       expect(titleSize(s.hook.text, s.hook.highlight, width), s.title).toBeGreaterThanOrEqual(70);
+  });
+});
+
+describe('how close a picture gets (#1069)', () => {
+  const clips = lifeShots(life)
+    .filter((s) => !s.key.includes('.'))
+    .map((s, i) => ({ key: s.key, start: i * 4, end: i * 4 + 4 }));
+  const timed = scheduleShots(lifeShots(life), clips);
+  const at = (key: string) => timed.find((s) => s.key === key)!;
+
+  it('follows the opening move on the first photo', () => {
+    expect(pushOf(at('hook'), 0)).toEqual({ push: 0, punch: 0 });
+    expect(pushOf(at('hook'), 1.5)).toEqual({ push: openingPush(1.5), punch: 0 });
+  });
+  it('adds the early punch to a line, and never counts back before its picture came in', () => {
+    expect(pushOf(at('line0'), 7.9).punch).toBeCloseTo(EARLY.by);
+    expect(pushOf(at('line0'), 3)).toEqual(pushOf(at('line0'), 4));
+  });
+  it('shows the sheet every shot at its closest, and the opening at frame 0 as well', () => {
+    const sheet = sheetShots(life, clips);
+    expect(sheet.map((s) => s.shot.key)).toEqual(['hook', ...timed.map((s) => s.key)]);
+    expect(sheet[0]).toMatchObject({ push: 0, punch: 0 });
+    expect(sheet[1]!.push).toBeCloseTo(openingPush(4));
+    expect(sheet[2]).toMatchObject(pushOf(at('line0'), 8));
   });
 });

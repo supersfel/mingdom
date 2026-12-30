@@ -6,7 +6,8 @@
     "text": "가운데를 비워 둔 묘비가 50년 서 있었다",
     "highlight": "비워 둔 묘비",
     "photo": "File:Syngman Rhee gave wreath to Homer Hulbert's grave.jpg",
-    "who": "1957년, 헐버트의 묘에 놓인 화환"
+    "who": "1957년, 헐버트의 묘에 놓인 화환",
+    "focus": "50% 50%"
   },
   "lines": [
     {
@@ -65,8 +66,8 @@
       "mark": "한국 땅에",
       "photo": "File:The International folk-lore congress, Homer B. Hulbert.png",
       "who": "호머 헐버트 (1863~1949)",
-      "focus": "50% 12%",
-      "zoom": 1.6
+      "focus": "50% 0%",
+      "zoom": 1.15
     },
     {
       "say": "그리고 도착 일주일 만에, 정말 그렇게 됐죠.",
@@ -74,8 +75,8 @@
       "mark": "일주일 만에",
       "photo": "File:The International folk-lore congress, Homer B. Hulbert.png",
       "who": "호머 헐버트 (1863~1949)",
-      "focus": "50% 0%",
-      "zoom": 1.15
+      "focus": "50% 8%",
+      "zoom": 1.4
     },
     {
       "say": "그런데 전쟁이 나며, 묘비의 약속은 잊혔습니다.",
