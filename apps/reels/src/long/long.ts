@@ -693,6 +693,8 @@ export function storyErrors(s: Pick<LongScript, 'chapters'>): string[] {
 
 /** Years counted from the day of writing. "지난해" is left out: stories use it for their own time. */
 const DATED = /올해|재작년|작년/;
+/** Someone else's words ("…라고요"): the year is theirs, not the narrator's. */
+const REPORTED = /고요$/;
 
 /** Episodes wait weeks for their turn and are watched for years, so "올해" goes wrong (#1086). */
 export function datedErrors(s: Pick<LongScript, 'title' | 'hook' | 'ask' | 'chapters'>): string[] {
@@ -705,7 +707,11 @@ export function datedErrors(s: Pick<LongScript, 'title' | 'hook' | 'ask' | 'chap
     ),
   ];
   return said.flatMap(([where, text]) => {
-    const word = text?.match(DATED)?.[0];
+    const word = (text ?? '')
+      .split(/[.!?]+/)
+      .filter((t) => !REPORTED.test(t.trim()))
+      .join('.')
+      .match(DATED)?.[0];
     return word
       ? [`${where}: "${word}"라는 말은 해가 바뀌면 틀려요. "2026년"처럼 연도로 말해요`]
       : [];

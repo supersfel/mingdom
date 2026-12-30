@@ -473,6 +473,10 @@ describe('datedErrors (#1086: finished episodes wait for weeks, past New Year)',
   it('leaves a named year and years inside a story alone', () => {
     expect(datedErrors(said('2026년 봄입니다. 그해 여름, 지난해까지 없던 노선이죠.'))).toEqual([]);
   });
+  it('leaves what someone else said alone, but not the sentence beside it', () => {
+    expect(datedErrors(said('작년에는 백만 원쯤 팔았는데, 올해는 8만 원이라고요.'))).toEqual([]);
+    expect(datedErrors(said('손님이 없다고요. 올해 봄의 일입니다.')).join()).toContain('올해');
+  });
   it('is part of checkLong', () => {
     expect(checkLong({ ...ok, hook: '올해 봄이었습니다.' }).join()).toContain('올해');
   });
