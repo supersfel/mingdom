@@ -102,7 +102,9 @@ export async function gather(categories: string[], dir: string): Promise<Said[]>
   const kept = await keptIn(dir);
   const have = new Set(kept.pics.map((p) => p.title));
   const said: Said[] = [];
-  for (const category of categories) {
+  for (const name of categories) {
+    // long:pics needs "Category:" in front; here it silently found nothing (#1070).
+    const category = name.replace(/^Category:/i, '').trim();
     if (kept.done.includes(category)) continue;
     const u = new URL(commonsUrl(''));
     u.searchParams.delete('titles');
