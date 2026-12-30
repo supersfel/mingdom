@@ -1,0 +1,1325 @@
+{
+  "title": "한겨울 아파트에 전기가 끊기면 언제 집을 나가야 할까? 춥다고 느낄 때는 늦는 이유",
+  "hook": "한겨울 밤, 아파트의 전기가 끊겼습니다. 당신은 언제 집을 나가시겠습니까?",
+  "ask": "당신의 집이라면 몇 시간째에 나가시겠습니까? 열두 시간, 하루, 사흘 중 하나만 댓글로 골라 주십시오.",
+  "cover": {
+    "photo": "File:A man with a beard sits wrapped in a blanket, holding a lit candle.jpg",
+    "at": "left",
+    "big": ["언제", "나갈까?"],
+    "small": "불 꺼진 한겨울 아파트"
+  },
+  "ladder": {
+    "title": "방 온도",
+    "photos": "full",
+    "colors": ["#3a2a1c", "#0a1626"],
+    "steps": [
+      {
+        "value": "22도",
+        "label": "정전 순간",
+        "level": 0
+      },
+      {
+        "value": "18도",
+        "label": "첫날 밤",
+        "level": 0.2
+      },
+      {
+        "value": "15도",
+        "label": "하루 뒤",
+        "level": 0.38
+      },
+      {
+        "value": "12도",
+        "label": "이틀 뒤",
+        "level": 0.55
+      },
+      {
+        "value": "7도",
+        "label": "사흘 뒤",
+        "level": 0.78
+      },
+      {
+        "value": "0도쯤",
+        "label": "일주일 뒤",
+        "level": 1
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "어번그린카운슬: 정전된 겨울 집의 온도 (2014)",
+      "url": "https://www.urbangreencouncil.org/wp-content/uploads/2022/11/2014.02.05-Baby-Its-Cold-Inside.pdf"
+    },
+    {
+      "title": "같은 보고서의 온도 그래프",
+      "url": "https://www.urbangreencouncil.org/babyitscoldinside"
+    },
+    {
+      "title": "세계보건기구: 주거와 건강 지침 (2018)",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK535294/"
+    },
+    {
+      "title": "텍사스 보건부: 2021년 겨울 폭풍 사망 조사",
+      "url": "https://www.dshs.texas.gov/sites/default/files/news/updates/SMOC_FebWinterStorm_MortalitySurvReport_12-30-21.pdf"
+    },
+    {
+      "title": "프로퍼블리카: 텍사스 일산화탄소 사고",
+      "url": "https://www.propublica.org/article/texas-carbon-monoxide-poisoning"
+    },
+    {
+      "title": "미국 국립노화연구소: 저체온",
+      "url": "https://www.nia.nih.gov/health/safety/cold-weather-safety-older-adults"
+    },
+    {
+      "title": "Ready.gov: 정전 안내",
+      "url": "https://www.ready.gov/power-outages"
+    },
+    {
+      "title": "미국 환경보호청: 정전 중 실내 공기질 (한국어)",
+      "url": "https://www.epa.gov/lep/jeongjeon-mich-silnae-gonggijiliaq"
+    },
+    {
+      "title": "YTN: 구로동 정전 (2026-01)",
+      "url": "https://www.ytn.co.kr/_ln/0103_202601241645006431"
+    },
+    {
+      "title": "인사이트: 구로동 정전",
+      "url": "https://www.insight.co.kr/news/539746"
+    },
+    {
+      "title": "YTN: 의정부 정전 (2026-01)",
+      "url": "https://www.ytn.co.kr/_ln/0103_202601250611016441"
+    },
+    {
+      "title": "세종시 브리핑 (2026-05)",
+      "url": "https://v.daum.net/v/20260507173249466"
+    },
+    {
+      "title": "정부 설명 자료: 세종 아파트 정전",
+      "url": "https://m.korea.kr/briefing/actuallyView.do?newsId=148963976"
+    },
+    {
+      "title": "한국일보: 세종 아파트 정전",
+      "url": "https://v.daum.net/v/20260503180148070"
+    },
+    {
+      "title": "뉴시스: 세종 아파트 정전",
+      "url": "https://www.newsis.com/view/NISX20260503_0003615213"
+    },
+    {
+      "title": "뉴스토마토: 아파트 정전 통계",
+      "url": "https://newstomato.com/ReadNews.aspx?no=1301548"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "식어 가는 방",
+      "lines": [
+        {
+          "say": "못 견디게 추워지면 나가겠다. 아마 이렇게 생각하셨을 겁니다.",
+          "image": "File:Apgujeong SinHyundai 20210106 190613.jpg",
+          "where": "눈 오는 밤 · 서울의 아파트",
+          "at": "50% 60%",
+          "cuts": [
+            {
+              "image": "File:Baanveger in Broek in Waterland, Bestanddeelnr 933-8592.jpg",
+              "where": "추위에 떠는 사람들 · 네덜란드",
+              "at": "50% 20%"
+            }
+          ],
+          "punch": "추우면 나가지?",
+          "punchAt": "못 견디게"
+        },
+        {
+          "say": "그런데 바로 그 생각이 사람을 위험하게 만듭니다. 추위에는 고약한 버릇이 하나 있거든요.",
+          "image": "File:A man is kneeling on a wooden floor, shrouded in a blanket, focused on lighting a candle.jpg",
+          "where": "촛불을 켜는 사람 · 자료 사진",
+          "at": "50% 60%",
+          "cuts": [
+            {
+              "image": "File:Eisblumen an glasscheibe.JPG",
+              "where": "유리창의 성에 · 독일"
+            }
+          ],
+          "punch": "고약한 버릇",
+          "punchAt": "고약한 버릇이"
+        },
+        {
+          "say": "오늘 우리는 불 꺼진 아파트에서 방 온도가 내려가는 길을 끝까지 따라가 보겠습니다.",
+          "image": "File:Apgujeong 20170922 125630.jpg",
+          "where": "불 꺼진 복도 · 서울의 아파트",
+          "at": "50% 45%",
+          "cuts": [
+            {
+              "image": "File:Raumthermometer Fahrenheit+Celsius.jpg",
+              "where": "온도계 · 22도쯤"
+            }
+          ]
+        },
+        {
+          "say": "추위보다 먼저 바닥나는 것이 있습니다. 몸을 녹이려다 목숨을 잃는 집도 나옵니다.",
+          "image": "File:@dailyshoot- 2011-04-21- Make a photograph that features water today. -ds522 (5641800231).jpg",
+          "where": "수도꼭지 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Coleman stove.jpg",
+              "where": "캠핑용 버너 · 자료 사진"
+            },
+            {
+              "image": "File:Burning barbecue.JPG",
+              "where": "불붙은 숯 화로"
+            }
+          ],
+          "punch": "추위보다 먼저?",
+          "punchAt": "추위보다 먼저"
+        },
+        {
+          "say": "그리고 마지막에, 집을 나갈 때를 정하는 방법을 하나 남기겠습니다.",
+          "image": "File:Apgujeong 20181213 101303.jpg",
+          "where": "눈 오는 서울 · 압구정동",
+          "cuts": [
+            {
+              "image": "File:Apgujeong 20181213 101214.jpg",
+              "where": "눈 오는 서울 · 압구정동"
+            }
+          ]
+        },
+        {
+          "say": "먼저 안심하셔도 됩니다. 아파트 정전은 열에 여덟아홉이 열두 시간 안에 끝났습니다.",
+          "image": "File:DaeguSangin-dongAptArea.jpg",
+          "where": "대구의 아파트",
+          "cuts": [
+            {
+              "image": "File:63 Building 1984 08.jpg",
+              "where": "여의도의 아파트 · 1984년"
+            }
+          ],
+          "punch": "대부분 금방 끝난다",
+          "punchAt": "열에 여덟아홉이"
+        },
+        {
+          "say": "하지만 나머지 한둘에 걸리는 집도 있죠. 오늘 밤이 그 밤이라고 해 보겠습니다.",
+          "image": "File:Жилмассив на острове Декабристов.jpg",
+          "where": "눈 내린 밤의 아파트 · 러시아"
+        },
+        {
+          "say": "22도. 전기가 나간 순간의 방입니다. 바닥은 아직 따뜻하고 이불 속은 아늑합니다.",
+          "image": "File:Hygrometer-Thermometer.JPG",
+          "where": "실내 온도계 · 22도",
+          "at": "50% 50%",
+          "cuts": [
+            {
+              "image": "File:Courmayeur camera bouton alpino.jpg",
+              "where": "침실 · 이탈리아"
+            }
+          ],
+          "punch": "아직 따뜻하다",
+          "punchAt": "바닥은 아직",
+          "step": 0
+        },
+        {
+          "say": "보일러가 멈췄습니다. 가스는 그대로인데 불을 붙이고 물을 돌릴 전기가 없습니다.",
+          "image": "File:BoilerWithPipes.jpg",
+          "where": "보일러와 배관",
+          "cuts": [
+            {
+              "image": "File:Chaufferie.png",
+              "where": "보일러실"
+            }
+          ],
+          "punch": "보일러가 멈췄다",
+          "punchAt": "보일러가"
+        }
+      ]
+    },
+    {
+      "title": "첫날 밤",
+      "lines": [
+        {
+          "say": "2026년 1월의 어느 새벽, 경기도 의정부에서 정말로 이런 일이 있었습니다.",
+          "image": "File:Korea-Andong-Apartment blocks at dawn-01.jpg",
+          "where": "안동의 아파트 · 새벽",
+          "cuts": [
+            {
+              "image": "File:Apgujeong 20181213 101224.jpg",
+              "where": "눈 덮인 아파트 단지 · 서울"
+            }
+          ]
+        },
+        {
+          "say": "팔백 세대가 넘는 아파트가 꺼졌습니다. 주민들은 집 안의 이불을 모두 꺼내 덮었죠.",
+          "image": "File:Blanket.jpg",
+          "where": "이불을 덮은 사람 · 자료 사진",
+          "at": "50% 15%",
+          "cuts": [
+            {
+              "image": "File:-365 mexican blanket (28045954174).jpg",
+              "where": "담요 · 자료 사진"
+            }
+          ],
+          "punch": "이불을 전부",
+          "punchAt": "이불을 모두"
+        },
+        {
+          "say": "다행히 두 시간 만에 불이 들어왔습니다. 그런데 이틀 앞서 서울 구로동에서는 그렇게 끝나지 않았습니다.",
+          "image": "File:Window Front at Night 374889.jpg",
+          "where": "밤의 아파트 창문들",
+          "cuts": [
+            {
+              "image": "File:Apgujeong 20170922 125630.jpg",
+              "where": "불 꺼진 복도 · 서울의 아파트",
+              "at": "50% 45%"
+            }
+          ],
+          "punch": "두 시간 만에",
+          "punchAt": "두 시간 만에"
+        },
+        {
+          "say": "금요일 밤에 꺼진 전기가 토요일 오후가 되도록 오지 않았습니다. 스무 시간 가까이였습니다.",
+          "image": "File:Burning-candle.jpg",
+          "where": "촛불 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Winter in Bundang.jpg",
+              "where": "겨울 아침 · 분당"
+            }
+          ]
+        },
+        {
+          "say": "한 주민은 핫팩으로 견디다가 추워서 잠이 깼다고 말했습니다. 몸살 기운까지 왔고요.",
+          "image": "File:Ecokairo.JPG",
+          "where": "손난로",
+          "cuts": [
+            {
+              "image": "File:Blanket.jpg",
+              "where": "이불을 덮은 사람 · 자료 사진",
+              "at": "50% 15%"
+            }
+          ],
+          "punch": "추워서 깼다",
+          "punchAt": "추워서 잠이"
+        },
+        {
+          "say": "18도. 첫날 밤의 방입니다. 긴팔 하나면 될 것 같은 온도죠.",
+          "image": "File:Orologio Oregon Scientific 1.jpg",
+          "where": "탁상시계의 온도 · 18도",
+          "cuts": [
+            {
+              "image": "File:Sage & me... (5652754861).jpg",
+              "where": "이불 속의 사람과 고양이",
+              "at": "40% 60%"
+            }
+          ],
+          "punch": "긴팔 하나면?",
+          "punchAt": "긴팔 하나면",
+          "step": 1
+        },
+        {
+          "say": "세계보건기구는 겨울에 집 안을 적어도 이만큼은 지키라고 권합니다. 어르신이나 아기가 있으면 더 따뜻해야 하고요.",
+          "image": "File:Orologio Oregon Scientific 1.jpg",
+          "where": "탁상시계의 온도 · 18도",
+          "cuts": [
+            {
+              "image": "File:Baby sitting in a car seat with a bottle on the seat during a family trip.jpg",
+              "where": "젖병 · 자료 사진"
+            },
+            {
+              "image": "File:Bleekman zimmer.jpg",
+              "where": "빈방 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "당장 집을 나가라는 뜻은 아닙니다. 다만 이제부터는 몸이 조금씩 힘을 씁니다.",
+          "image": "File:A woman drinking coffee outdoors (38133778104).jpg",
+          "where": "뜨거운 잔을 쥔 사람",
+          "at": "60% 35%",
+          "cuts": [
+            {
+              "image": "File:Chatte Noire sur une couverture sur un bureau.png",
+              "where": "이불 옆의 고양이"
+            }
+          ],
+          "punch": "몸이 일을 시작한다",
+          "punchAt": "몸이 조금씩"
+        },
+        {
+          "say": "이제 방 온도가 얼마나 빨리 떨어질지가 궁금해집니다. 내일 아침이면 얼음장일까요?",
+          "image": "File:Eisblume auf Autoscheibe 02.jpg",
+          "where": "차 유리의 성에",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Apgujeong 20181213 101303.jpg",
+              "where": "눈 오는 서울 · 압구정동"
+            }
+          ],
+          "punch": "아침이면 얼음장?",
+          "punchAt": "내일 아침이면"
+        }
+      ]
+    },
+    {
+      "title": "방은 천천히 식는다",
+      "lines": [
+        {
+          "say": "이걸 진지하게 계산한 사람들이 있습니다. 뉴욕의 건물 연구자들입니다.",
+          "image": "File:Doryeong-ro, Jeju-si, Jeju-do, South Korea - panoramio.jpg",
+          "where": "제주의 아파트",
+          "cuts": [
+            {
+              "image": "File:Korea-Seoul-Wangsimni.jpg",
+              "where": "서울 왕십리의 아파트"
+            }
+          ],
+          "punch": "계산해 본 사람들",
+          "punchAt": "진지하게 계산한"
+        },
+        {
+          "say": "2012년 태풍 샌디가 뉴욕을 어둠에 빠뜨렸습니다. 백만 명이 넘는 사람이 불 없이 밤을 보냈죠.",
+          "image": "File:Flatiron With Emergency Truck (8147571053).jpg",
+          "where": "불 꺼진 맨해튼 · 2012년 샌디",
+          "at": "50% 60%",
+          "cuts": [
+            {
+              "image": "File:Freeport3 (8172770827).jpg",
+              "where": "샌디가 지나간 프리포트 · 뉴욕"
+            },
+            {
+              "image": "File:Hurricane Sandy Aftermath - Howard Beach - 10 30 2012 (8143855525).jpg",
+              "where": "물에 잠긴 거리 · 뉴욕 2012년"
+            }
+          ]
+        },
+        {
+          "say": "그래도 얼어붙는 추위는 아니었습니다. 연구자들이 이런 질문을 던졌죠. 만약 한겨울이었다면?",
+          "image": "File:Hurricane Sandy Aftermath - Howard Beach - 10 30 2012 (8143863735).jpg",
+          "where": "샌디 뒤의 단독주택 · 뉴욕",
+          "cuts": [
+            {
+              "image": "File:Apgujeong 20181213 101223.jpg",
+              "where": "눈 오는 서울 아파트"
+            }
+          ],
+          "punch": "한겨울이었다면?",
+          "punchAt": "만약 한겨울이었다면"
+        },
+        {
+          "say": "그래서 진짜 한파가 왔던 일주일의 날씨를 컴퓨터에 넣고 아파트의 전기를 껐습니다.",
+          "image": "File:Snow covered Texas satellite Feb 15 2021.jpg",
+          "where": "눈 덮인 텍사스 · 2021년 2월",
+          "cuts": [
+            {
+              "image": "File:Blue Ice - Flickr - Stiller Beobachter.jpg",
+              "where": "얼어붙은 유리창"
+            }
+          ]
+        },
+        {
+          "say": "15도. 꼬박 하루가 지난 고층 아파트의 방입니다. 생각보다 덜 식었습니다.",
+          "image": "File:20250827 thermometer Panewniki Franciscan monastery.jpg",
+          "where": "온도계 · 폴란드",
+          "at": "60% 40%",
+          "cuts": [
+            {
+              "image": "File:2020-08-16 things places in south korea IMG 0411.jpg",
+              "where": "한국의 고층 건물"
+            }
+          ],
+          "punch": "겨우 이만큼?",
+          "punchAt": "생각보다 덜",
+          "step": 2
+        },
+        {
+          "say": "비밀은 이웃입니다. 아파트는 위아래와 양옆이 모두 다른 집이라 찬 바깥에 닿는 면이 적습니다.",
+          "image": "File:Iljik-dong, Gwangmyeong-si, Gyeonggi-do 20240606 (02).jpg",
+          "where": "광명의 아파트",
+          "cuts": [
+            {
+              "image": "File:DaeguSangin-dongAptArea.jpg",
+              "where": "대구의 아파트"
+            }
+          ],
+          "punch": "비밀은 이웃",
+          "punchAt": "비밀은 이웃입니다"
+        },
+        {
+          "say": "같은 계산에서 홀로 선 단독주택은 첫날부터 훨씬 빨리 식었습니다. 사방이 바깥이니까요.",
+          "image": "File:Hurricane Sandy Aftermath - Howard Beach - 10 30 2012 (8143863735).jpg",
+          "where": "샌디 뒤의 단독주택 · 뉴욕",
+          "cuts": [
+            {
+              "image": "File:Hurricane Sandy Aftermath - Howard Beach - 10 30 2012 (8143872869).jpg",
+              "where": "샌디 뒤의 차고 · 뉴욕"
+            }
+          ]
+        },
+        {
+          "say": "층간 소음으로 미웠던 윗집이 오늘은 이불입니다. 이 말은 저도 하면서 조금 억울하네요.",
+          "image": "File:63 Building 1984 01.jpg",
+          "where": "여의도의 아파트 · 1984년",
+          "cuts": [
+            {
+              "image": "File:Sage & me... (5652754861).jpg",
+              "where": "이불 속의 사람과 고양이",
+              "at": "40% 60%"
+            }
+          ],
+          "punch": "윗집이 이불이다",
+          "punchAt": "윗집이 오늘은"
+        },
+        {
+          "say": "물론 이건 뉴욕의 계산입니다. 창이 크고 오래된 집은 더 빨리, 잘 지은 새 집은 더 천천히 식습니다.",
+          "image": "File:Double glazed Units.JPG",
+          "where": "창틀 재기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:2020-08-16 things places in south korea IMG 0411.jpg",
+              "where": "한국의 고층 건물"
+            }
+          ]
+        },
+        {
+          "say": "그래도 순서는 같습니다. 방은 한 번에 얼지 않고 계단을 내려가듯 식어 갑니다.",
+          "image": "File:BMF Blick nach oben ins Treppenhaus.jpg",
+          "where": "계단실 · 독일 베를린",
+          "cuts": [
+            {
+              "image": "File:8 a.m. 8 degrees. - Flickr - vincentspix.jpg",
+              "where": "추운 아침의 창 · 미국"
+            }
+          ]
+        },
+        {
+          "say": "그러면 하루쯤은 버틸 만하겠죠. 그런데 이때 부엌에서 이상한 소리가 납니다.",
+          "image": "File:Kjøkkeninnredningen 3.JPG",
+          "where": "메모가 붙은 냉장고 · 노르웨이",
+          "cuts": [
+            {
+              "image": "File:@dailyshoot- 2011-04-06- Make a photograph of something shiny today. -ds507 (5596676553).jpg",
+              "where": "수도꼭지 · 자료 사진"
+            }
+          ],
+          "punch": "부엌에서 소리가",
+          "punchAt": "부엌에서 이상한"
+        }
+      ]
+    },
+    {
+      "title": "추위보다 먼저 끝나는 것",
+      "lines": [
+        {
+          "say": "수도꼭지에서 바람 빠지는 소리가 납니다. 물이 멈춘 겁니다.",
+          "image": "File:@dailyshoot- 2011-04-21- Make a photograph that features water today. -ds522 (5641800231).jpg",
+          "where": "수도꼭지 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:247 Home Rescue tap sink.jpg",
+              "where": "세면대 · 자료 사진"
+            }
+          ],
+          "punch": "물이 멈췄다",
+          "punchAt": "물이 멈춘"
+        },
+        {
+          "say": "높은 아파트의 물은 대개 전기로 돌아가는 펌프가 밀어 올립니다. 펌프가 멈추면 물도 멈추죠.",
+          "image": "File:BoilerWithPipes.jpg",
+          "where": "보일러와 배관",
+          "cuts": [
+            {
+              "image": "File:BMF Blick nach oben ins Treppenhaus.jpg",
+              "where": "계단실 · 독일 베를린"
+            }
+          ]
+        },
+        {
+          "say": "옥상에 물탱크가 있는 단지라면 조금 더 나옵니다. 하지만 거기 담긴 만큼이 전부입니다.",
+          "image": "File:63 Building 1984 08.jpg",
+          "where": "여의도의 아파트 · 1984년",
+          "cuts": [
+            {
+              "image": "File:Gyeonggi-do Anseong City Ayang-ro & Ayang 1-ro Intersection 20250101 (02).jpg",
+              "where": "안성의 아파트 · 겨울"
+            }
+          ]
+        },
+        {
+          "say": "2026년 5월 세종시의 한 아파트가 그랬습니다. 오천 명이 사는 곳에 전기와 물이 함께 끊겼습니다.",
+          "image": "File:Iljik-dong, Gwangmyeong-si, Gyeonggi-do 20240606 (02).jpg",
+          "where": "광명의 아파트",
+          "cuts": [
+            {
+              "image": "File:63 Building 1984 01.jpg",
+              "where": "여의도의 아파트 · 1984년"
+            }
+          ],
+          "punch": "전기와 물이 함께",
+          "punchAt": "전기와 물이"
+        },
+        {
+          "say": "다음 날 아침 전기를 만드는 차가 도착했습니다. 자, 이 귀한 전기를 어디에 먼저 썼을까요?",
+          "image": "File:2014 tram tracks replacement in Tallinn 076.JPG",
+          "where": "끌고 다니는 발전기 · 에스토니아",
+          "cuts": [
+            {
+              "image": "File:Agregat SW266.53.2.JPG",
+              "where": "디젤 발전기 · 폴란드"
+            }
+          ],
+          "punch": "어디에 먼저?",
+          "punchAt": "어디에 먼저"
+        },
+        {
+          "say": "전등도 엘리베이터도 아니었습니다. 물을 올리는 펌프와 함께 쓰는 화장실이었습니다.",
+          "image": "File:247 Home Rescue tap sink.jpg",
+          "where": "세면대 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:초등학교 화장실 변기 (1).jpg",
+              "where": "한국의 학교 화장실",
+              "at": "50% 65%"
+            }
+          ],
+          "punch": "펌프와 화장실",
+          "punchAt": "물을 올리는"
+        },
+        {
+          "say": "사람은 어둠은 참아도 화장실은 못 참습니다. 재난 영화가 잘 보여 주지 않는 장면이죠.",
+          "image": "File:2020-08-16 things places in south korea IMG 0288.jpg",
+          "where": "한국의 화장실",
+          "at": "50% 80%",
+          "cuts": [
+            {
+              "image": "File:Burning-candle.jpg",
+              "where": "촛불 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "꼭대기 층에 사는 한 주민은 물통을 들고 계단을 올랐습니다. 집에는 나이 든 어머니가 계셨습니다.",
+          "image": "File:Amateur Shot II - The Chattahoochee Stairwell (50649984938).jpg",
+          "where": "계단 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Damien Duff and his brother Sergeant Gerry Duff visit the troops of the Irish 106 Battalion in Tibnine Lebanon (7514297446).jpg",
+              "where": "물통 나르기 대회",
+              "at": "55% 25%"
+            }
+          ],
+          "punch": "물통을 들고 계단",
+          "punchAt": "물통을 들고"
+        },
+        {
+          "say": "변기는 물을 직접 부으면 내려갑니다. 물이 아직 나온다면 욕조나 큰 통부터 채워 둘 까닭이죠.",
+          "image": "File:Badewanne in Senioreneinrichtung P4670041.JPG",
+          "where": "욕조 · 독일",
+          "cuts": [
+            {
+              "image": "File:A neglected bathtub displays rust-colored stains and outdated metal fixtures.jpg",
+              "where": "낡은 욕조 · 자료 사진"
+            }
+          ],
+          "punch": "욕조부터 채운다",
+          "punchAt": "욕조나 큰 통부터"
+        },
+        {
+          "say": "마실 물과 내릴 물은 다릅니다. 정전된 날 밤, 많은 집이 두 번째 물을 잊습니다.",
+          "image": "File:Local Best Warrior Competition 141109-A-KD550-132.jpg",
+          "where": "물통 나르기 대회 · 미군",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Candle & water (3240619536).jpg",
+              "where": "촛불 곁의 물컵"
+            }
+          ]
+        },
+        {
+          "say": "냉장고도 시계를 보기 시작합니다. 문을 꼭 닫아 두면 냉장실은 네 시간쯤 버팁니다.",
+          "image": "File:Hasthashilpa3.jpg",
+          "where": "오래된 냉장고 · 인도",
+          "cuts": [
+            {
+              "image": "File:Kjøkkeninnredningen 3.JPG",
+              "where": "메모가 붙은 냉장고 · 노르웨이"
+            }
+          ],
+          "punch": "냉장실은 네 시간",
+          "punchAt": "네 시간쯤"
+        },
+        {
+          "say": "꽉 찬 냉동실은 이틀까지 갑니다. 그런데 구로동에서는 아이스크림이 하룻밤 새 모두 녹았다고 했죠.",
+          "image": "File:Frost in Freezer.jpg",
+          "where": "냉동실의 성에",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:韓國進口哈密瓜雪糕 20120605.jpg",
+              "where": "녹는 아이스크림"
+            }
+          ]
+        },
+        {
+          "say": "자꾸 열어 보고 싶은 마음은 압니다. 하지만 열 때마다 시간이 새어 나갑니다.",
+          "image": "File:Cat laying down on freezer.jpg",
+          "where": "냉동고 위의 고양이",
+          "at": "50% 45%",
+          "cuts": [
+            {
+              "image": "File:File by Peteris P1160380 (3665490676).jpg",
+              "where": "메모가 붙은 냉장고"
+            }
+          ],
+          "punch": "열지 마세요",
+          "punchAt": "열 때마다"
+        }
+      ]
+    },
+    {
+      "title": "불을 피우고 싶어질 때",
+      "lines": [
+        {
+          "say": "12도. 이틀이 지났습니다. 이제 집 안에서도 외투를 벗지 못합니다.",
+          "image": "File:Melting ice thermometer.jpg",
+          "where": "얼음물 속 온도계",
+          "cuts": [
+            {
+              "image": "File:A look-out party clad in winter clothing watching for enemy planes on board the destroyer HMS ATHERSTONE off Plymouth, 7 March 1942. A7762.jpg",
+              "where": "겨울옷을 껴입은 선원들",
+              "at": "50% 20%"
+            }
+          ],
+          "punch": "외투를 못 벗는다",
+          "punchAt": "외투를 벗지",
+          "step": 3
+        },
+        {
+          "say": "이쯤이면 눈에 들어오는 물건이 있습니다. 찬장 속의 휴대용 버너입니다.",
+          "image": "File:3 burner gas stove.jpg",
+          "where": "가스레인지 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Coleman stove.jpg",
+              "where": "캠핑용 버너 · 자료 사진"
+            }
+          ],
+          "punch": "휴대용 버너",
+          "punchAt": "휴대용 버너입니다"
+        },
+        {
+          "say": "라면도 끓이고 방도 데우고. 참 좋은 생각 같습니다. 오늘 이야기에서 가장 위험한 순간입니다.",
+          "image": "File:Crusty (5357377489).jpg",
+          "where": "가스레인지 화구",
+          "cuts": [
+            {
+              "image": "File:Candle (69232401).jpeg",
+              "where": "촛불 · 자료 사진"
+            }
+          ],
+          "punch": "가장 위험한 순간",
+          "punchAt": "가장 위험한"
+        },
+        {
+          "say": "불은 타면서 일산화탄소를 낼 수 있습니다. 색도 없고 냄새도 없습니다.",
+          "image": "File:Charcoal grill (5650511920).jpg",
+          "where": "숯불 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Charcoal grill (5650509834).jpg",
+              "where": "숯불 · 자료 사진"
+            }
+          ],
+          "punch": "색도 냄새도 없다",
+          "punchAt": "색도 없고"
+        },
+        {
+          "say": "추우니 창문은 꼭 닫혀 있겠죠. 방은 조용히 채워지고 머리가 아프고 어지러워집니다. 감기인가 싶죠.",
+          "image": "File:Condensation Windows1.jpg",
+          "where": "물방울 맺힌 유리창",
+          "cuts": [
+            {
+              "image": "File:Kidde Carbon Monoxide Alarm (54751142273).jpg",
+              "where": "일산화탄소 경보기"
+            }
+          ]
+        },
+        {
+          "say": "2021년 2월 미국 텍사스에 큰 추위와 정전이 겹쳤습니다. 어떤 가족은 차고에서 자동차를 켰습니다.",
+          "image": "File:Houston bmhd 2021038 lrg Feb 7 2021.jpg",
+          "where": "정전 전의 휴스턴 · 2021년 2월 7일",
+          "cuts": [
+            {
+              "image": "File:Houston bmhd 2021047 lrg Feb 16 2021.jpg",
+              "where": "정전 뒤의 휴스턴 · 2021년 2월 16일"
+            }
+          ],
+          "punch": "차고에서 켠 차",
+          "punchAt": "자동차를 켰습니다"
+        },
+        {
+          "say": "차 안은 따뜻하고 전화기도 충전할 수 있었습니다. 그 사이 배기가스가 집 안으로 들어왔습니다.",
+          "image": "File:Noche de lluvia en el falcon (8287204390).jpg",
+          "where": "밤의 자동차 안",
+          "cuts": [
+            {
+              "image": "File:412 DSP Transportation 229 - DPLA - 8e93b3e6d4c6480a8ccd4278ee6fe09f.jpg",
+              "where": "자동차 배기구"
+            }
+          ]
+        },
+        {
+          "say": "그 겨울 텍사스에서 일산화탄소로 숨진 사람은 열아홉 명입니다. 자동차, 발전기, 고기 굽는 그릴. 모두 온기를 찾다가 벌어진 일입니다.",
+          "image": "File:2014 tram tracks replacement in Tallinn 076.JPG",
+          "where": "끌고 다니는 발전기 · 에스토니아",
+          "cuts": [
+            {
+              "image": "File:Burning barbecue.JPG",
+              "where": "불붙은 숯 화로"
+            },
+            {
+              "image": "File:Charcoal grill ready for barbecue with ashes arranged neatly at summer gathering in backyard.jpg",
+              "where": "숯불 화로 · 자료 사진"
+            }
+          ],
+          "punch": "열아홉 명",
+          "punchAt": "열아홉 명입니다"
+        },
+        {
+          "say": "집에 난 불로 숨진 사람도 열 명이었습니다. 난로를 이불 가까이 당겨 놓고 싶은 마음, 이해가 되니까 더 무섭습니다.",
+          "image": "File:Raffi Kojian-AM2001-0001 257.jpg",
+          "where": "전기 난로 · 아르메니아",
+          "cuts": [
+            {
+              "image": "File:Resident snow fall February 13–17, 2021 North American winter storm.jpg",
+              "where": "눈 내린 주택가 · 텍사스 2021년"
+            }
+          ]
+        },
+        {
+          "say": "구로동의 그 밤에도 차에서 전화기를 충전한 주민이 있었습니다. 트인 바깥이라면 몰라도 문 닫힌 차고에서는 이야기가 달라집니다.",
+          "image": "File:412 DSP Transportation 229 - DPLA - 8e93b3e6d4c6480a8ccd4278ee6fe09f.jpg",
+          "where": "자동차 배기구",
+          "cuts": [
+            {
+              "image": "File:Hurricane Sandy Aftermath - Howard Beach - 10 30 2012 (8143872869).jpg",
+              "where": "샌디 뒤의 차고 · 뉴욕"
+            }
+          ],
+          "punch": "문 닫힌 차고라면",
+          "punchAt": "문 닫힌 차고에서는"
+        },
+        {
+          "say": "그래서 미국 정부의 안내는 짧고 단호합니다. 가스레인지로 집을 데우지 마라.",
+          "image": "File:3 burner gas stove.jpg",
+          "where": "가스레인지 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Big gas stow.JPG",
+              "where": "가스 화구 · 인도"
+            }
+          ],
+          "punch": "데우지 마라",
+          "punchAt": "가스레인지로 집을"
+        },
+        {
+          "say": "버너는 창을 열고 밥할 때만 쓴다고 해도 마음이 놓이지 않습니다. 미국 환경보호청은 집 안에서 아예 켜지 말라고 합니다.",
+          "image": "File:Crusty (5357377489).jpg",
+          "where": "가스레인지 화구",
+          "cuts": [
+            {
+              "image": "File:CO alarm (12451594153).jpg",
+              "where": "일산화탄소 경보기"
+            }
+          ]
+        },
+        {
+          "say": "이 냄새 없는 손님을 알아보는 건 코가 아니라 벽에 붙은 작은 경보기입니다. 건전지로 도는 것이라면 정전된 밤에도 깨어 있습니다.",
+          "image": "File:Carbon Monoxide Safety - Person with a disability testing their carbon monoxide alarm.jpg",
+          "where": "일산화탄소 경보기를 누르는 사람",
+          "at": "40% 30%",
+          "cuts": [
+            {
+              "image": "File:Kidde Carbon Monoxide Alarm (54751142273).jpg",
+              "where": "일산화탄소 경보기"
+            }
+          ],
+          "punch": "코로는 모른다",
+          "punchAt": "코가 아니라"
+        }
+      ]
+    },
+    {
+      "title": "추위의 고약한 버릇",
+      "lines": [
+        {
+          "say": "7도. 사흘이 지났습니다. 냉장고 안과 별로 다르지 않은 온도입니다.",
+          "image": "File:Cat laying down on freezer.jpg",
+          "where": "냉동고 위의 고양이",
+          "at": "50% 45%",
+          "cuts": [
+            {
+              "image": "File:Eisblume auf Autoscheibe 01.jpg",
+              "where": "차 유리의 성에",
+              "at": "50% 40%"
+            }
+          ],
+          "punch": "냉장고 속의 집",
+          "punchAt": "냉장고 안과",
+          "step": 4
+        },
+        {
+          "say": "이제 누구나 압니다. 나가야 한다는 걸요. 정말 그럴까요?",
+          "image": "File:Candle 2005.jpg",
+          "where": "촛불 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Candle (69232401).jpeg",
+              "where": "촛불 · 자료 사진"
+            }
+          ],
+          "punch": "정말 그럴까?",
+          "punchAt": "정말 그럴까요"
+        },
+        {
+          "say": "여기서 처음에 말한 추위의 버릇이 나옵니다. 추위는 손발만 얼리지 않습니다.",
+          "image": "File:Socks - Komi-Permyak - Meshkov house.jpg",
+          "where": "털양말 · 러시아",
+          "cuts": [
+            {
+              "image": "File:A woman drinking coffee outdoors (38133778104).jpg",
+              "where": "뜨거운 잔을 쥔 사람",
+              "at": "60% 35%"
+            }
+          ]
+        },
+        {
+          "say": "몸속 온도가 내려가면 생각이 먼저 흐려집니다. 졸리고, 짜증이 나고, 헷갈립니다.",
+          "image": "File:Eisblume auf Autoscheibe 02.jpg",
+          "where": "차 유리의 성에",
+          "at": "50% 40%",
+          "cuts": [
+            {
+              "image": "File:Mihai Surdu 2016 (Unsplash).jpg",
+              "where": "창가의 사람 · 자료 사진"
+            }
+          ],
+          "punch": "생각이 먼저 흐려진다",
+          "punchAt": "생각이 먼저"
+        },
+        {
+          "say": "그래서 자기가 위험하다는 것을 스스로 모를 수 있습니다. 경보기부터 꺼지는 셈입니다.",
+          "image": "File:CO alarm (12451594153).jpg",
+          "where": "일산화탄소 경보기",
+          "cuts": [
+            {
+              "image": "File:First Alert Carbon Monoxide Alarm (54558205036).jpg",
+              "where": "일산화탄소 경보기"
+            }
+          ],
+          "punch": "경보기부터 꺼진다",
+          "punchAt": "경보기부터"
+        },
+        {
+          "say": "못 견디게 추워지면 나가겠다던 그 약속을 기억하십니까? 그 약속을 지킬 사람이 먼저 사라지는 겁니다.",
+          "image": "File:A man with a beard sits wrapped in a blanket, holding a lit candle.jpg",
+          "where": "담요를 두른 사람 · 자료 사진",
+          "at": "60% 20%",
+          "cuts": [
+            {
+              "image": "File:Apgujeong SinHyundai 20210106 190613.jpg",
+              "where": "눈 오는 밤 · 서울의 아파트",
+              "at": "50% 60%"
+            }
+          ],
+          "punch": "약속할 사람이 없다",
+          "punchAt": "그 약속을 지킬"
+        },
+        {
+          "say": "텍사스의 기록이 이걸 무겁게 보여 줍니다. 추위로 숨진 사람은 백쉰여덟 명이었습니다.",
+          "image": "File:Snow covered Texas satellite Feb 15 2021.jpg",
+          "where": "눈 덮인 텍사스 · 2021년 2월",
+          "cuts": [
+            {
+              "image": "File:Snow Thunder Storm. February 15, 2021. Houston, TX.jpg",
+              "where": "눈 내린 휴스턴 · 2021년 2월"
+            }
+          ]
+        },
+        {
+          "say": "세 명 가운데 두 명이 예순 살 이상이었습니다.",
+          "image": "File:Resident snow fall February 13–17, 2021 North American winter storm.jpg",
+          "where": "눈 내린 주택가 · 텍사스 2021년",
+          "cuts": [
+            {
+              "image": "File:Clear back yard sun shine - 20210215.jpg",
+              "where": "눈 덮인 뒷마당 · 텍사스 2021년"
+            }
+          ],
+          "punch": "셋 중 둘은 60세 이상",
+          "punchAt": "세 명 가운데"
+        },
+        {
+          "say": "집 밖에서 숨진 분들도 섞여 있습니다. 그러니 모두가 방 안에서 일어난 일은 아닙니다.",
+          "image": "File:Snow Thunder Storm. February 15, 2021. Houston, TX.jpg",
+          "where": "눈 내린 휴스턴 · 2021년 2월",
+          "cuts": [
+            {
+              "image": "File:Pond froze at McKinney, Texas February 13–17, 2021 North American winter storm.jpg",
+              "where": "얼어붙은 연못 · 텍사스 2021년"
+            }
+          ]
+        },
+        {
+          "say": "그런데 기록에는 따뜻한 대피소로 가자는 말을 거절한 사람도 있었다고 적혀 있습니다.",
+          "image": "File:Antenna tower start storm February 13–17, 2021 North American winter storm.jpg",
+          "where": "눈 덮인 지붕 · 텍사스 2021년",
+          "cuts": [
+            {
+              "image": "File:Noche de lluvia en el falcon (8287204390).jpg",
+              "where": "밤의 자동차 안"
+            }
+          ]
+        },
+        {
+          "say": "고집이었을까요, 이미 흐려진 판단이었을까요. 이제는 물어볼 수가 없습니다.",
+          "image": "File:Mihai Surdu 2016 (Unsplash).jpg",
+          "where": "창가의 사람 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Blue Window Crystals (95788906).jpg",
+              "where": "유리창의 성에"
+            }
+          ],
+          "punch": "물어볼 수 없다",
+          "punchAt": "이제는 물어볼"
+        }
+      ]
+    },
+    {
+      "title": "끝까지 남는다면",
+      "lines": [
+        {
+          "say": "0도쯤. 일주일이 지난 오래된 고층 아파트의 방입니다. 이제 집은 바람만 막아 주는 바깥입니다.",
+          "image": "File:FahrenheitCelsius.jpg",
+          "where": "온도계 · 0도 아래",
+          "at": "50% 60%",
+          "cuts": [
+            {
+              "image": "File:Apgujeong 20181213 101253.jpg",
+              "where": "눈 오는 서울 · 압구정동"
+            }
+          ],
+          "punch": "바람 없는 바깥",
+          "punchAt": "바람만 막아",
+          "step": 5
+        },
+        {
+          "say": "컵에 담아 둔 물 위에 살얼음이 낄 수 있습니다. 벽 속의 수도관도 안전하지 않습니다.",
+          "image": "File:Candle & water (3240619536).jpg",
+          "where": "촛불 곁의 물컵",
+          "cuts": [
+            {
+              "image": "File:Blue Ice - Flickr - Stiller Beobachter.jpg",
+              "where": "얼어붙은 유리창"
+            }
+          ]
+        },
+        {
+          "say": "같은 계산에 희한한 집이 하나 있었습니다. 일주일이 지나도 14도를 지킨 집입니다.",
+          "image": "File:8 a.m. 8 degrees. - Flickr - vincentspix.jpg",
+          "where": "추운 아침의 창 · 미국",
+          "cuts": [
+            {
+              "image": "File:Books on a window ledge (Unsplash).jpg",
+              "where": "창가 · 자료 사진"
+            }
+          ],
+          "punch": "14도를 지킨 집",
+          "punchAt": "14도를"
+        },
+        {
+          "say": "비싼 난로가 있었던 게 아닙니다. 창이 세 겹이고, 틈이 없고, 벽이 두꺼웠을 뿐입니다.",
+          "image": "File:Fenster - Dreifachverglasung.JPG",
+          "where": "세 겹 유리창의 단면",
+          "cuts": [
+            {
+              "image": "File:Double glazed Units.JPG",
+              "where": "창틀 재기 · 자료 사진"
+            }
+          ],
+          "punch": "창문 세 겹",
+          "punchAt": "창이 세 겹이고"
+        },
+        {
+          "say": "유리는 단열이 된 벽보다 열을 다섯 배쯤 잘 흘려보냅니다. 우리 집에서 가장 추운 자리가 창가인 까닭입니다.",
+          "image": "File:Books on a window ledge (Unsplash).jpg",
+          "where": "창가 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Eisblume auf Autoscheibe 01.jpg",
+              "where": "차 유리의 성에",
+              "at": "50% 40%"
+            }
+          ]
+        },
+        {
+          "say": "그래서 정전된 밤에는 창에서 먼 작은 방 하나로 모입니다. 문틈을 막고, 얇은 옷을 여러 겹 입고요.",
+          "image": "File:Bleekman zimmer.jpg",
+          "where": "빈방 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Herbstblatt Socken.jpg",
+              "where": "털양말 · 자료 사진"
+            }
+          ],
+          "punch": "작은 방 하나로",
+          "punchAt": "작은 방 하나로"
+        },
+        {
+          "say": "텐트가 있다면 거실에 쳐도 됩니다. 캠핑은 봄에 가려고 했는데 말이죠.",
+          "image": "File:\"Campsite Above the Clouds.\" Chugach Mountains, Alaska (5433948195).jpg",
+          "where": "텐트 · 알래스카",
+          "cuts": [
+            {
+              "image": "File:A warm Arctic Oven tent is welcome on a chilly day on a long camping trip (385fed29-1dd8-b71c-074b-264cdf3b82a5).jpg",
+              "where": "난로를 땐 텐트 · 알래스카"
+            }
+          ],
+          "punch": "거실에서 캠핑",
+          "punchAt": "거실에 쳐도"
+        },
+        {
+          "say": "다만 이건 시간을 버는 방법입니다. 나가지 않아도 된다는 뜻이 아닙니다.",
+          "image": "File:Arctic Refuge - Sheenjek River (40141831463).jpg",
+          "where": "텐트 · 알래스카",
+          "cuts": [
+            {
+              "image": "File:Brooks Range (17) The tent is put up.jpg",
+              "where": "겨울 텐트 · 알래스카"
+            }
+          ],
+          "punch": "시간을 버는 것",
+          "punchAt": "시간을 버는"
+        }
+      ]
+    },
+    {
+      "title": "언제 나가야 할까",
+      "lines": [
+        {
+          "say": "이제 처음 질문으로 돌아갑니다. 언제 집을 나가야 할까요?",
+          "image": "File:A man with a beard sits wrapped in a blanket, holding a lit candle.jpg",
+          "where": "담요를 두른 사람 · 자료 사진",
+          "at": "60% 20%",
+          "cuts": [
+            {
+              "image": "File:Apgujeong 20181213 101214.jpg",
+              "where": "눈 오는 서울 · 압구정동"
+            }
+          ],
+          "punch": "언제 나갈까?",
+          "punchAt": "언제 집을"
+        },
+        {
+          "say": "몇 도가 되면 나가라는 하나의 숫자는 찾지 못했습니다. 집마다 사람이 다르기 때문입니다.",
+          "image": "File:September Asia Backstrike City Seoul Corea - Master Asia Photography 2012 - panoramio (6).jpg",
+          "where": "서울의 아파트 · 해 질 녘",
+          "cuts": [
+            {
+              "image": "File:Gyeonggi-do Anseong City Ayang-ro & Ayang 1-ro Intersection 20250101 (02).jpg",
+              "where": "안성의 아파트 · 겨울"
+            }
+          ]
+        },
+        {
+          "say": "나이 든 부모님, 아기, 전기로 움직이는 의료기기가 있는 집이라면 답은 첫날입니다. 해가 지기 전이 좋습니다.",
+          "image": "File:Krankenzimmer.JPG",
+          "where": "병실 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Baby sitting in a car seat with a bottle on the seat during a family trip.jpg",
+              "where": "젖병 · 자료 사진"
+            },
+            {
+              "image": "File:Korea-Andong-Apartment blocks at dawn-01.jpg",
+              "where": "안동의 아파트 · 새벽"
+            }
+          ],
+          "punch": "이 집은 첫날",
+          "punchAt": "답은 첫날입니다"
+        },
+        {
+          "say": "물이 끊기고 언제 돌아올지 아무도 말해 주지 못한다면, 건강한 사람도 짐을 쌀 때입니다.",
+          "image": "File:@dailyshoot- 2011-04-06- Make a photograph of something shiny today. -ds507 (5596676553).jpg",
+          "where": "수도꼭지 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:A neglected bathtub displays rust-colored stains and outdated metal fixtures.jpg",
+              "where": "낡은 욕조 · 자료 사진"
+            }
+          ],
+          "punch": "물이 끊겼다면",
+          "punchAt": "물이 끊기고"
+        },
+        {
+          "say": "멀리 갈 필요는 없습니다. 한 아파트가 꺼졌을 때는 옆 동네에 불이 켜져 있습니다.",
+          "image": "File:Korea-Seoul-Wangsimni.jpg",
+          "where": "서울 왕십리의 아파트",
+          "cuts": [
+            {
+              "image": "File:Window Front at Night 374889.jpg",
+              "where": "밤의 아파트 창문들"
+            }
+          ],
+          "punch": "옆 동네는 켜져 있다",
+          "punchAt": "옆 동네에"
+        },
+        {
+          "say": "구로동에서는 주민센터 강당과 이웃 아파트의 경로당이 문을 열었습니다. 계단만 내려가면 되는 거리였습니다.",
+          "image": "File:Anseong City Seokjeong-dong Seokjeong 2-gil 20250101 (01).jpg",
+          "where": "안성의 길 · 겨울",
+          "cuts": [
+            {
+              "image": "File:070712FireDrill Nambu Daejeon SKorea 07.jpg",
+              "where": "대전의 소방 훈련"
+            }
+          ]
+        },
+        {
+          "say": "약도 잊으면 안 됩니다. 냉장고에 넣어 둔 약은 하루가 지나면 그대로 써도 되는지 약사에게 물어야 합니다.",
+          "image": "File:Bottle of 'Camoquin' tablets, England, 1947-1960 Wellcome L0058545.jpg",
+          "where": "약병 · 영국",
+          "cuts": [
+            {
+              "image": "File:Allies share lifesaving trauma care tactics at Atlantic Trident 25 (9130589).jpg",
+              "where": "약병을 보는 의료진",
+              "at": "60% 40%"
+            }
+          ],
+          "punch": "냉장고 속의 약",
+          "punchAt": "냉장고에 넣어 둔"
+        },
+        {
+          "say": "그 계단이 문제인 분들이 있습니다. 세종에서는 이웃이 어르신을 업고 계단을 올랐습니다.",
+          "image": "File:Amateur Shot II - The Chattahoochee Stairwell (50649984938).jpg",
+          "where": "계단 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Doryeong-ro, Jeju-si, Jeju-do, South Korea - panoramio.jpg",
+              "where": "제주의 아파트"
+            }
+          ],
+          "punch": "업고 오른 계단",
+          "punchAt": "어르신을 업고"
+        },
+        {
+          "say": "세종의 정전은 5월이었습니다. 엿새째 밤에야 전기가 왔지만 방이 얼지는 않았죠. 1월이었다면 이야기가 달랐을 겁니다.",
+          "image": "File:September Asia Backstrike City Seoul Corea - Master Asia Photography 2012 - panoramio (6).jpg",
+          "where": "서울의 아파트 · 해 질 녘",
+          "cuts": [
+            {
+              "image": "File:Apgujeong 20170922 125620.jpg",
+              "where": "복도에서 본 아파트 · 서울",
+              "at": "50% 20%"
+            }
+          ],
+          "punch": "1월이었다면",
+          "punchAt": "1월이었다면"
+        }
+      ]
+    },
+    {
+      "title": "냉장고에 붙이는 한 줄",
+      "lines": [
+        {
+          "say": "그래서 약속은 따뜻할 때 해야 합니다. 머리가 맑고 불이 켜져 있는 지금 말입니다.",
+          "image": "File:Hygrometer-Thermometer.JPG",
+          "where": "실내 온도계 · 22도",
+          "at": "50% 50%",
+          "cuts": [
+            {
+              "image": "File:Electric Ceramic Space Heater (32569563908).jpg",
+              "where": "전기 온풍기"
+            }
+          ],
+          "punch": "지금 정한다",
+          "punchAt": "불이 켜져 있는 지금"
+        },
+        {
+          "say": "종이 한 장이면 됩니다. 전기가 나가고 몇 시간이 지나면 나간다. 어디로 간다. 누구에게 먼저 전화한다.",
+          "image": "File:Flashlight (4497211501).jpg",
+          "where": "손전등",
+          "cuts": [
+            {
+              "image": "File:A man is kneeling on a wooden floor, shrouded in a blanket, focused on lighting a candle.jpg",
+              "where": "촛불을 켜는 사람 · 자료 사진",
+              "at": "50% 60%"
+            }
+          ],
+          "punch": "종이 한 장",
+          "punchAt": "종이 한 장이면"
+        },
+        {
+          "say": "그 종이를 냉장고에 붙여 두는 겁니다. 정전이 되면 다들 한 번은 냉장고 앞에 서니까요. 물론 열지는 마시고요.",
+          "image": "File:File by Peteris P1160380 (3665490676).jpg",
+          "where": "메모가 붙은 냉장고",
+          "cuts": [
+            {
+              "image": "File:Hasthashilpa3.jpg",
+              "where": "오래된 냉장고 · 인도"
+            }
+          ]
+        },
+        {
+          "say": "추울 때의 나는 믿을 수 없습니다. 그래서 따뜻할 때의 내가 대신 정해 줍니다.",
+          "image": "File:Baanveger in Broek in Waterland, Bestanddeelnr 933-8592.jpg",
+          "where": "추위에 떠는 사람들 · 네덜란드",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:Eisblumen an glasscheibe.JPG",
+              "where": "유리창의 성에 · 독일"
+            }
+          ],
+          "punch": "따뜻할 때의 내가",
+          "punchAt": "따뜻할 때의"
+        },
+        {
+          "say": "우리는 추위가 문을 두드리며 올 거라고 생각합니다. 추위는 문을 두드리지 않습니다. 조용히 옆에 앉습니다.",
+          "image": "File:Apgujeong 20181213 101253.jpg",
+          "where": "눈 오는 서울 · 압구정동",
+          "cuts": [
+            {
+              "image": "File:Apgujeong 20181213 101223.jpg",
+              "where": "눈 오는 서울 아파트"
+            }
+          ],
+          "punch": "조용히 옆에 앉는다",
+          "punchAt": "조용히 옆에"
+        },
+        {
+          "say": "혼자 사는 가족이 떠오르셨다면, 오늘 전화 한 통 해 보시면 어떨까요.",
+          "image": "File:Skype-Call.jpg",
+          "where": "전화 거는 화면",
+          "cuts": [
+            {
+              "image": "File:Жилмассив на острове Декабристов.jpg",
+              "where": "눈 내린 밤의 아파트 · 러시아"
+            }
+          ]
+        },
+        {
+          "say": "당신의 집이라면 몇 시간째에 나가시겠습니까? 열두 시간, 하루, 아니면 사흘. 댓글로 하나만 골라 주십시오.",
+          "image": "File:Blue Window Crystals (95788906).jpg",
+          "where": "유리창의 성에",
+          "cuts": [
+            {
+              "image": "File:Apgujeong 20181213 101224.jpg",
+              "where": "눈 덮인 아파트 단지 · 서울"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
