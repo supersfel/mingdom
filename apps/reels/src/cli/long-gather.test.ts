@@ -118,3 +118,11 @@ it('reads number lists and ranges', () => {
   expect(numbersOf(['18-25'], 20)).toEqual([18, 19]);
   expect(() => numbersOf(['x'], 20)).toThrow('번호');
 });
+
+it('takes a name with "Category:" in front, the way long:pics writes it (#1070)', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'gather-'));
+  const asked = commons({ query: { pages: { 1: page('File:A.jpg', 'CC0') } } });
+  const said = await gather(['Category:Frost', 'Frost'], dir);
+  expect(asked.map((u) => u.searchParams.get('gcmtitle'))).toEqual(['Category:Frost']);
+  expect(said.map((s) => [s.category, s.added.length])).toEqual([['Frost', 1]]);
+});
