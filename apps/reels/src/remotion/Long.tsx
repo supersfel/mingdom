@@ -28,6 +28,7 @@ import {
   picturesOf,
 } from '../long/long.ts';
 import { markOnScreen, type PhotoMark } from '../long/mark.ts';
+import { HOLE, holesOf, type HolesChart } from '../long/holes.ts';
 import { CHART_COLORS, SHADE, shadeOf } from '../long/shade.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
@@ -615,6 +616,7 @@ function Chart({ chart: c }: { chart: Exclude<LongChart, { kind: 'map' | 'region
           ))}
         </>
       )}
+      {c.kind === 'holes' && <Briquettes items={c.items} />}
       {c.kind === 'timeline' &&
         c.items.map((i, n) => (
           <div
@@ -631,6 +633,40 @@ function Chart({ chart: c }: { chart: Exclude<LongChart, { kind: 'map' | 'region
           </div>
         ))}
     </AbsoluteFill>
+  );
+}
+
+/** Briquettes from above, side by side: the holes open from the middle out while the count climbs (#1093). */
+function Briquettes({ items }: { items: HolesChart['items'] }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const size = items.length > 2 ? 440 : 540;
+  // Every hole is open by 1.5 s, well before the shortest line ends.
+  const open = interpolate(frame / fps, [0.2, 1.5], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  return (
+    <div style={{ display: 'flex', justifyContent: 'center', gap: 90 }}>
+      {items.map((item) => {
+        const holes = holesOf(item.rings);
+        const shown = Math.round(open * holes.length);
+        return (
+          <div key={item.label} style={{ width: size, textAlign: 'center' }}>
+            <svg width={size} height={size} viewBox="-1.04 -1.04 2.08 2.08">
+              <circle r={1} fill="#2b2c30" stroke="#6d6f76" strokeWidth={0.03} />
+              {holes.slice(0, shown).map((h, i) => (
+                <circle key={i} cx={h.x} cy={h.y} r={HOLE} fill={GOLD} />
+              ))}
+            </svg>
+            <div style={{ fontWeight: 900, fontSize: 92, lineHeight: 1.1, color: GOLD }}>
+              {shown}개
+            </div>
+            <div style={{ fontSize: 46 }}>{item.label}</div>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
