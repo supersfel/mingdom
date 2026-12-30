@@ -5,8 +5,10 @@
   "hook": {
     "text": "안창호의 아들이 일본군을 연기했다",
     "highlight": "일본군을 연기했다",
-    "photo": "File:Ahn-Loo-Women in the Night.jpg",
-    "who": "1948년 영화, 왼쪽이 필립 안"
+    "photo": "File:Daughter of Shanghai (1937) - Anna May Wong and Philip Ahn (alt scan).jpg",
+    "who": "왼쪽, 안창호의 장남 필립 안",
+    "focus": "30% 25%",
+    "zoom": 1.5
   },
   "lines": [
     {
