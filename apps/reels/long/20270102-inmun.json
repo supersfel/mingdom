@@ -10,6 +10,7 @@
   },
   "ladder": {
     "title": "두 나라의 왕자",
+    "photos": "full",
     "colors": ["#2b2430", "#0a0810"],
     "steps": [
       {
@@ -89,7 +90,8 @@
               "where": "삼국 시대 무사 모형",
               "at": "50% 0%"
             }
-          ]
+          ],
+          "at": "50% 0%"
         },
         {
           "say": "황제가 그에게 내린 명령은 이랬습니다. 네 형을 왕에서 끌어내렸다. 이제 네가 가서 왕을 하라.",
@@ -212,8 +214,8 @@
           "where": "백제의 칼",
           "cuts": [
             {
-              "image": "File:Buyeo 198.JPG",
-              "where": "자료 사진 · 부여 부소산성"
+              "image": "File:Geumseoru Gate Pavilion of Gongsanseong Fortress (3).jpg",
+              "where": "공주 공산성"
             }
           ]
         },
@@ -254,7 +256,7 @@
           "say": "백제로 가는 길은 어디가 험하고, 어디가 쉬운가?",
           "image": "File:East Sea BMNG Jan.png",
           "where": "하늘에서 본 한반도와 바다",
-          "at": "0% 70%"
+          "at": "0% 100%"
         },
         {
           "say": "김인문은 막힘없이 대답합니다. 삼국사기는 그 대답이 몹시 자세했다고 적었습니다.",
@@ -274,11 +276,13 @@
           "cuts": [
             {
               "image": "File:Tang dynasty intractable horse (46216963525).jpg",
-              "where": "당나라 도자기 말"
+              "where": "당나라 도자기 말",
+              "at": "50% 0%"
             }
           ],
           "punch": "부사령관",
-          "punchAt": "부사령관"
+          "punchAt": "부사령관",
+          "at": "50% 0%"
         },
         {
           "say": "신라 왕자가 당나라 군대를 이끌게 된 겁니다.",
@@ -657,7 +661,8 @@
               "where": "당나라 관리 인형",
               "at": "50% 0%"
             }
-          ]
+          ],
+          "at": "50% 0%"
         },
         {
           "say": "생각해 보면 무서운 계산입니다. 이기면 말 잘 듣는 왕이 생기고, 못 이겨도 형제가 서로를 의심하게 됩니다.",
@@ -813,7 +818,8 @@
           "cuts": [
             {
               "image": "File:Chinese molded earthenware with polychrome high relief of a guardian, Tang dynasty, Honolulu Academy of Arts.jpg",
-              "where": "당나라 도자기"
+              "where": "당나라 도자기",
+              "at": "50% 0%"
             }
           ]
         },
@@ -1028,7 +1034,7 @@
           "say": "삼국사기는 그의 삶을 이렇게 셉니다. 당나라에 간 것이 일곱 번. 머문 날을 다 더하면 22년.",
           "image": "File:East Sea BMNG Jan.png",
           "where": "하늘에서 본 한반도와 바다",
-          "at": "0% 70%",
+          "at": "0% 100%",
           "cuts": [
             {
               "image": "File:Cloud shadows on the sea.jpg",
