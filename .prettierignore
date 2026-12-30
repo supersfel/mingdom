@@ -7,3 +7,6 @@ coverage
 .next
 .expo
 pnpm-lock.yaml
+
+# Road shapes from OpenStreetMap: thousands of points, one line each (#1060)
+apps/reels/long/roads/*.json
