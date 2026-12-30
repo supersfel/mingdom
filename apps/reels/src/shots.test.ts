@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Photos } from './photos.ts';
 import { checkScript, SAMPLES, type Script } from './script.ts';
@@ -13,6 +15,8 @@ import {
   revealCut,
   scheduleShots,
   shotPhoto,
+  TITLE,
+  titleSize,
 } from './shots.ts';
 
 const life: Script = {
@@ -229,5 +233,30 @@ describe('more than one picture in a line (#940)', () => {
     expect(withCuts([{ who: '이름만' }])).toMatch(/cuts/);
     expect(withCuts([{ zoom: 1 }, { zoom: 2 }, { zoom: 3 }])).toMatch(/cuts/);
     expect(withCuts('x')).toMatch(/cuts/);
+  });
+});
+
+describe('titleSize (#1056: the third line of a title went under the photo)', () => {
+  const width = 960;
+  const all = readdirSync(join(import.meta.dirname, '../stock'))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => JSON.parse(readFileSync(join(import.meta.dirname, '../stock', f), 'utf8')) as Script)
+    .filter((s) => s.format === 'life');
+  it('shrinks a title whose highlight cannot break, until two lines hold it', () => {
+    const size = titleSize('4할 타자가 불붙은 전투기에서 뛰어나왔다', '불붙은 전투기', width);
+    expect(size).toBeLessThan(90);
+    expect(size).toBeGreaterThanOrEqual(70);
+  });
+  it('leaves a title that fits at full size', () => {
+    expect(titleSize('간수가 평생 못 잊은 사형수', '평생', width)).toBe(TITLE.size);
+  });
+  it('shrinks one long unbroken highlight to the width', () => {
+    const size = titleSize('가나다라마바사아자차카타파하', '가나다라마바사아자차카타파하', width);
+    expect(size * 14 * 0.88).toBeLessThanOrEqual(width);
+  });
+  it('keeps every stocked title readable', () => {
+    expect(all.length).toBeGreaterThan(10);
+    for (const s of all)
+      expect(titleSize(s.hook.text, s.hook.highlight, width), s.title).toBeGreaterThanOrEqual(70);
   });
 });
