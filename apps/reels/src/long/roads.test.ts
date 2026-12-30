@@ -61,6 +61,24 @@ describe('roadsOf', () => {
   });
 });
 
+describe('roads that are not built yet', () => {
+  const g = [
+    { lat: 35, lon: 128.6 },
+    { lat: 35.1, lon: 128.7 },
+  ];
+  const way = (highway: string) => ({ type: 'way', tags: { ref: '5', highway }, geometry: g });
+  const ways = [way('trunk'), way('trunk'), way('proposed'), way('construction')];
+  it('are never drawn as a road one can drive', () => {
+    expect(roadsOf(ways, '5')).toHaveLength(2);
+    expect(roadsOf([way('proposed')], '5')).toEqual([]);
+  });
+  it('can be asked for on their own', () => {
+    expect(roadsOf(ways, 'P5')).toHaveLength(2);
+    expect(roadsOf([way('trunk')], 'P5')).toEqual([]);
+    expect(roadPairs(['P5', '35,128,36,129'])).toEqual([{ ref: 'P5', box: '35,128,36,129' }]);
+  });
+});
+
 describe('roadPath', () => {
   it('draws open lines in the frame', () => {
     expect(
@@ -122,6 +140,7 @@ describe('roads in a script', () => {
   };
   it('names files in long/roads and nothing else', () => {
     expect(errors([{ file: 'seoul-yangyang', color: 'old' }])).toEqual([]);
+    expect(errors([{ file: 'masan-geoje-plan', color: 'plan' }])).toEqual([]);
     expect(errors([{ file: '../secrets' }]).join()).toContain('roads');
     expect(errors([{ file: 'a', color: 'pink' }]).join()).toContain('roads');
   });
