@@ -1,0 +1,1545 @@
+{
+  "title": "대전에서 내려온 고속도로는 왜 거제 앞에서 멈췄을까? 바다 때문이 아니었다",
+  "hook": "대전에서 200km를 달려온 고속도로가, 거제 앞에서 뚝 끊깁니다.",
+  "ask": "통영 쪽 고속도로와 마산 쪽 공짜 바닷길, 여러분이라면 어느 길을 먼저 놓으시겠어요?",
+  "cover": {
+    "map": {
+      "kind": "region",
+      "terrain": true,
+      "view": {
+        "lat": 35.62,
+        "lon": 127.75,
+        "span": 2.9
+      },
+      "roads": [
+        {
+          "file": "daejeon-tongyeong"
+        }
+      ],
+      "pins": [
+        {
+          "name": "대전",
+          "lat": 36.33,
+          "lon": 127.43
+        },
+        {
+          "name": "진주",
+          "lat": 35.18,
+          "lon": 128.1
+        },
+        {
+          "name": "거제",
+          "lat": 34.88,
+          "lon": 128.62
+        }
+      ]
+    },
+    "at": "left",
+    "big": ["왜 거제 앞에서", "멈췄을까"],
+    "small": "바다 때문이 아니었다"
+  },
+  "sources": [
+    {
+      "title": "KDI: 거제~통영 고속도로 예비타당성조사 (2025)",
+      "url": "https://www.kdi.re.kr/research/reportView?pub_no=18916"
+    },
+    {
+      "title": "KDI: 대전~통영 고속도로 거제 연장 조사 (2002)",
+      "url": "https://www.kdi.re.kr/common/report_download.jsp?list_no=7272&member_pub=4&type=pub&cacheclear=9"
+    },
+    {
+      "title": "한국도로공사: 대전~통영 전 구간 개통 (2005)",
+      "url": "https://epts.kdi.re.kr/archive/frwdHist/view2?EPIC_NUM=77679"
+    },
+    {
+      "title": "한국민족문화대백과: 거제대교",
+      "url": "https://encykorea.aks.ac.kr/Article/E0001870"
+    },
+    {
+      "title": "경남신문: 거제 연장 (2004)",
+      "url": "https://knnews.co.kr/news/articleView.php?idxno=489078"
+    },
+    {
+      "title": "경남일보: 예비타당성조사 통과 (2025)",
+      "url": "https://www.gnnews.co.kr/news/articleView.html?idxno=616898"
+    },
+    {
+      "title": "거제인터넷신문: 칼럼 (2025)",
+      "url": "https://www.gjn.kr/news/articleView.html?idxno=69301"
+    },
+    {
+      "title": "뉴시스: 거제~통영 고속도로 (2025)",
+      "url": "https://www.newsis.com/view/NISX20250820_0003296368"
+    },
+    {
+      "title": "서울신문: 거가대교 개통 (2010)",
+      "url": "https://m.seoul.co.kr/news/2010/12/01/20101201800024"
+    },
+    {
+      "title": "경남신문: 거가대교 첫날 (2010)",
+      "url": "https://knnews.co.kr/news/articleView.php?idxno=954058"
+    },
+    {
+      "title": "서울신문: 국도 5호선 손실보전금 (2025)",
+      "url": "https://m.go.seoul.co.kr/news/publicnews/local_govern/2025/10/10/20251010500208"
+    },
+    {
+      "title": "헤럴드경제: 국도 5호선 거제~마산 (2026)",
+      "url": "https://www.heraldk.com/article/2026010421551701408"
+    },
+    {
+      "title": "천지일보: 거가대로 통행료 (2026)",
+      "url": "https://www.newscj.com/news/articleView.html?idxno=3447845"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "뚝 끊긴 노란 길",
+      "lines": [
+        {
+          "say": "지도에 노란 선을 그려 보겠습니다. 대전을 떠난 길이 무주와 진주를 지나 남쪽 바다까지 내려갑니다.",
+          "image": "File:KE-35-MJ-JS-Cl1.jpg",
+          "where": "대전~통영 고속도로",
+          "cuts": [
+            {
+              "image": "File:KE-35-MJ-OD-Cl1.jpg",
+              "where": "대전~통영 고속도로"
+            }
+          ],
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.42,
+              "lon": 128,
+              "span": 3.6
+            },
+            "roads": [
+              {
+                "file": "daejeon-tongyeong"
+              }
+            ],
+            "pins": [
+              {
+                "name": "대전",
+                "lat": 36.33,
+                "lon": 127.43
+              },
+              {
+                "name": "진주",
+                "lat": 35.18,
+                "lon": 128.1
+              },
+              {
+                "name": "거제",
+                "lat": 34.88,
+                "lon": 128.62
+              }
+            ]
+          }
+        },
+        {
+          "say": "그런데 통영에서 선이 끝납니다. 바로 앞에 보이는 섬이 거제입니다. 다리 하나만 건너면 되는데, 거기서 멈춥니다.",
+          "image": "File:Tongyeong - panoramio.jpg",
+          "where": "통영 항구",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 34.92,
+              "lon": 128.62,
+              "span": 0.72
+            },
+            "roads": [
+              {
+                "file": "daejeon-tongyeong"
+              }
+            ],
+            "pins": [
+              {
+                "name": "통영",
+                "lat": 34.854,
+                "lon": 128.433
+              },
+              {
+                "name": "거제",
+                "lat": 34.88,
+                "lon": 128.62
+              },
+              {
+                "name": "가덕도",
+                "lat": 35.03,
+                "lon": 128.83
+              }
+            ]
+          }
+        },
+        {
+          "say": "더 이상한 건 반대쪽입니다. 부산에서 온 길은 훨씬 넓은 바다를 건너서 거제에 닿아 있습니다.",
+          "image": "File:First Busan–Geoje Bridge1.jpg",
+          "where": "거가대교",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 34.92,
+              "lon": 128.62,
+              "span": 0.72
+            },
+            "roads": [
+              {
+                "file": "daejeon-tongyeong"
+              },
+              {
+                "file": "geoga"
+              }
+            ],
+            "pins": [
+              {
+                "name": "통영",
+                "lat": 34.854,
+                "lon": 128.433
+              },
+              {
+                "name": "거제",
+                "lat": 34.88,
+                "lon": 128.62
+              },
+              {
+                "name": "가덕도",
+                "lat": 35.03,
+                "lon": 128.83
+              }
+            ]
+          }
+        },
+        {
+          "say": "섬이니까 어려웠겠지. 바다를 건너는 게 어디 쉬운가. 저도 그렇게 생각했습니다.",
+          "image": "File:Geoje Haegeumgang.JPG",
+          "where": "해금강 · 거제",
+          "cuts": [
+            {
+              "image": "File:Geoje Coast.JPG",
+              "where": "거제 바다"
+            }
+          ],
+          "punch": "바다 때문이겠지?",
+          "punchAt": "바다를"
+        },
+        {
+          "say": "그런데 통영과 거제 사이에는 1971년부터 다리가 있었습니다. 지금은 그 옆에 하나가 더 있습니다.",
+          "image": "File:Tongyeong-city-from-air.jpg",
+          "where": "하늘에서 본 통영",
+          "cuts": [
+            {
+              "image": "File:Namhae Bridge.jpg",
+              "where": "남해대교 · 자료 사진"
+            }
+          ],
+          "punch": "다리는 있었다",
+          "punchAt": "다리가"
+        },
+        {
+          "say": "바다는 벌써 건넜습니다. 그러면 고속도로를 막은 건 대체 뭘까요?",
+          "image": "File:Namhae Bridge2.jpg",
+          "where": "남해대교 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:KE-35-JS-Cl0.jpg",
+              "where": "대전~통영 고속도로"
+            }
+          ]
+        },
+        {
+          "say": "답은 두꺼운 보고서 안에 있었습니다. 숫자 하나를 바꿀 때마다 길은 이어졌다가, 끊겼다가 합니다.",
+          "image": "File:Financial Calculator Hewlett-Packard HP-12C built from 1981, this item was produced in 1988.jpg",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:KE-35-MJ-JS-Cl3.jpg",
+              "where": "대전~통영 고속도로"
+            }
+          ],
+          "punch": "범인은 계산서",
+          "punchAt": "숫자 하나를"
+        },
+        {
+          "say": "그리고 2025년, 신문은 드디어 통과했다고 썼습니다. 그런데 보고서를 펴 보면 이상한 조건이 하나 붙어 있습니다.",
+          "image": "File:South Korean West Coast Expressway.jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:HP-15C Calculator-horizontal.jpg",
+              "where": "계산기 · 자료 사진"
+            }
+          ],
+          "punch": "이상한 조건 하나",
+          "punchAt": "이상한 조건"
+        }
+      ]
+    },
+    {
+      "title": "좁은 바다와 넓은 바다",
+      "lines": [
+        {
+          "say": "먼저 바다부터 보겠습니다. 당신은 지금 통영 끝에 서 있습니다. 건너편 거제가 손에 잡힐 듯 가깝습니다.",
+          "image": "File:Tongyeong Coastal Ferry Terminal.jpg",
+          "where": "통영 여객선 터미널",
+          "cuts": [
+            {
+              "image": "File:Tongyeong - panoramio.jpg",
+              "where": "통영 항구"
+            }
+          ]
+        },
+        {
+          "say": "둘 사이의 물길은 강처럼 좁습니다. 1971년에 놓인 첫 다리의 길이가 740m였습니다.",
+          "image": "File:Tongyeong-city-from-air.jpg",
+          "where": "하늘에서 본 통영",
+          "chart": {
+            "kind": "number",
+            "value": "740m",
+            "label": "옛 거제대교 길이"
+          }
+        },
+        {
+          "say": "어른 걸음으로 십 분이면 건넙니다. 그때부터 거제는 육지와 이어진 섬이었습니다.",
+          "image": "File:Namhae Bridge1.jpg",
+          "where": "남해대교 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korea-Geoje-Gohyeon Castle-02.jpg",
+              "where": "고현성 · 거제"
+            }
+          ]
+        },
+        {
+          "say": "1999년에는 바로 옆에 새 다리가 하나 더 생깁니다. 두 번째로 바다를 건넌 겁니다.",
+          "image": "File:Noryang Bridge and Namhae Bridge aerial.jpg",
+          "where": "남해대교와 노량대교 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:NamhaeBridge-N.jpg",
+              "where": "남해대교 · 자료 사진"
+            }
+          ],
+          "punch": "벌써 두 번째",
+          "punchAt": "두 번째로"
+        },
+        {
+          "say": "이번엔 섬 반대편으로 가 보겠습니다. 부산 가덕도와 거제 사이, 바다가 훤히 열린 곳입니다.",
+          "image": "File:First Busan–Geoje Bridge4.jpg",
+          "where": "거가대교 · 거제 쪽",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 34.93,
+              "lon": 128.76,
+              "span": 0.62
+            },
+            "roads": [
+              {
+                "file": "geoga"
+              }
+            ],
+            "pins": [
+              {
+                "name": "거제",
+                "lat": 34.88,
+                "lon": 128.62
+              },
+              {
+                "name": "가덕도",
+                "lat": 35.03,
+                "lon": 128.83
+              }
+            ]
+          }
+        },
+        {
+          "say": "여기 놓인 길은 8.2km나 됩니다. 섬과 섬은 다리로 잇고, 나머지는 바다 밑으로 지나갑니다.",
+          "image": "File:First Busan–Geoje Bridge2.jpg",
+          "where": "거가대교",
+          "chart": {
+            "kind": "number",
+            "value": "8.2km",
+            "label": "부산~거제 바닷길"
+          }
+        },
+        {
+          "say": "가장 깊은 곳은 바다 밑 48m입니다. 아파트 열여섯 층을 거꾸로 세운 깊이죠.",
+          "image": "File:Korean highway Expressway in South Korea Tunnel.jpg",
+          "where": "고속도로 터널 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "48m",
+            "label": "가장 깊은 곳"
+          }
+        },
+        {
+          "say": "그러니까 좁은 바다에는 고속도로가 없고, 넓은 바다에는 길이 있습니다. 바다 탓이 아니라는 뜻이죠.",
+          "image": "File:First Busan–Geoje Bridge3.jpg",
+          "where": "거가대교 · 거제 쪽",
+          "cuts": [
+            {
+              "image": "File:Namhae-bridge-1679086.jpg",
+              "where": "남해대교 · 자료 사진"
+            }
+          ],
+          "punch": "바다 탓이 아니다",
+          "punchAt": "바다 탓이"
+        },
+        {
+          "say": "그럼 애초에 이을 생각이 없었던 걸까요? 아닙니다. 나라의 도로 계획에는 이 길이 들어 있었습니다.",
+          "image": "File:KE-35-MJ-OD-Cl3.jpg",
+          "where": "대전~통영 고속도로",
+          "cuts": [
+            {
+              "image": "File:Korea-Geoje-Gohyeon Castle-01.jpg",
+              "where": "고현성 · 거제"
+            }
+          ],
+          "punch": "계획에는 있었다",
+          "punchAt": "나라의"
+        }
+      ]
+    },
+    {
+      "title": "100원짜리 시험",
+      "lines": [
+        {
+          "say": "1992년, 거제까지 고속도로를 잇는 길이 검토됩니다. 아직 대전에서 내려오는 길도 다 놓이기 전입니다.",
+          "image": "File:South Korean Highway Expressway (3).jpg",
+          "where": "공사 중인 다리 기둥 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:KE-35-MJ-JS-Cl2.jpg",
+              "where": "대전~통영 고속도로"
+            }
+          ]
+        },
+        {
+          "say": "다섯 해 뒤에는 대통령 선거 공약이 됩니다. 그 이듬해에는 나라의 도로 계획에도 이름을 올립니다.",
+          "image": "File:Jinju castle-outside.jpg",
+          "where": "진주성 밖",
+          "chart": {
+            "kind": "timeline",
+            "items": [
+              {
+                "when": "1992",
+                "what": "검토"
+              },
+              {
+                "when": "1997",
+                "what": "선거 공약"
+              },
+              {
+                "when": "1998",
+                "what": "도로 계획"
+              }
+            ],
+            "at": 2
+          }
+        },
+        {
+          "say": "거제는 그럴 만한 섬이었습니다. 바다 위의 공장만 한 배들이 여기서 만들어지니까요.",
+          "image": "File:LNG Carrier DSME.jpg",
+          "where": "조선소 · 거제",
+          "cuts": [
+            {
+              "image": "File:Geoje Samsung shipbuiding.jpg",
+              "where": "조선소 · 거제"
+            }
+          ]
+        },
+        {
+          "say": "사람도 짐도 끊임없이 드나드는 곳입니다. 길이 좋아지면 반길 사람이 많았죠.",
+          "image": "File:Ingalls Shipbuilding.JPEG",
+          "where": "조선소 · 미국",
+          "cuts": [
+            {
+              "image": "File:Dockyard cranes along the River Clyde in Glasgow.jpg",
+              "where": "조선소 크레인 · 영국"
+            }
+          ]
+        },
+        {
+          "say": "이제 남은 것은 하나. 나라가 큰돈을 쓰기 전에 꼭 거치는 시험입니다. 이름은 예비타당성조사.",
+          "image": "File:HP-15C Programmable Scientific Calculator introduced 1982 (edited, built from 2 images).jpg",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (4).jpg",
+              "where": "고속도로 · 자료 사진",
+              "at": "100% 50%"
+            }
+          ]
+        },
+        {
+          "say": "이름은 어렵지만 묻는 건 단순합니다. 100원을 들이면 얼마가 돌아오는가.",
+          "image": "File:Daegu Busan Expressway Gimhae Busan TG.jpg",
+          "where": "요금소 · 김해",
+          "chart": {
+            "kind": "number",
+            "value": "100원",
+            "label": "들인 만큼 돌아올까?"
+          }
+        },
+        {
+          "say": "백 원보다 많이 돌아오면 놓을 만한 길입니다. 적게 돌아오면 다시 생각해 볼 길이고요.",
+          "image": "File:Korea Expressway tollgate ic.jpg",
+          "where": "요금소 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:KE-35-MJ-OD-Cl0.jpg",
+              "where": "대전~통영 고속도로"
+            }
+          ]
+        },
+        {
+          "say": "2001년 늦가을, 거제로 가는 길이 이 시험지를 받습니다. 답안지는 이듬해에 나옵니다.",
+          "image": "File:Korean highway Expressway in South Korea Ansan.jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:KE-35-JS-Cl2.jpg",
+              "where": "대전~통영 고속도로"
+            }
+          ],
+          "punch": "시험지를 받다",
+          "punchAt": "시험지를"
+        }
+      ]
+    },
+    {
+      "title": "요금 하나에 뒤집힌 답",
+      "lines": [
+        {
+          "say": "답안지를 펴 보겠습니다. 약 40km짜리 길에, 그때 돈으로 1조 원이 훌쩍 넘게 듭니다.",
+          "image": "File:KE-35-MJ-OD-Cl2.jpg",
+          "where": "대전~통영 고속도로",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (7).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "왜 이렇게 비쌀까요? 길의 절반쯤이 다리 아니면 터널이기 때문입니다.",
+          "image": "File:Daegu Busan Expressway Yongsan Tunnel.jpg",
+          "where": "고속도로 터널 · 대구~부산",
+          "cuts": [
+            {
+              "image": "File:Noryang Bridge and Namhae Bridge aerial.jpg",
+              "where": "남해대교와 노량대교 · 자료 사진"
+            }
+          ],
+          "punch": "절반이 다리와 터널",
+          "punchAt": "절반쯤이"
+        },
+        {
+          "say": "돈이 많이 드는 건 알겠습니다. 문제는 돌아오는 값입니다. 여기서 계산이 이상해집니다.",
+          "image": "File:Kalimash toll 2 (OSCAL19 trip).jpg",
+          "where": "요금소 · 알바니아",
+          "cuts": [
+            {
+              "image": "File:Heimatmuseum Herrnhut 41.jpg",
+              "where": "옛 계산기 · 독일"
+            }
+          ]
+        },
+        {
+          "say": "그때 거제에는 또 하나의 길이 준비되고 있었습니다. 아까 본 부산 쪽 바닷길입니다. 그런데 이 길은 돈을 받습니다.",
+          "image": "File:Not the longest bridge in Korea (5590954304).jpg",
+          "where": "부산에서 본 거가대교",
+          "at": "50% 100%",
+          "cuts": [
+            {
+              "image": "File:Rostock Warnowtunnel 2008-09-13 039a.jpg",
+              "where": "요금소 · 독일"
+            }
+          ],
+          "punch": "그런데 유료다",
+          "punchAt": "돈을 받습니다"
+        },
+        {
+          "say": "보고서가 놓은 통행료는 8,000원. 이 숫자가 왜 문제일까요?",
+          "image": "File:Betalstationen Store Baeltbroen 20160712 0004 (27996589540).jpg",
+          "where": "요금소 · 덴마크",
+          "chart": {
+            "kind": "number",
+            "value": "8,000원",
+            "label": "보고서가 가정한 통행료"
+          }
+        },
+        {
+          "say": "두 길을 이어 보겠습니다. 대전에서 내려온 차가 거제를 지나 부산으로 가려면, 이 요금소를 꼭 지나야 합니다.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35,
+              "lon": 128.5,
+              "span": 1.5
+            },
+            "roads": [
+              {
+                "file": "daejeon-tongyeong"
+              },
+              {
+                "file": "geoga"
+              }
+            ],
+            "pins": [
+              {
+                "name": "진주",
+                "lat": 35.18,
+                "lon": 128.1
+              },
+              {
+                "name": "통영",
+                "lat": 34.854,
+                "lon": 128.433
+              },
+              {
+                "name": "거제",
+                "lat": 34.88,
+                "lon": 128.62
+              },
+              {
+                "name": "부산",
+                "lat": 35.12,
+                "lon": 129.02
+              }
+            ]
+          }
+        },
+        {
+          "say": "통행료가 아까우면 그 길로 안 갑니다. 그러면 앞에 붙은 고속도로도 덩달아 한산해지죠.",
+          "image": "File:2nd Gyeongin Expressway South Incheon TG.JPG",
+          "where": "요금소 · 인천",
+          "cuts": [
+            {
+              "image": "File:South Korea Expressway (9).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "통행료를 아예 없는 셈 치면, 100원을 들여 107원이 돌아옵니다. 놓을 만한 길입니다.",
+          "image": "File:Pyeongtaek rest area in South Korea expressway highway.jpg",
+          "where": "휴게소 앞 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "107원",
+            "label": "통행료가 없다고 치면"
+          }
+        },
+        {
+          "say": "그런데 통행료 부담을 다 넣으면, 똑같은 길이 25원도 못 벌어 옵니다.",
+          "image": "File:Saint Petersburg Flood Barrier Toll Plaza A118.jpg",
+          "where": "요금소 · 러시아",
+          "chart": {
+            "kind": "number",
+            "value": "25원 아래",
+            "label": "통행료를 다 넣으면"
+          }
+        },
+        {
+          "say": "길은 그대로인데 요금 하나에 답이 뒤집혔습니다. 보고서는 그 사이 어디쯤이 현실이라고 봤습니다.",
+          "image": "File:Seohaean Expressway West Seoul Toll Gate 20231113 (02).jpg",
+          "where": "요금소 · 서서울",
+          "chart": {
+            "kind": "bars",
+            "title": "100원을 들이면 돌아오는 돈",
+            "items": [
+              {
+                "label": "통행료 무시",
+                "value": 107,
+                "text": "107원"
+              },
+              {
+                "label": "4분의 1만",
+                "value": 90,
+                "text": "90원"
+              },
+              {
+                "label": "절반만",
+                "value": 60,
+                "text": "60원"
+              },
+              {
+                "label": "다 넣으면",
+                "value": 24.5,
+                "text": "25원 아래"
+              }
+            ]
+          }
+        },
+        {
+          "say": "현실적인 답은 60원에서 90원 사이. 들인 돈을 다 못 건집니다.",
+          "image": "File:Pyeongtaek tollgate in South Korea expressway highway.jpg",
+          "where": "요금소 · 평택",
+          "cuts": [
+            {
+              "image": "File:Hoenggye IC Yeongdong Expressway.jpg",
+              "where": "요금소 · 횡계"
+            }
+          ],
+          "punch": "백 원이 안 된다",
+          "punchAt": "다 못"
+        }
+      ]
+    },
+    {
+      "title": "필요하지만 급하지 않다",
+      "lines": [
+        {
+          "say": "그래서 결론은 어떻게 났을까요? 멀리 보면 필요하지만, 당장 급하지는 않다. 그런 뜻으로 적혀 있습니다.",
+          "image": "File:Heimatmuseum Herrnhut 41.jpg",
+          "where": "옛 계산기 · 독일",
+          "cuts": [
+            {
+              "image": "File:KE-35-MJ-OD-Cl3.jpg",
+              "where": "대전~통영 고속도로"
+            }
+          ],
+          "punch": "급하지 않다",
+          "punchAt": "급하지는"
+        },
+        {
+          "say": "참 점잖은 거절입니다. 언제 밥 한번 먹자는 말처럼 들리지 않습니까?",
+          "image": "File:Geoje Food OysterCuisine.jpg",
+          "where": "거제 굴 요리",
+          "cuts": [
+            {
+              "image": "File:Old Geoje town hall.jpg",
+              "where": "거제 옛 관아"
+            }
+          ],
+          "punch": "언제 밥 한번?",
+          "punchAt": "밥 한번"
+        },
+        {
+          "say": "이유도 있습니다. 이 길로 이루려던 목적의 대부분은, 부산 쪽 바닷길이 이뤄 준다는 겁니다.",
+          "image": "File:First Busan–Geoje Bridge3.jpg",
+          "where": "거가대교 · 거제 쪽",
+          "cuts": [
+            {
+              "image": "File:2018-10-20 Busan Harbor Bridge with Container Terminal.jpg",
+              "where": "부산항"
+            }
+          ]
+        },
+        {
+          "say": "거제에서 대전이나 서울로 가려는 사람에게는 이상하게 들릴 수도 있습니다. 그쪽은 부산과 반대편이니까요.",
+          "image": "File:Geoje OkpoPath.JPG",
+          "where": "거제 옥포",
+          "cuts": [
+            {
+              "image": "File:KE-35-MJ-JS-Cl2.jpg",
+              "where": "대전~통영 고속도로"
+            }
+          ]
+        },
+        {
+          "say": "그런데 이 대목은 이야기가 엇갈립니다. 여러 기사에는 이때 조사를 통과했다고 나옵니다.",
+          "image": "File:South Korea Expressway (9).jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (9).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "훗날의 보고서가 다시 적은 그때 점수는 0.322입니다. 합격선은 0.5고요. 기사와는 꽤 다르죠.",
+          "image": "File:HP 41CV Calculator.JPG",
+          "where": "계산기 · 자료 사진",
+          "chart": {
+            "kind": "bars",
+            "title": "2002년의 종합 점수",
+            "items": [
+              {
+                "label": "거제 가는 길",
+                "value": 0.322,
+                "text": "0.322"
+              },
+              {
+                "label": "합격선",
+                "value": 0.5,
+                "text": "0.5"
+              }
+            ]
+          }
+        },
+        {
+          "say": "2005년 12월, 대전에서 내려온 길이 마침내 통영에 닿습니다. 그리고 그 자리에서 끝납니다.",
+          "image": "File:Jinju Castle-Gongbook-gate.jpg",
+          "where": "진주성",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35,
+              "lon": 128.3,
+              "span": 1.4
+            },
+            "roads": [
+              {
+                "file": "daejeon-tongyeong"
+              }
+            ],
+            "pins": [
+              {
+                "name": "진주",
+                "lat": 35.18,
+                "lon": 128.1
+              },
+              {
+                "name": "통영",
+                "lat": 34.854,
+                "lon": 128.433
+              },
+              {
+                "name": "거제",
+                "lat": 34.88,
+                "lon": 128.62
+              }
+            ]
+          }
+        },
+        {
+          "say": "왜 하필 여기서 끝냈는지, 한마디로 적어 둔 문서는 찾지 못했습니다. 다만 계산서는 분명히 말리고 있었습니다.",
+          "image": "File:Jinju castle and Nam river.jpg",
+          "where": "진주성과 남강",
+          "cuts": [
+            {
+              "image": "File:Nam river and Jinju castle.jpg",
+              "where": "남강 · 진주"
+            }
+          ]
+        },
+        {
+          "say": "길 끝에서 거제까지는 차로 금방입니다. 그 금방이 스무 해를 넘깁니다.",
+          "image": "File:KE-35-MJ-OD-Cl0.jpg",
+          "where": "대전~통영 고속도로",
+          "cuts": [
+            {
+              "image": "File:KE-35-MJ-JS-Cl3.jpg",
+              "where": "대전~통영 고속도로"
+            }
+          ],
+          "punch": "스무 해",
+          "punchAt": "스무 해를"
+        }
+      ]
+    },
+    {
+      "title": "서랍 속의 설계도",
+      "lines": [
+        {
+          "say": "그렇다고 바로 포기한 건 아닙니다. 2004년 말만 해도, 몇 해 안에 공사를 시작할 거라는 기사가 나왔습니다.",
+          "image": "File:Korean highway Expressway in South Korea Ansan.jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (7).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "실제로 2007년에는 기본설계까지 마칩니다. 그림은 다 그려 놓은 겁니다.",
+          "image": "File:Gaji Tunnel.jpg",
+          "where": "가지산터널 · 울산",
+          "cuts": [
+            {
+              "image": "File:Expressway No.100 Suri Tunnel 20240722.jpg",
+              "where": "수리터널 · 자료 사진"
+            }
+          ],
+          "punch": "그림은 다 그렸다",
+          "punchAt": "그림은"
+        },
+        {
+          "say": "그런데 감사원이 제동을 겁니다. 들인 돈만큼 값을 못 할 것 같다는 지적이었습니다.",
+          "image": "File:Seohaean Expressway West Seoul Toll Gate 20231113 (01).jpg",
+          "where": "요금소 · 서서울",
+          "cuts": [
+            {
+              "image": "File:HP 97s (1977) (6981095540).jpg",
+              "where": "계산기 · 자료 사진"
+            }
+          ],
+          "punch": "감사원의 제동",
+          "punchAt": "감사원이"
+        },
+        {
+          "say": "한 지역 신문의 칼럼은 이유를 이렇게 전합니다. 바로 옆에 국도가 나란히 있으니 착공을 늦추라고요.",
+          "image": "File:Pyeongtaek City Sejong Pyeongtaek-ro Road 20240729.jpg",
+          "where": "국도 · 평택",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 34.93,
+              "lon": 128.52,
+              "span": 0.5
+            },
+            "roads": [
+              {
+                "file": "daejeon-tongyeong"
+              },
+              {
+                "file": "geoje-14",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "통영",
+                "lat": 34.854,
+                "lon": 128.433
+              },
+              {
+                "name": "거제",
+                "lat": 34.88,
+                "lon": 128.62
+              }
+            ]
+          }
+        },
+        {
+          "say": "틀린 말은 아닙니다. 지도의 흰 선이 그 국도입니다. 지금도 통영에서 거제로 가는 차는 이 길을 탑니다.",
+          "image": "File:Pyeongtaek City Sejong Pyeongtaek-ro Road 20240729.jpg",
+          "where": "국도 · 평택",
+          "cuts": [
+            {
+              "image": "File:Namhae-bridge-1679086.jpg",
+              "where": "남해대교 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "다만 여름 휴가철에 그 길에 서 본 분이라면, 하고 싶은 말이 많으실 겁니다.",
+          "image": "File:Hakdong beach, Geoje-do, Korea.jpg",
+          "where": "학동 해변 · 거제",
+          "cuts": [
+            {
+              "image": "File:Geoje beach.jpeg",
+              "where": "거제 해변"
+            }
+          ],
+          "punch": "할 말 많습니다",
+          "punchAt": "하고 싶은"
+        },
+        {
+          "say": "설계도는 그렇게 서랍으로 들어갑니다. 그사이 섬 반대편에서는 바다가 열리고 있었습니다.",
+          "image": "File:Tongyeong Coastal Ferry Terminal.jpg",
+          "where": "통영 여객선 터미널",
+          "cuts": [
+            {
+              "image": "File:Not the longest bridge in Korea (5590954304).jpg",
+              "where": "부산에서 본 거가대교",
+              "at": "50% 100%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "부산이 먼저 왔다",
+      "lines": [
+        {
+          "say": "2010년 12월, 부산에서 거제까지 바닷길이 열립니다. 첫날에만 차가 삼만 대 넘게 몰렸습니다.",
+          "image": "File:First Busan–Geoje Bridge2.jpg",
+          "where": "거가대교",
+          "cuts": [
+            {
+              "image": "File:거가대교.jpg",
+              "where": "거가대교 위"
+            }
+          ],
+          "punch": "첫날 3만 대",
+          "punchAt": "삼만 대"
+        },
+        {
+          "say": "뱅 돌아가면 140km였던 길이 60km가 됩니다. 두 시간 넘던 길이 한 시간 안쪽으로 줄어든다고 했죠.",
+          "image": "File:First Busan–Geoje Bridge1.jpg",
+          "where": "거가대교",
+          "chart": {
+            "kind": "bars",
+            "title": "부산에서 거제까지",
+            "items": [
+              {
+                "label": "돌아가던 길",
+                "value": 140,
+                "text": "140km"
+              },
+              {
+                "label": "바닷길",
+                "value": 60,
+                "text": "60km"
+              }
+            ]
+          }
+        },
+        {
+          "say": "부산에서 퇴근하고 거제로 굴을 먹으러 건너갈 수도 있게 된 겁니다.",
+          "image": "File:Geoje Food OysterCuisine.jpg",
+          "where": "거제 굴 요리"
+        },
+        {
+          "say": "대신 공짜는 아닙니다. 승용차 한 대가 한 번 건너는 데 만 원. 지금도 그 값입니다.",
+          "image": "File:Rostock Warnowtunnel 2008-09-13 039a.jpg",
+          "where": "요금소 · 독일",
+          "chart": {
+            "kind": "number",
+            "value": "1만 원",
+            "label": "승용차가 한 번 건너는 값"
+          }
+        },
+        {
+          "say": "그리고 바로 다음 달, 통영 쪽 길의 두 번째 시험 결과가 나옵니다. 이번에는 100원에 32원.",
+          "image": "File:KE-35-JS-Cl1.jpg",
+          "where": "대전~통영 고속도로",
+          "chart": {
+            "kind": "number",
+            "value": "32원",
+            "label": "2011년 · 100원을 들이면"
+          }
+        },
+        {
+          "say": "현실적으로 봤던 첫 번째 답보다도 나빠졌습니다. 이번에도 보류입니다.",
+          "image": "File:KE-35-JS-Cl2.jpg",
+          "where": "대전~통영 고속도로",
+          "cuts": [
+            {
+              "image": "File:South Korean West Coast Expressway.jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ],
+          "punch": "또 보류",
+          "punchAt": "보류입니다"
+        },
+        {
+          "say": "여기까지만 보면 끝난 이야기 같습니다. 부산이 먼저 왔고, 통영 쪽은 졌다. 그런데 열네 해 뒤에 답이 바뀝니다.",
+          "image": "File:2018-10-20 Busan Harbor Bridge with Container Terminal.jpg",
+          "where": "부산항",
+          "cuts": [
+            {
+              "image": "File:KE-35-MJ-JS-Cl1.jpg",
+              "where": "대전~통영 고속도로"
+            }
+          ],
+          "punch": "답이 바뀐다",
+          "punchAt": "답이"
+        }
+      ]
+    },
+    {
+      "title": "통과한 계산서를 펴 보니",
+      "lines": [
+        {
+          "say": "2025년 여름, 반가운 제목이 신문에 실립니다. 거제까지 가는 고속도로, 드디어 조사 통과.",
+          "image": "File:KE-35-MJ-OD-Cl2.jpg",
+          "where": "대전~통영 고속도로",
+          "cuts": [
+            {
+              "image": "File:Korea Expressway tollgate ic.jpg",
+              "where": "요금소 · 자료 사진"
+            }
+          ],
+          "punch": "드디어 통과!",
+          "punchAt": "드디어"
+        },
+        {
+          "say": "그럼 이제는 돈값을 하게 된 걸까요? 보고서를 펴 보겠습니다. 이번에도 들인 돈을 다 못 건집니다.",
+          "image": "File:HP 97s (1977) (6981095540).jpg",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Seohaean Expressway West Seoul Toll Gate 20231113 (02).jpg",
+              "where": "요금소 · 서서울"
+            }
+          ],
+          "punch": "이번에도 모자란다",
+          "punchAt": "다 못"
+        },
+        {
+          "say": "100원을 들이면 많아야 81원입니다. 그런데 어떻게 통과했을까요?",
+          "image": "File:Pyeongtaek tollgate in South Korea expressway highway.jpg",
+          "where": "요금소 · 평택",
+          "chart": {
+            "kind": "bars",
+            "title": "2025년 · 100원을 들이면",
+            "items": [
+              {
+                "label": "좋은 경우",
+                "value": 81,
+                "text": "81원"
+              },
+              {
+                "label": "나쁜 경우",
+                "value": 53,
+                "text": "53원"
+              }
+            ]
+          }
+        },
+        {
+          "say": "이 시험은 돈만 따지지 않습니다. 지역에 얼마나 필요한지, 나라가 고르게 크는 데 도움이 되는지도 점수로 매깁니다.",
+          "image": "File:Old Geoje town hall.jpg",
+          "where": "거제 옛 관아",
+          "cuts": [
+            {
+              "image": "File:Korea-Geoje-Gohyeon Castle-02.jpg",
+              "where": "고현성 · 거제"
+            }
+          ]
+        },
+        {
+          "say": "여덟 사람이 채점했습니다. 다섯이 찬성, 셋이 반대. 합친 점수는 0.518이었습니다.",
+          "image": "File:LNG Carrier DSME.jpg",
+          "where": "조선소 · 거제",
+          "chart": {
+            "kind": "number",
+            "value": "0.518",
+            "label": "합격선은 0.5"
+          }
+        },
+        {
+          "say": "턱걸이입니다. 의견이 이렇게 갈리면 0.517은 넘어야 분명한 통과로 봅니다. 천 분의 일 차이로 넘은 겁니다.",
+          "image": "File:Choksuk Pavillion-JinjuCastle3.jpg",
+          "where": "촉석루 · 진주",
+          "cuts": [
+            {
+              "image": "File:Jinjuseong Fortress 01.jpg",
+              "where": "진주성"
+            }
+          ],
+          "punch": "0.001 차이",
+          "punchAt": "천 분의 일"
+        },
+        {
+          "say": "그런데 이 점수에는 조건이 달려 있습니다. 다른 길 하나가 아주 늦게 열린다고 칠 때만 나오는 점수입니다.",
+          "image": "File:Bridge-3825439.jpg",
+          "where": "마창대교 · 마산 앞바다",
+          "cuts": [
+            {
+              "image": "File:Geoje Haegeumgang.JPG",
+              "where": "해금강 · 거제"
+            }
+          ],
+          "punch": "조건이 있다",
+          "punchAt": "조건이"
+        },
+        {
+          "say": "그 길이 일찍 열린다고 치면 점수는 뚝 떨어집니다. 찬성은 한 사람뿐이고, 결과는 탈락입니다.",
+          "image": "File:Portalkran Sietas1.jpg",
+          "where": "조선소 크레인 · 독일",
+          "chart": {
+            "kind": "bars",
+            "title": "같은 길, 다른 점수",
+            "items": [
+              {
+                "label": "그 길이 늦으면",
+                "value": 0.518,
+                "text": "0.518"
+              },
+              {
+                "label": "그 길이 이르면",
+                "value": 0.458,
+                "text": "0.458"
+              }
+            ]
+          }
+        },
+        {
+          "say": "아직 있지도 않은 길이 이 길의 운명을 쥐고 있는 겁니다. 도대체 어떤 길일까요?",
+          "image": "File:Geoje Samsung shipbuiding.jpg",
+          "where": "조선소 · 거제",
+          "cuts": [
+            {
+              "image": "File:Namhae Bridge2.jpg",
+              "where": "남해대교 · 자료 사진"
+            }
+          ],
+          "punch": "있지도 않은 길",
+          "punchAt": "있지도"
+        }
+      ]
+    },
+    {
+      "title": "세 번째 바닷길",
+      "lines": [
+        {
+          "say": "지도에 점선을 하나 그려 보겠습니다. 마산에서 거제로 곧장 건너오는 바닷길입니다. 국도 5호선의 빠진 조각이죠.",
+          "image": "File:Masan Changwon Bridge1.jpg",
+          "where": "마창대교 · 마산 앞바다",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 34.975,
+              "lon": 128.6,
+              "span": 0.9
+            },
+            "roads": [
+              {
+                "file": "geoje-14",
+                "color": "old"
+              },
+              {
+                "file": "masan-5",
+                "color": "old"
+              },
+              {
+                "file": "masan-geoje-plan",
+                "color": "plan"
+              }
+            ],
+            "pins": [
+              {
+                "name": "마산",
+                "lat": 35.19,
+                "lon": 128.565
+              },
+              {
+                "name": "거제",
+                "lat": 34.88,
+                "lon": 128.62
+              },
+              {
+                "name": "통영",
+                "lat": 34.854,
+                "lon": 128.433
+              }
+            ]
+          }
+        },
+        {
+          "say": "2008년에 시작한 사업입니다. 그런데 바다 구간은 2026년 초에도 언제 첫 삽을 뜰지 정하지 못했습니다.",
+          "image": "File:South Korean Highway Expressway (3).jpg",
+          "where": "공사 중인 다리 기둥 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:The Hallyeohaesang national park in Namhae, South Korea.jpg",
+              "where": "남해 바다"
+            }
+          ],
+          "punch": "첫 삽도 아직",
+          "punchAt": "언제 첫"
+        },
+        {
+          "say": "왜 이렇게 늦을까요? 이 길은 국도라서 공짜입니다. 뜻밖에도 그게 문제가 됐습니다.",
+          "image": "File:Expressway No.100 Suri Tunnel 20240722.jpg",
+          "where": "수리터널 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Gaji Tunnel.jpg",
+              "where": "가지산터널 · 울산"
+            }
+          ],
+          "punch": "공짜라서 문제",
+          "punchAt": "그게 문제가"
+        },
+        {
+          "say": "공짜 길이 열리면, 만 원을 내던 부산 쪽 손님이 줄어듭니다. 그 손해를 누가 메울지를 두고 오래 멈춰 있었습니다.",
+          "image": "File:Kalimash toll 3 (OSCAL19 trip).jpg",
+          "where": "요금소 · 알바니아",
+          "cuts": [
+            {
+              "image": "File:Daegu Busan Expressway Gimhae Busan TG.jpg",
+              "where": "요금소 · 김해"
+            }
+          ]
+        },
+        {
+          "say": "어디서 본 장면 아닙니까? 첫 번째 시험에서 답을 가른 것도 바로 저 바닷길의 통행료였습니다.",
+          "image": "File:Hoenggye IC Yeongdong Expressway.jpg",
+          "where": "요금소 · 횡계",
+          "cuts": [
+            {
+              "image": "File:Seohaean Expressway West Seoul Toll Gate 20231113 (01).jpg",
+              "where": "요금소 · 서서울"
+            }
+          ],
+          "punch": "또 통행료",
+          "punchAt": "통행료였습니다"
+        },
+        {
+          "say": "이 점선이 2034년에 열리면 고속도로는 탈락, 2051년에 열리면 통과. 보고서는 두 경우를 다 계산했습니다.",
+          "image": "File:KE-35-JS-Cl0.jpg",
+          "where": "대전~통영 고속도로",
+          "chart": {
+            "kind": "timeline",
+            "items": [
+              {
+                "when": "2034",
+                "what": "열리면 탈락"
+              },
+              {
+                "when": "2051",
+                "what": "열리면 통과"
+              }
+            ],
+            "at": 1
+          }
+        },
+        {
+          "say": "처음부터 둘이었던 것도 아닙니다. 한 차례 점검을 받은 뒤, 늦게 열리는 경우도 봐 달라고 국토교통부가 요청했습니다.",
+          "image": "File:Financial Calculator Hewlett-Packard HP-12C built from 1981, this item was produced in 1988.jpg",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Ingalls Shipbuilding.JPEG",
+              "where": "조선소 · 미국"
+            }
+          ],
+          "punch": "나중에 더해진 가정",
+          "punchAt": "늦게 열리는"
+        },
+        {
+          "say": "연구진도 필요하다고 봤습니다. 언제 열릴지 정말 모르니까요. 경상남도는 2045년쯤으로 내다봅니다. 하필 딱 그 사이입니다.",
+          "image": "File:Bridge-3825439.jpg",
+          "where": "마창대교 · 마산 앞바다",
+          "chart": {
+            "kind": "timeline",
+            "items": [
+              {
+                "when": "2034",
+                "what": "탈락"
+              },
+              {
+                "when": "2045쯤",
+                "what": "도의 전망"
+              },
+              {
+                "when": "2051",
+                "what": "통과"
+              }
+            ],
+            "at": 1
+          }
+        },
+        {
+          "say": "그래서 어느 점수가 맞을지는 아무도 모릅니다. 보고서도 그 길이 앞당겨지면 다시 따져 보라고 적었습니다.",
+          "image": "File:Masan Changwon Bridge1.jpg",
+          "where": "마창대교 · 마산 앞바다",
+          "cuts": [
+            {
+              "image": "File:KE-35-MJ-OD-Cl1.jpg",
+              "where": "대전~통영 고속도로"
+            }
+          ],
+          "punch": "아무도 모른다",
+          "punchAt": "아무도"
+        }
+      ]
+    },
+    {
+      "title": "길이 길을 막는다",
+      "lines": [
+        {
+          "say": "이제 세 갈래를 한 장에 놓아 보겠습니다. 부산에서 온 길, 통영에서 멈춘 길, 마산에서 올 점선입니다.",
+          "image": "File:The Hallyeohaesang national park in Namhae, South Korea.jpg",
+          "where": "남해 바다",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 34.975,
+              "lon": 128.62,
+              "span": 0.9
+            },
+            "roads": [
+              {
+                "file": "geoje-14",
+                "color": "old"
+              },
+              {
+                "file": "masan-5",
+                "color": "old"
+              },
+              {
+                "file": "masan-geoje-plan",
+                "color": "plan"
+              },
+              {
+                "file": "daejeon-tongyeong"
+              },
+              {
+                "file": "geoga"
+              }
+            ],
+            "pins": [
+              {
+                "name": "통영",
+                "lat": 34.854,
+                "lon": 128.433
+              },
+              {
+                "name": "거제",
+                "lat": 34.88,
+                "lon": 128.62
+              },
+              {
+                "name": "가덕도",
+                "lat": 35.03,
+                "lon": 128.83
+              },
+              {
+                "name": "마산",
+                "lat": 35.19,
+                "lon": 128.565
+              }
+            ]
+          }
+        },
+        {
+          "say": "하나가 열리면 다른 하나를 놓을 이유가 줄어듭니다. 길들이 서로의 손님을 나눠 갖기 때문입니다.",
+          "image": "File:2nd Gyeongin Expressway South Incheon TG.JPG",
+          "where": "요금소 · 인천",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea Tunnel.jpg",
+              "where": "고속도로 터널 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "요즘은 그 통행료를 낮추자는 이야기도 나옵니다. 경상남도가 먼저 추진하겠다는 값은 8,000원입니다.",
+          "image": "File:거가대교.jpg",
+          "where": "거가대교 위",
+          "chart": {
+            "kind": "number",
+            "value": "8,000원",
+            "label": "도가 추진하는 통행료"
+          }
+        },
+        {
+          "say": "어디서 들어 본 숫자죠. 첫 번째 답안지에 적혀 있던 바로 그 값입니다. 다만 누가 돈을 댈지는 아직 정해지지 않았습니다.",
+          "image": "File:Betalstationen Store Baeltbroen 20160712 0004 (27996589540).jpg",
+          "where": "요금소 · 덴마크",
+          "cuts": [
+            {
+              "image": "File:Kalimash toll 4 (OSCAL19 trip).jpg",
+              "where": "요금소 · 알바니아"
+            }
+          ],
+          "punch": "그때 그 숫자",
+          "punchAt": "바로 그 값"
+        },
+        {
+          "say": "통영에서 거제까지 남은 길은 약 21km. 지금 목표는 2035년 완공입니다.",
+          "image": "File:Geoje Coast.JPG",
+          "where": "거제 바다",
+          "chart": {
+            "kind": "number",
+            "value": "21km",
+            "label": "통영에서 거제까지"
+          }
+        },
+        {
+          "say": "목표대로 된다면, 대전에서 내려온 길이 통영에서 멈춘 지 서른 해 만입니다.",
+          "image": "File:KE-35-JS-Cl1.jpg",
+          "where": "대전~통영 고속도로",
+          "cuts": [
+            {
+              "image": "File:Nam river and Jinju castle.jpg",
+              "where": "남강 · 진주"
+            }
+          ],
+          "punch": "서른 해 만에",
+          "punchAt": "서른 해"
+        },
+        {
+          "say": "정리해 보겠습니다. 고속도로를 거제 앞에 세운 건 바다가 아니었습니다. 바다는 반세기 전에 벌써 건넜습니다.",
+          "image": "File:Hakdong beach, Geoje-do, Korea.jpg",
+          "where": "학동 해변 · 거제",
+          "cuts": [
+            {
+              "image": "File:Namhae Bridge.jpg",
+              "where": "남해대교 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "길을 세운 건 계산서였고, 그 계산서를 흔든 건 늘 옆에 있는 다른 길이었습니다.",
+          "image": "File:HP-15C Programmable Scientific Calculator introduced 1982 (edited, built from 2 images).jpg",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:First Busan–Geoje Bridge4.jpg",
+              "where": "거가대교 · 거제 쪽"
+            }
+          ],
+          "punch": "길이 길을 막았다",
+          "punchAt": "다른 길이었습니다"
+        },
+        {
+          "say": "지도에서 뚝 끊긴 길을 보시면, 바다나 산만 보지 마십시오. 그 옆에 어떤 길이 있는지를 보십시오.",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 35.03,
+              "lon": 128.4,
+              "span": 1.7
+            },
+            "roads": [
+              {
+                "file": "daejeon-tongyeong"
+              },
+              {
+                "file": "geoga"
+              },
+              {
+                "file": "masan-geoje-plan",
+                "color": "plan"
+              }
+            ],
+            "pins": [
+              {
+                "name": "진주",
+                "lat": 35.18,
+                "lon": 128.1
+              },
+              {
+                "name": "통영",
+                "lat": 34.854,
+                "lon": 128.433
+              },
+              {
+                "name": "거제",
+                "lat": 34.88,
+                "lon": 128.62
+              },
+              {
+                "name": "부산",
+                "lat": 35.12,
+                "lon": 129.02
+              }
+            ]
+          }
+        },
+        {
+          "say": "여러분이 나라 살림을 맡았다면 어느 길을 먼저 놓으시겠습니까? 통영 쪽 고속도로입니까, 마산 쪽 공짜 바닷길입니까? 댓글로 알려 주십시오.",
+          "image": "File:Geoje beach.jpeg",
+          "where": "거제 해변",
+          "cuts": [
+            {
+              "image": "File:Namhae Bridge1.jpg",
+              "where": "남해대교 · 자료 사진"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
