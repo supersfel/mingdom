@@ -1083,7 +1083,7 @@
       "title": "그럼 왜 파지 않을까",
       "lines": [
         {
-          "say": "이 기사가 공개된 것이 바로 2026년, 올해 봄입니다. 그럼 가서 파면 되지 않을까요?",
+          "say": "이 기사가 공개된 것이 바로 2026년 봄입니다. 그럼 가서 파면 되지 않을까요?",
           "step": 5,
           "image": "File:Papierrollen voor de rotatiedrukpersen worden in het voorraadmagazijn gerold, Bestanddeelnr 252-0355.jpg",
           "where": "신문 인쇄 · 자료 사진",
@@ -1199,7 +1199,7 @@
           "punchAt": "파 볼 수 있는"
         },
         {
-          "say": "올해 여름에는 국무총리가 그 감옥을 찾아가 반드시 모셔 오겠다고 말했습니다. 하지만 겨울이 된 지금도 삽은 들리지 않았습니다.",
+          "say": "그해 여름에는 국무총리가 그 감옥을 찾아가 반드시 모셔 오겠다고 말했습니다. 하지만 겨울이 된 지금도 삽은 들리지 않았습니다.",
           "image": "File:旅顺苏军烈士陵园（正门）.jpg",
           "where": "러시아군 묘지 · 뤼순",
           "cuts": [

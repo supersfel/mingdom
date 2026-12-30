@@ -6,6 +6,7 @@ import {
   PUNCH_MAX,
   LONG_SYLLABLES_PER_SECOND,
   highlightParts,
+  datedErrors,
   longLineErrors,
   numbersIn,
   storyErrors,
@@ -455,5 +456,28 @@ describe('pace (#887)', () => {
     expect(punchErrors({ chapters: [ok] })).toEqual([]);
     const long = { title: 't', lines: [{ say: '가', punch: '가'.repeat(PUNCH_MAX + 1) }] };
     expect(punchErrors({ chapters: [long] }).join()).toContain('1장 1줄');
+  });
+});
+
+describe('datedErrors (#1086: finished episodes wait for weeks, past New Year)', () => {
+  const said = (say: string) => ({ ...ok, chapters: [{ title: 't', lines: [{ say }] }] });
+  it('flags years told from the day of writing', () => {
+    for (const w of ['올해 봄입니다', '작년 여름이었죠', '재작년에 끝났습니다'])
+      expect(datedErrors(said(w)).join()).toContain('1장 1줄');
+  });
+  it('checks the title, the hook and the question too', () => {
+    expect(datedErrors({ ...ok, title: '올해 가장 추운 날' }).join()).toContain('제목');
+    expect(datedErrors({ ...ok, hook: '작년 겨울이었습니다.' }).join()).toContain('첫 문장');
+    expect(datedErrors({ ...ok, ask: '올해는 어땠습니까?' }).join()).toContain('질문');
+  });
+  it('leaves a named year and years inside a story alone', () => {
+    expect(datedErrors(said('2026년 봄입니다. 그해 여름, 지난해까지 없던 노선이죠.'))).toEqual([]);
+  });
+  it('leaves what someone else said alone, but not the sentence beside it', () => {
+    expect(datedErrors(said('작년에는 백만 원쯤 팔았는데, 올해는 8만 원이라고요.'))).toEqual([]);
+    expect(datedErrors(said('손님이 없다고요. 올해 봄의 일입니다.')).join()).toContain('올해');
+  });
+  it('is part of checkLong', () => {
+    expect(checkLong({ ...ok, hook: '올해 봄이었습니다.' }).join()).toContain('올해');
   });
 });
