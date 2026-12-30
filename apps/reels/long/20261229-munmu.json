@@ -10,6 +10,7 @@
   },
   "ladder": {
     "title": "사라진 왕을 찾아서",
+    "photos": "full",
     "colors": ["#22333d", "#070d12"],
     "steps": [
       {
@@ -200,7 +201,7 @@
             }
           ],
           "punch": "왜 무덤을 거부했나",
-          "punchAt": "왜 무덤을"
+          "punchAt": "이야기는"
         }
       ]
     },
@@ -211,6 +212,7 @@
           "say": "660년 여름입니다. 신라의 태자 법민이 배 100척을 이끌고 서해로 나갑니다. 훗날의 문무왕이죠.",
           "image": "File:East Sea BMNG Jan.png",
           "where": "동해와 한반도",
+          "at": "0% 100%",
           "cuts": [
             {
               "image": "File:Cruising in the eastern mangroves of Abu Dhabi.jpg",
@@ -223,6 +225,7 @@
           "say": "당나라 대군이 바다를 건너오고 있었습니다. 목표는 백제였습니다.",
           "image": "File:Tang dynasty intractable horse (46216963525).jpg",
           "where": "자료 사진 · 당나라의 말 조각",
+          "at": "50% 0%",
           "cuts": [
             {
               "image": "File:唐朝馬人 01.png",
@@ -249,8 +252,8 @@
           "where": "공주 공산성",
           "cuts": [
             {
-              "image": "File:Buyeo 198.JPG",
-              "where": "부여 부소산성"
+              "image": "File:Yeongdongnu Gate Pavilion of Gongsanseong Fortress (5).jpg",
+              "where": "공주 공산성"
             }
           ]
         },
@@ -341,7 +344,8 @@
           "cuts": [
             {
               "image": "File:East Sea BMNG Jan.png",
-              "where": "동해와 한반도"
+              "where": "동해와 한반도",
+              "at": "0% 100%"
             }
           ],
           "punch": "안 돌아간다",
@@ -390,6 +394,7 @@
           "say": "형을 치러 가는 군대와 함께, 동생이 새 왕이 되어 돌아온다는 겁니다. 이런 전쟁이 또 있을까요?",
           "image": "File:Tang dynasty intractable horse (46216963525).jpg",
           "where": "자료 사진 · 당나라의 말 조각",
+          "at": "50% 0%",
           "cuts": [
             {
               "image": "File:Vajrapani figure NMK Bongwan 11962a.jpg",
@@ -776,7 +781,7 @@
             }
           ],
           "punch": "추사가 직접",
-          "punchAt": "추사 김정희"
+          "punchAt": "밭둑에"
         },
         {
           "say": "그리고 두 조각을 다 찾아냅니다. 추사답죠? 글씨를 종이에 떠 낸 탁본은 청나라까지 건너갑니다.",
@@ -922,7 +927,8 @@
           "cuts": [
             {
               "image": "File:Ground piercing radar guides New Boston UXO crews (991551).jpeg",
-              "where": "자료 사진 · 땅속 레이더"
+              "where": "자료 사진 · 땅속 레이더",
+              "at": "0% 100%"
             }
           ],
           "punch": "파지 않고 본다",
@@ -1299,7 +1305,7 @@
             {
               "image": "File:Korea-Gyeongju-Daewangam-03.jpg",
               "where": "경주 앞바다 대왕암",
-              "at": "80% 30%"
+              "at": "100% 30%"
             }
           ]
         },
