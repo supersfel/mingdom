@@ -5,6 +5,7 @@
  */
 import { coverError, type LongCover } from './cover.ts';
 import { ladderErrors, type Ladder } from './ladder.ts';
+import { markError, SPOT, type PhotoMark } from './mark.ts';
 
 export interface MapStop {
   name: string;
@@ -54,6 +55,8 @@ export interface LongPicture {
   where?: string;
   /** The part that must stay in the frame, "50% 0%" for the top (#831): faces were cut off by the zoom. */
   at?: string;
+  /** A circle and a name on the part being talked about (#1093). */
+  mark?: PhotoMark;
 }
 
 export interface LongLine extends Partial<LongPicture> {
@@ -187,9 +190,6 @@ export const PHOTO = /^File:.+\.(jpe?g|png|webp|tiff?)$/i;
 /** Most extra photos of one line; more would flash by. */
 const MAX_CUTS = 4;
 
-/** A point in a picture: across, then down. */
-const SPOT = /^(\d{1,2}|100)% (\d{1,2}|100)%$/;
-
 /** What is wrong with a line's pictures. */
 function pictureErrors(l: LongLine): string[] {
   if (l.chart?.kind === 'region' && !l.image) return [];
@@ -202,6 +202,10 @@ function pictureErrors(l: LongLine): string[] {
     errs.push('사진은 Commons 파일 이름(File:…)으로 적어요');
   if ([l, ...cuts].some((p) => p?.at !== undefined && !SPOT.test(p.at)))
     errs.push('at은 "50% 0%"처럼 0~100% 두 개로 적어요');
+  const mark = [l, ...cuts].map((p) => p?.mark !== undefined && markError(p.mark)).find(Boolean);
+  if (mark) errs.push(mark);
+  if (l.punch && [l, ...cuts].some((p) => p?.mark))
+    errs.push('mark와 punch는 같은 줄에 쓰지 않아요 (큰 글자가 이름을 덮어요)');
   return errs;
 }
 
@@ -316,6 +320,7 @@ export interface LongShot {
   image: string;
   where?: string;
   at?: string;
+  mark?: PhotoMark;
 }
 
 /** Pictures in order, a run of lines over the same photo counted once so its drift never restarts. */
@@ -330,6 +335,7 @@ export function shotsOf(s: LongScript): LongShot[] {
         const image = p.kind === 'photo' ? p.title : p.prompt;
         const where = p.kind === 'photo' && p.where;
         const at = p.kind === 'photo' && p.at;
+        const mark = p.kind === 'photo' && p.mark;
         if (p.kind === 'photo' && shots.at(-1)?.image === image) return;
         shots.push({
           key: k ? `${line}s${k}` : line,
@@ -341,6 +347,7 @@ export function shotsOf(s: LongScript): LongShot[] {
           image,
           ...(where && { where }),
           ...(at && { at }),
+          ...(mark && { mark }),
         });
       });
     }),
@@ -608,17 +615,19 @@ export const SAMPLE_LONG: LongScript = {
 };
 
 export type Shot =
-  { kind: 'scene'; prompt: string } | { kind: 'photo'; title: string; where?: string; at?: string };
+  | { kind: 'scene'; prompt: string }
+  | { kind: 'photo'; title: string; where?: string; at?: string; mark?: PhotoMark };
 
 /** The pictures of one line, in order (#780): its AI scenes, else its Commons photo; then its cuts. */
 export function picturesOf(
-  l: Pick<LongLine, 'image' | 'where' | 'at' | 'scene' | 'shots' | 'cuts'>,
+  l: Pick<LongLine, 'image' | 'where' | 'at' | 'mark' | 'scene' | 'shots' | 'cuts'>,
 ): Shot[] {
-  const photo = ({ image, where, at }: LongPicture): Shot => ({
+  const photo = ({ image, where, at, mark }: LongPicture): Shot => ({
     kind: 'photo',
     title: image,
     ...(where && { where }),
     ...(at && { at }),
+    ...(mark && { mark }),
   });
   const scenes = l.shots?.length ? l.shots : l.scene ? [l.scene] : [];
   const first: Shot[] = scenes.length
