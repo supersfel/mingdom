@@ -249,6 +249,7 @@ export function checkLong(s: LongScript): string[] {
   if (cover) errs.push(cover);
   errs.push(...stillErrors(s));
   errs.push(...storyErrors(s));
+  errs.push(...datedErrors(s));
   errs.push(...ladderErrors(s));
   errs.push(...longLineErrors(s));
   errs.push(...punchErrors(s));
@@ -688,6 +689,27 @@ export function storyErrors(s: Pick<LongScript, 'chapters'>): string[] {
       `문장 ${sentences}개 중 ${explainer}개가 "~에요/~해요"로 끝나요. 해설체(~습니다/~죠/~까요)로 써요 (${Math.round(MAX_EXPLAINER_SHARE * 100)}%까지)`,
     );
   return errs;
+}
+
+/** Years counted from the day of writing. "지난해" is left out: stories use it for their own time. */
+const DATED = /올해|재작년|작년/;
+
+/** Episodes wait weeks for their turn and are watched for years, so "올해" goes wrong (#1086). */
+export function datedErrors(s: Pick<LongScript, 'title' | 'hook' | 'ask' | 'chapters'>): string[] {
+  const said: [string, string | undefined][] = [
+    ['제목', s.title],
+    ['첫 문장', s.hook],
+    ['질문', s.ask],
+    ...s.chapters.flatMap((c, ci) =>
+      c.lines.map((l, li): [string, string] => [`${ci + 1}장 ${li + 1}줄`, l.say ?? '']),
+    ),
+  ];
+  return said.flatMap(([where, text]) => {
+    const word = text?.match(DATED)?.[0];
+    return word
+      ? [`${where}: "${word}"라는 말은 해가 바뀌면 틀려요. "2026년"처럼 연도로 말해요`]
+      : [];
+  });
 }
 
 /** On a ladder episode no picture should hold a whole long line: past this many seconds, two pictures (#817). */
