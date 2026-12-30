@@ -20,6 +20,9 @@ export type LongChart =
   | { kind: 'map'; stops: MapStop[] }
   | RegionChart;
 
+const ROAD_COLORS = ['new', 'old', 'plan'] as const;
+export type RoadColor = (typeof ROAD_COLORS)[number];
+
 /**
  * A satellite map of a region (#789): what the well-doing channels show instead of AI pictures.
  * Areas are ISO3 countries ("AUS") or their states ("AUS:Western Australia", geoBoundaries names).
@@ -36,8 +39,8 @@ export interface RegionChart {
   line?: { from: MapStop; to: MapStop; label: string };
   /** Mountains instead of the satellite picture (#1060): for stories about roads and passes. */
   terrain?: boolean;
-  /** Real roads, drawn from the west: names of files in long/roads (made by `long:road`). */
-  roads?: { file: string; color?: 'new' | 'old' }[];
+  /** Real roads, drawn from the west: names of files in long/roads (made by `long:road`). A "plan" is dashed. */
+  roads?: { file: string; color?: RoadColor }[];
   /** A short caption on the map ("왜 이렇게 비어 있을까요?"). */
   label?: string;
   /** A big number over the first area ("300만 명"). */
@@ -136,10 +139,10 @@ export function regionError(c: Record<string, unknown>): string | null {
     !roads.every(
       (r) =>
         /^[a-z0-9-]+$/.test(String(r?.file)) &&
-        (r.color === undefined || r.color === 'new' || r.color === 'old'),
+        (r.color === undefined || ROAD_COLORS.includes(r.color as RoadColor)),
     )
   )
-    return 'roads에는 long/roads의 파일 이름(영어 소문자)과 color "new"·"old"만 써요';
+    return 'roads에는 long/roads의 파일 이름(영어 소문자)과 color "new"·"old"·"plan"만 써요';
   const ok =
     (v ? place(v) && Number(v.span) > 0 && Number(v.span) <= 360 : areas.length || pins.length) &&
     areas.every((a) => typeof a === 'string' && /^[A-Z]{3}(:.+)?$/.test(a)) &&

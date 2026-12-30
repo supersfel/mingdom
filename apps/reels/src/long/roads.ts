@@ -31,18 +31,23 @@ export interface OsmWay {
 /** About 50 m: less than a pixel on the closest map we draw. */
 const TOLERANCE = 0.0005;
 
-/** The lines of one road, ramps left out: "E60" is expressway 60, "44" the ordinary road 44. */
+/** The map also holds roads that are only drawn or being built; they must not look like real ones. */
+const UNBUILT = new Set(['proposed', 'construction']);
+
+/** The lines of one road, ramps left out: "E60" is expressway 60, "44" the ordinary road 44, "P5" the unbuilt part of road 5. */
 export function roadsOf(ways: OsmWay[], ref: string): LonLat[][] {
+  const [kind, number] = [ref.match(/^[EP]/)?.[0], ref.replace(/^[EP]/, '')];
   const near = (n: number) => Math.round(n * 1e4) / 1e4;
   return ways
     .filter(
       (w) =>
         !w.tags?.highway?.endsWith('_link') &&
-        (w.tags?.highway === 'motorway') === ref.startsWith('E') &&
+        UNBUILT.has(w.tags?.highway ?? '') === (kind === 'P') &&
+        (w.tags?.highway === 'motorway') === (kind === 'E') &&
         w.tags?.ref
           ?.split(';')
           .map((r) => r.trim())
-          .includes(ref.replace('E', '')),
+          .includes(number),
     )
     .map((w) =>
       simplify(
@@ -99,7 +104,7 @@ export function roadPairs(args: string[]): { ref: string; box: string }[] | null
     box: args[i * 2 + 1] ?? '',
   }));
   const ok = pairs.every(
-    (p) => /^E?\d+$/.test(p.ref) && /^\d+(\.\d+)?(,\d+(\.\d+)?){3}$/.test(p.box),
+    (p) => /^[EP]?\d+$/.test(p.ref) && /^\d+(\.\d+)?(,\d+(\.\d+)?){3}$/.test(p.box),
   );
   return pairs.length && ok ? pairs : null;
 }

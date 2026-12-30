@@ -16,6 +16,8 @@ const KOREA = '#33d17a';
 const PIN = '#ff4d3d';
 const LINE = '#ffd23f';
 const OLD_ROAD = '#ffffff';
+/** A road that is not built yet. */
+const PLAN_DASH = '18 22';
 
 const pill = (size: number, color = '#fff'): React.CSSProperties => ({
   position: 'absolute',
@@ -115,8 +117,18 @@ export function RegionMap({ data, zoom = 1.12 }: { data: RegionData; zoom?: numb
               </clipPath>
               {data.roads.map((r, i) => (
                 <g key={i}>
-                  <path d={r.d} stroke="rgba(0,0,0,0.75)" strokeWidth={r.old ? 13 : 19} />
-                  <path d={r.d} stroke={r.old ? OLD_ROAD : LINE} strokeWidth={r.old ? 6 : 11} />
+                  <path
+                    d={r.d}
+                    stroke="rgba(0,0,0,0.75)"
+                    strokeWidth={r.color === 'new' ? 19 : 13}
+                    strokeDasharray={r.color === 'plan' ? PLAN_DASH : undefined}
+                  />
+                  <path
+                    d={r.d}
+                    stroke={r.color === 'old' ? OLD_ROAD : LINE}
+                    strokeWidth={r.color === 'new' ? 11 : 6}
+                    strokeDasharray={r.color === 'plan' ? PLAN_DASH : undefined}
+                  />
                 </g>
               ))}
             </g>

@@ -21,7 +21,7 @@ import {
   type Box,
   type LonLat,
 } from '../long/geo.ts';
-import type { RegionChart } from '../long/long.ts';
+import type { RegionChart, RoadColor } from '../long/long.ts';
 import { askJpeg, isJpeg } from '../long/map-picture.ts';
 import { roadPath } from '../long/roads.ts';
 
@@ -35,7 +35,7 @@ export interface RegionData {
   areas: string[];
   korea?: string;
   pins: { name: string; x: number; y: number }[];
-  roads?: { d: string; old: boolean }[];
+  roads?: { d: string; color: RoadColor }[];
   line?: { x1: number; y1: number; x2: number; y2: number; label: string };
   /** Where the value sits: the middle of the first area. */
   center?: { x: number; y: number };
@@ -116,7 +116,7 @@ export async function regionData(c: RegionChart, dir: string, file: string): Pro
         MAP_W,
         MAP_H,
       ),
-      old: r.color === 'old',
+      color: r.color ?? 'new',
     })),
   );
   await copyFile(await satellite(box, c.terrain), join(dir, file));
