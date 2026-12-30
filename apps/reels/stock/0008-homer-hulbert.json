@@ -5,19 +5,19 @@
   "hook": {
     "text": "가운데를 비워 둔 묘비가 50년 서 있었다",
     "highlight": "비워 둔 묘비",
-    "photo": "File:Syngman Rhee gave wreath to Homer Hulbert's grave.jpg",
-    "who": "1957년, 헐버트의 묘에 놓인 화환",
-    "focus": "50% 50%"
+    "photo": "File:The International folk-lore congress, Homer B. Hulbert.png",
+    "who": "그 묘에 묻힌 사람",
+    "focus": "50% 10%"
   },
   "lines": [
     {
       "say": "쓰기로 한 글이, 끝내 오지 않았거든요.",
       "show": "쓰기로 한 글이 끝내 오지 않았습니다",
       "mark": "끝내 오지 않았습니다",
-      "photo": "File:Syngman Rhee gave wreath to Homer Hulbert's grave.jpg",
-      "who": "1957년, 헐버트의 묘에 놓인 화환",
-      "focus": "50% 40%",
-      "zoom": 1.5
+      "photo": "File:The International folk-lore congress, Homer B. Hulbert.png",
+      "who": "그 묘에 묻힌 사람",
+      "focus": "50% 30%",
+      "zoom": 1.25
     },
     {
       "say": "쓰겠다고 약속한 사람은, 대통령이었죠.",
@@ -73,10 +73,9 @@
       "say": "그리고 도착 일주일 만에, 정말 그렇게 됐죠.",
       "show": "도착 일주일 만에 정말 그렇게 됐습니다",
       "mark": "일주일 만에",
-      "photo": "File:The International folk-lore congress, Homer B. Hulbert.png",
-      "who": "호머 헐버트 (1863~1949)",
-      "focus": "50% 8%",
-      "zoom": 1.4
+      "photo": "File:Syngman Rhee gave wreath to Homer Hulbert's grave.jpg",
+      "who": "1957년, 헐버트의 묘에 놓인 화환",
+      "focus": "50% 50%"
     },
     {
       "say": "그런데 전쟁이 나며, 묘비의 약속은 잊혔습니다.",
