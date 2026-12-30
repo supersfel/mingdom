@@ -25,6 +25,8 @@ const AI_MADE = /\bAI[- ]generated\b|\bgenerated (by|with|using)\b/i;
  * No such tree fits what the video says, so none of this uploader's photos are used.
  */
 const DISTRUSTED = /SaatPilot/i;
+/** CC BY has the name shown as written, so a photo signed with a hate group's name is left out (#1080). */
+const HATEFUL = /waffen[\s_-]?ss(?![a-z])|(?<![a-z])(nazi|hitler|himmler|ku klux klan)/i;
 
 export function commonsUrl(title: string, width: number = WIDTH): string {
   const u = new URL('https://commons.wikimedia.org/w/api.php');
@@ -98,6 +100,7 @@ function pick(page: Page | undefined): CommonsPhoto | null {
       user: info.user,
       free: name === '퍼블릭 도메인',
     }) || (/\(Ifremer /.test(page?.title ?? '') ? 'Ifremer' : '');
+  if (HATEFUL.test(by)) return null;
   return {
     url,
     credit: `사진: ${by || 'Wikimedia Commons'} · ${name}`,
