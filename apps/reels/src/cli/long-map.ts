@@ -8,6 +8,7 @@ import { existsSync } from 'node:fs';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   boxOf,
   fitBox,
@@ -21,20 +22,19 @@ import {
   type LonLat,
 } from '../long/geo.ts';
 import type { RegionChart } from '../long/long.ts';
+import { roadPath } from '../long/roads.ts';
 
 export const MAP_W = 1920;
 export const MAP_H = 1080;
 const CACHE = join(homedir(), '.mingdom', 'geo');
-export const MAP_CREDITS = [
-  '위성 지도: NASA Blue Marble (GIBS, 퍼블릭 도메인)',
-  '경계: geoBoundaries (CC BY 4.0) – https://www.geoboundaries.org',
-];
+const ROADS = fileURLToPath(new URL('../../long/roads/', import.meta.url));
 
 export interface RegionData {
   file: string;
   areas: string[];
   korea?: string;
   pins: { name: string; x: number; y: number }[];
+  roads?: { d: string; old: boolean }[];
   line?: { x1: number; y1: number; x2: number; y2: number; label: string };
   /** Where the value sits: the middle of the first area. */
   center?: { x: number; y: number };
@@ -79,13 +79,14 @@ export async function areaRings(spec: string): Promise<LonLat[][]> {
   return hits.flatMap((f) => ringsOf(f.geometry));
 }
 
-/** The satellite picture of a box, 1920×1080. */
-export async function satellite(b: Box): Promise<string> {
+/** The satellite picture (or the mountains) of a box, 1920×1080. */
+export async function satellite(b: Box, terrain = false): Promise<string> {
   const bbox = [b.south, b.west, b.north, b.east].map((n) => n.toFixed(4)).join(',');
-  const name = `bm-${createHash('sha256').update(bbox).digest('hex').slice(0, 16)}.jpg`;
+  const layer = terrain ? 'ASTER_GDEM_Color_Shaded_Relief' : 'BlueMarble_ShadedRelief_Bathymetry';
+  const name = `${terrain ? 'dem' : 'bm'}-${createHash('sha256').update(bbox).digest('hex').slice(0, 16)}.jpg`;
   return cached(name, () =>
     get(
-      `https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=BlueMarble_ShadedRelief_Bathymetry&CRS=EPSG:4326&BBOX=${bbox}&WIDTH=${MAP_W}&HEIGHT=${MAP_H}&FORMAT=image/jpeg`,
+      `https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=${layer}&CRS=EPSG:4326&BBOX=${bbox}&WIDTH=${MAP_W}&HEIGHT=${MAP_H}&FORMAT=image/jpeg`,
     ),
   );
 }
@@ -101,12 +102,24 @@ export async function regionData(c: RegionChart, dir: string, file: string): Pro
     ...(c.line ? [c.line.from, c.line.to].map((p) => [p.lon, p.lat] as LonLat) : []),
   ];
   const box = c.view ? viewBox(c.view) : fitBox(points);
-  await copyFile(await satellite(box), join(dir, file));
+  const roads = await Promise.all(
+    (c.roads ?? []).map(async (r) => ({
+      d: roadPath(
+        box,
+        JSON.parse(await readFile(join(ROADS, `${r.file}.json`), 'utf8')) as LonLat[][],
+        MAP_W,
+        MAP_H,
+      ),
+      old: r.color === 'old',
+    })),
+  );
+  await copyFile(await satellite(box, c.terrain), join(dir, file));
   const xy = (lon: number, lat: number) => toXY(box, lon, lat, MAP_W, MAP_H);
   const first = areas[0] ? boxOf(areas[0]) : undefined;
   return {
     file,
     areas: areas.map((r) => pathOf(box, r, MAP_W, MAP_H)),
+    ...(roads.length ? { roads } : {}),
     ...(korea ? { korea: pathOf(box, korea, MAP_W, MAP_H) } : {}),
     pins: (c.pins ?? []).map((p) => ({ name: p.name, ...xy(p.lon, p.lat) })),
     ...(c.line

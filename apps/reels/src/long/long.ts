@@ -34,6 +34,10 @@ export interface RegionChart {
   pins?: MapStop[];
   /** A measured line between two places, e.g. 2,300 km. */
   line?: { from: MapStop; to: MapStop; label: string };
+  /** Mountains instead of the satellite picture (#1060): for stories about roads and passes. */
+  terrain?: boolean;
+  /** Real roads, drawn from the west: names of files in long/roads (made by `long:road`). */
+  roads?: { file: string; color?: 'new' | 'old' }[];
   /** A short caption on the map ("왜 이렇게 비어 있을까요?"). */
   label?: string;
   /** A big number over the first area ("300만 명"). */
@@ -126,6 +130,16 @@ export function regionError(c: Record<string, unknown>): string | null {
   const pins = (Array.isArray(c.pins) ? c.pins : []) as Record<string, unknown>[];
   const v = c.view as Record<string, unknown> | undefined;
   const line = c.line as Record<string, unknown> | undefined;
+  const roads = (Array.isArray(c.roads) ? c.roads : []) as Record<string, unknown>[];
+  // A file name only: the script must not reach outside long/roads.
+  if (
+    !roads.every(
+      (r) =>
+        /^[a-z0-9-]+$/.test(String(r?.file)) &&
+        (r.color === undefined || r.color === 'new' || r.color === 'old'),
+    )
+  )
+    return 'roads에는 long/roads의 파일 이름(영어 소문자)과 color "new"·"old"만 써요';
   const ok =
     (v ? place(v) && Number(v.span) > 0 && Number(v.span) <= 360 : areas.length || pins.length) &&
     areas.every((a) => typeof a === 'string' && /^[A-Z]{3}(:.+)?$/.test(a)) &&
@@ -330,11 +344,12 @@ export function shotsOf(s: LongScript): LongShot[] {
   return shots;
 }
 
-/** Two region charts over the same ground: same areas and the same view. */
+/** Two region charts that look alike: same areas, view and roads (a road added is a new picture). */
 function sameMap(a: RegionChart, b: RegionChart): boolean {
   return (
     JSON.stringify([...(a.areas ?? [])].sort()) === JSON.stringify([...(b.areas ?? [])].sort()) &&
-    JSON.stringify(a.view ?? null) === JSON.stringify(b.view ?? null)
+    JSON.stringify(a.view ?? null) === JSON.stringify(b.view ?? null) &&
+    JSON.stringify(a.roads ?? []) === JSON.stringify(b.roads ?? [])
   );
 }
 

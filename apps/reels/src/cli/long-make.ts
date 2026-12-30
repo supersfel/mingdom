@@ -32,7 +32,8 @@ import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
 import { parseBoundaries, timeline } from '../voice.ts';
 import { commonsPhoto, TYPES, wiki } from './photos.ts';
-import { MAP_CREDITS, regionData, type RegionData } from './long-map.ts';
+import { mapCredits, regionCharts } from '../long/roads.ts';
+import { regionData, type RegionData } from './long-map.ts';
 import { sheets } from './long-sheets.ts';
 import { render, stills, thumbnail } from './render.ts';
 
@@ -220,7 +221,7 @@ export async function makeLong(
   );
   const desc = [
     description(s, chapterStarts(track.clips, s), credits),
-    ...(Object.keys(regions).length ? ['', ...MAP_CREDITS] : []),
+    ...(Object.keys(regions).length ? ['', ...mapCredits(regionCharts(s))] : []),
   ].join('\n');
   // Too long for YouTube is known before the ten-minute render, not at upload time (#823).
   if (!opts.draft) longMetadata(s, desc);
