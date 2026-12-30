@@ -15,6 +15,7 @@ const AREA = '#d84cff';
 const KOREA = '#33d17a';
 const PIN = '#ff4d3d';
 const LINE = '#ffd23f';
+const OLD_ROAD = '#ffffff';
 
 const pill = (size: number, color = '#fff'): React.CSSProperties => ({
   position: 'absolute',
@@ -49,6 +50,7 @@ export function RegionMap({ data, zoom = 1.12 }: { data: RegionData; zoom?: numb
     : '50% 50%';
   const line = data.line;
   const lineGo = interpolate(t, [0.3, 1.6], [0, 1], clamp);
+  const roadGo = interpolate(t, [0.2, 1.7], [0, 1920], clamp);
   return (
     <AbsoluteFill style={{ background: '#06101c', overflow: 'hidden' }}>
       <AbsoluteFill style={{ scale: `${push}`, transformOrigin: origin }}>
@@ -104,6 +106,19 @@ export function RegionMap({ data, zoom = 1.12 }: { data: RegionData; zoom?: numb
                 strokeWidth={3}
                 strokeLinejoin="round"
               />
+            </g>
+          )}
+          {data.roads && (
+            <g clipPath="url(#west-first)" fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <clipPath id="west-first">
+                <rect width={roadGo} height={1080} />
+              </clipPath>
+              {data.roads.map((r) => (
+                <g key={r.d.slice(0, 40)}>
+                  <path d={r.d} stroke="rgba(0,0,0,0.75)" strokeWidth={r.old ? 13 : 19} />
+                  <path d={r.d} stroke={r.old ? OLD_ROAD : LINE} strokeWidth={r.old ? 6 : 11} />
+                </g>
+              ))}
             </g>
           )}
           {line && (
