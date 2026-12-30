@@ -23,6 +23,41 @@
       ]
     },
     {
+      "say": "해왕성 너머에 행성이 하나 더 있다고, 그는 믿었어요.",
+      "show": "해왕성 너머에 행성이 더 있다고 믿었습니다",
+      "mark": "해왕성 너머",
+      "photo": "File:Percival Lowell observing Venus from the Lowell Observatory in 1914.jpg",
+      "who": "1914년, 망원경 앞의 로웰",
+      "focus": "30% 45%",
+      "zoom": 2,
+      "cuts": [
+        {
+          "photo": "File:Percival Lowell - an afterglow - Percival Lowell—1908.jpg",
+          "who": "1908년의 로웰"
+        }
+      ]
+    },
+    {
+      "say": "화성에 누군가 판 운하가 있다고도, 믿던 사람이죠.",
+      "show": "화성에 운하가 있다고도 믿었습니다",
+      "mark": "운하",
+      "photo": "File:Lowell Mars channels.jpg",
+      "who": "로웰이 그린 화성의 운하",
+      "cuts": [
+        {
+          "focus": "10% 30%",
+          "zoom": 2
+        }
+      ]
+    },
+    {
+      "say": "운하는 없었습니다. 눈의 착각이었죠.",
+      "show": "운하는 없었습니다, 눈의 착각이었습니다",
+      "mark": "눈의 착각",
+      "photo": "File:Mars m04 11e.jpg",
+      "who": "1965년, 탐사선이 찍은 화성"
+    },
+    {
       "say": "이 사람이 별보다 먼저 찍은 건, 조선이었어요.",
       "show": "별보다 먼저 찍은 건 조선이었습니다",
       "mark": "조선",
@@ -69,41 +104,6 @@
       "mark": "천문대",
       "photo": "File:Lowell Observatory 2009.jpg",
       "who": "지금의 로웰 천문대"
-    },
-    {
-      "say": "화성에 누군가 판 운하가 있다고 믿었거든요.",
-      "show": "화성에 운하가 있다고 믿었습니다",
-      "mark": "운하",
-      "photo": "File:Lowell Mars channels.jpg",
-      "who": "로웰이 그린 화성의 운하",
-      "cuts": [
-        {
-          "focus": "10% 30%",
-          "zoom": 2
-        }
-      ]
-    },
-    {
-      "say": "운하는 없었습니다. 눈의 착각이었죠.",
-      "show": "운하는 없었습니다, 눈의 착각이었습니다",
-      "mark": "눈의 착각",
-      "photo": "File:Mars m04 11e.jpg",
-      "who": "1965년, 탐사선이 찍은 화성"
-    },
-    {
-      "say": "그래도 그는, 해왕성 너머의 행성을 찾아 나섭니다.",
-      "show": "다음은 해왕성 너머의 행성",
-      "mark": "해왕성 너머",
-      "photo": "File:Percival Lowell observing Venus from the Lowell Observatory in 1914.jpg",
-      "who": "1914년, 망원경 앞의 로웰",
-      "focus": "30% 45%",
-      "zoom": 2,
-      "cuts": [
-        {
-          "photo": "File:Percival Lowell - an afterglow - Percival Lowell—1908.jpg",
-          "who": "1908년의 로웰"
-        }
-      ]
     },
     {
       "say": "1915년, 그의 천문대 사진에 희미한 점이 찍혀요.",
@@ -173,6 +173,10 @@
     {
       "claim": "천문대는 1894년 설립, 톰보가 1930년 로웰 천문대에서 발견",
       "url": "https://www.space.com/19824-clyde-tombaugh.html"
+    },
+    {
+      "claim": "로웰은 해왕성 너머에 행성이 있다고 보고 1905~1906년 무렵부터 찾기 시작함",
+      "url": "https://collectionslowellobservatory.omeka.net/exhibits/show/pluto/the-search-for-planet-x"
     }
   ],
   "sources": ["로웰 천문대 기록관", "NPR", "한국미술고고학저널"],
