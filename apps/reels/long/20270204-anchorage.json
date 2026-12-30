@@ -892,7 +892,7 @@
           "where": "리다우트 화산 · 2009년",
           "cuts": [
             {
-              "image": "File:Redoubt1.jpg",
+              "image": "File:Mt Redoubt 2009-04-16 1240010022 ak231.JPG",
               "where": "리다우트 화산 · 2009년"
             }
           ],
@@ -972,7 +972,7 @@
       ]
     },
     {
-      "title": "4천 킬로미터가 사라지다",
+      "title": "3,600킬로미터가 사라지다",
       "lines": [
         {
           "step": 4,
@@ -1329,13 +1329,7 @@
         {
           "say": "그 하늘은 우리 비행기에 지금도 닫혀 있습니다.",
           "image": "File:Flying over the Arctic rocks.jpg",
-          "where": "북극의 하늘",
-          "cuts": [
-            {
-              "image": "File:Redoubt1.jpg",
-              "where": "리다우트 화산 · 2009년"
-            }
-          ]
+          "where": "북극의 하늘"
         },
         {
           "say": "당신이라면, 닫힌 하늘 가운데 어디가 가장 먼저 열리면 좋겠습니까?",
