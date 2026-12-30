@@ -2,7 +2,8 @@
  * Uploads a finished long-form video (#767) and writes the link on top of its notes:
  *   pnpm --filter reels long:upload long/<yyyymmdd>-<slug>.json out/long-<slug> [--private]
  * Refuses while the notes say the user has not answered, or when the script changed after the render.
- * A public upload also waits until it is 2 hours clear of every other video (#656, #905).
+ * A public upload also waits until it is 2 hours clear of every other video (#656, #905) and a day
+ * after the previous episode (#1084).
  */
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -10,9 +11,9 @@ import type { LongScript } from '../long/long.ts';
 import { publishedAt } from '../long/stats.ts';
 import { episodeId } from '../long/teaser.ts';
 import {
-  clearWaitMs,
   episodeDate,
   longMetadata,
+  longWaitMs,
   previousEpisode,
   uploadBlock,
   uploadTimes,
@@ -62,13 +63,16 @@ async function main(file: string, dir: string, privacy: 'public' | 'private') {
     myChannelId(token).then((id) => recentUploads(token, id)),
     uploadedEpisodes(dirname(file)),
   ]);
-  const prev = previousEpisode(episodes, publishedAt(mine));
+  const at = publishedAt(mine);
+  const prev = previousEpisode(episodes, at);
   const meta = longMetadata(s, withPrevious(withSources(description, s), prev), privacy);
   const already = findUploaded(mine, meta.snippet.title, since);
-  const wait = already || privacy === 'private' ? 0 : clearWaitMs(uploadTimes(mine), new Date());
+  const last = prev ? at.get(prev.id)! : null;
+  const wait =
+    already || privacy === 'private' ? 0 : longWaitMs(uploadTimes(mine), last, new Date());
   if (wait > 0)
     return console.log(
-      `롱폼 업로드 안 함: 다른 영상과 2시간 넘게 떨어지도록 ${Math.ceil(wait / 60_000)}분 뒤에 올려요 (#656)`,
+      `롱폼 업로드 안 함: 롱폼은 하루 한 편, 다른 영상과는 2시간 넘게 떨어지게 ${Math.ceil(wait / 60_000)}분 뒤에 올려요 (#656, #1084)`,
     );
   // Episodes rendered before #1018 have only the voice.
   if (!already) await withBed(join(dir, 'long.mp4'));

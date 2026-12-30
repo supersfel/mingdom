@@ -5,6 +5,7 @@ import {
   TEASER_CLEAR_OF,
   episodeDate,
   longMetadata,
+  longWaitMs,
   uploadBlock,
   previousEpisode,
   uploadTimes,
@@ -104,6 +105,24 @@ describe('keeping uploads apart (#656)', () => {
     expect(wait('2026-12-26T15:00:00+09:00')).toBe(160);
     expect(wait('2026-12-26T17:40:00+09:00')).toBe(0);
     expect(wait('2026-12-26T18:50:00+09:00')).toBe(0);
+  });
+});
+
+describe('one episode a day (#1084)', () => {
+  const at = (x: string) => Date.parse(`2026-12-${x}:00+09:00`);
+  const wait = (now: string, last?: string) =>
+    longWaitMs(last ? [at(last)] : [], last ? at(last) : null, new Date(at(now))) / 60_000;
+
+  it('keeps the hourly run from putting up a second one that night or the next morning', () => {
+    expect(wait('30T23:30', '30T21:20')).toBe(21 * 60 + 30); // 21:00 the next day
+    expect(wait('31T09:00', '30T21:20')).toBe(12 * 60);
+  });
+  it('lets the next one go up the next evening, still clear of the reels', () => {
+    expect(wait('31T21:20', '30T22:40')).toBe(0);
+    expect(wait('31T19:01', '30T21:20')).toBe(119);
+  });
+  it('asks only for the 2 hours when no episode is up yet', () => {
+    expect(wait('31T09:00')).toBe(0);
   });
 });
 
