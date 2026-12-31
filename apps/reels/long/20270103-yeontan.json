@@ -151,17 +151,35 @@
           ]
         },
         {
-          "say": "나라에서 정해 줬겠지. 저도 그렇게 생각하고 법을 찾아봤습니다. 그런데 표에 있어야 할 칸이 하나 없었습니다.",
-          "image": "File:EPA GULF BREEZE LABORATORY, BIOASSAY WET LAB. FISHERY BIOLOGIST USED CALIPERS TO MEASURE GROWTH OF OYSTERS THAT HAVE... - NARA - 546322.jpg",
+          "say": "나라에서 정해 줬겠지. 저도 그렇게 생각하고 법을 찾아봤습니다.",
+          "image": "File:Seoul-National.Assembly-01.jpg",
+          "where": "국회의사당 · 서울"
+        },
+        {
+          "say": "그런데 표에 있어야 할 칸이 하나 없었습니다.",
+          "image": "File:Calibro con rondella 1.jpg",
           "where": "자로 재기 · 자료 사진",
-          "cuts": [
-            {
-              "image": "File:Calibro con rondella 1.jpg",
-              "where": "자로 재기 · 자료 사진"
-            }
-          ],
-          "punch": "칸이 하나 없다",
-          "punchAt": "칸이 하나"
+          "chart": {
+            "kind": "table",
+            "title": "법이 정한 연탄",
+            "rows": [
+              {
+                "name": "지름",
+                "value": "있음"
+              },
+              {
+                "name": "높이",
+                "value": "있음"
+              },
+              {
+                "name": "무게",
+                "value": "있음"
+              },
+              {
+                "name": "?"
+              }
+            ]
+          }
         }
       ]
     },
@@ -608,8 +626,8 @@
       "lines": [
         {
           "say": "연탄에는 진짜로 법이 있습니다. 석탄산업법입니다. 여기에 연탄의 품질을 정한 표가 붙어 있습니다.",
-          "image": "File:Charade -34 answer (134773783).jpg",
-          "where": "자로 재기 · 자료 사진",
+          "image": "File:Seoul-National.Assembly-02.jpg",
+          "where": "국회의사당 · 서울",
           "cuts": [
             {
               "image": "File:Calibro di plastica 1.jpg",
@@ -687,8 +705,35 @@
           "say": "그런데 아무리 찾아도 구멍 개수를 적는 칸이 없습니다.",
           "image": "File:Calibro con mm.jpg",
           "where": "자로 재기 · 자료 사진",
-          "punch": "구멍 칸이 없다",
-          "punchAt": "칸이 없습니다"
+          "chart": {
+            "kind": "table",
+            "title": "석탄산업법의 품질 기준 · 1호 연탄",
+            "rows": [
+              {
+                "name": "지름",
+                "value": "150mm"
+              },
+              {
+                "name": "높이",
+                "value": "142mm"
+              },
+              {
+                "name": "무게",
+                "value": "3.6kg 이상"
+              },
+              {
+                "name": "발열량",
+                "value": "기준 있음"
+              },
+              {
+                "name": "낙하 시험",
+                "value": "기준 있음"
+              },
+              {
+                "name": "구멍 개수"
+              }
+            ]
+          }
         },
         {
           "say": "나라는 연탄의 크기를 정했습니다. 아궁이에 들어가야 하고, 집게로 집어야 하니까요.",

@@ -24,7 +24,7 @@ describe('chart shade', () => {
   it('keeps large text readable (3:1) over the brightest photo', () => {
     const { gold, dim, white } = CHART_COLORS;
     for (const c of [gold, white]) expect(worst(c, shadeOf('number'))).toBeGreaterThanOrEqual(3);
-    for (const kind of ['bars', 'timeline'] as const)
+    for (const kind of ['bars', 'timeline', 'table'] as const)
       for (const c of [gold, dim, white]) expect(worst(c, shadeOf(kind))).toBeGreaterThanOrEqual(3);
   });
 });

@@ -31,6 +31,7 @@ import { markOnScreen, type PhotoMark } from '../long/mark.ts';
 import { channelsOf, PIECE, sparksOf, type DraftChart } from '../long/draft.ts';
 import { HOLE, holesOf, type HolesChart } from '../long/holes.ts';
 import { keysOf, widthOf, type KeypadChart } from '../long/keypad.ts';
+import { tableLayout, type TableChart } from '../long/table.ts';
 import { CHART_COLORS, SHADE, shadeOf } from '../long/shade.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
@@ -621,6 +622,7 @@ function Chart({ chart: c }: { chart: Exclude<LongChart, { kind: 'map' | 'region
       {c.kind === 'holes' && <Briquettes items={c.items} />}
       {c.kind === 'draft' && <Drafts items={c.items} />}
       {c.kind === 'keypad' && <Keypads items={c.items} />}
+      {c.kind === 'table' && <Table title={c.title} rows={c.rows} />}
       {c.kind === 'timeline' &&
         c.items.map((i, n) => (
           <div
@@ -732,6 +734,48 @@ function Keypads({ items }: { items: KeypadChart['items'] }) {
               })}
             </svg>
             <div style={{ marginTop: 18, fontSize: 50 }}>{item.label}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** A rule's table filling up row by row, and the row that is not in it left dashed and empty (#1148). */
+function Table({ title, rows }: { title: string; rows: TableChart['rows'] }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { height, size, at } = tableLayout(rows.length);
+  return (
+    <div style={{ width: 1100, alignSelf: 'center' }}>
+      <div style={{ fontWeight: 900, fontSize: 56, marginBottom: 26 }}>{title}</div>
+      {rows.map((r, n) => {
+        const up = interpolate(frame / fps, [at[n]!, at[n]! + 0.25], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
+        const missing = r.value === undefined;
+        return (
+          <div
+            key={r.name}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              boxSizing: 'border-box',
+              height: height - 14,
+              marginBottom: 14,
+              padding: '0 44px',
+              borderRadius: 18,
+              border: missing ? `5px dashed ${GOLD}` : '2px solid #6d6f76',
+              background: missing ? 'transparent' : '#2b2c30',
+              fontSize: size,
+              opacity: up,
+              translate: `0 ${(1 - up) * 24}px`,
+            }}
+          >
+            <div style={{ color: missing ? GOLD : '#fff' }}>{r.name}</div>
+            <div style={{ fontWeight: 900 }}>{r.value}</div>
           </div>
         );
       })}
