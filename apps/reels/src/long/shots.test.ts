@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   checkLong,
   datedErrors,
+  originNotes,
   repeatErrors,
   shotsOf,
   type LongLine,
@@ -81,6 +82,36 @@ describe('the words on a picture (#810)', () => {
     ]);
     const same = [line('A', { where: '논' }), line('B'), line('A')];
     expect(repeatErrors(script(same))).toEqual([]);
+  });
+});
+
+describe('where a photo is from (#1142)', () => {
+  const notes = (image: string, where?: string) =>
+    originNotes(script([line(image, where ? { where } : {}), line('B')]));
+  it('asks to look at a photo named after Japan when the words on it do not say so', () => {
+    for (const name of [
+      'Japanese Edo Sumidawara',
+      '年貢米俵 (3)',
+      '私の机',
+      'Taimatsu at Naratsuhiko jinja',
+      '日本の海',
+    ])
+      expect(notes(name, '자료 사진 · 쌀가마'), name).toEqual([
+        `일본 사진 같은데 화면에 나라가 안 적혀 있어요: File:${name}.jpg (1장 1줄, 자료 사진 · 쌀가마)`,
+      ]);
+    expect(notes('Kyoto fog')).toHaveLength(1);
+  });
+  it('sees the later pictures of a line too, once each', () => {
+    const cuts = [{ image: 'File:Tokyo.jpg' }];
+    const s = script([line('A', { cuts }), line('B', { cuts })]);
+    expect(originNotes(s)).toHaveLength(1);
+  });
+  it('is quiet when the screen says so, and about the US archive called NARA', () => {
+    expect(notes('Japanese Rentan', '일본 연탄 · 자료 사진')).toEqual([]);
+    expect(notes('Skytree, Tokyo', '요즘 도쿄')).toEqual([]);
+    expect(notes('CHAMBER - NARA - 17423798', '무향실')).toEqual([]);
+    expect(notes('Journey by Edouard Riou', '1867년판')).toEqual([]);
+    expect(notes('唐閻立本王會圖', '옛 그림')).toEqual([]);
   });
 });
 
