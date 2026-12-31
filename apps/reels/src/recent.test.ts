@@ -177,6 +177,18 @@ describe('nextFormat with sims (#1023)', () => {
     const late = [...Array(6)].map(() => r('life', '2026-12-29T03:00:00Z'));
     expect(nextFormat(mix, [r('sim', '2026-12-29T14:00:00Z'), ...late], now)).toBe('sim');
   });
+  // #1114: both first sims went out in the morning slot, where true stories get stuck too, so
+  // their 0 and 14 views could not be told apart from the slot's.
+  it('leaves the morning slot to other formats and takes the noon one', () => {
+    expect(nextFormat(mix, [], new Date('2026-12-31T23:10:00Z'))).toBe('life'); // 08:10 KST
+    const week = [...Array(20)].map(() => r('life', '2026-12-30T00:00:00Z'));
+    expect(nextFormat(mix, week, new Date('2026-12-31T23:10:00Z'))).toBe('life');
+    expect(nextFormat(mix, week, new Date('2027-01-01T01:59:00Z'))).toBe('life'); // 10:59
+    expect(nextFormat(mix, week, new Date('2027-01-01T02:00:00Z'))).toBe('sim'); // 11:00
+  });
+  it('still makes a sim in the morning when the plan has nothing else', () => {
+    expect(nextFormat({ life: 0, sim: 1 }, [], new Date('2026-12-31T23:10:00Z'))).toBe('sim');
+  });
 });
 
 describe('toon tries (#621)', () => {

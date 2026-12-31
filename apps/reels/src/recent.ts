@@ -178,7 +178,9 @@ export async function withSlot<T>(
  * Which format the next automatic reel should be (#603): the one furthest below its strategy share
  * over the last 7 days, so a new format like toon actually gets made. Zero-share formats are never
  * picked; ties go to the bigger share. Toon waits 24 hours after a release or a try (#617, #621).
- * Sims (#1023) are on trial at one a Korean day. PC and cloud runs both use this.
+ * Sims (#1023) are on trial at one a Korean day, never in the morning slot (#1114): reels made
+ * there often get stuck near 0 views, which would hide how the format itself does. PC and cloud
+ * runs both use this.
  */
 export function nextFormat(
   formats: Record<string, number>,
@@ -191,9 +193,11 @@ export function nextFormat(
   const simToday = list.some(
     (r) => r.format === 'sim' && kstDay(Date.parse(r.at)) === kstDay(now.getTime()),
   );
+  const onlySim = !Object.entries(formats).some(([f, w]) => w > 0 && f !== 'sim');
+  const simWaits = simToday || (slotKey(now).endsWith('-1') && !onlySim);
   const n = list.length + 1;
   const candidates = Object.entries(formats).filter(
-    ([f, w]) => w > 0 && !(f === 'toon' && toonRecently) && !(f === 'sim' && simToday),
+    ([f, w]) => w > 0 && !(f === 'toon' && toonRecently) && !(f === 'sim' && simWaits),
   );
   if (candidates.length === 0) return 'story';
   candidates.sort(([a, wa], [b, wb]) => wb * n - count(b) - (wa * n - count(a)) || wb - wa);
