@@ -143,6 +143,23 @@ describe('life pictures', () => {
       expect(pickCommons(reply(by({ Categories: { value: c } })))).toBeNull();
     expect(pickCommons(reply(by({ Artist: { value: 'Steffen Bauer SaatPilot' } })))).toBeNull();
   });
+  it('refuses photos whose credit would read as an AI picture (#1139)', () => {
+    const by = (value: string) =>
+      page('File:Station.jpg', 'CC BY 4.0', {
+        extmetadata: { LicenseShortName: { value: 'CC BY 4.0' }, Artist: { value } },
+      });
+    for (const name of [
+      'ChatGPT AI',
+      '<a href="x">chatgpt_fan</a>',
+      'Midjourney',
+      'DALL·E 3',
+      'AI',
+    ])
+      expect(pickCommons(reply(by(name))), name).toBeNull();
+    // Real names that only look close.
+    for (const name of ['International Gemini Observatory', 'Ai Weiwei', 'KAI', 'Dallen'])
+      expect(pickCommons(reply(by(name))), name).not.toBeNull();
+  });
   it('refuses photos whose credit would put a hate group on screen (#1080)', () => {
     const named = (meta: object) =>
       page('File:Buyeo 198.JPG', 'CC BY 3.0', {
