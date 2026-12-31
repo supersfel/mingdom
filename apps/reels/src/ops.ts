@@ -207,11 +207,22 @@ function uploadedNextToAnother(v: VideoPerf, all: VideoPerf[]): boolean {
 /** A reel usually has dozens of views within two hours; none at all by now is worth a look (#992). */
 const ZERO_VIEW_MS = 6 * 3_600_000;
 
-export function analyzeVideos(videos: VideoPerf[], now = new Date()): Analysis {
+/**
+ * `formats` is the strategy's share per format. With it, advice looks only at formats we still
+ * make (#1133): dropped ones kept asking for changes nobody could make. `byFormat`, best and worst
+ * still cover everything.
+ */
+export function analyzeVideos(
+  videos: VideoPerf[],
+  now = new Date(),
+  formats?: Strategy['formats'],
+): Analysis {
   const limit = unservedLimit(videos);
   const isUnserved = (v: VideoPerf) => v.ageDays >= 1 && v.views <= limit;
   const unserved = videos.filter(isUnserved);
   const mature = videos.filter((v) => v.ageDays >= MATURE_DAYS && !isUnserved(v));
+  const isMade = (format: Format) => !formats || formats[format] > 0;
+  const current = mature.filter((v) => isMade(v.format));
   const byFormat = FORMATS.map((format) => {
     const vs = mature.filter((v) => v.format === format);
     return {
@@ -252,12 +263,12 @@ export function analyzeVideos(videos: VideoPerf[], now = new Date()): Analysis {
     findings.push(
       `올린 지 6시간이 넘도록 조회 0회예요: ${zero.map((v) => `「${v.title}」`).join(', ')}. 올린 시각과 스튜디오 제한 표시를 봐요 (#992).`,
     );
-  if (mature.length < MIN_SAMPLE) {
+  if (current.length < MIN_SAMPLE) {
     findings.push(
-      `아직 ${MATURE_DAYS}일 지난 영상이 ${mature.length}개라 판단하기 일러요 (최소 ${MIN_SAMPLE}개). 주기·형식은 그대로 두고 데이터를 모아요.`,
+      `아직 ${MATURE_DAYS}일 지난 영상이 ${current.length}개라 판단하기 일러요 (최소 ${MIN_SAMPLE}개). 주기·형식은 그대로 두고 데이터를 모아요.`,
     );
   }
-  const watched = mature.filter((v) => v.engaged !== undefined);
+  const watched = current.filter((v) => v.engaged !== undefined);
   const starts = watched.reduce((t, v) => t + (v.counted ?? v.views), 0);
   if (watched.length >= MIN_SAMPLE && starts > 0) {
     const stay = watched.reduce((t, v) => t + v.engaged!, 0) / starts;
@@ -266,25 +277,25 @@ export function analyzeVideos(videos: VideoPerf[], now = new Date()): Analysis {
         `본 사람 비율 ${Math.round(stay * 100)}%: 나머지는 첫 화면에서 바로 넘겼어요. 비중·투표보다 첫 화면(사진·첫 문장)을 먼저 바꿔요.`,
       );
   }
-  if (mature.length) {
-    const pct = median(mature.map((v) => v.avgViewPct));
+  if (current.length) {
+    const pct = median(current.map((v) => v.avgViewPct));
     if (pct < 70)
       findings.push(
         `시청 지속률 중앙값 ${round1(pct)}%: 앞부분에서 넘겨요. 첫 2초 훅·첫 장면을 바꿔 봐요.`,
       );
     else if (pct >= 100)
       findings.push(`시청 지속률 중앙값 ${round1(pct)}%: 다시 보는 사람이 많아요. 길이를 지켜요.`);
-    const views = median(mature.map((v) => v.views));
+    const views = median(current.map((v) => v.views));
     if (views < 300)
       findings.push(
         `조회수 중앙값 ${Math.round(views)}회: 노출이 거의 안 돼요. 첫 시청자 반응(지속률·좋아요)과 제목을 점검해요.`,
       );
-    const comments = mature.reduce((n, v) => n + v.comments, 0);
-    const total = mature.reduce((n, v) => n + v.views, 0);
+    const comments = current.reduce((n, v) => n + v.comments, 0);
+    const total = current.reduce((n, v) => n + v.views, 0);
     if (total >= 1000 && comments / total < 0.002)
       findings.push('댓글이 적어요 (조회 1,000회당 2개 미만). 투표 질문을 더 갈리게 써 봐요.');
   }
-  const eligible = byFormat.filter((f) => f.count >= 2 && f.medianViews > 0);
+  const eligible = byFormat.filter((f) => isMade(f.format) && f.count >= 2 && f.medianViews > 0);
   if (eligible.length >= 2) {
     const sorted = [...eligible].sort((a, b) => b.medianViews - a.medianViews);
     const top = sorted[0]!;
