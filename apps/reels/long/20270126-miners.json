@@ -11,6 +11,7 @@
   "ladder": {
     "title": "월급의 행방",
     "colors": ["#2a2f36", "#0c0d10"],
+    "photos": "full",
     "steps": [
       {
         "value": "1963년",
@@ -355,8 +356,8 @@
           "where": "로베르크 탄광 · 독일 딘스라켄",
           "cuts": [
             {
-              "image": "File:Gedingstellung.jpeg",
-              "where": "옛 독일 탄광 · 자료 사진"
+              "image": "File:Constantin Meunier - Descent of the miners into the shaft.jpg",
+              "where": "뫼니에 그림 · 갱으로 내려가는 광부들"
             }
           ]
         },
@@ -436,7 +437,7 @@
         },
         {
           "say": "배운 대로라면 버팀목을 뺄 때는 멀찍이 떨어져야 했습니다. 하지만 이들은 광부가 된 지 얼마 안 된 사람들이었습니다.",
-          "image": "File:Underground miner in a coal mine (2).jpg",
+          "image": "File:Underground miner in a coal mine (3).jpg",
           "where": "탄광 박물관 · 자료 사진",
           "cuts": [
             {
@@ -514,8 +515,8 @@
         },
         {
           "say": "강당은 울음바다가 됐다고 합니다. 여기까지는 그 자리에 있던 사람의 기억입니다.",
-          "image": "File:1950's - Puits de l'Étançon - 05.jpg",
-          "where": "옛 광부들 · 자료 사진",
+          "image": "File:Constantin Meunier - Return of the Miners.jpg",
+          "where": "뫼니에 그림 · 광부들의 귀가",
           "cuts": [
             {
               "image": "File:1950's - Puits de l'Étançon - 06.jpg",
@@ -952,7 +953,8 @@
           "cuts": [
             {
               "image": "File:Underground miner in a coal mine (4).jpg",
-              "where": "탄광 박물관 · 자료 사진"
+              "where": "탄광 박물관 · 자료 사진",
+              "at": "50% 0%"
             }
           ],
           "punch": "이미 나온 제안",
@@ -1060,7 +1062,7 @@
           "where": "촐페라인 탄광 · 독일 에센",
           "cuts": [
             {
-              "image": "File:Minister H.W. van Doorn (CRM) en daarachter gemeentearchivaris W.J. van Hoboken , Bestanddeelnr 926-8579.jpg",
+              "image": "File:A corridor of files at The National Archives.jpg",
               "where": "기록 보관소 · 자료 사진"
             }
           ],
