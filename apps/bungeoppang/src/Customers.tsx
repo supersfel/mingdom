@@ -66,7 +66,7 @@ export function CustomerLine({
               <button
                 key={c.id}
                 type="button"
-                className={`ticket ticket--${mood} ${c.bulk ? 'ticket--bulk' : ''}`}
+                className={`ticket ticket--${mood} ${c.bulk ? 'ticket--bulk' : ''} ${c.bulk || c.edge ? 'ticket--tagged' : ''}`}
                 style={{ rotate: `${(i % 2 ? 3 : -3) + (i === 2 ? 1 : 0)}deg` }}
                 aria-label={`${asked} 건네기`}
                 onClick={() => onServe(c)}
