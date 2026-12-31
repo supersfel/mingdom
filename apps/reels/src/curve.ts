@@ -2,10 +2,13 @@
 const ENOUGH_VIDEOS = 5;
 /** Below this many counted views one curve is mostly noise. */
 const ENOUGH_VIEWS = 100;
+/** Fewer videos than this and a rank correlation is luck. */
+const ENOUGH_TO_RANK = 10;
 
 export interface CurveVideo {
   title: string;
   uploadedAt: string;
+  views?: number | undefined;
   engaged?: number | undefined;
   counted?: number | undefined;
   /** [elapsedVideoTimeRatio, audienceWatchRatio, relativeRetentionPerformance] */
@@ -31,6 +34,19 @@ const median = (xs: number[]) => {
   const mid = s.length >> 1;
   return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;
 };
+/** 1.5 for the 2nd and 3rd of a tie, so equal values rank equally. */
+const ranks = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return xs.map((x) => (s.indexOf(x) + s.lastIndexOf(x)) / 2);
+};
+/** Spearman's: 1 when both rise together, -1 when one falls, null when either never changes. */
+export function rankCorrelation(xs: number[], ys: number[]): number | null {
+  const [a, b] = [ranks(xs), ranks(ys)];
+  const [ma, mb] = [mean(a), mean(b)];
+  const sum = (f: (i: number) => number) => a.reduce((t, _, i) => t + f(i), 0);
+  const spread = sum((i) => (a[i]! - ma) ** 2) * sum((i) => (b[i]! - mb) ** 2);
+  return spread ? sum((i) => (a[i]! - ma) * (b[i]! - mb)) / Math.sqrt(spread) : null;
+}
 const percent = (x: number) => `${Math.round(x * 100)}%`;
 
 export function shape(rows: number[][]): Shape | null {
@@ -60,6 +76,22 @@ export function curveReport(videos: CurveVideo[], changes: Change[]): string {
   if (waiting) lines.push(`- 분석 전 ${waiting}편 (유튜브가 2~3일 늦게 줘요)`);
 
   const fair = measured.filter((v) => v.counted! >= ENOUGH_VIEWS);
+  const seen = fair.filter((v) => v.views !== undefined);
+  if (seen.length >= ENOUGH_TO_RANK) {
+    const link = (label: string, of: (v: (typeof fair)[number]) => number) =>
+      `${label} ${
+        rankCorrelation(
+          seen.map(of),
+          seen.map((v) => v.views!),
+        )?.toFixed(2) ?? '없음'
+      }`;
+    lines.push(
+      '',
+      `### 조회와의 순위 상관 (${seen.length}편)`,
+      `${link('본 비율', (v) => v.stay)} · ${link('초반 감소', (v) => v.fall)} · ${link('끝', (v) => v.end)}`,
+      '0에 가까운 숫자는 조회와 관계가 안 보여요. 실험은 관계가 보이는 숫자로 판단해요 (원인이라는 뜻은 아니에요)',
+    );
+  }
   for (const { name, at } of changes) {
     const isAfter = (v: CurveVideo) => Date.parse(v.uploadedAt) >= Date.parse(at);
     const before = fair.filter((v) => !isAfter(v));
