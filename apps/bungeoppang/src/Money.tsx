@@ -22,12 +22,15 @@ export function GoalBar({ earned, goal, hit }: { earned: number; goal: number; h
   );
 }
 
+/** From seven digits on, the badge no longer fits beside the menu buttons at full size (#1135). */
+const LONG_MONEY = 1_000_000;
+
 export function MoneyBadge({ money }: { money: number }) {
   const shown = useCountUp(money);
   const debt = money < 0;
   return (
     <p
-      className={`money ${debt ? 'money--debt' : ''}`}
+      className={`money ${debt ? 'money--debt' : ''} ${money >= LONG_MONEY ? 'money--long' : ''}`}
       aria-label={`가진 돈 ${won(money)}${debt ? ' (빚)' : ''}`}
     >
       <span className="money__coin" aria-hidden>
