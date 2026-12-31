@@ -25,8 +25,12 @@ const AI_MADE = /\bAI[- ]generated\b|\bgenerated (by|with|using)\b/i;
  * No such tree fits what the video says, so none of this uploader's photos are used.
  */
 const DISTRUSTED = /SaatPilot/i;
-/** CC BY has the name shown as written, so a photo signed with a hate group's name is left out (#1080). */
-const HATEFUL = /waffen[\s_-]?ss(?![a-z])|(?<![a-z])(nazi|hitler|himmler|ku klux klan)/i;
+/**
+ * CC BY has the name shown as written, so a photo signed with a hate group's name is left out (#1080).
+ * The Black Dragon Society (黒龍会) was a Japanese ultranationalist group (#1144).
+ */
+const HATEFUL =
+  /waffen[\s_-]?ss(?![a-z])|(?<![a-z])(nazi|hitler|himmler|ku klux klan|black dragon society)|[黒黑]龍[会會]/i;
 /** A real photo, but "사진: ChatGPT AI" on screen tells viewers the picture is made up (#1139). */
 const AI_NAMED = /chatgpt|openai|midjourney|dall[·\-\s]?e(?![a-z])|stable diffusion/i;
 /** Capitals only: Ai is also a name. */
