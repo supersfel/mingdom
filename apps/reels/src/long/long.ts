@@ -6,6 +6,7 @@
 import { coverError, type LongCover } from './cover.ts';
 import { draftError, type DraftChart } from './draft.ts';
 import { holesError, type HolesChart } from './holes.ts';
+import { keypadError, type KeypadChart } from './keypad.ts';
 import { ladderErrors, type Ladder } from './ladder.ts';
 import { markError, SPOT, type PhotoMark } from './mark.ts';
 
@@ -23,6 +24,7 @@ export type LongChart =
   | { kind: 'map'; stops: MapStop[] }
   | HolesChart
   | DraftChart
+  | KeypadChart
   | RegionChart;
 
 const ROAD_COLORS = ['new', 'old', 'plan'] as const;
@@ -188,8 +190,9 @@ function chartError(x: unknown): string | null {
   }
   if (c.kind === 'holes') return holesError(c);
   if (c.kind === 'draft') return draftError(c);
+  if (c.kind === 'keypad') return keypadError(c);
   if (c.kind === 'region') return regionError(c);
-  return 'chart는 number·bars·timeline·map·holes·draft·region 중 하나예요';
+  return 'chart는 number·bars·timeline·map·holes·draft·keypad·region 중 하나예요';
 }
 
 export const PHOTO = /^File:.+\.(jpe?g|png|webp|tiff?)$/i;
