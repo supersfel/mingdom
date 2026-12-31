@@ -28,10 +28,61 @@ import { useTripStore, type TripStore } from './trip-store.ts';
 import { DetailHost, Disclosure } from './trips-detail.tsx';
 import { NotesPanel } from './trips-notes.tsx';
 import { ShareDayButton } from './trips-share.tsx';
+import { Card } from './ui.tsx';
 
 const OutingMap = lazy(() => retryAfterDeploy(() => import('./outing-map.tsx')));
 
 const onAndroid = () => /Android/i.test(navigator.userAgent);
+
+/** The day the user picked for this outing, if any. */
+function pickedDate(store: TripStore): string | null {
+  const saved = store.entries.find((e) => e.scope === OUTING_DATE)?.body ?? '';
+  return /^\d{4}-\d{2}-\d{2}$/.test(saved) ? saved : null;
+}
+
+/** The outing in the trip list: how far off its day is, and behind the trips once it is over (#1124). */
+export function OutingCard({
+  outing,
+  today,
+  onOpen,
+}: {
+  outing: Outing;
+  today: string;
+  onOpen: () => void;
+}) {
+  const store = useTripStore(outing.id);
+  const date = pickedDate(store);
+  const past = !!date && date < today;
+  const starts = `${outing.stops[0]!.time}부터`;
+  // "Not picked" is only said once the server has answered.
+  const status = date ? dayText(today, date) : store.status === 'ready' ? '날짜 미정' : starts;
+  return (
+    <Card
+      className={`trip-card ${past ? 'is-past is-last' : ''}`}
+      label={`${outing.title} 열기`}
+      onClick={onOpen}
+    >
+      <div className="trip-card__head">
+        <span className="trip-card__emoji" aria-hidden>
+          {outing.emoji}
+        </span>
+        <div className="trip-card__text">
+          <p className="trip-card__title">{outing.title}</p>
+          <p className="trip-card__sub">{outing.subtitle}</p>
+        </div>
+      </div>
+      <p className="trip-card__status">{status}</p>
+      {status !== starts && (
+        <p className="trip-card__dates">
+          {date && !past ? `${formatDay(date)} · ${starts}` : date ? formatDay(date) : starts}
+        </p>
+      )}
+      <p className="trip-card__dates">
+        {outing.stops.map((s) => s.name.split(' (')[0]).join(' → ')}
+      </p>
+    </Card>
+  );
+}
 
 /** A day out with a settled course (#1002): home → places → home, every link to Naver Map. */
 export function OutingView({
@@ -51,8 +102,7 @@ export function OutingView({
   const { stops, legs } = outing;
   const home = parseHome(store.entries.find((e) => e.scope === OUTING_HOME)?.body);
   const visits = parseVisits(store.entries.find((e) => e.scope === OUTING_VISITS)?.body);
-  const savedDate = store.entries.find((e) => e.scope === OUTING_DATE)?.body ?? '';
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(savedDate) ? savedDate : null;
+  const date = pickedDate(store);
   const selected = picked ?? (wide ? stops[0]!.id : null);
   const at = stops.findIndex((s) => s.id === selected);
   const stop = stops[at];
@@ -78,7 +128,7 @@ export function OutingView({
       </header>
 
       <div className="outing-tools">
-        <DatePick store={store} date={savedDate} />
+        <DatePick store={store} date={date ?? ''} />
         <ShareDayButton text={() => outingShareText(outing, date)} />
       </div>
 

@@ -77,7 +77,7 @@ import { BookedCard, BookingList, useBookings } from './trips-booking.tsx';
 import { SpendView } from './trips-spend.tsx';
 import { PhraseCards } from './trips-phrases.tsx';
 import { MealPicks } from './trips-meal.tsx';
-import { OutingView } from './outing.tsx';
+import { OutingCard, OutingView } from './outing.tsx';
 import { ShareDayButton } from './trips-share.tsx';
 import { Card, ScreenHeader, listVariants } from './ui.tsx';
 
@@ -138,7 +138,7 @@ export function TripsView({
   header,
 }: {
   trips: readonly Trip[];
-  /** Day trips with a settled course, listed first (#1002). */
+  /** Day trips with a settled course, listed first until their day has passed (#1002, #1124). */
   outings?: readonly Outing[];
   today: string;
   header: ReactNode;
@@ -167,26 +167,7 @@ export function TripsView({
       {header}
       <m.div className="stack stack--cards" variants={listVariants} initial="hidden" animate="show">
         {outings.map((o) => (
-          <Card
-            key={o.id}
-            className="trip-card"
-            label={`${o.title} 열기`}
-            onClick={() => setOpenId(o.id)}
-          >
-            <div className="trip-card__head">
-              <span className="trip-card__emoji" aria-hidden>
-                {o.emoji}
-              </span>
-              <div className="trip-card__text">
-                <p className="trip-card__title">{o.title}</p>
-                <p className="trip-card__sub">{o.subtitle}</p>
-              </div>
-            </div>
-            <p className="trip-card__status">{o.stops[0]!.time}부터</p>
-            <p className="trip-card__dates">
-              {o.stops.map((s) => s.name.split(' (')[0]).join(' → ')}
-            </p>
-          </Card>
+          <OutingCard key={o.id} outing={o} today={today} onOpen={() => setOpenId(o.id)} />
         ))}
         {sorted.map((trip) => {
           const status = tripStatus(today, trip.days);
