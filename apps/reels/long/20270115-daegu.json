@@ -1569,8 +1569,8 @@
         },
         {
           "say": "분명한 건 지도입니다. 경주로 돌면 경주, 포항, 울산 사람까지 함께 탈 수 있습니다.",
-          "image": "File:울산역 20261116 06.jpg",
-          "where": "울산역 안내판",
+          "image": "File:KTX-I with door opened in Seoul Station.jpg",
+          "where": "문을 연 KTX · 서울역",
           "cuts": [
             {
               "image": "File:Hyundai Heavy Industries Ulsan Shipyard from Jujeon Beacon Mound - 2023-07-24.jpg",
@@ -1620,8 +1620,8 @@
           "where": "KTX-산천",
           "cuts": [
             {
-              "image": "File:울산역 20261116 05.jpg",
-              "where": "울산역"
+              "image": "File:KTX-I in Busan Station (15618537248).jpg",
+              "where": "부산역에 선 KTX"
             }
           ],
           "chart": {

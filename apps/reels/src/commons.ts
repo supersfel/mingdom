@@ -27,6 +27,10 @@ const AI_MADE = /\bAI[- ]generated\b|\bgenerated (by|with|using)\b/i;
 const DISTRUSTED = /SaatPilot/i;
 /** CC BY has the name shown as written, so a photo signed with a hate group's name is left out (#1080). */
 const HATEFUL = /waffen[\s_-]?ss(?![a-z])|(?<![a-z])(nazi|hitler|himmler|ku klux klan)/i;
+/** A real photo, but "사진: ChatGPT AI" on screen tells viewers the picture is made up (#1139). */
+const AI_NAMED = /chatgpt|openai|midjourney|dall[·\-\s]?e(?![a-z])|stable diffusion/i;
+/** Capitals only: Ai is also a name. */
+const AI_WORD = /(?<![A-Za-z])AI(?![A-Za-z])/;
 
 export function commonsUrl(title: string, width: number = WIDTH): string {
   const u = new URL('https://commons.wikimedia.org/w/api.php');
@@ -100,7 +104,7 @@ function pick(page: Page | undefined): CommonsPhoto | null {
       user: info.user,
       free: name === '퍼블릭 도메인',
     }) || (/\(Ifremer /.test(page?.title ?? '') ? 'Ifremer' : '');
-  if (HATEFUL.test(by)) return null;
+  if (HATEFUL.test(by) || AI_NAMED.test(by) || AI_WORD.test(by)) return null;
   return {
     url,
     credit: `사진: ${by || 'Wikimedia Commons'} · ${name}`,
