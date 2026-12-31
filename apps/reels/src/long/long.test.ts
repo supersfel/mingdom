@@ -465,6 +465,11 @@ describe('datedErrors (#1086: finished episodes wait for weeks, past New Year)',
     for (const w of ['올해 봄입니다', '작년 여름이었죠', '재작년에 끝났습니다'])
       expect(datedErrors(said(w)).join()).toContain('1장 1줄');
   });
+  it('flags a month told from the day of writing, but not a length of months (#1112)', () => {
+    for (const w of ['지난 12월, 고속도로가 계획에 들어갔습니다', '지난 3월이었죠'])
+      expect(datedErrors(said(w)).join()).toContain('1장 1줄');
+    expect(datedErrors(said('2026년 12월입니다. 지난 12개월 동안이었죠.'))).toEqual([]);
+  });
   it('checks the title, the hook and the question too', () => {
     expect(datedErrors({ ...ok, title: '올해 가장 추운 날' }).join()).toContain('제목');
     expect(datedErrors({ ...ok, hook: '작년 겨울이었습니다.' }).join()).toContain('첫 문장');
