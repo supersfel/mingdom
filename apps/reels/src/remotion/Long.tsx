@@ -30,6 +30,7 @@ import {
 import { markOnScreen, type PhotoMark } from '../long/mark.ts';
 import { channelsOf, PIECE, sparksOf, type DraftChart } from '../long/draft.ts';
 import { HOLE, holesOf, type HolesChart } from '../long/holes.ts';
+import { keysOf, widthOf, type KeypadChart } from '../long/keypad.ts';
 import { CHART_COLORS, SHADE, shadeOf } from '../long/shade.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
@@ -619,6 +620,7 @@ function Chart({ chart: c }: { chart: Exclude<LongChart, { kind: 'map' | 'region
       )}
       {c.kind === 'holes' && <Briquettes items={c.items} />}
       {c.kind === 'draft' && <Drafts items={c.items} />}
+      {c.kind === 'keypad' && <Keypads items={c.items} />}
       {c.kind === 'timeline' &&
         c.items.map((i, n) => (
           <div
@@ -665,6 +667,71 @@ function Briquettes({ items }: { items: HolesChart['items'] }) {
               {shown}개
             </div>
             <div style={{ fontSize: 46 }}>{item.label}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Number keys side by side, coming up in counting order: one pad fills downwards, the other upwards (#1098). */
+function Keypads({ items }: { items: KeypadChart['items'] }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const rows = Math.max(...items.map((i) => i.rows.length));
+  const cols = items.reduce((n, i) => n + widthOf(i.rows), 0);
+  const gap = 110;
+  // As big as fits: the screen is 1920 wide with 160 at each side, and 660 above the label.
+  const key = Math.min(160, 660 / rows, (1600 - gap * (items.length - 1)) / cols);
+  return (
+    <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap }}>
+      {items.map((item) => {
+        const width = widthOf(item.rows);
+        return (
+          <div key={item.label} style={{ textAlign: 'center' }}>
+            <svg
+              width={key * width}
+              height={key * item.rows.length}
+              viewBox={`0 0 ${width} ${item.rows.length}`}
+              style={{ overflow: 'visible' }}
+            >
+              {keysOf(item.rows).map((k) => {
+                // All up by 1.5 s, like the briquette holes.
+                const at = 0.15 + k.order * 0.1;
+                const up = interpolate(frame / fps, [at, at + 0.2], [0, 1], {
+                  extrapolateLeft: 'clamp',
+                  extrapolateRight: 'clamp',
+                });
+                const lit = item.lit?.includes(k.key);
+                return (
+                  <g key={`${k.row}-${k.col}`} opacity={up}>
+                    <rect
+                      x={k.col + 0.06}
+                      y={k.row + 0.06}
+                      width={0.88}
+                      height={0.88}
+                      rx={0.16}
+                      fill={lit ? GOLD : '#2b2c30'}
+                      stroke={lit ? GOLD : '#6d6f76'}
+                      strokeWidth={0.02}
+                    />
+                    <text
+                      x={k.col + 0.5}
+                      y={k.row + 0.5}
+                      dy="0.35em"
+                      textAnchor="middle"
+                      fontSize={0.5}
+                      fontWeight={900}
+                      letterSpacing={0}
+                      fill={lit ? '#1c1d20' : '#fff'}
+                    >
+                      {k.key}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+            <div style={{ marginTop: 18, fontSize: 50 }}>{item.label}</div>
           </div>
         );
       })}

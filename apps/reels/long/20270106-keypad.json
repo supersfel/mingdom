@@ -1,0 +1,1133 @@
+{
+  "title": "전화기는 1이 맨 위인데, 계산기는 왜 1이 맨 아래에 있을까?",
+  "hook": "지금 쓰는 전화기 안에, 서로 뒤집힌 숫자판이 두 개 있습니다.",
+  "ask": "비밀번호를 숫자로 외우세요, 아니면 손가락 모양으로 외우세요?",
+  "cover": {
+    "photo": "File:Radio Shack EC-2010.jpg",
+    "at": "left",
+    "big": ["전화기 123", "계산기 789"],
+    "small": "왜 위아래가 뒤집혔을까"
+  },
+  "sources": [
+    {
+      "title": "Deininger, 벨 연구소의 단추 전화기 연구 (1960)",
+      "url": "https://www.vcalc.net/Documents/touchtone_hf.pdf"
+    },
+    {
+      "title": "99% Invisible: 전화기 숫자판 후보들과 빈 단추 시험",
+      "url": "https://99percentinvisible.org/article/squaring-circle-seventen-telephone-keypad-layouts/"
+    },
+    {
+      "title": "IEEE-USA InSight: 터치톤 전화의 역사",
+      "url": "https://insight.ieeeusa.org/?p=1034"
+    },
+    {
+      "title": "Today I Found Out: 전화기와 계산기 배열이 다른 이유",
+      "url": "https://todayifoundout.com/?p=43530"
+    },
+    {
+      "title": "The Next Web: 숫자판의 역사 (콤프토미터·돌턴·선드스트랜드)",
+      "url": "https://thenextweb.com/news/heres-why-telephones-and-calculators-use-different-numeric-keypads"
+    },
+    {
+      "title": "Turck, Origin of Modern Calculating Machines (1921)",
+      "url": "https://gutenberg.org/files/69386/old/69386-h/69386-h.htm"
+    },
+    {
+      "title": "컴퓨터 역사 박물관: 콤프토미터",
+      "url": "https://www.computerhistory.org/revolution/calculators/1/55"
+    },
+    {
+      "title": "해글리 박물관: 1963년 11월 18일 터치톤 전화",
+      "url": "https://hagley.org/research/news/hagley-vault/date-november-18-1963-bell-telephone-began-offering-worlds-first"
+    },
+    {
+      "title": "전자신문: 전화를 건다는 말의 유래 (1999)",
+      "url": "https://m.etnews.com/199904150093"
+    },
+    {
+      "title": "ETSI ES 201 381: 5번 단추의 촉각 표시",
+      "url": "https://www.etsi.org/deliver/etsi_ES/201300_201399/201381/01.01.01_60/es_201381v010101p.pdf"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "뒤집힌 숫자판 두 개",
+      "lines": [
+        {
+          "say": "전화를 걸려고 화면을 엽니다. 맨 윗줄 왼쪽에 1이 있습니다. 여기까지는 아무도 이상하게 생각하지 않죠.",
+          "image": "File:Hand-smartphone-technology-calling.jpg",
+          "where": "휴대전화의 전화 화면",
+          "at": "40% 60%",
+          "cuts": [
+            {
+              "image": "File:LG P690.JPG",
+              "where": "휴대전화의 전화 화면",
+              "at": "50% 45%"
+            }
+          ]
+        },
+        {
+          "say": "이번에는 같은 전화기에서 계산기를 엽니다. 맨 윗줄 왼쪽에 있는 건 7입니다.",
+          "image": "File:Calculator (2198497019).jpg",
+          "where": "계산기 · 자료 사진",
+          "at": "50% 65%",
+          "cuts": [
+            {
+              "image": "File:Calculator (5639214967).jpg",
+              "where": "계산기 · 자료 사진"
+            }
+          ],
+          "punch": "7이 맨 위?",
+          "punchAt": "7입니다"
+        },
+        {
+          "say": "나란히 놓아 보겠습니다. 하나는 위에서 아래로 세고, 하나는 아래에서 위로 셉니다.",
+          "image": "File:Dial me (333330752).jpg",
+          "where": "전화기 · 자료 사진",
+          "chart": {
+            "kind": "keypad",
+            "items": [
+              {
+                "rows": ["123", "456", "789", "*0#"],
+                "label": "전화기",
+                "lit": "1"
+              },
+              {
+                "rows": ["789", "456", "123", "0"],
+                "label": "계산기",
+                "lit": "1"
+              }
+            ]
+          }
+        },
+        {
+          "say": "같은 회사가 만든, 같은 화면입니다. 그런데 숫자판만 위아래가 뒤집혀 있습니다.",
+          "image": "File:Detail of keyboard at Sony Ericsson K800i.jpg",
+          "where": "휴대전화 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Casio Time Face calculators.jpg",
+              "where": "계산기 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "책상 위도 마찬가지입니다. 사무실 전화기는 1이 위에 있고, 바로 옆 키보드의 숫자판은 1이 아래에 있습니다.",
+          "image": "File:20251214 Uniden AS8401.jpg",
+          "where": "사무실 전화기 · 자료 사진",
+          "at": "50% 75%",
+          "cuts": [
+            {
+              "image": "File:Cherry G80-3000 (Numeric keypad).jpg",
+              "where": "키보드 숫자판 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "은행 기계도 문 앞의 비밀번호 단추도 대개 전화기 쪽을 따릅니다. 우리는 하루에도 몇 번씩 두 세계를 오가는 겁니다.",
+          "image": "File:ATM-Croatia-2024.jpg",
+          "where": "현금 인출기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:ATM-Siam Commercial Bank.JPG",
+              "where": "현금 인출기 · 자료 사진",
+              "at": "20% 100%"
+            }
+          ]
+        },
+        {
+          "say": "이상하지 않습니까? 숫자는 열 개뿐인데, 왜 하나로 정하지 못했을까요?",
+          "image": "File:20251205 Panasonic KX-TGF310.jpg",
+          "where": "전화기 · 자료 사진",
+          "at": "50% 70%",
+          "cuts": [
+            {
+              "image": "File:Sharpcompet.JPG",
+              "where": "탁상 계산기 · 자료 사진"
+            }
+          ],
+          "punch": "왜 하나가 아닐까",
+          "punchAt": "왜 하나로"
+        },
+        {
+          "say": "흔히 이렇게들 말합니다. 계산기를 치던 사람들이 번호를 너무 빨리 눌러서, 전화국 기계가 못 따라올까 봐 일부러 뒤집었다고요.",
+          "image": "File:A female U.S. Army accounting specialist works at an adding machine.jpg",
+          "where": "덧셈 기계를 쓰는 사무실 · 미군",
+          "at": "50% 25%",
+          "cuts": [
+            {
+              "image": "File:Museum of Business History and Technology (31308073724).jpg",
+              "where": "덧셈 연습 기계 · 델라웨어 박물관",
+              "at": "50% 45%"
+            }
+          ]
+        },
+        {
+          "say": "그럴듯하죠. 그런데 그 숫자판을 정한 사람들이 남긴 논문을 찾아 읽어 보니, 그런 말은 한 줄도 없었습니다.",
+          "image": "File:Bardeen Shockley Brattain 1948.JPG",
+          "where": "벨 연구소 · 1948년",
+          "cuts": [
+            {
+              "image": "File:AT&T Murray Hill.jpg",
+              "where": "벨 연구소 · 머리힐"
+            }
+          ],
+          "punch": "한 줄도 없었다",
+          "punchAt": "한 줄도"
+        }
+      ]
+    },
+    {
+      "title": "마카로니 상자에서 나온 계산기",
+      "lines": [
+        {
+          "say": "먼저 태어난 쪽은 계산기입니다. 1884년 가을, 미국에 도어 펠트라는 젊은이가 있었습니다.",
+          "image": "File:A-Calculating-Machine-q75-1867x1068.jpg",
+          "where": "콤프토미터 설명 그림",
+          "cuts": [
+            {
+              "image": "File:Comptometer Model A.jpg",
+              "where": "콤프토미터 초기 모델"
+            }
+          ]
+        },
+        {
+          "say": "이 사람은 단추를 누르기만 하면 덧셈이 되는 기계를 떠올립니다. 그런데 첫 모형의 재료가 좀 이상합니다.",
+          "image": "File:Operating the Comptometer - 4 - Position of Hands for Addition.png",
+          "where": "콤프토미터 사용 설명서",
+          "cuts": [
+            {
+              "image": "File:L. Payen, arithmomètre, 1865 (1906).jpg",
+              "where": "그 시절의 계산기 · 프랑스"
+            }
+          ]
+        },
+        {
+          "say": "그래서 식료품점에 가서 나무 상자를 하나 사 옵니다. 마카로니를 담던 상자였습니다.",
+          "image": "File:Macaronibox.jpg",
+          "where": "마카로니 상자 모형",
+          "at": "50% 40%",
+          "punch": "마카로니 상자",
+          "punchAt": "마카로니를"
+        },
+        {
+          "say": "정육점에서는 고기 꼬챙이를 사다가 단추로 삼았습니다. 철물점의 꺾쇠로 길을 잡고, 용수철 대신 고무줄을 걸었습니다.",
+          "image": "File:Macaronibox.jpg",
+          "where": "마카로니 상자 모형",
+          "at": "50% 80%",
+          "cuts": [
+            {
+              "image": "File:EarlyComptometerKeyboard.png",
+              "where": "콤프토미터의 단추"
+            }
+          ]
+        },
+        {
+          "say": "연장은 거의 주머니칼 하나였다고 합니다. 새해가 막 지났을 무렵, 상자가 덧셈을 하기 시작합니다.",
+          "image": "File:Comptometer model E.png",
+          "where": "콤프토미터",
+          "cuts": [
+            {
+              "image": "File:Comptometer model ST Super Totalizer.png",
+              "where": "콤프토미터"
+            }
+          ]
+        },
+        {
+          "say": "이 상자가 자라서 콤프토미터라는 기계가 됩니다. 수십 년 동안 회사 경리과의 책상을 차지한 물건입니다.",
+          "image": "File:Comptometer adding machine - Ridai Museum of Modern Science, Tokyo - DSC07531.JPG",
+          "where": "콤프토미터 · 도쿄 과학박물관",
+          "cuts": [
+            {
+              "image": "File:Operating the Comptometer - 8 - Position of Hands for Multiplication.png",
+              "where": "콤프토미터 사용 설명서"
+            }
+          ]
+        },
+        {
+          "say": "이제 이 기계의 단추를 가까이서 보겠습니다. 여기에 오늘의 답이 절반쯤 들어 있습니다.",
+          "image": "File:Comptometer C light, macchina addizionatrice meccanica a tasti, 1907 (1912).jpg",
+          "where": "1907년형 콤프토미터",
+          "at": "50% 35%",
+          "punch": "답의 절반",
+          "punchAt": "답이 절반쯤"
+        }
+      ]
+    },
+    {
+      "title": "9가 맨 위에 선 까닭",
+      "lines": [
+        {
+          "say": "단추가 이상할 만큼 많습니다. 숫자 열 개가 아니라, 자리마다 한 줄씩 따로 서 있습니다.",
+          "image": "File:Comptometer C light, macchina addizionatrice meccanica a tasti, 1907 (1912).jpg",
+          "where": "1907년형 콤프토미터",
+          "at": "50% 30%",
+          "cuts": [
+            {
+              "image": "File:2024-04-03, comptometer, model F, 10 columns.png",
+              "where": "콤프토미터 F형",
+              "at": "50% 40%"
+            }
+          ]
+        },
+        {
+          "say": "일의 자리 한 줄, 십의 자리 한 줄, 백의 자리 한 줄. 줄마다 맨 아래가 1이고 맨 위가 9입니다.",
+          "image": "File:Comptometer, Felt & Tarrant Manufacturing Co., c. 1890s - National Electronics Museum - DSC00075.JPG",
+          "where": "콤프토미터 · 1890년대",
+          "chart": {
+            "kind": "keypad",
+            "items": [
+              {
+                "rows": ["999", "888", "777", "666", "555", "444", "333", "222", "111"],
+                "label": "백 · 십 · 일의 자리",
+                "lit": "1"
+              }
+            ]
+          }
+        },
+        {
+          "say": "영은 아예 없습니다. 누르지 않으면 그게 영이니까요.",
+          "image": "File:Comptometer adding machine - Ridai Museum of Modern Science, Tokyo - DSC07534.JPG",
+          "where": "콤프토미터 · 도쿄 과학박물관",
+          "cuts": [
+            {
+              "image": "File:Comptometer adding machine - Ridai Museum of Modern Science, Tokyo - DSC07532.JPG",
+              "where": "콤프토미터 · 도쿄 과학박물관"
+            }
+          ],
+          "punch": "0은 없다",
+          "punchAt": "영은 아예"
+        },
+        {
+          "say": "그럼 왜 하필 1이 아래였을까요? 솔직히 말씀드리면, 만든 사람이 이유를 적어 둔 기록은 찾지 못했습니다.",
+          "image": "File:Hands on, pt. 2 (2297909188).jpg",
+          "where": "콤프토미터",
+          "cuts": [
+            {
+              "image": "File:Comptometer calculating machine (102), designed and made by Felt & Tarrant, 1915, and Curta calculator (103), designed by Curt Herzstark, made by Contina AG Mauren, 1947 - Design Museum, Kensington - DSC01638.jpg",
+              "where": "1915년 콤프토미터 · 런던 디자인 박물관",
+              "at": "60% 40%"
+            }
+          ]
+        },
+        {
+          "say": "다만 그럴듯한 설명은 두 가지가 있습니다. 하나는 기계 속의 지렛대입니다.",
+          "image": "File:Remington Adding Machine Model 102 a.jpg",
+          "where": "덧셈 기계의 속 · 레밍턴",
+          "cuts": [
+            {
+              "image": "File:Comptometer adding machine - Ridai Museum of Modern Science, Tokyo - DSC07533.JPG",
+              "where": "콤프토미터 · 도쿄 과학박물관"
+            }
+          ]
+        },
+        {
+          "say": "9를 더하려면 바퀴를 아홉 칸 돌려야 합니다. 큰 숫자일수록 지렛대가 크게 움직여야 하니, 단추도 순서대로 늘어섰다는 겁니다.",
+          "image": "File:Mechanical Adding Machine - Southern Moreton Bay Islands Museum, Russell Island, Moreton Bay, Queensland, 2012.jpg",
+          "where": "덧셈 기계 · 호주 러셀섬 박물관",
+          "cuts": [
+            {
+              "image": "File:Moscow - Polytech museum - Comptometer - p6.jpg",
+              "where": "콤프토미터 · 모스크바"
+            }
+          ]
+        },
+        {
+          "say": "다른 하나는 손입니다. 기계 앞에 앉으면 아래쪽 단추가 손에 가깝습니다. 설명서는 작은 숫자를 쓰라고 가르쳤다고 하죠.",
+          "image": "File:Operating the Comptometer - 18 - Position of the Hands for Division.png",
+          "where": "콤프토미터 사용 설명서",
+          "cuts": [
+            {
+              "image": "File:Comptometer (26912235820).jpg",
+              "where": "콤프토미터를 누르는 손"
+            }
+          ]
+        },
+        {
+          "say": "아홉을 넣고 싶으면 멀리 있는 단추 대신, 가까운 4와 5를 한꺼번에 누르는 식입니다.",
+          "image": "File:Comptometer (26912235820).jpg",
+          "where": "콤프토미터를 누르는 손",
+          "at": "20% 50%",
+          "cuts": [
+            {
+              "image": "File:Comptometer Model WM.jpg",
+              "where": "콤프토미터 WM형"
+            }
+          ],
+          "punch": "4 더하기 5",
+          "punchAt": "한꺼번에"
+        },
+        {
+          "say": "어느 쪽이든 결과는 같습니다. 계산하는 기계에서 숫자는 바닥에서 위로 자라는 것이 되었습니다.",
+          "image": "File:Comptometer adding machine - Ridai Museum of Modern Science, Tokyo - DSC07530.JPG",
+          "where": "콤프토미터 · 도쿄 과학박물관",
+          "cuts": [
+            {
+              "image": "File:Antique adding machine (50909001013).jpg",
+              "where": "옛 덧셈 기계"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "일흔 개를 열 개로",
+      "lines": [
+        {
+          "say": "그런데 단추가 이렇게 많으면 불편합니다. 자리가 여덟 줄이면 단추만 일흔 개가 넘습니다.",
+          "image": "File:Duodecillion Comptometer.jpg",
+          "where": "가장 큰 콤프토미터 · 옛 책",
+          "cuts": [
+            {
+              "image": "File:Duodecillion.jpg",
+              "where": "가장 큰 콤프토미터 · 옛 책"
+            }
+          ]
+        },
+        {
+          "say": "그래서 생각을 뒤집은 기계가 나옵니다. 단추는 열 개만 두고, 앞자리부터 차례로 누르는 겁니다.",
+          "image": "File:Dalton, addizionatrice meccanica a tastiera ridotta con scrivente, 1912 (1920 ca.).jpg",
+          "where": "돌턴 덧셈 기계 · 1910년대",
+          "at": "50% 45%"
+        },
+        {
+          "say": "돌턴이라는 회사의 기계입니다. 그런데 배열을 보십시오. 윗줄에 둘, 넷, 다섯, 일곱, 아홉이 있습니다.",
+          "image": "File:Dalton, addizionatrice meccanica a tastiera ridotta con scrivente, 1912 (1920 ca.).jpg",
+          "where": "돌턴 덧셈 기계 · 1910년대",
+          "at": "45% 72%",
+          "chart": {
+            "kind": "keypad",
+            "items": [
+              {
+                "rows": ["24579", "13068"],
+                "label": "돌턴의 숫자판"
+              }
+            ]
+          }
+        },
+        {
+          "say": "뒤죽박죽이죠. 처음 앉은 사람은 숫자를 찾느라 눈이 바빴을 겁니다.",
+          "image": "File:UK 1948 Skania Foiro.jpg",
+          "where": "사무기기 전시장 · 1948년 영국",
+          "cuts": [
+            {
+              "image": "File:Rekenmachine, Bestanddeelnr 189-0007.jpg",
+              "where": "계산하는 타자기 · 네덜란드",
+              "at": "50% 45%"
+            }
+          ]
+        },
+        {
+          "say": "1914년, 스웨덴에서 태어난 데이비드 선드스트랜드가 특허를 냅니다. 숫자를 세 개씩 세 줄로 쌓은 숫자판입니다.",
+          "image": "File:Museum of Business History and Technology (31308073724).jpg",
+          "where": "덧셈 연습 기계 · 델라웨어 박물관",
+          "chart": {
+            "kind": "keypad",
+            "items": [
+              {
+                "rows": ["789", "456", "123", "0"],
+                "label": "1914년의 숫자판"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그때도 1은 아래에 있었습니다. 기계를 쓰던 사람들의 숫자는 이미 아래에서 위로 자라고 있었으니까요.",
+          "image": "File:Museum of Business History and Technology (31308073724).jpg",
+          "where": "덧셈 연습 기계 · 델라웨어 박물관",
+          "at": "50% 60%",
+          "cuts": [
+            {
+              "image": "File:Remington Adding Machine Model 102 b.jpg",
+              "where": "덧셈 기계 · 레밍턴"
+            }
+          ],
+          "punch": "이미 정해져 있었다",
+          "punchAt": "이미 아래에서"
+        },
+        {
+          "say": "지금 여러분 계산기의 숫자판이 바로 이 모양입니다. 백 년이 넘도록 거의 그대로입니다.",
+          "image": "File:Prinztronic SR99M pocket calculator made in Japan (51878786866).jpg",
+          "where": "1970년대 계산기 · 일본제",
+          "cuts": [
+            {
+              "image": "File:Eldorado Mathmagic B.JPG",
+              "where": "초기 휴대용 계산기",
+              "at": "50% 75%"
+            }
+          ],
+          "punch": "100년째 그대로",
+          "punchAt": "백 년이 넘도록"
+        },
+        {
+          "say": "그러니까 계산기의 배열은 누가 시험해서 고른 답이 아닙니다. 물려받은 습관에 가깝습니다.",
+          "image": "File:CASIO 101E.jpg",
+          "where": "1970년대 탁상 계산기",
+          "cuts": [
+            {
+              "image": "File:Radio Shack EC-2010.jpg",
+              "where": "1970년대 탁상 계산기"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "전화기는 동그랬다",
+      "lines": [
+        {
+          "say": "그동안 전화기는 전혀 다른 길을 걷고 있었습니다. 처음에는 숫자가 아예 없었죠.",
+          "image": "File:Elektrisk Bureau telephone from 1893 Elisa Telephone Museum.jpg",
+          "where": "1893년 전화기 · 핀란드 전화 박물관",
+          "at": "50% 45%",
+          "cuts": [
+            {
+              "image": "File:Ericsson telephone from 1882 Elisa Telephone Museum.jpg",
+              "where": "1882년 전화기 · 핀란드 전화 박물관",
+              "at": "50% 40%"
+            }
+          ]
+        },
+        {
+          "say": "손잡이를 돌려 교환원을 부르고, 누구를 바꿔 달라고 말했습니다. 전화를 건다는 말도 그 손잡이를 돌려 걸던 데서 왔다는 이야기가 있습니다.",
+          "image": "File:Telephone 01 gnangarra.jpg",
+          "where": "손잡이를 돌리는 벽걸이 전화기",
+          "at": "50% 45%",
+          "cuts": [
+            {
+              "image": "File:TalAutoMusTelefonKnives.jpg",
+              "where": "손잡이가 달린 옛 전화기"
+            }
+          ]
+        },
+        {
+          "say": "그다음에 온 것이 다이얼입니다. 구멍에 손가락을 넣고 드르륵 돌리던 그 동그란 판입니다.",
+          "image": "File:A hand presses the dial of a vintage rotary telephone on a desk next to a sleek laptop.jpg",
+          "where": "다이얼을 돌리는 손",
+          "cuts": [
+            {
+              "image": "File:Macro rotary phone (Unsplash).jpg",
+              "where": "다이얼 전화기 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "다이얼에서 숫자는 원을 따라 돕니다. 위도 아래도 없습니다. 1 다음은 그냥 옆 구멍입니다.",
+          "image": "File:Rotary Dial Front.jpg",
+          "where": "다이얼 앞면",
+          "cuts": [
+            {
+              "image": "File:Centrale téléphonique (51257398871).jpg",
+              "where": "프랑스 전화기의 다이얼"
+            }
+          ],
+          "punch": "위아래가 없다",
+          "punchAt": "위도 아래도"
+        },
+        {
+          "say": "그 대신 느렸습니다. 9나 영이 많은 번호는 판이 제자리로 돌아오는 걸 한참 기다려야 했습니다.",
+          "image": "File:Model500Telephone1951.jpg",
+          "where": "1951년 미국 전화기",
+          "cuts": [
+            {
+              "image": "File:Rotary Dial Back.jpg",
+              "where": "다이얼 뒷면의 태엽 장치"
+            }
+          ]
+        },
+        {
+          "say": "돌리다가 손가락이 미끄러지면 처음부터 다시 걸었던 기억, 있으신 분 많을 겁니다.",
+          "image": "File:Black Phone (Showa) at Namba Walk.jpg",
+          "where": "일본 쇼와 시대 전화기",
+          "cuts": [
+            {
+              "image": "File:A classic rotary telephone sits on a wooden table beside an old typewriter.jpg",
+              "where": "다이얼 전화기 · 자료 사진",
+              "at": "50% 65%"
+            }
+          ]
+        },
+        {
+          "say": "1950년대 미국의 전화 회사는 이 판을 단추로 바꾸려고 합니다. 여기서 문제가 하나 생깁니다.",
+          "image": "File:Alcatel-Lucent Murray Hill.JPG",
+          "where": "벨 연구소가 있던 곳 · 머리힐",
+          "cuts": [
+            {
+              "image": "File:WE500dialphone.jpg",
+              "where": "다이얼 전화기 · 미국"
+            }
+          ]
+        },
+        {
+          "say": "동그라미를 네모로 펴야 하는데, 어떤 순서로 펴야 할지 아무도 몰랐던 겁니다.",
+          "image": "File:EB1922 Telephone - face of a dial.jpg",
+          "where": "다이얼 그림",
+          "chart": {
+            "kind": "keypad",
+            "items": [
+              {
+                "rows": ["123", "456", "789", "*0#"],
+                "label": "이렇게?"
+              },
+              {
+                "rows": ["789", "456", "123", "0"],
+                "label": "아니면 이렇게?"
+              },
+              {
+                "rows": ["12345", "67890"],
+                "label": "이것도?"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "백지를 내밀었더니",
+      "lines": [
+        {
+          "say": "가장 쉬운 방법은 계산기를 베끼는 것이었습니다. 이미 수많은 사무실이 쓰고 있었으니까요.",
+          "image": "File:Cashier in Seattle City Light cafeteria, 1970 (22608448685).jpg",
+          "where": "1970년 구내식당 계산대 · 시애틀",
+          "cuts": [
+            {
+              "image": "File:Compaq keyboard and mouse.jpg",
+              "where": "키보드 숫자판 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그런데 전화기는 경리과만 쓰는 물건이 아닙니다. 할머니도 아이도 씁니다. 계산기를 한 번도 안 만져 본 사람이 훨씬 많았습니다.",
+          "image": "File:Dan Hadani collection (990044437180205171).jpg",
+          "where": "통화하는 사람 · 이스라엘",
+          "cuts": [
+            {
+              "image": "File:Border Protection Forces in Gliwice, 1979 01.jpg",
+              "where": "통화하는 사람 · 폴란드",
+              "at": "50% 30%"
+            }
+          ]
+        },
+        {
+          "say": "1955년, 연구자들은 사람들에게 빈 단추 그림을 내밉니다. 그리고 물었습니다. 여기에 숫자를 채운다면 어떻게 넣겠습니까?",
+          "image": "File:Keypad - 12 Button (42834464222).jpg",
+          "where": "숫자 단추 · 자료 사진",
+          "punch": "직접 채워 보세요",
+          "punchAt": "어떻게 넣겠습니까"
+        },
+        {
+          "say": "여러분도 잠깐 떠올려 보십시오. 세 칸씩 세 줄, 그 아래 한 칸. 어디에 1을 적으시겠습니까?",
+          "image": "File:AVAYA 9611G IP Phone detail of star and hash.jpg",
+          "where": "전화기 단추 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Operator?.jpg",
+              "where": "전화기 단추 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "절반이 넘는 사람이 왼쪽 위에 1을 적었습니다. 그리고 오른쪽으로, 다음 줄로 내려갔습니다.",
+          "image": "File:Keypad - 12 Button (42834465142).jpg",
+          "where": "숫자 단추 · 자료 사진",
+          "chart": {
+            "kind": "bars",
+            "title": "빈 단추에 숫자를 채운 순서",
+            "items": [
+              {
+                "label": "1이 맨 위",
+                "value": 55,
+                "text": "55%"
+              },
+              {
+                "label": "계산기처럼",
+                "value": 8,
+                "text": "8%"
+              }
+            ]
+          }
+        },
+        {
+          "say": "계산기처럼 적은 사람은 열에 하나도 안 됐습니다.",
+          "image": "File:OMRON 10SR electronic calculator (1976).jpg",
+          "where": "1976년 계산기 · 일본",
+          "at": "25% 75%",
+          "cuts": [
+            {
+              "image": "File:Casio fx-82 solar.jpg",
+              "where": "계산기 · 자료 사진",
+              "at": "50% 80%"
+            }
+          ],
+          "punch": "열에 하나도",
+          "punchAt": "열에 하나도"
+        },
+        {
+          "say": "생각해 보면 당연합니다. 우리는 책도 달력도 왼쪽 위에서 시작해 아래로 읽습니다. 글을 읽는 순서대로 숫자를 적은 겁니다.",
+          "image": "File:Desktop with laptop and calculator (Unsplash).jpg",
+          "where": "책상 위 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:A classic rotary telephone sits on a wooden table beside an old typewriter.jpg",
+              "where": "다이얼 전화기 · 자료 사진",
+              "at": "50% 100%"
+            }
+          ],
+          "punch": "책 읽는 순서",
+          "punchAt": "글을 읽는"
+        },
+        {
+          "say": "계산기의 숫자는 기계가 정했고, 이 숫자는 눈이 정했습니다.",
+          "image": "File:Keyboard keys with light.jpg",
+          "where": "키보드 숫자판 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Necbuttons.JPG",
+              "where": "휴대전화 단추 · 자료 사진"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "열여섯 가지 숫자판",
+      "lines": [
+        {
+          "say": "하지만 그림과 실제는 다를 수 있습니다. 그래서 벨 연구소는 진짜로 눌러 보는 시험을 합니다.",
+          "image": "File:AT&T Murray Hill.jpg",
+          "where": "벨 연구소 · 머리힐",
+          "cuts": [
+            {
+              "image": "File:66a3aDTMFpad.jpg",
+              "where": "시험용 전화 단추 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "준비한 배열은 열여섯 가지. 두 줄로 길게 늘인 것, 기둥처럼 세운 것, 다이얼처럼 동그랗게 놓은 것까지 있었습니다.",
+          "image": "File:Hello, it's me I was wondering if after all these years you'd like to meet....... Hello, can you hear me^ ~Adele - Flickr - katerha.jpg",
+          "where": "다이얼 · 자료 사진",
+          "chart": {
+            "kind": "keypad",
+            "items": [
+              {
+                "rows": ["12345", "67890"],
+                "label": "두 줄로"
+              },
+              {
+                "rows": ["16", "27", "38", "49", "50"],
+                "label": "두 기둥으로"
+              },
+              {
+                "rows": ["123", "456", "789", "0"],
+                "label": "세 칸씩"
+              }
+            ]
+          }
+        },
+        {
+          "say": "시험에 나선 사람은 연구소 직원들입니다. 전화번호를 보여 주면 그대로 누르고, 기계가 시간과 실수를 쟀습니다.",
+          "image": "File:Bardeen Shockley Brattain 1948.JPG",
+          "where": "벨 연구소 · 1948년",
+          "cuts": [
+            {
+              "image": "File:Motorola MDRMN5029A Keypad Microphone.jpg",
+              "where": "숫자 단추가 달린 무전기 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "재미있는 일도 있었습니다. 스무 명에게 먼저 마음에 드는 배열을 고르게 하고, 실제로 써 보게 했습니다.",
+          "image": "File:DM1021形電話機 特仕7988号2版.JPG",
+          "where": "단추 전화기 · 일본",
+          "cuts": [
+            {
+              "image": "File:100 1817.JPG",
+              "where": "단추 전화기 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "써 보고 나서 마음을 바꾼 사람이 열 명이었습니다. 꼭 절반입니다. 보는 것과 누르는 것은 그만큼 다릅니다.",
+          "image": "File:600x450-2011012500010.jpg",
+          "where": "단추 전화기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:20181124 102442 telephone in Golden Tulip Warsaw Centre Hotel.jpg",
+              "where": "단추 전화기 · 자료 사진"
+            }
+          ],
+          "punch": "절반이 바꿨다",
+          "punchAt": "꼭 절반"
+        },
+        {
+          "say": "자, 이제 우리가 궁금한 둘을 보겠습니다. 모양은 똑같고 순서만 뒤집은 두 숫자판. 계산기식과 전화기식입니다.",
+          "image": "File:Deli calculator.jpg",
+          "where": "계산기 · 자료 사진",
+          "at": "50% 85%",
+          "chart": {
+            "kind": "keypad",
+            "items": [
+              {
+                "rows": ["789", "456", "123", "0"],
+                "label": "계산기식",
+                "lit": "1"
+              },
+              {
+                "rows": ["123", "456", "789", "0"],
+                "label": "지금의 전화기식",
+                "lit": "1"
+              }
+            ]
+          }
+        },
+        {
+          "say": "더 빨랐던 쪽은 1이 위에 있는 숫자판이었습니다. 그런데 얼마나 빨랐는지를 보면, 조금 허탈해집니다.",
+          "image": "File:AVAYA 9611G IP Phone.jpg",
+          "where": "단추 전화기 · 자료 사진",
+          "at": "50% 80%",
+          "cuts": [
+            {
+              "image": "File:Aastra 6751i RP.jpg",
+              "where": "단추 전화기 · 자료 사진"
+            }
+          ],
+          "punch": "얼마나 빨랐을까",
+          "punchAt": "얼마나 빨랐는지"
+        }
+      ]
+    },
+    {
+      "title": "0.16초",
+      "lines": [
+        {
+          "say": "전화번호 하나를 누르는 데 계산기식은 평균 5.08초, 전화기식은 4.92초가 걸렸습니다. 서로 다른 조가 눌러 본 값입니다.",
+          "image": "File:Aastra 53i.JPG",
+          "where": "단추 전화기 · 자료 사진",
+          "chart": {
+            "kind": "bars",
+            "title": "번호 하나를 누르는 시간 (1960년 논문)",
+            "items": [
+              {
+                "label": "전화기식",
+                "value": 4.92,
+                "text": "4.92초"
+              },
+              {
+                "label": "계산기식",
+                "value": 5.08,
+                "text": "5.08초"
+              }
+            ]
+          }
+        },
+        {
+          "say": "차이는 0.16초입니다. 눈 한 번 깜빡이는 시간쯤이죠.",
+          "image": "File:Audiocodes 430hd-20160322173050.jpg",
+          "where": "단추 전화기 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "0.16초",
+            "label": "두 숫자판의 차이"
+          }
+        },
+        {
+          "say": "더 놀라운 건 결승전입니다. 가장 좋았던 네 가지에 다이얼 모양을 더해, 다섯을 다시 붙였습니다.",
+          "image": "File:History of phones in Moscow 02.jpg",
+          "where": "다이얼 전화기 · 모스크바",
+          "cuts": [
+            {
+              "image": "File:HoumaRMMTelephoneBattleshipIowa.jpg",
+              "where": "미국 전함의 전화기",
+              "at": "50% 30%"
+            }
+          ]
+        },
+        {
+          "say": "결과는 무승부였습니다. 속도도 실수도 뚜렷한 차이가 없었습니다. 논문은 다섯 가지 모두 쓸 만하다고 적었습니다.",
+          "image": "File:Phone Graveyard (4905696175).jpg",
+          "where": "버려진 전화기들",
+          "cuts": [
+            {
+              "image": "File:Early telephones (3804063856).jpg",
+              "where": "옛 전화기들",
+              "at": "50% 90%"
+            }
+          ],
+          "punch": "무승부",
+          "punchAt": "무승부였습니다"
+        },
+        {
+          "say": "잠깐, 그럼 지금 이 모양은 왜 뽑힌 걸까요? 논문의 표현은 담담합니다. 만들기에 유리한 점이 있었다는 겁니다.",
+          "image": "File:Nokia 1208 phone.JPG",
+          "where": "휴대전화 · 자료 사진",
+          "at": "50% 80%",
+          "cuts": [
+            {
+              "image": "File:Emergency push-button telephone, Warsaw.jpg",
+              "where": "비상 전화기 · 바르샤바",
+              "at": "50% 35%"
+            }
+          ],
+          "punch": "만들기 좋아서",
+          "punchAt": "만들기에 유리한"
+        },
+        {
+          "say": "그게 정확히 무엇인지는 적혀 있지 않습니다. 네모로 모으면 단추 사이를 더 좁혀도 괜찮았다는 시험 결과가 남아 있을 뿐이죠.",
+          "image": "File:Cortelco Model 500 Rotary Phone.jpg",
+          "where": "다이얼 전화기 · 미국",
+          "at": "60% 70%",
+          "cuts": [
+            {
+              "image": "File:20251205 Panasonic KX-TGF310.jpg",
+              "where": "전화기 · 자료 사진",
+              "at": "50% 75%"
+            }
+          ]
+        },
+        {
+          "say": "계산기를 쓰던 사람들은 가만있지 않았습니다. 회계 일을 하는 사람들이 항의했다고 합니다. 숫자판이라면 이미 있는데 왜 뒤집느냐고요.",
+          "image": "File:A female U.S. Army accounting specialist works at an adding machine.jpg",
+          "where": "덧셈 기계를 쓰는 사무실 · 미군",
+          "at": "50% 60%",
+          "cuts": [
+            {
+              "image": "File:Davčno knjigovodstvo občine Maribor-Center 1963.jpg",
+              "where": "장부를 정리하는 사무실 · 1963년 슬로베니아"
+            }
+          ],
+          "punch": "왜 뒤집느냐",
+          "punchAt": "왜 뒤집느냐"
+        },
+        {
+          "say": "전화 회사의 대답은 글자였습니다. 미국 전화기에는 숫자마다 알파벳이 붙어 있습니다.",
+          "image": "File:Dial me (333330752).jpg",
+          "where": "전화기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Rotary Dial Front.jpg",
+              "where": "다이얼 앞면"
+            }
+          ]
+        },
+        {
+          "say": "2에 에이, 비, 시. 3에 디, 이, 에프. 알파벳이 위에서부터 읽히려면 숫자도 위에서부터 가야 합니다.",
+          "image": "File:Detail of keyboard at Sony Ericsson K800i.jpg",
+          "where": "휴대전화 · 자료 사진",
+          "at": "50% 60%",
+          "cuts": [
+            {
+              "image": "File:AVAYA 9611G IP Phone detail of star and hash.jpg",
+              "where": "전화기 단추 · 자료 사진"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "아무도 양보하지 않았다",
+      "lines": [
+        {
+          "say": "1963년 11월, 미국의 작은 도시 두 곳에서 단추 전화기가 팔리기 시작합니다. 공짜는 아니었고 요금을 더 내야 했습니다.",
+          "image": "File:1-1111-20051110-K Fe Ap 381-DallasLX.jpg",
+          "where": "단추가 달린 옛 전화기 · 독일",
+          "at": "25% 50%",
+          "cuts": [
+            {
+              "image": "File:WE500dialphone.jpg",
+              "where": "다이얼 전화기 · 미국"
+            }
+          ]
+        },
+        {
+          "say": "그런데 이때 계산기 쪽에서도 큰일이 벌어집니다. 톱니바퀴가 사라지고 전자계산기가 나온 겁니다.",
+          "image": "File:Anita electronic calculator at CHM.jpg",
+          "where": "초기 전자계산기 · 컴퓨터 역사 박물관",
+          "cuts": [
+            {
+              "image": "File:Sony sobax.jpg",
+              "where": "초기 전자계산기 · 일본"
+            }
+          ]
+        },
+        {
+          "say": "1964년에 나온 일본의 전자계산기를 보십시오. 속은 새것인데, 단추는 여전히 9가 맨 위에 선 옛날 줄입니다.",
+          "image": "File:Sharp Compet CS-10A - Ridai Museum of Modern Science, Tokyo - DSC07665.JPG",
+          "where": "1964년 전자계산기 · 도쿄 과학박물관",
+          "at": "50% 45%",
+          "cuts": [
+            {
+              "image": "File:Sharp Compet CS-10A - Ridai Museum of Modern Science, Tokyo - DSC07665.JPG",
+              "where": "1964년 전자계산기 · 도쿄 과학박물관",
+              "at": "40% 55%"
+            }
+          ],
+          "punch": "속만 새것",
+          "punchAt": "속은 새것"
+        },
+        {
+          "say": "곧 단추는 열 개로 줄었지만, 순서는 그대로 물려받았습니다. 손님이 이미 그 순서에 익숙했으니까요.",
+          "image": "File:Sharp CS-362.JPG",
+          "where": "열 개 단추 전자계산기",
+          "cuts": [
+            {
+              "image": "File:Seiko S-500.jpg",
+              "where": "탁상 계산기 · 일본"
+            }
+          ]
+        },
+        {
+          "say": "이제 바꾸려면 어느 한쪽이 손가락의 기억을 버려야 합니다. 그 값이 0.16초보다 훨씬 비쌌던 겁니다.",
+          "image": "File:Pocket calculators (2225327298).jpg",
+          "where": "계산기 수집품",
+          "cuts": [
+            {
+              "image": "File:Pocket-calc-004 hg.jpg",
+              "where": "계산기 · 자료 사진",
+              "at": "50% 70%"
+            }
+          ],
+          "punch": "손가락의 기억",
+          "punchAt": "손가락의 기억"
+        },
+        {
+          "say": "그 뒤로 태어난 물건들은 둘 중 하나를 골라야 했습니다. 컴퓨터 키보드는 계산기 편에 섰습니다.",
+          "image": "File:Apple Macintosh keypad and mouse 1984 makffm.jpg",
+          "where": "1984년 컴퓨터 숫자판",
+          "cuts": [
+            {
+              "image": "File:Acorn A5000 key switch (6075240284).jpg",
+              "where": "옛 컴퓨터 키보드"
+            }
+          ]
+        },
+        {
+          "say": "현금 인출기는 1970년대에 전화기 편으로 갔습니다. 은행원이 아니라 보통 사람이 누르는 물건이었으니까요.",
+          "image": "File:A Synovus Financial Corp. ATM in Chattanooga, Tennessee 01.jpg",
+          "where": "현금 인출기 · 미국",
+          "cuts": [
+            {
+              "image": "File:ATM out of money.jpg",
+              "where": "현금 인출기 화면 · 체코"
+            }
+          ]
+        },
+        {
+          "say": "그래서 대체로 이런 규칙이 보입니다. 종일 숫자를 치는 사람의 물건은 1이 아래, 누구나 잠깐 쓰는 물건은 1이 위.",
+          "image": "File:FOMA F-04B 04.JPG",
+          "where": "휴대전화 · 자료 사진",
+          "chart": {
+            "kind": "keypad",
+            "items": [
+              {
+                "rows": ["123", "456", "789", "*0#"],
+                "label": "누구나 잠깐",
+                "lit": "1"
+              },
+              {
+                "rows": ["789", "456", "123", "0"],
+                "label": "종일 치는 사람",
+                "lit": "1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "5 위의 작은 점",
+      "lines": [
+        {
+          "say": "마지막으로 하나만 확인해 보겠습니다. 집에 단추 전화기나 키보드가 있다면, 5를 손끝으로 만져 보십시오.",
+          "image": "File:Cherry G80-3000 (Numeric keypad).jpg",
+          "where": "키보드 숫자판 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Keypad-bluetooth hg.jpg",
+              "where": "숫자판 · 자료 사진",
+              "at": "50% 65%"
+            }
+          ]
+        },
+        {
+          "say": "작은 점이나 줄이 하나 튀어나와 있을 겁니다. 눈을 감아도 한가운데를 찾으라고 만든 표시입니다. 국제 기준에도 적혀 있습니다.",
+          "image": "File:Keypad actual mouse (54008503177).jpg",
+          "where": "숫자판이 달린 마우스 · 자료 사진",
+          "at": "50% 60%",
+          "cuts": [
+            {
+              "image": "File:Keypad (335632173).jpg",
+              "where": "숫자 단추 · 자료 사진"
+            }
+          ],
+          "punch": "5를 만져 보세요",
+          "punchAt": "한가운데를"
+        },
+        {
+          "say": "두 숫자판은 1의 자리도 9의 자리도 다릅니다. 그런데 서로 뒤집어도 자리가 바뀌지 않는 줄이 있습니다.",
+          "image": "File:Necbuttons.JPG",
+          "where": "휴대전화 단추 · 자료 사진",
+          "chart": {
+            "kind": "keypad",
+            "items": [
+              {
+                "rows": ["123", "456", "789", "*0#"],
+                "label": "전화기",
+                "lit": "456"
+              },
+              {
+                "rows": ["789", "456", "123", "0"],
+                "label": "계산기",
+                "lit": "456"
+              }
+            ]
+          }
+        },
+        {
+          "say": "가운데 줄입니다. 넷, 다섯, 여섯. 백 년 넘게 갈라져 온 두 물건이 딱 한 줄에서 만나는 겁니다.",
+          "image": "File:Calculator (2198497019).jpg",
+          "where": "계산기 · 자료 사진",
+          "at": "50% 75%",
+          "cuts": [
+            {
+              "image": "File:20251214 Uniden AS8401.jpg",
+              "where": "사무실 전화기 · 자료 사진",
+              "at": "50% 80%"
+            }
+          ]
+        },
+        {
+          "say": "전화기는 사람에게 물어보고 정했고, 계산기는 옛 기계에서 물려받았습니다. 둘 다 틀리지 않아서, 둘 다 살아남았습니다.",
+          "image": "File:A hand presses the dial of a vintage rotary telephone on a desk next to a sleek laptop.jpg",
+          "where": "다이얼을 돌리는 손",
+          "cuts": [
+            {
+              "image": "File:Hands on, pt. 2 (2297909188).jpg",
+              "where": "콤프토미터"
+            }
+          ]
+        },
+        {
+          "say": "다음에 계산기를 열면 잠깐 아래를 보십시오. 거기 있는 1은, 마카로니 상자에서 자라난 그 기계의 순서로 아직도 서 있습니다.",
+          "image": "File:Calculator (5639214967).jpg",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Comptometer model E.png",
+              "where": "콤프토미터"
+            }
+          ]
+        },
+        {
+          "say": "여러분은 비밀번호를 숫자로 외우십니까, 아니면 손가락이 움직이는 모양으로 외우십니까?",
+          "image": "File:Hand-smartphone-technology-calling.jpg",
+          "where": "휴대전화의 전화 화면",
+          "at": "50% 65%",
+          "punch": "숫자? 손 모양?",
+          "punchAt": "아니면"
+        }
+      ]
+    }
+  ]
+}
