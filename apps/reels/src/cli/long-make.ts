@@ -13,6 +13,7 @@ import {
   description,
   LONG_RATE,
   linesOf,
+  originNotes,
   repeatErrors,
   scenePrompt,
   shotsOf,
@@ -209,6 +210,7 @@ export async function makeLong(
     (e) => !opts.draft || !/^(길이가|챕터가|참고 자료가|\d+단계)/.test(e),
   );
   if (errs.length) throw new Error(`롱폼 대본 오류: ${errs.join(' / ')}`);
+  for (const note of originNotes(s)) console.log(note);
   const framesOnly = opts.look || opts.shots || opts.at;
   if (!framesOnly && !opts.thumb) await needRoom(dir);
   await mkdir(dir, { recursive: true });

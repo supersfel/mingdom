@@ -314,6 +314,31 @@ export function repeatErrors(s: LongScript): string[] {
   ];
 }
 
+/** Names of photos taken in Japan. 俵 is a Japanese rice bale. */
+const FROM_JAPAN =
+  /[\u3041-\u3096\u30a1-\u30fa俵]|日本|(?<![a-z])(japan|tokyo|kyoto|osaka|hokkaido|nagoya|takayama|jinja|(edo|nara)(?![a-z]))/iu;
+/** Words on screen that already say so. */
+const SAYS_JAPAN = /일본|도쿄|교토|오사카|나라현|홋카이도|지바/;
+
+/**
+ * Photos to look at before a render: named after Japan while the screen does not say where they are
+ * from. Three Japanese rice bales, one with a readable sign, stood in for a Goryeo storehouse (#1142).
+ * A note, not an error: a plain sea or misty hill may stay.
+ */
+export function originNotes(s: LongScript): string[] {
+  const notes = new Map<string, string>();
+  for (const { image, kind, where, line } of shotsOf(s)) {
+    if (kind !== 'photo' || notes.has(image)) continue;
+    // NARA in capitals is the US National Archives.
+    const name = image.replace(/\bNARA\b/g, '');
+    if (!FROM_JAPAN.test(name) || SAYS_JAPAN.test(where ?? '')) continue;
+    const [, c, l] = line.match(/^c(\d+)l(\d+)$/)!;
+    const at = [`${Number(c) + 1}장 ${Number(l) + 1}줄`, where].filter(Boolean).join(', ');
+    notes.set(image, `일본 사진 같은데 화면에 나라가 안 적혀 있어요: ${image} (${at})`);
+  }
+  return [...notes.values()];
+}
+
 export interface LongShot {
   /** The picture's key in `photos`: the line's key, plus "s<n>" for its later scenes. */
   key: string;

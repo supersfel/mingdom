@@ -374,13 +374,12 @@
         },
         {
           "say": "처음부터 나쁘기만 했던 건 아닙니다. 막 권력을 잡았을 때는 창고를 열어 곡식을 푼 기록도 있습니다.",
-          "image": "File:年貢米俵 (30736313125).jpg",
-          "where": "자료 사진 · 쌀가마",
+          "image": "File:Danwon Byeotajak.jpg",
+          "where": "김홍도의 그림 · 조선 시대",
           "cuts": [
             {
-              "image": "File:Marukobune 3.jpg",
-              "where": "자료 사진 · 쌀가마",
-              "at": "100% 50%"
+              "image": "File:Korea-Andong-Rice field in Igaeri-01.jpg",
+              "where": "자료 사진 · 안동의 들판"
             }
           ]
         },
@@ -399,8 +398,8 @@
         },
         {
           "say": "사람들은 굶고, 담장 안에는 곡식이 쌓여 있습니다. 민심이 어디로 갔을지는 짐작이 가시죠.",
-          "image": "File:Japanese Edo Sumidawara.jpg",
-          "where": "자료 사진 · 쌀가마",
+          "image": "File:Andong South Korea (174064641).jpeg",
+          "where": "자료 사진 · 안동 하회마을",
           "cuts": [
             {
               "image": "File:Korea, Goryeo period - Bowl - 1918.455.a - Cleveland Museum of Art.tif",
@@ -1162,20 +1161,19 @@
           "where": "강화산성",
           "cuts": [
             {
-              "image": "File:Marukobune 3.jpg",
-              "where": "자료 사진 · 쌀가마",
-              "at": "100% 50%"
+              "image": "File:Hahoe Folk Village 06.jpg",
+              "where": "자료 사진 · 하회마을 초가"
             }
           ]
         },
         {
           "say": "곡식은 태자부터 병사, 동네 사람에게까지 돌아갔습니다. 가장 적게 받은 사람도 세 섬이었습니다.",
-          "image": "File:年貢米俵 (30736313125).jpg",
-          "where": "자료 사진 · 쌀가마",
+          "image": "File:Korea-Andong-Rice field in Igaeri-01.jpg",
+          "where": "자료 사진 · 안동의 들판",
           "cuts": [
             {
-              "image": "File:Japanese Edo Sumidawara.jpg",
-              "where": "자료 사진 · 쌀가마"
+              "image": "File:Danwon Byeotajak.jpg",
+              "where": "김홍도의 그림 · 조선 시대"
             }
           ],
           "punch": "창고가 열렸다",
