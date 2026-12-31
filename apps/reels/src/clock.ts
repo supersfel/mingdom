@@ -41,6 +41,9 @@ export const CLOCK_ICONS = {
   house: 'M12 3 2 11.5h3V21h5v-6h4v6h5v-9.5h3Z',
   camera:
     'M3 6h4.5L9 3.5h6L16.5 6H21v14H3ZM12 8.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM12 10.8a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z',
+  // The cross runs the other way round, so it is cut out of the van.
+  ambulance:
+    'M9 2.5h4V5h2l5 6 2 1.5V18h-2.2a2.8 2.8 0 0 1-5.6 0H9.8a2.8 2.8 0 0 1-5.6 0H2V5h7ZM7 7v2H5v2h2v2h2v-2h2V9H9V7ZM14.5 7v4h3.2Z',
   box: 'M6 3h12l3 4.5H3ZM3 9h7v5h4V9h7v12H3Z',
 } as const;
 export type ClockIcon = keyof typeof CLOCK_ICONS;
