@@ -74,3 +74,18 @@ export function sameChannel(videos: OddsVideo[], word: string): { up: number; do
     down: both.filter((c) => median(c.on) < median(c.off)).length,
   };
 }
+
+export interface CensusVideo extends OddsVideo {
+  day: string;
+  minutes: number;
+}
+
+/** One channel's every long video, best first (#1108). The worst one shows if one hit made it. */
+export function censusText(name: string, subscribers: string, videos: CensusVideo[]): string {
+  const rows = [...videos].sort((a, b) => b.views - a.views);
+  const worst = rows.length ? ` · 가장 낮은 편 ${rows[rows.length - 1]!.views}회` : '';
+  const head = `## ${oddsLine(name, odds(rows, ''))} · 구독 ${subscribers}${worst}`;
+  return [head, ...rows.map((v) => `${v.views} | ${v.day} | ${v.minutes}분 | ${v.title}`)].join(
+    '\n',
+  );
+}
