@@ -80,6 +80,7 @@ describe('the colour behind the headline and the captions', () => {
 describe('uploading it', () => {
   it('puts the long video first in the description and keeps the photo credits', () => {
     const m = teaserMetadata(teaser, episode, 'abc_-1', ['A · CC BY 4.0']);
+    expect(m.snippet.defaultAudioLanguage).toBe('ko');
     expect(m.snippet.title).toBe(`${teaser.title} #Shorts`);
     expect(m.snippet.description.split('\n')[0]).toContain('https://youtu.be/abc_-1');
     expect(m.snippet.description).toContain('A · CC BY 4.0');

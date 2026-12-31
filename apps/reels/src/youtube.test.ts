@@ -31,6 +31,8 @@ describe('uploadMetadata (#394)', () => {
     expect(m.snippet.description).not.toContain('<!--');
     expect(m.snippet.tags).toEqual(['논쟁', '댓글토론', '오늘의이슈']);
     expect(m.snippet.defaultLanguage).toBe('ko');
+    // Left out, YouTube guessed Japanese for the two reels without a voice (#1127).
+    expect(m.snippet.defaultAudioLanguage).toBe('ko');
   });
 
   it('asks viewers to subscribe once, under the vote and above the hashtags (#496)', () => {

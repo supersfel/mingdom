@@ -28,6 +28,7 @@ export interface UploadMetadata {
     /** 22 = People & Blogs. */
     categoryId: string;
     defaultLanguage: string;
+    defaultAudioLanguage: string;
   };
   status: {
     privacyStatus: Privacy;
@@ -38,6 +39,12 @@ export interface UploadMetadata {
     containsSyntheticMedia?: boolean;
   };
 }
+
+/**
+ * Text and audio language of every upload. Without the audio one YouTube guesses: both reels
+ * with music and no voice were filed as Japanese (#1127).
+ */
+export const KOREAN = { defaultLanguage: 'ko', defaultAudioLanguage: 'ko' } as const;
 
 const HIDDEN = /<!--[\s\S]*?-->\n?/g;
 const TITLE_MAX = 100;
@@ -81,7 +88,7 @@ export function uploadMetadata(
       description,
       tags: [...new Set(tags)].slice(0, 15),
       categoryId: '22',
-      defaultLanguage: 'ko',
+      ...KOREAN,
     },
     status: {
       // YouTube takes publishAt only on a private video, and opens it at that time.

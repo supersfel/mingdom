@@ -20,6 +20,7 @@ describe('uploading a long-form video (#767)', () => {
     expect(m.snippet.title).toBe(SAMPLE_LONG.title);
     expect(m.snippet.description).toBe('설명 b\n사진: A · CC BY 4.0');
     expect(m.snippet.categoryId).toBe('27');
+    expect(m.snippet.defaultAudioLanguage).toBe('ko');
     expect(m.status.privacyStatus).toBe('public');
     expect(longMetadata(SAMPLE_LONG, '', 'private').status.privacyStatus).toBe('private');
   });

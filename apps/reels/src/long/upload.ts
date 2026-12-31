@@ -1,4 +1,10 @@
-import { MORNING_OPENS, UPLOAD_GAP_MS, type Privacy, type UploadMetadata } from '../youtube.ts';
+import {
+  KOREAN,
+  MORNING_OPENS,
+  UPLOAD_GAP_MS,
+  type Privacy,
+  type UploadMetadata,
+} from '../youtube.ts';
 import { SOURCES_HEAD, sourceLines, type LongScript } from './long.ts';
 
 /** YouTube's limits. The description's is in bytes: Korean letters take three. */
@@ -33,7 +39,7 @@ export function longMetadata(
       description: text,
       tags: [],
       categoryId: CATEGORY,
-      defaultLanguage: 'ko',
+      ...KOREAN,
     },
     status: {
       privacyStatus: privacy,
