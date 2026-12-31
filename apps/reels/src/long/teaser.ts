@@ -4,7 +4,7 @@
  * here while a new long video gets almost none, so this is how viewers find it.
  */
 import { contrast } from '../theme.ts';
-import type { Privacy, UploadMetadata } from '../youtube.ts';
+import { KOREAN, type Privacy, type UploadMetadata } from '../youtube.ts';
 import { colorAt } from './ladder.ts';
 import { shotsOf, type LongPicture, type LongScript } from './long.ts';
 
@@ -115,7 +115,7 @@ export function teaserMetadata(
       ),
       tags: [],
       categoryId: '27',
-      defaultLanguage: 'ko',
+      ...KOREAN,
     },
     status: { privacyStatus: privacy, selfDeclaredMadeForKids: false },
   };
