@@ -1,6 +1,14 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { checkLong, repeatErrors, shotsOf, type LongLine, type LongScript } from './long.ts';
+import {
+  checkLong,
+  datedErrors,
+  repeatErrors,
+  shotsOf,
+  type LongLine,
+  type LongScript,
+} from './long.ts';
+import { episodeId } from './teaser.ts';
 
 const line = (image: string, extra: Partial<LongLine> = {}): LongLine => ({
   say: '가'.repeat(60),
@@ -104,7 +112,13 @@ describe('scripts in long/', () => {
   it('all pass the checks', () => {
     for (const f of files) {
       const s = JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as LongScript;
-      expect({ f, errors: checkLong(s) }).toEqual({ f, errors: [] });
+      const notes = readFileSync(new URL(f.replace(/json$/, 'md'), dir), 'utf8');
+      // What an online video says cannot be changed any more, so only its dated words are let through (#1112).
+      const fixed = episodeId(notes) ? datedErrors(s) : [];
+      expect({ f, errors: checkLong(s).filter((e) => !fixed.includes(e)) }).toEqual({
+        f,
+        errors: [],
+      });
     }
   });
 });
