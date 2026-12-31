@@ -10,6 +10,7 @@
   },
   "ladder": {
     "title": "정전 뒤",
+    "photos": "full",
     "colors": ["#1b2440", "#080b16"],
     "steps": [
       {
@@ -383,9 +384,11 @@
           "cuts": [
             {
               "image": "File:Car-Free Vancouver Day on Commercial Drive (5855078583).jpg",
-              "where": "줄넘기 · 자료 사진"
+              "where": "줄넘기 · 자료 사진",
+              "at": "30% 0%"
             }
-          ]
+          ],
+          "at": "40% 10%"
         },
         {
           "say": "걸음이 느려집니다. 박자가 어긋나면 발전기는 제 몸이 망가지기 전에 스스로 줄을 놓습니다.",
@@ -573,7 +576,8 @@
             },
             {
               "image": "File:Blanket.jpg",
-              "where": "이불 · 자료 사진"
+              "where": "이불 · 자료 사진",
+              "at": "50% 0%"
             }
           ],
           "step": 3,
@@ -617,7 +621,8 @@
             },
             {
               "image": "File:Blanket.jpg",
-              "where": "이불 · 자료 사진"
+              "where": "이불 · 자료 사진",
+              "at": "50% 0%"
             }
           ],
           "punch": "열아홉 시간 반",
@@ -1013,7 +1018,7 @@
           "chart": {
             "kind": "region",
             "view": {
-              "lat": 37.4,
+              "lat": 37.25,
               "lon": 127.1,
               "span": 3.4
             },
@@ -1143,9 +1148,11 @@
           "cuts": [
             {
               "image": "File:BLACK CHILDREN PLAY OUTSIDE THE IDA B. WELLS HOMES, ONE OF CHICAGO'S OLDEST HOUSING PROJECTS. THERE ARE 1,652... - NARA - 556160.jpg",
-              "where": "줄넘기하는 아이들 · 1970년대 시카고"
+              "where": "줄넘기하는 아이들 · 1970년대 시카고",
+              "at": "40% 10%"
             }
-          ]
+          ],
+          "at": "30% 0%"
         },
         {
           "say": "스페인이 바로 이 순서로 돌아왔습니다. 물 발전소가 먼저 켜지고, 섬이 생기고, 섬끼리 손을 잡았습니다.",
@@ -1214,7 +1221,7 @@
           "chart": {
             "kind": "region",
             "view": {
-              "lat": 38.5,
+              "lat": 36.5,
               "lon": -2,
               "span": 42
             },

@@ -4,6 +4,7 @@
   "ask": "해 질 녘에 암살 계획을 들었다면, 그 밤에 바로 움직이시겠어요? 아침까지 기다리시겠어요?",
   "ladder": {
     "title": "그날 밤",
+    "photos": "full",
     "colors": ["#3a2418", "#07080f"],
     "steps": [
       {
@@ -378,7 +379,8 @@
           "cuts": [
             {
               "image": "File:Marukobune 3.jpg",
-              "where": "자료 사진 · 쌀가마"
+              "where": "자료 사진 · 쌀가마",
+              "at": "100% 50%"
             }
           ]
         },
@@ -547,7 +549,8 @@
           "image": "File:Hyewon-Sangchunyaheung.jpg",
           "where": "신윤복의 그림 · 조선 시대",
           "punch": "하필 그 사람에게",
-          "punchAt": "하필 상대편"
+          "punchAt": "하필 상대편",
+          "at": "50% 0%"
         },
         {
           "say": "최양백은 고개를 끄덕입니다. 함께하는 척합니다. 그리고 곧장 주인에게 달려갑니다.",
@@ -885,7 +888,8 @@
           "image": "File:Hyewon-Nosangtakbal.jpg",
           "where": "신윤복의 그림 · 조선 시대",
           "punch": "거짓말이 먼저",
-          "punchAt": "거짓말이 먼저"
+          "punchAt": "거짓말이 먼저",
+          "at": "50% 0%"
         },
         {
           "say": "최양백도 불려 옵니다. 그는 아직 자기가 들켰다는 걸 몰랐던 모양입니다.",
@@ -1159,7 +1163,8 @@
           "cuts": [
             {
               "image": "File:Marukobune 3.jpg",
-              "where": "자료 사진 · 쌀가마"
+              "where": "자료 사진 · 쌀가마",
+              "at": "100% 50%"
             }
           ]
         },
@@ -1220,8 +1225,8 @@
         },
         {
           "say": "그러니 길거리에 누워 자도, 누가 나를 해치겠느냐.",
-          "image": "File:An Alley in Ganghwa Island.jpg",
-          "where": "지금의 강화도",
+          "image": "File:Saejae Yeongnamdaero rock.jpg",
+          "where": "자료 사진 · 문경새재",
           "punch": "누가 나를 해치랴",
           "punchAt": "누가 나를"
         },
@@ -1297,7 +1302,8 @@
           "cuts": [
             {
               "image": "File:Hyewon-Sangchunyaheung.jpg",
-              "where": "신윤복의 그림 · 조선 시대"
+              "where": "신윤복의 그림 · 조선 시대",
+              "at": "50% 0%"
             }
           ]
         },
