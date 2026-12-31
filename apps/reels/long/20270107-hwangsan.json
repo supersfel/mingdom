@@ -96,8 +96,8 @@
           "where": "고구려 벽화의 기마 무사",
           "cuts": [
             {
-              "image": "File:Kofun Era Haniwa Terracotta Figurine (29435259944).jpg",
-              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+              "image": "File:Gaya Confederacy Horse Armor.jpg",
+              "where": "가야의 말 투구"
             }
           ],
           "punch": "네 번 다 졌다",
@@ -105,18 +105,18 @@
         },
         {
           "say": "그때 장군 하나가 아들을 말 앞에 세웁니다. 내 아이는 이제 열여섯이다.",
-          "image": "File:Haniwa Horse LACMA M.2008.102 (2 of 3).jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
-          "at": "40% 10%",
+          "image": "File:Silla Kingdom Pottery Horse & Rider 01b.jpg",
+          "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
           "cuts": [
             {
-              "image": "File:Haniwa Terracotta Figurines (29768203610).jpg",
-              "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+              "image": "File:Silla Kingdom Pottery Horse & Rider 01a.jpg",
+              "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
               "at": "50% 0%"
             }
           ],
           "punch": "이제 열여섯이다",
-          "punchAt": "이제 열여섯"
+          "punchAt": "이제 열여섯",
+          "at": "50% 0%"
         },
         {
           "say": "오늘 싸움에서, 온 군대의 표적이 될 수 있겠느냐?",
@@ -138,8 +138,9 @@
           "where": "자료 사진 · 옛 우물 · 서울",
           "cuts": [
             {
-              "image": "File:Kofun Era Haniwa Terracotta Figurine (29949307392).jpg",
-              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+              "image": "File:Earthenware Funerary Objects in the Shape of a Warrior on Horseback 도기 기마인물형 명기 07.jpg",
+              "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
+              "at": "50% 0%"
             }
           ]
         },
@@ -540,23 +541,24 @@
         },
         {
           "say": "김유신은 군대를 셋으로 나눕니다. 세 갈래로 치고 들어갈 생각이었습니다.",
-          "image": "File:Haniwa Terracotta Figurines (30062084555).jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "image": "File:Earthenware Funerary Objects in the Shape of a Warrior on Horseback 도기 기마인물형 명기 07.jpg",
+          "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
           "cuts": [
             {
-              "image": "File:綿貫観音山古墳出土 埴輪群像 (馬列).JPG",
-              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+              "image": "File:Gaya Confederacy Horse & Accoutrements (Replica) (17811469060).jpg",
+              "where": "가야의 말갖춤 · 복원 모형"
             }
-          ]
+          ],
+          "at": "50% 0%"
         },
         {
           "say": "첫 번째 싸움에서 밀려납니다. 두 번째도, 세 번째도 마찬가지였습니다.",
-          "image": "File:Haniwa Terracotta Figurine (30028127756).jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "image": "File:Gaya Confederacy Iron Armor 02.jpg",
+          "where": "가야의 철갑옷",
           "cuts": [
             {
-              "image": "File:Haniwa Terracotta Figurine (30028130976).jpg",
-              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+              "image": "File:Gaya Confederacy Iron Armor (17972709756).jpg",
+              "where": "가야의 철갑옷"
             }
           ]
         },
@@ -566,8 +568,8 @@
           "where": "옥으로 만든 옛 말",
           "cuts": [
             {
-              "image": "File:Haniwa Terracotta Figurines (29434703754).jpg",
-              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+              "image": "File:Gaya Confederacy Horse Armor.jpg",
+              "where": "가야의 말 투구"
             }
           ],
           "punch": "힘이 다했다",
@@ -575,11 +577,10 @@
         },
         {
           "say": "잠깐, 군사가 열 배인데 왜 못 이길까요?",
-          "image": "File:Tokyo National Museum Heiseikan (52504334013).jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "image": "File:Gaya Confederacy Horse & Accoutrements (Replica) (17812845539).jpg",
+          "where": "가야의 말갖춤 · 복원 모형",
           "punch": "열 배인데 왜?",
-          "punchAt": "열 배인데",
-          "at": "70% 0%"
+          "punchAt": "열 배인데"
         },
         {
           "say": "좋은 자리는 계백이 먼저 차지했습니다. 좁고 험한 곳에서는 5만 명이 한꺼번에 싸우기 어렵습니다.",
@@ -677,8 +678,8 @@
         },
         {
           "say": "반굴은 말씀을 잘 알아들었다고 답합니다. 그리고 적진으로 들어가 힘껏 싸우다 죽습니다.",
-          "image": "File:Horse-head shaped haniwa, Japan, 400-600 AD, earthenware - British Museum - DSC01462.jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "image": "File:Silla Kingdom Pottery Horse & Rider 02b.jpg",
+          "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
           "cuts": [
             {
               "image": "File:Dongshouprocessionmural.jpg",
@@ -686,7 +687,8 @@
             }
           ],
           "punch": "돌아오지 못했다",
-          "punchAt": "힘껏 싸우다"
+          "punchAt": "힘껏 싸우다",
+          "at": "50% 0%"
         },
         {
           "say": "반굴에게는 아들이 있었습니다. 그 아이도 자라 장수가 되고, 훗날 싸움터에서 물러서지 않다가 목숨을 잃습니다.",
@@ -718,8 +720,9 @@
           "where": "자료 사진 · 안동의 들판",
           "cuts": [
             {
-              "image": "File:Haniwa Horse LACMA M.2008.102 (3 of 3).jpg",
-              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+              "image": "File:Silla Kingdom Pottery Horse & Rider 02a.jpg",
+              "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
+              "at": "50% 0%"
             }
           ]
         }
@@ -741,14 +744,15 @@
         },
         {
           "say": "아버지는 아들을 말 앞에 세우고, 여러 장군을 가리키며 말합니다.",
-          "image": "File:MET 69 249 192144.jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "image": "File:Silla Kingdom Pottery Horse & Rider (17978691316).jpg",
+          "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
           "cuts": [
             {
               "image": "File:Goguryeo collections in Jilin Provincial Museum 5.jpg",
               "where": "고구려의 갑옷 입은 말 모형"
             }
-          ]
+          ],
+          "at": "50% 0%"
         },
         {
           "say": "오늘 싸움에서, 온 군대의 표적이 될 수 있겠느냐?",
@@ -790,16 +794,16 @@
         },
         {
           "say": "관창의 대답은 한 글자였습니다. 네.",
-          "image": "File:Clevelandart 1957.27.jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
-          "at": "60% 20%",
+          "image": "File:Silla Kingdom Pottery Horse & Rider (17978691316).jpg",
+          "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
           "punch": "네.",
-          "punchAt": "네."
+          "punchAt": "네.",
+          "at": "50% 0%"
         },
         {
           "say": "그는 창 한 자루를 들고 혼자 적진으로 달려갑니다. 그리고 곧 붙잡힙니다.",
-          "image": "File:Kofun Era Haniwa Terracotta Figurine (29949307392).jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "image": "File:Silla Kingdom Pottery Horse & Rider 01a.jpg",
+          "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
           "cuts": [
             {
               "image": "File:Korea-Andong-Hahoe Folk Village-Reed-01.jpg",
@@ -807,7 +811,8 @@
             }
           ],
           "punch": "곧 붙잡혔다",
-          "punchAt": "곧 붙잡힙니다"
+          "punchAt": "곧 붙잡힙니다",
+          "at": "50% 0%"
         }
       ]
     },
@@ -816,8 +821,8 @@
       "lines": [
         {
           "say": "붙잡힌 소년이 계백 앞에 끌려옵니다. 계백은 투구를 벗기게 합니다.",
-          "image": "File:城山1号墳 (香取市) 出土 人物埴輪.JPG",
-          "where": "일본의 옛 무사 모형 · 6세기 무렵",
+          "image": "File:Gaya Confederacy Iron Armor & Helmet (17812897089).jpg",
+          "where": "가야의 철갑옷과 투구",
           "cuts": [
             {
               "image": "File:Jinnamnu Gate Pavilion of Gongsanseong Fortress.jpg",
@@ -827,13 +832,12 @@
         },
         {
           "say": "투구 아래에서 나온 건 아이의 얼굴이었습니다.",
-          "image": "File:綿貫観音山古墳出土 埴輪群像 (祭礼場面).JPG",
-          "where": "일본의 옛 무사 모형 · 6세기 무렵",
+          "image": "File:Gaya Confederacy Iron Armor & Helmet.jpg",
+          "where": "가야의 철갑옷과 투구",
           "cuts": [
             {
-              "image": "File:綿貫観音山古墳出土 埴輪群像 (参列場面).JPG",
-              "where": "일본의 옛 무사 모형 · 6세기 무렵",
-              "at": "35% 0%"
+              "image": "File:Gaya Confederacy Iron Armor & Helmet (17378596273).jpg",
+              "where": "가야의 철갑옷과 투구"
             }
           ],
           "punch": "아이의 얼굴",
@@ -883,12 +887,12 @@
         },
         {
           "say": "돌아온 관창이 아버지에게 말합니다. 장수를 베지 못하고 깃발도 뺏지 못한 건, 죽음이 두려워서가 아닙니다.",
-          "image": "File:Cavallo haniwa, v-vi secolo.jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "image": "File:Gaya Confederacy Iron Stirrups (17378457343).jpg",
+          "where": "가야의 발걸이",
           "cuts": [
             {
-              "image": "File:Haniwa Terracotta Figurine (30028127756).jpg",
-              "where": "일본의 옛 말 모형 · 5~6세기 무렵"
+              "image": "File:Gaya Confederacy Horse Armor (17995868912).jpg",
+              "where": "가야의 말 투구"
             }
           ]
         },
@@ -1009,8 +1013,8 @@
         },
         {
           "say": "지친 군대를 한 번 더 뛰게 할 무언가. 장군들이 찾던 건 그것이었을지도 모릅니다.",
-          "image": "File:WLA brooklynmuseum Horse Head 5th-6th century.jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "image": "File:Gaya Confederacy Iron Stirrups (17998879435).jpg",
+          "where": "가야의 발걸이",
           "cuts": [
             {
               "image": "File:Korea-Buk-02.jpg",
@@ -1224,8 +1228,8 @@
         },
         {
           "say": "아들이 죽은 싸움에서 맞은편에 서 있던 사람입니다. 둘은 이제 같은 편이 되어, 백제 사람들과 싸우러 갑니다.",
-          "image": "File:Kyushu National Museum 20230224 66.jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "image": "File:Gaya Confederacy Iron Armor (17999953411).jpg",
+          "where": "가야의 철갑옷",
           "cuts": [
             {
               "image": "File:Namsan (Gyeongju) 01.JPG",
@@ -1255,16 +1259,16 @@
           "where": "백제군사박물관 · 충남 논산",
           "cuts": [
             {
-              "image": "File:Haniwa Horse LACMA M.2008.102 (2 of 3).jpg",
-              "where": "일본의 옛 말 모형 · 5~6세기 무렵",
-              "at": "40% 10%"
+              "image": "File:Silla Kingdom Pottery Horse & Rider 01b.jpg",
+              "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
+              "at": "50% 0%"
             }
           ]
         },
         {
           "say": "용기를 보여 주려고, 라고 배웠습니다. 그런데 날짜를 나란히 놓으면 다른 답이 보입니다. 내일까지 가야 했습니다.",
-          "image": "File:Haniwa Terracotta Figurines (30062084555).jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
+          "image": "File:Silla Kingdom Pottery Horse & Rider 02b.jpg",
+          "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
           "cuts": [
             {
               "image": "File:K-E12-F1.jpg",
@@ -1272,7 +1276,8 @@
             }
           ],
           "punch": "내일까지 가야 했다",
-          "punchAt": "내일까지"
+          "punchAt": "내일까지",
+          "at": "50% 0%"
         },
         {
           "say": "한 연구자는 한 걸음 더 나갑니다. 신라는 이 싸움이 얼마나 힘들었는지 보여 줘야 했고, 그래서 관창이 필요했다고요.",
@@ -1300,9 +1305,8 @@
         },
         {
           "say": "다만 남아 있는 기록에서 하나는 분명합니다. 표적을 고른 건 소년이 아니었습니다.",
-          "image": "File:Clevelandart 1957.27.jpg",
-          "where": "일본의 옛 말 모형 · 5~6세기 무렵",
-          "at": "60% 20%",
+          "image": "File:Silla Kingdom Pottery Horse & Rider 02a.jpg",
+          "where": "신라의 말 탄 사람 토기 · 6세기 무렵",
           "cuts": [
             {
               "image": "File:Namsan (Gyeongju) 01.JPG",
@@ -1310,7 +1314,8 @@
             }
           ],
           "punch": "소년이 고르지 않았다",
-          "punchAt": "표적을 고른"
+          "punchAt": "표적을 고른",
+          "at": "50% 0%"
         },
         {
           "say": "기록 속에서 그를 살려 돌려보낸 어른은, 적장 계백뿐이었습니다.",
