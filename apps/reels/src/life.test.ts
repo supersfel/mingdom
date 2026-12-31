@@ -169,11 +169,14 @@ describe('life pictures', () => {
       'The original uploader was <a href="x">WaffenSS</a> at Korean Wikipedia.',
       'Waffen-SS',
       'nazi_fan88',
+      // A Japanese ultranationalist society, on a photo in a Silla story (#1144).
+      'Black Dragon Society',
+      '黒龍会',
     ])
       expect(pickCommons(reply(named({ Artist: { value } })))).toBeNull();
     expect(pickCommons(reply(named({ Attribution: { value: 'WaffenSS' } })))).toBeNull();
     // Real names that only look close.
-    for (const value of ['Ignazio Marino', 'Injo Park', 'Hans Waffenschmidt'])
+    for (const value of ['Ignazio Marino', 'Injo Park', 'Hans Waffenschmidt', 'Black Dragon'])
       expect(pickCommons(reply(named({ Artist: { value } })))).not.toBeNull();
   });
   it('keeps ordinary pictures of the same subjects', () => {
