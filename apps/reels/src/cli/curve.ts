@@ -10,7 +10,6 @@ import { accessToken, analyticsReport } from './youtube-io.ts';
 
 /** Experiments still open in reels-style; drop one when it is decided. */
 const CHANGES: Change[] = [
-  { name: '앞 15초 움직임 (#877)', at: '2026-12-27T03:00:00Z' },
   { name: '사건으로 시작해 답으로 끝내기 (#937)', at: '2026-12-29T07:00:00Z' },
   { name: '한 줄에 사진 두 장 (#940)', at: '2026-12-31T01:00:00Z' },
 ];
@@ -24,6 +23,7 @@ interface Listed {
   title: string;
   format: string;
   uploadedAt: string;
+  views?: number;
   engaged?: number;
   counted?: number;
 }
