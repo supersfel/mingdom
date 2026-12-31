@@ -170,9 +170,9 @@ const channel: ChannelMetrics = liveChannel(
   videos,
 );
 
-const analysis = analyzeVideos(videos, now);
 const ypp = yppGates(today).map((g) => yppProgress(channel, g));
 const strategy = await strategyToUpdate();
+const analysis = analyzeVideos(videos, now, strategy.formats);
 
 // Stops here when the previous file cannot be read, so its history is never overwritten (#732).
 const history = appendHistory(await loadHistory(), {

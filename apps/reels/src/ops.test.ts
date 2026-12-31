@@ -386,3 +386,32 @@ describe('viewerOnly (#534)', () => {
     expect(viewerOnly({ id: 'y', comments: 0 }, null, false, true).comments).toBe(0);
   });
 });
+
+describe('findings only talk about formats we still make (#1133)', () => {
+  const many = (n: number, over: Partial<VideoPerf>) =>
+    Array.from({ length: n }, () => video(over));
+  const old = many(6, { format: 'story', views: 400, engaged: 80, counted: 400, comments: 0 });
+  const life = many(5, { format: 'life', views: 1600, engaged: 880, counted: 1600, comments: 10 });
+  const active = { card: 0, story: 0, top3: 0, toon: 0, life: 0.67, sim: 0.33 };
+  const text = (vids: VideoPerf[], formats?: typeof active) =>
+    analyzeVideos(vids, new Date(), formats).findings.join('\n');
+
+  it('does not ask to move share away from a format already at 0%', () => {
+    expect(text([...old, ...life])).toMatch(/비중을 늘려요/);
+    expect(text([...old, ...life], active)).not.toMatch(/비중을 늘려요/);
+  });
+  it('judges the stayed share on current formats only', () => {
+    expect(text([...old, ...life])).toMatch(/본 사람 비율/);
+    expect(text([...old, ...life], active)).not.toMatch(/본 사람 비율/);
+  });
+  it('waits for data when the current formats have too few mature videos', () => {
+    expect(text([...old, life[0]!], active)).toMatch(/영상이 1개라 판단하기 일러요/);
+  });
+  it('still compares two current formats and keeps old ones in the table', () => {
+    const vids = [...old, ...life, ...many(3, { format: 'sim', views: 300 })];
+    expect(text(vids, active)).toMatch(/실화 인물이 숫자 시뮬레이션보다 조회 5\.3배/);
+    expect(analyzeVideos(vids, new Date(), active).byFormat.map((f) => f.format)).toContain(
+      'story',
+    );
+  });
+});
