@@ -28,6 +28,7 @@ import {
   picturesOf,
 } from '../long/long.ts';
 import { markOnScreen, type PhotoMark } from '../long/mark.ts';
+import { channelsOf, PIECE, sparksOf, type DraftChart } from '../long/draft.ts';
 import { HOLE, holesOf, type HolesChart } from '../long/holes.ts';
 import { CHART_COLORS, SHADE, shadeOf } from '../long/shade.ts';
 import type { Photos } from '../photos.ts';
@@ -617,6 +618,7 @@ function Chart({ chart: c }: { chart: Exclude<LongChart, { kind: 'map' | 'region
         </>
       )}
       {c.kind === 'holes' && <Briquettes items={c.items} />}
+      {c.kind === 'draft' && <Drafts items={c.items} />}
       {c.kind === 'timeline' &&
         c.items.map((i, n) => (
           <div
@@ -666,6 +668,57 @@ function Briquettes({ items }: { items: HolesChart['items'] }) {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+const EMBER = '#d9542b';
+
+/** Briquettes cut in half: embers where the air reaches, sparks climbing the holes (#1093). */
+function Drafts({ items }: { items: DraftChart['items'] }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const tall = items.some((i) => i.stack) ? 2 : 1;
+  const margin = 14;
+  const box = { w: PIECE.width + margin * 2, h: PIECE.height * tall + margin * 2 };
+  const height = tall > 1 ? 640 : 520;
+  const floor = box.h - margin;
+  const slot = PIECE.width * HOLE;
+  return (
+    <div style={{ display: 'flex', justifyContent: 'center', gap: 150 }}>
+      {items.map((item) => (
+        <div key={item.label} style={{ textAlign: 'center' }}>
+          <svg width={(height * box.w) / box.h} height={height} viewBox={`0 0 ${box.w} ${box.h}`}>
+            {Array.from({ length: item.stack ? 2 : 1 }, (_, piece) => (
+              <rect
+                key={piece}
+                x={margin}
+                y={floor - PIECE.height * (piece + 1)}
+                width={PIECE.width}
+                height={PIECE.height}
+                rx={4}
+                fill={piece ? '#1c1d20' : '#2b2c30'}
+                stroke={piece ? '#6d6f76' : EMBER}
+                strokeWidth={piece ? 1.5 : 4}
+              />
+            ))}
+            {channelsOf(item).map((c) => (
+              <rect
+                key={`${c.piece}-${c.x}`}
+                x={margin + c.x - slot / 2}
+                y={floor - PIECE.height * (c.piece + 1)}
+                width={slot}
+                height={PIECE.height}
+                fill={c.piece && item.stack === 'off' ? '#4a4c52' : EMBER}
+              />
+            ))}
+            {sparksOf(item, frame / fps).map((s, i) => (
+              <circle key={i} cx={margin + s.x} cy={floor - s.up} r={3.6} fill={GOLD} />
+            ))}
+          </svg>
+          <div style={{ fontSize: 46 }}>{item.label}</div>
+        </div>
+      ))}
     </div>
   );
 }
