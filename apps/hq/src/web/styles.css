@@ -1501,6 +1501,9 @@ h2 {
   letter-spacing: -0.03em;
   color: var(--primary-text);
 }
+.trip-card.is-last {
+  order: 1;
+}
 .trip-card.is-past .trip-card__status {
   color: var(--sub);
   font-size: 22px;

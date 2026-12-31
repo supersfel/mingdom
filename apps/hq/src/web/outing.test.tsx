@@ -215,3 +215,29 @@ describe('가게별 방문 조건 (#1006)', () => {
     expect(box.checked).toBe(false);
   });
 });
+
+describe('여행 목록의 당일치기 카드 (#1124)', () => {
+  const card = () => screen.getByRole('button', { name: '홍대 당일치기 열기' });
+
+  it('shows the picked day', async () => {
+    api([row('outing:date', '2027-01-02')]);
+    show();
+    expect(await within(card()).findByText('D-4')).toBeTruthy();
+    expect(card().textContent).toContain('1월 2일');
+    expect(card().textContent).toContain('13:00부터');
+    expect(card().className).not.toContain('is-past');
+  });
+
+  it('says so when no day is picked', async () => {
+    api([]);
+    show();
+    expect(await within(card()).findByText('날짜 미정')).toBeTruthy();
+  });
+
+  it('greys out and steps back once the day has passed', async () => {
+    api([row('outing:date', '2026-12-28')]);
+    show();
+    expect(await within(card()).findByText('다녀왔어요')).toBeTruthy();
+    expect(card().className).toContain('is-past');
+  });
+});
