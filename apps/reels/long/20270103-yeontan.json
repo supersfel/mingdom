@@ -1,0 +1,1121 @@
+{
+  "title": "연탄 구멍은 왜 서울은 스물두 개, 부산은 스물다섯 개일까?",
+  "hook": "법에도 없는 숫자가, 연탄 한 장에 뚫려 있습니다.",
+  "ask": "여러분 동네 연탄은 구멍이 몇 개였습니까? 동네 이름과 함께 적어 주세요.",
+  "cover": {
+    "photo": "File:Camp Casey volunteers warm homes during holiday season (8769747).jpg",
+    "at": "left",
+    "big": ["서울은 22개", "부산은 25개"],
+    "small": "연탄 구멍은 누가 정했을까"
+  },
+  "sources": [
+    {
+      "title": "석탄산업법 시행규칙 별표 3: 연탄의 품질기준",
+      "url": "https://www.law.go.kr/LSW/flDownload.do?gubun=&flSeq=58796539"
+    },
+    {
+      "title": "농민신문: 석탄 성질에 따라 구멍 수 달리 생산 (2012)",
+      "url": "https://www.nongmin.com/article/20121118002643"
+    },
+    {
+      "title": "국가기록원: 연탄",
+      "url": "https://theme.archives.go.kr/next/koreaOfRecord/briguette.do"
+    },
+    {
+      "title": "한국민족문화대백과: 연탄",
+      "url": "https://encykorea.aks.ac.kr/Article/E0036944"
+    },
+    {
+      "title": "주간경향: 연탄 (2018)",
+      "url": "https://weekly.khan.co.kr/article/201802061022111"
+    },
+    {
+      "title": "내 손안에 서울: 서울의 연탄 이야기",
+      "url": "https://mediahub.seoul.go.kr/archives/2013719"
+    },
+    {
+      "title": "매일신문: 구공탄 (2026)",
+      "url": "https://m.imaeil.com/page/view/2026011817121772911"
+    },
+    {
+      "title": "뉴시스: 연탄 (2011)",
+      "url": "https://www.newsis.com/view/NISX20111130_0009884844"
+    },
+    {
+      "title": "대한설비공학회지: 연탄 아궁이의 통풍 (1978)",
+      "url": "https://koreascience.kr/article/JAKO197807523645146.page"
+    },
+    {
+      "title": "Kim 외: 연탄가스 중독 추정 (2020)",
+      "url": "https://researchonline.lshtm.ac.uk/id/eprint/4674321"
+    },
+    {
+      "title": "쿠키뉴스: 연탄 가구 (2026)",
+      "url": "https://www.kukinews.com/article/view/kuk202601300230"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "구멍을 세어 본 적 있습니까",
+      "lines": [
+        {
+          "say": "겨울 골목입니다. 옆 사람이 건넨 까만 덩어리를 두 손으로 받습니다. 묵직하고, 손바닥에 검은 가루가 묻습니다.",
+          "image": "File:Camp Casey volunteers warm homes during holiday season (8769743).jpg",
+          "where": "연탄 나눔 · 동두천",
+          "cuts": [
+            {
+              "image": "File:Camp Casey volunteers warm homes during holiday season (8769749).jpg",
+              "where": "연탄 나눔 · 동두천",
+              "at": "50% 60%"
+            }
+          ]
+        },
+        {
+          "say": "이제 윗면을 보겠습니다. 가운데에 구멍이 하나, 그 둘레에 일곱 개, 맨 바깥에 열네 개가 있습니다.",
+          "image": "File:Camp Casey volunteers warm homes during holiday season (8769745).jpg",
+          "where": "연탄 나눔 · 동두천",
+          "at": "72% 66%",
+          "chart": {
+            "kind": "holes",
+            "items": [
+              {
+                "rings": [1, 7, 14],
+                "label": "가운데 1 · 안쪽 7 · 바깥 14"
+              }
+            ]
+          }
+        },
+        {
+          "say": "합치면 스물둘입니다. 여기까지는 아는 분이 꽤 많죠.",
+          "image": "File:Camp Casey volunteers warm homes during holiday season (8769747).jpg",
+          "where": "연탄 나눔 · 동두천",
+          "at": "50% 80%",
+          "punch": "스물두 개",
+          "punchAt": "스물둘"
+        },
+        {
+          "say": "그런데 같은 시절 부산에서 연탄을 갈던 분은 고개를 갸웃합니다. 거기 연탄은 대체로 스물다섯 개였거든요.",
+          "image": "File:Gamcheon Culture Village - 9834234.jpg",
+          "where": "산복도로 마을 · 부산",
+          "cuts": [
+            {
+              "image": "File:Gamcheon (33659078323).jpg",
+              "where": "산복도로 마을 · 부산"
+            }
+          ],
+          "punch": "거긴 스물다섯?",
+          "punchAt": "스물다섯"
+        },
+        {
+          "say": "크기도 같고 무게도 비슷한데, 구멍만 세 개가 더 많습니다.",
+          "image": "File:Soldiers Volunteering in Local Community (8752570).jpg",
+          "where": "연탄 나눔 · 평택",
+          "chart": {
+            "kind": "holes",
+            "items": [
+              {
+                "rings": [1, 7, 14],
+                "label": "중부 지방"
+              },
+              {
+                "rings": [1, 8, 16],
+                "label": "대구 아래 · 전남"
+              }
+            ]
+          }
+        },
+        {
+          "say": "더 이상한 건 이름입니다. 우리는 이걸 구공탄이라고 불렀습니다. 아홉 구, 구멍 공. 구멍이 아홉 개라는 뜻이죠.",
+          "image": "File:Camp Casey volunteers warm homes during holiday season (8769741).jpg",
+          "where": "연탄 나눔 · 동두천",
+          "at": "30% 100%",
+          "cuts": [
+            {
+              "image": "File:Soldiers Volunteering in Local Community (8752577).jpg",
+              "where": "연탄 나눔 · 평택"
+            }
+          ],
+          "punch": "이름은 아홉 개",
+          "punchAt": "구멍이 아홉"
+        },
+        {
+          "say": "아홉, 스물둘, 스물다섯. 도대체 연탄 구멍의 개수는 누가 정한 걸까요?",
+          "image": "File:Camp Casey volunteers warm homes during holiday season (8769747).jpg",
+          "where": "연탄 나눔 · 동두천",
+          "cuts": [
+            {
+              "image": "File:Japanese Rentan.JPG",
+              "where": "일본 연탄 · 자료 사진",
+              "at": "50% 25%"
+            }
+          ]
+        },
+        {
+          "say": "나라에서 정해 줬겠지. 저도 그렇게 생각하고 법을 찾아봤습니다. 그런데 표에 있어야 할 칸이 하나 없었습니다.",
+          "image": "File:EPA GULF BREEZE LABORATORY, BIOASSAY WET LAB. FISHERY BIOLOGIST USED CALIPERS TO MEASURE GROWTH OF OYSTERS THAT HAVE... - NARA - 546322.jpg",
+          "where": "자로 재기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Calibro con rondella 1.jpg",
+              "where": "자로 재기 · 자료 사진"
+            }
+          ],
+          "punch": "칸이 하나 없다",
+          "punchAt": "칸이 하나"
+        }
+      ]
+    },
+    {
+      "title": "구멍이 없으면 불은 겉만 핥는다",
+      "lines": [
+        {
+          "say": "먼저 구멍이 왜 필요한지부터 보겠습니다. 구멍을 전부 막은 연탄이 있다고 해 보죠.",
+          "image": "File:Anthracite Coal.JPG",
+          "where": "무연탄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Coal (Anthracite).JPG",
+              "where": "무연탄 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "불은 공기를 먹고 삽니다. 그런데 꽉 막힌 덩어리에서는 공기가 겉에만 닿습니다. 겉은 타는데 속은 까맣게 남습니다.",
+          "image": "File:Süsi, coal.jpg",
+          "where": "숯불 · 자료 사진",
+          "chart": {
+            "kind": "draft",
+            "items": [
+              {
+                "holes": 0,
+                "label": "구멍이 없으면"
+              }
+            ]
+          }
+        },
+        {
+          "say": "여기에 구멍을 뚫으면 이야기가 달라집니다. 데워진 공기는 가벼워져서 위로 올라갑니다. 그러면 아래에서 새 공기가 빨려 들어옵니다.",
+          "image": "File:Japanese Rentan Burning.JPG",
+          "where": "일본 연탄 화덕 · 자료 사진",
+          "chart": {
+            "kind": "draft",
+            "items": [
+              {
+                "holes": 0,
+                "label": "구멍이 없으면"
+              },
+              {
+                "holes": 5,
+                "label": "구멍이 있으면"
+              }
+            ]
+          }
+        },
+        {
+          "say": "어디서 많이 본 모양 아닙니까? 맞습니다. 굴뚝입니다.",
+          "image": "File:Korea-Damyang-Soswaewon-04.jpg",
+          "where": "한옥 굴뚝",
+          "cuts": [
+            {
+              "image": "File:Korea-Seoul-Namsangol-03.jpg",
+              "where": "한옥 굴뚝"
+            }
+          ],
+          "punch": "굴뚝이었다",
+          "punchAt": "굴뚝입니다"
+        },
+        {
+          "say": "연탄은 구멍 뚫린 석탄이 아니라, 작은 굴뚝 스물두 개를 묶어 놓은 물건이었던 겁니다.",
+          "image": "File:Japanese Rentan with FireStarter.JPG",
+          "where": "일본 연탄 · 자료 사진",
+          "at": "50% 25%",
+          "cuts": [
+            {
+              "image": "File:Japanese Rentan FireStrat 2.JPG",
+              "where": "일본 연탄 화덕 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "1978년에 실제로 재 본 사람들이 있습니다. 연탄 아궁이에서 연기가 지나는 길목마다 온도를 쟀습니다.",
+          "image": "File:아궁이와 가마솥.jpg",
+          "where": "아궁이와 가마솥",
+          "cuts": [
+            {
+              "image": "File:Buttumak.jpg",
+              "where": "부뚜막"
+            }
+          ]
+        },
+        {
+          "say": "빨리 타는 연탄일수록 공기를 빨아올리는 힘도 셌습니다. 연탄은 스스로 숨을 쉬고 있었습니다.",
+          "image": "File:Japanese Rentan FireStrat 1.JPG",
+          "where": "일본 연탄 화덕 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Japanese Rentan FireStrat 3.JPG",
+              "where": "일본 연탄 화덕 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그럼 답은 쉬워 보입니다. 구멍을 많이 뚫을수록 좋은 거 아닐까요?",
+          "image": "File:Fuel cylinders 01.jpg",
+          "where": "중국 하이커우 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Fuel cylinder cart 01.jpg",
+              "where": "중국 하이커우 · 자료 사진"
+            }
+          ],
+          "punch": "많을수록 좋다?",
+          "punchAt": "많이 뚫을수록"
+        }
+      ]
+    },
+    {
+      "title": "많이 뚫으면 새벽에 꺼진다",
+      "lines": [
+        {
+          "say": "당신은 지금 연탄 때는 집의 아랫목에 누워 있습니다. 밤 열 시, 새 연탄을 넣고 이불을 덮었습니다.",
+          "image": "File:Korean Traditional House (Unsplash).jpg",
+          "where": "한옥 골목 · 서울",
+          "cuts": [
+            {
+              "image": "File:Miners' kitchen 2.jpg",
+              "where": "옛 부엌"
+            }
+          ]
+        },
+        {
+          "say": "구멍이 많은 연탄은 활활 탑니다. 방이 금방 절절 끓죠. 그런데 그만큼 빨리 타 버립니다.",
+          "image": "File:Glowing Charcoal (2643569674).jpg",
+          "where": "숯불 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Süsi, coal.jpg",
+              "where": "숯불 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "새벽 네 시, 등이 서늘합니다. 불이 꺼진 겁니다. 연탄은 한번 꺼지면 다시 붙이기가 여간 어렵지 않습니다.",
+          "image": "File:Cleared footpath - panoramio.jpg",
+          "where": "눈 내린 길 · 서울",
+          "cuts": [
+            {
+              "image": "File:Inside a Hanok.JPG",
+              "where": "한옥 골목 · 서울"
+            }
+          ],
+          "punch": "새벽 네 시, 냉골",
+          "punchAt": "등이 서늘"
+        },
+        {
+          "say": "반대로 구멍이 적으면 오래갑니다. 대신 불이 약해서 밥이 더디 되고 방이 미지근합니다.",
+          "image": "File:Miners' kitchen.jpg",
+          "where": "옛 부엌",
+          "cuts": [
+            {
+              "image": "File:Miners' kitchen 3.jpg",
+              "where": "옛 부엌"
+            }
+          ]
+        },
+        {
+          "say": "센 불이냐, 긴 불이냐. 구멍 몇 개가 그 사이에서 줄다리기를 하는 겁니다.",
+          "image": "File:Japanese Rentan Portable Stove3.JPG",
+          "where": "일본 연탄 화덕 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Japanese Rentan Portable Stove1.JPG",
+              "where": "일본 연탄 화덕 · 자료 사진"
+            }
+          ],
+          "punch": "센 불 vs 긴 불",
+          "punchAt": "센 불이냐"
+        },
+        {
+          "say": "가정집 연탄은 밤을 넘겨야 했습니다. 그래서 불이 한번 붙으면 열 시간 넘게 갔습니다.",
+          "image": "File:계동 배렴가옥 20260409.jpg",
+          "where": "계동 배렴가옥 · 서울",
+          "cuts": [
+            {
+              "image": "File:Inside a Hanok.JPG",
+              "where": "한옥 골목 · 서울"
+            }
+          ]
+        },
+        {
+          "say": "반대로 손님이 줄을 선 식당은 센 불이 먼저였습니다. 1957년에는 구멍이 마흔아홉 개나 되는 대형 연탄까지 나왔습니다.",
+          "image": "File:Smoldering charcoal briquettes.JPG",
+          "where": "숯불 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "49개",
+            "label": "영업용 대형 연탄의 구멍"
+          }
+        },
+        {
+          "say": "그러니까 구멍은 장식이 아니라 불의 세기를 정하는 손잡이였습니다. 그럼 그 손잡이를 처음 돌린 사람은 누굴까요?",
+          "image": "File:Japanese Rentan FireStrat 3.JPG",
+          "where": "일본 연탄 화덕 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Japanese Rentan with FireStarter.JPG",
+              "where": "일본 연탄 · 자료 사진",
+              "at": "50% 25%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "누에를 재우던 난로",
+      "lines": [
+        {
+          "say": "이야기는 바다 건너 일본에서 시작됩니다. 처음 나온 것은 연꽃연탄이라고 불렸습니다.",
+          "image": "File:06.23 副總統參訪「清水蓮花田」 (50036617161).jpg",
+          "where": "연꽃 열매 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:04331jfIntramuros Manila Heritage Landmarksfvf 19.jpg",
+              "where": "연꽃 열매 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "연꽃 열매를 위에서 보면 이렇게 생겼습니다. 구멍이 송송 뚫린 모양이 정말 연탄 같죠.",
+          "image": "File:04331jfIntramuros Manila Heritage Landmarksfvf 45.jpg",
+          "where": "연꽃 열매 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:04331jfIntramuros Manila Heritage Landmarksfvf 40.jpg",
+              "where": "연꽃 열매 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "이걸 집 안으로 들인 사람은 군마라는 고장의 오노자와입니다. 누에를 많이 치던 동네였습니다.",
+          "image": "File:Lao Textile Museum 4.jpg",
+          "where": "누에고치 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Narcyz Witczak-Witaczyński - Hodowla jedwabników w 1 Pułku Strzelców Konnych (107-788-2).jpg",
+              "where": "누에고치 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "누에는 추우면 자라지 않습니다. 겨울에 누에 방을 데울 방법을 찾다가, 연탄에 꼭 맞는 흙 화덕을 만들어 낸 겁니다.",
+          "image": "File:Cocoon - Bombyx mori - Kolkata 2013-06-04 8545.JPG",
+          "where": "누에고치 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Japanese Rentan Portable Stove2.JPG",
+              "where": "일본 연탄 화덕 · 자료 사진"
+            }
+          ],
+          "punch": "누에 때문에",
+          "punchAt": "누에 방을"
+        },
+        {
+          "say": "사람 방을 데우려던 게 아니었습니다. 우리 아랫목을 데운 불의 조상은 누에의 난로였던 셈이죠.",
+          "image": "File:Cut-cocoon.jpg",
+          "where": "누에고치 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Japanese Rentan Portable Stove1.JPG",
+              "where": "일본 연탄 화덕 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "이 일본 연탄의 구멍도 한번 세어 봤습니다. 가운데 하나, 안쪽 다섯, 바깥 열. 열여섯 개입니다.",
+          "image": "File:Japanese Rentan.JPG",
+          "where": "일본 연탄 · 자료 사진",
+          "at": "50% 25%",
+          "mark": {
+            "at": "53% 29%",
+            "text": "가운데 하나"
+          },
+          "chart": {
+            "kind": "holes",
+            "items": [
+              {
+                "rings": [1, 5, 10],
+                "label": "사진 속 일본 연탄"
+              }
+            ]
+          }
+        },
+        {
+          "say": "일본은 열여섯, 우리는 스물둘. 나라가 바뀌니 숫자가 또 달라집니다. 슬슬 수상하지 않습니까?",
+          "image": "File:Camp Casey volunteers warm homes during holiday season (8769744).jpg",
+          "where": "연탄 나눔 · 동두천",
+          "at": "50% 20%",
+          "cuts": [
+            {
+              "image": "File:Camp Casey volunteers warm homes during holiday season (8769748).jpg",
+              "where": "연탄 나눔 · 동두천"
+            }
+          ],
+          "punch": "또 다르다",
+          "punchAt": "또 달라집니다"
+        },
+        {
+          "say": "이 연탄이 1920년대 후반 우리나라에 들어옵니다. 일본 상회가 만들어서 일본 사람 집에 팔았습니다.",
+          "image": "File:(22)京城鮮人町(朝鮮名所).jpg",
+          "where": "옛 서울 · 일제강점기"
+        }
+      ]
+    },
+    {
+      "title": "아홉에서 스물둘까지",
+      "lines": [
+        {
+          "say": "그때 만든 것이 구멍 아홉 개짜리였다고 합니다. 여기서 구공탄이라는 이름이 나왔다는 이야기가 있습니다.",
+          "image": "File:(22)京城鮮人町(朝鮮名所).jpg",
+          "where": "옛 서울 · 일제강점기",
+          "chart": {
+            "kind": "holes",
+            "items": [
+              {
+                "rings": [1, 8],
+                "label": "구공탄 (자료 그림)"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그런데 다르게 말하는 사람도 있습니다. 아홉 개짜리는 널리 쓰인 적이 없고, 십구공탄에서 앞 글자가 떨어졌다는 겁니다.",
+          "image": "File:Journalists scanning through the paper.png",
+          "where": "신문 읽는 사람들 · 자료 사진",
+          "punch": "십구공탄 → 구공탄",
+          "punchAt": "십구공탄에서"
+        },
+        {
+          "say": "구멍탄이라는 말이 구공탄으로 바뀌었다는 설명도 있습니다. 이름의 뿌리는 아직 하나로 정리되지 않았습니다.",
+          "image": "File:계동 배렴가옥 20260409.jpg",
+          "where": "계동 배렴가옥 · 서울",
+          "cuts": [
+            {
+              "image": "File:’Tis the season of giving- Warrior Division, ROK Soldiers share the gift of warmth (10176065).jpg",
+              "where": "연탄 나눔 봉사",
+              "at": "50% 80%"
+            }
+          ]
+        },
+        {
+          "say": "확실한 건 전쟁이 끝난 뒤입니다. 산에는 땔나무가 없었고, 집집마다 불이 필요했습니다.",
+          "image": "File:Korean War - 60th Anniversary Photo Archive - Scene of Seoul after the recapture of Seoul (Flickr id 14757892683).jpg",
+          "where": "1950년 서울",
+          "cuts": [
+            {
+              "image": "File:1953년 서울 영등포의 버스를 기다리는 어르신들.jpg",
+              "where": "1953년 서울 영등포"
+            }
+          ]
+        },
+        {
+          "say": "1955년에 나온 연탄은 구멍이 열아홉 개였습니다. 이게 우리 부엌을 차지합니다.",
+          "image": "File:1953년 서울 영등포의 버스를 기다리는 어르신들.jpg",
+          "where": "1953년 서울 영등포",
+          "chart": {
+            "kind": "holes",
+            "items": [
+              {
+                "rings": [1, 6, 12],
+                "label": "1950년대 (자료 그림)"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그리고 1970년대로 오면서 스물두 개와 스물다섯 개로 바뀝니다. 열아홉이 사라진 겁니다.",
+          "image": "File:’Tis the season of giving- Warrior Division, ROK Soldiers share the gift of warmth (10176062).jpg",
+          "where": "연탄 나눔 봉사",
+          "chart": {
+            "kind": "holes",
+            "items": [
+              {
+                "rings": [1, 6, 12],
+                "label": "그전"
+              },
+              {
+                "rings": [1, 7, 14],
+                "label": "그 뒤"
+              },
+              {
+                "rings": [1, 8, 16],
+                "label": "그 뒤"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그만큼 연탄은 귀했습니다. 1966년 겨울에는 핸드백에 돈이 아무리 많아도 연탄이 몇 장 안 남으면 불안하다는 말까지 나왔습니다.",
+          "image": "File:Sungui-dong (9654101628).jpg",
+          "where": "숭의동 골목 · 인천",
+          "cuts": [
+            {
+              "image": "File:Sungui-dong (9654083644).jpg",
+              "where": "숭의동 골목 · 인천"
+            }
+          ],
+          "punch": "돈이 있어도 불안",
+          "punchAt": "돈이 아무리"
+        },
+        {
+          "say": "밥도 짓고 물도 데우고 방도 덥혀야 하니, 불이 더 세야 했다고도 합니다.",
+          "image": "File:Buttumak.jpg",
+          "where": "부뚜막",
+          "cuts": [
+            {
+              "image": "File:아궁이와 가마솥.jpg",
+              "where": "아궁이와 가마솥"
+            }
+          ]
+        },
+        {
+          "say": "그런데 국가기록원 자료에 묘한 한 줄이 있습니다. 옛날에도 지역에 따라 구멍 수가 다른 연탄이 나왔다는 겁니다.",
+          "image": "File:Sungui-dong (9650867275).jpg",
+          "where": "숭의동 골목 · 인천",
+          "cuts": [
+            {
+              "image": "File:Ami-dong Tombstone Culture Village - 55502105537.jpg",
+              "where": "산복도로 마을 · 부산"
+            }
+          ],
+          "punch": "지역에 따라 달랐다",
+          "punchAt": "지역에 따라"
+        },
+        {
+          "say": "유행이 바뀐 게 아니었습니다. 처음부터 동네마다 달랐습니다. 그럼 이제 법을 펴 볼 차례입니다.",
+          "image": "File:Daegu Namgu alley.jpg",
+          "where": "대구 남구 골목",
+          "cuts": [
+            {
+              "image": "File:Sungui-dong (9654100054).jpg",
+              "where": "숭의동 골목 · 인천"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "법에 없는 칸",
+      "lines": [
+        {
+          "say": "연탄에는 진짜로 법이 있습니다. 석탄산업법입니다. 여기에 연탄의 품질을 정한 표가 붙어 있습니다.",
+          "image": "File:Charade -34 answer (134773783).jpg",
+          "where": "자로 재기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Calibro di plastica 1.jpg",
+              "where": "자로 재기 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "연탄이라는 이름도 1962년에 정부가 규격을 정하면서 붙었습니다. 그전에는 그냥 구멍탄이었습니다.",
+          "image": "File:Fuel cylinders 01.jpg",
+          "where": "중국 하이커우 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Fuel cylinder cart 01.jpg",
+              "where": "중국 하이커우 · 자료 사진"
+            }
+          ],
+          "punch": "원래 이름, 구멍탄",
+          "punchAt": "그냥 구멍탄"
+        },
+        {
+          "say": "표를 읽어 보겠습니다. 연탄은 크기에 따라 다섯 가지로 나뉩니다. 요즘 흔히 쓰는 것이 1호입니다.",
+          "image": "File:Calibro con rondella 3.jpg",
+          "where": "자로 재기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Calibro con mm.jpg",
+              "where": "자로 재기 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "지름은 150mm. 어른 손을 쫙 편 것보다 조금 작습니다.",
+          "image": "File:Calibro con rondella 1.jpg",
+          "where": "자로 재기 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "150mm",
+            "label": "법이 정한 지름 · 1호"
+          }
+        },
+        {
+          "say": "높이는 142mm. 지름과 거의 같아서 옆에서 보면 네모에 가깝습니다.",
+          "image": "File:CreativeTools.se - PackshotCreator - skjutmått (5078504076).jpg",
+          "where": "자로 재기 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "142mm",
+            "label": "법이 정한 높이 · 1호"
+          }
+        },
+        {
+          "say": "무게는 3.6kg이 넘어야 합니다. 갓난아기 한 명을 안은 무게입니다.",
+          "image": "File:Soldiers Volunteering in Local Community (8752573).jpg",
+          "where": "연탄 나눔 · 평택",
+          "at": "50% 40%",
+          "chart": {
+            "kind": "number",
+            "value": "3.6kg",
+            "label": "법이 정한 무게 · 1호"
+          }
+        },
+        {
+          "say": "얼마나 뜨거워야 하는지도 있고, 떨어뜨렸을 때 깨지지 않아야 한다는 시험까지 있습니다. 꼼꼼하죠.",
+          "image": "File:Soldiers Volunteering in Local Community (8752571).jpg",
+          "where": "연탄 나눔 · 평택",
+          "cuts": [
+            {
+              "image": "File:Soldiers Volunteering in Local Community (8752574).jpg",
+              "where": "연탄 나눔 · 평택"
+            }
+          ]
+        },
+        {
+          "say": "그런데 아무리 찾아도 구멍 개수를 적는 칸이 없습니다.",
+          "image": "File:Calibro con mm.jpg",
+          "where": "자로 재기 · 자료 사진",
+          "punch": "구멍 칸이 없다",
+          "punchAt": "칸이 없습니다"
+        },
+        {
+          "say": "나라는 연탄의 크기를 정했습니다. 아궁이에 들어가야 하고, 집게로 집어야 하니까요.",
+          "image": "File:Miners' kitchen 2.jpg",
+          "where": "옛 부엌",
+          "cuts": [
+            {
+              "image": "File:’Tis the season of giving- Warrior Division, ROK Soldiers share the gift of warmth (10176057).jpg",
+              "where": "연탄 나눔 봉사",
+              "at": "50% 30%"
+            }
+          ]
+        },
+        {
+          "say": "하지만 구멍은 정하지 않았습니다. 스물둘도, 스물다섯도 법에는 없는 숫자입니다.",
+          "image": "File:Charade -34 answer (134773783).jpg",
+          "where": "자로 재기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Messschieber2.jpg",
+              "where": "자로 재기 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "나라가 정한 게 아니라면, 그 숫자는 도대체 어디서 온 걸까요? 답은 땅속에 있었습니다.",
+          "image": "File:Road (176560793).jpeg",
+          "where": "태백 가는 길",
+          "cuts": [
+            {
+              "image": "File:File-A0019--Old mine opening -?- -1905.03.09- (a59311f3-3d6e-4e1b-b0d4-c4ca8c02a779).jpg",
+              "where": "미국 탄광 · 자료 사진"
+            }
+          ],
+          "punch": "답은 땅속에",
+          "punchAt": "답은 땅속에"
+        }
+      ]
+    },
+    {
+      "title": "땅속이 정한 숫자",
+      "lines": [
+        {
+          "say": "강원도 태백입니다. 한때 석탄이 쏟아져 나오던 동네죠. 냇가에 기둥을 세운 집들이 지금도 남아 있습니다.",
+          "image": "File:2016년 4월 강원도 태백시 철암동 DSC00098.jpg",
+          "where": "철암동 · 태백",
+          "cuts": [
+            {
+              "image": "File:2016년 4월 강원도 태백시 철암동 DSC00097.jpg",
+              "where": "철암동 · 태백"
+            }
+          ]
+        },
+        {
+          "say": "이런 탄광이 강원도에만 있던 게 아닙니다. 충청도에도, 전라남도 화순에도 있었습니다.",
+          "image": "File:Korail Yeongdong Line Cheoram Station Platform.jpg",
+          "where": "철암역 · 태백",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 36.1,
+              "lon": 127.9,
+              "span": 6.4
+            },
+            "pins": [
+              {
+                "name": "태백",
+                "lat": 37.16,
+                "lon": 128.99
+              },
+              {
+                "name": "보령",
+                "lat": 36.33,
+                "lon": 126.61
+              },
+              {
+                "name": "화순",
+                "lat": 35.06,
+                "lon": 126.99
+              }
+            ]
+          }
+        },
+        {
+          "say": "다 똑같은 까만 돌 같지만, 캐낸 산이 다르면 성분이 조금씩 다릅니다. 그래서 타는 힘도 달라집니다.",
+          "image": "File:Anthracite coal, Detail.jpg",
+          "where": "무연탄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Lewarde - Fosse Delloye des mines d'Aniche (036).JPG",
+              "where": "무연탄 · 자료 사진"
+            }
+          ],
+          "punch": "산마다 다르다",
+          "punchAt": "캐낸 산이"
+        },
+        {
+          "say": "같은 틀로 찍어도 어떤 석탄은 잘 타고, 어떤 석탄은 더디 탑니다. 공장 사장님 입장에서는 큰일이죠.",
+          "image": "File:Coal (Anthracite).JPG",
+          "where": "무연탄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:File-A1196--Taylor, PA--Taylor Mine--15 Ton Electric Motor no. 236 -1915.09.15- (c4679602-7558-4b70-be19-7a9e98fc6eb8).jpg",
+              "where": "미국 탄광 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "손님은 석탄이 어디서 왔는지 모릅니다. 그냥 이 집 연탄은 안 탄다고 할 뿐입니다. 그럼 뭘 바꿔야 할까요?",
+          "image": "File:’Tis the season of giving- Warrior Division, ROK Soldiers share the gift of warmth (10176060).jpg",
+          "where": "연탄 나눔 봉사",
+          "cuts": [
+            {
+              "image": "File:Soldiers Volunteering in Local Community (8752572).jpg",
+              "where": "연탄 나눔 · 평택"
+            }
+          ]
+        },
+        {
+          "say": "크기는 못 바꿉니다. 법에 있으니까요. 무게도 못 바꿉니다. 바꿀 수 있는 건 딱 하나, 구멍입니다.",
+          "image": "File:Calibro di plastica 2.jpg",
+          "where": "자로 재기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:’Tis the season of giving- Warrior Division, ROK Soldiers share the gift of warmth (10175875).jpg",
+              "where": "연탄 나눔 봉사",
+              "at": "50% 40%"
+            }
+          ],
+          "punch": "남은 건 구멍뿐",
+          "punchAt": "딱 하나"
+        },
+        {
+          "say": "2012년 농민신문은 이렇게 설명합니다. 공장들이 석탄의 성질에 맞춰 구멍 수를 다르게 만들었다고요.",
+          "image": "File:Journalists scanning through the paper.png",
+          "where": "신문 읽는 사람들 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:File-A0005--Nanticoke, PA--Truesdale Breaker--Exterior -1905.02.27- (d31aca90-833c-4bb4-9f7e-9b14563b5ceb).jpg",
+              "where": "미국 탄광 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "게다가 공장마다 석탄을 섞는 비율도 다릅니다. 겉은 똑같은 연탄인데 속은 제각각인 셈이죠.",
+          "image": "File:File-A0353-A0357--Lackawanna River--Small Mine Opening -1906.03.13- (fa519f47-0510-4e61-8679-a64d4326d1d6).jpg",
+          "where": "미국 탄광 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Anthracite coal (iridescent) - Kuperavage Mine, Pennsylvania, USA.jpg",
+              "where": "무연탄 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "구멍이 많으면 공기가 더 들어가니 잘 탑니다. 구멍 수로 불의 세기를 맞춘 겁니다.",
+          "image": "File:Japanese Rentan FireStrat 1.JPG",
+          "where": "일본 연탄 화덕 · 자료 사진",
+          "chart": {
+            "kind": "draft",
+            "items": [
+              {
+                "holes": 3,
+                "label": "구멍이 적으면"
+              },
+              {
+                "holes": 6,
+                "label": "구멍이 많으면"
+              }
+            ]
+          }
+        },
+        {
+          "say": "그래서 중부 지방은 대체로 스물두 개, 대구 아래와 전남은 대체로 스물다섯 개가 됐습니다.",
+          "image": "File:Gamcheon Culture Village - 55503106841.jpg",
+          "where": "산복도로 마을 · 부산",
+          "chart": {
+            "kind": "holes",
+            "items": [
+              {
+                "rings": [1, 7, 14],
+                "label": "중부 지방"
+              },
+              {
+                "rings": [1, 8, 16],
+                "label": "대구 아래 · 전남"
+              }
+            ]
+          }
+        },
+        {
+          "say": "서울 사람과 부산 사람이 서로 다른 연탄을 기억하는 이유입니다. 연탄 속의 석탄이 달랐던 겁니다.",
+          "image": "File:Sungui-dong (9654084092).jpg",
+          "where": "숭의동 골목 · 인천",
+          "cuts": [
+            {
+              "image": "File:Gamcheon Culture Village - 55503487250.jpg",
+              "where": "산복도로 마을 · 부산"
+            }
+          ],
+          "punch": "석탄이 달랐다",
+          "punchAt": "연탄 속의"
+        },
+        {
+          "say": "물론 자로 자른 듯 나뉘지는 않았습니다. 평택에서 찍은 이 연탄은 바깥 구멍만 세어도 열여섯 개입니다.",
+          "image": "File:Soldiers Volunteering in Local Community (8752570).jpg",
+          "where": "연탄 나눔 · 평택",
+          "at": "50% 100%",
+          "mark": {
+            "at": "40% 72%",
+            "text": "바깥만 열여섯"
+          }
+        }
+      ]
+    },
+    {
+      "title": "구멍을 맞추는 새벽",
+      "lines": [
+        {
+          "say": "구멍에는 비밀이 하나 더 있습니다. 연탄을 갈아 본 분이라면 손이 먼저 기억할 겁니다.",
+          "image": "File:Camp Casey volunteers warm homes during holiday season (8769743).jpg",
+          "where": "연탄 나눔 · 동두천",
+          "cuts": [
+            {
+              "image": "File:’Tis the season of giving- Warrior Division, ROK Soldiers share the gift of warmth (10176067).jpg",
+              "where": "연탄 나눔 봉사",
+              "at": "50% 40%"
+            }
+          ]
+        },
+        {
+          "say": "다 탄 연탄을 꺼내고, 불붙은 연탄을 아래로 내립니다. 그 위에 새 연탄을 올립니다. 그리고 살살 돌립니다.",
+          "image": "File:Japanese CoalBriquettes Mametan 03.jpg",
+          "where": "일본 조개탄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Japanese Rentan Burning.JPG",
+              "where": "일본 연탄 화덕 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "꺼낸 연탄은 무게가 절반도 안 됩니다. 까맣던 것이 살구색으로 변했는데, 구멍은 그대로 남아 있습니다.",
+          "image": "File:Fuel cylinder spent 01.jpg",
+          "where": "중국 하이커우 · 자료 사진",
+          "mark": {
+            "at": "39% 56%",
+            "text": "그대로 남은 구멍"
+          }
+        },
+        {
+          "say": "위아래 구멍을 맞추는 겁니다. 어긋나면 굴뚝이 중간에서 막힙니다. 불이 올라가지 못하죠.",
+          "image": "File:Japanese Rentan Portable Stove3.JPG",
+          "where": "일본 연탄 화덕 · 자료 사진",
+          "chart": {
+            "kind": "draft",
+            "items": [
+              {
+                "holes": 5,
+                "label": "어긋나면",
+                "stack": "off"
+              },
+              {
+                "holes": 5,
+                "label": "맞으면",
+                "stack": "match"
+              }
+            ]
+          }
+        },
+        {
+          "say": "연기에 눈을 찡그리면서도 구멍 사이로 빨간 불이 보일 때까지 돌렸습니다. 굴뚝 스물두 개를 한꺼번에 잇는 일이었습니다.",
+          "image": "File:Yeontan grill.jpg",
+          "where": "연탄불 구이",
+          "cuts": [
+            {
+              "image": "File:Japanese Rentan FireStrat 2.JPG",
+              "where": "일본 연탄 화덕 · 자료 사진"
+            }
+          ],
+          "punch": "구멍을 맞춰라",
+          "punchAt": "굴뚝 스물두"
+        },
+        {
+          "say": "이 불에는 그늘도 있었습니다. 냄새도 색도 없는 가스가 방바닥 틈으로 올라왔습니다.",
+          "image": "File:Miners' kitchen 3.jpg",
+          "where": "옛 부엌",
+          "cuts": [
+            {
+              "image": "File:Korea-Andong-Dosan Seowon-Kitchen-01.jpg",
+              "where": "옛 부엌"
+            }
+          ]
+        },
+        {
+          "say": "1980년 한 해에만 약 100만 명이 연탄가스에 중독된 것으로 추정됩니다. 따뜻함의 값이 너무 비쌌습니다.",
+          "image": "File:Cleared footpath - panoramio.jpg",
+          "where": "눈 내린 길 · 서울",
+          "chart": {
+            "kind": "number",
+            "value": "약 100만 명",
+            "label": "1980년 연탄가스 중독 추정"
+          }
+        },
+        {
+          "say": "그래서 가스보일러가 들어오자 연탄은 빠르게 사라졌습니다. 새벽에 일어나 구멍을 맞추던 일도 같이 사라졌습니다.",
+          "image": "File:Yeouido Han River Seoul Bamseom Pixabay 1602524.jpg",
+          "where": "한강공원 · 서울",
+          "cuts": [
+            {
+              "image": "File:November 2019 Yeouido 02.jpg",
+              "where": "한강공원 · 서울"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "그 많던 연탄은 어디로 갔을까",
+      "lines": [
+        {
+          "say": "2024년 여름, 서울의 마지막 연탄공장이 문을 닫았습니다. 56년 동안 이문동에서 연탄을 찍던 곳입니다.",
+          "image": "File:Soldiers Volunteering in Local Community (8752577).jpg",
+          "where": "연탄 나눔 · 평택",
+          "cuts": [
+            {
+              "image": "File:’Tis the season of giving- Warrior Division, ROK Soldiers share the gift of warmth (10176067).jpg",
+              "where": "연탄 나눔 봉사",
+              "at": "50% 40%"
+            }
+          ],
+          "punch": "서울의 마지막 공장",
+          "punchAt": "서울의 마지막"
+        },
+        {
+          "say": "서울에서만 하루에 천만 장이 필요하던 시절도 있었습니다. 겨울이면 공장은 밤을 새워 연탄을 찍었습니다.",
+          "image": "File:Papierballen of briketten persen met de hand, Nederland 1910-1930, SFA022809155.jpg",
+          "where": "손으로 연료를 찍는 사람 · 네덜란드",
+          "at": "70% 0%",
+          "cuts": [
+            {
+              "image": "File:’Tis the season of giving- Warrior Division, ROK Soldiers share the gift of warmth (10176060).jpg",
+              "where": "연탄 나눔 봉사"
+            }
+          ],
+          "punch": "하루 천만 장",
+          "punchAt": "천만 장"
+        },
+        {
+          "say": "그런데 그 많던 연탄재는 다 어디로 갔을까요? 뜻밖의 장소가 하나 있습니다. 한강공원입니다.",
+          "image": "File:Fuel cylinder spent 01.jpg",
+          "where": "중국 하이커우 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:한강공원 Waterpool of Hangang Park 漢江公園 - panoramio.jpg",
+              "where": "한강공원 · 서울"
+            }
+          ],
+          "punch": "한강공원 밑",
+          "punchAt": "한강공원입니다"
+        },
+        {
+          "say": "올림픽 전에 한강을 정비하면서 흙이 모자라자, 연탄재를 대신 깔았습니다. 공원 터를 돋운 흙의 넷 중 하나가 연탄재였다고 합니다.",
+          "image": "File:한강 공원에서 63시티 63city From Hangang Park 63ビルディング - panoramio.jpg",
+          "where": "한강공원 · 서울",
+          "cuts": [
+            {
+              "image": "File:Banks of the Han River- Seoul - panoramio.jpg",
+              "where": "한강공원 · 서울"
+            }
+          ]
+        },
+        {
+          "say": "돗자리를 펴고 앉은 그 자리 밑에, 누군가의 밤을 데운 연탄이 누워 있는 셈입니다.",
+          "image": "File:Seoul Building63.jpg",
+          "where": "한강공원 · 서울",
+          "cuts": [
+            {
+              "image": "File:Yeoeuido-dong, Yeongdeungpo-gu, Seoul, South Korea - panoramio.jpg",
+              "where": "한강공원 · 서울"
+            }
+          ]
+        },
+        {
+          "say": "아직 불을 갈고 있는 집도 있습니다. 2025년 조사로 전국에 6만 가구가 조금 안 됩니다.",
+          "image": "File:Camp Casey volunteers warm homes during holiday season (8769748).jpg",
+          "where": "연탄 나눔 · 동두천",
+          "cuts": [
+            {
+              "image": "File:’Tis the season of giving- Warrior Division, ROK Soldiers share the gift of warmth (10176062).jpg",
+              "where": "연탄 나눔 봉사"
+            }
+          ]
+        },
+        {
+          "say": "그 집들의 연탄에도 구멍이 있습니다. 법이 시킨 것도 아니고, 멋을 낸 것도 아닙니다.",
+          "image": "File:’Tis the season of giving- Warrior Division, ROK Soldiers share the gift of warmth (10176065).jpg",
+          "where": "연탄 나눔 봉사",
+          "at": "50% 80%",
+          "cuts": [
+            {
+              "image": "File:Camp Casey volunteers warm homes during holiday season (8769742).jpg",
+              "where": "연탄 나눔 · 동두천"
+            }
+          ]
+        },
+        {
+          "say": "밤새 꺼지지 않게, 그러면서도 따뜻하게. 그때그때 구한 석탄에 맞춰 사람이 찾아낸 숫자였습니다.",
+          "image": "File:Camp Casey volunteers warm homes during holiday season (8769745).jpg",
+          "where": "연탄 나눔 · 동두천",
+          "at": "72% 66%",
+          "cuts": [
+            {
+              "image": "File:Camp Casey volunteers warm homes during holiday season (8769749).jpg",
+              "where": "연탄 나눔 · 동두천"
+            }
+          ]
+        },
+        {
+          "say": "다음에 연탄구이집에 가시면 한번 세어 보세요. 여러분 동네의 연탄은 구멍이 몇 개였습니까?",
+          "image": "File:Yeontan grill.jpg",
+          "where": "연탄불 구이",
+          "punch": "몇 개였습니까?",
+          "punchAt": "구멍이 몇 개"
+        }
+      ]
+    }
+  ]
+}

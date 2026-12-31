@@ -3,6 +3,6 @@ export const SHADE = [8, 9, 12] as const;
 export const CHART_COLORS = { gold: '#ffd46b', dim: '#b9b5a8', white: '#ffffff' } as const;
 
 /** A single big number needs less shade than rows with dim text. */
-export function shadeOf(kind: 'number' | 'bars' | 'timeline' | 'holes'): number {
+export function shadeOf(kind: 'number' | 'bars' | 'timeline' | 'holes' | 'draft'): number {
   return kind === 'number' ? 0.62 : 0.7;
 }
