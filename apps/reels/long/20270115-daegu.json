@@ -221,12 +221,12 @@
         },
         {
           "say": "그런데 기록을 펴 보니 순서가 달랐습니다. 곧장 가는 길도 책상 위에 올라와 있었습니다.",
-          "image": "File:Byram - Petit Jap deviendra grand !, 1908 (page 162 crop).jpg",
-          "where": "대구 장터 · 1908년",
+          "image": "File:ArchivesOntario2012DoorsOpen.JPG",
+          "where": "자료 보관실 · 캐나다",
           "cuts": [
             {
-              "image": "File:Le Tour du monde-63-p350.jpg",
-              "where": "옛 밀양 관아 그림 · 19세기"
+              "image": "File:Architecten ir. K. Polgár en architect Werner.jpg",
+              "where": "설계 책상 · 네덜란드"
             }
           ],
           "punch": "곧장 가는 안도",
@@ -238,8 +238,8 @@
           "where": "새마을호 · 밀양역",
           "cuts": [
             {
-              "image": "File:산노진역.jpg",
-              "where": "삼랑진 부근 · 1905년"
+              "image": "File:Byram - Petit Jap deviendra grand !, 1908 (page 175 crop).jpg",
+              "where": "압록강 다리 위의 기차 · 1908년"
             }
           ],
           "punch": "기차는 이미?",
@@ -287,12 +287,12 @@
         },
         {
           "say": "당신이 그 책상 앞에 앉아 있다고 해 보겠습니다. 지도에는 선이 네 개 놓여 있습니다.",
-          "image": "File:99-Surveying For The Panama Railroad in 1850.jpg",
-          "where": "철길 측량 그림 · 1850년",
+          "image": "File:NACA Drafting Room - GPN-2000-001839.jpg",
+          "where": "설계실 책상 · 미국",
           "cuts": [
             {
-              "image": "File:Le Tour du monde-63-p345.jpg",
-              "where": "옛 밀양 그림 · 19세기"
+              "image": "File:Architecte Luzia Hartsuyker-Curjel achter de tekentafel, Bestanddeelnr 934-0260.jpg",
+              "where": "선을 긋는 설계사 · 네덜란드"
             }
           ],
           "punch": "선택지는 네 개",
@@ -670,8 +670,9 @@
           "where": "경주역 · 1960년대쯤",
           "cuts": [
             {
-              "image": "File:1905년 부산 동구 초량동의 경부철도 부산사무소.jpg",
-              "where": "경부철도 부산사무소 · 1905년"
+              "image": "File:Library Staff operate a Microfilm Reader at the Lewis Research Center (GRC-1961-C-56370).jpg",
+              "where": "필름 열람기 · 미국, 1961년",
+              "at": "50% 0%"
             }
           ]
         },
@@ -1815,8 +1816,8 @@
           "where": "부산 광안리",
           "cuts": [
             {
-              "image": "File:99-Surveying For The Panama Railroad in 1850.jpg",
-              "where": "철길 측량 그림 · 1850년"
+              "image": "File:Syngman Rhee Currency Note compilation.png",
+              "where": "1950년대 우리 지폐"
             }
           ],
           "punch": "돈과 시간이 정한다",
@@ -1835,8 +1836,8 @@
         },
         {
           "say": "여러분이 그 책상 앞에 있었다면 어느 선을 고르시겠습니까? 돌아가는 길인가요, 빚을 내서라도 뚫는 길인가요? 댓글로 알려 주십시오.",
-          "image": "File:Doorkijkje bij Kyong-ju, NG-2009-136-35.jpg",
-          "where": "경주 · 옛 사진",
+          "image": "File:NACA Drafting Room - GPN-2000-001839.jpg",
+          "where": "설계실 책상 · 미국",
           "cuts": [
             {
               "image": "File:Gwangan Bridge and Gwangalli Beach - Gwangalli2721.jpg",
