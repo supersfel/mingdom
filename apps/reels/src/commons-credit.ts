@@ -29,13 +29,19 @@ export const plain = (html: string) =>
 
 /** Text that names nobody. */
 const NOBODY =
-  /^(null|저자|미상.*|anonymous|unknown( author)?|the user's homepage|own work|not (researched|recorded)|n\/a)$|unknown|미상|\bnotified if you use\b/i;
+  /^(null|저자|미상.*|anonymous|unknown( author)?|the user's homepage|own work|not (researched|recorded)|n\/a)$|unknown|미상|\bnotified if you use\b|^you may select the license\b/i;
 
 /** Sentences around a name: a file that was moved here by someone else. */
 const MOVED = [
   /^(?:the )?original uploader was (.+?) at \S.*$/i,
   /^no machine-readable author provided\. (.+?) assumed\b.*$/i,
 ];
+
+/** A picture put together from others lists them as "<a>file.jpg</a>: <a>author</a>" (#1164). */
+const PART = /\.(?:jpe?g|png|tiff?|svg|gif)<\/a>: ?(?:<a [^<>]*>)?([^<>]+)/gi;
+
+const partNames = (html: string) =>
+  [...new Set([...html.matchAll(PART)].map((m) => m[1]!.trim()))].join(', ');
 
 function nameIn(text: string): string {
   let s = text;
@@ -69,7 +75,8 @@ function short(name: string, free: boolean): string {
 
 /** Who to name, or '' when nobody is known. */
 export function creditName({ artist, attribution, source, user, free = false }: Author): string {
-  const by = plain((artist ?? '').slice(0, READ));
+  const raw = (artist ?? '').slice(0, READ);
+  const by = partNames(raw) || plain(raw);
   const asked = nameIn(plain((attribution ?? '').slice(0, READ)));
   const name = nameIn(by);
   if (name) return short(asked && MOVED.some((r) => r.test(by)) ? asked : name, free);

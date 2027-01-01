@@ -129,4 +129,17 @@ describe('pickCommons credit', () => {
     expect(pickCommons(reply('CC BY 2.0', {}))?.unnamed).toBe(true);
     expect(pickCommons(reply('CC0', {}))?.unnamed).toBeUndefined();
   });
+
+  it('names the authors of a picture put together from others, not its file names (#1164)', () => {
+    const artist =
+      '<ul><li><a href="//x">HP-15C calculator, power on (24623476512).jpg</a>: <a href="//y">striegel</a></li>' +
+      '<li><a href="//x">HP-15C Calculator-horizontal-2.jpg</a>: <a href="//y">Pittigrilli</a></li></ul>';
+    expect(creditName({ artist, user: 'Uploader' })).toBe('striegel, Pittigrilli');
+  });
+
+  it('passes over the licence template left in the author field (#1164)', () => {
+    const artist = 'You may select the license of your choice.';
+    const source = '<span>Own work</span>';
+    expect(creditName({ artist, source, user: 'Choikwangmo25' })).toBe('Choikwangmo25');
+  });
 });

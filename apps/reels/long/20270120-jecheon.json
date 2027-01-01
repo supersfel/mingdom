@@ -1,0 +1,1464 @@
+{
+  "title": "서해에서 온 고속도로는 왜 제천에서 멈췄을까? 산 때문이 아니었다",
+  "hook": "서해에서 127km를 달려온 고속도로가, 동해를 절반 가까이 남기고 뚝 끊깁니다.",
+  "ask": "백 원을 들이면 27원이 돌아오는 길, 여러분이라면 놓으시겠습니까?",
+  "cover": {
+    "map": {
+      "kind": "region",
+      "terrain": true,
+      "view": {
+        "lat": 37,
+        "lon": 127.15,
+        "span": 4.6
+      },
+      "roads": [
+        {
+          "file": "pyeongtaek-jecheon"
+        }
+      ],
+      "pins": [
+        {
+          "name": "평택",
+          "lat": 36.99,
+          "lon": 126.95
+        },
+        {
+          "name": "제천",
+          "lat": 37.13,
+          "lon": 128.19
+        },
+        {
+          "name": "삼척",
+          "lat": 37.45,
+          "lon": 129.165
+        }
+      ]
+    },
+    "at": "left",
+    "big": ["왜 제천에서", "멈췄을까"],
+    "small": "산 때문이 아니었다"
+  },
+  "sources": [
+    {
+      "title": "KDI: 영월~삼척 고속도로 예비타당성조사 (2025)",
+      "url": "https://www.kdi.re.kr/research/reportView?pub_no=18864"
+    },
+    {
+      "title": "KDI: 제천~영월 고속도로 타당성재조사",
+      "url": "https://www.kdi.re.kr/research/reportView?pub_no=18863"
+    },
+    {
+      "title": "한국민족문화대백과: 평택제천고속도로",
+      "url": "https://encykorea.aks.ac.kr/Article/E0068543"
+    },
+    {
+      "title": "서울신문: 제천~영월 착공 (2026)",
+      "url": "https://m.go.seoul.co.kr/news/2026/07/22/20260722015001"
+    },
+    {
+      "title": "서울신문: 제천~삼척 고속도로 (2018)",
+      "url": "https://m.go.seoul.co.kr/news/2018/12/07/20181207019009"
+    },
+    {
+      "title": "비즈한국: 영월~삼척 고속도로",
+      "url": "https://bizhankook.com/articles/30093.html"
+    },
+    {
+      "title": "강원일보: 태백 지선 건의 (2026)",
+      "url": "https://www.kwnews.co.kr/article/20260917501737"
+    },
+    {
+      "title": "조선일보: 태백 인구와 장성광업소 (2026)",
+      "url": "https://v.daum.net/v/20260706004718282"
+    },
+    {
+      "title": "서울신문: 태백 인구 (2012)",
+      "url": "https://m.go.seoul.co.kr/news/2012/03/08/20120308016011"
+    },
+    {
+      "title": "머니투데이방송: 영월~삼척 타당성조사 (2026)",
+      "url": "https://news.mtn.co.kr/news-detail/2026031214391869719"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "동해를 남기고 끊긴 길",
+      "lines": [
+        {
+          "say": "지도에 노란 선을 그어 보겠습니다. 서해 옆 평택에서 출발해 안성과 충주를 지나 동쪽으로 곧장 달립니다.",
+          "image": "File:Pyeongtaek tollgate in South Korea expressway highway.jpg",
+          "where": "평택의 고속도로 요금소",
+          "cuts": [
+            {
+              "image": "File:Pyeongtaek rest area in South Korea expressway highway.jpg",
+              "where": "평택 부근 고속도로"
+            }
+          ],
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.05,
+              "lon": 127.6,
+              "span": 2.1
+            },
+            "roads": [
+              {
+                "file": "pyeongtaek-jecheon"
+              }
+            ],
+            "pins": [
+              {
+                "name": "평택",
+                "lat": 36.99,
+                "lon": 126.95
+              },
+              {
+                "name": "제천",
+                "lat": 37.13,
+                "lon": 128.19
+              }
+            ]
+          }
+        },
+        {
+          "say": "그런데 제천에서 선이 끝납니다. 동해 바닷가 삼척까지는 아직 산줄기가 겹겹이 남았습니다.",
+          "image": "File:2025-10-27 09.08.00 samcheok.jpg",
+          "where": "삼척의 산줄기",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.2,
+              "lon": 128.7,
+              "span": 1.5
+            },
+            "roads": [
+              {
+                "file": "pyeongtaek-jecheon"
+              }
+            ],
+            "pins": [
+              {
+                "name": "제천",
+                "lat": 37.13,
+                "lon": 128.19
+              },
+              {
+                "name": "태백",
+                "lat": 37.164,
+                "lon": 128.986
+              },
+              {
+                "name": "삼척",
+                "lat": 37.45,
+                "lon": 129.165
+              }
+            ]
+          }
+        },
+        {
+          "say": "산이 막았겠지. 저기가 어디라고 길을 뚫나. 저도 그렇게 생각했습니다.",
+          "image": "File:2016년 5월 27일 강원도 태백시 오투리조트 DSC01119.jpg",
+          "where": "태백에서 본 산줄기",
+          "cuts": [
+            {
+              "image": "File:2025-10-27 09.08.05 samcheok.jpg",
+              "where": "삼척의 산줄기"
+            }
+          ],
+          "punch": "산 때문이겠지?",
+          "punchAt": "산이"
+        },
+        {
+          "say": "그런데 바로 위쪽을 보십시오. 강릉으로도 양양으로도 고속도로는 벌써 산을 넘어 바다에 닿았습니다.",
+          "image": "File:Hoenggye IC Yeongdong Expressway.jpg",
+          "where": "영동고속도로 횡계 요금소",
+          "cuts": [
+            {
+              "image": "File:Gaji Tunnel.jpg",
+              "where": "가지산터널 · 자료 사진"
+            }
+          ],
+          "punch": "산은 벌써 넘었다",
+          "punchAt": "고속도로는"
+        },
+        {
+          "say": "더 이상한 건 계산서입니다. 이 길은 백 원을 들이면 스물일곱 원이 돌아온다고 나왔습니다.",
+          "image": "File:HP-15C Calculator-horizontal.jpg",
+          "where": "계산기 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "27원",
+            "label": "100원을 들이면"
+          }
+        },
+        {
+          "say": "이쯤 되면 접어야 할 길 같죠. 그런데 심사한 여덟 사람이 한 명도 빠짐없이 찬성했습니다.",
+          "image": "File:Documents on repository shelving at The National Archives.jpg",
+          "where": "서류 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:An open book is placed in front of a library shelf.jpg",
+              "where": "책 · 자료 사진"
+            }
+          ],
+          "punch": "전원 찬성",
+          "punchAt": "한 명도"
+        },
+        {
+          "say": "손해라는 길에 왜 모두가 손을 들었을까요? 답은 채점표의 한 줄에 숨어 있었습니다.",
+          "image": "File:Financial Calculator Hewlett-Packard HP-12C built from 1981, this item was produced in 1988.jpg",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Architecten ir. K. Polgár en architect Werner.jpg",
+              "where": "설계 책상 · 네덜란드"
+            }
+          ],
+          "punch": "채점표의 한 줄",
+          "punchAt": "채점표의"
+        },
+        {
+          "say": "그리고 마지막에는 이 길의 얼굴이던 도시 하나가, 나들목 지도에서 사라집니다.",
+          "image": "File:2025-11-01 12.17.51 taebaek.jpg",
+          "where": "태백 시내 · 2025년",
+          "cuts": [
+            {
+              "image": "File:2016년 4월 강원도 태백시 철암동 DSC00098.jpg",
+              "where": "태백 철암의 물가 건물"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "산은 벌써 넘었다",
+      "lines": [
+        {
+          "say": "먼저 산부터 보겠습니다. 당신은 지금 제천에 서 있습니다. 여기서 동해로 가려면 국도를 타야 합니다.",
+          "image": "File:제천역 역사.png",
+          "where": "제천역",
+          "cuts": [
+            {
+              "image": "File:제천역 고상승강장.png",
+              "where": "제천역"
+            }
+          ]
+        },
+        {
+          "say": "지도의 흰 선이 그 길입니다. 38호선 국도는 영월과 사북을 지나, 태백의 산골을 굽이굽이 돌아 삼척으로 갑니다.",
+          "image": "File:Road (176560793).jpeg",
+          "where": "태백의 산길",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.28,
+              "lon": 128.67,
+              "span": 1.25
+            },
+            "roads": [
+              {
+                "file": "pyeongtaek-jecheon"
+              },
+              {
+                "file": "jecheon-samcheok-38",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "제천",
+                "lat": 37.13,
+                "lon": 128.19
+              },
+              {
+                "name": "영월",
+                "lat": 37.18,
+                "lon": 128.46
+              },
+              {
+                "name": "사북",
+                "lat": 37.225,
+                "lon": 128.82
+              },
+              {
+                "name": "태백",
+                "lat": 37.164,
+                "lon": 128.986
+              },
+              {
+                "name": "삼척",
+                "lat": 37.45,
+                "lon": 129.165
+              }
+            ]
+          }
+        },
+        {
+          "say": "이 산줄기가 태백산맥입니다. 바닷가로 갈수록 벽처럼 일어서죠.",
+          "image": "File:2025-10-27 09.08.09 samcheok.jpg",
+          "where": "삼척의 산줄기",
+          "cuts": [
+            {
+              "image": "File:2025-10-27 09.07.56 samcheok.jpg",
+              "where": "삼척의 산줄기"
+            }
+          ]
+        },
+        {
+          "say": "그런데 이 벽은 이미 여러 번 뚫렸습니다. 강릉 가는 영동고속도로가 진작에 대관령을 지나갔고요.",
+          "image": "File:Hoenggye IC Yeongdong Expressway.jpg",
+          "where": "영동고속도로 횡계 요금소",
+          "cuts": [
+            {
+              "image": "File:Daegu Busan Expressway Yongsan Tunnel.jpg",
+              "where": "대구부산고속도로 용산터널"
+            }
+          ],
+          "punch": "벽은 뚫렸다",
+          "punchAt": "이미"
+        },
+        {
+          "say": "양양으로 가는 길은 아예 산 밑으로 들어갔습니다. 백두대간 아래를 긴 터널로 지나갑니다.",
+          "image": "File:Highway55-JungnyeongTunnel2.jpg",
+          "where": "죽령터널 · 자료 사진",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.8,
+              "lon": 128,
+              "span": 2.3
+            },
+            "roads": [
+              {
+                "file": "seoul-yangyang"
+              },
+              {
+                "file": "pyeongtaek-jecheon"
+              }
+            ],
+            "pins": [
+              {
+                "name": "서울",
+                "lat": 37.56,
+                "lon": 126.99
+              },
+              {
+                "name": "양양",
+                "lat": 38.07,
+                "lon": 128.62
+              },
+              {
+                "name": "제천",
+                "lat": 37.13,
+                "lon": 128.19
+              }
+            ]
+          }
+        },
+        {
+          "say": "우리는 산을 뚫을 줄 압니다. 어렵고 비쌀 뿐, 못 하는 일은 아니라는 뜻이죠.",
+          "image": "File:Korean highway Expressway in South Korea Tunnel.jpg",
+          "where": "고속도로 터널 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Construction work at Norwegian national road 13 in Erfjord.JPG",
+              "where": "터널 공사 · 노르웨이"
+            }
+          ]
+        },
+        {
+          "say": "그러면 제천에서 멈춘 까닭을 한마디로 적은 문서가 있을까요? 찾아봤지만 나오지 않았습니다.",
+          "image": "File:A corridor of files at The National Archives.jpg",
+          "where": "서류 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:ArchivesOntario2012DoorsOpen.JPG",
+              "where": "서류 · 자료 사진"
+            }
+          ],
+          "punch": "문서가 없다",
+          "punchAt": "나오지"
+        },
+        {
+          "say": "대신 여러 기사와 보고서가 같은 곳을 가리킵니다. 돈을 들인 만큼 돌아오지 않는다는 계산입니다.",
+          "image": "File:HP 41CV Calculator.JPG",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Työmies print.jpg",
+              "where": "신문 인쇄 · 자료 사진"
+            }
+          ],
+          "punch": "범인은 계산서",
+          "punchAt": "돈을"
+        }
+      ]
+    },
+    {
+      "title": "네 번에 세 번은 땅속",
+      "lines": [
+        {
+          "say": "남은 길을 마저 그려 보겠습니다. 제천에서 영월까지, 다시 영월에서 삼척까지. 점선은 대략의 자리입니다.",
+          "image": "File:영월역 역사 광장측.png",
+          "where": "영월역",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.25,
+              "lon": 128.67,
+              "span": 1.2
+            },
+            "roads": [
+              {
+                "file": "pyeongtaek-jecheon"
+              },
+              {
+                "file": "jecheon-samcheok-plan",
+                "color": "plan"
+              }
+            ],
+            "pins": [
+              {
+                "name": "제천",
+                "lat": 37.13,
+                "lon": 128.19
+              },
+              {
+                "name": "영월",
+                "lat": 37.18,
+                "lon": 128.46
+              },
+              {
+                "name": "사북",
+                "lat": 37.225,
+                "lon": 128.82
+              },
+              {
+                "name": "삼척",
+                "lat": 37.45,
+                "lon": 129.165
+              }
+            ]
+          }
+        },
+        {
+          "say": "앞쪽 제천에서 영월까지는 드디어 2026년 여름에 첫 삽을 떴습니다. 목표는 2032년입니다.",
+          "image": "File:South Korean Highway Expressway (3).jpg",
+          "where": "공사 중인 다리 기둥 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:영월역 승강장.png",
+              "where": "영월역"
+            }
+          ]
+        },
+        {
+          "say": "문제는 그다음입니다. 영월에서 삼척까지 남은 길이 약 70km. 이 길의 설계 그림을 보면 눈이 커집니다.",
+          "image": "File:NACA Drafting Room - GPN-2000-001839.jpg",
+          "where": "설계실 책상 · 미국",
+          "cuts": [
+            {
+              "image": "File:Architecte Luzia Hartsuyker-Curjel achter de tekentafel, Bestanddeelnr 934-0260.jpg",
+              "where": "선을 긋는 설계사 · 네덜란드"
+            }
+          ]
+        },
+        {
+          "say": "터널이 스물세 개입니다. 이어 붙이면 52km가 땅속이죠.",
+          "image": "File:Entlastungsstollen 10.jpg",
+          "where": "터널을 뚫는 기계 · 스위스",
+          "chart": {
+            "kind": "bars",
+            "title": "영월에서 삼척까지 70km",
+            "items": [
+              {
+                "label": "터널",
+                "value": 52.1,
+                "text": "52km"
+              },
+              {
+                "label": "다리",
+                "value": 6.7,
+                "text": "7km"
+              },
+              {
+                "label": "그 밖의 길",
+                "value": 11.5,
+                "text": "11km"
+              }
+            ]
+          }
+        },
+        {
+          "say": "뚫기만 하면 끝나는 것도 아닙니다. 긴 굴에는 바람을 넣는 설비도, 불이 났을 때 달아날 길도 함께 들어가야 합니다.",
+          "image": "File:Entlastungsstollen 5.jpg",
+          "where": "터널을 뚫는 기계 · 스위스",
+          "cuts": [
+            {
+              "image": "File:Bjørvikatunellen.jpg",
+              "where": "터널 공사 · 노르웨이"
+            }
+          ]
+        },
+        {
+          "say": "네 번 달리면 세 번은 캄캄한 굴속이라는 뜻입니다. 이쯤 되면 도로라기보다 지하철 아닙니까?",
+          "image": "File:Daegu Busan Expressway Yongsan Tunnel.jpg",
+          "where": "대구부산고속도로 용산터널",
+          "cuts": [
+            {
+              "image": "File:Expressway No.100 Suri Tunnel 20240722.jpg",
+              "where": "터널 입구 · 자료 사진"
+            }
+          ],
+          "punch": "이건 지하철 아닌가",
+          "punchAt": "지하철"
+        },
+        {
+          "say": "나들목을 둘 자리도 마땅치 않습니다. 네 군데 모두 터널을 나오자마자 이삼백 미터 안에 붙어 있습니다.",
+          "image": "File:Expressway No.100 Suri Tunnel 20240722.jpg",
+          "where": "터널 입구 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Gaji Tunnel.jpg",
+              "where": "가지산터널 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "굴에서 나와 눈이 부실 때쯤 벌써 나가는 길이 보이는 셈이죠. 산골에는 평평한 땅이 그만큼 귀합니다.",
+          "image": "File:2016년 5월 27일 강원도 태백시 오투리조트 DSC01122.jpg",
+          "where": "태백에서 본 산줄기",
+          "cuts": [
+            {
+              "image": "File:Road (176560793).jpeg",
+              "where": "태백의 산길"
+            }
+          ]
+        },
+        {
+          "say": "그러니 값이 쌉니까? 그럴 리가 없죠. 계산서에는 5조 원이 훌쩍 넘는 숫자가 적혔습니다.",
+          "image": "File:Schwefelkiesgrube Einheit20 Gleislosbohrwagen 1.JPG",
+          "where": "바위에 구멍을 뚫는 기계 · 독일",
+          "chart": {
+            "kind": "number",
+            "value": "5조 6천억 원",
+            "label": "영월~삼척 총사업비"
+          }
+        }
+      ]
+    },
+    {
+      "title": "백 원에 스물일곱 원",
+      "lines": [
+        {
+          "say": "나라가 이런 큰돈을 쓰기 전에는 꼭 시험을 봅니다. 백 원을 들이면 얼마어치가 돌아오는지 따지는 시험입니다.",
+          "image": "File:Calculator.jpg",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Documents stacks in a repository at The National Archives.jpg",
+              "where": "서류 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "이름은 예비타당성조사. 이름은 길어도 묻는 말은 짧습니다. 들인 만큼 남느냐.",
+          "image": "File:Anastasia Zhenina 2016-02-16 (Unsplash).jpg",
+          "where": "책 · 자료 사진"
+        },
+        {
+          "say": "백 원이 넘게 돌아오면 놓을 만한 길입니다. 이 길의 답은, 스물일곱 원.",
+          "image": "File:HP 97s (1977) (6981095540).jpg",
+          "where": "계산기 · 자료 사진",
+          "chart": {
+            "kind": "bars",
+            "title": "100원을 들이면",
+            "items": [
+              {
+                "label": "들인 돈",
+                "value": 100,
+                "text": "100원"
+              },
+              {
+                "label": "돌아오는 값",
+                "value": 27,
+                "text": "27원"
+              }
+            ]
+          }
+        },
+        {
+          "say": "지금 돈으로 바꿔 보면 들이는 값이 4조 원 가까이 됩니다. 돌아오는 값은 1조 원 남짓이고요.",
+          "image": "File:Bjørvikatunellen.jpg",
+          "where": "터널 공사 · 노르웨이",
+          "chart": {
+            "kind": "bars",
+            "title": "지금 돈으로 바꾼 값",
+            "items": [
+              {
+                "label": "들이는 값",
+                "value": 39386,
+                "text": "3조 9천억"
+              },
+              {
+                "label": "돌아오는 값",
+                "value": 10703,
+                "text": "1조 700억"
+              }
+            ]
+          }
+        },
+        {
+          "say": "먼저 공사를 시작한 제천에서 영월까지도 넉넉하지는 않았습니다. 그쪽은 마흔여섯 원이었죠.",
+          "image": "File:Yeongwol busterminal 20160612.jpg",
+          "where": "영월 버스터미널",
+          "chart": {
+            "kind": "bars",
+            "title": "100원을 들이면 돌아오는 값",
+            "items": [
+              {
+                "label": "제천~영월",
+                "value": 46,
+                "text": "46원"
+              },
+              {
+                "label": "영월~삼척",
+                "value": 27,
+                "text": "27원"
+              }
+            ]
+          }
+        },
+        {
+          "say": "둘 다 모자라지만, 동쪽으로 갈수록 더 모자랍니다. 산은 높아지고 사람은 줄어드니까요.",
+          "image": "File:2025-10-27 09.08.00 samcheok.jpg",
+          "where": "삼척의 산줄기",
+          "cuts": [
+            {
+              "image": "File:2016년 5월 27일 강원도 태백시 오투리조트 DSC01121.jpg",
+              "where": "태백에서 본 산줄기"
+            }
+          ]
+        },
+        {
+          "say": "보도에 따르면 시험을 면제받지 않고 이만큼 낮은 값으로 통과한 고속도로는 이 길이 처음입니다.",
+          "image": "File:Een krantenrotatiepers, het papier loopt over de rollen, Bestanddeelnr 252-0349.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "punch": "이런 길은 처음",
+          "punchAt": "이 길이"
+        },
+        {
+          "say": "잠깐, 여기서 돌아오는 값은 통행료가 아닙니다. 줄어든 시간과 기름값, 줄어든 사고를 돈으로 바꾼 겁니다.",
+          "image": "File:Pyeongtaek tollgate in South Korea expressway highway.jpg",
+          "where": "평택의 고속도로 요금소",
+          "cuts": [
+            {
+              "image": "File:South Korea Expressway (9).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ],
+          "punch": "통행료가 아니다",
+          "punchAt": "통행료가"
+        },
+        {
+          "say": "그러니까 차가 많이 다녀야 값이 커집니다. 그럼 이 길에는 차가 얼마나 다닐까요?",
+          "image": "File:South Korean West Coast Expressway.jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (9).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "열린 날이 가장 붐비는 길",
+      "lines": [
+        {
+          "say": "보고서는 먼 훗날까지 내다봤습니다. 길이 열리는 해에 하루 만오천 대쯤이 다닐 거라고 봤죠.",
+          "image": "File:South Korea Expressway Signs.jpg",
+          "where": "고속도로 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "14,857대",
+            "label": "2035년 하루 교통량 예측"
+          }
+        },
+        {
+          "say": "일 분에 열 대쯤 지나가는 길입니다. 한산하지만 텅 빈 길은 아니죠.",
+          "image": "File:South Korean West Coast Expressway.jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:South Korea Expressway Signs.jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "보통 새 길은 해가 갈수록 차가 늘어납니다. 소문이 나고, 공장과 가게가 들어서니까요.",
+          "image": "File:South Korea Expressway (9).jpg",
+          "where": "고속도로 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Pyeongtaek rest area in South Korea expressway highway.jpg",
+              "where": "평택 부근 고속도로"
+            }
+          ]
+        },
+        {
+          "say": "그런데 이 길은 거꾸로입니다. 열리는 해가 가장 붐비고, 그 뒤로는 계속 줄어듭니다.",
+          "image": "File:Highway55-JungnyeongTunnel2.jpg",
+          "where": "죽령터널 · 자료 사진",
+          "chart": {
+            "kind": "bars",
+            "title": "하루에 지나는 차",
+            "items": [
+              {
+                "label": "2035년",
+                "value": 14857,
+                "text": "14,857대"
+              },
+              {
+                "label": "2040년",
+                "value": 14736,
+                "text": "14,736대"
+              },
+              {
+                "label": "2045년",
+                "value": 14618,
+                "text": "14,618대"
+              },
+              {
+                "label": "2050년",
+                "value": 14361,
+                "text": "14,361대"
+              }
+            ]
+          }
+        },
+        {
+          "say": "크게 주는 건 아닙니다. 하지만 개통식 날이 전성기인 길이라니, 시작하기도 전에 쓸쓸하지 않습니까?",
+          "image": "File:Korean highway Expressway in South Korea Tunnel.jpg",
+          "where": "고속도로 터널 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (9).jpg",
+              "where": "고속도로 · 자료 사진"
+            }
+          ],
+          "punch": "개통식이 전성기",
+          "punchAt": "개통식"
+        },
+        {
+          "say": "길이 나빠서가 아닙니다. 이 나라에서 오갈 사람 자체가 줄어든다고 본 겁니다.",
+          "image": "File:Korail-Jeongseon Stn-Interior.jpg",
+          "where": "정선역 대합실",
+          "cuts": [
+            {
+              "image": "File:Korail-Jeongseon Stn-Platform.jpg",
+              "where": "정선역"
+            }
+          ]
+        },
+        {
+          "say": "그 내리막을 먼저 겪은 곳이 바로 이 산골입니다. 사람이 왜 떠났는지, 태백으로 가 보겠습니다.",
+          "image": "File:2025-11-01 12.20.57 taebaek.jpg",
+          "where": "태백 시내 · 2025년",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.25,
+              "lon": 128.95,
+              "span": 0.75
+            },
+            "roads": [
+              {
+                "file": "jecheon-samcheok-38",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "사북",
+                "lat": 37.225,
+                "lon": 128.82
+              },
+              {
+                "name": "태백",
+                "lat": 37.164,
+                "lon": 128.986
+              },
+              {
+                "name": "삼척",
+                "lat": 37.45,
+                "lon": 129.165
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "석탄이 부르고 석탄이 보낸 도시",
+      "lines": [
+        {
+          "say": "이 산속에는 검은 돌이 묻혀 있었습니다. 연탄이 되는 돌, 무연탄입니다.",
+          "image": "File:Coal anthracite.jpg",
+          "where": "무연탄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Anthracite Coal.JPG",
+              "where": "무연탄 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "온 나라가 연탄으로 겨울을 나던 시절, 이 골짜기로 사람이 몰려듭니다. 일자리가 땅 밑에 있었으니까요.",
+          "image": "File:Underground miner in a coal mine (1).jpg",
+          "where": "탄광 박물관 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Bucket of Coal.jpg",
+              "where": "석탄 한 통 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "캐낸 석탄은 기차에 실려 나갔습니다. 도계역에는 증기기관차에 물을 먹이던 급수탑이 아직 남아 있습니다.",
+          "image": "File:삼척 도계역 급수탑.jpg",
+          "where": "도계역 급수탑 · 삼척"
+        },
+        {
+          "say": "좁은 물가에는 기둥을 세워 집을 넓혔습니다. 철암에는 그 건물이 아직도 물 위에 발을 딛고 서 있습니다.",
+          "image": "File:2016년 4월 강원도 태백시 철암동 DSC00098.jpg",
+          "where": "태백 철암의 물가 건물",
+          "cuts": [
+            {
+              "image": "File:2016년 4월 강원도 태백시 철암동 DSC00097.jpg",
+              "where": "태백 철암의 물가 건물"
+            }
+          ],
+          "punch": "물 위에 선 집",
+          "punchAt": "물 위에"
+        },
+        {
+          "say": "1987년, 태백에는 12만 명이 살았습니다. 높은 산골짜기에 도시 하나가 꽉 찬 겁니다.",
+          "image": "File:Korail Yeongdong Line Cheoram Station.jpg",
+          "where": "철암역 · 태백",
+          "chart": {
+            "kind": "number",
+            "value": "12만 명",
+            "label": "1987년 태백 인구"
+          }
+        },
+        {
+          "say": "그런데 집집마다 기름과 가스가 들어옵니다. 연탄이 식자 탄광이 하나둘 문을 닫습니다.",
+          "image": "File:Mijnlampen en batterijen Bois du Cazier - Marcinelle 7-10-2018.jpg",
+          "where": "광부의 등 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Underground miner in a coal mine (3).jpg",
+              "where": "탄광 박물관 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "지금 태백에 사는 사람은 3만 7천 명쯤입니다. 셋 중 둘이 넘게 사라진 셈이죠.",
+          "image": "File:2025-11-01 12.18.05 taebaek.jpg",
+          "where": "태백 시내 · 2025년",
+          "chart": {
+            "kind": "bars",
+            "title": "태백에 사는 사람",
+            "items": [
+              {
+                "label": "1987년",
+                "value": 120208,
+                "text": "12만 명"
+              },
+              {
+                "label": "2025년",
+                "value": 37088,
+                "text": "3만 7천 명"
+              }
+            ]
+          }
+        },
+        {
+          "say": "2024년에는 이 도시의 마지막 큰 탄광까지 멈췄습니다. 석탄이 부른 사람들을 석탄이 돌려보낸 겁니다.",
+          "image": "File:Korail Yeongdong Line Cheoram Station Platform.jpg",
+          "where": "철암역 승강장 · 태백",
+          "cuts": [
+            {
+              "image": "File:Anthracite Coal.JPG",
+              "where": "무연탄 · 자료 사진"
+            }
+          ],
+          "punch": "마지막 탄광",
+          "punchAt": "마지막"
+        },
+        {
+          "say": "사람이 없어서 길을 못 놓고, 길이 없어서 사람이 떠난다. 여기서는 닭이 먼저인지 알 수 없습니다.",
+          "image": "File:2025-11-01 12.28.47 taebaek.jpg",
+          "where": "태백 시내 · 2025년",
+          "cuts": [
+            {
+              "image": "File:Gohan-sabuk busterminal 160509.jpg",
+              "where": "고한사북 버스터미널 · 정선"
+            }
+          ],
+          "punch": "닭이 먼저일까",
+          "punchAt": "닭이"
+        }
+      ]
+    },
+    {
+      "title": "여덟 명이 모두 손을 들다",
+      "lines": [
+        {
+          "say": "2025년 1월, 결과가 나옵니다. 백 원에 스물일곱 원짜리 길은 어떻게 됐을까요?",
+          "image": "File:An open book is placed in front of a library shelf.jpg",
+          "where": "책 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Boxes of documents on repository shelving at The National Archives.jpg",
+              "where": "서류 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "통과입니다. 그것도 턱걸이가 아니었습니다.",
+          "image": "File:Een krantenrotatiepers, het papier loopt over de rollen, Bestanddeelnr 252-0349.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:2025-10-27 09.08.05 samcheok.jpg",
+              "where": "삼척의 산줄기"
+            }
+          ],
+          "punch": "통과!",
+          "punchAt": "통과"
+        },
+        {
+          "say": "합친 점수는 0.578. 반을 넘으면 합격이니 꽤 여유가 있습니다.",
+          "image": "File:Työmies print.jpg",
+          "where": "신문 인쇄 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "0.578",
+            "label": "합격선은 0.5"
+          }
+        },
+        {
+          "say": "점수를 매긴 전문가는 열두 명이었습니다. 가장 후한 쪽과 가장 짠 쪽을 빼고 여덟 명의 답을 씁니다.",
+          "image": "File:Architecten ir. K. Polgár en architect Werner.jpg",
+          "where": "설계 책상 · 네덜란드",
+          "cuts": [
+            {
+              "image": "File:Documents on repository shelving at The National Archives.jpg",
+              "where": "서류 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "그 여덟 명이 모두 놓자고 했습니다. 반대가 한 명도 없었습니다.",
+          "image": "File:Documents stacks in a repository at The National Archives.jpg",
+          "where": "서류 · 자료 사진",
+          "chart": {
+            "kind": "number",
+            "value": "8 대 0",
+            "label": "놓자 : 놓지 말자"
+          }
+        },
+        {
+          "say": "이상하지 않습니까? 돈 계산은 낙제인데 심사는 만장일치라니요.",
+          "image": "File:HP-15C Programmable Scientific Calculator introduced 1982 (edited, built from 2 images).jpg",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:ArchivesOntario2012DoorsOpen.JPG",
+              "where": "서류 · 자료 사진"
+            }
+          ],
+          "punch": "낙제인데 만장일치",
+          "punchAt": "돈 계산은"
+        },
+        {
+          "say": "비밀은 이 시험이 돈만 묻지 않는다는 데 있습니다. 이제 채점표를 펴 보겠습니다.",
+          "image": "File:HP-15C Programmable Scientific Calculator introduced 1982 (edited, built from 2 images).jpg",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Anastasia Zhenina 2016-05-07 (Unsplash).jpg",
+              "where": "책 · 자료 사진"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "채점표의 무거운 한 줄",
+      "lines": [
+        {
+          "say": "채점표는 세 칸입니다. 돈값을 하는가, 나라 정책에 맞는가, 지역을 고르게 하는가.",
+          "image": "File:NACA Drafting Room - GPN-2000-001839.jpg",
+          "where": "설계실 책상 · 미국",
+          "chart": {
+            "kind": "table",
+            "title": "채점표의 세 칸",
+            "rows": [
+              {
+                "name": "경제성",
+                "value": "돈값을 하나"
+              },
+              {
+                "name": "정책성",
+                "value": "정책에 맞나"
+              },
+              {
+                "name": "지역균형",
+                "value": "고르게 크나"
+              }
+            ]
+          }
+        },
+        {
+          "say": "심사한 사람들은 칸마다 무게를 정했습니다. 그런데 가장 무거운 칸이 돈이 아니었습니다.",
+          "image": "File:2016년 5월 27일 강원도 태백시 오투리조트 DSC01122.jpg",
+          "where": "태백에서 본 산줄기",
+          "chart": {
+            "kind": "bars",
+            "title": "100점 가운데 차지하는 무게",
+            "items": [
+              {
+                "label": "경제성",
+                "value": 31.5,
+                "text": "31.5"
+              },
+              {
+                "label": "정책성",
+                "value": 32.9,
+                "text": "32.9"
+              },
+              {
+                "label": "지역균형",
+                "value": 35.6,
+                "text": "35.6"
+              }
+            ]
+          }
+        },
+        {
+          "say": "세 칸의 무게가 거의 비슷합니다. 돈값을 못 해도 나머지 두 칸에서 뒤집을 수 있다는 뜻이죠.",
+          "image": "File:Financial Calculator Hewlett-Packard HP-12C built from 1981, this item was produced in 1988.jpg",
+          "where": "계산기 · 자료 사진"
+        },
+        {
+          "say": "지역을 고르게 하는 칸이 가장 무겁습니다. 그 칸을 한 번 더 열면 진짜 주인공이 나옵니다.",
+          "image": "File:2025-11-01 12.20.57 taebaek.jpg",
+          "where": "태백 시내 · 2025년",
+          "cuts": [
+            {
+              "image": "File:2025-11-01 12.21.50 taebaek.jpg",
+              "where": "태백 시내 · 2025년"
+            }
+          ],
+          "punch": "진짜 주인공",
+          "punchAt": "진짜"
+        },
+        {
+          "say": "그 지역이 얼마나 뒤처졌는가. 이 한 줄이 28.5입니다. 경제성 칸 전체와 거의 맞먹습니다.",
+          "image": "File:2016년 5월 27일 강원도 태백시 오투리조트 DSC01119.jpg",
+          "where": "태백에서 본 산줄기",
+          "chart": {
+            "kind": "bars",
+            "title": "한 줄의 무게",
+            "items": [
+              {
+                "label": "뒤처진 정도",
+                "value": 28.5,
+                "text": "28.5"
+              },
+              {
+                "label": "경제성 전체",
+                "value": 31.5,
+                "text": "31.5"
+              }
+            ]
+          }
+        },
+        {
+          "say": "풀어 말하면 이렇습니다. 손해인 건 안다. 그런데 이곳은 너무 오래 기다렸다.",
+          "image": "File:2025-11-01 12.20.09 taebaek.jpg",
+          "where": "태백 시내 · 2025년",
+          "cuts": [
+            {
+              "image": "File:정선역.jpg",
+              "where": "정선역"
+            }
+          ],
+          "punch": "너무 오래 기다렸다",
+          "punchAt": "너무"
+        },
+        {
+          "say": "그렇다고 길목이 모두 맨 뒤에 서 있던 건 아닙니다. 형편이 나은 순서로 167개 시와 군을 세우면, 삼척은 85번째. 한가운데쯤이었습니다.",
+          "image": "File:2025-11-12 14.02.53 samcheok.jpg",
+          "where": "삼척의 물가 · 2025년",
+          "chart": {
+            "kind": "number",
+            "value": "85번째",
+            "label": "167개 시·군 가운데 삼척"
+          }
+        },
+        {
+          "say": "정부가 낸 자료를 보면 강원도는 땅 넓이에 견줘 고속도로가 전국의 도 가운데 가장 적었습니다.",
+          "image": "File:2025-10-27 09.08.09 samcheok.jpg",
+          "where": "삼척의 산줄기",
+          "chart": {
+            "kind": "bars",
+            "title": "같은 넓이에 놓인 고속도로 · 2022년",
+            "items": [
+              {
+                "label": "전국",
+                "value": 50.1,
+                "text": "50km"
+              },
+              {
+                "label": "강원도",
+                "value": 28,
+                "text": "28km"
+              }
+            ]
+          }
+        },
+        {
+          "say": "돈으로만 따졌다면 이 산골에는 영영 차례가 오지 않습니다. 사람이 적은 곳은 늘 점수가 낮으니까요.",
+          "image": "File:Yeongwol busterminal 20160612.jpg",
+          "where": "영월 버스터미널",
+          "cuts": [
+            {
+              "image": "File:Gohan-sabuk busterminal 160509.jpg",
+              "where": "고한사북 버스터미널 · 정선"
+            }
+          ]
+        },
+        {
+          "say": "다만 이 무게가 법으로 못 박힌 숫자는 아닙니다. 여덟 사람이 매긴 값의 평균입니다. 사람이 바뀌면 달라질 수 있죠.",
+          "image": "File:A corridor of files at The National Archives.jpg",
+          "where": "서류 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Anastasia Zhenina 2016-05-07 (Unsplash).jpg",
+              "where": "책 · 자료 사진"
+            }
+          ],
+          "punch": "사람이 정한 무게",
+          "punchAt": "여덟"
+        }
+      ]
+    },
+    {
+      "title": "보고서가 남긴 의심",
+      "lines": [
+        {
+          "say": "그렇다고 보고서가 박수만 친 것은 아닙니다. 찬성 옆에 의심도 꼼꼼히 적어 두었습니다.",
+          "image": "File:Boxes of documents on repository shelving at The National Archives.jpg",
+          "where": "서류 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:HP 41CV Calculator.JPG",
+              "where": "계산기 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "첫째는 병원입니다. 길이 열리면 한 시간 안에 큰 병원에 갈 수 있다는 기대가 있었습니다.",
+          "image": "File:2026 Warszawa Szpital MSWiA, 2.jpg",
+          "where": "병원 복도 · 폴란드",
+          "cuts": [
+            {
+              "image": "File:2026 Warszawa Szpital Kliniczny Dzieciątka Jezus, pawilon 11, korytarz, 1.jpg",
+              "where": "병원 복도 · 폴란드"
+            }
+          ]
+        },
+        {
+          "say": "보고서는 고개를 젓습니다. 원주의 큰 병원까지는 길이 뚫려도 한 시간 안에 가기가 사실상 어렵다고요.",
+          "image": "File:2026 Warszawa Szpital Kliniczny Dzieciątka Jezus, pawilon 11, korytarz, 1.jpg",
+          "where": "병원 복도 · 폴란드",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.3,
+              "lon": 128.5,
+              "span": 1.7
+            },
+            "roads": [
+              {
+                "file": "pyeongtaek-jecheon"
+              },
+              {
+                "file": "jecheon-samcheok-plan",
+                "color": "plan"
+              }
+            ],
+            "pins": [
+              {
+                "name": "원주",
+                "lat": 37.34,
+                "lon": 127.95
+              },
+              {
+                "name": "제천",
+                "lat": 37.13,
+                "lon": 128.19
+              },
+              {
+                "name": "영월",
+                "lat": 37.18,
+                "lon": 128.46
+              },
+              {
+                "name": "삼척",
+                "lat": 37.45,
+                "lon": 129.165
+              }
+            ]
+          }
+        },
+        {
+          "say": "아픈 사람을 태우고 달리는 밤이라면 한 시간은 아주 긴 시간입니다. 그래서 이 대목이 더 아프게 읽힙니다.",
+          "image": "File:2026 Warszawa Szpital MSWiA, 2.jpg",
+          "where": "병원 복도 · 폴란드",
+          "cuts": [
+            {
+              "image": "File:Korean highway Expressway in South Korea (2).jpg",
+              "where": "눈길 감속 안내 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "둘째는 관광객입니다. 삼척 바다가 북적이면 좋은 일이죠. 그런데 그 손님은 어디서 온 걸까요?",
+          "image": "File:삼척항 - panoramio - 우한길(HK Woo).jpg",
+          "where": "삼척항",
+          "cuts": [
+            {
+              "image": "File:삼척항 - panoramio.jpg",
+              "where": "삼척항"
+            }
+          ]
+        },
+        {
+          "say": "다른 바다로 가려던 사람이 발길을 돌린 것일 수 있습니다. 한쪽이 붐비면 다른 쪽은 비는 겁니다.",
+          "image": "File:Fishing for Sea-Weed - panoramio.jpg",
+          "where": "삼척 바다",
+          "cuts": [
+            {
+              "image": "File:2025-11-12 14.02.53 samcheok.jpg",
+              "where": "삼척의 물가 · 2025년"
+            }
+          ],
+          "punch": "손님이 옮겨 온 것",
+          "punchAt": "다른 바다로"
+        },
+        {
+          "say": "그래도 반가운 일은 분명히 있습니다. 눈 오는 겨울밤 굽은 고갯길을 안 넘어도 된다는 것만으로도요.",
+          "image": "File:Korean highway Expressway in South Korea (2).jpg",
+          "where": "눈길 감속 안내 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:Korail-Jeongseon Stn-Platform.jpg",
+              "where": "정선역"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "지도에서 빠진 도시",
+      "lines": [
+        {
+          "say": "이제 점선을 다시 보겠습니다. 영월, 사북, 그리고 삼척. 혹시 빠진 이름을 찾으셨습니까?",
+          "image": "File:2025-11-01 12.21.50 taebaek.jpg",
+          "where": "태백 시내 · 2025년",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.25,
+              "lon": 128.85,
+              "span": 0.95
+            },
+            "roads": [
+              {
+                "file": "jecheon-samcheok-plan",
+                "color": "plan"
+              },
+              {
+                "file": "jecheon-samcheok-38",
+                "color": "old"
+              }
+            ],
+            "pins": [
+              {
+                "name": "영월",
+                "lat": 37.18,
+                "lon": 128.46
+              },
+              {
+                "name": "사북",
+                "lat": 37.225,
+                "lon": 128.82
+              },
+              {
+                "name": "태백",
+                "lat": 37.164,
+                "lon": 128.986
+              },
+              {
+                "name": "삼척",
+                "lat": 37.45,
+                "lon": 129.165
+              }
+            ]
+          }
+        },
+        {
+          "say": "태백입니다. 이 산골 이야기에서 늘 맨 앞에 서던 도시인데, 조사한 노선에는 태백 나들목이 없습니다.",
+          "image": "File:2025-11-01 12.17.51 taebaek.jpg",
+          "where": "태백 시내 · 2025년",
+          "cuts": [
+            {
+              "image": "File:2025-11-01 12.28.47 taebaek.jpg",
+              "where": "태백 시내 · 2025년"
+            }
+          ],
+          "punch": "태백이 없다",
+          "punchAt": "태백입니다"
+        },
+        {
+          "say": "아무 이득이 없다는 말은 아닙니다. 가까운 나들목까지 가는 시간은 전보다 줄어든다고 봤습니다.",
+          "image": "File:2025-11-01 12.20.09 taebaek.jpg",
+          "where": "태백 시내 · 2025년",
+          "cuts": [
+            {
+              "image": "File:2025-11-01 12.18.05 taebaek.jpg",
+              "where": "태백 시내 · 2025년"
+            }
+          ]
+        },
+        {
+          "say": "그래도 아쉽겠죠. 강원도는 태백 쪽으로 가지 길을 하나 내 달라고 따로 부탁하고 있습니다.",
+          "image": "File:2016년 4월 강원도 태백시 철암동 DSC00097.jpg",
+          "where": "태백 철암의 물가 건물"
+        },
+        {
+          "say": "정확한 자리는 아직 정해지지 않았습니다. 2027년 봄까지를 목표로 다음 조사가 이어지고 있습니다.",
+          "image": "File:Architecte Luzia Hartsuyker-Curjel achter de tekentafel, Bestanddeelnr 934-0260.jpg",
+          "where": "선을 긋는 설계사 · 네덜란드",
+          "cuts": [
+            {
+              "image": "File:Construction work at Norwegian national road 13 in Erfjord.JPG",
+              "where": "터널 공사 · 노르웨이"
+            }
+          ]
+        },
+        {
+          "say": "목표대로라면 2035년쯤, 서해 평택에서 동해 삼척까지 끊긴 곳 없이 한 줄로 이어집니다.",
+          "image": "File:삼척항 - panoramio.jpg",
+          "where": "삼척항",
+          "cuts": [
+            {
+              "image": "File:South Korean Highway Expressway (3).jpg",
+              "where": "공사 중인 다리 기둥 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "정리해 보겠습니다. 서해에서 온 길을 제천에 세운 것은 산이 아니라 계산서였습니다.",
+          "image": "File:제천역 역사.png",
+          "where": "제천역",
+          "chart": {
+            "kind": "region",
+            "terrain": true,
+            "view": {
+              "lat": 37.1,
+              "lon": 127.95,
+              "span": 3
+            },
+            "roads": [
+              {
+                "file": "pyeongtaek-jecheon"
+              },
+              {
+                "file": "jecheon-samcheok-plan",
+                "color": "plan"
+              }
+            ],
+            "pins": [
+              {
+                "name": "평택",
+                "lat": 36.99,
+                "lon": 126.95
+              },
+              {
+                "name": "제천",
+                "lat": 37.13,
+                "lon": 128.19
+              },
+              {
+                "name": "삼척",
+                "lat": 37.45,
+                "lon": 129.165
+              }
+            ]
+          }
+        },
+        {
+          "say": "그리고 그 길을 다시 움직인 것도 계산서입니다. 다만 이번에는 돈 말고 기다린 시간을 셌습니다.",
+          "image": "File:Calculator.jpg",
+          "where": "계산기 · 자료 사진",
+          "cuts": [
+            {
+              "image": "File:2016년 5월 27일 강원도 태백시 오투리조트 DSC01121.jpg",
+              "where": "태백에서 본 산줄기"
+            }
+          ],
+          "punch": "기다린 시간을 셌다",
+          "punchAt": "기다린"
+        },
+        {
+          "say": "석탄을 캐서 도시의 겨울을 데운 산골입니다. 그 값을 길로 돌려받는 걸까요, 아니면 너무 늦은 선물일까요?",
+          "image": "File:Samch'ok Harbor (117349806).jpg",
+          "where": "옛 삼척항",
+          "cuts": [
+            {
+              "image": "File:Coal anthracite.jpg",
+              "where": "무연탄 · 자료 사진"
+            }
+          ]
+        },
+        {
+          "say": "백 원을 들이면 스물일곱 원이 돌아오는 길. 여러분이라면 놓으시겠습니까? 댓글로 알려 주십시오.",
+          "image": "File:2025-10-27 09.07.56 samcheok.jpg",
+          "where": "삼척의 산줄기",
+          "cuts": [
+            {
+              "image": "File:Fishing for Sea-Weed - panoramio.jpg",
+              "where": "삼척 바다"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
