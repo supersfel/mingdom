@@ -7,9 +7,9 @@
       "kind": "region",
       "terrain": true,
       "view": {
-        "lat": 35.62,
-        "lon": 127.75,
-        "span": 2.9
+        "lat": 35.85,
+        "lon": 127.35,
+        "span": 4.4
       },
       "roads": [
         {
@@ -450,14 +450,8 @@
         },
         {
           "say": "사람도 짐도 끊임없이 드나드는 곳입니다. 길이 좋아지면 반길 사람이 많았죠.",
-          "image": "File:Ingalls Shipbuilding.JPEG",
-          "where": "조선소 · 미국",
-          "cuts": [
-            {
-              "image": "File:Dockyard cranes along the River Clyde in Glasgow.jpg",
-              "where": "조선소 크레인 · 영국"
-            }
-          ]
+          "image": "File:Dockyard cranes along the River Clyde in Glasgow.jpg",
+          "where": "조선소 크레인 · 영국"
         },
         {
           "say": "이제 남은 것은 하나. 나라가 큰돈을 쓰기 전에 꼭 거치는 시험입니다. 이름은 예비타당성조사.",
@@ -465,9 +459,8 @@
           "where": "계산기 · 자료 사진",
           "cuts": [
             {
-              "image": "File:Korean highway Expressway in South Korea (4).jpg",
-              "where": "고속도로 · 자료 사진",
-              "at": "100% 50%"
+              "image": "File:Korean highway Expressway in South Korea Sign.jpg",
+              "where": "고속도로 · 자료 사진"
             }
           ]
         },
@@ -1292,8 +1285,8 @@
           "where": "계산기 · 자료 사진",
           "cuts": [
             {
-              "image": "File:Ingalls Shipbuilding.JPEG",
-              "where": "조선소 · 미국"
+              "image": "File:Portalkran Sietas2.jpg",
+              "where": "조선소 크레인 · 독일"
             }
           ],
           "punch": "나중에 더해진 가정",

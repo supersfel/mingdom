@@ -78,6 +78,8 @@ export function sameChannel(videos: OddsVideo[], word: string): { up: number; do
 export interface CensusVideo extends OddsVideo {
   day: string;
   minutes: number;
+  /** So the episode can be opened and watched (`scripts/bench/analyze.mjs`). */
+  id: string;
 }
 
 /** One channel's every long video, best first (#1108). The worst one shows if one hit made it. */
@@ -85,7 +87,8 @@ export function censusText(name: string, subscribers: string, videos: CensusVide
   const rows = [...videos].sort((a, b) => b.views - a.views);
   const worst = rows.length ? ` · 가장 낮은 편 ${rows[rows.length - 1]!.views}회` : '';
   const head = `## ${oddsLine(name, odds(rows, ''))} · 구독 ${subscribers}${worst}`;
-  return [head, ...rows.map((v) => `${v.views} | ${v.day} | ${v.minutes}분 | ${v.title}`)].join(
-    '\n',
-  );
+  return [
+    head,
+    ...rows.map((v) => `${v.views} | ${v.day} | ${v.minutes}분 | ${v.title} | ${v.id}`),
+  ].join('\n');
 }

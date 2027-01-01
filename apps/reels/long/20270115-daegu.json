@@ -7,9 +7,9 @@
       "kind": "region",
       "terrain": true,
       "view": {
-        "lat": 35.42,
-        "lon": 128.55,
-        "span": 2.1
+        "lat": 35.75,
+        "lon": 127.55,
+        "span": 4.1
       },
       "roads": [
         {
