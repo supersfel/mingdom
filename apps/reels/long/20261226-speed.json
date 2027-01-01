@@ -225,14 +225,9 @@
         },
         {
           "say": "그런데 가만히 의자에 앉아 있으면 시속 0km일까요?",
-          "image": "File:Agnieszka's dinner 10 (3324443658).jpg",
-          "where": "자료 사진 · 소파의 사람",
-          "cuts": [
-            {
-              "image": "File:JP 日本 Japan 京都 Kyoto 無茶紀念馆 Shu Sui Tei Tea Ceremony House.jpg",
-              "where": "자료 사진 · 다다미방"
-            }
-          ]
+          "image": "File:500px photo (29726213).jpeg",
+          "at": "100% 70%",
+          "where": "자료 사진 · 빈 의자"
         },
         {
           "say": "아닙니다. 지구가 돌고 있으니까요. 서울에 앉아 있는 당신은 시속 1,300km로 동쪽을 향해 날아가는 중입니다.",
@@ -1557,8 +1552,9 @@
         },
         {
           "say": "그렇다면 의자에 가만히 앉아 있는 당신은 어떨까요? 가진 속도를 전부, 시간에 쓰고 있는 겁니다.",
-          "image": "File:JP 日本 Japan 京都 Kyoto 無茶紀念馆 Shu Sui Tei Tea Ceremony House.jpg",
-          "where": "자료 사진 · 다다미방",
+          "image": "File:500px photo (29726213).jpeg",
+          "at": "100% 70%",
+          "where": "자료 사진 · 빈 의자",
           "cuts": [
             {
               "image": "File:4 Hourglasses Wellcome L0011330.jpg",
