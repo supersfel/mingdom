@@ -364,12 +364,12 @@
       "lines": [
         {
           "say": "이걸 진지하게 계산한 사람들이 있습니다. 뉴욕의 건물 연구자들입니다.",
-          "image": "File:Doryeong-ro, Jeju-si, Jeju-do, South Korea - panoramio.jpg",
-          "where": "제주의 아파트",
+          "image": "File:1274 Fifth Avenue (51228301865).jpg",
+          "where": "뉴욕의 아파트",
           "cuts": [
             {
-              "image": "File:Korea-Seoul-Wangsimni.jpg",
-              "where": "서울 왕십리의 아파트"
+              "image": "File:145stbrfeb 2008 jeh.jpg",
+              "where": "강 건너 아파트 · 겨울의 뉴욕"
             }
           ],
           "punch": "계산해 본 사람들",
@@ -523,8 +523,8 @@
         },
         {
           "say": "높은 아파트의 물은 대개 전기로 돌아가는 펌프가 밀어 올립니다. 펌프가 멈추면 물도 멈추죠.",
-          "image": "File:BoilerWithPipes.jpg",
-          "where": "보일러와 배관",
+          "image": "File:Geothermiekraftwerk Unterhaching - Fernwärmeversorgung.JPG",
+          "where": "물을 미는 펌프 · 독일",
           "cuts": [
             {
               "image": "File:BMF Blick nach oben ins Treppenhaus.jpg",
@@ -708,8 +708,8 @@
         },
         {
           "say": "라면도 끓이고 방도 데우고. 참 좋은 생각 같습니다. 오늘 이야기에서 가장 위험한 순간입니다.",
-          "image": "File:Crusty (5357377489).jpg",
-          "where": "가스레인지 화구",
+          "image": "File:Instant ramen-cook.jpg",
+          "where": "끓는 라면",
           "cuts": [
             {
               "image": "File:Candle (69232401).jpeg",
@@ -971,12 +971,12 @@
         },
         {
           "say": "그런데 기록에는 따뜻한 대피소로 가자는 말을 거절한 사람도 있었다고 적혀 있습니다.",
-          "image": "File:Antenna tower start storm February 13–17, 2021 North American winter storm.jpg",
-          "where": "눈 덮인 지붕 · 텍사스 2021년",
+          "image": "File:Guardsmen help people get a good night's rest 130210-Z-BB478-008.jpg",
+          "where": "겨울 폭풍 대피소 · 2013년 미국",
           "cuts": [
             {
-              "image": "File:Noche de lluvia en el falcon (8287204390).jpg",
-              "where": "밤의 자동차 안"
+              "image": "File:Antenna tower start storm February 13–17, 2021 North American winter storm.jpg",
+              "where": "눈 덮인 지붕 · 텍사스 2021년"
             }
           ]
         },
