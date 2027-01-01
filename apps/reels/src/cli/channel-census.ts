@@ -69,6 +69,7 @@ async function census(name: string): Promise<string> {
     .filter((v) => isoSeconds(v.contentDetails.duration) > LONG)
     .map((v) => ({
       channelId: String(channel.id),
+      id: String(v.id),
       title: String(v.snippet.title),
       views: Number(v.statistics.viewCount ?? 0),
       day: String(v.snippet.publishedAt).slice(0, 10),

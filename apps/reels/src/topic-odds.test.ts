@@ -81,13 +81,14 @@ describe('censusText', () => {
     views,
     day: '2026-12-21',
     minutes: 18,
+    id: `id${views}`,
   });
   it('lists every video, best first, and names the worst one in the head line', () => {
     const text = censusText('밤섬 채널', '1260', [row('낮은 편', 40), row('큰 편', 1_208_133)]);
     expect(text.split('\n')).toEqual([
       '## 밤섬 채널: 2편(1채널) · 중앙값 604,087회 · 1만 회 넘음 50% (편이 적어 참고만) · 구독 1260 · 가장 낮은 편 40회',
-      '1208133 | 2026-12-21 | 18분 | 큰 편',
-      '40 | 2026-12-21 | 18분 | 낮은 편',
+      '1208133 | 2026-12-21 | 18분 | 큰 편 | id1208133',
+      '40 | 2026-12-21 | 18분 | 낮은 편 | id40',
     ]);
   });
   it('says so when a channel has no long videos', () => {

@@ -6,18 +6,23 @@ const task = await taskSpace('롱폼 벤치마크');
 const page = (await task.pages())[0];
 await page.goto(`https://www.youtube.com/watch?v=${id}`);
 await quiet(page);
-for (let i = 0; i < 40; i++) {
-  const s = await page.evaluate(() => {
-    const mp = document.querySelector('#movie_player');
+// A paused ad never ends, and its frames look like the video's own (#1160): let it run muted, and go
+// on only when the picture on screen is as long as the video itself.
+let ready = false;
+for (let i = 0; i < 90 && !ready; i++) {
+  ready = await page.evaluate(() => {
     const video = document.querySelector('video');
-    return {
-      d: mp?.getDuration?.() || video?.duration || 0,
-      ad: !!document.querySelector('.ad-showing'),
-    };
+    const long = document.querySelector('#movie_player')?.getDuration?.() || 0;
+    if (!video) return false;
+    video.muted = true;
+    const ad =
+      !!document.querySelector('.ad-showing') || !long || Math.abs(video.duration - long) > 2;
+    if (ad) video.play().catch(() => {});
+    return !ad;
   });
-  if (s.d > 0 && !s.ad) break;
-  await page.waitForTimeout(1500);
+  if (!ready) await page.waitForTimeout(1000);
 }
+if (!ready) throw new Error('광고가 끝나지 않아 영상을 못 봤어요. 다시 돌려요');
 await quiet(page);
 await page.evaluate(() => {
   window.__benchR = null;
