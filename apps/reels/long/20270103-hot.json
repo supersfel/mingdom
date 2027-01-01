@@ -254,8 +254,9 @@
           "where": "은빛 개미의 친척",
           "cuts": [
             {
-              "image": "File:Cataglyphis viaticoides (10.3897-BDJ.10.e83658) Figure 7.jpg",
-              "where": "은빛 개미의 친척 · 표본"
+              "image": "File:Cataglyphis bombycinus casent0102114 profile 1.jpg",
+              "where": "사하라 은빛 개미 · 표본",
+              "at": "10% 20%"
             }
           ],
           "punch": "일부러 나왔다",
@@ -263,14 +264,15 @@
         },
         {
           "say": "오래는 못 있습니다. 몸이 53.6도를 넘으면 개미도 끝이거든요.",
-          "image": "File:Cataglyphis viaticoides (10.3897-BDJ.10.e83658) Figure 7.jpg",
-          "where": "은빛 개미의 친척 · 표본",
+          "image": "File:Cataglyphis bombycinus casent0102114 dorsal 1.jpg",
+          "where": "사하라 은빛 개미 · 표본",
           "cuts": [
             {
               "image": "File:Erg Chebbi, Morocco.jpg",
               "where": "우주에서 본 사하라 · 모로코"
             }
-          ]
+          ],
+          "at": "15% 50%"
         },
         {
           "say": "그래서 은빛 옷을 입었습니다. 온몸의 털이 거울처럼 햇빛을 튕겨 냅니다.",
@@ -291,8 +293,8 @@
           "where": "사하라 · 모로코",
           "cuts": [
             {
-              "image": "File:Erg Chebbi, Sahara Desert, Morocco, 摩洛哥 - 49647943402.jpg",
-              "where": "사하라 · 모로코"
+              "image": "File:Parasol MET 59.128.4 CP4.jpg",
+              "where": "옛 양산"
             }
           ]
         },
@@ -495,8 +497,8 @@
         },
         {
           "say": "가장 큰 비밀은 땀입니다. 마른 방에서는 땀이 나오자마자 날아갑니다. 날아가면서 열을 들고 가죠.",
-          "image": "File:Child's hands under flowing water from a garden faucet on a sunny day in a vibrant backyard.jpg",
-          "where": "자료 사진",
+          "image": "File:Gambatte! Yokota Airman extends warrior ethos to the ring (9410541).jpg",
+          "where": "땀 · 자료 사진",
           "cuts": [
             {
               "image": "File:Clean water (30313108598).jpg",
@@ -504,7 +506,8 @@
             }
           ],
           "punch": "비밀은 땀",
-          "punchAt": "땀입니다"
+          "punchAt": "땀입니다",
+          "at": "65% 0%"
         },
         {
           "say": "죽은 고기는 땀을 흘리지 못합니다. 살아 있다는 건, 스스로를 식힌다는 뜻이었습니다.",
@@ -925,8 +928,8 @@
         },
         {
           "say": "다섯 배쯤입니다. 해의 심장은 잘 썩어 가는 두엄 더미와 비슷한 세기로 열을 냅니다. 해가 들으면 서운할 이야기죠.",
-          "image": "File:20180920-RD-PJK-0482 TONED.jpg",
-          "where": "자료 사진 · 흙",
+          "image": "File:Bolikhamxay Thabok Phomma2.JPG",
+          "where": "두엄 · 라오스",
           "cuts": [
             {
               "image": "File:Solar disc in HA 2015 04 06 (16882648810).jpg",
