@@ -32,6 +32,7 @@ import { channelsOf, PIECE, sparksOf, type DraftChart } from '../long/draft.ts';
 import { HOLE, holesOf, type HolesChart } from '../long/holes.ts';
 import { keysOf, widthOf, type KeypadChart } from '../long/keypad.ts';
 import { tableLayout, type TableChart } from '../long/table.ts';
+import { ridgeLayout, type RidgeChart } from '../long/ridge.ts';
 import { CHART_COLORS, SHADE, shadeOf } from '../long/shade.ts';
 import type { Photos } from '../photos.ts';
 import type { Track } from '../track.ts';
@@ -622,6 +623,7 @@ function Chart({ chart: c }: { chart: Exclude<LongChart, { kind: 'map' | 'region
       {c.kind === 'holes' && <Briquettes items={c.items} />}
       {c.kind === 'draft' && <Drafts items={c.items} />}
       {c.kind === 'keypad' && <Keypads items={c.items} />}
+      {c.kind === 'ridge' && <Ridge {...c} />}
       {c.kind === 'table' && <Table title={c.title} rows={c.rows} />}
       {c.kind === 'timeline' &&
         c.items.map((i, n) => (
@@ -779,6 +781,71 @@ function Table({ title, rows }: { title: string; rows: TableChart['rows'] }) {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+const RIDGE_BOX = { w: 1600, h: 500 } as const;
+
+/** The ground cut open from one end of a road to the other, then the straight way through it (#1168). */
+function Ridge({ title, km, heights, ends }: RidgeChart) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { w, h } = RIDGE_BOX;
+  const { land, road, peak } = useMemo(() => ridgeLayout(heights, w, h), [heights, w, h]);
+  const grow = (from: number, to: number) =>
+    interpolate(frame / fps, [from, to], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+  const shown = grow(0, 1.2);
+  const way = grow(1.5, 2.3);
+  const [a, b] = road;
+  const top = land.map((p) => `${p.x} ${p.y}`).join('L');
+  return (
+    <div style={{ width: w, margin: '0 auto' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <div style={{ fontWeight: 900, fontSize: 60 }}>{title}</div>
+        <div style={{ fontWeight: 900, fontSize: 60, color: GOLD }}>약 {km}km</div>
+      </div>
+      <svg width={w} height={h} style={{ display: 'block', overflow: 'visible' }}>
+        <clipPath id="ridge-shown">
+          <rect x={0} y={0} width={w * shown} height={h} />
+        </clipPath>
+        <g clipPath="url(#ridge-shown)">
+          <path d={`M0 ${h}L${top}L${w} ${h}Z`} fill="#4d5a4a" />
+          <path d={`M${top}`} fill="none" stroke="#e8e4d8" strokeWidth={6} strokeLinejoin="round" />
+        </g>
+        {way > 0 && (
+          <line
+            x1={a.x}
+            y1={a.y}
+            x2={a.x + (b.x - a.x) * way}
+            y2={a.y + (b.y - a.y) * way}
+            stroke={GOLD}
+            strokeWidth={10}
+            strokeDasharray="26 18"
+          />
+        )}
+        <text
+          x={peak.x}
+          y={peak.y - 22}
+          textAnchor="middle"
+          fontSize={48}
+          fontWeight={900}
+          fill="#fff"
+          opacity={grow(0.9, 1.3)}
+        >
+          {`약 ${(Math.round(peak.metres / 10) * 10).toLocaleString('en-US')}m`}
+        </text>
+      </svg>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ fontSize: 48 }}>{ends[0]}</div>
+        <div style={{ fontSize: 32, color: DIM }}>
+          점선은 실제 설계가 아니에요 · 세로는 크게 늘렸어요
+        </div>
+        <div style={{ fontSize: 48 }}>{ends[1]}</div>
+      </div>
     </div>
   );
 }
