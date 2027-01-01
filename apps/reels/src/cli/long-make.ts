@@ -6,7 +6,7 @@
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
+import type { MsEdgeTTS } from 'msedge-tts';
 import {
   chapterStarts,
   checkLong,
@@ -30,6 +30,7 @@ import { eachLimit, keep, lazyEach, noteKept } from '../long/keep.ts';
 import { paceNote } from '../long/pace.ts';
 import { longMetadata } from '../long/upload.ts';
 import type { Photos } from '../photos.ts';
+import type { Renewing } from '../renewing.ts';
 import type { Track } from '../track.ts';
 import { parseBoundaries, timeline } from '../voice.ts';
 import { commonsPhoto, TYPES, wiki } from './photos.ts';
@@ -37,6 +38,7 @@ import { mapCredits, regionCharts } from '../long/roads.ts';
 import { regionData, type RegionData } from './long-map.ts';
 import { sheets } from './long-sheets.ts';
 import { render, stills, thumbnail } from './render.ts';
+import { voiceLine } from './speak.ts';
 
 /** Photos fill a full HD frame here, not a 1080px-wide short. */
 const LONG_VIDEO_WIDTH = 1920;
@@ -132,17 +134,21 @@ async function photosFor(s: LongScript, dir: string): Promise<Photos> {
 }
 
 /** One line read aloud, kept by what is said and how. */
-async function speak(tts: () => Promise<MsEdgeTTS>, text: string, tmp: string, rate: string) {
+async function speak(tts: Renewing<MsEdgeTTS>, text: string, tmp: string, rate: string) {
   return keep(join(KEPT, 'voice'), `${VOICE}|${rate}|${text}`, async () => {
-    await mkdir(tmp, { recursive: true });
-    const r = await (await tts()).toFile(tmp, escapeXml(text), { rate });
-    const words = r.metadataFilePath
-      ? parseBoundaries(JSON.parse(await readFile(r.metadataFilePath, 'utf8')))
-      : [];
-    const data = await readFile(r.audioFilePath);
+    const made = await tts.run(async (voice, attempt) => {
+      const into = join(tmp, String(attempt));
+      await mkdir(into, { recursive: true });
+      const r = await voice.toFile(into, escapeXml(text), { rate });
+      const words = r.metadataFilePath
+        ? parseBoundaries(JSON.parse(await readFile(r.metadataFilePath, 'utf8')))
+        : [];
+      const data = await readFile(r.audioFilePath);
+      if (!data.length || !words.length) throw new Error(`음성을 만들지 못했어요: ${text}`);
+      return { data, ext: 'mp3', meta: { words } };
+    });
     await rm(tmp, { recursive: true, force: true });
-    if (!data.length || !words.length) throw new Error(`음성을 만들지 못했어요: ${text}`);
-    return { data, ext: 'mp3', meta: { words } };
+    return made;
   });
 }
 
@@ -154,19 +160,13 @@ export async function voiceClips(
 ): Promise<Track> {
   await mkdir(join(dir, 'voice'), { recursive: true });
   // One connection per worker, opened only when a line is not kept yet.
-  const speakers = lazyEach(async () => {
-    const tts = new MsEdgeTTS();
-    await tts.setMetadata(VOICE, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3, {
-      wordBoundaryEnabled: true,
-    });
-    return tts;
-  });
+  const speakers = lazyEach(async () => voiceLine(VOICE));
   const lengths: number[] = [];
   let clips: Track['clips'];
   try {
     clips = await eachLimit(lines, SPEAKERS, async (l, i, w) => {
       const kept = await speak(
-        () => speakers.get(w),
+        await speakers.get(w),
         l.text,
         join(dir, 'voice', `tmp-${i}`),
         opts.rate,
