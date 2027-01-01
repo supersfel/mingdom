@@ -198,8 +198,8 @@
         },
         {
           "say": "지금 손을 책상 위에 올려 보십시오. 딱딱하죠. 분명히 닿아 있습니다. 그런데 정말, 닿아 있을까요?",
-          "image": "File:私の机 2007 (527682460).jpg",
-          "where": "책상 · 일본",
+          "image": "File:A hand rests on a weathered wooden surface.jpg",
+          "where": "나무 위에 얹은 손",
           "cuts": [
             {
               "image": "File:2016 366 38 Reach (24255197734).jpg",
@@ -274,8 +274,8 @@
         },
         {
           "say": "그런데 돌아온 물곰에게 물을 주자 다시 걷기 시작했습니다. 진공에 있던 물곰은 대부분 살아 있었고, 알까지 낳았습니다.",
-          "image": "File:Tree moss.jpg",
-          "where": "이끼",
+          "image": "File:SEM image of Xerobiotus euxinus.jpg",
+          "where": "물곰 · 전자 현미경",
           "cuts": [
             {
               "image": "File:Close-up of a lab technitian adjusting a microscope glass slide.jpg",
@@ -283,7 +283,8 @@
             }
           ],
           "punch": "다시 걷기 시작했다",
-          "punchAt": "다시 걷기"
+          "punchAt": "다시 걷기",
+          "at": "0% 50%"
         },
         {
           "say": "다만 햇빛까지 그대로 맞은 물곰은 많이 죽었습니다. 무적은 아니었던 거죠.",
@@ -453,8 +454,8 @@
           "where": "신경 세포",
           "cuts": [
             {
-              "image": "File:Sample sorting, DNA concentration and purity.jpg",
-              "where": "유전자를 다루는 연구실"
+              "image": "File:Hand holding tangled white earbuds in a bright indoor space during the day.jpg",
+              "where": "엉킨 이어폰 줄"
             }
           ],
           "punch": "엉키지도 않는다",
@@ -616,8 +617,8 @@
         },
         {
           "say": "굵은 붓으로 깨알 글씨를 쓰는 것과 같습니다. 보통 현미경은 아무리 비싸도 여기가 벽입니다.",
-          "image": "File:Close-up of a lab technitian turning the fine adjustment knob on a microscope.jpg",
-          "where": "현미경",
+          "image": "File:Brushes (3443349093).jpg",
+          "where": "붓",
           "cuts": [
             {
               "image": "File:Close-up of a lab techitian examining the reaction in a glass beaker.jpg",
@@ -867,15 +868,15 @@
           "where": "우주정거장에서 유전자를 뽑는 비행사",
           "cuts": [
             {
-              "image": "File:Computer with microarray.jpg",
-              "where": "유전자를 읽는 칩"
+              "image": "File:Somyeon 1.jpg",
+              "where": "소면"
             }
           ]
         },
         {
           "say": "그러면 세포 하나에서 나온 국수의 길이가 천 킬로미터입니다. 서울에서 부산까지, 갔다가 돌아와도 남습니다.",
-          "image": "File:Crystal DNA.jpg",
-          "where": "크리스털로 만든 유전자 모양 조각 · 캐나다",
+          "image": "File:Five-colour somyeon 2.jpg",
+          "where": "색을 들인 소면",
           "cuts": [
             {
               "image": "File:Sample sorting, DNA concentration and purity.jpg",
@@ -1027,8 +1028,8 @@
         },
         {
           "say": "당신이 느낀 그 딱딱함이 바로 그 규칙입니다.",
-          "image": "File:私の机 2007 (527682460).jpg",
-          "where": "책상 · 일본",
+          "image": "File:Showa Women's University (15071850612).jpg",
+          "where": "교실 책상 · 일본",
           "punch": "딱딱함은 규칙",
           "punchAt": "바로 그 규칙"
         },
@@ -1105,8 +1106,8 @@
           "where": "입자가 지나간 자국",
           "cuts": [
             {
-              "image": "File:HD.6B.235 (11069100644).jpg",
-              "where": "입자가 지나간 자국"
+              "image": "File:Cannons and cannonballs, Quebec City 01.jpg",
+              "where": "옛 대포와 포탄 · 캐나다 퀘벡"
             }
           ],
           "punch": "포탄이 되돌아왔다",
@@ -1186,8 +1187,8 @@
           "where": "가속기 · 미국",
           "cuts": [
             {
-              "image": "File:20180920-RD-PJK-0482 TONED.jpg",
-              "where": "흙을 쥔 손"
+              "image": "File:Jablka 2036.jpg",
+              "where": "사과"
             }
           ],
           "punch": "겨우 600g?",
@@ -1212,8 +1213,8 @@
           "where": "대형 강입자 가속기의 검출기 · 유럽",
           "cuts": [
             {
-              "image": "File:CMS detector (2).jpg",
-              "where": "대형 강입자 가속기의 검출기 · 유럽"
+              "image": "File:Person weighing on a sclae.tiff",
+              "where": "체중계에 오른 사람"
             }
           ]
         },
@@ -1236,15 +1237,15 @@
           "step": 10,
           "cuts": [
             {
-              "image": "File:LHC, dipole.jpg",
-              "where": "대형 강입자 가속기 · 유럽"
+              "image": "File:Rubber bands - Flickr - Stiller Beobachter.jpg",
+              "where": "고무줄"
             }
           ]
         },
         {
           "say": "더 세게 당깁니다. 툭, 끊어집니다. 손에는 쿼크 하나가 남았을까요?",
-          "image": "File:CMS experiment (5).jpg",
-          "where": "대형 강입자 가속기의 검출기 · 유럽",
+          "image": "File:Rubber bands (24159075275).jpg",
+          "where": "고무줄",
           "punch": "툭",
           "punchAt": "툭"
         },
@@ -1411,12 +1412,12 @@
         },
         {
           "say": "다시 책상을 만져 보십시오. 아까와 똑같이 딱딱합니다. 하지만 이제 당신은 그게 무엇인지 압니다.",
-          "image": "File:Kansallisarkiston uusi tutkijasali.jpg",
-          "where": "도서관 책상 · 핀란드",
+          "image": "File:A hand rests on a weathered wooden surface.jpg",
+          "where": "나무 위에 얹은 손",
           "cuts": [
             {
-              "image": "File:Showa Women's University (15071850612).jpg",
-              "where": "교실 책상 · 일본"
+              "image": "File:Kansallisarkiston uusi tutkijasali.jpg",
+              "where": "도서관 책상 · 핀란드"
             }
           ]
         },
