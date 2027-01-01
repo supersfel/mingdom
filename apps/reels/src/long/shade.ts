@@ -4,7 +4,7 @@ export const CHART_COLORS = { gold: '#ffd46b', dim: '#b9b5a8', white: '#ffffff' 
 
 /** A single big number needs less shade than rows with dim text. */
 export function shadeOf(
-  kind: 'number' | 'bars' | 'timeline' | 'holes' | 'draft' | 'keypad' | 'table',
+  kind: 'number' | 'bars' | 'timeline' | 'holes' | 'draft' | 'keypad' | 'table' | 'ridge',
 ): number {
   return kind === 'number' ? 0.62 : 0.7;
 }
